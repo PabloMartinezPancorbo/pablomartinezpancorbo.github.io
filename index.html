@@ -675,6 +675,18 @@
         ],
         stack: ['Python', 'Reinforcement Learning', 'Pygame'],
         link: 'https://github.com/PabloMartinezPancorbo/snakeproject/'
+      },
+      {
+        title: 'FPS Arena: Mobile 3D Shooter',
+        context: 'Technical side project · Browser game development',
+        summary: 'Built a first-person arena shooter that runs in a single HTML file in the browser, designed for phones, with enemy waves, cover, ammo and reloading.',
+        highlights: [
+          'Real-time 3D scene, lighting, shadows and collision built with three.js, with no build step or install.',
+          'Touch-first controls: a floating move joystick, drag-to-aim and independent multi-touch, plus keyboard controls on desktop.',
+          'Shows game-loop, input-handling and UX iteration skills outside enterprise delivery.'
+        ],
+        stack: ['HTML', 'JavaScript', 'three.js', 'WebGL', 'Mobile UX'],
+        link: 'https://pablomartinezpancorbo.github.io/fps-game/shoot-the-shooters.html'
       }
     ];
 
@@ -955,6 +967,7 @@
       if (title.indexOf('LLM Transformer Architecture') === 0) return 'transformer';
       if (title.indexOf('Spanish DELE') === 0) return 'language-test';
       if (title.indexOf('Reinforcement Learning Snake') === 0) return 'rl';
+      if (title.indexOf('FPS Arena') === 0) return 'game';
       return 'generic';
     };
 
@@ -970,6 +983,7 @@
       if (kind === 'security') return <svg {...common}><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3z"/><path d="m9.5 12 1.6 1.6 3.4-3.8"/></svg>;
       if (kind === 'sysops') return <svg {...common}><rect x="4" y="5" width="16" height="10" rx="2"/><path d="M8 19h8"/><path d="M10 9a2 2 0 1 1 4 0"/><path d="M12 9v3"/></svg>;
       if (kind === 'transformer') return <svg {...common}><rect x="4" y="5" width="5" height="5" rx="1"/><rect x="15" y="5" width="5" height="5" rx="1"/><rect x="4" y="14" width="5" height="5" rx="1"/><rect x="15" y="14" width="5" height="5" rx="1"/><path d="M9 7.5h6M9 16.5h6M6.5 10v4M17.5 10v4"/></svg>;
+      if (kind === 'game') return <svg {...common}><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>;
       if (kind === 'rl') return <svg {...common}><path d="M6 6h6v4h-4v4h4v4H6"/><circle cx="17" cy="7" r="2"/><path d="M15 17h4"/></svg>;
       return <svg {...common}><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg>;
     };
@@ -1098,6 +1112,19 @@
             <rect x="54" y="58" width="24" height="16" rx="3" stroke={line} strokeWidth="2"/>
             <rect x="90" y="40" width="24" height="16" rx="3" stroke={line} strokeWidth="2" fill={softer}/>
             <path d="M42 30h12M42 66h12M78 30l12 16M78 66l12-16" stroke={line} strokeWidth="2" strokeLinecap="round"/>
+          </svg>
+        </div>;
+      }
+
+      if (kind === 'game') {
+        return <div className="project-media flex items-center justify-center border dm-border" style={{ background: frameBg, borderColor: dark ? '#4b5563' : '#e5e7eb' }}>
+          <svg width="132" height="96" viewBox="0 0 132 96" fill="none">
+            <path d="M14 78 46 48h40l32 30" stroke={soft} strokeWidth="1.6" strokeLinecap="round"/>
+            <rect x="52" y="32" width="12" height="16" rx="2" stroke={line} strokeWidth="2"/>
+            <rect x="74" y="36" width="10" height="12" rx="2" stroke={line} strokeWidth="2"/>
+            <circle cx="66" cy="46" r="12" stroke={line} strokeWidth="2.2"/>
+            <path d="M66 30v8M66 54v8M50 46h8M74 46h8" stroke={line} strokeWidth="2.2" strokeLinecap="round"/>
+            <circle cx="24" cy="70" r="7" stroke={softer} strokeWidth="2"/><circle cx="108" cy="70" r="9" fill={softer} stroke={line} strokeWidth="1.6"/>
           </svg>
         </div>;
       }
