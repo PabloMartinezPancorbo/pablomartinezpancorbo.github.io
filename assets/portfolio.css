@@ -90,6 +90,18 @@ em { color:var(--teal) }
 .highlights .eyebrow,.collection .eyebrow { width:100%; justify-content:space-between; font-size:clamp(.72rem,.96vw,.89rem); letter-spacing:.04em }
 .highlights strong { display:block; margin:.4em 0 .29em; font:400 min(3.5vw,3.2rem)/1.12 var(--title); letter-spacing:-.05em }
 .highlights a:hover strong,.collection a:hover h3 { color:var(--teal) }
+.highlights strong,.comparison b { font-variant-numeric:tabular-nums }
+.mini { display:grid; gap:5px; width:88%; margin:.15em 0 1em }
+.mini i { display:block; height:5px; border-radius:3px; width:var(--w); background:var(--line) }
+.mini .after { background:var(--teal) }
+.mini .warm { background:var(--accent) }
+.armed .mini i,.armed .bar { width:0 }
+.play .mini i,.play .bar { width:var(--w,100%); transition:width 1.3s cubic-bezier(.2,.7,.2,1) }
+.play .mini .after,.play .short { transition-delay:.25s }
+.socials { display:flex; gap:.7em; margin-top:1.6em }
+.socials a { display:grid; place-items:center; width:44px; height:44px; border:1px solid var(--line); border-radius:50%; color:var(--teal); transition:background .2s,color .2s,border-color .2s }
+.socials a:hover,.socials a:focus-visible { background:var(--teal); border-color:var(--teal); color:var(--paper) }
+.footlinks .ico { flex:none; margin-right:-.3em }
 .block { border-top:1px solid var(--line); padding-block:clamp(3.6rem,6vw,5.7rem) }
 .split { display:grid; grid-template-columns:32% minmax(0,1fr); column-gap:10% }
 .aside { align-self:start; position:sticky; top:2rem }
@@ -124,8 +136,8 @@ li::marker { color:var(--teal) }
 .process li { margin:0 }
 .comparison { padding:1.5em; background:var(--paper); margin:1.2em 0; border-radius:8px }
 .comparison div:not(.bar),.experiment label { display:flex; justify-content:space-between }
-.bar { background:var(--teal); height:12px; margin:.25em 0 1.1em }
-.short { width:calc(100% / 15); margin-bottom:0; background:var(--accent) }
+.bar { background:var(--teal); height:12px; margin:.25em 0 1.1em; width:var(--w,100%) }
+.short { margin-bottom:0; background:var(--accent) }
 .feature,footer { background:#0b2931; color:#d2e2e0 }
 .feature { display:grid; grid-template-columns:1.16fr 1fr; gap:7%; align-items:center; padding:clamp(1.6rem,4.6vw,4rem); border-radius:16px }
 .feature h3 { color:#fffdf7; margin:.42em 0; font-size:clamp(2.4rem,3.3vw,3.25rem) }
@@ -234,7 +246,7 @@ footer .email { font-size:clamp(1rem,1.5vw,1.5rem); margin-bottom:.9em; color:#9
   @page { margin:15mm }
   body { font-size:10pt }
   .wrap { width:100% }
-  nav,.actions,.figure,.filters,.js .filters,#menu,.js #menu,#more-projects,.js #more-projects:not([hidden]),.copy,.footlinks,.js .experiment,.textlink,summary:after,.out:after { display:none }
+  nav,.actions,.socials,.mini,.figure,.filters,.js .filters,#menu,.js #menu,#more-projects,.js #more-projects:not([hidden]),.copy,.footlinks,.js .experiment,.textlink,summary:after,.out:after { display:none }
   .block,.intro,.split,.feature,.collection,.highlights { display:block; padding:10pt 0; margin:0 }
   .aside { position:static; margin-bottom:12pt }
   h1,h1 span,.aside h2,h2,h3 { font-size:18pt; margin:.35em 0 }
