@@ -115,18 +115,31 @@ document.querySelectorAll('.papers article').forEach(paper => {
   paper.append(copy);
 });
 
-// Count the headline numbers up and grow their bars once they scroll into view.
-// Without JavaScript, or with reduced motion, the final values simply show.
+// Animate the headline results once they scroll into view. Starting values stay put; each result
+// number moves from its starting value to the result (2 to 10 people, 1 to 6 times faster, 5 min down
+// to 20 s) in step with its green bar. Without JavaScript, or with reduced motion, the final values simply show.
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-function countUp(el, duration) {
-  const target = Number(el.dataset.count);
-  const start = performance.now();
+// The bars' CSS easing, cubic-bezier(.2,.7,.2,1), so numbers and bars move together
+function ease(x) {
+  const bz = (t, a, b) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
+  let lo = 0, hi = 1, t = x;
+  for (let i = 0; i < 24; i++) { t = (lo + hi) / 2; if (bz(t, .2, .2) < x) lo = t; else hi = t; }
+  return bz(t, .7, 1);
+}
+// A duration in seconds: whole minutes while a minute or more, then seconds
+const show = (el, v) => {
+  if (el.dataset.format !== 'duration') return String(Math.round(v));
+  return v >= 60 ? Math.ceil(v / 60 - 1e-9) + ' min' : Math.round(v) + ' s';
+};
+const reset = el => { el.textContent = show(el, Number(el.dataset.from)); };
+function countTo(el, delay, duration) {
+  const from = Number(el.dataset.from), to = Number(el.dataset.count), start = performance.now() + delay;
   const step = now => {
-    const t = Math.min((now - start) / duration, 1);
-    el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+    const t = Math.max(0, Math.min((now - start) / duration, 1));
+    el.textContent = show(el, from + (to - from) * ease(t));
     if (t < 1) requestAnimationFrame(step);
   };
-  el.textContent = '0';
+  reset(el);
   requestAnimationFrame(step);
 }
 function play(group) {
@@ -136,14 +149,14 @@ function play(group) {
   requestAnimationFrame(() => {
     group.classList.add('play');
     group.classList.remove('armed');
-    group.querySelectorAll('[data-count]').forEach(el => countUp(el, 1300));
+    group.querySelectorAll('[data-count]').forEach(el => countTo(el, 250, 1300));     // same delay and length as the green bars
   });
 }
 if (!calm && 'IntersectionObserver' in window) {
   const highlights = document.querySelector('.highlights');
   if (highlights) {
     highlights.classList.add('armed');
-    highlights.querySelectorAll('[data-count]').forEach(el => { el.textContent = '0'; });
+    highlights.querySelectorAll('[data-count]').forEach(reset);
     const watch = new IntersectionObserver(entries => {
       if (entries[0].isIntersecting) { watch.disconnect(); play(highlights); }
     }, {threshold: 0.4});
