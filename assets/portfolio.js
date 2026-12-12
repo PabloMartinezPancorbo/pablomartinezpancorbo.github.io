@@ -19,6 +19,7 @@ const nav = document.querySelector('#nav');
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   nav.classList.toggle('shown', open);
+  measure();                       // the bar changes height, so links must land below its new size
 }
 menu.addEventListener('click', () => setMenu(!nav.classList.contains('shown')));
 document.addEventListener('click', event => {
@@ -30,6 +31,14 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
+// The name bar is pinned: share its height so links and sticky side columns land below it
+const mast = document.querySelector('.mast');
+const measure = () => page.style.setProperty('--mast', mast.offsetHeight + 'px');
+measure();
+if ('ResizeObserver' in window) new ResizeObserver(measure).observe(mast);
+const stuck = () => mast.classList.toggle('stuck', scrollY > 0);
+addEventListener('scroll', stuck, {passive: true});
+stuck();
 document.querySelector('.mast').addEventListener('focusout', event => {
   if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
 });

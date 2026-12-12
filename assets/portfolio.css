@@ -8,7 +8,7 @@
   --line:#bdcbc8; --accent:#c55228; --grid:#bdd3cc;
   --title:Book,Georgia,serif; --mono:Code,monospace;
   font-family:DM,Arial,sans-serif; color:var(--body); background:var(--paper);
-  scroll-padding-top:24px; -webkit-text-size-adjust:100%;
+  scroll-padding-top:calc(var(--mast, 0px) + 24px); -webkit-text-size-adjust:100%;
 }
 :root[data-theme=dark] {
   color-scheme:dark; --paper:#0b2026; --ink:#f9f9ef; --body:#bfd3d3; --teal:#86e2cf;
@@ -36,14 +36,17 @@ button,textarea { background:none; font:inherit; border:none; padding:0; color:i
 .wrap { width:min(89.5%,1288px); margin-inline:auto }
 .mast,.brand,nav,.actions,.footlinks,.btn,.textlink,.out,.down,.up { display:flex; align-items:center }
 .mast { justify-content:space-between; padding:1.4rem 0; border-bottom:1px solid var(--line); color:var(--ink) }
+/* The name bar stays pinned while scrolling. The spread shadow paints its background edge to edge; once the page
+   has scrolled (.stuck), a second shadow draws a full-width rule under it. */
+.mast { position:sticky; top:0; z-index:30; background:var(--paper); box-shadow:0 0 0 100vmax var(--paper); clip-path:inset(0 -100vmax -1px) }
+.mast.stuck { box-shadow:0 0 0 100vmax var(--paper), 0 1px 0 100vmax var(--line) }
 .brand { font:400 clamp(1.3rem,1.8vw,1.75rem)/1.1 var(--title); gap:.45em; letter-spacing:-.03em; white-space:nowrap }
 .brand .mark { width:1.35em; height:auto; flex:none }
 nav a { white-space:nowrap }
-nav { gap:clamp(20px,2.5vw,42px); font-size:clamp(.97rem,1.24vw,1.07rem) }
+nav { gap:clamp(14px,1.35vw,26px); font-size:clamp(.94rem,.75vw,1rem) }
 #theme { padding:10px; margin:-8px; border-radius:50% }
 #theme:hover { background:var(--tint) }
 .compact { display:none }
-@media (min-width:981px) and (max-width:1199px) { .recognition-link { display:none } }
 .out,.down,.up { gap:.85em; width:fit-content }
 .out:after,.down:after,.up:after {
   content:""; width:1em; height:1em; flex:none; background-color:currentColor;
@@ -104,7 +107,7 @@ em { color:var(--teal) }
 .footlinks .ico { flex:none; margin-right:-.3em }
 .block { border-top:1px solid var(--line); padding-block:clamp(3.6rem,6vw,5.7rem) }
 .split { display:grid; grid-template-columns:32% minmax(0,1fr); column-gap:10% }
-.aside { align-self:start; position:sticky; top:2rem }
+.aside { align-self:start; position:sticky; top:calc(var(--mast, 0px) + 2rem) }
 .eyebrow + h2 { margin:.34em 0 .5em }
 .aside p:not(.eyebrow) { max-width:36em }
 .timeline article,.papers article { padding-bottom:1.65em; margin-bottom:1.75em; border-bottom:1px solid var(--line) }
@@ -227,10 +230,10 @@ footer .email { font-size:clamp(1rem,1.5vw,1.5rem); margin-bottom:.9em; color:#9
   .highlights a { padding-inline:6% }
   .process { grid-template-columns:1fr 1fr }
 }
-@media(max-width:980px) {
+/* Below 1240px the full menu no longer fits beside the name, so it folds into the menu button */
+@media(max-width:1239px) {
   .mast { flex-wrap:wrap; padding:1.15rem 0 }
   .compact { display:flex }
-  .wide { display:none }
   .js #menu { width:44px; height:44px; display:grid; place-items:center; margin-right:-8px }
   #menu span,#menu span:after,#menu span:before { content:""; display:block; width:23px; height:2px; background:var(--ink) }
   #menu span:before { transform:translateY(-7px) }
@@ -241,6 +244,10 @@ footer .email { font-size:clamp(1rem,1.5vw,1.5rem); margin-bottom:.9em; color:#9
   nav { width:100%; flex-wrap:wrap; font-size:1rem; margin-top:1em; padding:1em 0 0; gap:.55em 1.5em; border-top:1px solid var(--line) }
   nav a { padding:.35em 0 }
   .js nav:not(.shown) { display:none }
+  nav.shown { padding-bottom:.5em }
+}
+@media(max-width:980px) {
+  .wide { display:none }
   .role { font-size:1.08rem }
   .lede { font-size:1.03rem }
   .highlights .eyebrow { letter-spacing:0; font-size:.66rem }
@@ -293,6 +300,7 @@ footer .email { font-size:clamp(1rem,1.5vw,1.5rem); margin-bottom:.9em; color:#9
 }
 @media(prefers-reduced-motion:reduce) { *:after { transition:none!important } }
 @media print {
+  .mast { position:static; box-shadow:none; clip-path:none }
   :root,:root[data-theme=dark] { color-scheme:light; --ink:#132b2c; --body:#233839; --paper:white; --teal:#005c54; --line:#ccc }
   @page { margin:15mm }
   body { font-size:10pt }
