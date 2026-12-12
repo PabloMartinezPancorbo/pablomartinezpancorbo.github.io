@@ -449,3 +449,14 @@ footer .email { font-size:clamp(1rem,1.5vw,1.5rem); margin-bottom:.9em; color:#9
   .relative-axis span:nth-child(2) { display:none; }
 }
 @media print { .case-data .case-svg { max-height:160px; } .case-data .case-number,.case-stat strong { font-size:18pt; } }
+
+/* Compact latency result: crop only the banner's lower decorative edge. */
+.latency-figure.case-visual { padding:clamp(.9rem,1.8vw,1.35rem); }
+.latency-figure .visual-heading { margin-bottom:.8rem; padding-bottom:.6rem; }
+.latency-figure .latency-banner { width:100%; height:auto; aspect-ratio:3.8 / 1; object-fit:cover; object-position:50% 0%; border-radius:6px; margin:0 0 .75rem; }
+.latency-figure .bound-plot { padding:.2rem 0 0; }
+.latency-figure .bound-plot .case-svg { max-height:115px; margin-inline:auto; }
+.latency-figure .case-statline { margin-top:.55rem; padding-top:.7rem; gap:.6rem 0; }
+.latency-figure .case-stat strong { font-size:clamp(1.65rem,3vw,2.5rem); }
+.latency-figure .case-stat > span { margin-top:.25rem; }
+.latency-figure figcaption { margin-top:.7rem; padding-top:.55rem; font-size:.76em; }
