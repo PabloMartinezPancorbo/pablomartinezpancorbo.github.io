@@ -17,7 +17,7 @@
     document.documentElement.classList.add('js');
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
   </script>
-  <link rel="stylesheet" href="assets/portfolio.css?v=10">
+  <link rel="stylesheet" href="assets/portfolio.css?v=11">
   <script defer src="assets/portfolio.js?v=6"></script>
   <script defer src="assets/knot.js?v=2"></script>
 </head>
@@ -206,6 +206,18 @@
             <p>I co-wrote the original business case and wrote the expansion proposal. It set out how we would select projects, estimate engineering capacity and fund the additional roles. We grew the team in two stages.</p>
             <h4>Keeping engineering consistent</h4>
             <p>As primary technical lead, I introduced onboarding guides, architecture reviews and shared playbooks. I led groups of two to eight engineers, interviewed candidates, contributed front-end code and worked directly on eight customer engagements.</p>
+            <figure class="case-visual case-data team-figure" aria-labelledby="factory-visual-title">
+              <div class="visual-heading"><p class="eyebrow" id="factory-visual-title">Scaling engineering capacity</p><span class="visual-meta">Team size · people</span></div>
+              <div class="team-comparison">
+                <div class="team-phase"><span class="visual-meta">Original team</span><strong class="case-number">2</strong><div class="team-units"><span class="team-unit" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><circle cx="12" cy="6" r="4" fill="currentColor"/><path d="M5 25v-7a7 7 0 0 1 14 0v7Z" fill="currentColor"/></svg></span><span class="team-unit" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><circle cx="12" cy="6" r="4" fill="currentColor"/><path d="M5 25v-7a7 7 0 0 1 14 0v7Z" fill="currentColor"/></svg></span></div></div>
+                <span class="case-arrow" aria-hidden="true">→</span>
+                <div class="team-phase"><span class="visual-meta">Expanded team</span><strong class="case-number case-positive">10</strong><div class="team-units"><span class="team-unit" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><circle cx="12" cy="6" r="4" fill="currentColor"/><path d="M5 25v-7a7 7 0 0 1 14 0v7Z" fill="currentColor"/></svg></span><span class="team-unit" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><circle cx="12" cy="6" r="4" fill="currentColor"/><path d="M5 25v-7a7 7 0 0 1 14 0v7Z" fill="currentColor"/></svg></span><span class="team-unit added" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><circle cx="12" cy="6" r="4" fill="currentColor"/><path d="M5 25v-7a7 7 0 0 1 14 0v7Z" fill="currentColor"/></svg></span><span class="team-unit added" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><circle cx="12" cy="6" r="4" fill="currentColor"/><path d="M5 25v-7a7 7 0 0 1 14 0v7Z" fill="currentColor"/></svg></span><span class="team-unit added" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><circle cx="12" cy="6" r="4" fill="currentColor"/><path d="M5 25v-7a7 7 0 0 1 14 0v7Z" fill="currentColor"/></svg></span><span class="team-unit added" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><circle cx="12" cy="6" r="4" fill="currentColor"/><path d="M5 25v-7a7 7 0 0 1 14 0v7Z" fill="currentColor"/></svg></span><span class="team-unit added" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><circle cx="12" cy="6" r="4" fill="currentColor"/><path d="M5 25v-7a7 7 0 0 1 14 0v7Z" fill="currentColor"/></svg></span><span class="team-unit added" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><circle cx="12" cy="6" r="4" fill="currentColor"/><path d="M5 25v-7a7 7 0 0 1 14 0v7Z" fill="currentColor"/></svg></span><span class="team-unit added" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><circle cx="12" cy="6" r="4" fill="currentColor"/><path d="M5 25v-7a7 7 0 0 1 14 0v7Z" fill="currentColor"/></svg></span><span class="team-unit added" aria-hidden="true"><svg viewBox="0 0 24 28" fill="none"><circle cx="12" cy="6" r="4" fill="currentColor"/><path d="M5 25v-7a7 7 0 0 1 14 0v7Z" fill="currentColor"/></svg></span></div></div>
+              </div>
+              <div class="team-legend"><span><i></i> Starting team size</span><span><i class="added"></i> Net growth</span></div>
+              <div class="case-statline"><p class="case-stat"><strong>5<small>×</small></strong><span>Team size</span></p><p class="case-stat"><strong>8</strong><span>Customer engagements</span></p></div>
+              <div class="case-sequence"><span>Business case</span><i aria-hidden="true">→</i><span>Capacity &amp; funding</span><i aria-hidden="true">→</i><span>Shared engineering standards</span></div>
+              <figcaption>Headcount increased from two to ten in two stages; intermediate headcounts are not specified. Icons represent headcount, not individual identities.</figcaption>
+            </figure>
           </details>
           <details id="banking">
             <summary><span class="eyebrow">ServiceNow &nbsp;/&nbsp; Regulated AI</span>Deciding when an AI agent is ready</summary>
@@ -293,21 +305,96 @@
             <summary><span class="eyebrow">AWS &nbsp;/&nbsp; Applied AI</span>Cutting agent latency to under five seconds</summary>
             <p>I redesigned an Amazon Bedrock agent that took over 30 seconds to respond. After the redesign, responses took less than five seconds.</p>
             <p>When I evaluate an agent, I consider response time alongside retrieval quality, correct tool use, operating cost and the need for human review. A faster answer has little value if a person has to reconstruct the evidence.</p>
+            <figure class="case-visual case-data latency-figure" aria-labelledby="latency-visual-title">
+              <div class="visual-heading"><p class="eyebrow" id="latency-visual-title">Agent response latency</p><span class="visual-meta">Reported bounds · seconds</span></div>
+              <div class="bound-hero"><div><span class="visual-meta">Before redesign</span><strong class="case-number">&gt;30<small>s</small></strong></div><span class="case-arrow" aria-hidden="true">→</span><div><span class="visual-meta">After redesign</span><strong class="case-number case-positive">&lt;5<small>s</small></strong></div></div>
+              <div class="bound-plot" role="img" aria-label="After response times were below five seconds, before response times exceeded thirty seconds. Exact timings are not provided.">
+                <svg viewBox="0 0 360 110" class="case-svg" aria-hidden="true">
+                  <path d="M18 70H342" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+                  <path d="M18 70H63" stroke="var(--teal)" stroke-width="9" stroke-linecap="butt"/>
+                  <path d="M63 45V84M288 45V84" stroke="var(--body)" stroke-dasharray="3 3" stroke-width="1" fill="none"/>
+                  <circle cx="63" cy="70" r="5" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/>
+                  <path d="M288 70H342M332 60L342 70 332 80" stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="288" cy="70" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+                  <g class="svg-meta"><text x="18" y="99">0</text><text x="63" y="99" text-anchor="middle">5s</text><text x="288" y="99" text-anchor="middle">30s</text><text x="18" y="32" fill="var(--teal)">AFTER</text><text x="288" y="32" fill="var(--accent)">BEFORE</text></g>
+                </svg>
+              </div>
+              <div class="case-statline"><p class="case-stat"><strong>&gt;6<small>×</small></strong><span>Before / after time ratio</span></p><p class="case-stat"><strong>&gt;83<small>%</small></strong><span>Reduction in elapsed time</span></p></div>
+              <div class="case-tagline">Evaluate latency alongside evidence quality, tool selection, cost and human review.</div>
+              <figcaption>Open circles indicate exclusive bounds. The improvement figures are conservative lower bounds, not exact measurements.</figcaption>
+            </figure>
           </details>
           <details id="adoption">
             <summary><span class="eyebrow">AWS &nbsp;/&nbsp; Developer tools</span>Rolling out AI tools across five regions</summary>
             <p>I helped enable more than 1,000 Amazon Q Developer and Kiro licences. I led 26 sessions across five regions, developed onboarding materials and built usage dashboards to track how teams used the tools after rollout.</p>
             <p>Licences measure access. The dashboards let teams examine adoption separately and decide where developers needed more help.</p>
+            <figure class="case-visual case-data adoption-figure" aria-labelledby="adoption-visual-title">
+              <div class="visual-heading"><p class="eyebrow" id="adoption-visual-title">From rollout to adoption</p><span class="visual-meta">Enablement · feedback</span></div>
+              <div class="adoption-network" role="img" aria-label="Five regions connected to a central enablement programme. Region locations and distribution are not specified.">
+                <svg viewBox="0 0 340 200" class="case-svg" aria-hidden="true">
+                  <g class="schematic-grid" stroke="var(--grid)" stroke-width=".7" fill="none" opacity=".65"><path d="M20 40H320M20 80H320M20 120H320M20 160H320M70 14V186M120 14V186M170 14V186M220 14V186M270 14V186"/></g>
+                  <g fill="none" stroke="var(--teal)" stroke-width="1.5" stroke-dasharray="3 4"><path d="M170 100L170 28M170 100L290 64M170 100L245 169M170 100L95 169M170 100L50 64"/></g>
+                  <circle cx="170" cy="100" r="38" fill="var(--tint)" stroke="var(--teal)" stroke-width="1.5"/>
+                  <g fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M155 96l-7 6 7 6m30-12 7 6-7 6m-11-16-8 20"/></g>
+                  <text x="170" y="127" text-anchor="middle" class="svg-meta" fill="var(--teal)">ENABLE</text>
+                  <g><circle cx="170" cy="28" r="19" fill="var(--paper)" stroke="var(--teal)" stroke-width="1.6"/><text x="170" y="32" text-anchor="middle" class="svg-meta" fill="var(--teal)">01</text></g><g><circle cx="290" cy="64" r="19" fill="var(--paper)" stroke="var(--teal)" stroke-width="1.6"/><text x="290" y="68" text-anchor="middle" class="svg-meta" fill="var(--teal)">02</text></g><g><circle cx="245" cy="169" r="19" fill="var(--paper)" stroke="var(--teal)" stroke-width="1.6"/><text x="245" y="173" text-anchor="middle" class="svg-meta" fill="var(--teal)">03</text></g><g><circle cx="95" cy="169" r="19" fill="var(--paper)" stroke="var(--teal)" stroke-width="1.6"/><text x="95" y="173" text-anchor="middle" class="svg-meta" fill="var(--teal)">04</text></g><g><circle cx="50" cy="64" r="19" fill="var(--paper)" stroke="var(--teal)" stroke-width="1.6"/><text x="50" y="68" text-anchor="middle" class="svg-meta" fill="var(--teal)">05</text></g>
+                </svg>
+              </div>
+              <div class="case-statline"><p class="case-stat"><strong>1,000<small>+</small></strong><span>Licences enabled</span></p><p class="case-stat"><strong>26</strong><span>Sessions led</span></p><p class="case-stat"><strong>5</strong><span>Regions</span></p></div>
+              <div class="case-sequence"><span>Access</span><i aria-hidden="true">→</i><span>Enablement</span><i aria-hidden="true">→</i><span>Usage dashboards</span><i aria-hidden="true">↺</i><span>Targeted support</span></div>
+              <figcaption>Schematic of regional reach, not a geographic map or a distribution of licences. Access is distinct from actual adoption.</figcaption>
+            </figure>
           </details>
           <details id="aviation">
             <summary><span class="eyebrow">Capgemini &nbsp;/&nbsp; Aviation</span>Finding engine health signals six times faster</summary>
             <p>My team worked with aviation engineers who needed to identify signs of engine trouble in monitoring data. We built analytics to help them find those signals six times faster.</p>
             <p>We measured the time needed to identify a signal. Engineers still had to interpret the finding and decide what to do next.</p>
+            <figure class="case-visual case-data aviation-figure" aria-labelledby="aviation-visual-title">
+              <div class="visual-heading"><p class="eyebrow" id="aviation-visual-title">Finding the signal</p><span class="visual-meta">Engine health · analytics</span></div>
+              <div class="signal-panel" role="img" aria-label="Illustrative monitoring trace with a highlighted candidate signal for engineering review. Not measured engine data.">
+                <svg viewBox="0 0 360 134" class="case-svg" aria-hidden="true">
+                  <g stroke="var(--grid)" stroke-width=".8" fill="none"><path d="M12 30H348M12 55H348M12 80H348M12 105H348M54 20V110M96 20V110M138 20V110M180 20V110M222 20V110M264 20V110M306 20V110"/></g>
+                  <rect x="204" y="20" width="49" height="90" rx="2" fill="var(--teal)" opacity=".10"/>
+                  <path d="M12 79L20 75 28 86 36 70 44 78 52 82 60 73 68 79 76 84 84 72 92 79 100 81 108 69 116 82 124 76 132 84 140 73 148 80 156 75 164 83 172 72 180 80 188 85 196 76 204 81 212 64 220 91 228 34 236 101 244 59 252 78 260 85 268 75 276 81 284 72 292 83 300 76 308 81 316 73 324 85 332 77 340 80 348 74" fill="none" stroke="var(--body)" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M204 81L212 64 220 91 228 34 236 101 244 59 252 78" fill="none" stroke="var(--teal)" stroke-width="2.7" stroke-linejoin="round"/>
+                  <path d="M228 34V13H343" stroke="var(--teal)" stroke-width="1" fill="none"/><text x="343" y="10" text-anchor="end" class="svg-meta" fill="var(--teal)">CANDIDATE SIGNAL</text>
+                  <text x="12" y="128" class="svg-meta">ILLUSTRATIVE TRACE</text><text x="348" y="128" text-anchor="end" class="svg-meta">TIME →</text>
+                </svg>
+              </div>
+              <div class="case-statline"><p class="case-stat"><strong>6<small>×</small></strong><span>Faster signal identification</span></p><p class="case-stat"><strong>83.3<small>%</small></strong><span>Less identification time</span></p></div>
+              <div class="relative-chart" role="img" aria-label="Normalized baseline duration 100 percent; analytics duration about 16.7 percent, based on six times faster identification.">
+                <div class="relative-row"><span>Before</span><span class="relative-track"><i style="--extent:100%"></i></span><b>100%</b></div>
+                <div class="relative-row"><span>With analytics</span><span class="relative-track"><i class="improved" style="--extent:16.666666666666668%"></i></span><b>16.7%</b></div>
+                <div class="relative-axis"><span>0</span><span>Relative duration</span><span>100%</span></div>
+              </div>
+              <div class="case-sequence"><span>Monitoring data</span><i aria-hidden="true">→</i><span>Analytics</span><i aria-hidden="true">→</i><span>Engineer interpretation</span></div>
+              <figcaption>The trace is illustrative, not customer telemetry. Relative durations are derived from the reported sixfold improvement; no absolute timings are assumed.</figcaption>
+            </figure>
           </details>
           <details id="laboratory">
             <summary><span class="eyebrow">Capgemini &nbsp;/&nbsp; Life sciences</span>Processing laboratory batches 5.6× faster</summary>
             <p>I led an automation project for a pharmaceutical research laboratory. We connected software, analytics and experimental workflows to reduce repetitive manual work. Sample batches could be processed 5.6 times faster.</p>
             <p>My background in experimental physics helped me translate the scientists’ requirements into a workflow that engineers could implement, test and monitor.</p>
+            <figure class="case-visual case-data laboratory-figure" aria-labelledby="laboratory-visual-title">
+              <div class="visual-heading"><p class="eyebrow" id="laboratory-visual-title">Laboratory workflow automation</p><span class="visual-meta">Sample batches · relative time</span></div>
+              <div class="lab-schematic" role="img" aria-label="Illustrative isometric sample rack connected to a software and analytics workflow.">
+                <svg viewBox="0 0 360 168" class="case-svg" aria-hidden="true">
+                  <g stroke="var(--grid)" stroke-width=".7" fill="none" opacity=".55"><path d="M12 34H348M12 74H348M12 114H348M12 154H348M52 18V154M92 18V154M132 18V154M172 18V154M212 18V154M252 18V154M292 18V154M332 18V154"/></g>
+                  <g stroke="var(--teal)" stroke-width="1.4" stroke-linejoin="round"><path d="M39 93L108 64 181 92 112 123Z" fill="var(--tint)"/><path d="M39 93V108L112 139V123Z" fill="var(--paper)"/><path d="M112 123V139L181 108V92Z" fill="var(--grid)"/></g><g stroke="var(--teal)" stroke-width="1.2"><path d="M62 62v20q5 5 10 0v-20" fill="var(--paper)"/><path d="M63 74v7q4 4 8 0v-7" fill="var(--teal)" opacity=".55" stroke="none"/><ellipse cx="67" cy="62" rx="5" ry="2.5" fill="var(--tint)"/></g><g stroke="var(--teal)" stroke-width="1.2"><path d="M89 51v20q5 5 10 0v-20" fill="var(--paper)"/><path d="M90 63v7q4 4 8 0v-7" fill="var(--teal)" opacity=".55" stroke="none"/><ellipse cx="94" cy="51" rx="5" ry="2.5" fill="var(--tint)"/></g><g stroke="var(--teal)" stroke-width="1.2"><path d="M116 40v20q5 5 10 0v-20" fill="var(--paper)"/><path d="M117 52v7q4 4 8 0v-7" fill="var(--teal)" opacity=".55" stroke="none"/><ellipse cx="121" cy="40" rx="5" ry="2.5" fill="var(--tint)"/></g><g stroke="var(--teal)" stroke-width="1.2"><path d="M79 76v20q5 5 10 0v-20" fill="var(--paper)"/><path d="M80 88v7q4 4 8 0v-7" fill="var(--teal)" opacity=".55" stroke="none"/><ellipse cx="84" cy="76" rx="5" ry="2.5" fill="var(--tint)"/></g><g stroke="var(--teal)" stroke-width="1.2"><path d="M106 65v20q5 5 10 0v-20" fill="var(--paper)"/><path d="M107 77v7q4 4 8 0v-7" fill="var(--teal)" opacity=".55" stroke="none"/><ellipse cx="111" cy="65" rx="5" ry="2.5" fill="var(--tint)"/></g><g stroke="var(--teal)" stroke-width="1.2"><path d="M133 54v20q5 5 10 0v-20" fill="var(--paper)"/><path d="M134 66v7q4 4 8 0v-7" fill="var(--teal)" opacity=".55" stroke="none"/><ellipse cx="138" cy="54" rx="5" ry="2.5" fill="var(--tint)"/></g><g stroke="var(--teal)" stroke-width="1.2"><path d="M96 90v20q5 5 10 0v-20" fill="var(--paper)"/><path d="M97 102v7q4 4 8 0v-7" fill="var(--teal)" opacity=".55" stroke="none"/><ellipse cx="101" cy="90" rx="5" ry="2.5" fill="var(--tint)"/></g><g stroke="var(--teal)" stroke-width="1.2"><path d="M123 79v20q5 5 10 0v-20" fill="var(--paper)"/><path d="M124 91v7q4 4 8 0v-7" fill="var(--teal)" opacity=".55" stroke="none"/><ellipse cx="128" cy="79" rx="5" ry="2.5" fill="var(--tint)"/></g><g stroke="var(--teal)" stroke-width="1.2"><path d="M150 68v20q5 5 10 0v-20" fill="var(--paper)"/><path d="M151 80v7q4 4 8 0v-7" fill="var(--teal)" opacity=".55" stroke="none"/><ellipse cx="155" cy="68" rx="5" ry="2.5" fill="var(--tint)"/></g>
+                  <path d="M184 90H211M204 83L211 90 204 97" stroke="var(--teal)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <g stroke="var(--teal)" stroke-width="1.4" stroke-linejoin="round"><path d="M222 61L271 40 332 65 283 87Z" fill="var(--tint)"/><path d="M222 61V108L283 133V87Z" fill="var(--paper)"/><path d="M283 87V133L332 111V65Z" fill="var(--grid)"/><path d="M232 76L272 92V115L232 99Z" fill="var(--tint)"/><path d="M237 92L245 86 252 98 260 92 267 105" fill="none" stroke-width="1.6"/><path d="M292 92L321 79M292 100L321 87M292 108L310 100" fill="none"/></g>
+                  <g class="svg-meta"><text x="110" y="158" text-anchor="middle">SAMPLE BATCH</text><text x="278" y="158" text-anchor="middle">SOFTWARE + ANALYTICS</text></g>
+                </svg>
+              </div>
+              <div class="case-statline"><p class="case-stat"><strong>5.6<small>×</small></strong><span>Faster batch processing</span></p><p class="case-stat"><strong>82.1<small>%</small></strong><span>Less processing time</span></p></div>
+              <div class="relative-chart" role="img" aria-label="Normalized baseline duration 100 percent; automated duration about 17.9 percent, derived from the 5.6 times faster result.">
+                <div class="relative-row"><span>Before</span><span class="relative-track"><i style="--extent:100%"></i></span><b>100%</b></div>
+                <div class="relative-row"><span>Automated</span><span class="relative-track"><i class="improved" style="--extent:17.857142857142858%"></i></span><b>17.9%</b></div>
+                <div class="relative-axis"><span>0</span><span>Relative duration</span><span>100%</span></div>
+              </div>
+              <div class="case-sequence"><span>Experimental workflow</span><i aria-hidden="true">→</i><span>Automation &amp; analytics</span><i aria-hidden="true">→</i><span>Test &amp; monitor</span></div>
+              <figcaption>Conceptual isometric illustration. Relative durations are calculated from the reported 5.6-fold improvement; sample counts and absolute timings are not specified.</figcaption>
+            </figure>
           </details>
         </div>
       </div>
