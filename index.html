@@ -17,7 +17,7 @@
     document.documentElement.classList.add('js');
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
   </script>
-  <link rel="stylesheet" href="assets/portfolio.css?v=11">
+  <link rel="stylesheet" href="assets/portfolio.css?v=12">
   <script defer src="assets/portfolio.js?v=6"></script>
   <script defer src="assets/knot.js?v=2"></script>
 </head>
@@ -307,22 +307,20 @@
             <p>When I evaluate an agent, I consider response time alongside retrieval quality, correct tool use, operating cost and the need for human review. A faster answer has little value if a person has to reconstruct the evidence.</p>
             <figure class="case-visual case-data latency-figure" aria-labelledby="latency-visual-title">
               <div class="visual-heading"><p class="eyebrow" id="latency-visual-title">Agent response latency</p><span class="visual-meta">Reported bounds · seconds</span></div>
-              <img id="agentcore-strands-banner" src="assets/agentcore-strands.webp?v=2" width="2172" height="724" alt="Amazon Bedrock AgentCore and Strands Agents logos on a purple and teal technology banner." decoding="async" loading="eager" style="width:100%;height:auto;border-radius:6px;margin:0 0 1.2rem" hidden onload="this.hidden=false;this.style.display='block'" onerror="this.hidden=true;this.style.display='none'">
-              <div class="bound-hero"><div><span class="visual-meta">Before redesign</span><strong class="case-number">&gt;30<small>s</small></strong></div><span class="case-arrow" aria-hidden="true">→</span><div><span class="visual-meta">After redesign</span><strong class="case-number case-positive">&lt;5<small>s</small></strong></div></div>
-              <div class="bound-plot" role="img" aria-label="After response times were below five seconds, before response times exceeded thirty seconds. Exact timings are not provided.">
-                <svg viewBox="0 0 360 110" class="case-svg" aria-hidden="true">
-                  <path d="M18 70H342" stroke="var(--line)" stroke-width="1.5" fill="none"/>
-                  <path d="M18 70H63" stroke="var(--teal)" stroke-width="9" stroke-linecap="butt"/>
-                  <path d="M63 45V84M288 45V84" stroke="var(--body)" stroke-dasharray="3 3" stroke-width="1" fill="none"/>
-                  <circle cx="63" cy="70" r="5" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/>
-                  <path d="M288 70H342M332 60L342 70 332 80" stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="288" cy="70" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
-                  <g class="svg-meta"><text x="18" y="99">0</text><text x="63" y="99" text-anchor="middle">5s</text><text x="288" y="99" text-anchor="middle">30s</text><text x="18" y="32" fill="var(--teal)">AFTER</text><text x="288" y="32" fill="var(--accent)">BEFORE</text></g>
+              <img id="agentcore-strands-banner" src="assets/agentcore-strands.webp?v=2" width="2172" height="724" alt="Amazon Bedrock AgentCore and Strands Agents logos on a purple and teal technology banner." decoding="async" loading="eager" class="latency-banner" hidden onload="this.hidden=false;this.style.display='block'" onerror="this.hidden=true;this.style.display='none'">
+              <div class="bound-plot" role="img" aria-label="After redesign: less than five seconds. Before redesign: more than thirty seconds. Open circles mark exclusive thresholds, not exact measurements.">
+                <svg viewBox="0 0 360 66" class="case-svg" aria-hidden="true">
+                  <path d="M18 34H342" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+                  <path d="M18 34H63" stroke="var(--teal)" stroke-width="7" fill="none"/>
+                  <path d="M63 22V46M288 22V46" stroke="var(--body)" stroke-dasharray="2 3" stroke-width="1" fill="none"/>
+                  <circle cx="63" cy="34" r="4.5" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/>
+                  <path d="M288 34H342M335 27L342 34 335 41" stroke="var(--accent)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="288" cy="34" r="4.5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+                  <g class="svg-meta"><text x="18" y="13" fill="var(--teal)">AFTER &lt;5s</text><text x="342" y="13" text-anchor="end" fill="var(--accent)">BEFORE &gt;30s</text><text x="18" y="59">0</text><text x="63" y="59" text-anchor="middle">5s</text><text x="288" y="59" text-anchor="middle">30s</text></g>
                 </svg>
               </div>
-              <div class="case-statline"><p class="case-stat"><strong>&gt;6<small>×</small></strong><span>Before / after time ratio</span></p><p class="case-stat"><strong>&gt;83<small>%</small></strong><span>Reduction in elapsed time</span></p></div>
-              <div class="case-tagline">Evaluate latency alongside evidence quality, tool selection, cost and human review.</div>
-              <figcaption>Open circles indicate exclusive bounds. The improvement figures are conservative lower bounds, not exact measurements.</figcaption>
+              <div class="case-statline"><p class="case-stat"><strong>&gt;6<small>×</small></strong><span>Faster response</span></p><p class="case-stat"><strong>&gt;83<small>%</small></strong><span>Less elapsed time</span></p></div>
+              <figcaption>Open circles mark exclusive thresholds; improvements are conservative lower bounds.</figcaption>
             </figure>
           </details>
           <details id="adoption">
