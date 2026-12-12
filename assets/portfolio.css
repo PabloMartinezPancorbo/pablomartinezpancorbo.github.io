@@ -94,7 +94,6 @@ em { color:var(--teal) }
 .mini { display:grid; gap:5px; width:88%; margin:.15em 0 1em }
 .mini i { display:block; height:5px; border-radius:3px; width:var(--w); background:var(--line) }
 .mini .after { background:var(--teal) }
-.mini .warm { background:var(--accent) }
 .armed .mini i,.armed .bar { width:0 }
 .play .mini i,.play .bar { width:var(--w,100%); transition:width 1.3s cubic-bezier(.2,.7,.2,1) }
 .play .mini .after,.play .short { transition-delay:.25s }
