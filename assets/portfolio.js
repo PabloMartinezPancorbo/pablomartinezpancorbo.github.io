@@ -163,7 +163,7 @@ if (!calm && 'IntersectionObserver' in window) {
     watch.observe(highlights);
   }
   document.querySelectorAll('details').forEach(detail => {
-    const chart = detail.querySelector('.comparison');
+    const chart = detail.querySelector('.comparison, .readiness');
     if (chart) detail.addEventListener('toggle', () => { if (detail.open) play(chart); });
   });
 }
