@@ -114,3 +114,43 @@ document.querySelectorAll('.papers article').forEach(paper => {
   });
   paper.append(copy);
 });
+
+// Count the headline numbers up and grow their bars once they scroll into view.
+// Without JavaScript, or with reduced motion, the final values simply show.
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el, duration) {
+  const target = Number(el.dataset.count);
+  const start = performance.now();
+  const step = now => {
+    const t = Math.min((now - start) / duration, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+    if (t < 1) requestAnimationFrame(step);
+  };
+  el.textContent = '0';
+  requestAnimationFrame(step);
+}
+function play(group) {
+  group.classList.remove('play');
+  group.classList.add('armed');
+  void group.offsetWidth;                            // let the bars sit at zero for a frame
+  requestAnimationFrame(() => {
+    group.classList.add('play');
+    group.classList.remove('armed');
+    group.querySelectorAll('[data-count]').forEach(el => countUp(el, 1300));
+  });
+}
+if (!calm && 'IntersectionObserver' in window) {
+  const highlights = document.querySelector('.highlights');
+  if (highlights) {
+    highlights.classList.add('armed');
+    highlights.querySelectorAll('[data-count]').forEach(el => { el.textContent = '0'; });
+    const watch = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) { watch.disconnect(); play(highlights); }
+    }, {threshold: 0.4});
+    watch.observe(highlights);
+  }
+  document.querySelectorAll('details').forEach(detail => {
+    const chart = detail.querySelector('.comparison');
+    if (chart) detail.addEventListener('toggle', () => { if (detail.open) play(chart); });
+  });
+}
