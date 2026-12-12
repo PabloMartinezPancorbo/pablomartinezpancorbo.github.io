@@ -36,11 +36,12 @@ button,textarea { background:none; font:inherit; border:none; padding:0; color:i
 .wrap { width:min(89.5%,1288px); margin-inline:auto }
 .mast,.brand,nav,.actions,.footlinks,.btn,.textlink,.out,.down,.up { display:flex; align-items:center }
 .mast { justify-content:space-between; padding:1.4rem 0; border-bottom:1px solid var(--line); color:var(--ink) }
-.brand { font-size:clamp(1.16rem,1.62vw,1.48rem); font-weight:700; gap:.66em; letter-spacing:-.036em; line-height:1.15 }
+.brand { font:400 clamp(1.3rem,1.8vw,1.75rem)/1.1 var(--title); gap:.45em; letter-spacing:-.03em; white-space:nowrap }
+.brand .mark { width:1.35em; height:auto; flex:none }
+nav a { white-space:nowrap }
 nav { gap:clamp(20px,2.5vw,42px); font-size:clamp(.97rem,1.24vw,1.07rem) }
 #theme { padding:10px; margin:-8px; border-radius:50% }
 #theme:hover { background:var(--tint) }
-[data-theme=dark] .brand img { filter:brightness(2) saturate(.7) }
 .compact { display:none }
 @media (min-width:981px) and (max-width:1199px) { .recognition-link { display:none } }
 .out,.down,.up { gap:.85em; width:fit-content }
@@ -188,8 +189,7 @@ footer .email { font-size:clamp(1rem,1.5vw,1.5rem); margin-bottom:.9em; color:#9
 @media(max-width:760px) {
   .wrap { width:min(88%,580px) }
   .mast { padding:.72rem 0 }
-  .brand { font-size:clamp(.96rem,4.4vw,1.25rem); gap:.5em }
-  .brand img { width:1.22em; height:auto }
+  .brand { font-size:clamp(1.1rem,5vw,1.4rem); gap:.45em }
   nav { gap:.4em 1.2em; justify-content:space-between }
   nav a:not(.btn) { width:44%; padding:.55em 0 }
   nav .btn { margin-top:.6em }
@@ -225,7 +225,7 @@ footer .email { font-size:clamp(1rem,1.5vw,1.5rem); margin-bottom:.9em; color:#9
 @media(max-width:365px) {
   .actions { font-size:.8rem; gap:1em }
   .actions .btn { padding:.96em 1em }
-  .brand { font-size:.88rem }
+  .brand { font-size:1rem }
   .role { font-size:1.08rem }
 }
 @media(prefers-reduced-motion:reduce) { *:after { transition:none!important } }
