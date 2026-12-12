@@ -214,6 +214,16 @@
             <ol class="process"><li>Extract evidence</li><li>Run rules</li><li>Review actions</li><li>Record decisions</li></ol>
             <h4>Testing the design</h4>
             <p>I define a reference set of examples and measure recall, field accuracy, tool selection and reviewer acceptance separately. This helps us see whether a failure came from missing evidence, an incorrect value or the wrong action. The team uses those results to decide what is ready to release.</p>
+            <figure class="readiness" aria-label="Release check with illustrative values: each measure against its release threshold">
+              <figcaption><b>Release check</b><span>Illustrative values, not client data</span></figcaption>
+              <div class="rd-scale" aria-hidden="true"><span></span><span class="rd-axis"><i style="--v:80">80%</i><i style="--v:90">90%</i><i style="--v:100">100%</i></span><span></span></div>
+              <div class="rd-row" style="--t:95;--v:97.4"><span class="rd-name">Recall<small>evidence found</small></span><span class="rd-track" aria-hidden="true"><i class="rd-gap"></i><i class="rd-thr"></i><i class="rd-dot"></i></span><span class="rd-val"><b>97.4%</b><small>clears 95%</small></span></div>
+              <div class="rd-row" style="--t:98;--v:99.1"><span class="rd-name">Field accuracy<small>values extracted</small></span><span class="rd-track" aria-hidden="true"><i class="rd-gap"></i><i class="rd-thr"></i><i class="rd-dot"></i></span><span class="rd-val"><b>99.1%</b><small>clears 98%</small></span></div>
+              <div class="rd-row short" style="--t:97;--v:94.2"><span class="rd-name">Tool selection<small>right action chosen</small></span><span class="rd-track" aria-hidden="true"><i class="rd-gap"></i><i class="rd-thr"></i><i class="rd-dot"></i></span><span class="rd-val"><b>94.2%</b><small>short of 97%</small></span></div>
+              <div class="rd-row" style="--t:90;--v:92.0"><span class="rd-name">Reviewer acceptance<small>accepted as is</small></span><span class="rd-track" aria-hidden="true"><i class="rd-gap"></i><i class="rd-thr"></i><i class="rd-dot"></i></span><span class="rd-val"><b>92.0%</b><small>clears 90%</small></span></div>
+              <p class="rd-verdict"><b>Not ready yet.</b> Three measures clear their thresholds, but tool selection falls short, so the release waits. A single accuracy score would have hidden that.</p>
+              <div class="legend" aria-hidden="true"><span><i class="rd-key thr"></i>Release threshold</span><span><i class="rd-key"></i>Clears it</span><span><i class="rd-key short"></i>Falls short</span></div>
+            </figure>
           </details>
           <details id="trading">
             <summary><span class="eyebrow">AWS &nbsp;/&nbsp; Capital markets</span>A five-minute trading task in 20 seconds</summary>
