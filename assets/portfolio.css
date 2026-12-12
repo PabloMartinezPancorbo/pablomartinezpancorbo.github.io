@@ -234,7 +234,9 @@ footer .email { font-size:clamp(1rem,1.5vw,1.5rem); margin-bottom:.9em; color:#9
 @media(max-width:1239px) {
   .mast { flex-wrap:wrap; padding:1.15rem 0 }
   .compact { display:flex }
-  .js #menu { width:44px; height:44px; display:grid; place-items:center; margin-right:-8px }
+  /* The name gives way (it may wrap onto two lines on the narrowest phones) so the menu button always stays beside it */
+  .brand { flex:1 1 0; min-width:0 }
+  .js #menu { flex:none; width:44px; height:44px; display:grid; place-items:center; margin:0 -8px 0 .6em }
   #menu span,#menu span:after,#menu span:before { content:""; display:block; width:23px; height:2px; background:var(--ink) }
   #menu span:before { transform:translateY(-7px) }
   #menu span:after { transform:translateY(5px) }
@@ -295,7 +297,7 @@ footer .email { font-size:clamp(1rem,1.5vw,1.5rem); margin-bottom:.9em; color:#9
 @media(max-width:365px) {
   .actions { font-size:.8rem; gap:1em }
   .actions .btn { padding:.96em 1em }
-  .brand { font-size:1rem }
+  .brand { font-size:min(1rem, 4.5vw) }
   .role { font-size:1.08rem }
 }
 @media(prefers-reduced-motion:reduce) { *:after { transition:none!important } }
