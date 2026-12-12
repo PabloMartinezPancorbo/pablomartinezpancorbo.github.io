@@ -89,6 +89,57 @@ function plotWaves() {
 phase.addEventListener('input', plotWaves);
 plotWaves();
 
+// Release check: every measure must clear its own bar. The measures run in the order the agent works,
+// so the advice names the earliest one that falls short.
+const check = document.querySelector('.readiness');
+if (check) {
+  const cells = Array.from(check.querySelectorAll('.rd-cell'));
+  const status = check.querySelector('.rd-status');
+  const verdict = check.querySelector('.rd-verdict');
+  const steps = [
+    ['evidence recall', 'The agent misses evidence it needs. Improve document coverage and retrieval, because no later step can be trusted without the evidence.'],
+    ['field accuracy', 'Values are read incorrectly. Tighten extraction and add validation rules for the fields that fail.'],
+    ['tool selection', 'The agent chooses the wrong action. Narrow its tools, make their descriptions clearer and keep a person approving actions until it improves.']
+  ];
+  const pct = v => v.toFixed(1) + '%';
+  function judge() {
+    const values = cells.map(cell => Number(cell.querySelector('input').value));
+    const bars = cells.map(cell => Number(cell.dataset.t));
+    const passed = values.map((v, i) => v >= bars[i]);
+    cells.forEach((cell, i) => {
+      cell.style.setProperty('--v', values[i]);
+      cell.classList.toggle('short', !passed[i]);
+      cell.querySelector('output').innerHTML = values[i].toFixed(1) + '<small>%</small>';
+      cell.querySelector('.rd-need').textContent = (passed[i] ? '✓' : '✕') + ' needs ' + bars[i] + '%';
+      cell.querySelector('input').setAttribute('aria-valuetext', pct(values[i]) + (passed[i] ? ', meets' : ', below') + ' the ' + bars[i] + '% bar');
+    });
+    const count = passed.filter(Boolean).length;
+    const first = passed.indexOf(false);
+    const average = values.reduce((a, b) => a + b) / values.length;
+    const averageBar = bars.reduce((a, b) => a + b) / bars.length;
+    let state, text;
+    if (first === -1) {
+      state = 'Ready · 4 of 4';
+      text = '<b>Release.</b> Every measure clears its bar. Keep running the same reference examples after launch to catch drift.';
+    } else if (first === 3) {
+      state = 'Release with review · 3 of 4';
+      text = '<b>Release with a person reviewing every case.</b> Evidence, values and actions all clear their bars, but reviewers still edit too many outputs. Study their edits before the agent acts on its own.';
+    } else {
+      state = 'Not ready · ' + count + ' of 4';
+      const later = passed.map((ok, i) => !ok && i > first ? cells[i].querySelector('label').textContent.toLowerCase() : null).filter(Boolean);
+      text = '<b>Fix ' + steps[first][0] + ' first.</b> ' + steps[first][1];
+      if (later.length) text += ' Then recheck ' + (later.length > 1 ? later.slice(0, -1).join(', ') + ' and ' + later.at(-1) : later[0]) + ': later steps often improve once an earlier one is fixed.';
+      if (average >= averageBar) text += '<span class="rd-avg">Averaged together, the measures score ' + pct(average) + ', which would look like a pass.</span>';
+    }
+    status.textContent = state;
+    status.classList.toggle('ok', first === -1 || first === 3);
+    verdict.classList.toggle('ok', first === -1 || first === 3);
+    verdict.innerHTML = text;
+  }
+  check.addEventListener('input', () => { check.classList.remove('play', 'armed'); judge(); });
+  judge();
+}
+
 document.querySelectorAll('.papers article').forEach(paper => {
   const link = paper.querySelector('a');
   const authors = paper.querySelector('p:last-of-type').textContent.split(' · ')[0];

@@ -17,8 +17,8 @@
     document.documentElement.classList.add('js');
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
   </script>
-  <link rel="stylesheet" href="assets/portfolio.css?v=4">
-  <script defer src="assets/portfolio.js?v=3"></script>
+  <link rel="stylesheet" href="assets/portfolio.css?v=5">
+  <script defer src="assets/portfolio.js?v=4"></script>
   <script defer src="assets/knot.js?v=2"></script>
 </head>
 <body>
@@ -214,34 +214,42 @@
             <ol class="process"><li>Extract evidence</li><li>Run rules</li><li>Review actions</li><li>Record decisions</li></ol>
             <h4>Testing the design</h4>
             <p>I define a reference set of examples and measure recall, field accuracy, tool selection and reviewer acceptance separately. This helps us see whether a failure came from missing evidence, an incorrect value or the wrong action. The team uses those results to decide what is ready to release.</p>
-            <figure class="readiness" aria-label="Release check with illustrative values: three of four measures reach their release threshold; tool selection does not">
+            <a href="#release-check" class="textlink down">Try the release check</a>
+          </details>
+          <details id="release-check">
+            <summary><span class="eyebrow">AWS &amp; ServiceNow &nbsp;/&nbsp; Decision framework</span>Is this AI agent ready to release?</summary>
+            <p>I use the same release check with customers at AWS and ServiceNow. Before testing starts, we agree a bar for each measure. An agent goes live only when every measure clears its own bar, so a strong average cannot hide a weak step.</p>
+            <p>When something falls short, the check also says what to fix first. The measures follow the order the agent works in: find the evidence, read the values, choose the action, then pass review. An early failure drags down everything after it, so the earliest one comes first.</p>
+            <figure class="readiness" aria-labelledby="rd-title">
               <div class="rd-head">
-                <p class="eyebrow">Release check</p>
-                <span class="rd-status">Not ready · 3 of 4</span>
+                <p class="eyebrow" id="rd-title">Release check</p>
+                <span class="rd-status" role="status">Not ready · 3 of 4</span>
               </div>
+              <p class="rd-hint">Drag any measure to see how the decision changes.</p>
               <div class="rd-grid">
-                <div class="rd-cell" style="--t:95;--v:97.4">
-                  <div class="rd-top"><span class="rd-name">Recall</span><span class="rd-num">97.4<small>%</small></span></div>
-                  <div class="rd-track" aria-hidden="true"><i class="rd-zone"></i><i class="rd-dot"></i></div>
+                <div class="rd-cell" data-t="95" style="--t:95;--v:97.5">
+                  <div class="rd-top"><label class="rd-name" for="rd-recall">Evidence recall</label><output class="rd-num" for="rd-recall">97.5<small>%</small></output></div>
+                  <div class="rd-track"><i class="rd-zone"></i><i class="rd-dot"></i><input type="range" id="rd-recall" min="80" max="100" step="0.5" value="97.5"></div>
                   <div class="rd-sub"><span>Evidence found</span><span class="rd-need">✓ needs 95%</span></div>
                 </div>
-                <div class="rd-cell" style="--t:98;--v:99.1">
-                  <div class="rd-top"><span class="rd-name">Field accuracy</span><span class="rd-num">99.1<small>%</small></span></div>
-                  <div class="rd-track" aria-hidden="true"><i class="rd-zone"></i><i class="rd-dot"></i></div>
+                <div class="rd-cell" data-t="98" style="--t:98;--v:99.0">
+                  <div class="rd-top"><label class="rd-name" for="rd-fields">Field accuracy</label><output class="rd-num" for="rd-fields">99.0<small>%</small></output></div>
+                  <div class="rd-track"><i class="rd-zone"></i><i class="rd-dot"></i><input type="range" id="rd-fields" min="80" max="100" step="0.5" value="99.0"></div>
                   <div class="rd-sub"><span>Values extracted correctly</span><span class="rd-need">✓ needs 98%</span></div>
                 </div>
-                <div class="rd-cell short" style="--t:97;--v:94.2">
-                  <div class="rd-top"><span class="rd-name">Tool selection</span><span class="rd-num">94.2<small>%</small></span></div>
-                  <div class="rd-track" aria-hidden="true"><i class="rd-zone"></i><i class="rd-dot"></i></div>
+                <div class="rd-cell short" data-t="97" style="--t:97;--v:94.0">
+                  <div class="rd-top"><label class="rd-name" for="rd-tools">Tool selection</label><output class="rd-num" for="rd-tools">94.0<small>%</small></output></div>
+                  <div class="rd-track"><i class="rd-zone"></i><i class="rd-dot"></i><input type="range" id="rd-tools" min="80" max="100" step="0.5" value="94.0"></div>
                   <div class="rd-sub"><span>Right action chosen</span><span class="rd-need">✕ needs 97%</span></div>
                 </div>
-                <div class="rd-cell" style="--t:90;--v:92.0">
-                  <div class="rd-top"><span class="rd-name">Reviewer acceptance</span><span class="rd-num">92.0<small>%</small></span></div>
-                  <div class="rd-track" aria-hidden="true"><i class="rd-zone"></i><i class="rd-dot"></i></div>
+                <div class="rd-cell" data-t="90" style="--t:90;--v:92.0">
+                  <div class="rd-top"><label class="rd-name" for="rd-review">Reviewer acceptance</label><output class="rd-num" for="rd-review">92.0<small>%</small></output></div>
+                  <div class="rd-track"><i class="rd-zone"></i><i class="rd-dot"></i><input type="range" id="rd-review" min="80" max="100" step="0.5" value="92.0"></div>
                   <div class="rd-sub"><span>Accepted without edits</span><span class="rd-need">✓ needs 90%</span></div>
                 </div>
               </div>
-              <figcaption><b>Accuracy alone would have said yes.</b> Tool selection sits below its release zone, so this version waits. Shaded bands show each release zone on a scale from 80% to 100%. Illustrative values, not client data.</figcaption>
+              <div class="rd-verdict" aria-live="polite"><b>Fix tool selection first.</b> The agent chooses the wrong action. Narrow its tools, make their descriptions clearer and keep a person approving actions until it improves.</div>
+              <figcaption>Shaded bands show the release bar for each measure, on a scale from 80% to 100%. Example values.</figcaption>
             </figure>
           </details>
           <details id="trading">
