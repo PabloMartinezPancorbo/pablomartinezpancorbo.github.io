@@ -214,15 +214,34 @@
             <ol class="process"><li>Extract evidence</li><li>Run rules</li><li>Review actions</li><li>Record decisions</li></ol>
             <h4>Testing the design</h4>
             <p>I define a reference set of examples and measure recall, field accuracy, tool selection and reviewer acceptance separately. This helps us see whether a failure came from missing evidence, an incorrect value or the wrong action. The team uses those results to decide what is ready to release.</p>
-            <figure class="readiness" aria-label="Release check with illustrative values: each measure against its release threshold">
-              <figcaption><b>Release check</b><span>Illustrative values, not client data</span></figcaption>
-              <div class="rd-scale" aria-hidden="true"><span></span><span class="rd-axis"><i style="--v:80">80%</i><i style="--v:90">90%</i><i style="--v:100">100%</i></span><span></span></div>
-              <div class="rd-row" style="--t:95;--v:97.4"><span class="rd-name">Recall<small>evidence found</small></span><span class="rd-track" aria-hidden="true"><i class="rd-gap"></i><i class="rd-thr"></i><i class="rd-dot"></i></span><span class="rd-val"><b>97.4%</b><small>clears 95%</small></span></div>
-              <div class="rd-row" style="--t:98;--v:99.1"><span class="rd-name">Field accuracy<small>values extracted</small></span><span class="rd-track" aria-hidden="true"><i class="rd-gap"></i><i class="rd-thr"></i><i class="rd-dot"></i></span><span class="rd-val"><b>99.1%</b><small>clears 98%</small></span></div>
-              <div class="rd-row short" style="--t:97;--v:94.2"><span class="rd-name">Tool selection<small>right action chosen</small></span><span class="rd-track" aria-hidden="true"><i class="rd-gap"></i><i class="rd-thr"></i><i class="rd-dot"></i></span><span class="rd-val"><b>94.2%</b><small>short of 97%</small></span></div>
-              <div class="rd-row" style="--t:90;--v:92.0"><span class="rd-name">Reviewer acceptance<small>accepted as is</small></span><span class="rd-track" aria-hidden="true"><i class="rd-gap"></i><i class="rd-thr"></i><i class="rd-dot"></i></span><span class="rd-val"><b>92.0%</b><small>clears 90%</small></span></div>
-              <p class="rd-verdict"><b>Not ready yet.</b> Three measures clear their thresholds, but tool selection falls short, so the release waits. A single accuracy score would have hidden that.</p>
-              <div class="legend" aria-hidden="true"><span><i class="rd-key thr"></i>Release threshold</span><span><i class="rd-key"></i>Clears it</span><span><i class="rd-key short"></i>Falls short</span></div>
+            <figure class="readiness" aria-label="Release check with illustrative values: three of four measures reach their release threshold; tool selection does not">
+              <div class="rd-head">
+                <p class="eyebrow">Release check</p>
+                <span class="rd-status">Not ready · 3 of 4</span>
+              </div>
+              <div class="rd-grid">
+                <div class="rd-cell" style="--t:95;--v:97.4">
+                  <div class="rd-top"><span class="rd-name">Recall</span><span class="rd-num">97.4<small>%</small></span></div>
+                  <div class="rd-track" aria-hidden="true"><i class="rd-zone"></i><i class="rd-dot"></i></div>
+                  <div class="rd-sub"><span>Evidence found</span><span class="rd-need">✓ needs 95%</span></div>
+                </div>
+                <div class="rd-cell" style="--t:98;--v:99.1">
+                  <div class="rd-top"><span class="rd-name">Field accuracy</span><span class="rd-num">99.1<small>%</small></span></div>
+                  <div class="rd-track" aria-hidden="true"><i class="rd-zone"></i><i class="rd-dot"></i></div>
+                  <div class="rd-sub"><span>Values extracted correctly</span><span class="rd-need">✓ needs 98%</span></div>
+                </div>
+                <div class="rd-cell short" style="--t:97;--v:94.2">
+                  <div class="rd-top"><span class="rd-name">Tool selection</span><span class="rd-num">94.2<small>%</small></span></div>
+                  <div class="rd-track" aria-hidden="true"><i class="rd-zone"></i><i class="rd-dot"></i></div>
+                  <div class="rd-sub"><span>Right action chosen</span><span class="rd-need">✕ needs 97%</span></div>
+                </div>
+                <div class="rd-cell" style="--t:90;--v:92.0">
+                  <div class="rd-top"><span class="rd-name">Reviewer acceptance</span><span class="rd-num">92.0<small>%</small></span></div>
+                  <div class="rd-track" aria-hidden="true"><i class="rd-zone"></i><i class="rd-dot"></i></div>
+                  <div class="rd-sub"><span>Accepted without edits</span><span class="rd-need">✓ needs 90%</span></div>
+                </div>
+              </div>
+              <figcaption><b>Accuracy alone would have said yes.</b> Tool selection sits below its release zone, so this version waits. Shaded bands show each release zone on a scale from 80% to 100%. Illustrative values, not client data.</figcaption>
             </figure>
           </details>
           <details id="trading">
