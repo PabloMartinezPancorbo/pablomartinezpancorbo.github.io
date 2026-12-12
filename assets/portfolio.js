@@ -132,7 +132,7 @@ function countUp(el, duration) {
 function play(group) {
   group.classList.remove('play');
   group.classList.add('armed');
-  void group.offsetWidth;                            // let the bars sit at zero for a frame
+  void group.offsetWidth;                            // let the bars sit at their starting values for a frame
   requestAnimationFrame(() => {
     group.classList.add('play');
     group.classList.remove('armed');
