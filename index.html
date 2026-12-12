@@ -17,11 +17,17 @@
     document.documentElement.classList.add('js');
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
   </script>
-  <link rel="stylesheet" href="assets/portfolio.css?v=3">
-  <script defer src="assets/portfolio.js?v=2"></script>
+  <link rel="stylesheet" href="assets/portfolio.css?v=4">
+  <script defer src="assets/portfolio.js?v=3"></script>
   <script defer src="assets/knot.js?v=2"></script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></symbol>
+    <symbol id="i-scholar" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></symbol>
+    <symbol id="i-email" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 7 9 6.5L21 7"/></g></symbol>
+  </svg>
   <a href="#main" class="skip">Skip to content</a>
   <header class="mast wrap">
     <a class="brand" href="#top"><svg class="mark" viewBox="0 0 40 40" width="36" height="36" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="var(--teal)" d="M20.00 23.11 L20.92 23.09 L21.84 23.03 L22.75 22.93 L23.35 22.84M31.09 19.74 L31.73 19.26 L32.33 18.75 L32.90 18.22 L33.42 17.67 L33.89 17.11 L34.32 16.53 L34.71 15.94 L35.05 15.34 L35.33 14.73 L35.57 14.13 L35.76 13.52 L35.90 12.91 L35.99 12.31 L36.02 11.71 L36.01 11.13 L35.95 10.56 L35.84 10.01 L35.68 9.47 L35.47 8.96 L35.22 8.47 L34.92 8.00 L34.58 7.57 L34.20 7.16 L33.77 6.79 L33.31 6.45 L32.81 6.15 L32.28 5.88 L31.71 5.66 L31.12 5.47 L30.50 5.33 L29.85 5.24 L29.18 5.18 L28.49 5.17 L27.79 5.21 L27.07 5.30 L26.35 5.43 L25.61 5.60 L24.87 5.82 L24.13 6.09 L23.39 6.41 L22.65 6.76 L21.92 7.17 L21.20 7.61 L20.49 8.10 L19.80 8.62 L19.12 9.19 L18.47 9.79 L17.84 10.43 L17.23 11.10 L16.64 11.80 L16.09 12.53 L15.57 13.28 L15.08 14.06 L14.63 14.86 L14.21 15.68 L13.83 16.51 L13.49 17.36 L13.49 17.36M12.30 25.61 L12.40 26.41 L12.54 27.19 L12.72 27.94 L12.93 28.67 L13.18 29.36 L13.47 30.02 L13.79 30.65 L14.14 31.24 L14.52 31.79 L14.92 32.30 L15.36 32.77 L15.81 33.19 L16.29 33.57 L16.78 33.90 L17.30 34.18 L17.82 34.41 L18.36 34.59 L18.90 34.72 L19.45 34.80 L20.00 34.83 L20.55 34.80 L21.10 34.72 L21.64 34.59 L22.18 34.41 L22.70 34.18 L23.22 33.90 L23.71 33.57 L24.19 33.19 L24.64 32.77 L25.08 32.30 L25.48 31.79 L25.86 31.24 L26.21 30.65 L26.53 30.02 L26.82 29.36 L27.07 28.67 L27.25 28.06M26.05 16.23 L25.65 15.40 L25.22 14.59 L24.76 13.80 L24.26 13.03 L23.73 12.28 L23.16 11.56 L23.16 11.56M16.61 6.41 L15.87 6.09 L15.13 5.82 L14.39 5.60 L13.65 5.43 L12.93 5.30 L12.21 5.21 L11.51 5.17 L10.82 5.18 L10.15 5.24 L9.50 5.33 L8.88 5.47 L8.29 5.66 L7.72 5.88 L7.19 6.15 L6.69 6.45 L6.23 6.79 L5.80 7.16 L5.42 7.57 L5.08 8.00 L4.78 8.47 L4.53 8.96 L4.32 9.47 L4.16 10.01 L4.05 10.56 L3.99 11.13 L3.98 11.71 L4.01 12.31 L4.10 12.91 L4.24 13.52 L4.43 14.13 L4.67 14.73 L4.95 15.34 L5.29 15.94 L5.68 16.53 L6.11 17.11 L6.58 17.67 L7.10 18.22 L7.67 18.75 L8.27 19.26 L8.91 19.74 L9.59 20.20 L10.30 20.63 L11.05 21.03 L11.82 21.40 L12.63 21.74 L13.45 22.04 L14.30 22.31 L15.17 22.54 L16.05 22.73 L16.95 22.89 L17.86 23.00 L18.77 23.08 L19.69 23.11 L20.00 23.11"/><path stroke="var(--accent)" d="M27.28 27.94 L27.46 27.19 L27.60 26.41 L27.70 25.61 L27.76 24.80 L27.77 23.96 L27.75 23.12 L27.68 22.26 L27.57 21.40 L27.42 20.53 L27.23 19.66 L26.99 18.79 L26.72 17.93 L26.40 17.08 L26.11 16.37"/></svg>Dr Pablo Martinez Pancorbo</a>
@@ -53,8 +59,12 @@
           <div class="actions">
             <a href="#experience" class="btn down">Explore my work</a>
             <a href="Pablo-Martinez-Pancorbo-CV.pdf" download class="compact down">Download CV</a>
-            <a href="https://www.linkedin.com/in/pablomartinezpancorbo" class="out wide">LinkedIn</a>
-            <a href="https://github.com/PabloMartinezPancorbo" class="out wide">GitHub</a>
+          </div>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/pablomartinezpancorbo" aria-label="LinkedIn" title="LinkedIn"><svg width="20" height="20"><use href="#i-linkedin"/></svg></a>
+            <a href="https://github.com/PabloMartinezPancorbo" aria-label="GitHub" title="GitHub"><svg width="20" height="20"><use href="#i-github"/></svg></a>
+            <a href="https://scholar.google.co.uk/citations?user=CJyscLwAAAAJ" aria-label="Google Scholar" title="Google Scholar"><svg width="20" height="20"><use href="#i-scholar"/></svg></a>
+            <a href="mailto:pablomartinezpancorbo@gmail.com" aria-label="Email" title="Email"><svg width="20" height="20"><use href="#i-email"/></svg></a>
           </div>
         </div>
         <div class="figure" aria-hidden="true">
@@ -64,11 +74,14 @@
 
       <div class="highlights" aria-label="Selected results">
         <a href="#factory"><span class="eyebrow out">Team building &nbsp;/&nbsp; AWS</span>
-          <strong>2 to 10 people</strong>I co-founded an EMEA data and AI team and wrote its expansion plan.</a>
+          <strong aria-label="2 to 10 people"><span data-count="2">2</span> to <span data-count="10">10</span> people</strong>
+          <span class="mini" aria-hidden="true"><i style="--w:20%"></i><i class="after" style="--w:100%"></i></span>I co-founded an EMEA data and AI team and wrote its expansion plan.</a>
         <a href="#trading"><span class="eyebrow out">Automation &nbsp;/&nbsp; AWS</span>
-          <strong>5 min to 20 s</strong>I helped automate a trading task, saving 4 minutes and 40 seconds each time it ran.</a>
+          <strong aria-label="5 min to 20 s"><span data-count="5">5</span> min to <span data-count="20">20</span> s</strong>
+          <span class="mini" aria-hidden="true"><i style="--w:100%"></i><i class="after warm" style="--w:6.67%"></i></span>I helped automate a trading task, saving 4 minutes and 40 seconds each time it ran.</a>
         <a href="#aviation"><span class="eyebrow out">Engineering &nbsp;/&nbsp; Capgemini</span>
-          <strong>6× faster</strong>My team helped aviation engineers identify signs of engine trouble in monitoring data.</a>
+          <strong aria-label="6 times faster"><span data-count="6">6</span>× faster</strong>
+          <span class="mini" aria-hidden="true"><i style="--w:16.67%"></i><i class="after" style="--w:100%"></i></span>My team helped aviation engineers identify signs of engine trouble in monitoring data.</a>
       </div>
     </div>
 
@@ -206,8 +219,8 @@
             <summary><span class="eyebrow">AWS &nbsp;/&nbsp; Capital markets</span>A five-minute trading task in 20 seconds</summary>
             <p>I helped a financial services team bring trading automation into production. We measured how long it took to complete one task within the wider trading workflow.</p>
             <div class="comparison">
-              <div>Before <b>300 seconds</b></div><div class="bar"></div>
-              <div>After <b>20 seconds</b></div><div class="bar short"></div>
+              <div>Before <b><span data-count="300">300</span> seconds</b></div><div class="bar" style="--w:100%"></div>
+              <div>After <b><span data-count="20">20</span> seconds</b></div><div class="bar short" style="--w:6.67%"></div>
             </div>
             <p>Each run took 280 seconds less, a 93.3% reduction in elapsed time for that task. The end-to-end trading process included other steps.</p>
           </details>
@@ -412,9 +425,9 @@
       <a href="mailto:pablomartinezpancorbo@gmail.com" class="email out">pablomartinezpancorbo@gmail.com</a>
       <p>Spanish (native) · English (bilingual) · Japanese (foundational)</p>
       <div class="footlinks">
-        <a class="out" href="https://www.linkedin.com/in/pablomartinezpancorbo">LinkedIn</a>
-        <a class="out" href="https://github.com/PabloMartinezPancorbo">GitHub</a>
-        <a class="out" href="https://scholar.google.co.uk/citations?user=CJyscLwAAAAJ">Google Scholar</a>
+        <a class="out" href="https://www.linkedin.com/in/pablomartinezpancorbo"><svg class="ico" width="17" height="17" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+        <a class="out" href="https://github.com/PabloMartinezPancorbo"><svg class="ico" width="17" height="17" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+        <a class="out" href="https://scholar.google.co.uk/citations?user=CJyscLwAAAAJ"><svg class="ico" width="17" height="17" aria-hidden="true"><use href="#i-scholar"/></svg>Google Scholar</a>
         <a class="down" href="Pablo-Martinez-Pancorbo-CV.pdf" download>Download CV</a>
         <a class="up" href="#top">Back to top</a>
       </div>
