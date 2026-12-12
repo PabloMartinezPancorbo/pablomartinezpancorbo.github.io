@@ -17,7 +17,7 @@
     document.documentElement.classList.add('js');
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
   </script>
-  <link rel="stylesheet" href="assets/portfolio.css?v=9">
+  <link rel="stylesheet" href="assets/portfolio.css?v=10">
   <script defer src="assets/portfolio.js?v=6"></script>
   <script defer src="assets/knot.js?v=2"></script>
 </head>
@@ -212,7 +212,16 @@
             <p>In banking, I start with the decision a person needs to make. I agree with users on what evidence they need, which checks must always run and which actions require approval.</p>
             <h4>Separating extraction from policy</h4>
             <p>A model can extract a field from a document and cite the passage it used. Code then applies mandatory policy checks. Tools operate with limited permissions and sensitive actions wait for a human decision. Each step leaves a record for review.</p>
-            <ol class="process"><li>Extract evidence</li><li>Run rules</li><li>Review actions</li><li>Record decisions</li></ol>
+            <figure class="case-visual workflow" aria-labelledby="workflow-title">
+              <div class="visual-heading"><p class="eyebrow" id="workflow-title">Agent control architecture</p><span class="visual-meta">Evidence → decision</span></div>
+              <ol class="process">
+                <li><span class="step-index">01</span><span class="step-kind">AI · Extraction</span><strong>Extract evidence</strong><span class="step-detail">Identify fields and cite source passages.</span></li>
+                <li><span class="step-index">02</span><span class="step-kind">Code · Policy</span><strong>Run rules</strong><span class="step-detail">Execute mandatory checks deterministically.</span></li>
+                <li><span class="step-index">03</span><span class="step-kind">Human · Approval</span><strong>Review actions</strong><span class="step-detail">Approve sensitive actions before execution.</span></li>
+                <li><span class="step-index">04</span><span class="step-kind">Audit · Record</span><strong>Record decisions</strong><span class="step-detail">Preserve evidence and decisions for review.</span></li>
+              </ol>
+              <figcaption>Traceability across every step · Tools operate with limited permissions.</figcaption>
+            </figure>
             <h4>Testing the design</h4>
             <p>I define a reference set of examples and measure recall, field accuracy, tool selection and reviewer acceptance separately. This helps us see whether a failure came from missing evidence, an incorrect value or the wrong action. The team uses those results to decide what is ready to release.</p>
             <a href="#release-check" class="textlink down">Try the release check</a>
@@ -222,7 +231,7 @@
             <p>This is the decision framework I apply to agentic AI across industries. Before testing starts, we agree which measures matter and a bar for each one. The right measures depend on what the agent does: an assistant that answers customers is judged differently from an agent that changes records.</p>
             <p>Some measures are gates: if one falls short, the agent does not go live. Others are targets we keep tuning after launch. Code scores whatever it can check exactly. An LLM judge scores qualities such as groundedness, completeness and tone, but only once we have checked that it agrees with human reviewers.</p>
             <p>When a gate fails, the check names the earliest one in the agent’s workflow to fix first, because an early failure drags down every step after it.</p>
-            <figure class="readiness" aria-labelledby="rd-title">
+            <figure class="readiness case-visual" aria-labelledby="rd-title">
               <div class="rd-head">
                 <p class="eyebrow" id="rd-title">Release check</p>
                 <span class="rd-status" role="status">Not ready · 3 of 4</span>
@@ -263,10 +272,21 @@
           <details id="trading">
             <summary><span class="eyebrow">AWS &nbsp;/&nbsp; Capital markets</span>A five-minute trading task in 20 seconds</summary>
             <p>I helped a financial services team bring trading automation into production. We measured how long it took to complete one task within the wider trading workflow.</p>
-            <div class="comparison">
-              <div>Before <b>300 seconds</b></div><div class="bar before" style="--w:100%"></div>
-              <div>After <b><span data-from="300" data-count="20">20</span> seconds</b></div><div class="bar short" style="--from:100%;--w:6.67%"></div>
-            </div>
+            <figure class="comparison case-visual benchmark" aria-labelledby="benchmark-title">
+              <div class="visual-heading"><p class="eyebrow" id="benchmark-title">Measured task duration</p><span class="visual-meta">Seconds per run</span></div>
+              <div class="benchmark-result">
+                <div class="benchmark-value"><span class="visual-meta">Before automation</span><strong>300<small>s</small></strong></div>
+                <span class="benchmark-arrow" aria-hidden="true">→</span>
+                <div class="benchmark-value improved"><span class="visual-meta">After automation</span><strong><span data-from="300" data-count="20">20</span><small>s</small></strong></div>
+              </div>
+              <div class="benchmark-chart" role="img" aria-label="Before: 300 seconds. After: 20 seconds. Both bars use a common zero to 300 second scale.">
+                <div class="benchmark-row"><span>Before</span><span class="benchmark-track"><span class="bar before" style="--w:100%"></span></span></div>
+                <div class="benchmark-row"><span>After</span><span class="benchmark-track"><span class="bar short" style="--from:100%;--w:6.6666667%"></span></span></div>
+                <div class="benchmark-axis"><span>0</span><span>150</span><span>300s</span></div>
+              </div>
+              <div class="benchmark-impact"><p><strong>93.3<small>%</small></strong><span>Less elapsed time</span></p><p><strong>280<small>s</small></strong><span>Saved per run</span></p></div>
+              <figcaption>Measured for one task within the wider trading workflow, not the entire process.</figcaption>
+            </figure>
             <p>Each run took 280 seconds less, a 93.3% reduction in elapsed time for that task. The end-to-end trading process included other steps.</p>
           </details>
           <details id="latency">
