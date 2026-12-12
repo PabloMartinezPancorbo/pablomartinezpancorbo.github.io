@@ -169,6 +169,56 @@ footer h2 { color:#fffdf7 }
 footer .email { font-size:clamp(1rem,1.5vw,1.5rem); margin-bottom:.9em; color:#91e0cd; overflow-wrap:anywhere }
 .footlinks { flex-wrap:wrap; gap:1.3em 2em; font-size:.95em; border-top:1px solid #466068; margin-top:3em; padding-top:1.75em }
 .footlinks .up { margin-left:auto }
+/* Release check: one card per measure; the shaded band is where the measure passes. --p is the value's position on the
+   track and --tp the bar's; lower-is-better measures (.lower) pass to the left of the bar.
+   An invisible range input sits over each track, widened by half a thumb each side so the thumb centre lines up with the dot. */
+.readiness { margin:1.6em 0 1.2em; padding:1.6em 1.6em 1.4em; background:var(--paper); border-radius:12px }
+.rd-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1em; margin-bottom:1.1em }
+.rd-head .eyebrow { margin:0; white-space:nowrap }
+.rd-status { display:inline-flex; align-items:center; gap:.55em; padding:.35em .9em; border-radius:2em; font:700 .82rem/1.2 var(--mono); letter-spacing:.04em; color:var(--accent); border:1px solid currentColor; white-space:nowrap }
+.rd-status.ok { color:var(--teal) }
+.rd-status:before { content:""; width:8px; height:8px; border-radius:50%; background:currentColor }
+.rd-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.7em 2.6em }
+.rd-top { display:flex; justify-content:space-between; align-items:baseline; gap:1em }
+.rd-name { color:var(--ink); font-weight:700; letter-spacing:-.01em }
+.rd-num { font:400 2.1rem/1 var(--title); letter-spacing:-.04em; color:var(--ink); font-variant-numeric:tabular-nums }
+.rd-num small { font-size:.55em; margin-left:.06em; color:var(--body) }
+.short .rd-num { color:var(--accent) }
+.rd-track { position:relative; height:10px; margin:.75em 0 .55em; border-radius:5px; background:var(--tint) }
+.rd-zone { position:absolute; top:0; bottom:0; right:0; left:var(--tp); border-radius:0 5px 5px 0; background:color-mix(in srgb, var(--teal) 28%, transparent); border-left:2px solid var(--teal) }
+.rd-dot { position:absolute; top:50%; left:var(--p); width:20px; height:20px; margin:-10px 0 0 -10px; pointer-events:none; border-radius:50%; background:var(--teal); box-shadow:0 0 0 3px var(--paper), 0 1px 4px rgba(0,0,0,.18) }
+.short .rd-dot { background:var(--accent) }
+.rd-sub { display:flex; justify-content:space-between; gap:1em; font-size:.84em; color:var(--body) }
+.rd-need { font:400 .78rem/1.5 var(--mono); letter-spacing:.03em; color:var(--teal); white-space:nowrap }
+.short .rd-need { color:var(--accent); font-weight:700 }
+.rd-track input { display:none; position:absolute; top:50%; left:-10px; width:calc(100% + 20px); height:40px; margin:-20px 0 0; padding:0; opacity:0; -webkit-appearance:none; appearance:none; background:none; cursor:ew-resize }
+.js .rd-track input { display:block }
+.rd-track input::-webkit-slider-thumb { -webkit-appearance:none; width:20px; height:40px }
+.rd-track input::-moz-range-thumb { width:20px; height:40px; border:0 }
+.rd-dot { transition:transform .15s }
+.rd-track:hover .rd-dot,.rd-track:active .rd-dot { transform:scale(1.15) }
+.rd-track:has(input:focus-visible) .rd-dot { outline:2px solid var(--ink); outline-offset:3px }
+.rd-verdict { margin-top:1.5em; padding-top:1.2em; border-top:1px solid var(--line); line-height:1.55; min-height:4.7em }
+.rd-verdict b { color:var(--accent) }
+.rd-verdict.ok b { color:var(--teal) }
+.rd-avg { display:block; margin-top:.4em; font-size:.9em }
+.lower .rd-zone { left:0; right:calc(100% - var(--tp)); border-left:0; border-right:2px solid var(--teal); border-radius:5px 0 0 5px }
+.short.target .rd-dot { background:var(--paper); box-shadow:inset 0 0 0 4px var(--accent), 0 0 0 3px var(--paper), 0 1px 4px rgba(0,0,0,.18) }
+.rd-how { margin:0 0 .3em; font:400 .7rem/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--body) }
+.rd-tabs { display:none; flex-wrap:wrap; gap:.45em; margin-bottom:.9em }
+.js .rd-tabs { display:flex }
+.rd-tabs button { padding:.45em 1em; color:var(--ink); border:1px solid var(--line); border-radius:2em; font-size:.84em; font-weight:700 }
+.rd-tabs button[aria-pressed=true] { background:var(--teal); color:var(--paper); border-color:var(--teal) }
+.rd-tabs button:hover { border-color:var(--teal) }
+.rd-about { margin:0 0 1.4em; font-size:.88em }
+.readiness figcaption { margin-top:1em; font-size:.85em; line-height:1.55 }
+.armed .rd-dot { left:var(--tp); transition:none }
+.play .rd-dot { transition:left 1.3s cubic-bezier(.2,.7,.2,1) .25s }
+@media(max-width:760px) {
+  .readiness { padding:1.3em 1.1em 1.2em }
+  .rd-grid { grid-template-columns:1fr; gap:1.3em }
+  .rd-tabs button { padding:.4em .85em; font-size:.8em }
+}
 @media(max-width:1120px) {
   nav { gap:1.25em }
   .mast .btn { padding:.8em 1.15em; gap:.62em }
@@ -247,7 +297,7 @@ footer .email { font-size:clamp(1rem,1.5vw,1.5rem); margin-bottom:.9em; color:#9
   @page { margin:15mm }
   body { font-size:10pt }
   .wrap { width:100% }
-  nav,.actions,.socials,.mini,.figure,.filters,.js .filters,#menu,.js #menu,#more-projects,.js #more-projects:not([hidden]),.copy,.footlinks,.js .experiment,.textlink,summary:after,.out:after { display:none }
+  nav,.actions,.socials,.mini,.figure,.filters,.js .filters,#menu,.js #menu,#more-projects,.js #more-projects:not([hidden]),.copy,.footlinks,.js .experiment,.js .rd-track input,.js .rd-tabs,.textlink,summary:after,.out:after { display:none }
   .block,.intro,.split,.feature,.collection,.highlights { display:block; padding:10pt 0; margin:0 }
   .aside { position:static; margin-bottom:12pt }
   h1,h1 span,.aside h2,h2,h3 { font-size:18pt; margin:.35em 0 }

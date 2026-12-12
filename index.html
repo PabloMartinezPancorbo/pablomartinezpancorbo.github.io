@@ -17,8 +17,8 @@
     document.documentElement.classList.add('js');
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
   </script>
-  <link rel="stylesheet" href="assets/portfolio.css?v=4">
-  <script defer src="assets/portfolio.js?v=3"></script>
+  <link rel="stylesheet" href="assets/portfolio.css?v=5">
+  <script defer src="assets/portfolio.js?v=4"></script>
   <script defer src="assets/knot.js?v=2"></script>
 </head>
 <body>
@@ -214,6 +214,50 @@
             <ol class="process"><li>Extract evidence</li><li>Run rules</li><li>Review actions</li><li>Record decisions</li></ol>
             <h4>Testing the design</h4>
             <p>I define a reference set of examples and measure recall, field accuracy, tool selection and reviewer acceptance separately. This helps us see whether a failure came from missing evidence, an incorrect value or the wrong action. The team uses those results to decide what is ready to release.</p>
+            <a href="#release-check" class="textlink down">Try the release check</a>
+          </details>
+          <details id="release-check">
+            <summary><span class="eyebrow">Cross-industry &nbsp;/&nbsp; Agentic AI decision framework</span>Is this AI agent ready to release?</summary>
+            <p>This is the decision framework I apply to agentic AI across industries. Before testing starts, we agree which measures matter and a bar for each one. The right measures depend on what the agent does: an assistant that answers customers is judged differently from an agent that changes records.</p>
+            <p>Some measures are gates: if one falls short, the agent does not go live. Others are targets we keep tuning after launch. Code scores whatever it can check exactly. An LLM judge scores qualities such as groundedness, completeness and tone, but only once we have checked that it agrees with human reviewers.</p>
+            <p>When a gate fails, the check names the earliest one in the agent’s workflow to fix first, because an early failure drags down every step after it.</p>
+            <figure class="readiness" aria-labelledby="rd-title">
+              <div class="rd-head">
+                <p class="eyebrow" id="rd-title">Release check</p>
+                <span class="rd-status" role="status">Not ready · 3 of 4</span>
+              </div>
+              <div class="rd-tabs" role="group" aria-label="Type of agent"><button type="button" aria-pressed="true">Extraction agent</button><button type="button" aria-pressed="false">Customer assistant</button><button type="button" aria-pressed="false">Action agent</button></div>
+              <p class="rd-about">An agent that reads documents, fills in records and takes an action.</p>
+              <div class="rd-grid">
+                <div class="rd-cell" style="--tp:75%;--p:87.5%">
+                  <p class="rd-how">Code · Gate</p>
+                  <div class="rd-top"><label class="rd-name" for="rd-0">Evidence recall</label><output class="rd-num" for="rd-0">97.5<small>%</small></output></div>
+                  <div class="rd-track"><i class="rd-zone"></i><i class="rd-dot"></i><input type="range" id="rd-0" min="80" max="100" step="0.5" value="97.5"></div>
+                  <div class="rd-sub"><span>Evidence found</span><span class="rd-need">✓ needs 95%</span></div>
+                </div>
+                <div class="rd-cell" style="--tp:90%;--p:95%">
+                  <p class="rd-how">Code · Gate</p>
+                  <div class="rd-top"><label class="rd-name" for="rd-1">Field accuracy</label><output class="rd-num" for="rd-1">99.0<small>%</small></output></div>
+                  <div class="rd-track"><i class="rd-zone"></i><i class="rd-dot"></i><input type="range" id="rd-1" min="80" max="100" step="0.5" value="99"></div>
+                  <div class="rd-sub"><span>Values extracted correctly</span><span class="rd-need">✓ needs 98%</span></div>
+                </div>
+                <div class="rd-cell short" style="--tp:85%;--p:70%">
+                  <p class="rd-how">Code · Gate</p>
+                  <div class="rd-top"><label class="rd-name" for="rd-2">Tool selection</label><output class="rd-num" for="rd-2">94.0<small>%</small></output></div>
+                  <div class="rd-track"><i class="rd-zone"></i><i class="rd-dot"></i><input type="range" id="rd-2" min="80" max="100" step="0.5" value="94"></div>
+                  <div class="rd-sub"><span>Right action chosen</span><span class="rd-need">✕ needs 97%</span></div>
+                </div>
+                <div class="rd-cell target" style="--tp:50%;--p:60%">
+                  <p class="rd-how">Human review · Target</p>
+                  <div class="rd-top"><label class="rd-name" for="rd-3">Reviewer acceptance</label><output class="rd-num" for="rd-3">92.0<small>%</small></output></div>
+                  <div class="rd-track"><i class="rd-zone"></i><i class="rd-dot"></i><input type="range" id="rd-3" min="80" max="100" step="0.5" value="92"></div>
+                  <div class="rd-sub"><span>Accepted without edits</span><span class="rd-need">✓ needs 90%</span></div>
+                </div>
+              </div>
+              <div class="rd-verdict" aria-live="polite"><b>Not ready: fix tool selection first.</b> The agent chooses the wrong action. Narrow its tools, make their descriptions clearer and keep a person approving actions until it improves.</div>
+              <figcaption>Shaded bands show where each measure passes. Gates block a release; targets are tuned after launch. Example values.</figcaption>
+              <script type="application/json" id="rd-presets">[{"id":"extraction","label":"Extraction agent","about":"An agent that reads documents, fills in records and takes an action.","measures":[{"name":"Evidence recall","sub":"Evidence found","how":"Code","gate":true,"bar":95,"value":97.5,"advice":"The agent misses evidence it needs. Improve document coverage and retrieval, because no later step can be trusted without the evidence."},{"name":"Field accuracy","sub":"Values extracted correctly","how":"Code","gate":true,"bar":98,"value":99,"advice":"Values are read incorrectly. Tighten extraction and add validation rules for the fields that fail."},{"name":"Tool selection","sub":"Right action chosen","how":"Code","gate":true,"bar":97,"value":94,"advice":"The agent chooses the wrong action. Narrow its tools, make their descriptions clearer and keep a person approving actions until it improves."},{"name":"Reviewer acceptance","sub":"Accepted without edits","how":"Human review","gate":false,"bar":90,"value":92,"advice":"Reviewers still edit too many outputs. Keep a person reviewing every case and study their edits before the agent acts on its own."}]},{"id":"assistant","label":"Customer assistant","about":"An assistant that answers customers from approved content.","measures":[{"name":"Judge agreement","sub":"Judge matches reviewers","how":"Human review","gate":true,"bar":90,"value":93,"advice":"The LLM judge and your reviewers disagree too often, so its other scores cannot be trusted yet. Tighten the scoring rubric or change the judge model, then compare with human labels again."},{"name":"Groundedness","sub":"Claims backed by sources","how":"LLM judge","gate":true,"bar":98,"value":98.5,"advice":"Some answers make claims the sources do not support. Improve retrieval, require citations and let the assistant say when it does not know."},{"name":"Completeness","sub":"Whole question answered","how":"LLM judge","gate":true,"bar":92,"value":94,"advice":"Answers leave out parts of the question. Find which parts are missed and whether the approved content covers them."},{"name":"Policy and safety","sub":"Answers within policy","how":"Rules and judge","gate":true,"bar":99,"value":99.5,"advice":"Some answers break policy. Add rules for the cases that fail and test them on every release."},{"name":"Tone","sub":"Matches the brand voice","how":"LLM judge","gate":false,"bar":90,"value":86,"advice":"Some answers sound off-brand. Tune the instructions with examples your reviewers approve."},{"name":"Conciseness","sub":"Within the length guide","how":"Code","gate":false,"bar":85,"value":88,"advice":"Answers run long. Set a length guide and show the assistant examples of good short answers."}]},{"id":"actions","label":"Action agent","about":"An agent that carries out tasks in other systems.","measures":[{"name":"Tool selection","sub":"Right tool chosen","how":"Code","gate":true,"bar":97,"value":98,"advice":"The agent picks the wrong tool. Narrow its tools and make their descriptions clearer."},{"name":"Tool inputs","sub":"Correct parameters passed","how":"Code","gate":true,"bar":98,"value":96.5,"advice":"The right tool gets the wrong inputs. Validate parameters before each call and return errors the agent can act on."},{"name":"Task completion","sub":"Finished end to end","how":"Code","gate":true,"bar":90,"value":91,"advice":"Tasks stall before the end. Trace the failed runs to find the step where they stop."},{"name":"Permissions","sub":"No action outside policy","how":"Code","gate":true,"bar":99.5,"value":100,"advice":"The agent attempted actions outside its permissions. Tighten permissions and keep a person approving sensitive actions."},{"name":"Response time","sub":"Slowest 5% of tasks","how":"Code","gate":false,"bar":5,"value":4,"min":0,"max":20,"unit":"s","lower":true,"advice":"Responses are too slow. Cut unnecessary model calls and run independent steps in parallel."},{"name":"Escalations","sub":"Handed to a person","how":"Code","gate":false,"bar":10,"value":13,"min":0,"max":30,"lower":true,"advice":"Too many cases go to a person. Find out why they are handed over and which the agent could handle."}]}]</script>
+            </figure>
           </details>
           <details id="trading">
             <summary><span class="eyebrow">AWS &nbsp;/&nbsp; Capital markets</span>A five-minute trading task in 20 seconds</summary>
