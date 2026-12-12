@@ -172,6 +172,9 @@ textarea { font-size:1rem; width:100%; border:1px solid var(--line); height:8em 
 dt { margin-top:1.15em }
 dd { font-size:.96em; margin-top:.22em }
 .awards { margin-bottom:2em }
+/* Each certification links to its Credly badge for verification */
+#certifications dd a { color:var(--ink); text-decoration:underline; text-decoration-color:var(--line); text-decoration-thickness:1px; text-underline-offset:.22em }
+#certifications .textlink { margin-top:1.4em }
 .awards dt { color:var(--ink); font-size:1.05em }
 footer { padding:4em 0 2em }
 footer h2 { color:#fffdf7 }
