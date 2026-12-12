@@ -94,8 +94,8 @@ em { color:var(--teal) }
 .mini { display:grid; gap:5px; width:88%; margin:.15em 0 1em }
 .mini i { display:block; height:5px; border-radius:3px; width:var(--w); background:var(--line) }
 .mini .after { background:var(--teal) }
-.mini .warm { background:var(--accent) }
-.armed .mini i,.armed .bar { width:0 }
+/* Before playing, every bar sits at its starting value (--from, else its own value): the grey baseline stays put and the green result grows or shrinks from it */
+.armed .mini i,.armed .bar { width:var(--from,var(--w,100%)) }
 .play .mini i,.play .bar { width:var(--w,100%); transition:width 1.3s cubic-bezier(.2,.7,.2,1) }
 .play .mini .after,.play .short { transition-delay:.25s }
 .socials { display:flex; gap:.7em; margin-top:1.6em }
@@ -137,7 +137,8 @@ li::marker { color:var(--teal) }
 .comparison { padding:1.5em; background:var(--paper); margin:1.2em 0; border-radius:8px }
 .comparison div:not(.bar),.experiment label { display:flex; justify-content:space-between }
 .bar { background:var(--teal); height:12px; margin:.25em 0 1.1em; width:var(--w,100%) }
-.short { margin-bottom:0; background:var(--accent) }
+.bar.before { background:var(--line) }
+.short { margin-bottom:0 }
 .feature,footer { background:#0b2931; color:#d2e2e0 }
 .feature { display:grid; grid-template-columns:1.16fr 1fr; gap:7%; align-items:center; padding:clamp(1.6rem,4.6vw,4rem); border-radius:16px }
 .feature h3 { color:#fffdf7; margin:.42em 0; font-size:clamp(2.4rem,3.3vw,3.25rem) }
