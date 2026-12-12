@@ -89,57 +89,6 @@ function plotWaves() {
 phase.addEventListener('input', plotWaves);
 plotWaves();
 
-// Release check: every measure must clear its own bar. The measures run in the order the agent works,
-// so the advice names the earliest one that falls short.
-const check = document.querySelector('.readiness');
-if (check) {
-  const cells = Array.from(check.querySelectorAll('.rd-cell'));
-  const status = check.querySelector('.rd-status');
-  const verdict = check.querySelector('.rd-verdict');
-  const steps = [
-    ['evidence recall', 'The agent misses evidence it needs. Improve document coverage and retrieval, because no later step can be trusted without the evidence.'],
-    ['field accuracy', 'Values are read incorrectly. Tighten extraction and add validation rules for the fields that fail.'],
-    ['tool selection', 'The agent chooses the wrong action. Narrow its tools, make their descriptions clearer and keep a person approving actions until it improves.']
-  ];
-  const pct = v => v.toFixed(1) + '%';
-  function judge() {
-    const values = cells.map(cell => Number(cell.querySelector('input').value));
-    const bars = cells.map(cell => Number(cell.dataset.t));
-    const passed = values.map((v, i) => v >= bars[i]);
-    cells.forEach((cell, i) => {
-      cell.style.setProperty('--v', values[i]);
-      cell.classList.toggle('short', !passed[i]);
-      cell.querySelector('output').innerHTML = values[i].toFixed(1) + '<small>%</small>';
-      cell.querySelector('.rd-need').textContent = (passed[i] ? '✓' : '✕') + ' needs ' + bars[i] + '%';
-      cell.querySelector('input').setAttribute('aria-valuetext', pct(values[i]) + (passed[i] ? ', meets' : ', below') + ' the ' + bars[i] + '% bar');
-    });
-    const count = passed.filter(Boolean).length;
-    const first = passed.indexOf(false);
-    const average = values.reduce((a, b) => a + b) / values.length;
-    const averageBar = bars.reduce((a, b) => a + b) / bars.length;
-    let state, text;
-    if (first === -1) {
-      state = 'Ready · 4 of 4';
-      text = '<b>Release.</b> Every measure clears its bar. Keep running the same reference examples after launch to catch drift.';
-    } else if (first === 3) {
-      state = 'Release with review · 3 of 4';
-      text = '<b>Release with a person reviewing every case.</b> Evidence, values and actions all clear their bars, but reviewers still edit too many outputs. Study their edits before the agent acts on its own.';
-    } else {
-      state = 'Not ready · ' + count + ' of 4';
-      const later = passed.map((ok, i) => !ok && i > first ? cells[i].querySelector('label').textContent.toLowerCase() : null).filter(Boolean);
-      text = '<b>Fix ' + steps[first][0] + ' first.</b> ' + steps[first][1];
-      if (later.length) text += ' Then recheck ' + (later.length > 1 ? later.slice(0, -1).join(', ') + ' and ' + later.at(-1) : later[0]) + ': later steps often improve once an earlier one is fixed.';
-      if (average >= averageBar) text += '<span class="rd-avg">Averaged together, the measures score ' + pct(average) + ', which would look like a pass.</span>';
-    }
-    status.textContent = state;
-    status.classList.toggle('ok', first === -1 || first === 3);
-    verdict.classList.toggle('ok', first === -1 || first === 3);
-    verdict.innerHTML = text;
-  }
-  check.addEventListener('input', () => { check.classList.remove('play', 'armed'); judge(); });
-  judge();
-}
-
 document.querySelectorAll('.papers article').forEach(paper => {
   const link = paper.querySelector('a');
   const authors = paper.querySelector('p:last-of-type').textContent.split(' · ')[0];
@@ -217,4 +166,76 @@ if (!calm && 'IntersectionObserver' in window) {
     const chart = detail.querySelector('.comparison, .readiness');
     if (chart) detail.addEventListener('toggle', () => { if (detail.open) play(chart); });
   });
+}
+
+// Release check: which measures matter depends on what the agent does. Gates block a release; targets are
+// tuned after launch. Measures run in the order the agent works, so the advice names the earliest failing gate.
+const check = document.querySelector('.readiness');
+if (check) {
+  const presets = JSON.parse(document.getElementById('rd-presets').textContent);
+  const grid = check.querySelector('.rd-grid');
+  const status = check.querySelector('.rd-status');
+  const verdict = check.querySelector('.rd-verdict');
+  const about = check.querySelector('.rd-about');
+  const tabs = check.querySelectorAll('.rd-tabs button');
+  let measures = [];
+  const unit = m => m.unit === 's' ? ' s' : '%';
+  const passes = (m, v) => m.lower ? v <= m.bar : v >= m.bar;
+  const place = (m, v) => (v - (m.min ?? 80)) / ((m.max ?? 100) - (m.min ?? 80)) * 100 + '%';
+  const list = names => names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0];
+  const named = ids => ids.map(i => measures[i].name.toLowerCase());
+  function judge() {
+    const cells = Array.from(grid.children);
+    const values = cells.map(cell => Number(cell.querySelector('input').value));
+    const ok = values.map((v, i) => passes(measures[i], v));
+    cells.forEach((cell, i) => {
+      const m = measures[i], v = values[i];
+      cell.style.setProperty('--p', place(m, v));
+      cell.classList.toggle('short', !ok[i]);
+      cell.querySelector('output').innerHTML = v.toFixed(1) + '<small>' + unit(m).trim() + '</small>';
+      cell.querySelector('.rd-need').textContent = (ok[i] ? '✓ ' : '✕ ') + (m.lower ? 'max ' : 'needs ') + m.bar + unit(m);
+      cell.querySelector('input').setAttribute('aria-valuetext',
+        v.toFixed(1) + unit(m) + (ok[i] ? ', meets' : ', misses') + ' the ' + (m.gate ? 'gate' : 'target') + ' of ' + m.bar + unit(m));
+    });
+    const gates = measures.flatMap((m, i) => m.gate && !ok[i] ? [i] : []);
+    const targets = measures.flatMap((m, i) => !m.gate && !ok[i] ? [i] : []);
+    const met = ok.filter(Boolean).length + ' of ' + measures.length;
+    let text;
+    if (gates.length) {
+      status.textContent = 'Not ready · ' + met;
+      text = '<b>Not ready: fix ' + named(gates)[0] + ' first.</b> ' + measures[gates[0]].advice;
+      if (gates.length > 1) text += ' Then recheck ' + list(named(gates.slice(1))) + ': later steps often improve once an earlier one is fixed.';
+      const pct = measures.flatMap((m, i) => m.unit || m.lower ? [] : [i]);
+      const mean = xs => xs.reduce((a, b) => a + b) / xs.length;
+      const average = mean(pct.map(i => values[i]));
+      if (average >= mean(pct.map(i => measures[i].bar)))
+        text += '<span class="rd-avg">Averaged together, these scores come to ' + average.toFixed(1) + '%, which would look like a pass.</span>';
+    } else if (targets.length) {
+      status.textContent = 'Release and tune · ' + met;
+      text = '<b>Release, and keep tuning ' + list(named(targets)) + '.</b> Every gate is met. ' + measures[targets[0]].advice;
+    } else {
+      status.textContent = 'Ready · ' + met;
+      text = '<b>Release.</b> Every measure clears its bar. Keep running the same tests after launch to catch drift.';
+    }
+    status.classList.toggle('ok', !gates.length);
+    verdict.classList.toggle('ok', !gates.length);
+    verdict.innerHTML = text;
+  }
+  function render(preset) {
+    measures = preset.measures;
+    about.textContent = preset.about + ' Drag any measure to see how the decision changes.';
+    grid.innerHTML = measures.map((m, i) => `<div class="rd-cell${m.lower ? ' lower' : ''}${m.gate ? '' : ' target'}" style="--tp:${place(m, m.bar)}">
+      <p class="rd-how">${m.how} · ${m.gate ? 'Gate' : 'Target'}</p>
+      <div class="rd-top"><label class="rd-name" for="rd-${i}">${m.name}</label><output class="rd-num" for="rd-${i}"></output></div>
+      <div class="rd-track"><i class="rd-zone"></i><i class="rd-dot"></i><input type="range" id="rd-${i}" min="${m.min ?? 80}" max="${m.max ?? 100}" step="${m.step ?? 0.5}" value="${m.value}"></div>
+      <div class="rd-sub"><span>${m.sub}</span><span class="rd-need"></span></div></div>`).join('');
+    judge();
+  }
+  tabs.forEach((tab, k) => tab.addEventListener('click', () => {
+    tabs.forEach(other => other.setAttribute('aria-pressed', String(other === tab)));
+    render(presets[k]);
+    if (!calm) play(check);
+  }));
+  check.addEventListener('input', () => { check.classList.remove('play', 'armed'); judge(); });
+  render(presets[0]);
 }
