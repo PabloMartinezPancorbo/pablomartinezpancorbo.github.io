@@ -64,7 +64,7 @@ const count = document.getElementById('result-count');
 function showProjects(category, all) {
   filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.show === category)));
   const matching = projects.filter(project => category === 'all' || project.dataset.category.split(' ').includes(category));
-  const visible = all ? matching : matching.slice(0, 3);
+  const visible = all ? matching : matching.slice(0, 4);
   projects.forEach(project => { project.hidden = !visible.includes(project); });
   count.textContent = visible.length + ' of ' + matching.length + ' projects shown';
   expand.hidden = category !== 'all';
@@ -77,7 +77,7 @@ filters.forEach(filter => filter.addEventListener('click', () => {
 expand.addEventListener('click', () => {
   const opening = expand.getAttribute('aria-expanded') !== 'true';
   showProjects('all', opening);
-  if (opening) projects[3].focus({preventScroll: true});
+  if (opening) projects[4].focus({preventScroll: true});
   else document.querySelector('.filters').scrollIntoView({block: 'start'});
 });
 showProjects('all', false);
