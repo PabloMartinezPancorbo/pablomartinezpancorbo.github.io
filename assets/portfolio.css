@@ -159,6 +159,12 @@ li::marker { color:var(--teal) }
 .collection h3 { font-size:clamp(1.6rem,2.1vw,2.05rem); margin-top:.6em; letter-spacing:-.035em }
 #more-projects { margin-top:0 }
 .papers h3 { margin-bottom:1.2em }
+/* A representative figure beside each paper: left column on wide screens, above the text on phones */
+.papers .with-fig { display:grid; grid-template-columns:minmax(0,40%) minmax(0,1fr); column-gap:1.7em; align-items:start }
+.with-fig > :not(.paper-fig) { grid-column:2; justify-self:start }
+.paper-fig { grid-column:1; grid-row:1 / span 5; margin:0 }
+.paper-fig img { display:block; width:100%; height:auto; background:#fff; border:1px solid var(--line); border-radius:8px }
+.paper-fig figcaption { margin-top:.5em; font:400 .68rem/1.45 var(--mono); letter-spacing:.03em; color:var(--body) }
 .papers h4 { margin:.63em 0; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:.2em }
 .papers h4:hover { color:var(--teal) }
 .copy { font-size:.88em; color:var(--teal); font-weight:700; margin-top:.75em }
@@ -260,6 +266,9 @@ footer .email { font-size:clamp(1rem,1.5vw,1.5rem); margin-bottom:.9em; color:#9
 }
 @media(max-width:760px) {
   .wrap { width:min(88%,580px) }
+  .papers .with-fig { grid-template-columns:1fr }
+  .with-fig > :not(.paper-fig),.paper-fig { grid-column:1; grid-row:auto }
+  .paper-fig { margin-bottom:1.1em }
   .mast { padding:.72rem 0 }
   .brand { font-size:clamp(1.1rem,5vw,1.4rem); gap:.45em }
   nav { gap:.4em 1.2em; justify-content:space-between }
