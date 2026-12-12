@@ -17,7 +17,7 @@
     document.documentElement.classList.add('js');
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
   </script>
-  <link rel="stylesheet" href="assets/portfolio.css?v=6">
+  <link rel="stylesheet" href="assets/portfolio.css?v=7">
   <script defer src="assets/portfolio.js?v=5"></script>
   <script defer src="assets/knot.js?v=2"></script>
 </head>
@@ -382,17 +382,20 @@
       </div>
       <div class="papers">
         <h3>Selected publications</h3>
-        <article>
+        <article class="with-fig">
+          <figure class="paper-fig"><img src="assets/papers/wearable-sers.webp" width="946" height="590" loading="lazy" alt="Illustration of the wearable sensor: a gold nanomesh on the wrist, read with a laser and a portable spectrometer, with close-ups of the gold nanofibres"><figcaption>Figure 1a · © 2022 The Authors, Wiley-VCH</figcaption></figure>
           <p class="eyebrow">Advanced Optical Materials · 2022</p>
           <h4><a href="https://doi.org/10.1002/adom.202200054">Highly Scalable, Wearable Surface-Enhanced Raman Spectroscopy</a></h4>
           <p>Liu L, Martinez Pancorbo P, Xiao T-H, et al. · Joint first author</p>
         </article>
-        <article>
+        <article class="with-fig">
+          <figure class="paper-fig"><img src="assets/papers/nanoparticles-cells.webp" width="676" height="339" loading="lazy" alt="Microscope images of breast cancer cells, with clusters of nanoparticles glowing yellow and red inside them"><figcaption>Figure 7e–f · © 2019 The Authors, Wiley-VCH, CC BY</figcaption></figure>
           <p class="eyebrow">Advanced Functional Materials · 2019</p>
           <h4><a href="https://doi.org/10.1002/adfm.201903549">Novel Au–SiO₂–WO₃ Core–Shell Composite Nanoparticles for Surface-Enhanced Raman Spectroscopy with Potential Application in Cancer Cell Imaging</a></h4>
           <p>Martinez Pancorbo P, Thummavichai K, Clark L, et al.</p>
         </article>
-        <article>
+        <article class="with-fig">
+          <figure class="paper-fig"><img src="assets/papers/ternary-fluctuations.webp" width="761" height="345" loading="lazy" alt="A pattern of concentration fluctuations beside a stability diagram for a ternary mixture"><figcaption>Graphical abstract · © The Authors 2017, CC BY 4.0</figcaption></figure>
           <p class="eyebrow">The European Physical Journal E · 2017</p>
           <h4><a href="https://doi.org/10.1140/epje/i2017-11513-9">Gravity effects on Soret-induced non-equilibrium fluctuations in ternary mixtures</a></h4>
           <p>Martínez Pancorbo P, Ortiz de Zárate JM, Bataller H, Croccolo F.</p>
