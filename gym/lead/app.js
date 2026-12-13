@@ -519,7 +519,7 @@
     ArrowDown: 'down', s: 'down', S: 'down', ' ': 'jump', z: 'jump', Z: 'jump', j: 'jump', J: 'jump',
     x: 'fire', X: 'fire', k: 'fire', K: 'fire', c: 'bomb', C: 'bomb', l: 'bomb', L: 'bomb', v: 'super', V: 'super', b: 'super', B: 'super'};
   addEventListener('keydown', e => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || mode === 'agent') return;
     if (e.key === 'Enter') { if (e.target.closest && e.target.closest('button')) return; e.preventDefault(); if (state !== 'playing') start(); return; }
     if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { if (state === 'playing') pause(); else if (state === 'paused') start(); return; }
     if (state !== 'playing' && /^[1-5]$/.test(e.key)) { stageIndex = Number(e.key) - 1; renderStages(); previewStage(); return; }
@@ -538,7 +538,7 @@
     for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, off);
     b.addEventListener('contextmenu', e => e.preventDefault());
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play') pause(); });
 
   // ---- Field guide: each machine drawn from the game's own sprites --------------------------------------
   document.querySelectorAll('[data-sprite]').forEach(c => {
@@ -546,6 +546,166 @@
     c.width = im.width * scale; c.height = im.height * scale;
     const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(im, 0, 0, c.width, c.height);
   });
+
+
+  // ---- Watching the agent ---------------------------------------------------------------------------
+  const arena = $('arena');
+  let mode = 'play', kind = 'trained', speed = 15, agentStage = 0, agentEnv = null, network = null, live = null, playSaved = null;
+  const F = Lead.FEATURES, ACTIONS = Lead.ACTIONS, fmt = n => Math.round(n).toLocaleString('en-GB');
+  const attempts = {};
+  const key = () => kind + agentStage;
+  const LIVE_OPTIONS = {hidden: [128, 64], gamma: 0.97, lr: 3e-4, epsSteps: 150000, epsEnd: 0.02, capacity: 50000, syncEvery: 2000, compact: true};
+  const panel = new Viz.Panel($('inside'), {brain: 'net', memory: true});
+  const argmax = q => { let b = 0; for (let i = 1; i < q.length; i++) if (q[i] > q[b]) b = i; return b; };
+  const courses = {}, course = i => courses[i] ?? (courses[i] = new Lead.Game(1, i).arena - 3);
+  const notes = {
+    trained: 'A neural network trained offline on stage 1 with the code on this page, then loaded here. It plays without exploring: every move is its best guess. Try it on the other stages to see how much of what it learned carries over.',
+    live: 'A fresh network learning in your browser from random button presses, on the stage you pick. On Very fast it starts to get past the first robots after a few hundred attempts.',
+  };
+  function viewGrid(f) {
+    const N = Lead.VIEW_W * Lead.VIEW_H, grid = [];
+    for (let k = 0; k < N; k++) grid.push(f[4 * N + k] ? 2 : f[2 * N + k] ? 4 : f[N + k] >= .5 ? 3 : f[3 * N + k] ? 4 : f[k] ? 1 : 0);
+    return grid;
+  }
+  function refreshAgent() {
+    const list = attempts[key()] || (attempts[key()] = []), C = course(agentStage);
+    $('a-tries').textContent = fmt(list.length);
+    $('a-far').textContent = list.length ? `${fmt(Math.max(...list.map(a => a.d)))} tiles` : '–';
+    $('a-clear').textContent = list.filter(a => a.cleared).length;
+    $('agent-note').textContent = notes[kind];
+    $('reset').hidden = kind !== 'live';
+    if (kind === 'trained') panel.setStatus({live: false, text: 'Pre-trained offline · stage 1', train: network ? `${fmt(network.moves)} moves · ${fmt(network.episodes)} attempts offline` : 'loading…', curve: network ? network.curve.map(p => p.avg) : []});
+    else panel.setStatus({live: true, text: 'Learning live', train: `${fmt(live ? live.steps : 0)} moves · ${fmt(list.length)} attempts`, curve: smoothed(list.map(a => a.d))});
+    panel.setBrainLabel(`${fmt(F)} → 128 → 64 → 9${kind === 'live' ? ' · fresh weights' : ''}`);
+    drawChart();
+  }
+  function smoothed(v, k = 20) { return v.map((_, i) => { const w = v.slice(Math.max(0, i - k + 1), i + 1); return w.reduce((a, b) => a + b, 0) / w.length; }); }
+  function newAttempt() {
+    agentEnv = new Lead.LeadEnv({stage: agentStage}); game = agentEnv.game;
+    if (theme !== themeFor(agentStage)) { theme = themeFor(agentStage); resetWeather(); }
+    stageIndex = agentStage; lastCam = 0;
+  }
+  function decide(render) {
+    const net = kind === 'live' ? live && live.net : network && network.net;
+    if (!net) return;
+    const s = agentEnv.features(new Float32Array(F));
+    const greedy = argmax(net.forward(s));
+    const a = kind === 'live' ? live.choose(s) : greedy;
+    if (render) {
+      const p = agentEnv.game.player;
+      panel.setSees([{grid: viewGrid(s), size: Lead.VIEW_W, label: 'The whole screen'},
+        {label: 'Weapon', value: p.gun === 'pistol' ? 'pistol' : p.gun}, {label: 'On the ground', on: p.onGround}]);
+      panel.setNet(net, s, a, ACTIONS.map(x => x.toLowerCase()));
+      panel.seesText = 'the whole screen'; panel.brainText = 'neural network';
+    }
+    const o = agentEnv.step(ACTIONS[a]);
+    frame += 4; updateWeather(game.camera);
+    if (kind === 'live') {
+      live.remember(s, a, o.reward, agentEnv.features(new Float32Array(F)), o.done);
+      if (live.steps % 400 === 0) panel.netChanged();
+      panel.setMemory({size: live.size, capacity: live.capacity, sinceSync: live.steps % live.syncEvery, syncEvery: live.syncEvery, learning: live.size >= live.warmup});
+    }
+    if (render) {
+      panel.gameText = `${Math.round(agentEnv.distance)} tiles`;
+      panel.step({move: ACTIONS[a], reward: o.reward, exploration: kind === 'live' ? live.exploration : 0, explored: a !== greedy});
+    }
+    if (o.done) {
+      (attempts[key()] = attempts[key()] || []).push({d: Math.round(agentEnv.distance), cleared: o.result === 'cleared'});
+      newAttempt(); refreshAgent();
+    }
+  }
+  const chart = $('chart'), cc = chart.getContext('2d');
+  function fitC(c) {
+    const dpr = Math.min(devicePixelRatio || 1, 2), box = c.getBoundingClientRect();
+    const w = Math.round(box.width * dpr), h = Math.round(box.height * dpr);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    return dpr;
+  }
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue('--' + name).trim();
+  function goalLine(c, dpr, w, y, label) {
+    c.strokeStyle = css('teal'); c.setLineDash([5 * dpr, 4 * dpr]); c.lineWidth = 1.5 * dpr;
+    c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); c.setLineDash([]);
+    c.font = `${11 * dpr}px Code, monospace`; c.fillStyle = css('teal'); c.fillText(label, 0, 11 * dpr);
+  }
+  function drawChart() {
+    if (mode !== 'agent') return;
+    const dpr = fitC(chart), w = chart.width, h = chart.height, top = 18 * dpr, pad = 6 * dpr, C = course(agentStage);
+    cc.clearRect(0, 0, w, h);
+    const list = (attempts[key()] || []).slice(-300);
+    const y = v => h - pad - (Math.min(v, C + 4) / (C + 4)) * (h - pad - top);
+    goalLine(cc, dpr, w, y(C), `BOSS ARENA · ${C} TILES`);
+    if (!list.length) { cc.fillText('NO ATTEMPTS YET', 0, h / 2); return; }
+    list.forEach((a, i) => {
+      cc.fillStyle = a.cleared ? css('teal') : css('accent');
+      const x = list.length < 2 ? w / 2 : (i / (list.length - 1)) * (w - 4 * dpr) + 2 * dpr;
+      cc.fillRect(x - 2 * dpr, y(a.d) - 2 * dpr, 4 * dpr, 4 * dpr);
+    });
+  }
+  let experiment = null;
+  const ex = $('exp-chart'), ec = ex.getContext('2d');
+  function drawExperiment() {
+    if (mode !== 'agent' || !experiment) return;
+    const dpr = fitC(ex), w = ex.width, h = ex.height, top = 18 * dpr, pad = 18 * dpr, C = experiment.course;
+    ec.clearRect(0, 0, w, h);
+    const curve = experiment.curve; if (!curve.length) return;
+    const maxM = curve[curve.length - 1].moves;
+    const y = v => h - pad - (Math.min(v, C + 4) / (C + 4)) * (h - pad - top);
+    goalLine(ec, dpr, w, y(C), `BOSS ARENA · ${C} TILES`);
+    ec.strokeStyle = css('ink'); ec.lineWidth = 2 * dpr; ec.beginPath();
+    curve.forEach((p, i) => ec[i ? 'lineTo' : 'moveTo']((p.moves / maxM) * w, y(p.avg)));
+    ec.stroke();
+    ec.textAlign = 'right'; ec.fillText(`${fmt(maxM)} MOVES`, w, h - 3 * dpr); ec.textAlign = 'left';
+  }
+  function showExperiment(e) {
+    experiment = e;
+    $('exp-course').textContent = `${e.course} tiles`;
+    const bar = (p, v, max, text) => `<span>${p.name}</span><div class="bar2${p.net ? ' net' : ''}"><i style="width:${Math.min(100, v / max * 100)}%"></i></div><b>${text}</b>`;
+    $('exp-bars').innerHTML = e.players.map(p => bar(p, p.stage1, e.course, p.cleared ? 'cleared!' : `${Math.round(p.stage1)}`)).join('');
+    $('exp-bars2').innerHTML = e.players.map(p => bar(p, p.others, e.course, `${Math.round(p.others)}`)).join('');
+    const a = e.attention, box = $('att'), sorted = [...a.values].sort((x, y) => x - y), mx = sorted[Math.floor(sorted.length * .97)], mn = sorted[0];
+    box.style.gridTemplateColumns = `repeat(${a.w}, 1fr)`;
+    box.innerHTML = a.values.map((v, k) => `<i style="opacity:${(0.04 + 0.96 * Math.min(1, (v - mn) / (mx - mn)) ** 1.3).toFixed(3)}"${k === a.me ? ' class="me"' : ''}></i>`).join('');
+    $('exp-note').textContent = e.note;
+    drawExperiment();
+  }
+  Promise.all(['network.json?v=1', 'experiment.json?v=1'].map(f => fetch(f).then(r => r.json()))).then(([n, e]) => {
+    network = {...n, net: NN.MLP.fromJSON(n.net)};
+    panel.netChanged(); refreshAgent(); showExperiment(e);
+  }).catch(error => console.warn('Could not load the agent', error));
+
+  function setMode(next) {
+    if (next === mode) return;
+    mode = next; arena.dataset.mode = next;
+    $('tab-play').setAttribute('aria-selected', next === 'play');
+    $('tab-agent').setAttribute('aria-selected', next === 'agent');
+    if (next === 'agent') {
+      if (state === 'playing') pause();
+      playSaved = {game, stageIndex, theme}; overlay.hidden = true;
+      newAttempt(); refreshAgent(); drawExperiment();
+    } else {
+      ({game, stageIndex, theme} = playSaved); resetWeather();
+      overlay.hidden = false;
+    }
+  }
+  $('tab-play').addEventListener('click', () => setMode('play'));
+  $('tab-agent').addEventListener('click', () => setMode('agent'));
+  document.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => {
+    kind = b.dataset.kind;
+    document.querySelectorAll('[data-kind]').forEach(o => o.setAttribute('aria-pressed', o === b));
+    if (kind === 'live' && !live) live = new NN.DQNAgent(F, ACTIONS, LIVE_OPTIONS);
+    panel.netChanged(); newAttempt(); refreshAgent();
+  }));
+  document.querySelectorAll('[data-astage]').forEach(b => b.addEventListener('click', () => {
+    agentStage = Number(b.dataset.astage);
+    document.querySelectorAll('[data-astage]').forEach(o => o.setAttribute('aria-pressed', o === b));
+    newAttempt(); refreshAgent();
+  }));
+  $('reset').addEventListener('click', () => { live = new NN.DQNAgent(F, ACTIONS, LIVE_OPTIONS); for (const k in attempts) if (k.startsWith('live')) delete attempts[k]; panel.netChanged(); newAttempt(); refreshAgent(); });
+  document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
+    speed = Number(b.dataset.speed);
+    document.querySelectorAll('[data-speed]').forEach(o => o.setAttribute('aria-pressed', o === b));
+  }));
+  new ResizeObserver(() => { drawChart(); drawExperiment(); }).observe(chart);
 
   // ---- Loop: fixed 60 updates a second -------------------------------------------------------------------
   renderStages(); resetWeather();
@@ -555,7 +715,12 @@
     requestAnimationFrame(loop);
     const dt = last ? Math.min((now - last) / 1000, .1) : 0;
     last = now;
-    if (state === 'playing') {
+    if (mode === 'agent') {
+      acc += dt * speed;
+      const t0 = performance.now();
+      while (acc >= 1 && performance.now() - t0 < 12) { acc -= 1; decide(acc < 1); }
+      if (acc > speed) acc = 0;
+    } else if (state === 'playing') {
       acc += dt;
       while (acc >= STEP) {
         acc -= STEP;
@@ -569,7 +734,7 @@
         if (game.status !== 'playing') { finish(game.status); break; }
       }
     } else { acc = 0; frame++; updateWeather(game.camera); }
-    scheduleMusic(state === 'playing');
+    scheduleMusic(state === 'playing' && mode === 'play');
     draw();
   }
   requestAnimationFrame(loop);

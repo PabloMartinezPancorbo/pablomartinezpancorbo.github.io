@@ -53,6 +53,18 @@
     @media (max-width:560px) { .stages button span { display:none } .screen .overlay p { font-size:.85rem } .screen .overlay h2 { margin:0 } }
     .weapons { display:grid; grid-template-columns:auto 1fr; gap:.35em .8em; font-size:.9rem; margin:.6em 0 1em; align-items:center }
     .weapons canvas { image-rendering:pixelated }
+    .legend .goal i { background:none; border-top:2px dashed var(--teal); height:0 }
+    .legend .netl i { background:var(--ink) }
+    .bars { display:grid; grid-template-columns:auto 1fr auto; gap:.55em .8em; align-items:center; margin:.6em 0 1em; font-size:.92rem }
+    .bars .bar2 { height:10px; border-radius:5px; background:var(--line); position:relative; overflow:hidden }
+    .bars .bar2 i { position:absolute; inset:0 auto 0 0; border-radius:5px; background:var(--teal) }
+    .bars .bar2.net i { background:var(--accent) }
+    .bars b { font-variant-numeric:tabular-nums }
+    .att-title { font-size:1.05rem; margin:1.6em 0 .6em }
+    .attgrid { display:grid; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden; aspect-ratio:20/16; max-width:420px }
+    .attgrid i { background:var(--accent); display:block }
+    .attgrid i.me { opacity:1 !important; background:var(--ink) }
+    .edges { flex-wrap:wrap }
   </style>
 </head>
 <body>
@@ -74,7 +86,12 @@
       <p>The machines have risen: physical AI has taken the world, and the one thing their sensors can't stop is lead. Fight through five stages as Sgt. Plumb, from the desert outskirts and a neon city to the frozen north, the jungle ruins and the Foundry where the machines are made. Free the captive engineers, collect every bar of Pb, and bring down each boss.</p>
     </section>
 
-    <main class="stage" data-mode="play">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-play" aria-selected="true" type="button">Play</button>
+      <button role="tab" id="tab-agent" aria-selected="false" type="button">Watch the agent</button>
+    </div>
+
+    <main class="stage" id="arena" data-mode="play">
       <div>
         <div class="shell">
           <div class="bezel">
@@ -92,7 +109,7 @@
             <p class="brand"><b>Lead</b> for <i>All</i> · <em>Colour</em></p>
           </div>
         </div>
-        <div class="pads" aria-label="Controls">
+        <div class="pads play-only" aria-label="Controls">
           <div class="dpad">
             <button data-key="up" type="button" aria-label="Aim up">▲</button>
             <button data-key="left" type="button" aria-label="Left">◀</button>
@@ -107,15 +124,16 @@
             <button data-key="super" type="button" aria-label="Lead Storm">STORM</button>
           </div>
         </div>
+        <div class="agent-only" id="inside"></div>
       </div>
 
       <div>
-        <div class="stats">
+        <div class="stats play-only">
           <div><span>Pb collected</span><b id="s-score">0</b></div>
           <div><span>Engineers freed</span><b id="s-rescued">0</b></div>
           <div><span>Best</span><b id="s-best">0</b></div>
         </div>
-        <div class="keys">
+        <div class="keys play-only">
           <kbd>← →</kbd><span>Move (or A and D)</span>
           <kbd>↑ / ↓</kbd><span>Aim up / crouch. In the air, ↓ aims down</span>
           <kbd>Z or Space</kbd><span>Jump. ↓ + jump drops through a plank</span>
@@ -125,7 +143,7 @@
           <kbd>1 to 5</kbd><span>Pick a stage on the title screen</span>
           <kbd>P</kbd><span>Pause</span>
         </div>
-        <div class="note">
+        <div class="note play-only">
           <p><b>One hit and you're down.</b> You have three lives and come back where you fell. Free an engineer by shooting the rope or walking up to them: each one hands you a weapon crate or a pile of lead. Robots sometimes drop crates too.</p>
           <div class="weapons">
             <canvas data-sprite="item_R" data-scale="2"></canvas><span><b>Rapid gun</b> · 200 rounds of heavy fire</span>
@@ -137,6 +155,57 @@
           </div>
           <p>Ammo runs out and you're back to the pistol, so pick up the same crate again to top it up. Collecting Pb charges the <b>Lead Storm</b> gauge at the top of the screen: when it flashes, press V to rain lead bars on every robot in sight.</p>
           <p><b>Scoring is in Pb.</b> Robots are worth 100 to 1,500, a lead bar 100, a knife takedown 50 extra, a boss 10,000, and 1,000 for every engineer you rescued. Every 20,000 Pb is an extra life.</p>
+        </div>
+
+        <div class="options agent-only">
+          <div class="edges" role="group" aria-label="Agent">
+            <span>Agent</span>
+            <button class="chip" data-kind="trained" type="button" aria-pressed="true">Trained network</button>
+            <button class="chip" data-kind="live" type="button" aria-pressed="false">Learning live</button>
+          </div>
+          <div class="edges" role="group" aria-label="Stage">
+            <span>Stage</span>
+            <button class="chip" data-astage="0" type="button" aria-pressed="true">1</button>
+            <button class="chip" data-astage="1" type="button" aria-pressed="false">2</button>
+            <button class="chip" data-astage="2" type="button" aria-pressed="false">3</button>
+            <button class="chip" data-astage="3" type="button" aria-pressed="false">4</button>
+            <button class="chip" data-astage="4" type="button" aria-pressed="false">5</button>
+          </div>
+        </div>
+        <div class="stats agent-only">
+          <div><span>Attempts</span><b id="a-tries">0</b></div>
+          <div><span>Furthest</span><b id="a-far">–</b></div>
+          <div><span>Stage cleared</span><b id="a-clear">0</b></div>
+        </div>
+        <div class="controls agent-only" role="group" aria-label="Speed">
+          <button class="chip" data-speed="15" type="button" aria-pressed="true">Normal</button>
+          <button class="chip" data-speed="60" type="button" aria-pressed="false">Fast</button>
+          <button class="chip" data-speed="2000" type="button" aria-pressed="false">Very fast</button>
+          <button class="chip" id="reset" type="button" hidden>Start from scratch</button>
+        </div>
+        <p class="label agent-only">Tiles covered in each attempt</p>
+        <canvas class="chart agent-only" id="chart" aria-label="Distance reached in each attempt"></canvas>
+        <div class="legend agent-only"><span class="avg"><i></i>Each attempt (one life)</span><span class="goal"><i></i>The boss arena</span></div>
+        <div class="note agent-only">
+          <p id="agent-note"></p>
+          <p>It sees the whole screen as a 20 × 16 grid in five layers: ground, robots, incoming fire, pick-ups and itself. Every 4 frames it picks one of 9 button combinations, with the trigger always held. Rewards: +1 for each new tile it reaches, a little for every Pb it earns, more for damaging the boss, +40 for clearing the stage, −10 for losing its one life.</p>
+        </div>
+
+        <div class="compare agent-only">
+          <p class="eyebrow">Experiment</p>
+          <h2>How far does each player get?</h2>
+          <p class="note">One life each, measured offline with the code on this page. The hand-written runner is a few rules: run right with the trigger held, jump at walls, pits and incoming fire, aim up at anything flying overhead.</p>
+          <p class="label">Stage 1, from the start: tiles covered (boss arena at <span id="exp-course">–</span>)</p>
+          <div class="bars" id="exp-bars"></div>
+          <p class="label">Stages it never trained on (2 to 5): average tiles covered</p>
+          <div class="bars" id="exp-bars2"></div>
+          <p class="label" style="margin-top:1.4em">Training: average tiles per attempt</p>
+          <canvas class="chart" id="exp-chart" aria-label="The network's training curve"></canvas>
+          <div class="legend"><span class="netl"><i></i>Network while training</span><span class="goal"><i></i>The boss arena</span></div>
+          <h3 class="att-title">Where it learned to look</h3>
+          <div class="attgrid" id="att"></div>
+          <p class="note">Brighter tiles change its decision more, averaged over thousands of moments of play. The dark tile is where the hero usually is.</p>
+          <p class="note" id="exp-note"></p>
         </div>
       </div>
     </main>
@@ -165,10 +234,13 @@
       </div>
     </section>
   </div>
+  <script src="../core.js?v=1"></script>
+  <script src="../nn.js?v=3"></script>
+  <script src="../viz.js?v=4"></script>
   <script src="stages.js?v=1"></script>
-  <script src="game.js?v=2"></script>
+  <script src="game.js?v=3"></script>
   <script src="sprites.js?v=2"></script>
   <script src="themes.js?v=1"></script>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
