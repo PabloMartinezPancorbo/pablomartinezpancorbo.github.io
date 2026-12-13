@@ -707,9 +707,12 @@
     const maxM = curve[curve.length - 1].moves, cap = 120;
     const y = v => h - pad - (Math.min(v, cap) / cap) * (h - pad - top);
     goalLine(ec, dpr, w, y(100), 'BOSS ARENA · 100%');
-    ec.strokeStyle = css('ink'); ec.lineWidth = 2 * dpr; ec.beginPath();
-    curve.forEach((p, i) => ec[i ? 'lineTo' : 'moveTo']((p.moves / maxM) * w, y(p.avg)));
-    ec.stroke();
+    for (const [c, colour] of [[experiment.curves.partial, css('ink')], [curve, css('accent')]]) {
+      if (!c || !c.length) continue;
+      ec.strokeStyle = colour; ec.lineWidth = 2 * dpr; ec.beginPath();
+      c.forEach((p, i) => ec[i ? 'lineTo' : 'moveTo']((p.moves / maxM) * w, y(p.avg)));
+      ec.stroke();
+    }
     ec.textAlign = 'right'; ec.fillText(`${fmt(maxM)} MOVES`, w, h - 3 * dpr); ec.textAlign = 'left';
   }
   function showExperiment(e) {
