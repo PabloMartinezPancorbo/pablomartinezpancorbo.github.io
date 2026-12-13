@@ -76,7 +76,8 @@
           <label for="level-select" class="label" style="margin:0">World</label>
           <select id="level-select" aria-label="Select level" style="font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.6em;max-width:100%">
             <option value="0">1 · Sunny Meadow — Train</option>
-            <option value="1">2 · Amber Canyon — Test</option>
+            <option value="1">2 · Amber Canyon — Train</option>
+            <option id="curriculum-option" value="-1" hidden>Training curriculum · Levels 1 + 2</option>
             <option value="2">3 · Frostpeak Pass — Test</option>
             <option value="3">4 · Moonlit Ruins — Test</option>
             <option value="4">5 · Ember Citadel — Test</option>
@@ -139,7 +140,10 @@
             <button class="chip" data-kind="transfer" type="button" aria-pressed="false">Partial view</button>
             <button class="chip" data-kind="transferScreen" type="button" aria-pressed="false">Full-screen view</button>
           </div>
-          <p class="note" id="agent-protocol" aria-live="polite">Training course (seen during offline training).</p>
+          <p class="note" id="agent-protocol" aria-live="polite">Training curriculum: Levels 1 + 2.</p>
+          <div id="frozen-source-wrap"><label for="frozen-source">Frozen checkpoint</label> <select id="frozen-source"><option value="offline">Original · Level 1 offline</option><option value="curriculum" disabled>My Levels 1 + 2 checkpoint</option></select></div>
+          <div class="controls"><button class="chip" id="freeze-curriculum" type="button" hidden disabled>Freeze model &amp; test Level 3</button></div>
+          <p class="note" id="curriculum-note"></p>
         </div>
         <div class="stats agent-only">
           <div><span>Attempts</span><b id="a-tries">0</b></div>
@@ -156,22 +160,22 @@
           <button class="chip" id="agent-sound" type="button" aria-pressed="false">Agent sounds off</button>
         </div>
         <p class="note agent-only" id="agent-sound-note">Optional: hear the game while agents play or learn.</p>
-        <p class="label agent-only">Tiles covered in each attempt</p>
+        <p class="label agent-only" id="attempt-chart-title">Tiles covered in each attempt</p>
         <canvas class="chart agent-only" id="chart" aria-label="Distance reached in each attempt"></canvas>
         <div class="legend agent-only"><span class="avg"><i></i>Each attempt</span><span class="goal"><i></i>The goal pole</span></div>
         <div class="agent-only" id="live-compare" hidden>
-          <p class="label" id="live-comparison-title" style="margin-top:1.4em">Learning live · scratch vs pre-trained</p><p class="note">Average distance per attempt, by additional moves practised on this world. Fine-tuning uses a lower learning rate and starts with 10% exploration; scratch starts with 100% exploration. This compares practical learning strategies, not initialisation alone.</p>
+          <p class="label" id="live-comparison-title" style="margin-top:1.4em">Learning live · scratch vs pre-trained</p><p class="note">Average progress per attempt, by additional moves practised in the selected environment. Fine-tuning uses a lower learning rate and starts with 10% exploration; scratch starts with 100% exploration. This compares practical learning strategies, not initialisation alone.</p>
           <canvas class="chart" id="live-chart" aria-label="The two live agents compared: tiles covered per attempt against moves practised"></canvas>
           <div class="legend"><span class="netl"><i></i>From scratch</span><span class="avg"><i></i>From pre-trained</span><span class="goal"><i></i>The goal pole</span></div>
         </div>
         <div class="note agent-only">
           <p id="agent-note"></p>
-          <p>Level 1 is the offline training course. Levels 2–5 were not used to train the supplied models. Frozen evaluation measures generalisation without weight updates; live learning on a test course measures adaptation, not independent test performance. Changing worlds resets local learners and attempt charts; the original checkpoints stay frozen.</p>
+          <p>Levels 1–2 form the training curriculum; Levels 3–5 are held-out test courses. The bundled original checkpoints were trained on Level 1 only. Train on both courses using the curriculum, then freeze your weights to test on Levels 3–5 without learning. Changing worlds resets local learners and attempt charts; frozen snapshots remain available for this browser session. Live learning on test courses is adaptation, not independent evaluation.</p>
           <p>Both trained agents get the same rewards and the same 800,000 moves of practice; only what they see differs. Every 4 frames they pick one of 7 button combinations. Rewards: +1 for each new tile covered, +1 per coin, +0.5 per enemy squashed, +30 for the goal, −10 for losing the life.</p>
         </div>
 
         <div class="compare agent-only">
-          <p class="eyebrow">Experiment · Level 1 training-course benchmark</p>
+          <p class="eyebrow">Experiment · Original Level 1 offline benchmark</p>
           <h2>How far does each player get?</h2>
           <p class="note">One life each, from the start of the course, measured offline with the code on this page. The hand-written runner is a few lines of rules: keep running right and jump at walls, pits and enemies.</p>
           <p class="label">From the start: tiles covered with one life</p>
@@ -197,6 +201,6 @@
   <script src="../viz.js?v=4"></script>
   <script src="game.js?v=5"></script>
   <script src="sprites.js?v=3"></script>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
