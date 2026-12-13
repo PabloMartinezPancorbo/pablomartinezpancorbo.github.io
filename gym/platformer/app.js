@@ -323,7 +323,7 @@
     live: 'Learning live, partial view: a fresh network learning in your browser from random button presses, seeing only the 10 × 8 tile window around Pia. On Very fast it starts to clear the first pits and enemies after a few hundred attempts.',
     liveScreen: 'Learning from scratch: a randomly initialised network learns using the whole 20 × 15 tile screen.',
     transfer: 'Fine-tuning from the Level 1 pre-trained partial-view model. It starts with existing knowledge, explores occasionally, and updates its own weights from successes and failures.',
-    transferScreen: 'Fine-tuning from the Level 1 pre-trained full-screen model. It starts with existing knowledge, explores occasionally, and updates its own weights from successes and failures.',
+    transferScreen: 'Fine-tuning from the certified Levels 1 and 2 pre-trained full-screen model. It starts with existing knowledge, explores occasionally, and updates its own weights from successes and failures.',
   };
   function viewGrid(f) {
     const v = VIEWS[kind], N = v.w * v.h, grid = [];
@@ -342,6 +342,8 @@
     const protocol=continual()?(isLive(kind)?'Continual learning: all five worlds are adaptation environments, not held-out tests.':'Frozen evaluation across all five worlds; no weight updates.'):curriculum()?(isLive(kind)?'Training curriculum: Levels 1 and 2 alternate each completed attempt. Metrics use percentage progress.':'Frozen evaluation on both training courses. No weight updates.'):agentLevel<2?(seen.includes(agentLevel+1)?'Training course, seen by the selected checkpoint.':'Training course, unseen by the original Level 1 checkpoint.'):isLive(kind)?'Test course used for adaptation; no longer a held-out evaluation for these updated weights.':'Held-out test course: frozen zero-shot evaluation.';
     $('frozen-source-wrap').hidden=isLive(kind);
     $('frozen-source').value=frozenSource;
+    const bundled=networks[sourceKey(kind)];
+    $('frozen-source').options[0].textContent=bundled?.certification?'Bundled · Levels 1 + 2 certified':'Bundled · Original Level 1';
     $('frozen-source').options[1].disabled=!snapshots[sourceKey(kind)];
     $('freeze-curriculum').hidden=!isLive(kind)||!curriculum();
     const best=live?.guard.best;
@@ -353,6 +355,7 @@
     $('attempt-chart-title').textContent=multiCourse()?'Percentage of course covered in each attempt':'Tiles covered in each attempt';
     $('agent-note').textContent=(!isLive(kind)&&frozenSource==='curriculum'?'Frozen copy of your browser-trained Levels 1 + 2 model. No exploration or weight updates.':notes[kind])+' '+protocol;
     $('agent-protocol').textContent=protocol;
+    $('checkpoint-cert').textContent=bundled?.certification?`Bundled ${VIEWS[kind].screen?'full-screen':'partial-view'} checkpoint: ${bundled.certification.map(c=>`L${c.level} ${c.cleared}/${c.episodes} complete`).join(' · ')}. Optimised on both courses using episode returns / progress, with frozen greedy evaluation.`:'Bundled partial-view checkpoint: Level 1 only; not certified on both courses.';
     $('reset').textContent=isTransfer(kind)?'Reset to pre-trained weights':'Restart from scratch';
     $('reset').disabled=isTransfer(kind)&&!network;
     $('live-comparison-title').textContent='Learning live · '+(VIEWS[kind].screen?'Full-screen':'Partial')+' view: scratch vs pre-trained';
@@ -510,7 +513,7 @@
       box.innerHTML = a.values.map((v, k) => `<i style="opacity:${(0.04 + 0.96 * Math.min(1, (v - mn) / (mx - mn)) ** 1.3).toFixed(3)}"${k === a.pia ? ' class="pia"' : ''}></i>`).join('');
     }
   }
-  Promise.all(['network.json?v=1', 'network-screen.json?v=1', 'experiment.json?v=1'].map(f => fetch(f).then(r => r.json()))).then(([n, sn, e]) => {
+  Promise.all(['network.json?v=1', 'network-curriculum-screen.json?v=1', 'experiment.json?v=1'].map(f => fetch(f).then(r => {if(!r.ok)throw Error('Could not load '+f);return r.json();}))).then(([n, sn, e]) => {
     networks.trained = {...n, net: NN.MLP.fromJSON(n.net)};
     networks.screen = {...sn, net: NN.MLP.fromJSON(sn.net)};
     drawAttention(e);
