@@ -115,8 +115,12 @@
       this.epsStart = options.epsStart ?? 1; this.epsEnd = options.epsEnd ?? 0.05;
       this.epsSteps = options.epsSteps ?? 60000;
       const cap = this.capacity = options.capacity ?? 50000;
-      this.mem = {s: new Float32Array(cap * inputs), a: new Uint8Array(cap), r: new Float32Array(cap),
-        s2: new Float32Array(cap * inputs), d: new Uint8Array(cap)};
+      // compact: keep remembered moves as 16-bit numbers (steps of 1/4096, range ±8) to use
+      // half the memory, which large inputs such as a whole screen need in a browser
+      this.compact = !!options.compact;
+      const Store = this.compact ? Int16Array : Float32Array;
+      this.mem = {s: new Store(cap * inputs), a: new Uint8Array(cap), r: new Float32Array(cap),
+        s2: new Store(cap * inputs), d: new Uint8Array(cap)};
       this.inputs = inputs; this.size = 0; this.pos = 0; this.steps = 0; this.episodes = 0;
     }
     get exploration() { return Math.max(this.epsEnd, this.epsStart - (this.epsStart - this.epsEnd) * this.steps / this.epsSteps); }
@@ -130,7 +134,10 @@
     }
     remember(s, a, r, s2, done) {
       const k = this.pos, n = this.inputs;
-      this.mem.s.set(s, k * n); this.mem.s2.set(s2, k * n);
+      if (this.compact) {
+        const ms = this.mem.s, ms2 = this.mem.s2, o = k * n, q = v => Math.max(-32767, Math.min(32767, Math.round(v * 4096)));
+        for (let i = 0; i < n; i++) { ms[o + i] = s[i] ? q(s[i]) : 0; ms2[o + i] = s2[i] ? q(s2[i]) : 0; }
+      } else { this.mem.s.set(s, k * n); this.mem.s2.set(s2, k * n); }
       this.mem.a[k] = a; this.mem.r[k] = r; this.mem.d[k] = done ? 1 : 0;
       this.pos = (this.pos + 1) % this.capacity; this.size = Math.min(this.size + 1, this.capacity);
       this.steps++;
@@ -141,7 +148,8 @@
       const n = this.inputs, batch = [];
       for (let b = 0; b < this.batch; b++) {
         const k = Math.floor(this.random() * this.size);
-        const s = this.mem.s.subarray(k * n, k * n + n), s2 = this.mem.s2.subarray(k * n, k * n + n);
+        let s = this.mem.s.subarray(k * n, k * n + n), s2 = this.mem.s2.subarray(k * n, k * n + n);
+        if (this.compact) { s = Float32Array.from(s, v => v / 4096); s2 = Float32Array.from(s2, v => v / 4096); }
         // Double DQN: the online network picks the next move, the target network scores it
         let target = this.mem.r[k];
         if (!this.mem.d[k]) {
