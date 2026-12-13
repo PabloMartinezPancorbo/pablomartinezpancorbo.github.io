@@ -186,9 +186,10 @@
     if (game.pole) {
       const px = game.pole.x * T - ox;
       if (px > -32 && px < VW + 16) {
-        bx.drawImage(SP.poleTop, px, (game.pole.y - 10) * T);
-        for (let y = game.pole.y - 9; y < game.pole.y; y++) bx.drawImage(SP.pole, px, y * T);
-        const p = game.player, flagY = p.won ? Math.min(p.y, game.pole.y - 1) : game.pole.y - 9;
+        const poleHeight=Math.min(10,game.pole.y);
+        bx.drawImage(SP.poleTop, px, (game.pole.y - poleHeight) * T);
+        for (let y = game.pole.y-poleHeight+1; y < game.pole.y; y++) bx.drawImage(SP.pole, px, y * T);
+        const p = game.player, flagY = p.won ? Math.min(p.y, game.pole.y - 1) : game.pole.y-poleHeight+1;
         bx.drawImage(SP.pennant, px + 8, Math.round(flagY * T));
       }
     }
