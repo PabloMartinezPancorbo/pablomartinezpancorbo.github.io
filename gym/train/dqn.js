@@ -15,7 +15,8 @@ const adapter = require(path.join(__dirname, game + '.js'));
 const MOVES = Number(movesArg) || 200000, SEED = Number(seedArg) || 7;
 const rnd = G.seeded(SEED);
 const options = Object.assign({random: rnd, hidden: [64, 64], epsSteps: MOVES * 0.3, gamma: 0.99, lr: 3e-4, epsEnd: 0.02, capacity: 100000, syncEvery: 2000}, adapter.dqn || {});
-const agent = new N.DQNAgent(adapter.inputs, adapter.actions, options);
+const Learner = adapter.trainingLevels ? require('../platformer/learning.js').Learner : N.DQNAgent;
+const agent = new Learner(adapter.inputs, adapter.actions, options);
 const fs = require('fs');
 const initial = initialCheckpoint ? JSON.parse(fs.readFileSync(initialCheckpoint,'utf8')) : null;
 if(initial){
@@ -45,6 +46,7 @@ function evaluate(net, episodes = adapter.evalEpisodes || 50) {
 
 const env = adapter.make(rnd);
 adapter.reset(env, rnd, 0);
+if(adapter.trainingLevels)agent.beginEpisode(env.game.level);
 let s = adapter.features(env, new Float32Array(adapter.inputs));
 const scores = [], curve = [], every = adapter.logEvery || 50, evalEvery = adapter.evalEvery || 200;
 let best = -Infinity, bestNet = null, episodes = 0, bestCertification=null;
@@ -90,8 +92,10 @@ while (agent.steps < MOVES) {
   agent.remember(s, a, o.reward, s2, o.done);
   s = s2;
   if (o.done) {
+    if(adapter.trainingLevels){const progress=Math.min(1,env.distance/Math.max(1,env.game.pole.x-env.startX));agent.finishEpisode(progress,o.result==='cleared',Math.abs(env.startX-env.game.start.x-.14)<.001);}
     scores.push(adapter.score(env, o)); episodes++; agent.episodes++;
     adapter.reset(env, rnd, episodes);
+    if(adapter.trainingLevels)agent.beginEpisode(env.game.level);
     s = adapter.features(env, new Float32Array(adapter.inputs));
     if (episodes % every === 0) {
       const avg = scores.slice(-every).reduce((x, y) => x + y, 0) / every;
