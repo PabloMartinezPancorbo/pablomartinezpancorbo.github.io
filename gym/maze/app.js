@@ -57,13 +57,84 @@
   }
 
   // ---- Drawing ----------------------------------------------------------------------------
+  // Keep the maze skin self-contained so a stale or missing shared art script
+  // cannot stop the game loop. Cache only static tiles, not live agent overlays.
+  let dungeonLayer = null, dungeonMaze = null, warnedRetro = false;
+  const dungeonInks = {k:'#17243b',w:'#fff5d4',W:'#ffffff',r:'#e34e49',R:'#9f3045',o:'#f8a74b',y:'#ffe078',b:'#4c83c3',B:'#2d487e',c:'#82d9e7',C:'#bdf4ed',s:'#f3bd83',S:'#b77b57',a:'#d0c2a0'};
+  const dungeonSprites = {
+    explorer:['....kkkk....','...koooak...','..kooyyyak..','..kkkkkkkk..','...ksWksk...','...ksssSk...','..krrRRkk...','.kbbrrbbkk..','.kbBbbBbk...','..kBBkBBk...','..kS...Sk...','.kkk...kkk..'],
+    gate:['...kkkkkk...','..kyyyyyyk..','.kyowwwoyk..','.kyoCCCoyk..','kyoCccCcooyk','kyocWcccooyk','kyoccCccooyk','kyocccCcooyk','kyocCcccooyk','kyooooooooyk','kkkkkkkkkkkk','............']
+  };
+  function pixel(c,x,y,w,h,col) {
+    c.fillStyle=col; c.fillRect(x,y,w,h);
+  }
+  function paintDungeon(c) {
+    const wall=(x,y)=>x>=0&&y>=0&&x<maze.w&&y<maze.h&&maze.tiles[y*maze.w+x];
+    for(let y=0;y<maze.h;y++) for(let x=0;x<maze.w;x++) {
+      const a=x*12,b=y*12,v=((x*73856093^y*19349663)>>>0)%101;
+      if(wall(x,y)) {
+        pixel(c,a,b,12,12,'#46516c'); pixel(c,a,b,12,1,'#27384f');
+        pixel(c,a+1,b+1,10,3,'#9ba7b6'); pixel(c,a+1,b+4,10,1,'#788aa0');
+        pixel(c,a+1,b+5,10,6,'#63768d'); pixel(c,a,b+8,12,1,'#3e506a');
+        pixel(c,a+(x+y)%2*5+3,b+5,1,3,'#3e506a');
+        if(!wall(x-1,y))pixel(c,a,b,1,12,'#26374f');
+        if(!wall(x+1,y))pixel(c,a+11,b,1,12,'#26374f');
+        if(!wall(x,y+1)){pixel(c,a,b+9,12,2,'#34435d');pixel(c,a,b+11,12,1,'#26334b');}
+        if(v>89){pixel(c,a+3,b+2,3,1,'#729a83');pixel(c,a+4,b+3,1,1,'#729a83');}
+      } else {
+        pixel(c,a,b,12,12,(x+y)%2?'#d2bd93':'#dfcba2');
+        pixel(c,a,b,12,1,'#e9d8b3'); pixel(c,a,b+11,12,1,'#baa47f');
+        if(v<40){pixel(c,a+3,b+4,2,1,'#c3ad89');pixel(c,a+7,b+8,1,1,'#bcaa8c');}
+      }
+    }
+  }
+  function drawDungeon() {
+    try {
+      if(dungeonMaze!==maze || !dungeonLayer) {
+        const layer=document.createElement('canvas');
+        layer.width=maze.w*12; layer.height=maze.h*12;
+        const c=layer.getContext('2d'); if(!c)throw new Error('No tile canvas context');
+        paintDungeon(c); dungeonLayer=layer; dungeonMaze=maze;
+      }
+      ctx.imageSmoothingEnabled=false; ctx.drawImage(dungeonLayer,0,0);
+    } catch(err) {
+      // If offscreen canvas allocation or compositing fails, paint directly.
+      dungeonLayer=null; dungeonMaze=null; paintDungeon(ctx);
+    }
+  }
+  function drawDungeonActors(pos) {
+    const a=maze.start.x*12,b=maze.start.y*12;
+    pixel(ctx,a+1,b+1,10,10,'#648d81');pixel(ctx,a+2,b+2,8,8,'#9dd0b1');pixel(ctx,a+4,b+4,4,4,'#648d81');
+    const stamp=(name,p)=>{
+      const rows=dungeonSprites[name];
+      for(let y=0;y<12;y++)for(let x=0;x<12;x++){
+        const col=dungeonInks[rows[y][x]];
+        if(col)pixel(ctx,p.x*12+x,p.y*12+y,1,1,col);
+      }
+    };
+    stamp('gate',maze.exit); if(pos)stamp('explorer',pos);
+  }
   function draw() {
-    if (!maze) return;
-    const retro = display.fit(maze.w * 12);
-    if (!retro) fit(canvas);
+    if(!maze || (mode==='agent' ? !env : !play)) return;
+    if(display.retro) {
+      try { drawBoard(true); return; }
+      catch(err) {
+        if(!warnedRetro){console.warn('Maze retro display failed; using classic renderer',err);warnedRetro=true;}
+        ctx.globalAlpha=1;
+      }
+    }
+    drawBoard(false);
+  }
+
+  function drawBoard(retro) {
+    if (retro) {
+      const width = maze.w * 12, height = maze.h * 12;
+      if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+    } else fit(canvas);
+    ctx.globalAlpha = 1;
     const W = canvas.width, cell = W / maze.w;
     ctx.clearRect(0, 0, W, W);
-    if (retro) GymArt.mazeFloor(ctx, maze);
+    if (retro) drawDungeon();
     const {w, h, tiles, exit, start} = maze;
     const showBrain = mode === 'agent' && brain === 'table' && $('show-brain').checked;
 
@@ -75,6 +146,7 @@
         ctx.fillStyle = retro ? '#126b5b' : colors.teal;
         for (const [key, r] of agent.q) {
           const c = +key, v = (Math.max(...r) - lo) / (hi - lo);
+          if (retro && tiles[c]) continue;
           ctx.globalAlpha = 0.06 + v * 0.42;
           ctx.fillRect((c % w) * cell, ((c / w) | 0) * cell, cell, cell);
         }
@@ -84,7 +156,7 @@
     // trail of the current attempt
     const trail = mode === 'agent' ? env.trail : play.trail;
     ctx.fillStyle = retro ? '#e9813d' : colors.accent; ctx.globalAlpha = 0.16;
-    for (const c of new Set(trail)) ctx.fillRect((c % w) * cell, ((c / w) | 0) * cell, cell, cell);
+    for (const c of new Set(trail || [])) if (!retro || !tiles[c]) ctx.fillRect((c % w) * cell, ((c / w) | 0) * cell, cell, cell);
     ctx.globalAlpha = 1;
 
     if (showBrain) {
@@ -93,6 +165,7 @@
         const a = agent.best(key);
         if (a < 0) continue;
         const c = +key, cx = (c % w + .5) * cell, cy = (((c / w) | 0) + .5) * cell;
+        if (retro && tiles[c]) continue;
         const [dx, dy] = Maze.MOVES[Maze.ACTIONS[a]], L = cell * .26;
         ctx.beginPath();
         ctx.moveTo(cx - dx * L, cy - dy * L); ctx.lineTo(cx + dx * L, cy + dy * L);
@@ -105,8 +178,7 @@
     }
 
     if (retro) {
-      GymArt.mazeWalls(ctx, maze);
-      GymArt.mazeActors(ctx, maze, mode === 'agent' ? env.pos : play.pos);
+      drawDungeonActors(mode === 'agent' ? env.pos : play.pos);
       return;
     }
     // walls
