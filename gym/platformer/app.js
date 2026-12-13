@@ -302,7 +302,7 @@
     const v=VIEWS[k], transfer=isTransfer(k), source=transfer?networks[sourceKey(k)]?.net:null;
     if(transfer&&!source)return null;
     const agent=new CoinLearning.Learner(v.F,ACTIONS,{...LIVE_OPTIONS,hidden:v.hidden,
-      capacity:v.screen?6000:10000,compact:true,batch:24,warmup:64,
+      capacity:v.screen?6000:10000,compact:true,batch:24,warmup:64,Env:v.Env,
       ...(transfer?{lr:1e-4,epsStart:.10,epsSteps:30000}:{lr:2e-4})});
     if(source){
       // Copy both networks, never share mutable weights with frozen evaluation.
@@ -310,7 +310,7 @@
     }
     // Adaptation may inherit clean training, never the other way round.
     const clean=scope()==='adapt'?pools.clean[k]:null;
-    if(clean){const base=clean.guard.best||{net:clean.net,visits:[...clean.visits]};agent.net.copyFrom(base.net);agent.target.copyFrom(base.net);for(const l of base.visits)agent.visits.add(l);for(const [l,e] of clean.elites)agent.elites.set(l,e);}
+    if(clean){const base=clean.guard.best||{net:clean.net,visits:[...clean.visits]};agent.net.copyFrom(base.net);agent.target.copyFrom(base.net);for(const l of base.visits)agent.visits.add(l);for(const [l,e] of clean.elites)agent.elites.set(l,e);for(const [l,records] of clean.successes)agent.successes.set(l,[...records]);for(const [l,skill] of clean.skills)agent.skills.set(l,{...skill,net:CoinLearning.clone(skill.net)});}
     agent.guard=new CoinLearning.Guard(v.Env,ACTIONS,scope()==='adapt'?[0,1,2,3,4]:[0,1]);
     agent.guard.start(agent.net,agent.steps,agent.visits);
     return agent;
@@ -351,6 +351,11 @@
     $('restore-best').hidden=!isLive(kind);$('restore-best').disabled=!best;
     $('policy-status').hidden=!isLive(kind);
     $('policy-status').textContent=live?(best?'Best validated policy · '+best.scores.map(x=>`L${x.level+1}: ${x.cleared?'clear':Math.round(x.progress*100)+'%'}`).join(' · ')+` · ${live.completed} attempts learned · ${live.elites.size} worlds remembered · ${live.recoveryCount} recoveries`:'Evaluating initial policy…'):'Waiting for model…';
+    $('mastery-status').hidden=!isLive(kind);
+    $('mastery-status').textContent=live?`L${game.level+1} · ${live.episodeMode==='mastered'?'Mastered policy · no exploration':live.episodeMode==='verify'?'Greedy verification · no exploration':'Practice · '+(live.episodeEpsilon*100).toFixed(1)+'% exploration'} · ${live.successes.get(game.level)?.length||0} success demonstrations · ${live.skills.has(game.level)?'Neural skill verified 3/3':live.consolidation?.level===game.level?'Consolidating successful actions':'Skill not yet verified'}`:'Waiting for model…';
+    const recent=list.slice(-20),greedy=list.filter(a=>a.mode==='verify'||a.mode==='mastered').slice(-20);
+    $('a-rate').textContent=recent.length?Math.round(100*recent.filter(a=>a.cleared).length/recent.length)+'%':'–';
+    $('a-greedy').textContent=greedy.length?Math.round(100*greedy.filter(a=>a.cleared).length/greedy.length)+'%':'–';
     $('curriculum-note').textContent=multiCourse()?'Shared model and replay. Completed episodes: '+Array.from({length:continual()?5:2},(_,i)=>`L${i+1}: ${list.filter(a=>a.level===i).length}`).join(' · '):'';
     $('attempt-chart-title').textContent=multiCourse()?'Percentage of course covered in each attempt':'Tiles covered in each attempt';
     $('agent-note').textContent=(!isLive(kind)&&frozenSource==='curriculum'?'Frozen copy of your browser-trained Levels 1 + 2 model. No exploration or weight updates.':notes[kind])+' '+protocol;
@@ -400,7 +405,7 @@
   updateAgentSoundNote();
   function decide(render) {
     const live = lives[kind], v = VIEWS[kind];
-    const net = isLive(kind) ? live && live.net : frozenNetwork(kind)?.net;
+    const net = isLive(kind) ? live && (live.acting||live.net) : frozenNetwork(kind)?.net;
     if (!net) return;
     const s = agentEnv.features(new Float32Array(v.F));
     const greedy = argmax(net.forward(s));
@@ -420,13 +425,13 @@
     }
     if (render) {
       panel.gameText = `${Math.round(agentEnv.distance)} tiles`;
-      panel.step({move: ACTIONS[a], reward: o.reward, exploration: live ? live.exploration : 0, explored: a !== greedy});
+      panel.step({move: ACTIONS[a], reward: o.reward, exploration: live ? live.episodeEpsilon : 0, explored: a !== greedy});
     }
     if (o.done) {
       const cleared=o.result==='cleared',ratio=cleared?1:Math.min(.999,agentEnv.distance/Math.max(1,game.pole.x-agentEnv.startX));
       if(live){live.finishEpisode(ratio,cleared);if(!live.guard.pending&&(live.completed%3===0||!live.guard.best))live.guard.start(live.net,live.steps,live.visits);}
       const progress=multiCourse()?100*ratio:Math.round(agentEnv.distance);
-      attempts[kind].push({d:progress,level:game.level,cleared:o.result==='cleared',moves:live?live.steps:0});
+      attempts[kind].push({d:cleared?COURSE:progress,level:game.level,cleared:o.result==='cleared',moves:live?live.steps:0,mode:live?live.episodeMode:'verify'});
       newAttempt(); refreshAgent();
     }
   }
@@ -607,6 +612,7 @@
       if (acc > speed) acc = 0;
       const live=isLive(kind)?lives[kind]:null;
       if(live?.guard.pending){const report=live.guard.tick(speed>60?12:6);if(report){if(!report.accepted&&report.rejected>=3){live.restore(report.best.net);live.guard.rejected=0;panel.netChanged();}refreshAgent();}}
+      if(live&&performance.now()-t0<18){if(!live.consolidation){const level=[...live.successes.keys()].find(l=>!live.skills.has(l));if(level!==undefined&&live.completed%5===0)live.startConsolidation(level);}const mastery=live.consolidationTick(speed>60?16:8);if(mastery)refreshAgent();}
       playAgentEvents(now);
       frame++;
     } else if (state === 'playing') {
