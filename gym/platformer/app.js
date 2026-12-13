@@ -298,7 +298,7 @@
   // Four independent live learners can coexist. Bound replay allocation for phones.
   // Scratch and transfer use the same replay budget within each observation type.
   const LIVE_OPTIONS = {gamma: 0.97, lr: 3e-4, epsSteps: 150000, epsEnd: 0.02, syncEvery: 2000};
-  function newLive(k) {
+  function newLive(k,reset=false) {
     const v=VIEWS[k], transfer=isTransfer(k), source=transfer?networks[sourceKey(k)]?.net:null;
     if(transfer&&!source)return null;
     const agent=new CoinLearning.Learner(v.F,ACTIONS,{...LIVE_OPTIONS,hidden:v.hidden,
@@ -313,9 +313,13 @@
     if(clean){const base=clean.guard.best||{net:clean.net,visits:[...clean.visits]};agent.net.copyFrom(base.net);agent.target.copyFrom(base.net);for(const l of base.visits)agent.visits.add(l);for(const [l,e] of clean.elites)agent.elites.set(l,e);for(const [l,records] of clean.successes)agent.successes.set(l,[...records]);for(const [l,skill] of clean.skills)agent.skills.set(l,{...skill,net:CoinLearning.clone(skill.net)});}
     agent.guard=new CoinLearning.Guard(v.Env,ACTIONS,scope()==='adapt'?[0,1,2,3,4]:[0,1]);
     agent.guard.start(agent.net,agent.steps,agent.visits);
+    const memoryKey=scope()+':'+k+':course-v5';
+    agent.storageStatus='Loading skill memory…';
+    const ready=CoinLearning.memoryStore(memoryKey,reset?'delete':'get').then(data=>{if(!reset)agent.importMemory(data);agent.storageStatus='Skills saved locally';}).catch(()=>{agent.storageStatus='Session memory only (storage unavailable)';});
+    agent.persist=()=>{agent.storageStatus='Saving skills…';return ready.then(()=>CoinLearning.memoryStore(memoryKey,'put',agent.exportMemory())).then(()=>{agent.storageStatus='Skills saved locally';}).catch(()=>{agent.storageStatus='Session memory only (storage unavailable)';});};
     return agent;
   }
-  function ensureLive(){if(isLive(kind)&&!lives[kind])lives[kind]=newLive(kind);}
+  function ensureLive(){if(isLive(kind)&&!lives[kind]){lives[kind]=newLive(kind);if(lives[kind]&&agentEnv&&mode==='agent')lives[kind].beginEpisode(agentEnv.game.level);}}
   const argmax = q => { let b = 0; for (let i = 1; i < q.length; i++) if (q[i] > q[b]) b = i; return b; };
   const notes = {
     trained: 'Pre-trained, partial view: a network trained offline that only sees a 10 × 8 tile window around Pia, mostly ahead of her. It plays without exploring: every move is its best guess.',
@@ -352,7 +356,7 @@
     $('policy-status').hidden=!isLive(kind);
     $('policy-status').textContent=live?(best?'Best validated policy · '+best.scores.map(x=>`L${x.level+1}: ${x.cleared?'clear':Math.round(x.progress*100)+'%'}`).join(' · ')+` · ${live.completed} attempts learned · ${live.elites.size} worlds remembered · ${live.recoveryCount} recoveries`:'Evaluating initial policy…'):'Waiting for model…';
     $('mastery-status').hidden=!isLive(kind);
-    $('mastery-status').textContent=live?`L${game.level+1} · ${live.episodeMode==='mastered'?'Mastered policy · no exploration':live.episodeMode==='verify'?'Greedy verification · no exploration':'Practice · '+(live.episodeEpsilon*100).toFixed(1)+'% exploration'} · ${live.successes.get(game.level)?.length||0} success demonstrations · ${live.skills.has(game.level)?'Neural skill verified 3/3':live.consolidation?.level===game.level?'Consolidating successful actions':'Skill not yet verified'}`:'Waiting for model…';
+    $('mastery-status').textContent=live?`L${game.level+1} · ${live.episodeMode==='mastered'?'Mastered policy · no exploration':live.episodeMode==='verify'?'Greedy verification · no exploration':'Practice · '+(live.episodeEpsilon*100).toFixed(1)+'% exploration'} · ${live.successes.get(game.level)?.length||0} success demonstrations · ${live.skills.has(game.level)?'Neural skill verified 3/3':live.consolidation?.level===game.level?'Consolidating successful actions':'Skill not yet verified'} · ${live.storageStatus||'Session memory'}`:'Waiting for model…';
     const recent=list.slice(-20),greedy=list.filter(a=>a.mode==='verify'||a.mode==='mastered').slice(-20);
     $('a-rate').textContent=recent.length?Math.round(100*recent.filter(a=>a.cleared).length/recent.length)+'%':'–';
     $('a-greedy').textContent=greedy.length?Math.round(100*greedy.filter(a=>a.cleared).length/greedy.length)+'%':'–';
@@ -429,7 +433,7 @@
     }
     if (o.done) {
       const cleared=o.result==='cleared',ratio=cleared?1:Math.min(.999,agentEnv.distance/Math.max(1,game.pole.x-agentEnv.startX));
-      if(live){live.finishEpisode(ratio,cleared);if(!live.guard.pending&&(live.completed%3===0||!live.guard.best))live.guard.start(live.net,live.steps,live.visits);}
+      if(live){live.finishEpisode(ratio,cleared);if(cleared&&live.episodeMode!=='mastered')live.persist?.();if(!live.guard.pending&&(live.completed%3===0||!live.guard.best))live.guard.start(live.net,live.steps,live.visits);}
       const progress=multiCourse()?100*ratio:Math.round(agentEnv.distance);
       attempts[kind].push({d:cleared?COURSE:progress,level:game.level,cleared:o.result==='cleared',moves:live?live.steps:0,mode:live?live.episodeMode:'verify'});
       newAttempt(); refreshAgent();
@@ -589,7 +593,7 @@
     panel.netChanged();newAttempt();refreshAgent();
   });
   $('restore-best').addEventListener('click',()=>{const live=lives[kind];if(!isLive(kind)||!live?.guard.best)return;live.restore(live.guard.best.net);panel.netChanged();newAttempt();refreshAgent();});
-  $('reset').addEventListener('click', () => { if(!isLive(kind))return; const next=newLive(kind); if(!next)return; lives[kind]=next; for(const [level,history] of histories)if((level===-2||level>=2?'adapt':'clean')===scope())history[kind]=[]; panel.netChanged(); newAttempt(); refreshAgent(); });
+  $('reset').addEventListener('click', () => { if(!isLive(kind))return; const next=newLive(kind,true); if(!next)return; lives[kind]=next; for(const [level,history] of histories)if((level===-2||level>=2?'adapt':'clean')===scope())history[kind]=[]; panel.netChanged(); newAttempt(); refreshAgent(); });
   document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
     speed = Number(b.dataset.speed);
     agentEvents.length = 0; nextAgentSound = 0;
@@ -607,12 +611,12 @@
     if (mode === 'agent') {
       acc += dt * speed;
       const t0 = performance.now();
-      let n = 0;
-      while (acc >= 1 && performance.now() - t0 < 12) { acc -= 1; n++; decide(acc < 1); }
-      if (acc > speed) acc = 0;
       const live=isLive(kind)?lives[kind]:null;
+      if(live&&!live.consolidation){for(const level of live.successes.keys())if(live.startConsolidation(level))break;}
+      if(live?.consolidation){acc=0;const mastery=live.consolidationTick(speed>60?24:12);if(mastery){if(mastery.mastered)live.persist?.();newAttempt();refreshAgent();}}
+      else {while (acc >= 1 && performance.now() - t0 < 12 && !live?.consolidation) { acc -= 1; decide(acc < 1); }}
+      if (acc > speed) acc = 0;
       if(live?.guard.pending){const report=live.guard.tick(speed>60?12:6);if(report){if(!report.accepted&&report.rejected>=3){live.restore(report.best.net);live.guard.rejected=0;panel.netChanged();}refreshAgent();}}
-      if(live&&performance.now()-t0<18){if(!live.consolidation){const level=[...live.successes.keys()].find(l=>!live.skills.has(l));if(level!==undefined&&live.completed%5===0)live.startConsolidation(level);}const mastery=live.consolidationTick(speed>60?16:8);if(mastery)refreshAgent();}
       playAgentEvents(now);
       frame++;
     } else if (state === 'playing') {
