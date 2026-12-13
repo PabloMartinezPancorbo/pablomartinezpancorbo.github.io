@@ -110,20 +110,36 @@ Do **not** run the full Cartesian product. First screen presets, then ablate one
 
 Use Save / load experiment to export exact float32 model/target weights, configuration, applied tuning history, imported tuning lineage, counters, visited levels, best shared checkpoint and available specialists. Tuning-only imports leave weights unchanged. Model imports require matching architecture, action space, environment version and training scope, with specialist re-verification. Export formats: `coin-picker-weights-v1` and `coin-picker-tuning-v1`. This is model portability, not a full reproducible training checkpoint: replay, successful traces, optimizer moments, RNG and environment state are not included in the JSON weight export. Browser-local skill storage is separate.
 
+## Composable modules
+
+Build each improvement once as a small module any game can use, then switch it on per
+game. Modules live in `gym/rl/`, work in Node (for offline training) and the browser,
+and don't depend on each other:
+
+| Module | What it does | Backlog idea |
+|---|---|---|
+| `gym/rl/stats.js` (`GymStats`) | Interquartile mean and bootstrap confidence intervals | 6 |
+| `gym/rl/motion.js` (`GymMotion.wrap`) | Wraps any environment so it also sees the previous decision's copy of chosen layers | 2 |
+| `gym/rl/frontier.js` (`GymFrontier.Frontier`) | Starts some attempts just before where recent attempts ended (a light step towards Go-Explore; not full state restore) | 3 |
+| `gym/rl/dueling.js` (`GymDueling.wrap`) | Swaps a DQN agent's network for a dueling one (Q = V + A − mean A) | 4 |
+
+`gym/platformer/learning.js` is used by both Super Coin Picker and Lead for All; move it
+into `gym/rl/` once Super Coin Picker's lab work on it settles, so nothing in flight breaks.
+
 ## Backlog, highest yield first
 
-| # | Idea | Why we expect it to help | Evidence | Effort | Status |
-|---|---|---|---|---|---|
-| 1 | **Many procedurally generated training levels** with disjoint validation and test seeds | Fixed levels encourage layout overfitting; sample diverse solvable obstacles and enemies. Retain existing game-specific splits for comparable benchmarks. | Procgen (Cobbe et al., 2020): generalisation depends on training diversity; no universal minimum number of maps. | Medium: generators using existing pieces and themes | Proposed |
-| 2 | **Motion in the observation**: add the previous frame's robot and projectile layers (or their velocities) | A single snapshot does not show which way a bullet or robot is moving, so dodging is guesswork | DQN stacks the last four frames because a single frame lacks velocity (Mnih et al., 2015) | Small | Proposed |
-| 3 | **Go-Explore-style starts**: archive the furthest and most novel states reached and start attempts from them | Late sections and bosses are rarely reached, so they are rarely practised. The simulator can save and restore any state. | Go-Explore: remember visited states, return to promising ones, then explore (Ecoffet et al., 2021) | Small to medium | Partly done: random safe starts |
-| 4 | **Audit and finish Rainbow-inspired components**: dueling heads, NoisyNet, distributional values | Complementary mechanisms can help, but test effects on our small environments | Rainbow (Hessel et al., 2018); Revisiting Rainbow (Obando Ceron & Castro, 2021) | Medium | Coin Picker has Double DQN, proportional PER, importance weights and n-step in shared learner; Lead and other games need separate parity checks. |
-| 5 | **Data augmentation** of the grid (random shifts or crops, dropout of cells) | Forces features that survive small changes, which helps on unseen levels | RAD: random crop and cutout improve Procgen generalisation, sometimes more than doubling the training levels (Laskin et al., 2020); DrAC picks augmentations automatically (Raileanu et al., 2021) | Small | Proposed |
-| 6 | **Several seeds with intervals**: 3 to 5 runs per configuration, interquartile mean and bootstrap confidence intervals | Our differences of a few percentage points may be noise | Agarwal et al., 2021 (NeurIPS outstanding paper, `rliable`) | Small, mostly compute | Proposed |
-| 7 | **Convolutional network** over the grid instead of a flat MLP | The same robot means the same thing anywhere on screen, which should transfer to new layouts | DQN's convolutional network; Procgen also finds larger models generalise better | Large: needs a conv layer in `gym/nn.js` and a JS training loop fast enough | Proposed |
-| 8 | **Train longer** (10M+ moves offline) | We train for 1–2M moves; published agents use 25M–200M | Procgen trains for 200M steps; DrAC reports at 25M | Small, compute only | Proposed |
-| 9 | **Partial versus full view** as a deliberate experiment, at equal training budget and seeds | Smaller inputs learn faster but see less. Which generalises better? | Our own early result on Lead for All; Super Coin Picker's attention maps | Small | Running |
-| 10 | **Reward checks**: compare progress-only, score-only and mixed rewards, and log what the agent actually does (e.g. how often it uses grenades) | Reward shaping can produce unintended behaviour | Our own finding: the level-1 agent throws grenades almost only at bosses | Small | Proposed |
+| # | Idea | Games | Why we expect it to help | Evidence | Effort | Status |
+|---|---|---|---|---|---|---|
+| 1 | **Many procedurally generated training levels** with disjoint validation and test seeds | Super Coin Picker, Lead for All (Maze already does this) | Fixed levels encourage layout overfitting; sample diverse solvable obstacles and enemies. Retain existing game-specific splits for comparable benchmarks. | Procgen (Cobbe et al., 2020): generalisation depends on training diversity; no universal minimum number of maps. | Medium: generators using existing pieces and themes | Proposed |
+| 2 | **Motion in the observation**: add the previous frame's robot and projectile layers (or their velocities) | Invaders, Super Coin Picker, Lead for All | A single snapshot does not show which way a bullet or robot is moving, so dodging is guesswork | DQN stacks the last four frames because a single frame lacks velocity (Mnih et al., 2015) | Small | Proposed |
+| 3 | **Go-Explore-style starts**: archive the furthest and most novel states reached and start attempts from them | Super Coin Picker, Lead for All | Late sections and bosses are rarely reached, so they are rarely practised. The simulator can save and restore any state. | Go-Explore: remember visited states, return to promising ones, then explore (Ecoffet et al., 2021) | Small to medium | Partly done: random safe starts |
+| 4 | **Audit and finish Rainbow-inspired components**: dueling heads, NoisyNet, distributional values | All | Complementary mechanisms can help, but test effects on our small environments | Rainbow (Hessel et al., 2018); Revisiting Rainbow (Obando Ceron & Castro, 2021) | Medium | Coin Picker has Double DQN, proportional PER, importance weights and n-step in shared learner; Lead and other games need separate parity checks. |
+| 5 | **Data augmentation** of the grid (random shifts or crops, dropout of cells) | Maze, Super Coin Picker, Lead for All | Forces features that survive small changes, which helps on unseen levels | RAD: random crop and cutout improve Procgen generalisation, sometimes more than doubling the training levels (Laskin et al., 2020); DrAC picks augmentations automatically (Raileanu et al., 2021) | Small | Proposed |
+| 6 | **Several seeds with intervals**: 3 to 5 runs per configuration, interquartile mean and bootstrap confidence intervals | All | Our differences of a few percentage points may be noise | Agarwal et al., 2021 (NeurIPS outstanding paper, `rliable`) | Small, mostly compute | Proposed |
+| 7 | **Convolutional network** over the grid instead of a flat MLP | Snake, Maze, Invaders, Super Coin Picker, Lead for All | The same robot means the same thing anywhere on screen, which should transfer to new layouts | DQN's convolutional network; Procgen also finds larger models generalise better | Large: needs a conv layer in `gym/nn.js` and a JS training loop fast enough | Proposed |
+| 8 | **Train longer** (10M+ moves offline) | All | We train for 1–2M moves; published agents use 25M–200M | Procgen trains for 200M steps; DrAC reports at 25M | Small, compute only | Proposed |
+| 9 | **Partial versus full view** as a deliberate experiment, at equal training budget and seeds | Super Coin Picker, Lead for All | Smaller inputs learn faster but see less. Which generalises better? | Our own early result on Lead for All; Super Coin Picker's attention maps | Small | Running |
+| 10 | **Reward checks**: compare progress-only, score-only and mixed rewards, and log what the agent actually does (e.g. how often it uses grenades) | All | Reward shaping can produce unintended behaviour | Our own finding: the level-1 agent throws grenades almost only at bosses | Small | Proposed |
 
 ### Immediate engineering/research priorities (Coin Picker; apply to Lead when appropriate)
 
@@ -156,7 +172,7 @@ These P0 items precede expensive training sweeps. They are code-review findings 
 ## Adding an idea (template)
 
 ```
-| N | **Short name**: what to change | Why it should help here | Source (paper, link or our own experiment) | Small / Medium / Large | Proposed |
+| N | **Short name**: what to change | Which games | Why it should help here | Source (paper, link or our own experiment) | Small / Medium / Large | Proposed |
 ```
 
 Rank it by expected gain on the unseen test level divided by effort. Move it into the
