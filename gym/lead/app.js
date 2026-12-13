@@ -558,71 +558,115 @@
 
 
   // ---- Watching the agent ---------------------------------------------------------------------------
+  // Two ways of seeing (a window around the hero, or the whole screen), and three ways to run
+  // each: a frozen pre-trained network, a fresh one learning from scratch, or the pre-trained
+  // one carrying on learning. Learning agents replay their best runs so they don't repeat old
+  // mistakes, and keep a copy of their best policy so far that you can restore.
   const arena = $('arena');
-  let mode = 'play', kind = 'multi', speed = 15, agentStage = 4, agentEnv = null, live = null, playSaved = null;
-  const networks = {trained: null, multi: null};
-  const F = Lead.FEATURES, ACTIONS = Lead.ACTIONS, fmt = n => Math.round(n).toLocaleString('en-GB');
+  let mode = 'play', kind = 'frozen-full', speed = 15, agentStage = 4, agentEnv = null, playSaved = null;
+  const fmt = n => Math.round(n).toLocaleString('en-GB');
+  const nets = {partial: null, full: null};           // pre-trained networks, by view
+  const learners = {};                                 // live learners, by kind
   const attempts = {};
   const key = () => kind + agentStage;
+  const spec = k => { const [learn, view] = k.split('-'); return {learn, view}; };
+  // which environment a kind runs in: the second generation, unless only the older full-screen network is available
+  const envFor = k => { const {learn, view} = spec(k); return learn !== 'scratch' && view === 'full' && nets.full && nets.full.v1 ? 'v1' : 'v2'; };
+  const ACTIONS_OF = k => envFor(k) === 'v1' ? Lead.ACTIONS : Lead.ACTIONS2;
+  const F_OF = k => envFor(k) === 'v1' ? Lead.FEATURES : Lead.features2(spec(k).view);
+  const VIEW_OF = k => envFor(k) === 'v1' ? {w: 20, h: 16} : Lead.VIEWS2[spec(k).view];
   const LIVE_OPTIONS = {hidden: [128, 64], gamma: 0.97, lr: 3e-4, epsSteps: 150000, epsEnd: 0.02, capacity: 50000, syncEvery: 2000, compact: true};
   const panel = new Viz.Panel($('inside'), {brain: 'net', memory: true});
   const argmax = q => { let b = 0; for (let i = 1; i < q.length; i++) if (q[i] > q[b]) b = i; return b; };
   const courses = {}, course = i => courses[i] ?? (courses[i] = new Lead.Game(1, i).arena - 3);
   const notes = {
-    multi: 'A neural network trained offline on the four training levels, then loaded here. It has never seen level 5, the test level. It plays without exploring: every move is its best guess.',
-    trained: 'A neural network trained offline on level 1 only. Compare it with the one trained on four levels, especially on the test level.',
-    live: 'A fresh network learning in your browser from random button presses, on the stage you pick. On Very fast it starts to get past the first robots after a few hundred attempts.',
+    frozen: 'A network trained offline on the four training levels, then loaded here and frozen: it never learns anything new, and plays without exploring. It has never seen level 5, the test level.',
+    scratch: 'A fresh network learning in your browser from random button presses, on the level you pick. It replays its best runs so it doesn\'t repeat old mistakes. On Very fast it starts to get past the first robots after a few hundred attempts.',
+    tune: 'The pre-trained network, carrying on learning in your browser on the level you pick. It explores a little, replays its best runs, and keeps a copy of its best policy so far, which you can restore if it gets worse. Once it learns on level 5, that level is no longer an unseen test for it.',
   };
-  function viewGrid(f) {
-    const N = Lead.VIEW_W * Lead.VIEW_H, grid = [];
+  const viewText = v => v === 'full' ? 'the whole screen' : 'a 10 × 8 window around the hero';
+  function viewGrid(f, w, h) {
+    const N = w * h, grid = [];
     for (let k = 0; k < N; k++) grid.push(f[4 * N + k] ? 2 : f[2 * N + k] ? 4 : f[N + k] >= .5 ? 3 : f[3 * N + k] ? 4 : f[k] ? 1 : 0);
     return grid;
   }
+  function makeLearner(k) {
+    const {learn, view} = spec(k), F = F_OF(k), actions = ACTIONS_OF(k);
+    const pre = learn === 'tune' ? nets[view] : null;
+    if (learn === 'tune' && !pre) return null;
+    const agent = new CoinLearning.Learner(F, actions, {...LIVE_OPTIONS, ...(pre ? {epsStart: .15, epsSteps: 40000, warmup: 500} : {})});
+    if (pre) { agent.net.copyFrom(pre.net); agent.target.copyFrom(pre.net); }
+    agent.history = []; agent.best = null; agent.bestAvg = -1;
+    return agent;
+  }
+  const learner = () => learners[kind] || (learners[kind] = makeLearner(kind));
   function refreshAgent() {
-    const list = attempts[key()] || (attempts[key()] = []), C = course(agentStage);
+    const list = attempts[key()] || (attempts[key()] = []), {learn, view} = spec(kind), live = learn !== 'frozen' ? learner() : null;
     $('a-tries').textContent = fmt(list.length);
     $('a-far').textContent = list.length ? `${fmt(Math.max(...list.map(a => a.d)))} tiles` : '–';
     $('a-clear').textContent = list.filter(a => a.cleared).length;
-    $('agent-note').textContent = notes[kind];
-    $('reset').hidden = kind !== 'live';
-    const network = networks[kind];
-    if (kind !== 'live') panel.setStatus({live: false, text: kind === 'multi' ? 'Pre-trained · levels 1–4' : 'Pre-trained · level 1', train: network ? `${fmt(network.moves)} moves · ${fmt(network.episodes)} attempts offline` : 'loading…', curve: network ? network.curve.map(p => p.avg) : []});
-    else panel.setStatus({live: true, text: 'Learning live', train: `${fmt(live ? live.steps : 0)} moves · ${fmt(list.length)} attempts`, curve: smoothed(list.map(a => a.d))});
-    panel.setBrainLabel(`${fmt(F)} → 128 → 64 → 9${kind === 'live' ? ' · fresh weights' : ''}`);
+    const pre = nets[view];
+    $('agent-note').textContent = (learn !== 'scratch' && !pre ? 'This pre-trained network is still training offline and will appear here soon. ' : '') + notes[learn] + ` It sees ${viewText(view)}.`;
+    $('reset').hidden = learn === 'frozen';
+    $('restore').hidden = learn === 'frozen'; $('restore').disabled = !(live && live.best);
+    const label = `${fmt(F_OF(kind))} → 128 → 64 → ${ACTIONS_OF(kind).length}`;
+    if (learn === 'frozen') {
+      panel.setStatus({live: false, text: `Frozen · ${view === 'full' ? 'full screen' : 'partial view'}`, train: pre ? `${fmt(pre.moves)} moves · ${fmt(pre.episodes)} attempts offline` : 'still training…', curve: pre ? pre.curve.map(p => p.avg) : []});
+      panel.setBrainLabel(label + ' · frozen weights');
+    } else {
+      panel.setStatus({live: true, text: learn === 'tune' ? 'Learning on from pre-trained' : 'Learning from scratch', train: `${fmt(live ? live.steps : 0)} moves · ${fmt(list.length)} attempts${live && live.best ? ` · best average ${Math.round(live.bestAvg)}%` : ''}`, curve: smoothed(list.map(a => a.d))});
+      panel.setBrainLabel(label + (learn === 'tune' ? ' · fine-tuning' : ' · fresh weights'));
+    }
     drawChart();
   }
   function smoothed(v, k = 20) { return v.map((_, i) => { const w = v.slice(Math.max(0, i - k + 1), i + 1); return w.reduce((a, b) => a + b, 0) / w.length; }); }
   function newAttempt() {
-    agentEnv = new Lead.LeadEnv({stage: agentStage}); game = agentEnv.game;
+    const v2 = envFor(kind) === 'v2';
+    agentEnv = v2 ? new Lead.LeadEnv2({stage: agentStage, view: spec(kind).view}) : new Lead.LeadEnv({stage: agentStage});
+    game = agentEnv.game;
     if (theme !== themeFor(agentStage)) { theme = themeFor(agentStage); resetWeather(); }
     stageIndex = agentStage; lastCam = 0;
+    const live = spec(kind).learn !== 'frozen' ? learner() : null;
+    if (live) live.beginEpisode(agentStage);
   }
   function decide(render) {
-    const net = kind === 'live' ? live && live.net : networks[kind] && networks[kind].net;
+    const {learn, view} = spec(kind), live = learn !== 'frozen' ? learner() : null;
+    const net = live ? live.net : nets[view] && nets[view].net;
     if (!net) return;
+    const F = F_OF(kind), actions = ACTIONS_OF(kind), V = VIEW_OF(kind);
     const s = agentEnv.features(new Float32Array(F));
     const greedy = argmax(net.forward(s));
-    const a = kind === 'live' ? live.choose(s) : greedy;
+    const a = live ? live.choose(s) : greedy;
     if (render) {
       const p = agentEnv.game.player;
-      panel.setSees([{grid: viewGrid(s), size: Lead.VIEW_W, label: 'The whole screen'},
-        {label: 'Weapon', value: p.gun === 'pistol' ? 'pistol' : p.gun}, {label: 'On the ground', on: p.onGround}]);
-      panel.setNet(net, s, a, ACTIONS.map(x => x.toLowerCase()));
-      panel.seesText = 'the whole screen'; panel.brainText = 'neural network';
+      panel.setSees([{grid: viewGrid(s, V.w, V.h), size: V.w, label: view === 'full' ? 'The whole screen' : 'A window around the hero'},
+        {label: 'Weapon', value: p.gun}, {label: 'Grenades', value: p.grenades}, {label: 'Storm ready', on: agentEnv.game.charge >= 100}]);
+      panel.setNet(net, s, a, actions.map(x => x.toLowerCase()));
+      panel.seesText = view === 'full' ? 'the whole screen' : 'a window'; panel.brainText = 'neural network';
     }
-    const o = agentEnv.step(ACTIONS[a]);
+    const o = agentEnv.step(actions[a]);
     frame += 4; updateWeather(game.camera);
-    if (kind === 'live') {
+    if (live) {
       live.remember(s, a, o.reward, agentEnv.features(new Float32Array(F)), o.done);
       if (live.steps % 400 === 0) panel.netChanged();
       panel.setMemory({size: live.size, capacity: live.capacity, sinceSync: live.steps % live.syncEvery, syncEvery: live.syncEvery, learning: live.size >= live.warmup});
     }
     if (render) {
       panel.gameText = `${Math.round(agentEnv.distance)} tiles`;
-      panel.step({move: ACTIONS[a], reward: o.reward, exploration: kind === 'live' ? live.exploration : 0, explored: a !== greedy});
+      panel.step({move: actions[a], reward: o.reward, exploration: live ? live.exploration : 0, explored: a !== greedy});
     }
     if (o.done) {
-      (attempts[key()] = attempts[key()] || []).push({d: Math.round(agentEnv.distance), cleared: o.result === 'cleared'});
+      const pct = Math.min(100, 100 * agentEnv.distance / course(agentStage)), cleared = o.result === 'cleared';
+      (attempts[key()] = attempts[key()] || []).push({d: Math.round(agentEnv.distance), cleared});
+      if (live) {
+        live.finishEpisode(pct / 100, cleared);
+        // keep the best policy so far, judged on the last 20 attempts
+        live.history.push(cleared ? 100 : pct);
+        if (live.history.length >= 20) {
+          const avg = live.history.slice(-20).reduce((x, y) => x + y, 0) / 20;
+          if (avg > live.bestAvg + 1) { live.bestAvg = avg; live.best = CoinLearning.clone(live.net); }
+        }
+      }
       newAttempt(); refreshAgent();
     }
   }
@@ -679,11 +723,15 @@
     $('exp-note').textContent = e.note;
     drawExperiment();
   }
-  Promise.all(['network.json?v=1', 'network-multi.json?v=1', 'experiment.json?v=2'].map(f => fetch(f).then(r => r.json()))).then(([n, m, e]) => {
-    networks.trained = {...n, net: NN.MLP.fromJSON(n.net)};
-    networks.multi = {...m, net: NN.MLP.fromJSON(m.net)};
-    panel.netChanged(); refreshAgent(); showExperiment(e);
-  }).catch(error => console.warn('Could not load the agent', error));
+  // pre-trained networks: the second generation if present, else the older full-screen one
+  const getJSON = f => fetch(f).then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([getJSON('network-v2-partial.json?v=1'), getJSON('network-v2-full.json?v=1'), getJSON('network-multi.json?v=1'), getJSON('experiment.json?v=2')]).then(([p, f, m, e]) => {
+    if (p) nets.partial = {...p, net: NN.MLP.fromJSON(p.net)};
+    if (f) nets.full = {...f, net: NN.MLP.fromJSON(f.net)};
+    else if (m) nets.full = {...m, net: NN.MLP.fromJSON(m.net), v1: true};
+    document.querySelectorAll('[data-kind]').forEach(b => { const {learn, view} = spec(b.dataset.kind); b.disabled = learn !== 'scratch' && !nets[view]; });
+    panel.netChanged(); newAttempt(); refreshAgent(); if (e) showExperiment(e);
+  });
 
   function setMode(next) {
     if (next === mode) return;
@@ -704,7 +752,6 @@
   document.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => {
     kind = b.dataset.kind;
     document.querySelectorAll('[data-kind]').forEach(o => o.setAttribute('aria-pressed', o === b));
-    if (kind === 'live' && !live) live = new NN.DQNAgent(F, ACTIONS, LIVE_OPTIONS);
     panel.netChanged(); newAttempt(); refreshAgent();
   }));
   document.querySelectorAll('[data-astage]').forEach(b => b.addEventListener('click', () => {
@@ -712,7 +759,8 @@
     document.querySelectorAll('[data-astage]').forEach(o => o.setAttribute('aria-pressed', o === b));
     newAttempt(); refreshAgent();
   }));
-  $('reset').addEventListener('click', () => { live = new NN.DQNAgent(F, ACTIONS, LIVE_OPTIONS); for (const k in attempts) if (k.startsWith('live')) delete attempts[k]; panel.netChanged(); newAttempt(); refreshAgent(); });
+  $('reset').addEventListener('click', () => { learners[kind] = makeLearner(kind); for (const k in attempts) if (k.startsWith(kind)) delete attempts[k]; panel.netChanged(); newAttempt(); refreshAgent(); });
+  $('restore').addEventListener('click', () => { const live = learners[kind]; if (!live || !live.best) return; live.restore(live.best); panel.netChanged(); newAttempt(); refreshAgent(); });
   document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
     speed = Number(b.dataset.speed);
     document.querySelectorAll('[data-speed]').forEach(o => o.setAttribute('aria-pressed', o === b));

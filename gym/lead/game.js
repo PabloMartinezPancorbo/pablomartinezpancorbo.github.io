@@ -893,9 +893,90 @@
     }
   }
 
+  // ---- Second-generation environment: every move a human has, and two ways of seeing --------
+  // 13 button combinations (move and shoot, jump either way, aim up or down, drop through
+  // planks, grenades on the move, the Lead Storm). 'full' sees the whole 20 × 16 screen;
+  // 'partial' sees a 10 × 8 window around the hero, mostly ahead. Both also know their
+  // weapon, grenades left, Storm gauge and the boss's health.
+  const ACTIONS2 = ['FIRE', 'RIGHT', 'LEFT', 'JUMP', 'RIGHT+JUMP', 'LEFT+JUMP', 'UP', 'RIGHT+UP', 'DOWN', 'DOWN+JUMP', 'GRENADE', 'RIGHT+GRENADE', 'STORM'];
+  const INPUTS2 = {
+    FIRE: {}, RIGHT: {right: true}, LEFT: {left: true}, JUMP: {jump: true}, 'RIGHT+JUMP': {right: true, jump: true}, 'LEFT+JUMP': {left: true, jump: true},
+    UP: {up: true}, 'RIGHT+UP': {right: true, up: true}, DOWN: {down: true}, 'DOWN+JUMP': {down: true, jump: true},
+    GRENADE: {bomb: true}, 'RIGHT+GRENADE': {right: true, bomb: true}, STORM: {super: true},
+  };
+  const GUNS = ['pistol', 'rapid', 'spread', 'laser', 'flame', 'missile'];
+  const VIEWS2 = {full: {w: 20, h: 16, back: null, up: null}, partial: {w: 10, h: 8, back: 2, up: 5}};
+  const EXTRA2 = 15;
+  const features2 = view => VIEWS2[view].w * VIEWS2[view].h * LAYERS + EXTRA2;
+  class LeadEnv2 extends LeadEnv {
+    constructor({random = Math.random, stage = 0, view = 'full'} = {}) { super({random, stage}); this.view = view; this.F = features2(view); }
+    step(action) {
+      const g = this.game, inp = INPUTS2[action] || {};
+      const before = {score: g.score, bossHp: g.boss && !g.boss.dead ? g.boss.hp : null};
+      for (let f = 0; f < 4; f++) {
+        g.step({...inp, fire: f % 2 === 0, bomb: inp.bomb && f === 0, super: inp.super && f === 0});
+        g.events.length = 0;
+        if (g.status !== 'playing' || g.player.dead) break;
+      }
+      return this.reward(before);
+    }
+    reward(before) {
+      const g = this.game, p = g.player;
+      this.decisions++;
+      let reward = -.01;
+      if (p.x > this.maxX) { reward += (p.x - this.maxX) / T; this.maxX = p.x; this.idle = 0; } else this.idle++;
+      reward += (g.score - before.score) / 400;
+      const b = g.boss;
+      if (b && before.bossHp !== null && b.hp < before.bossHp && isFinite(before.bossHp)) { reward += (before.bossHp - b.hp) * .15; this.idle = 0; }
+      let done = false;
+      if (p.dead) { reward -= 10; done = true; this.result = 'died'; }
+      else if (g.status === 'cleared' || (b && b.dead)) { reward += 40; done = true; this.result = 'cleared'; }
+      else if (this.idle > (g.bossLocked ? 900 : 300)) { reward -= 2; done = true; this.result = 'stuck'; }
+      return {reward, done, result: this.result};
+    }
+    features(out = new Float32Array(this.F)) {
+      const g = this.game, p = g.player, v = VIEWS2[this.view], N = v.w * v.h;
+      // the window's top-left tile
+      const cx = v.back === null ? Math.floor(g.camera / T) : Math.floor((p.x + p.w / 2) / T) - v.back;
+      const cy = v.up === null ? 1 : Math.floor((p.y + p.h - .01) / T) - v.up;
+      out.fill(0);
+      const mark = (layer, x, y, w, h, val = 1) => {
+        const i0 = Math.max(0, Math.floor(x / T) - cx), i1 = Math.min(v.w - 1, Math.floor((x + w - .01) / T) - cx);
+        const j0 = Math.max(0, Math.floor(y / T) - cy), j1 = Math.min(v.h - 1, Math.floor((y + h - .01) / T) - cy);
+        for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) out[layer * N + j * v.w + i] = val;
+      };
+      for (let j = 0; j < v.h; j++) for (let i = 0; i < v.w; i++) {
+        const ty = cy + j, c = ty >= ROWS ? '.' : g.tile(cx + i, ty);
+        if (SOLID.has(c) || c === '=') out[j * v.w + i] = c === '=' ? .5 : 1;
+      }
+      for (const e of g.enemies) {
+        if (!e.active || e.dead) continue;
+        if (e.kind === 'boss' && e.type === 'core') { const eye = g.coreEye(e); mark(1, e.x, e.y, e.w, e.h, .5); if (e.open) mark(1, eye.x, eye.y, eye.w, eye.h, 1); continue; }
+        mark(1, e.x, e.y, e.w, e.h, e.kind === 'boss' && e.type === 'hydra' ? .5 : 1);
+        if (e.kind === 'dragon') for (const q of e.segs) if (q) mark(1, q.x - 3, q.y - 3, 6, 6);
+      }
+      for (const h of g.hostile) {
+        if (h.kind === 'beam') { if (h.t > h.wait - 30) mark(2, h.x, h.y, h.w, h.h, h.t > h.wait ? 1 : .5); continue; }
+        if (h.kind === 'icicle' && h.t < h.wait) { mark(2, h.x - 2, GROUND * T - 8, 4, 8, .5); continue; }
+        mark(2, h.x - 2, h.y - 2, 4, 4);
+      }
+      for (const it of g.items) mark(3, it.x, it.y, it.w, it.h);
+      for (const h of g.hostages) if (h.state === 'tied') mark(3, h.x, h.y, h.w, h.h, .5);
+      for (const b of g.barrels) mark(1, b.x, b.y, b.w, b.h, .25);
+      mark(4, p.x, p.y, p.w, p.h);
+      let k = LAYERS * N;
+      out[k++] = p.vy / 4; out[k++] = p.onGround ? 1 : 0; out[k++] = p.facing; out[k++] = p.crouch ? 1 : 0;
+      out[k + GUNS.indexOf(p.gun)] = 1; k += GUNS.length;
+      out[k++] = Math.min(1, p.grenades / 10); out[k++] = g.charge / 100; out[k++] = g.charge >= 100 ? 1 : 0;
+      const b = g.boss;
+      out[k++] = g.bossLocked ? 1 : 0; out[k++] = b && !b.dead && b.maxHp ? Math.max(0, b.hp) / b.maxHp : 0;
+      return out;
+    }
+  }
+
   function overlap(a, b) { return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y; }
 
-  const api = {Game, T, SCREEN_W, SCREEN_H, ROWS, GROUND, POINTS, SOLID, STAGES: Stages.STAGES, AMMO, GUN, LeadEnv, ACTIONS, FEATURES, VIEW_W, VIEW_H, LAYERS};
+  const api = {Game, T, SCREEN_W, SCREEN_H, ROWS, GROUND, POINTS, SOLID, STAGES: Stages.STAGES, AMMO, GUN, LeadEnv, ACTIONS, FEATURES, VIEW_W, VIEW_H, LAYERS, LeadEnv2, ACTIONS2, VIEWS2, features2};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Lead = api;
 })(this);
