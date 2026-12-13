@@ -10,11 +10,13 @@
   const LEFT_OF = {UP: 'LEFT', LEFT: 'DOWN', DOWN: 'RIGHT', RIGHT: 'UP'};
   const RIGHT_OF = {UP: 'RIGHT', RIGHT: 'DOWN', DOWN: 'LEFT', LEFT: 'UP'};
 
-  function newGame(random = Math.random) {
+  // Two variants: with solid walls the border kills, as in the original Python
+  // game; with wrap the borders act as wormholes to the opposite side.
+  function newGame(random = Math.random, wrap = false) {
     const mid = SIZE >> 1;
     const game = {
       snake: [{x: mid, y: mid}, {x: mid - 1, y: mid}, {x: mid - 2, y: mid}],
-      dir: 'RIGHT', food: null, score: 0, steps: 0, hunger: 0, alive: true, random,
+      dir: 'RIGHT', food: null, score: 0, steps: 0, hunger: 0, alive: true, random, wrap,
     };
     placeFood(game);
     return game;
@@ -28,10 +30,11 @@
     game.food = {x: cell % SIZE, y: Math.floor(cell / SIZE)};
   }
 
-  // A cell is deadly if it is off the board or on the body. The tail cell is
-  // safe because the tail moves away on the same step.
+  // A cell is deadly if it is on the body, or off the board when the walls are
+  // solid. The tail cell is safe because the tail moves away on the same step.
   function deadly(game, x, y) {
-    if (x < 0 || y < 0 || x >= SIZE || y >= SIZE) return true;
+    if (game.wrap) { x = (x + SIZE) % SIZE; y = (y + SIZE) % SIZE; }
+    else if (x < 0 || y < 0 || x >= SIZE || y >= SIZE) return true;
     const body = game.snake;
     for (let i = 0; i < body.length - 1; i++) if (body[i].x === x && body[i].y === y) return true;
     return false;
@@ -59,6 +62,7 @@
     if (dir && dir !== OPPOSITE[game.dir]) game.dir = dir;
     const [dx, dy] = MOVES[game.dir], head = game.snake[0];
     const next = {x: head.x + dx, y: head.y + dy};
+    if (game.wrap) { next.x = (next.x + SIZE) % SIZE; next.y = (next.y + SIZE) % SIZE; }
     game.steps++;
     if (deadly(game, next.x, next.y)) { game.alive = false; return 'died'; }
     game.snake.unshift(next);
@@ -139,8 +143,8 @@
   }
 
   // Play one whole game without drawing it. Returns the score.
-  function playGame(agent, learn = true, random = Math.random) {
-    const game = newGame(random);
+  function playGame(agent, learn = true, random = Math.random, wrap = false) {
+    const game = newGame(random, wrap);
     while (game.alive && !starving(game)) agentStep(agent, game, learn, random);
     if (learn) finishGame(agent);
     return game.score;
