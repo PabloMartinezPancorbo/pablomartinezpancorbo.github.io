@@ -9,81 +9,41 @@
   const PHYS = {gravity: .2, maxFall: 4, walk: 1.1, jump: 3.7, cut: .45};
   const POINTS = {robot: 100, rabbit: 120, mushroom: 150, dog: 300, wolf: 250, mecha: 1000, dragon: 1500,
     ship: 800, drone: 150, boss: 10000, crate: 20, barrel: 50, ingot: 100, hostage: 500, knife: 50, rescue: 1000};
-  const HP = {robot: 3, rabbit: 2, mushroom: 5, dog: 6, wolf: 4, mecha: 26, dragon: 20, ship: 10, drone: 2, boss: 140};
+  const HP = {robot: 3, rabbit: 2, mushroom: 5, dog: 6, wolf: 4, mecha: 26, dragon: 20, ship: 10, drone: 2, head: 40};
   const SIZE = {robot: [8, 16], rabbit: [10, 13], mushroom: [12, 14], dog: [16, 12], wolf: [16, 10], mecha: [18, 22],
-    dragon: [14, 10], ship: [22, 8], drone: [11, 10], boss: [50, 32]};
-  const AIR = new Set(['dragon', 'ship', 'drone']);
-  const CONTACT = new Set(['rabbit', 'dog', 'wolf', 'mecha', 'dragon', 'boss']);   // touching these is fatal
+    dragon: [14, 10], ship: [22, 8], drone: [11, 10], head: [14, 10]};
+  // the five bosses: size, health, and whether they fly
+  const BOSS = {crab: {size: [50, 32], hp: 140}, gunship: {size: [44, 18], hp: 170, air: true}, mammoth: {size: [52, 32], hp: 210},
+    hydra: {size: [34, 24], hp: Infinity}, core: {size: [34, 96], hp: 260}};
+  const AIR = new Set(['dragon', 'ship', 'drone', 'head']);
+  const CONTACT = new Set(['rabbit', 'dog', 'wolf', 'mecha', 'dragon', 'boss', 'head']);   // touching these is fatal
+  // weapons from crates: starting ammo (the laser and flamethrower count frames of fire)
+  const AMMO = {R: 200, S: 40, L: 240, F: 150, M: 30};
+  const GUN = {R: 'rapid', S: 'spread', L: 'laser', F: 'flame', M: 'missile'};
+  const Stages = typeof module === 'object' && module.exports ? require('./stages.js') : root.LeadStages;
 
   function seeded(seed) {
     let a = seed >>> 0;
     return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   }
 
-  // ---- The mission, built in code so it stays easy to read and edit -------------------
-  // Tiles: # ground  b brick  = plank (stand on it, jump up through it)  s sandbag
-  //        m metal  c crate (breaks after 3 hits)
-  function buildLevel() {
-    const W = 236, rows = Array.from({length: ROWS}, () => Array(W).fill('.'));
-    const things = [], deco = [];
-    const fill = (x0, x1, y0, y1, c) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) rows[y][x] = c; };
-    const pit = (x0, x1) => fill(x0, x1, GROUND, ROWS - 1, '.');
-    const put = (kind, x, feet = GROUND, extra = {}) => things.push({kind, x, feet, ...extra});
-    fill(0, W - 1, GROUND, ROWS - 1, '#');
-
-    // A · the outskirts: learn to run, jump and shoot
-    deco.push(['palm', 4], ['palm', 13], ['palm', 27]);
-    put('ingot', 8, 14); put('ingot', 10, 14); put('ingot', 12, 14);
-    fill(17, 18, 13, 14, 'c'); put('ingot', 17, 12);
-    put('robot', 22); put('rabbit', 30); put('robot', 33);
-    put('hostage', 36, GROUND, {gives: 'R'});
-
-    // B · the ruined town
-    fill(42, 50, 11, 14, 'b'); put('mushroom', 46, 11); put('robot', 49, 11);
-    fill(53, 53, 13, 14, 's');
-    put('barrel', 56); put('barrel', 57); put('robot', 59); put('robot', 61); put('dog', 66);
-    fill(64, 71, 11, 11, '='); put('ingot', 65, 11); put('ingot', 67, 11); put('hostage', 70, 11, {gives: 'S'});
-    put('rabbit', 69); put('rabbit', 74); put('drone', 78, 5);
-    fill(80, 83, 12, 14, 'b'); put('robot', 81, 12);
-    deco.push(['palm', 58], ['palm', 76]);
-
-    // C · the broken bridge
-    pit(89, 96); fill(91, 94, 13, 13, '=');
-    put('ingot', 92, 13); put('ingot', 93, 13);
-    put('wolf', 102); put('ship', 104, 4); put('wolf', 110);
-    put('mushroom', 114); fill(118, 119, 13, 14, 's'); put('robot', 118, 13); put('robot', 121);
-    put('hostage', 125, GROUND, {gives: 'G'}); fill(127, 127, 14, 14, 'c'); fill(128, 128, 13, 14, 'c'); put('ingot', 128, 12);
-    deco.push(['palm', 99], ['palm', 122]);
-
-    // D · the machine camp
-    fill(134, 136, 12, 14, 'm'); put('dog', 140); put('drone', 142, 5);
-    fill(144, 151, 10, 10, '='); put('robot', 146, 10); put('ingot', 149, 10);
-    put('mecha', 156);
-    put('barrel', 163); put('robot', 165); put('robot', 167); put('dog', 172);
-    fill(170, 171, 12, 14, 'm');
-    put('dragon', 178, 6);
-    put('hostage', 182, GROUND, {gives: 'P'});
-    fill(186, 192, 11, 11, '='); put('mushroom', 189, 11); put('rabbit', 186); put('rabbit', 191);
-    put('wolf', 196); put('drone', 198, 5); put('drone', 202, 4);
-    put('hostage', 205, GROUND, {gives: 'R'}); put('robot', 209); put('ship', 210, 4);
-    deco.push(['palm', 179], ['palm', 203]);
-
-    // E · the foundry gate: the Scrap Crab
-    put('boss', 226);
-    return {w: W, rows, things, deco, arena: 216, start: 3};
-  }
-
   const SOLID = new Set(['#', 'b', 's', 'm', 'c']);
 
   class Game {
-    constructor(seed = 1) {
+    constructor(seed = 1, stage = 0) {
       this.random = seeded(seed);
-      const L = buildLevel();
+      this.stage = Stages.STAGES[stage]; this.stageIndex = stage;
+      const L = this.stage.build();
       this.w = L.w; this.tiles = L.rows; this.deco = L.deco; this.arena = L.arena;
+      // harder stages: robots recover faster, fire faster shots and take more hits
+      const k = this.stage.level;
+      this.cdRate = 1 + .13 * k; this.spdMul = 1 + .07 * k; this.hpMul = 1 + .15 * k;
+      this.slippery = this.stage.theme === 'tundra';
+      this.beam = null; this.storm = 0;
       this.crateHp = new Map();
       this.player = this.newPlayer(L.start * T);
       this.camera = 0; this.frame = 0;
-      this.score = 0; this.lives = 3; this.nextLife = 20000;
+      this.score = 0; this.lives = 3; this.nextLife = 20000; this.charge = 0;
       this.rescued = 0;
       this.enemies = []; this.shots = []; this.hostile = []; this.grenades = []; this.effects = []; this.items = [];
       this.hostages = []; this.barrels = [];
@@ -104,7 +64,7 @@
     }
     newPlayer(x) {
       return {x, y: GROUND * T - PH, w: PW, h: PH, vx: 0, vy: 0, onGround: true, facing: 1, crouch: false, aim: 'fwd',
-        gun: 'pistol', ammo: Infinity, grenades: 10, cd: 0, shootT: 0, throwT: 0, knifeT: 0, invuln: 90,
+        gun: 'pistol', ammo: Infinity, ammoMax: 1, grenades: 10, cd: 0, shootT: 0, throwT: 0, knifeT: 0, invuln: 90,
         dead: false, deadT: 0, phase: 0, drop: 0};
     }
 
@@ -159,6 +119,7 @@
     }
     addScore(n) {
       this.score += n;
+      this.charge = Math.min(100, this.charge + n / 50);     // Lead Storm charges as Pb comes in
       if (this.score >= this.nextLife) { this.nextLife += 20000; this.lives = Math.min(9, this.lives + 1); this.events.push('life'); }
     }
 
@@ -167,7 +128,9 @@
       if (this.status !== 'playing') return;
       this.frame++;
       const pressed = k => input[k] && !this.prev[k];
+      this.beam = null;
       this.updatePlayer(input, pressed);
+      this.updateStorm(input, pressed);
       this.prev = {...input};
       this.spawn();
       this.updateCamera();
@@ -179,13 +142,13 @@
       this.updateHostages();
       for (const b of this.barrels) if (b.flash) b.flash--;
       for (const fx of this.effects) fx.t++;
-      this.effects = this.effects.filter(fx => fx.t < (fx.kind === 'boom' ? fx.life : fx.kind === 'gear' ? 70 : 18));
+      this.effects = this.effects.filter(fx => fx.t < (fx.kind === 'boom' ? fx.life : fx.kind === 'gear' ? 70 : fx.kind === 'puff' ? 14 : 18));
       for (const fx of this.effects) if (fx.kind === 'gear') { fx.x += fx.vx; fx.y += fx.vy; fx.vy += .15; }
       this.enemies = this.enemies.filter(e => !e.gone && (e.kind === 'boss' || e.x + e.w > this.camera - 48));
       if (this.shake > 0) this.shake--;
       if (this.boss && this.boss.dead) {
         this.clearT++;
-        if (this.clearT % 9 === 0 && this.clearT < 150) this.boom(this.boss.x + this.random() * 50, this.boss.y + this.random() * 30, 14, 0, false);
+        if (this.clearT % 9 === 0 && this.clearT < 150) this.boom(this.boss.x + this.random() * this.boss.w, this.boss.y + this.random() * this.boss.h, 14, 0, false);
         if (this.clearT === 200) {
           this.addScore(this.rescued * POINTS.rescue);
           this.status = 'cleared'; this.events.push('clear');
@@ -225,8 +188,10 @@
       // move
       const dir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
       if (dir) p.facing = dir;
-      p.vx = dir * (p.crouch ? .45 : PHYS.walk);
-      if (p.vx) p.phase += Math.abs(p.vx) * .11; else p.phase = 0;
+      const target = dir * (p.crouch ? .45 : PHYS.walk);
+      p.vx = this.slippery && p.onGround ? p.vx + (target - p.vx) * .07 : target;
+      if (Math.abs(p.vx) < .02) p.vx = 0;
+      if (dir) p.phase += Math.abs(p.vx) * .11; else p.phase = 0;
       this.moveX(p, p.vx);
       if (p.x < this.camera) p.x = this.camera;
       if (p.x > this.camera + SCREEN_W - p.w) p.x = this.camera + SCREEN_W - p.w;
@@ -259,6 +224,7 @@
     }
     touches(p, e) {
       if (e.kind === 'dragon') return overlap(p, e) || e.segs.some(s => overlap(p, {x: s.x - 3, y: s.y - 3, w: 6, h: 6}));
+      if (e.kind === 'boss' && e.type === 'core') return false;   // the Core is a wall: its weapons do the damage
       const m = e.kind === 'boss' ? 4 : 2;    // a little forgiveness at the edges
       return overlap(p, {x: e.x + m, y: e.y + m, w: e.w - 2 * m, h: e.h - m});
     }
@@ -290,14 +256,69 @@
         const j = (this.random() - .5) * .6;
         this.shots.push({x: ox, y: oy + (vy ? 0 : j * 4), vx: vx * 1.2 + (vx ? 0 : j), vy: vy * 1.2 + (vy ? 0 : 0), dmg: 1, kind: 'rapid'});
         p.cd = 4; p.ammo--; this.events.push('rapid');
-      } else {
+      } else if (p.gun === 'spread') {
         for (const a of [-.22, 0, .22]) {
           const c = Math.cos(a), s = Math.sin(a);
           this.shots.push({x: ox, y: oy, vx: vx * c - vy * s, vy: vx * s + vy * c, dmg: 1, kind: 'spread'});
         }
         p.cd = 13; p.ammo--; this.events.push('spread');
+      } else if (p.gun === 'laser') {
+        this.fireBeam(ox, oy, Math.sign(vx), Math.sign(vy));
+        p.cd = 0; p.ammo--; if (this.frame % 6 === 0) this.events.push('beam');
+      } else if (p.gun === 'flame') {
+        for (let i = 0; i < 2; i++) {
+          const j = (this.random() - .5) * .9;
+          this.shots.push({x: ox, y: oy, vx: vx * .62 + (vx ? 0 : j), vy: vy * .62 + (vy ? 0 : j) - (vx ? .15 : 0), dmg: .45, kind: 'flame', life: 22, pierce: true, hit: new Set()});
+        }
+        p.cd = 3; p.ammo--; if (this.frame % 9 === 0) this.events.push('flame');
+      } else if (p.gun === 'missile') {
+        this.shots.push({x: ox, y: oy, vx: vx * .3 || (this.random() - .5), vy: vy * .3 || -.3, dmg: 0, kind: 'missile', home: true, t: 0});
+        p.cd = 16; p.ammo--; this.events.push('rocket');
       }
-      if (p.ammo <= 0) { p.gun = 'pistol'; p.ammo = Infinity; }
+      if (p.ammo <= 0) { p.gun = 'pistol'; p.ammo = Infinity; this.events.push('empty'); }
+    }
+
+    // the laser: a beam that pierces every robot in its path until it meets a wall
+    fireBeam(ox, oy, dx, dy) {
+      let len = 0;
+      while (len < 170 && !this.solidAt(ox + dx * len, oy + dy * len)) len += 2;
+      const box = dx ? {x: dx > 0 ? ox : ox - len, y: oy - 1.5, w: len, h: 3} : {x: ox - 1.5, y: dy > 0 ? oy : oy - len, w: 3, h: len};
+      this.beam = {x0: ox, y0: oy, x1: ox + dx * len, y1: oy + dy * len};
+      if (this.frame % 3) return;
+      for (const e of this.enemies) if (e.active && !e.dead && this.hitTest(box, e)) this.hitEnemy(e, .6, box);
+      for (const b of this.barrels) if (!b.gone && overlap(box, b)) this.hitBarrel(b, 1);
+      for (const h of this.hostages) if (h.state === 'tied' && overlap(box, h)) this.free(h);
+      const cx = Math.floor((ox + dx * len) / T), cy = Math.floor((oy + dy * len) / T);
+      if (this.frame % 12 === 0) this.hitCrate(cx, cy, 1);
+    }
+    // where a robot can be hit; armoured parts only spark
+    hitTest(box, e) {
+      if (e.kind === 'dragon') return overlap(box, e) || e.segs.some(q => overlap(box, {x: q.x - 4, y: q.y - 4, w: 8, h: 8}));
+      if (e.kind === 'boss' && e.type === 'hydra') return false;
+      return overlap(box, e);
+    }
+    hitEnemy(e, dmg, box) {
+      if (e.kind === 'boss' && e.type === 'core') {
+        const eye = this.coreEye(e);
+        if (!e.open || !overlap(box, eye)) { if (this.frame % 4 === 0) this.events.push('clank'); return false; }
+      }
+      this.damage(e, dmg);
+      return true;
+    }
+    coreEye(e) { return {x: e.x + 2, y: e.y + e.h - 22, w: 18, h: 18}; }
+
+    updateStorm(input, pressed) {
+      const p = this.player;
+      if (pressed('super') && this.charge >= 100 && !p.dead && !this.storm) { this.storm = 100; this.charge = 0; this.events.push('storm'); this.shake = 12; }
+      if (!this.storm) return;
+      this.storm--;
+      if (this.storm % 4 === 0) {
+        // half the slugs fall on robots, the rest across the screen
+        const targets = this.enemies.filter(e => e.active && !e.dead && e.x < this.camera + SCREEN_W && e.x + e.w > this.camera);
+        const t = targets.length && this.random() < .6 ? targets[Math.floor(this.random() * targets.length)] : null;
+        const x = t ? t.x + t.w / 2 + (this.random() - .5) * 6 : this.camera + 8 + this.random() * (SCREEN_W - 16);
+        this.shots.push({x, y: -6, vx: 0, vy: 5.5, dmg: 0, kind: 'slug', boom: 16, bdmg: 5});
+      }
     }
 
     free(h) {
@@ -311,7 +332,8 @@
       const p = this.player;
       if (it.kind === 'ingot') { this.addScore(POINTS.ingot); this.events.push('ingot'); return; }
       if (it.gives === 'G') p.grenades = Math.min(99, p.grenades + 10);
-      else { p.gun = it.gives === 'R' ? 'rapid' : 'spread'; p.ammo = it.gives === 'R' ? 150 : 40; }
+      else if (p.gun === GUN[it.gives]) { p.ammo = Math.min(999, p.ammo + AMMO[it.gives]); p.ammoMax = Math.max(p.ammoMax, p.ammo); }   // same gun: top it up
+      else { p.gun = GUN[it.gives]; p.ammo = AMMO[it.gives]; p.ammoMax = p.ammo; }
       this.events.push('pickup');
     }
 
@@ -319,14 +341,30 @@
     spawn() {
       while (this.pending.length && this.pending[0].col * T < this.camera + SCREEN_W + 24) {
         const s = this.pending.shift();
-        const [w, h] = SIZE[s.kind];
-        const e = {kind: s.kind, x: s.col * T, y: s.bottom - h, w, h, vx: 0, vy: 0, hp: HP[s.kind], facing: -1,
+        const spec = s.kind === 'boss' ? BOSS[this.stage.boss] : null;
+        const [w, h] = spec ? spec.size : SIZE[s.kind];
+        const e = {kind: s.kind, x: s.col * T, y: s.bottom - h, w, h, vx: 0, vy: 0, hp: spec ? spec.hp : Math.round(HP[s.kind] * this.hpMul), facing: -1,
           t: 0, cd: 40 + Math.floor(this.random() * 40), state: 'idle', flash: 0, active: true, dead: false, onGround: false, phase: 0};
         if (s.kind === 'dragon') { e.trail = []; e.segs = []; e.x = this.camera + SCREEN_W + 10; e.home = 0; }
         if (s.kind === 'ship') e.x = this.camera + SCREEN_W + 4;
-        if (s.kind === 'boss') { e.x = this.arena * T + SCREEN_W + 4; e.state = 'enter'; this.boss = e; }
+        if (s.kind === 'boss') this.setupBoss(e, spec);
         this.enemies.push(e);
       }
+    }
+    setupBoss(e, spec) {
+      e.type = this.stage.boss; e.maxHp = spec.hp; e.state = 'enter'; this.boss = e;
+      const left = this.arena * T;
+      if (e.type === 'gunship') { e.x = left + SCREEN_W + 10; e.y = 16; }
+      else if (e.type === 'core') { e.x = left + SCREEN_W - e.w; e.y = GROUND * T - e.h; e.state = 'closed'; e.open = false; e.t = -60; }
+      else if (e.type === 'hydra') {
+        e.x = left + SCREEN_W - e.w - 2; e.y = GROUND * T - e.h; e.state = 'rise'; e.rise = 40; e.heads = [];
+        for (let i = 0; i < 3; i++) {
+          const hd = {kind: 'head', x: e.x, y: e.y, w: 14, h: 10, vx: 0, vy: 0, hp: 60, facing: -1, t: i * 40, cd: 60 + i * 50, state: 'idle',
+            flash: 0, active: true, dead: false, phase: 0, body: e, slot: i};
+          e.heads.push(hd); this.enemies.push(hd);
+        }
+        e.maxHp = 180;
+      } else { e.x = left + SCREEN_W + 4; }
     }
     updateCamera() {
       const p = this.player;
@@ -347,15 +385,15 @@
       }
       const p = this.player, dx = (p.x + p.w / 2) - (e.x + e.w / 2), adx = Math.abs(dx), sgn = Math.sign(dx) || 1;
       const visible = e.x < this.camera + SCREEN_W && e.x + e.w > this.camera;
-      e.t++; if (e.cd > 0) e.cd--;
+      e.t++; if (e.cd > 0) e.cd -= this.cdRate;
       const gravity = () => { e.vy = Math.min(e.vy + PHYS.gravity, PHYS.maxFall); this.moveY(e, e.vy); if (e.y > ROWS * T) e.gone = true; };
       const walk = speed => {
         if (!e.onGround) return;
         if (!this.groundAhead(e, Math.sign(speed))) { e.vx = 0; return; }
         if (this.moveX(e, speed)) e.vx = 0;
       };
-      const shoot = (x, y, vx, vy, kind, extra = {}) => this.hostile.push({x, y, vx, vy, kind, t: 0, ...extra});
-      if (AIR.has(e.kind) && (e.t > (e.kind === 'dragon' ? 2400 : 1500) || (this.bossLocked && e.kind !== 'boss'))) {
+      const shoot = (x, y, vx, vy, kind, extra = {}) => this.hostile.push({x, y, vx: vx * this.spdMul, vy: vy * this.spdMul, kind, t: 0, ...extra});
+      if (AIR.has(e.kind) && e.kind !== 'head' && !e.minion && (e.t > (e.kind === 'dragon' ? 2400 : 1500) || this.bossLocked)) {
         e.y -= 1.2; e.x += e.kind === 'ship' ? 1.5 : 0;
         if (e.trail) { e.trail.unshift({x: e.x + e.w / 2, y: e.y + e.h / 2}); e.trail.pop(); e.segs = [7, 14, 21, 28, 35, 42].map(i => e.trail[Math.min(i, e.trail.length - 1)]); }
         if (e.y < -60) e.gone = true;
@@ -451,14 +489,15 @@
           if (visible && adx < 8 && e.cd <= 0) { e.cd = 80; shoot(e.x + 5, e.y + 11, 0, .8, 'bomb'); this.events.push('drop'); }
           break;
         }
-        case 'boss': this.updateBoss(e, dx, adx, sgn, shoot); break;
+        case 'head': this.updateHead(e, dx, shoot); break;
+        case 'boss': ({crab: this.updateCrab, gunship: this.updateGunship, mammoth: this.updateMammoth, hydra: this.updateHydra, core: this.updateCore})[e.type].call(this, e, dx, adx, sgn, shoot); break;
       }
       e.facing = e.facing || -1;
     }
-    updateBoss(e, dx, adx, sgn, shoot) {
+    updateCrab(e, dx, adx, sgn, shoot) {
       const floor = GROUND * T - e.h, left = this.arena * T + 4, right = this.arena * T + SCREEN_W - e.w - 4;
       e.y = floor;
-      const rage = e.hp < HP.boss / 2;
+      const rage = e.hp < e.maxHp / 2;
       if (e.state === 'enter') { e.x -= .5; e.phase += .05; if (e.x <= right - 8) { e.state = 'walk'; e.t = 0; this.events.push('roar'); } return; }
       if (e.state === 'walk') {
         e.dir = e.dir || -1;
@@ -486,19 +525,147 @@
       }
     }
 
+    // ---- Stage 2: a hovering gunship. Aim up.
+    updateGunship(e, dx, adx, sgn, shoot) {
+      const left = this.arena * T + 4, right = this.arena * T + SCREEN_W - e.w - 4, rage = e.hp < e.maxHp / 2;
+      e.phase += .5;
+      const hover = 16 + Math.sin(e.t / 26) * 4;
+      if (e.state === 'enter') { e.x -= .9; e.y = hover; if (e.x <= right - 20) { e.state = 'sweep'; e.t = 0; e.dir = -1; this.events.push('roar'); } return; }
+      e.y += (hover - e.y) * .1;
+      if (e.state === 'sweep') {
+        e.x += e.dir * (rage ? 1.1 : .75);
+        if (e.x < left) { e.x = left; e.dir = 1; } if (e.x > right) { e.x = right; e.dir = -1; }
+        if (e.t % (rage ? 9 : 14) === 0) { shoot(e.x + e.w / 2 + (this.random() - .5) * 24, e.y + e.h, dx / 140, 1.9, 'bolt'); this.events.push('laser'); }
+        if (e.t > 210) { e.t = 0; e.state = this.random() < .5 ? 'bombs' : 'salvo'; }
+      } else if (e.state === 'bombs') {
+        const tx = this.player.x - e.w / 2 + 4;
+        e.x += Math.max(-1.3, Math.min(1.3, (tx - e.x) * .05)); e.x = Math.max(left, Math.min(right, e.x));
+        if (e.t % 22 === 0 && e.t > 20) { shoot(e.x + e.w / 2, e.y + e.h, 0, .6, 'bomb'); this.events.push('drop'); }
+        if (e.t > (rage ? 140 : 110)) { e.t = 0; e.state = 'sweep'; }
+      } else if (e.state === 'salvo') {
+        if (e.t === 20 || e.t === 50 || (rage && e.t === 80)) { for (const d of [-1, 1]) shoot(e.x + e.w / 2 + d * 16, e.y + 8, d * .9, -.6, 'missile', {homing: true}); this.events.push('missile'); }
+        if (e.t > 110) { e.t = 0; e.state = 'sweep'; }
+      }
+    }
+    // ---- Stage 3: the Frost Mammoth. Get up on a ledge when it charges.
+    updateMammoth(e, dx, adx, sgn, shoot) {
+      const left = this.arena * T + 2, right = this.arena * T + SCREEN_W - e.w - 2, rage = e.hp < e.maxHp / 2;
+      e.y = GROUND * T - e.h;
+      if (e.state === 'enter') { e.x -= .5; e.phase += .05; e.facing = -1; if (e.x <= right) { e.state = 'walk'; e.t = 0; this.events.push('roar'); } return; }
+      if (e.state === 'walk') {
+        e.facing = sgn;
+        if (adx > 30) { e.x += sgn * (rage ? .5 : .32); e.phase += .05; }
+        e.x = Math.max(left, Math.min(right, e.x));
+        if (e.t > (rage ? 70 : 100)) { e.t = 0; const r = this.random(); e.state = r < .4 ? 'charge' : r < .7 ? 'shards' : 'stomp'; e.dir = sgn; }
+      } else if (e.state === 'charge') {
+        if (e.t === 1) this.events.push('roar');
+        if (e.t > 50) {
+          e.x += e.dir * (rage ? 3.2 : 2.6); e.phase += .25;
+          if (e.x <= left || e.x >= right) { e.x = Math.max(left, Math.min(right, e.x)); this.shake = 12; this.events.push('slam'); e.state = 'walk'; e.t = 0;
+            for (let i = 0; i < 3; i++) shoot(this.arena * T + 20 + this.random() * 120, 12, 0, 0, 'icicle', {wait: 20 + i * 10}); }
+        }
+      } else if (e.state === 'shards') {
+        if (e.t === 30 || (rage && e.t === 55)) {
+          for (const k of [0, 1, 2]) shoot(e.x + (e.facing > 0 ? e.w : 0), e.y + 12, e.facing * (1 + k * .55), -2.4 - k * .25, 'shard');
+          this.events.push('spore');
+        }
+        if (e.t > 80) { e.state = 'walk'; e.t = 0; }
+      } else if (e.state === 'stomp') {
+        if (e.t === 30) {
+          this.shake = 10; this.events.push('slam');
+          const n = rage ? 6 : 4;
+          for (let i = 0; i < n; i++) shoot(this.arena * T + 10 + (i + this.random() * .8) * (140 / n), 12, 0, 0, 'icicle', {wait: 30 + i * 6});
+        }
+        if (e.t > 75) { e.state = 'walk'; e.t = 0; }
+      }
+    }
+    // ---- Stage 4: the Hydra. Its body is armoured; take out all three heads.
+    updateHydra(e) {
+      e.y = GROUND * T - e.h;
+      if (e.state === 'rise') { if (this.bossLocked && --e.rise <= 0) { e.state = 'fight'; this.events.push('roar'); } }
+      if (e.state === 'fight' && e.heads.every(h => h.dead)) this.killBoss(e);
+      e.hp = e.heads.reduce((a, h) => a + Math.max(0, h.hp), 0);
+    }
+    hydraAnchor(h) { const b = h.body; return {x: b.x + 6 + h.slot * 9, y: b.y + 6}; }
+    updateHead(h, dx, shoot) {
+      const b = h.body, a = this.hydraAnchor(h);
+      h.active = b.state === 'fight';
+      if (!h.active) { h.x = a.x - 7; h.y = a.y; return; }
+      const alive = b.heads.filter(q => !q.dead).length;
+      const home = [{x: -58, y: -46}, {x: -38, y: -74}, {x: -22, y: -26}][h.slot];
+      let tx = a.x + home.x + Math.sin((h.t + h.slot * 50) / 40) * 10, ty = a.y + home.y + Math.sin((h.t + h.slot * 30) / 23) * 8;
+      if (h.state === 'bite') { tx = this.player.x - 4; ty = this.player.y; if (h.t2++ > 50) h.state = 'idle'; }
+      else if (h.t % (420 - alive * 40) === 200 + h.slot * 60) { h.state = 'bite'; h.t2 = 0; this.events.push('howl'); }
+      const sp = h.state === 'bite' ? .05 : .04;
+      h.x += (tx - h.x) * sp; h.y += (ty - h.y) * sp; h.y = Math.min(h.y, GROUND * T - h.h - 2);
+      h.facing = dx < 0 ? -1 : 1;
+      if (h.cd <= 0 && h.state !== 'bite') {
+        h.cd = 130 - (3 - alive) * 30;
+        const p = this.player, ang = Math.atan2(p.y + 7 - (h.y + 5), p.x + 4 - (h.x + 7));
+        shoot(h.x + 7, h.y + 6, Math.cos(ang) * 1.4, Math.sin(ang) * 1.4, 'fire'); this.events.push('fire');
+        h.mouth = 20;
+      }
+      if (h.mouth) h.mouth--;
+    }
+    // ---- Stage 5: the Core. Shoot the eye while it is open.
+    updateCore(e, dx, adx, sgn, shoot) {
+      const left = this.arena * T, rage = e.hp < e.maxHp / 2;
+      if (!this.bossLocked) { e.t = -60; return; }
+      if (e.state === 'closed') {
+        e.open = false;
+        if (e.t === 30) {
+          const drones = this.enemies.filter(q => q.minion && !q.dead).length;
+          for (let i = drones; i < 2; i++) this.spawnMinion('drone', e.x - 10 - i * 30, 20 + i * 10);
+        }
+        if (e.t > (rage ? 70 : 110)) { e.state = 'open'; e.t = 0; e.open = true; this.events.push('roar'); e.attack = this.random() < .5 ? 'ring' : 'beam'; }
+      } else if (e.state === 'open') {
+        const eye = this.coreEye(e), cx = eye.x + eye.w / 2, cy = eye.y + eye.h / 2;
+        if ((e.attack === 'ring' || rage) && e.t % 36 === 10) {
+          const n = rage ? 10 : 8, off = e.t / 50;
+          for (let i = 0; i < n; i++) { const a = Math.PI / 2 + (i / n) * Math.PI + off; shoot(cx, cy, Math.cos(a) * 1.1, Math.sin(a) * 1.1, 'orb'); }
+          this.events.push('plasma');
+        }
+        if (e.attack === 'beam' && e.t === 20) {
+          const low = this.random() < .5;
+          this.hostile.push({kind: 'beam', x: left, y: GROUND * T - (low ? 5 : 13), w: e.x - left, h: 4, vx: 0, vy: 0, t: 0, wait: 50, life: 100, low});
+          this.events.push('charge');
+        }
+        if (e.t > 170) { e.state = 'closed'; e.t = 0; e.open = false; }
+      }
+    }
+    spawnMinion(kind, x, y) {
+      const [w, h] = SIZE[kind];
+      this.enemies.push({kind, x, y, w, h, vx: 0, vy: 0, hp: HP[kind], facing: -1, t: 0, cd: 60, state: 'idle', flash: 0, active: true, dead: false, phase: 0, minion: true});
+    }
+    killBoss(e) {
+      if (e.dead) return;
+      e.dead = true; e.t = 0; this.addScore(POINTS.boss); this.events.push('bossDie');
+      this.boom(e.x + e.w / 2, e.y + e.h / 2, 20, 0, false);
+      for (const q of this.enemies) if (q.minion && !q.dead) { q.dead = true; this.boom(q.x + 5, q.y + 5, 10, 0, false); }
+      this.hostile = [];
+    }
+
     damage(e, n, how = 'shot') {
       if (e.dead) return;
+      if (e.kind === 'boss' && (e.type === 'hydra' || (e.type === 'core' && !e.open))) { this.events.push('clank'); return; }
       e.hp -= n; e.flash = 4;
       if (e.kind === 'boss' && e.state === 'enter') e.hp += n;
-      if (e.hp > 0) { this.events.push(e.kind === 'boss' ? 'bossHit' : 'hit'); return; }
+      if (e.hp > 0) { this.events.push(e.kind === 'boss' || e.kind === 'head' ? 'bossHit' : 'hit'); return; }
+      if (e.kind === 'boss') { this.killBoss(e); return; }
       e.dead = true; e.t = 0;
-      this.addScore(POINTS[e.kind] + (how === 'knife' ? POINTS.knife : 0));
+      this.addScore((POINTS[e.kind] || 2000) + (how === 'knife' ? POINTS.knife : 0));
+      // robots sometimes drop lead or a weapon crate
+      if (e.kind !== 'head' && !e.minion) {
+        const r = this.random();
+        if (r < .06) this.items.push({kind: 'crate', gives: 'RSLFMG'[Math.floor(this.random() * 6)], x: e.x + e.w / 2 - 6, y: e.y, w: 12, h: 11, vy: -2});
+        else if (r < .16) this.items.push({kind: 'ingot', x: e.x + e.w / 2 - 6, y: e.y, w: 13, h: 8, vy: -2});
+      }
       const big = ['mecha', 'dragon', 'ship', 'boss'].includes(e.kind);
       this.boom(e.x + e.w / 2, e.y + e.h / 2, big ? 18 : 11, 0, false);
       if (e.kind === 'dragon') for (const s of e.segs) this.boom(s.x, s.y, 9, 0, false);
       for (let i = 0; i < (big ? 7 : 3); i++) this.effects.push({kind: 'gear', x: e.x + e.w / 2, y: e.y + e.h / 2, vx: (this.random() - .5) * 3, vy: -1.5 - this.random() * 2, t: 0});
       if (big && this.random() < .7) this.items.push({kind: 'ingot', x: e.x + e.w / 2 - 6, y: e.y, w: 13, h: 8, vy: -2});
-      this.events.push(e.kind === 'boss' ? 'bossDie' : 'robotDie');
+      this.events.push('robotDie');
     }
     boom(x, y, r, dmg, hostile) {
       this.effects.push({kind: 'boom', x, y, r, t: 0, life: 22});
@@ -521,15 +688,26 @@
     // ---- projectiles
     updateShots() {
       for (const s of this.shots) {
+        if (s.kind === 'missile') this.steer(s);
+        if (s.kind === 'flame') { s.vx *= .97; s.vy -= .02; if (--s.life <= 0) { s.gone = true; continue; } }
         s.x += s.vx; s.y += s.vy;
-        if (s.x < this.camera - 8 || s.x > this.camera + SCREEN_W + 8 || s.y < -8 || s.y > SCREEN_H + 8) { s.gone = true; continue; }
+        if (s.x < this.camera - 8 || s.x > this.camera + SCREEN_W + 8 || s.y < -12 || s.y > SCREEN_H + 8) { s.gone = true; continue; }
         const cx = Math.floor(s.x / T), cy = Math.floor(s.y / T);
-        if (this.solid(cx, cy)) { this.hitCrate(cx, cy, 1); s.gone = true; this.effects.push({kind: 'spark', x: s.x, y: s.y, t: 0}); continue; }
+        const pop = () => { if (s.kind === 'missile') this.boom(s.x, s.y, 12, 4, false); else if (s.kind === 'slug') this.boom(s.x, s.y, s.boom, s.bdmg, false); };
+        if (this.solid(cx, cy)) {
+          if (s.kind === 'slug' && s.y < 24) { /* falling in from the sky */ }
+          else { this.hitCrate(cx, cy, 1); s.gone = true; pop(); if (s.kind !== 'flame') this.effects.push({kind: 'spark', x: s.x, y: s.y, t: 0}); continue; }
+        }
         const box = {x: s.x - 2, y: s.y - 1.5, w: 4, h: 3};
         for (const e of this.enemies) {
           if (!e.active || e.dead || e.x > this.camera + SCREEN_W) continue;
-          const hit = e.kind === 'dragon' ? overlap(box, e) || e.segs.some(q => overlap(box, {x: q.x - 4, y: q.y - 4, w: 8, h: 8})) : overlap(box, e);
-          if (hit) { this.damage(e, s.dmg); s.gone = true; this.effects.push({kind: 'spark', x: s.x, y: s.y, t: 0}); break; }
+          if (s.pierce && s.hit.has(e)) continue;
+          if (this.hitTest(box, e)) {
+            if (s.kind === 'missile' || s.kind === 'slug') { s.gone = true; pop(); break; }
+            const ok = this.hitEnemy(e, s.dmg, box);
+            if (s.pierce) { s.hit.add(e); continue; }
+            s.gone = true; this.effects.push({kind: ok ? 'spark' : 'clank', x: s.x, y: s.y, t: 0}); break;
+          }
         }
         if (s.gone) continue;
         for (const b of this.barrels) if (!b.gone && overlap(box, b)) { this.hitBarrel(b, 1); s.gone = true; break; }
@@ -537,6 +715,26 @@
         for (const h of this.hostages) if (h.state === 'tied' && overlap(box, h)) { this.free(h); s.gone = true; break; }
       }
       this.shots = this.shots.filter(s => !s.gone);
+    }
+    // homing missiles turn towards the nearest robot in front of them
+    steer(s) {
+      s.t++;
+      let best = null, bd = 1e9;
+      for (const e of this.enemies) {
+        if (!e.active || e.dead || (e.kind === 'boss' && e.type === 'hydra')) continue;
+        const tx = e.kind === 'boss' && e.type === 'core' ? this.coreEye(e) : e;
+        const d = Math.hypot(tx.x + tx.w / 2 - s.x, tx.y + tx.h / 2 - s.y);
+        if (d < bd && d < 150) { bd = d; best = tx; }
+      }
+      const sp = Math.min(3.6, 1 + s.t * .08);
+      let ang = Math.atan2(s.vy, s.vx);
+      if (best && s.t > 6) {
+        const want = Math.atan2(best.y + best.h / 2 - s.y, best.x + best.w / 2 - s.x);
+        let d = want - ang; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+        ang += Math.max(-.12, Math.min(.12, d));
+      }
+      s.vx = Math.cos(ang) * sp; s.vy = Math.sin(ang) * sp;
+      if (s.t % 3 === 0) this.effects.push({kind: 'puff', x: s.x, y: s.y, t: 0});
     }
     updateGrenades() {
       for (const g of this.grenades) {
@@ -550,7 +748,7 @@
           if (!g.bounced) { g.bounced = true; g.vy = -1.4; g.vx *= .6; } else g.boom = true;
         }
         const box = {x: g.x - 2, y: g.y - 2, w: 4, h: 4};
-        if (this.enemies.some(e => e.active && !e.dead && (overlap(box, e) || (e.kind === 'dragon' && e.segs.some(q => Math.abs(q.x - g.x) < 6 && Math.abs(q.y - g.y) < 6))))) g.boom = true;
+        if (this.enemies.some(e => e.active && !e.dead && (this.hitTest(box, e) || (e.kind === 'boss' && overlap(box, e))))) g.boom = true;
         if (g.t > 90 || g.y > ROWS * T) g.boom = true;
         if (g.boom) this.boom(g.x, g.y - 2, 20, 8, false);
       }
@@ -567,17 +765,26 @@
           if (h.t > 25 && h.homing) { const dx = p.x + 4 - h.x; h.vx += Math.sign(dx) * .05; h.vx = Math.max(-1.4, Math.min(1.4, h.vx)); }
         }
         if (h.kind === 'bomb' || h.kind === 'plasma') h.vy = Math.min(h.vy + .05, 2.4);
+        if (h.kind === 'shard') h.vy += .1;
+        if (h.kind === 'icicle') { if (h.t < h.wait) continue; h.vy = Math.min(h.vy + .14, 4); }
+        if (h.kind === 'beam') {
+          if (h.t > h.life) { h.gone = true; continue; }
+          if (h.t > h.wait && !p.dead && !p.invuln && overlap(h, p)) this.kill();
+          if (h.t === h.wait + 1) { this.events.push('zap'); this.shake = 6; }
+          continue;
+        }
         h.x += h.vx; h.y += h.vy;
-        const r = {laser: [5, 2], bullet: [3, 2], spore: [4, 4], missile: [6, 4], fire: [5, 5], plasma: [5, 5], bomb: [4, 5], shell: [7, 5], mortar: [5, 5], wave: [8, 6]}[h.kind];
+        const r = {laser: [5, 2], bolt: [2, 5], bullet: [3, 2], spore: [4, 4], missile: [6, 4], fire: [5, 5], plasma: [5, 5], orb: [4, 4], bomb: [4, 5],
+          shell: [7, 5], mortar: [5, 5], wave: [8, 6], shard: [4, 4], icicle: [4, 8]}[h.kind];
         const box = {x: h.x - r[0] / 2, y: h.y - r[1] / 2, w: r[0], h: r[1]};
-        const explosive = ['missile', 'bomb', 'plasma', 'mortar', 'shell'].includes(h.kind);
+        const explosive = ['missile', 'bomb', 'plasma', 'mortar', 'shell', 'icicle'].includes(h.kind);
         if (h.kind !== 'wave' && this.solidAt(h.x, h.y)) {
           h.gone = true;
           if (explosive) this.boom(h.x, h.y - 3, 12, 1, true); else this.effects.push({kind: 'spark', x: h.x, y: h.y, t: 0});
           continue;
         }
         if (h.kind === 'wave' && (h.t > 90 || this.solidAt(h.x + Math.sign(h.vx) * 5, h.y))) { h.gone = true; continue; }
-        if (h.x < this.camera - 16 || h.x > this.camera + SCREEN_W + 16 || h.y > SCREEN_H + 8 || h.y < -40) { h.gone = true; continue; }
+        if (h.x < this.camera - 16 || h.x > this.camera + SCREEN_W + 16 || h.y > SCREEN_H + 8 || h.y < -60) { h.gone = true; continue; }
         if (!p.dead && !p.invuln && overlap(box, p)) {
           h.gone = true;
           if (explosive) this.boom(h.x, h.y, 12, 1, true);
@@ -613,7 +820,7 @@
 
   function overlap(a, b) { return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y; }
 
-  const api = {Game, T, SCREEN_W, SCREEN_H, ROWS, GROUND, POINTS, SOLID, buildLevel};
+  const api = {Game, T, SCREEN_W, SCREEN_H, ROWS, GROUND, POINTS, SOLID, STAGES: Stages.STAGES, AMMO, GUN};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Lead = api;
 })(this);
