@@ -298,12 +298,12 @@
   // Four independent live learners can coexist. Bound replay allocation for phones.
   // Scratch and transfer use the same replay budget within each observation type.
   const LIVE_OPTIONS = {gamma: 0.97, lr: 3e-4, epsSteps: 150000, epsEnd: 0.02, syncEvery: 2000};
-  function newLive(k,reset=false) {
+  function newLive(k,reset=false,config=null) {
     const v=VIEWS[k], transfer=isTransfer(k), source=transfer?networks[sourceKey(k)]?.net:null;
     if(transfer&&!source)return null;
     const agent=new CoinLearning.Learner(v.F,ACTIONS,{...LIVE_OPTIONS,hidden:v.hidden,
       capacity:v.screen?6000:10000,compact:true,batch:24,warmup:64,Env:v.Env,
-      ...(transfer?{lr:1e-4,epsStart:.10,epsSteps:30000}:{lr:2e-4})});
+      ...(transfer?{lr:1e-4,epsStart:.10,epsSteps:30000}:{}),...(config||{})});
     if(source){
       // Copy both networks, never share mutable weights with frozen evaluation.
       agent.net.copyFrom(source);agent.target.copyFrom(source);
@@ -372,6 +372,8 @@
     $('live-comparison-title').textContent='Learning live · '+(VIEWS[kind].screen?'Full-screen':'Partial')+' view: scratch vs pre-trained';
     if(!live)panel.mem=null;
     else panel.setMemory({size:live.size,capacity:live.capacity,sinceSync:live.steps%live.syncEvery,syncEvery:live.syncEvery,learning:live.size>=live.warmup});
+    $('rl-lab').hidden=!isLive(kind);
+    $('export-weights').disabled=isLive(kind)?!live:!frozenNetwork(kind);
     $('reset').hidden = !isLive(kind);
     $('live-compare').hidden = !isLive(kind);
     if (!isLive(kind)) {
@@ -566,7 +568,7 @@
       // Preserve learners and histories; clean and adaptation pools are isolated.
       ensureLive();
       agentEvents.length=0;nextAgentSound=0;
-      panel.netChanged();newAttempt();refreshAgent();drawExperiment();
+      panel.netChanged();newAttempt();refreshAgent();drawExperiment();if($('rl-lab').open)loadConfig();
     }
   });
   updateLevelUI();showPlayState();
@@ -578,7 +580,7 @@
     if(!isLive(kind)&&!snapshots[sourceKey(kind)])frozenSource='offline';
     document.querySelectorAll('[data-kind]').forEach(o => o.setAttribute('aria-pressed', o === b));
     ensureLive();
-    panel.netChanged(); newAttempt(); refreshAgent();
+    panel.netChanged(); newAttempt(); refreshAgent();if($('rl-lab').open)loadConfig();
   }));
   $('frozen-source').addEventListener('change',()=>{
     if(isLive(kind))return;
@@ -595,7 +597,32 @@
     panel.netChanged();newAttempt();refreshAgent();
   });
   $('restore-best').addEventListener('click',()=>{const live=lives[kind];if(!isLive(kind)||!live?.guard.best)return;live.restore(live.guard.best.net);panel.netChanged();newAttempt();refreshAgent();});
-  $('reset').addEventListener('click', () => { if(!isLive(kind))return; const next=newLive(kind,true); if(!next)return; lives[kind]=next; for(const [level,history] of histories)if((level===-2||level>=2?'adapt':'clean')===scope())history[kind]=[]; panel.netChanged(); newAttempt(); refreshAgent(); });
+  $('reset').addEventListener('click', () => { if(!isLive(kind))return; const next=newLive(kind,true,lives[kind]?.config); if(!next)return; lives[kind]=next; for(const [level,history] of histories)if((level===-2||level>=2?'adapt':'clean')===scope())history[kind]=[]; panel.netChanged(); newAttempt(); refreshAgent(); });
+  // Experiment controls are intentionally applied only on request, not while editing.
+  const hpFields=[...document.querySelectorAll('[data-hp]')];
+  function showConfig(cfg){for(const field of hpFields)field.value=cfg[field.dataset.hp];}
+  function readConfig(){return CoinLearning.settings(Object.fromEntries(hpFields.map(f=>[f.dataset.hp,Number(f.value)])));}
+  function loadConfig(){const live=lives[kind];if(live){showConfig(live.config);$('rl-preset').value='custom';}}
+  $('rl-lab').addEventListener('toggle',()=>{if($('rl-lab').open)loadConfig();});
+  $('rl-preset').addEventListener('change',()=>{const p=CoinLearning.PRESETS[$('rl-preset').value];if(p)showConfig(p);});
+  $('apply-hp').addEventListener('click',()=>{const live=lives[kind];if(!isLive(kind)||!live)return;
+    const cfg=live.configure(readConfig());showConfig(cfg);newAttempt();refreshAgent();
+    $('hp-status').textContent='Applied to current learner. Working weights and verified skills retained; changing return horizon or discount clears incompatible replay.';
+  });
+  $('new-hp-run').addEventListener('click',()=>{if(!isLive(kind)||!lives[kind])return;
+    const cfg=readConfig(),next=newLive(kind,true,cfg);if(!next)return;lives[kind]=next;
+    for(const [level,history] of histories)if((level===-2||level>=2?'adapt':'clean')===scope())history[kind]=[];
+    newAttempt();refreshAgent();$('hp-status').textContent='New run started with selected settings. Saved memory for this learner was reset.';
+  });
+  $('export-weights').addEventListener('click',()=>{
+    const live=isLive(kind)?lives[kind]:null,source=frozenNetwork(kind);if(!live&&!source)return;
+    const serialize=n=>({sizes:[...n.sizes],W:n.W.map(w=>Array.from(w)),b:n.b.map(b=>Array.from(b))});
+    const payload=live?live.exportWeights():{format:'coin-picker-weights-v1',algorithm:'Frozen neural policy',net:serialize(source.net),actions:[...ACTIONS],inputs:VIEWS[kind].F,trainingLevels:source.trainingLevels||[1],moves:source.moves,certification:source.certification||null};
+    Object.assign(payload,{game:'super-coin-picker',observation:VIEWS[kind].screen?'full-screen':'partial',environmentVersion:'course-v5',mode:kind,scope:live?scope():'frozen',selectedLevel:agentLevel,exportedAt:new Date().toISOString()});
+    const blob=new Blob([JSON.stringify(payload)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='coin-picker-'+kind+'-'+Date.now()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+    $('export-status').textContent='Weights exported as JSON. Includes current and available validated/skill policies; not a full replay or optimizer checkpoint.';
+  });
   document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
     speed = Number(b.dataset.speed);
     agentEvents.length = 0; nextAgentSound = 0;
