@@ -374,6 +374,9 @@
     else panel.setMemory({size:live.size,capacity:live.capacity,sinceSync:live.steps%live.syncEvery,syncEvery:live.syncEvery,learning:live.size>=live.warmup});
     $('rl-lab').hidden=!isLive(kind);
     $('export-weights').disabled=isLive(kind)?!live:!frozenNetwork(kind);
+    $('export-tuning').disabled=!isLive(kind)||!live;
+    $('import-model').disabled=!isLive(kind)||!live;
+    $('import-tuning').disabled=!isLive(kind)||!live;
     $('reset').hidden = !isLive(kind);
     $('live-compare').hidden = !isLive(kind);
     if (!isLive(kind)) {
@@ -614,14 +617,55 @@
     for(const [level,history] of histories)if((level===-2||level>=2?'adapt':'clean')===scope())history[kind]=[];
     newAttempt();refreshAgent();$('hp-status').textContent='New run started with selected settings. Saved memory for this learner was reset.';
   });
+  function downloadJSON(payload,name){
+    const blob=new Blob([JSON.stringify(payload)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+  }
+  $('export-tuning').addEventListener('click',()=>{
+    const live=lives[kind];if(!isLive(kind)||!live)return;
+    downloadJSON({format:'coin-picker-tuning-v1',game:'super-coin-picker',config:{...live.config},configHistory:live.configHistory,steps:live.steps,observation:VIEWS[kind].screen?'full-screen':'partial',exportedAt:new Date().toISOString()},'coin-picker-tuning-'+Date.now()+'.json');
+    $('export-status').textContent='Tuning exported: applied parameters and their change history. Unapplied edits are not included.';
+  });
+  async function importSelected(withModel){
+    const file=$('import-file').files[0],status=$('export-status'),selected=kind,context=scope(),current=lives[kind];
+    if(!isLive(kind)||!current){status.textContent='Choose a live learning agent first.';return;}
+    if(!file){status.textContent='Choose a Coin Picker JSON file first.';return;}
+    if(file.size>50*1024*1024){status.textContent='File too large (50 MB maximum).';return;}
+    try{
+      const data=JSON.parse(await file.text());
+      if(mode!=='agent'||kind!==selected||scope()!==context||lives[kind]!==current)throw Error('Agent changed while reading the file. Please retry.');
+      if(!withModel){
+        const cfg=CoinLearning.readTuning(data);current.configure(cfg);showConfig(cfg);$('rl-preset').value='custom';newAttempt();refreshAgent();
+        status.textContent='Imported and applied hyperparameters only. Existing model weights and verified skills retained.';
+        return;
+      }
+      const v=VIEWS[kind],sizes=[v.F,...v.hidden,ACTIONS.length],restored=CoinLearning.readExperiment(data,sizes,ACTIONS);
+      if(context==='clean'&&(data.scope!=='clean'||restored.visits.some(l=>l>=2)))throw Error('This model is not labelled as clean training. Select a test level or all-five continual learning to import it without contaminating the training curriculum.');
+      const best=$('import-policy').value==='validated';
+      if(best&&!restored.validated)throw Error('This file contains no validated shared policy. Choose working weights instead.');
+      if(best){restored.net=restored.validated;restored.target=CoinLearning.clone(restored.net);}
+      const agent=new CoinLearning.Learner(v.F,ACTIONS,{...restored.config,hidden:v.hidden,capacity:v.screen?6000:10000,compact:true,warmup:64,Env:v.Env});
+      CoinLearning.restoreExperiment(agent,restored);
+      agent.guard=new CoinLearning.Guard(v.Env,ACTIONS,context==='adapt'?[0,1,2,3,4]:[0,1]);agent.guard.start(agent.net,agent.steps,agent.visits);
+      agent.storageStatus='Imported experiment · session memory; export to save';
+      // Imported weights remain separate from the previous browser-local skill archive.
+      // Any external certification is re-evaluated instead of trusted.
+      agent.importedSkills=restored.skills.slice();
+      lives[kind]=agent;
+      for(const [level,history] of histories)if((level===-2||level>=2?'adapt':'clean')===context)history[kind]=[];
+      showConfig(agent.config);$('rl-preset').value='custom';panel.netChanged();newAttempt();refreshAgent();
+      status.textContent='Imported '+(best?'validated':'working')+' weights, settings and tuning history. Replay and Adam start fresh; imported specialist policies require local verification.';
+    }catch(e){status.textContent='Import rejected: '+e.message;}
+  }
+  $('import-model').addEventListener('click',()=>importSelected(true));
+  $('import-tuning').addEventListener('click',()=>importSelected(false));
   $('export-weights').addEventListener('click',()=>{
     const live=isLive(kind)?lives[kind]:null,source=frozenNetwork(kind);if(!live&&!source)return;
     const serialize=n=>({sizes:[...n.sizes],W:n.W.map(w=>Array.from(w)),b:n.b.map(b=>Array.from(b))});
     const payload=live?live.exportWeights():{format:'coin-picker-weights-v1',algorithm:'Frozen neural policy',net:serialize(source.net),actions:[...ACTIONS],inputs:VIEWS[kind].F,trainingLevels:source.trainingLevels||[1],moves:source.moves,certification:source.certification||null};
     Object.assign(payload,{game:'super-coin-picker',observation:VIEWS[kind].screen?'full-screen':'partial',environmentVersion:'course-v5',mode:kind,scope:live?scope():'frozen',selectedLevel:agentLevel,exportedAt:new Date().toISOString()});
-    const blob=new Blob([JSON.stringify(payload)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-    a.href=url;a.download='coin-picker-'+kind+'-'+Date.now()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
-    $('export-status').textContent='Weights exported as JSON. Includes current and available validated/skill policies; not a full replay or optimizer checkpoint.';
+    downloadJSON(payload,'coin-picker-'+kind+'-'+Date.now()+'.json');
+    $('export-status').textContent='Experiment exported as JSON: weights, applied parameters, tuning history, and available validated/skill policies. Replay and optimizer state are not included.';
   });
   document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
     speed = Number(b.dataset.speed);
@@ -641,7 +685,7 @@
       acc += dt * speed;
       const t0 = performance.now();
       const live=isLive(kind)?lives[kind]:null;
-      if(live&&!live.consolidation){for(const level of live.successes.keys())if(live.startConsolidation(level))break;}
+      if(live&&!live.consolidation){const imported=live.importedSkills?.shift();if(imported&&!live.skills.has(imported.level)&&(scope()==='adapt'||imported.level<2)){live.consolidation={level:imported.level,net:CoinLearning.clone(imported.net),phase:'verify',updates:0,round:0,seedIndex:0,env:null,decisions:0,imported:true};}else for(const level of live.successes.keys())if(live.startConsolidation(level))break;}
       if(live?.consolidation){acc=0;const mastery=live.consolidationTick(speed>60?24:12);if(mastery){if(mastery.mastered)live.persist?.();newAttempt();refreshAgent();}}
       else {while (acc >= 1 && performance.now() - t0 < 12 && !live?.consolidation) { acc -= 1; decide(acc < 1); }}
       if (acc > speed) acc = 0;
