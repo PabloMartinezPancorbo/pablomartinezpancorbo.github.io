@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pong: play it, or watch an agent learn it · Retro RL Gym</title>
+  <meta name="description" content="Play Pong against a reinforcement learning agent, or watch it learn to return the ball from scratch.">
+  <link rel="icon" href="../../assets/mark.svg?v=2" type="image/svg+xml">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
+  </script>
+  <link rel="stylesheet" href="../../assets/portfolio.css?v=4">
+  <link rel="stylesheet" href="../gym.css?v=1">
+  <style>
+    .board { aspect-ratio:3/2 }
+    .score { position:absolute; top:.4em; left:0; right:0; display:flex; justify-content:center; gap:2.2em; font:400 clamp(1.6rem,4vw,2.6rem)/1 var(--title); color:var(--line); pointer-events:none; font-variant-numeric:tabular-nums }
+    .score span { min-width:1ch; text-align:center }
+    .pad { grid-template-columns:repeat(2,72px); grid-template-rows:54px }
+    .pad .up,.pad .down { grid-row:1 }
+    .pad .up { grid-column:1 }
+    .pad .down { grid-column:2 }
+    .legend .full i { background:var(--teal) }
+    .legend .simple i { background:var(--accent) }
+    .compare .chip.primary { margin-top:1em }
+    .compare .status { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-top:.8em; min-height:1.3em }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="../">← Retro RL Gym</a>
+      <button class="mode" id="mode-toggle" type="button">Dark mode</button>
+    </header>
+
+    <section class="head">
+      <p class="eyebrow">Retro RL Gym <span>/</span> Pong</p>
+      <h1>Play Pong against an agent, or watch it <em>learn</em></h1>
+      <p>The agent plays the right paddle. It starts by moving at random, misses almost everything, and gradually learns to follow the ball and send it back.</p>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-play" aria-selected="false" type="button">Play</button>
+      <button role="tab" id="tab-agent" aria-selected="true" type="button">Watch the agent learn</button>
+    </div>
+
+    <main class="stage" id="stage" data-mode="agent">
+      <div>
+        <div class="board">
+          <canvas id="board" aria-label="Pong court"></canvas>
+          <div class="score play-only" aria-live="polite"><span id="s-you">0</span><span id="s-agent">0</span></div>
+          <div class="overlay" id="overlay" hidden>
+            <h2 id="ov-title">You are on the left</h2>
+            <p id="ov-text">Up and down arrows or W and S. On a phone, drag on the court. First to 5 wins.</p>
+            <button class="btn" id="ov-btn" type="button">Start</button>
+          </div>
+        </div>
+        <div class="pad play-only" aria-label="Paddle buttons">
+          <button class="up" data-move="-1" type="button" aria-label="Up">↑</button>
+          <button class="down" data-move="1" type="button" aria-label="Down">↓</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="stats play-only">
+          <div><span>You</span><b id="p-you">0</b></div>
+          <div><span>Agent</span><b id="p-agent">0</b></div>
+          <div><span>Longest rally</span><b id="p-rally">0</b></div>
+        </div>
+        <div class="note play-only">
+          <p>You are playing a trained agent that sees the exact position and direction of the ball. Hitting the ball with the end of your paddle sends it off at an angle.</p>
+          <p>The ball speeds up as the rally goes on.</p>
+        </div>
+
+        <div class="options agent-only">
+          <div class="edges" role="group" aria-label="What the agent sees">
+            <span>Agent sees</span>
+            <button class="chip" data-view="full" type="button" aria-pressed="true">Everything</button>
+            <button class="chip" data-view="simple" type="button" aria-pressed="false">Only above or below</button>
+          </div>
+        </div>
+        <div class="stats agent-only">
+          <div><span>Points played</span><b id="a-points">0</b></div>
+          <div><span>Points won (last 100)</span><b id="a-win">–</b></div>
+          <div><span>Returns per point</span><b id="a-ret">–</b></div>
+        </div>
+        <div class="controls agent-only" role="group" aria-label="Speed">
+          <button class="chip" data-speed="10" type="button" aria-pressed="false">Slow</button>
+          <button class="chip" data-speed="30" type="button" aria-pressed="true">Fast</button>
+          <button class="chip" data-speed="600" type="button" aria-pressed="false">Very fast</button>
+        </div>
+        <div class="controls agent-only">
+          <button class="chip primary" id="train" type="button">Train 500 points instantly</button>
+          <button class="chip" id="reset" type="button">Start from scratch</button>
+        </div>
+        <p class="label agent-only">Share of points won, per 50 points</p>
+        <canvas class="chart agent-only" id="chart" aria-label="Share of points won over time"></canvas>
+        <div class="note agent-only">
+          <p><b>How it learns.</b> Each tick it chooses up, stay or down. Returning the ball is worth +1, winning the point +2 and missing −10. It keeps a score for every move in every situation it can tell apart, and updates it from what happens next.</p>
+          <p>With "Everything" it sees the ball's column, its height relative to the paddle and its direction: about 1,400 situations to learn. With "Only above or below" it sees just 6.</p>
+        </div>
+
+        <div class="compare agent-only">
+          <p class="eyebrow">Experiment</p>
+          <h2>How much does the agent need to see?</h2>
+          <p class="note">Trains 5 fresh agents with each view for 3,000 points against the same computer player, and tracks the share of points they win.</p>
+          <button class="chip primary" id="run-exp" type="button">Run the experiment</button>
+          <p class="status" id="exp-status"></p>
+          <canvas class="chart" id="exp-chart" aria-label="Share of points won while learning, for each view"></canvas>
+          <div class="legend"><span class="full"><i></i>Sees everything</span><span class="simple"><i></i>Only above or below</span></div>
+          <table>
+            <thead><tr><th></th><th>Everything</th><th>Above or below</th></tr></thead>
+            <tbody>
+              <tr><td>Situations it can tell apart</td><td><b id="e-states-full">–</b></td><td><b id="e-states-simple">–</b></td></tr>
+              <tr><td>Points to reach 60% wins</td><td><b id="e-reach-full">–</b></td><td><b id="e-reach-simple">–</b></td></tr>
+              <tr><td>Points won, last 500</td><td><b id="e-final-full">–</b></td><td><b id="e-final-simple">–</b></td></tr>
+            </tbody>
+          </table>
+          <p class="note" id="exp-note">The simple view learns faster because it has far less to learn. Seeing everything takes longer but usually ends up slightly stronger, probably because it can anticipate where the ball will arrive and learn to angle its returns. The gap is small, so it can flip on a single run.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../core.js?v=1"></script>
+  <script src="pong.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
