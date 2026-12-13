@@ -201,6 +201,7 @@
   function levelLabel(i){return `Level ${i+1} · ${STAGES[i].name}`;}
   function updateLevelUI(){
     $('curriculum-option').hidden=mode!=='agent';
+    $('continual-option').hidden=mode!=='agent';
     $('level-select').value=String(mode==='agent'?agentLevel:game.level);
     $('level-info').textContent=levelLabel(game.level)+' · '+STAGES[game.level].difficulty+' · '+STAGES[game.level].time+' s'+(mode==='agent'?(game.level<2?' · Training course':' · Held-out test course'):'');
   }
@@ -279,9 +280,17 @@
   const sourceKey = k => VIEWS[k].screen ? 'screen' : 'trained';
   const frozenNetwork = k => frozenSource==='curriculum'?snapshots[sourceKey(k)]:networks[sourceKey(k)];
   const curriculum = () => agentLevel===-1;
+  const continual = () => agentLevel===-2;
+  const multiCourse = () => curriculum()||continual();
+  const scope = () => continual()||agentLevel>=2?'adapt':'clean';
   const panel = new Viz.Panel($('inside'), {brain: 'net', memory: true});
-  const attempts = Object.fromEntries(Object.keys(VIEWS).map(k => [k, []]));
-  const lives = {live: null, liveScreen: null, transfer: null, transferScreen: null};
+  const blankAttempts=()=>Object.fromEntries(Object.keys(VIEWS).map(k=>[k,[]]));
+  const histories=new Map();
+  let attempts=blankAttempts();histories.set(0,attempts);
+  const pool=()=>({live:null,liveScreen:null,transfer:null,transferScreen:null});
+  const pools={clean:pool(),adapt:pool()};
+  let lives=pools.clean;
+  function selectContext(level){agentLevel=level;lives=pools[scope()];if(!histories.has(level))histories.set(level,blankAttempts());attempts=histories.get(level);}
   let modelLoadFailed = false;
   const ACTIONS = Platformer.ACTIONS, fmt = n => Math.round(n).toLocaleString('en-GB');
   const BASE_COURSE = game.pole.x - game.start.x;
@@ -292,13 +301,18 @@
   function newLive(k) {
     const v=VIEWS[k], transfer=isTransfer(k), source=transfer?networks[sourceKey(k)]?.net:null;
     if(transfer&&!source)return null;
-    const agent=new NN.DQNAgent(v.F,ACTIONS,{...LIVE_OPTIONS,hidden:v.hidden,
-      capacity:v.screen?10000:20000,compact:v.screen,
-      ...(transfer?{lr:1e-4,epsStart:.10,epsSteps:30000,warmup:256}:{})});
+    const agent=new CoinLearning.Learner(v.F,ACTIONS,{...LIVE_OPTIONS,hidden:v.hidden,
+      capacity:v.screen?6000:10000,compact:true,batch:24,warmup:64,
+      ...(transfer?{lr:1e-4,epsStart:.10,epsSteps:30000}:{lr:2e-4})});
     if(source){
       // Copy both networks, never share mutable weights with frozen evaluation.
       agent.net.copyFrom(source);agent.target.copyFrom(source);
     }
+    // Adaptation may inherit clean training, never the other way round.
+    const clean=scope()==='adapt'?pools.clean[k]:null;
+    if(clean){const base=clean.guard.best||{net:clean.net,visits:[...clean.visits]};agent.net.copyFrom(base.net);agent.target.copyFrom(base.net);for(const l of base.visits)agent.visits.add(l);for(const [l,e] of clean.elites)agent.elites.set(l,e);}
+    agent.guard=new CoinLearning.Guard(v.Env,ACTIONS,scope()==='adapt'?[0,1,2,3,4]:[0,1]);
+    agent.guard.start(agent.net,agent.steps,agent.visits);
     return agent;
   }
   function ensureLive(){if(isLive(kind)&&!lives[kind])lives[kind]=newLive(kind);}
@@ -321,18 +335,22 @@
   function refreshAgent() {
     const list = attempts[kind];
     $('a-tries').textContent = fmt(list.length);
-    $('a-far').textContent = list.length ? (curriculum()?`${fmt(Math.max(...list.map(a=>a.d)))}%`:`${fmt(Math.max(...list.map(a=>a.d)))} of ${COURSE}`) : '–';
+    $('a-far').textContent = list.length ? (multiCourse()?`${fmt(Math.max(...list.map(a=>a.d)))}%`:`${fmt(Math.max(...list.map(a=>a.d)))} of ${COURSE}`) : '–';
     $('a-clear').textContent = list.filter(a => a.cleared).length;
     const live=lives[kind], network=isLive(kind)?networks[sourceKey(kind)]:frozenNetwork(kind);
     const seen=network?.trainingLevels||[1];
-    const protocol=curriculum()?(isLive(kind)?'Training curriculum: Levels 1 and 2 alternate each completed attempt. Metrics use percentage progress.':'Frozen evaluation on both training courses. No weight updates.'):agentLevel<2?(seen.includes(agentLevel+1)?'Training course, seen by the selected checkpoint.':'Training course, unseen by the original Level 1 checkpoint.'):isLive(kind)?'Test course used for adaptation; no longer a held-out evaluation for these updated weights.':'Held-out test course: frozen zero-shot evaluation.';
+    const protocol=continual()?(isLive(kind)?'Continual learning: all five worlds are adaptation environments, not held-out tests.':'Frozen evaluation across all five worlds; no weight updates.'):curriculum()?(isLive(kind)?'Training curriculum: Levels 1 and 2 alternate each completed attempt. Metrics use percentage progress.':'Frozen evaluation on both training courses. No weight updates.'):agentLevel<2?(seen.includes(agentLevel+1)?'Training course, seen by the selected checkpoint.':'Training course, unseen by the original Level 1 checkpoint.'):isLive(kind)?'Test course used for adaptation; no longer a held-out evaluation for these updated weights.':'Held-out test course: frozen zero-shot evaluation.';
     $('frozen-source-wrap').hidden=isLive(kind);
     $('frozen-source').value=frozenSource;
     $('frozen-source').options[1].disabled=!snapshots[sourceKey(kind)];
     $('freeze-curriculum').hidden=!isLive(kind)||!curriculum();
-    $('freeze-curriculum').disabled=!live||!live.net.adam?.t||!list.some(a=>a.level===0)||!list.some(a=>a.level===1);
-    $('curriculum-note').textContent=curriculum()?'One shared model and replay buffer per agent. Completed episodes: Level 1 '+list.filter(a=>a.level===0).length+' · Level 2 '+list.filter(a=>a.level===1).length+'.':'';
-    $('attempt-chart-title').textContent=curriculum()?'Percentage of course covered in each attempt':'Tiles covered in each attempt';
+    const best=live?.guard.best;
+    $('freeze-curriculum').disabled=!best||!best.visits.includes(0)||!best.visits.includes(1)||best.steps===0;
+    $('restore-best').hidden=!isLive(kind);$('restore-best').disabled=!best;
+    $('policy-status').hidden=!isLive(kind);
+    $('policy-status').textContent=live?(best?'Best validated policy · '+best.scores.map(x=>`L${x.level+1}: ${x.cleared?'clear':Math.round(x.progress*100)+'%'}`).join(' · ')+` · ${live.completed} attempts learned · ${live.elites.size} worlds remembered · ${live.recoveryCount} recoveries`:'Evaluating initial policy…'):'Waiting for model…';
+    $('curriculum-note').textContent=multiCourse()?'Shared model and replay. Completed episodes: '+Array.from({length:continual()?5:2},(_,i)=>`L${i+1}: ${list.filter(a=>a.level===i).length}`).join(' · '):'';
+    $('attempt-chart-title').textContent=multiCourse()?'Percentage of course covered in each attempt':'Tiles covered in each attempt';
     $('agent-note').textContent=(!isLive(kind)&&frozenSource==='curriculum'?'Frozen copy of your browser-trained Levels 1 + 2 model. No exploration or weight updates.':notes[kind])+' '+protocol;
     $('agent-protocol').textContent=protocol;
     $('reset').textContent=isTransfer(kind)?'Reset to pre-trained weights':'Restart from scratch';
@@ -355,7 +373,7 @@
     drawChart(); drawLiveCompare();
   }
   function smoothed(v, k = 20) { return v.map((_, i) => { const w = v.slice(Math.max(0, i - k + 1), i + 1); return w.reduce((a, b) => a + b, 0) / w.length; }); }
-  function newAttempt() { const level=curriculum()?attempts[kind].length%2:agentLevel; agentEnv = new VIEWS[kind].Env({level}); game = agentEnv.game; COURSE=curriculum()?100:game.pole.x-game.start.x; updateLevelUI(); }
+  function newAttempt() { const level=multiCourse()?attempts[kind].length%(continual()?5:2):agentLevel; agentEnv=new VIEWS[kind].Env({level});game=agentEnv.game;COURSE=multiCourse()?100:game.pole.x-game.start.x;if(isLive(kind))lives[kind]?.beginEpisode(level);updateLevelUI(); }
   // Audio is a presentation side channel: no effects during accelerated training,
   // no backlog, and at most one prioritised effect per wall-clock interval.
   const agentEvents = [];
@@ -402,7 +420,9 @@
       panel.step({move: ACTIONS[a], reward: o.reward, exploration: live ? live.exploration : 0, explored: a !== greedy});
     }
     if (o.done) {
-      const progress=curriculum()?Math.min(100,100*agentEnv.distance/Math.max(1,game.pole.x-game.start.x)):Math.round(agentEnv.distance);
+      const cleared=o.result==='cleared',ratio=cleared?1:Math.min(.999,agentEnv.distance/Math.max(1,game.pole.x-agentEnv.startX));
+      if(live){live.finishEpisode(ratio,cleared);if(!live.guard.pending&&(live.completed%3===0||!live.guard.best))live.guard.start(live.net,live.steps,live.visits);}
+      const progress=multiCourse()?100*ratio:Math.round(agentEnv.distance);
       attempts[kind].push({d:progress,level:game.level,cleared:o.result==='cleared',moves:live?live.steps:0});
       newAttempt(); refreshAgent();
     }
@@ -424,8 +444,10 @@
     const y = v => h - pad - (Math.min(v, COURSE) / COURSE) * (h - pad - top);
     cc.strokeStyle = css('teal'); cc.setLineDash([5 * dpr, 4 * dpr]); cc.lineWidth = 1.5 * dpr;
     cc.beginPath(); cc.moveTo(0, y(COURSE)); cc.lineTo(w, y(COURSE)); cc.stroke(); cc.setLineDash([]);
-    cc.fillText(`GOAL · ${COURSE}${curriculum()?'%':' TILES'}`, 0, 11 * dpr);
+    cc.fillText(`GOAL · ${COURSE}${multiCourse()?'%':' TILES'}`, 0, 11 * dpr);
     if (!list.length) { cc.fillText('NO ATTEMPTS YET', 0, h / 2); return; }
+    let record=attempts[kind].slice(0,Math.max(0,attempts[kind].length-300)).reduce((m,a)=>Math.max(m,a.d),0);cc.strokeStyle=css('teal');cc.lineWidth=2*dpr;cc.beginPath();
+    list.forEach((a,i)=>{record=Math.max(record,a.d);const x=list.length<2?w/2:i/(list.length-1)*(w-4*dpr)+2*dpr;cc[i?'lineTo':'moveTo'](x,y(record));});cc.stroke();
     list.forEach((a, i) => {
       cc.fillStyle = a.cleared ? css('teal') : css('accent');
       const x = list.length < 2 ? w / 2 : (i / (list.length - 1)) * (w - 4 * dpr) + 2 * dpr;
@@ -453,7 +475,7 @@
       lcc.stroke();
     }
     lcc.font = `${11 * dpr}px Code, monospace`; lcc.fillStyle = css('teal');
-    lcc.fillText(`GOAL · ${COURSE}${curriculum()?'%':' TILES'}`, 0, 11 * dpr);
+    lcc.fillText(`GOAL · ${COURSE}${multiCourse()?'%':' TILES'}`, 0, 11 * dpr);
     if (!attempts[scratch].length && !attempts[transfer].length) { lcc.fillText('NO ATTEMPTS YET', 0, h / 2); return; }
     lcc.textAlign = 'right'; lcc.fillText(`${fmt(maxM)} MOVES`, w, h - 3 * dpr); lcc.textAlign = 'left';
   }
@@ -518,7 +540,7 @@
   }
   $('level-select').addEventListener('change', () => {
     const level=Number($('level-select').value);
-    if(!Number.isInteger(level)||level<(mode==='agent'?-1:0)||level>=STAGES.length)return;
+    if(!Number.isInteger(level)||level<(mode==='agent'?-2:0)||level>=STAGES.length)return;
     if(mode==='play'){
       if(level===game.level)return;
       game=new Platformer.Game({level});playGame=game;state='title';
@@ -526,10 +548,8 @@
       showPlayState();updateLevelUI();
     }else{
       if(level===agentLevel)return;
-      agentLevel=level;
-      // Reset all local experiments; frozen offline checkpoints remain unchanged.
-      for(const k of Object.keys(attempts))attempts[k]=[];
-      for(const k of Object.keys(lives))lives[k]=null;
+      selectContext(level);
+      // Preserve learners and histories; clean and adaptation pools are isolated.
       ensureLive();
       agentEvents.length=0;nextAgentSound=0;
       panel.netChanged();newAttempt();refreshAgent();drawExperiment();
@@ -540,7 +560,7 @@
   $('tab-agent').addEventListener('click', () => setMode('agent'));
   document.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => {
     const wasLive=isLive(kind);kind=b.dataset.kind;
-    if(!wasLive&&isLive(kind)&&agentLevel===0){agentLevel=-1;for(const k of Object.keys(attempts))attempts[k]=[];for(const k of Object.keys(lives))lives[k]=null;}
+    if(!wasLive&&isLive(kind)&&agentLevel===0)selectContext(-1);
     if(!isLive(kind)&&!snapshots[sourceKey(kind)])frozenSource='offline';
     document.querySelectorAll('[data-kind]').forEach(o => o.setAttribute('aria-pressed', o === b));
     ensureLive();
@@ -549,21 +569,19 @@
   $('frozen-source').addEventListener('change',()=>{
     if(isLive(kind))return;
     frozenSource=$('frozen-source').value==='curriculum'&&snapshots[sourceKey(kind)]?'curriculum':'offline';
-    attempts[kind]=[];panel.netChanged();newAttempt();refreshAgent();
+    for(const history of histories.values())for(const k of ['trained','screen'])history[k]=[];panel.netChanged();newAttempt();refreshAgent();
   });
   $('freeze-curriculum').addEventListener('click',()=>{
     if(!isLive(kind)||!curriculum()||$('freeze-curriculum').disabled)return;
-    const live=lives[kind], key=sourceKey(kind), net=new NN.MLP(live.net.sizes,()=>.5);
-    net.copyFrom(live.net);
-    snapshots[key]={net,moves:live.steps+(isTransfer(kind)?networks[key].moves:0),trainingLevels:[1,2],curve:[]};
-    frozenSource='curriculum';kind=key;agentLevel=2;
-    // Never train the snapshot. Keep it independently of the local replay buffers.
-    for(const k of Object.keys(attempts))attempts[k]=[];
-    for(const k of Object.keys(lives))lives[k]=null;
+    const live=lives[kind],key=sourceKey(kind),best=live.guard.best;
+    snapshots[key]={net:CoinLearning.clone(best.net),moves:best.steps+(isTransfer(kind)?networks[key].moves:0),trainingLevels:[1,2],curve:[]};
+    frozenSource='curriculum';kind=key;selectContext(2);for(const history of histories.values())for(const k of ['trained','screen'])history[k]=[];
+    // Frozen snapshot is independent; retain the clean learner and all its replay.
     document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===kind));
     panel.netChanged();newAttempt();refreshAgent();
   });
-  $('reset').addEventListener('click', () => { if(!isLive(kind))return; const next=newLive(kind); if(!next)return; lives[kind]=next; attempts[kind]=[]; panel.netChanged(); newAttempt(); refreshAgent(); });
+  $('restore-best').addEventListener('click',()=>{const live=lives[kind];if(!isLive(kind)||!live?.guard.best)return;live.restore(live.guard.best.net);panel.netChanged();newAttempt();refreshAgent();});
+  $('reset').addEventListener('click', () => { if(!isLive(kind))return; const next=newLive(kind); if(!next)return; lives[kind]=next; for(const [level,history] of histories)if((level===-2||level>=2?'adapt':'clean')===scope())history[kind]=[]; panel.netChanged(); newAttempt(); refreshAgent(); });
   document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
     speed = Number(b.dataset.speed);
     agentEvents.length = 0; nextAgentSound = 0;
@@ -584,6 +602,8 @@
       let n = 0;
       while (acc >= 1 && performance.now() - t0 < 12) { acc -= 1; n++; decide(acc < 1); }
       if (acc > speed) acc = 0;
+      const live=isLive(kind)?lives[kind]:null;
+      if(live?.guard.pending){const report=live.guard.tick(speed>60?12:6);if(report){if(!report.accepted&&report.rejected>=3){live.restore(report.best.net);live.guard.rejected=0;panel.netChanged();}refreshAgent();}}
       playAgentEvents(now);
       frame++;
     } else if (state === 'playing') {
