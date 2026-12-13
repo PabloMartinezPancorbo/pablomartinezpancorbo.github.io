@@ -1,6 +1,6 @@
 'use strict';
 // Training adapter: Super Coin Picker with full-screen view (1,204 inputs).
-// Same starts, rewards and score as the partial-view adapter in platformer.js.
+// Same two-course curriculum and held-out evaluation as the partial-view adapter.
 const P = require('../platformer/game.js');
 const base = require('./platformer.js');
 module.exports = {
