@@ -339,7 +339,7 @@
     $('a-clear').textContent = list.filter(a => a.cleared).length;
     const live=lives[kind], network=isLive(kind)?networks[sourceKey(kind)]:frozenNetwork(kind);
     const seen=network?.trainingLevels||[1];
-    const protocol=continual()?'Continual learning: all five worlds are adaptation environments, not held-out tests.':curriculum()?(isLive(kind)?'Training curriculum: Levels 1 and 2 alternate each completed attempt. Metrics use percentage progress.':'Frozen evaluation on both training courses. No weight updates.'):agentLevel<2?(seen.includes(agentLevel+1)?'Training course, seen by the selected checkpoint.':'Training course, unseen by the original Level 1 checkpoint.'):isLive(kind)?'Test course used for adaptation; no longer a held-out evaluation for these updated weights.':'Held-out test course: frozen zero-shot evaluation.';
+    const protocol=continual()?(isLive(kind)?'Continual learning: all five worlds are adaptation environments, not held-out tests.':'Frozen evaluation across all five worlds; no weight updates.'):curriculum()?(isLive(kind)?'Training curriculum: Levels 1 and 2 alternate each completed attempt. Metrics use percentage progress.':'Frozen evaluation on both training courses. No weight updates.'):agentLevel<2?(seen.includes(agentLevel+1)?'Training course, seen by the selected checkpoint.':'Training course, unseen by the original Level 1 checkpoint.'):isLive(kind)?'Test course used for adaptation; no longer a held-out evaluation for these updated weights.':'Held-out test course: frozen zero-shot evaluation.';
     $('frozen-source-wrap').hidden=isLive(kind);
     $('frozen-source').value=frozenSource;
     $('frozen-source').options[1].disabled=!snapshots[sourceKey(kind)];
@@ -446,7 +446,7 @@
     cc.beginPath(); cc.moveTo(0, y(COURSE)); cc.lineTo(w, y(COURSE)); cc.stroke(); cc.setLineDash([]);
     cc.fillText(`GOAL · ${COURSE}${multiCourse()?'%':' TILES'}`, 0, 11 * dpr);
     if (!list.length) { cc.fillText('NO ATTEMPTS YET', 0, h / 2); return; }
-    let record=0;cc.strokeStyle=css('teal');cc.lineWidth=2*dpr;cc.beginPath();
+    let record=attempts[kind].slice(0,Math.max(0,attempts[kind].length-300)).reduce((m,a)=>Math.max(m,a.d),0);cc.strokeStyle=css('teal');cc.lineWidth=2*dpr;cc.beginPath();
     list.forEach((a,i)=>{record=Math.max(record,a.d);const x=list.length<2?w/2:i/(list.length-1)*(w-4*dpr)+2*dpr;cc[i?'lineTo':'moveTo'](x,y(record));});cc.stroke();
     list.forEach((a, i) => {
       cc.fillStyle = a.cleared ? css('teal') : css('accent');
@@ -569,13 +569,13 @@
   $('frozen-source').addEventListener('change',()=>{
     if(isLive(kind))return;
     frozenSource=$('frozen-source').value==='curriculum'&&snapshots[sourceKey(kind)]?'curriculum':'offline';
-    attempts[kind]=[];panel.netChanged();newAttempt();refreshAgent();
+    for(const history of histories.values())for(const k of ['trained','screen'])history[k]=[];panel.netChanged();newAttempt();refreshAgent();
   });
   $('freeze-curriculum').addEventListener('click',()=>{
     if(!isLive(kind)||!curriculum()||$('freeze-curriculum').disabled)return;
     const live=lives[kind],key=sourceKey(kind),best=live.guard.best;
     snapshots[key]={net:CoinLearning.clone(best.net),moves:best.steps+(isTransfer(kind)?networks[key].moves:0),trainingLevels:[1,2],curve:[]};
-    frozenSource='curriculum';kind=key;selectContext(2);attempts[kind]=[];
+    frozenSource='curriculum';kind=key;selectContext(2);for(const history of histories.values())for(const k of ['trained','screen'])history[k]=[];
     // Frozen snapshot is independent; retain the clean learner and all its replay.
     document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===kind));
     panel.netChanged();newAttempt();refreshAgent();
