@@ -830,7 +830,8 @@
   const VIEW_W = 20, VIEW_H = 16, LAYERS = 5, FEATURES = VIEW_W * VIEW_H * LAYERS + 6;
   class LeadEnv {
     constructor({random = Math.random, stage = 0} = {}) { this.random = random; this.stageIndex = stage; this.reset(); }
-    reset(startCol = null) {
+    reset(startCol = null, stage = this.stageIndex) {
+      this.stageIndex = stage;
       const g = this.game = new Game(Math.floor(this.random() * 1e9), this.stageIndex);
       g.lives = 1;
       if (startCol !== null) { g.player.x = startCol * T; g.camera = Math.max(0, g.player.x - 64); g.player.invuln = 30; }

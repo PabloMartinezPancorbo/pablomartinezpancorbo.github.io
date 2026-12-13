@@ -59,12 +59,14 @@
     .bars .bar2 { height:10px; border-radius:5px; background:var(--line); position:relative; overflow:hidden }
     .bars .bar2 i { position:absolute; inset:0 auto 0 0; border-radius:5px; background:var(--teal) }
     .bars .bar2.net i { background:var(--accent) }
+    .bars .bar2.one i { background:var(--ink) }
     .bars b { font-variant-numeric:tabular-nums }
     .att-title { font-size:1.05rem; margin:1.6em 0 .6em }
     .attgrid { display:grid; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden; aspect-ratio:20/16; max-width:420px }
     .attgrid i { background:var(--accent); display:block }
     .attgrid i.me { opacity:1 !important; background:var(--ink) }
     .edges { flex-wrap:wrap }
+    .chip.test { border-style:dashed }
   </style>
 </head>
 <body>
@@ -160,22 +162,24 @@
         <div class="options agent-only">
           <div class="edges" role="group" aria-label="Agent">
             <span>Agent</span>
-            <button class="chip" data-kind="trained" type="button" aria-pressed="true">Trained network</button>
+            <button class="chip" data-kind="multi" type="button" aria-pressed="true">Trained on levels 1–4</button>
+            <button class="chip" data-kind="trained" type="button" aria-pressed="false">Trained on level 1</button>
             <button class="chip" data-kind="live" type="button" aria-pressed="false">Learning live</button>
           </div>
-          <div class="edges" role="group" aria-label="Stage">
-            <span>Stage</span>
-            <button class="chip" data-astage="0" type="button" aria-pressed="true">1</button>
+          <div class="edges" role="group" aria-label="Level">
+            <span>Training levels</span>
+            <button class="chip" data-astage="0" type="button" aria-pressed="false">1</button>
             <button class="chip" data-astage="1" type="button" aria-pressed="false">2</button>
             <button class="chip" data-astage="2" type="button" aria-pressed="false">3</button>
             <button class="chip" data-astage="3" type="button" aria-pressed="false">4</button>
-            <button class="chip" data-astage="4" type="button" aria-pressed="false">5</button>
+            <span>Test level</span>
+            <button class="chip test" data-astage="4" type="button" aria-pressed="true">5 · never seen</button>
           </div>
         </div>
         <div class="stats agent-only">
           <div><span>Attempts</span><b id="a-tries">0</b></div>
           <div><span>Furthest</span><b id="a-far">–</b></div>
-          <div><span>Stage cleared</span><b id="a-clear">0</b></div>
+          <div><span>Level cleared</span><b id="a-clear">0</b></div>
         </div>
         <div class="controls agent-only" role="group" aria-label="Speed">
           <button class="chip" data-speed="15" type="button" aria-pressed="true">Normal</button>
@@ -193,18 +197,18 @@
 
         <div class="compare agent-only">
           <p class="eyebrow">Experiment</p>
-          <h2>How far does each player get?</h2>
-          <p class="note">One life each, measured offline with the code on this page. The hand-written runner is a few rules: run right with the trigger held, jump at walls, pits and incoming fire, aim up at anything flying overhead.</p>
-          <p class="label">Stage 1, from the start: tiles covered (boss arena at <span id="exp-course">–</span>)</p>
+          <h2>Can it play a level it has never seen?</h2>
+          <p class="note">Levels 1 to 4 are the training levels. Level 5, The Foundry, is the test level: the network never sees it while it learns, so how it does there shows what it actually learned, rather than what it memorised. One life each, from the start of each level, measured offline with the code on this page. The hand-written runner is a few rules: run right with the trigger held, jump at walls, pits and incoming fire, aim up at anything flying overhead.</p>
+          <p class="label">Test level (5, never seen): how far towards the boss</p>
           <div class="bars" id="exp-bars"></div>
-          <p class="label">Stages it never trained on (2 to 5): average tiles covered</p>
+          <p class="label">Training levels (1 to 4): how far towards the boss, on average</p>
           <div class="bars" id="exp-bars2"></div>
-          <p class="label" style="margin-top:1.4em">Training: average tiles per attempt</p>
+          <p class="label" style="margin-top:1.4em">Training on levels 1 to 4: average progress per attempt</p>
           <canvas class="chart" id="exp-chart" aria-label="The network's training curve"></canvas>
           <div class="legend"><span class="netl"><i></i>Network while training</span><span class="goal"><i></i>The boss arena</span></div>
           <h3 class="att-title">Where it learned to look</h3>
           <div class="attgrid" id="att"></div>
-          <p class="note">Brighter tiles change its decision more, averaged over thousands of moments of play. The dark tile is where the hero usually is.</p>
+          <p class="note">For the network trained on levels 1 to 4, on all five levels. Brighter tiles change its decision more, averaged over thousands of moments of play. The dark tile is where the hero usually is.</p>
           <p class="note" id="exp-note"></p>
         </div>
       </div>
@@ -238,9 +242,9 @@
   <script src="../nn.js?v=3"></script>
   <script src="../viz.js?v=4"></script>
   <script src="stages.js?v=1"></script>
-  <script src="game.js?v=3"></script>
+  <script src="game.js?v=4"></script>
   <script src="sprites.js?v=2"></script>
   <script src="themes.js?v=1"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
