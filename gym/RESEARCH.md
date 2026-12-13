@@ -122,6 +122,8 @@ and don't depend on each other:
 | `gym/rl/motion.js` (`GymMotion.wrap`) | Wraps any environment so it also sees the previous decision's copy of chosen layers | 2 |
 | `gym/rl/frontier.js` (`GymFrontier.Frontier`) | Starts some attempts just before where recent attempts ended (a light step towards Go-Explore; not full state restore) | 3 |
 | `gym/rl/dueling.js` (`GymDueling.wrap`) | Swaps a DQN agent's network for a dueling one (Q = V + A − mean A) | 4 |
+| `gym/rl/variants.js` (`GymVariants`) | Makes random, checked-beatable variations of a level from game-specific mutators; seeded pools keep training and validation seeds disjoint | 1 |
+| `gym/lead/variants.js` (`LeadVariants`) | Lead for All's mutators (walls, gaps, new structures, clutter, robot moves, swaps and density) and a beatable check | 1 |
 
 `gym/platformer/learning.js` is used by both Super Coin Picker and Lead for All; move it
 into `gym/rl/` once Super Coin Picker's lab work on it settles, so nothing in flight breaks.

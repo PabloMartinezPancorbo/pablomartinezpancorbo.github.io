@@ -30,10 +30,11 @@
   const SOLID = new Set(['#', 'b', 's', 'm', 'c']);
 
   class Game {
-    constructor(seed = 1, stage = 0) {
+    // layout: optionally a ready-made level (for example a random variation of this stage)
+    constructor(seed = 1, stage = 0, layout = null) {
       this.random = seeded(seed);
       this.stage = Stages.STAGES[stage]; this.stageIndex = stage;
-      const L = this.stage.build();
+      const L = layout || this.stage.build();
       this.w = L.w; this.tiles = L.rows; this.deco = L.deco; this.arena = L.arena;
       // harder stages: robots recover faster, fire faster shots and take more hits
       const k = this.stage.level;
@@ -830,9 +831,9 @@
   const VIEW_W = 20, VIEW_H = 16, LAYERS = 5, FEATURES = VIEW_W * VIEW_H * LAYERS + 6;
   class LeadEnv {
     constructor({random = Math.random, stage = 0} = {}) { this.random = random; this.stageIndex = stage; this.reset(); }
-    reset(startCol = null, stage = this.stageIndex) {
+    reset(startCol = null, stage = this.stageIndex, layout = null) {
       this.stageIndex = stage;
-      const g = this.game = new Game(Math.floor(this.random() * 1e9), this.stageIndex);
+      const g = this.game = new Game(Math.floor(this.random() * 1e9), this.stageIndex, layout);
       g.lives = 1;
       if (startCol !== null) { g.player.x = startCol * T; g.camera = Math.max(0, g.player.x - 64); g.player.invuln = 30; }
       this.startX = g.player.x; this.maxX = g.player.x; this.decisions = 0; this.idle = 0; this.result = null; this.held = false;
