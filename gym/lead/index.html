@@ -66,7 +66,7 @@
     .attgrid i { background:var(--accent); display:block }
     .attgrid i.me { opacity:1 !important; background:var(--ink) }
     .edges { flex-wrap:wrap }
-    .chip.test { border-style:dashed }
+    .chip.test { border-style:dashed } .chip:disabled { opacity:.45; cursor:not-allowed }
   </style>
 </head>
 <body>
@@ -160,11 +160,20 @@
         </div>
 
         <div class="options agent-only">
-          <div class="edges" role="group" aria-label="Agent">
-            <span>Agent</span>
-            <button class="chip" data-kind="multi" type="button" aria-pressed="true">Trained on levels 1–4</button>
-            <button class="chip" data-kind="trained" type="button" aria-pressed="false">Trained on level 1</button>
-            <button class="chip" data-kind="live" type="button" aria-pressed="false">Learning live</button>
+          <div class="edges" role="group" aria-label="Frozen">
+            <span>Pre-trained · frozen</span>
+            <button class="chip" data-kind="frozen-partial" type="button" aria-pressed="false">Partial view</button>
+            <button class="chip" data-kind="frozen-full" type="button" aria-pressed="true">Full screen</button>
+          </div>
+          <div class="edges" role="group" aria-label="Learning from scratch">
+            <span>Learning live · from scratch</span>
+            <button class="chip" data-kind="scratch-partial" type="button" aria-pressed="false">Partial view</button>
+            <button class="chip" data-kind="scratch-full" type="button" aria-pressed="false">Full screen</button>
+          </div>
+          <div class="edges" role="group" aria-label="Learning from pre-trained">
+            <span>Learning live · from pre-trained</span>
+            <button class="chip" data-kind="tune-partial" type="button" aria-pressed="false">Partial view</button>
+            <button class="chip" data-kind="tune-full" type="button" aria-pressed="false">Full screen</button>
           </div>
           <div class="edges" role="group" aria-label="Level">
             <span>Training levels</span>
@@ -185,14 +194,15 @@
           <button class="chip" data-speed="15" type="button" aria-pressed="true">Normal</button>
           <button class="chip" data-speed="60" type="button" aria-pressed="false">Fast</button>
           <button class="chip" data-speed="2000" type="button" aria-pressed="false">Very fast</button>
-          <button class="chip" id="reset" type="button" hidden>Start from scratch</button>
+          <button class="chip" id="reset" type="button" hidden>Start over</button>
+          <button class="chip" id="restore" type="button" hidden disabled>Restore best policy</button>
         </div>
         <p class="label agent-only">Tiles covered in each attempt</p>
         <canvas class="chart agent-only" id="chart" aria-label="Distance reached in each attempt"></canvas>
         <div class="legend agent-only"><span class="avg"><i></i>Each attempt (one life)</span><span class="goal"><i></i>The boss arena</span></div>
         <div class="note agent-only">
           <p id="agent-note"></p>
-          <p>It sees the whole screen as a 20 × 16 grid in five layers: ground, robots, incoming fire, pick-ups and itself. Every 4 frames it picks one of 9 button combinations, with the trigger always held. Rewards: +1 for each new tile it reaches, a little for every Pb it earns, more for damaging the boss, +40 for clearing the stage, −10 for losing its one life.</p>
+          <p>The full-screen agent sees the whole screen as a 20 × 16 grid; the partial-view agent sees a 10 × 8 window around the hero, mostly ahead. Both see five layers (ground, robots, incoming fire, pick-ups and itself) and know their weapon, grenades, Lead Storm gauge and the boss's health. Every 4 frames they pick one of 13 button combinations, the same moves you have: run either way, jump either way, aim up or down, drop through planks, throw grenades on the move and unleash the Lead Storm, with the trigger always held. Rewards: +1 for each new tile reached, a little for every Pb earned, more for damaging the boss, +40 for clearing the level, −10 for losing its one life.</p>
         </div>
 
         <div class="compare agent-only">
@@ -241,10 +251,11 @@
   <script src="../core.js?v=1"></script>
   <script src="../nn.js?v=3"></script>
   <script src="../viz.js?v=4"></script>
+  <script src="../platformer/learning.js?v=1"></script>
   <script src="stages.js?v=1"></script>
-  <script src="game.js?v=4"></script>
+  <script src="game.js?v=5"></script>
   <script src="sprites.js?v=2"></script>
   <script src="themes.js?v=1"></script>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
