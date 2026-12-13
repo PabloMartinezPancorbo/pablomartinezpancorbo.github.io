@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retro RL Gym · Dr Pablo Martinez Pancorbo</title>
+  <meta name="description" content="Retro games you can play in the browser, and reinforcement learning agents that learn to play them from scratch.">
+  <link rel="icon" href="../assets/mark.svg?v=2" type="image/svg+xml">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
+  </script>
+  <link rel="stylesheet" href="../assets/portfolio.css?v=4">
+  <link rel="stylesheet" href="gym.css?v=1">
+  <style>
+    .games { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 4%; padding-bottom:4rem }
+    .games > * { display:block; padding:1.5em 0 1.7em; border-top:1px solid var(--line) }
+    .games h2 { font-size:clamp(1.6rem,2.6vw,2.2rem); margin:.2em 0 .3em }
+    .games a:hover h2 { color:var(--teal) }
+    .games .soon { opacity:.62 }
+    .games .soon .eyebrow { color:var(--body) }
+    .ideas { max-width:40em; padding-bottom:4rem }
+    .ideas ul { margin:.6em 0 0; padding-left:1.1em }
+    .ideas li + li { margin-top:.3em }
+    @media (max-width:760px) { .games { grid-template-columns:1fr } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="../#projects">← Portfolio</a>
+      <button class="mode" id="mode-toggle" type="button">Dark mode</button>
+    </header>
+
+    <section class="head">
+      <p class="eyebrow">Reinforcement learning <span>/</span> Games</p>
+      <h1>Retro RL <em>Gym</em></h1>
+      <p>Classic games you can play in the browser, with agents that learn to play them from nothing, live in front of you. Every game shares the same interface, so the same agents can be trained and compared on each of them.</p>
+    </section>
+
+    <main class="games">
+      <a href="../snake/">
+        <span class="eyebrow out">Q-learning <span>/</span> 11 signals</span>
+        <h2>Snake</h2>
+        <p>Deadly walls or wormholes. Watch the agent learn to chase apples, and see which version it learns better.</p>
+      </a>
+      <a href="maze/">
+        <span class="eyebrow out">Q-learning <span>/</span> Grid world</span>
+        <h2>Maze runner</h2>
+        <p>A single square finds its way out of a random maze. Watch its map of the maze fill in, and test whether deadly walls make learning harder.</p>
+      </a>
+      <div class="soon">
+        <span class="eyebrow">Coming next</span>
+        <h2>Pong</h2>
+        <p>The agent controls a paddle and has to learn to track and return the ball.</p>
+      </div>
+      <div class="soon">
+        <span class="eyebrow">Coming next</span>
+        <h2>Invaders</h2>
+        <p>Too complex for a lookup table: this is where a deep Q-network takes over.</p>
+      </div>
+    </main>
+
+    <section class="ideas">
+      <p class="eyebrow">How the gym works</p>
+      <p>Each game exposes the same four things: start a new attempt, describe what the agent can see, list the moves it may make, and take a move, returning a reward and whether the attempt is over. That is the same contract used by standard reinforcement learning toolkits, so any agent can play any game.</p>
+      <p><a class="textlink" href="https://github.com/PabloMartinezPancorbo/snakeproject">Code on GitHub</a></p>
+    </section>
+  </div>
+  <script>
+    (() => {
+      const b = document.getElementById('mode-toggle');
+      const label = () => { b.textContent = document.documentElement.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode'; };
+      b.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('portfolio-theme', next); } catch {}
+        label();
+      });
+      label();
+    })();
+  </script>
+</body>
+</html>
