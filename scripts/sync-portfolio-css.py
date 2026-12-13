@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Synchronise the self-contained CV stylesheet, or verify it with --check."""
+import argparse
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+css_path = ROOT / "assets/portfolio.css"
+html_path = ROOT / "index.html"
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    css = css_path.read_text(encoding="utf-8").rstrip()
+    if "</style" in css.lower():
+        raise SystemExit("Unsafe stylesheet closing tag")
+    # CSS URLs are relative to assets/ in the source, but to / in the HTML.
+    def rebase(match):
+        raw = match.group(1).strip()
+        quote = raw[0] if raw and raw[0] in ('"', "'") else ""
+        value = raw[1:-1] if quote else raw
+        if re.match(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|/|#)", value):
+            return match.group(0)
+        return "url(" + quote + "assets/" + value + quote + ")"
+    css = re.sub(r"url\(([^)]*)\)", rebase, css)
+    html = html_path.read_text(encoding="utf-8")
+    pattern = r'(<style id="portfolio-css">\n).*?(\n  </style>)'
+    updated, count = re.subn(pattern, lambda m: m[1] + css + m[2], html, flags=re.S)
+    if count != 1:
+        raise SystemExit("Expected exactly one embedded portfolio style block")
+    if args.check:
+        if updated != html:
+            raise SystemExit("Embedded CSS is stale; run python3 scripts/sync-portfolio-css.py")
+        print("Embedded CSS matches canonical stylesheet.")
+    elif updated != html:
+        html_path.write_text(updated, encoding="utf-8")
+        print("Updated inline portfolio CSS.")
+
+if __name__ == "__main__":
+    main()
