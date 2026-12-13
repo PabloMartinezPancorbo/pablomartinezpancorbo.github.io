@@ -15,7 +15,7 @@
     ship:['.....kk.....','....kCck....','....kCck....','...kbCcbk...','...kbbbbk...','.kkbBbbBbkk.','kcbBbbbbBcck','kcbBWWbbBcck','kBBBBBBBBBBk','.kkkkkkkkkk.','...oy..yo...','....y..y....'],
     ball:['....kk......','..kkwwkk....','.kwWwwyok...','.kwWwyyok...','kwWwyyyook..','kwyyyyooRk..','.kyyoooRk...','.koooRRRk...','..kkkkkk....','............','............','............']
   };
-  const sprites=new Map(), backs=new WeakMap();
+  const sprites=new Map(), backs=new WeakMap(), wallLayers=new WeakMap();
   const make=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
   const px=(c,x,y,w,h,color)=>{if(w<=0||h<=0)return;c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));};
   const hash=(x,y)=>((x*73856093^y*19349663)>>>0)%101;
@@ -80,7 +80,11 @@
     });
   }
   function mazeWalls(c,maze){
-    const t=c.canvas.width/maze.w, wall=(x,y)=>x>=0&&y>=0&&x<maze.w&&y<maze.h&&maze.tiles[y*maze.w+x];
+    const target=c, w=c.canvas.width,h=c.canvas.height;
+    let old=wallLayers.get(maze);
+    if(old&&old.width===w&&old.height===h){target.drawImage(old,0,0);return;}
+    const layer=make(w,h);c=layer.getContext('2d');
+    const t=w/maze.w, wall=(x,y)=>x>=0&&y>=0&&x<maze.w&&y<maze.h&&maze.tiles[y*maze.w+x];
     for(let y=0;y<maze.h;y++)for(let x=0;x<maze.w;x++)if(wall(x,y)){
       const a=x*t,b=y*t;
       px(c,a,b,t,t,'#46516c');px(c,a,b,t,1,'#27384f');
@@ -92,6 +96,7 @@
       if(!wall(x,y+1)){px(c,a,b+t-3,t,2,'#34435d');px(c,a,b+t-1,t,1,'#26334b');}
       if(hash(x,y)>89){px(c,a+3,b+2,3,1,'#729a83');px(c,a+4,b+3,1,1,'#729a83');}
     }
+    wallLayers.set(maze,layer);target.drawImage(layer,0,0);
   }
   function mazeActors(c,maze,pos){
     const t=c.canvas.width/maze.w,a=maze.start.x*t,b=maze.start.y*t;
@@ -105,7 +110,7 @@
     cached(c,'arena',(q,w,h)=>{
       px(q,0,0,w,h,'#243652');
       for(let y=0;y<h;y+=8)px(q,0,y,w,4,'#293e5c');
-      for(let x=0;x<w;x+=12){px(q,x,0,8,2,'#6a93ad');px(q,x,h-2,8,2,'#6a93ad');}
+      for(let x=0;x<w;x+=12){px(q,x,0,8,2,'#6a93ad');px(q,x,h-2,8,2,'#6a93ad');px(q,x+2,1,1,1,'#a0d5df');px(q,x+2,h-2,1,1,'#a0d5df');}
       px(q,0,3,w,1,'#7bc6d6');px(q,0,h-4,w,1,'#7bc6d6');
       for(let y=8;y<h-5;y+=9)px(q,w/2-1,y,2,4,'#819aaf');
       const rr=Math.round(h*.22),cx=w/2,cy=h/2;
@@ -121,7 +126,7 @@
       px(c,a+2,b+2,w-4,2,light);px(c,a+2,b+h-4,w-4,2,light);
     };
     bat(0,l,'#ffc3a3','#d65b79','#933e70');bat(W-1,r,'#a9eff5','#459fbf','#2c688e');
-    const d=Math.max(8,Math.round(Math.min(sx,sy)*.95));stamp(c,'ball',(bx+.5)*sx-d/2,(by+.5)*sy-d/2,d,d);
+    const d=Math.max(10,Math.round(Math.min(sx,sy)*1.1));stamp(c,'ball',(bx+.5)*sx-d*.42,(by+.5)*sy-d*.375,d,d);
   }
   function invaders(c,env,W,H){
     const sx=c.canvas.width/W,sy=c.canvas.height/H;
@@ -131,7 +136,15 @@
       for(let i=0;i<105;i++){const x=hash(i,31)*w/101,y=hash(i,79)*h/101;px(q,x,y,1,1,i%7===0?'#a5bdd0':'#52617e');}
       const cx=Math.round(w*.78),cy=Math.round(h*.48),r=Math.round(w*.24);
       for(let j=-r;j<=r;j++){const k=Math.floor(Math.sqrt(r*r-j*j));px(q,cx-k,cy+j,2*k+1,1,j<-r*.35?'#36425e':j<0?'#303c57':j<r*.4?'#293650':'#25304a');}
-      for(let i=0;i<6;i++)px(q,cx-r+10+i*5,cy+5+i*2,r,1,'#39445d');
+      for(let j=-r+2;j<r-2;j++){
+        const k=Math.floor(Math.sqrt(r*r-j*j));
+        const stripe=Math.floor((j+Math.sin(j*.25)*2)/6);
+        if(stripe%3===0)px(q,cx-k+2,cy+j,Math.max(1,k*2-3),1,'#384760');
+        if(j<-r*.2)px(q,cx-k+1,cy+j,1,1,'#52617a');
+      }
+      // Sparse crater pixels clipped to the planet silhouette.
+      for(let i=0;i<22;i++){const x=(hash(i,91)/100-.5)*r*1.6,y=(hash(i,63)/100-.5)*r*1.6;
+        if(x*x+y*y<r*r*.72){px(q,cx+x,cy+y,3,1,'#26334b');px(q,cx+x+1,cy+y+1,1,1,'#45536b');}}
       const ground=Math.round(h-sy);
       px(q,0,ground,w,1,'#60748c');px(q,0,ground+1,w,sy-1,'#202d44');
       for(let x=0;x<w;x+=12){px(q,x,ground+sy-3,8,1,'#3d5c70');px(q,x+2,ground+sy-2,2,1,'#466c82');}
