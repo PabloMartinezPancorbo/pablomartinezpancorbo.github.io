@@ -21,10 +21,10 @@
       this.priority[this.pos]=1+Math.min(10,Math.abs(r))+(done?2:0);
       super.remember(s,a,r,s2,done);
     }
-    finishEpisode(progress,cleared){
+    finishEpisode(progress,cleared,eligible=true){
       this.completed++;
       const old=this.elites.get(this.level), score=cleared?1:Math.min(.999,progress);
-      if(!old||score>old.score+1e-7){
+      if(eligible&&(!old||score>old.score+1e-7)){
         const path=this.trajectory, samples=[];
         // Five-step returns credit the earlier actions leading to a useful outcome.
         for(let i=0;i<path.length;i++){
