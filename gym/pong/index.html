@@ -10,7 +10,7 @@
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
   </script>
   <link rel="stylesheet" href="../../assets/portfolio.css?v=4">
-  <link rel="stylesheet" href="../gym.css?v=1">
+  <link rel="stylesheet" href="../gym.css?v=3">
   <style>
     .board { aspect-ratio:3/2 }
     .score { position:absolute; top:.4em; left:0; right:0; display:flex; justify-content:center; gap:2.2em; font:400 clamp(1.6rem,4vw,2.6rem)/1 var(--title); color:var(--line); pointer-events:none; font-variant-numeric:tabular-nums }
@@ -58,6 +58,7 @@
           <button class="up" data-move="-1" type="button" aria-label="Up">↑</button>
           <button class="down" data-move="1" type="button" aria-label="Down">↓</button>
         </div>
+        <div class="agent-only" id="inside"></div>
       </div>
 
       <div>
@@ -95,8 +96,7 @@
         <p class="label agent-only">Share of points won, per 50 points</p>
         <canvas class="chart agent-only" id="chart" aria-label="Share of points won over time"></canvas>
         <div class="note agent-only">
-          <p><b>How it learns.</b> Each tick it chooses up, stay or down. Returning the ball is worth +1, winning the point +2 and missing −10. It keeps a score for every move in every situation it can tell apart, and updates it from what happens next.</p>
-          <p>With "Everything" it sees the ball's column, its height relative to the paddle and its direction: about 1,400 situations to learn. With "Only above or below" it sees just 6.</p>
+          <p>Rewards: +1 for returning the ball, +2 for winning the point, −10 for missing. "Everything" means about 1,400 situations to learn; "Only above or below" just 6.</p>
         </div>
 
         <div class="compare agent-only">
@@ -121,7 +121,8 @@
     </main>
   </div>
   <script src="../core.js?v=1"></script>
+  <script src="../viz.js?v=2"></script>
   <script src="pong.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

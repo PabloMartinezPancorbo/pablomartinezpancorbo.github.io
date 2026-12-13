@@ -124,6 +124,7 @@
       reward += gain > 0 ? 1 : gain < 0 ? -1 : 0;
       reward += 0.1;
     }
+    agent.lastReward = reward;
     agent.history.push(before);
     if (agent.history.length > 5) agent.history.shift();
 

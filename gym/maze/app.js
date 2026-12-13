@@ -49,7 +49,7 @@
     env = new Maze.MazeEnv(maze, walls);
     agent = new Gym.QAgent(Maze.ACTIONS);
     attempts = [];
-    updateAgentStats(); drawChart(); draw();
+    updateAgentStats(); drawChart(); refreshPanel(); draw();
   }
 
   // ---- Drawing ----------------------------------------------------------------------------
@@ -146,13 +146,33 @@
     if (attempts.length > 2000) attempts.splice(0, attempts.length - 2000);
     agent.endEpisode();
     env.reset();
-    updateAgentStats(); drawChart();
+    updateAgentStats(); drawChart(); refreshPanel();
   }
-  function agentStep() {
+  // ---- Inside the agent ------------------------------------------------------------------------
+  const panel = new Viz.Panel($('inside'), {brain: 'table'});
+  const fmt = n => Math.round(n).toLocaleString('en-GB');
+  function refreshPanel() {
+    const done = attempts.filter(a => a.result === 'escaped');
+    const lastEsc = done[done.length - 1];
+    panel.setStatus({live: true, text: 'Learning live',
+      train: `${fmt(agent.episodes)} attempts${lastEsc ? ` · last exit in ${lastEsc.steps} steps (best ${best})` : ''}`,
+      curve: attempts.slice(-200).map(a => Math.min(a.steps, best * 6))});
+    panel.setBrainLabel(`${fmt(agent.q.size)} tiles visited × 4 moves`);
+  }
+  function agentStep(render) {
     const state = env.observe();
+    const row = agent.q.get(state);
     const a = agent.choose(state);
+    const explored = !!row && row[a] < Math.max(...row);
     const out = env.step(Maze.ACTIONS[a]);
     agent.learn(state, a, out.reward, env.observe(), out.done);
+    if (render) {
+      const c = +state, x = c % maze.w, y = (c / maze.w) | 0;
+      panel.setSees([{label: 'Tile', value: `${x}, ${y}`}, {label: 'Walls', value: 'unseen'}, {label: 'Exit', value: 'unseen'}]);
+      panel.setTable(Viz.rowsFromMap(agent.q), Maze.ACTIONS, state, a);
+      panel.gameText = `step ${env.steps}`; panel.seesText = 'its tile only'; panel.brainText = `${fmt(agent.q.size)} tiles`;
+      panel.step({move: Maze.ACTIONS[a], reward: out.reward, exploration: agent.exploration, explored});
+    }
     if (out.done) finishAttempt(out.result);
   }
 
@@ -161,7 +181,7 @@
       const r = Gym.runEpisode(env, agent);
       attempts.push({steps: r.steps, result: r.result});
     }
-    env.reset(); updateAgentStats(); drawChart(); draw();
+    env.reset(); updateAgentStats(); drawChart(); refreshPanel(); draw();
   });
   $('reset').addEventListener('click', newAgent);
   $('a-new').addEventListener('click', newMaze);
@@ -331,7 +351,7 @@
     if (mode === 'agent') {
       acc += dt * speed;
       let n = 0;
-      while (acc >= 1 && n < 2000) { acc -= 1; n++; agentStep(); }
+      while (acc >= 1 && n < 2000) { acc -= 1; n++; agentStep(acc < 1); }
       draw();
       if (!document.hidden) timer = requestAnimationFrame(frame);
     }

@@ -78,12 +78,12 @@
     trained = {net: NN.MLP.fromJSON(trainedData.net), episodes: 0};
     agents.trained = trained;
     $('p-agent').textContent = trainedData.eval.toFixed(1);
-    if (which === 'trained') { env.reset(); updateStats(); }
+    if (which === 'trained') { env.reset(); updateStats(); refreshPanel(); }
   }
 
   const notes = {
-    trained: 'A network trained offline with the same code, playing without exploring. Its weights are loaded into this page.',
-    dqn: 'A fresh network learning from scratch in your browser. It explores at random at first and needs a few hundred games before it beats random play: try Very fast.',
+    trained: 'Trained offline with the code on this page, then loaded here. It no longer explores: every move is its best guess.',
+    dqn: 'A fresh network learning from scratch in your browser. It starts by exploring at random; on Very fast it beats random play after a few hundred games.',
     table: 'A lookup table that only sees where the nearest aliens are, whether a bomb is overhead and whether its shot is in the air: about 110 situations. It learns fast, then stops improving.',
   };
   function selectAgent(kind) {
@@ -92,12 +92,13 @@
     if (!agents[kind]) agents[kind] = freshAgent(kind);
     $('agent-note').textContent = notes[kind];
     $('reset').hidden = kind === 'trained';
-    $('thinking').hidden = kind === 'table';
+    if (kind === 'trained') panels.net.netChanged();
+    if (kind !== 'dqn') panels.net.mem = null;
     env = new Invaders.InvadersEnv(); prevState = null;
-    updateStats(); draw();
+    updateStats(); refreshPanel(); draw();
   }
   document.querySelectorAll('[data-agent]').forEach(b => b.addEventListener('click', () => selectAgent(b.dataset.agent)));
-  $('reset').addEventListener('click', () => { agents[which] = freshAgent(which); history[which] = []; env.reset(); prevState = null; updateStats(); });
+  $('reset').addEventListener('click', () => { agents[which] = freshAgent(which); history[which] = []; env.reset(); prevState = null; panels.net.netChanged(); updateStats(); refreshPanel(); });
   document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
     speed = Number(b.dataset.speed);
     document.querySelectorAll('[data-speed]').forEach(o => o.setAttribute('aria-pressed', o === b));
@@ -110,42 +111,96 @@
     $('a-best').textContent = h.length ? Math.max(...h) : '–';
   }
 
-  // Q-value bars
-  const bars = $('bars');
-  bars.innerHTML = Invaders.ACTIONS.map(a => `<span>${a[0] + a.slice(1).toLowerCase()}</span><div class="bar" data-bar="${a}"></div><span class="val" data-val="${a}">–</span>`).join('');
-  function showThinking(q) {
-    if (!q) return;
-    let lo = Math.min(...q), hi = Math.max(...q), best = q.indexOf(hi);
-    if (hi - lo < 1e-6) lo = hi - 1;
-    Invaders.ACTIONS.forEach((a, i) => {
-      const bar = bars.querySelector(`[data-bar="${a}"]`);
-      bar.style.width = `${8 + 92 * (q[i] - lo) / (hi - lo)}%`;
-      bar.classList.toggle('top', i === best);
-      bars.querySelector(`[data-val="${a}"]`).textContent = q[i].toFixed(1);
-    });
+  // ---- Inside the agent ------------------------------------------------------------------
+  const panels = {
+    net: new Viz.Panel($('inside-net'), {brain: 'net', memory: true}),
+    table: new Viz.Panel($('inside-table'), {brain: 'table'}),
+  };
+  const argmax = q => { let b = 0; for (let i = 1; i < q.length; i++) if (q[i] > q[b]) b = i; return b; };
+  function smooth(list, k = 10) {
+    const out = [];
+    for (let i = 0; i < list.length; i++) { const w = list.slice(Math.max(0, i - k + 1), i + 1); out.push(w.reduce((a, b) => a + b, 0) / w.length); }
+    return out;
   }
+  function seesFrom(e) {
+    const f = e.features(new Float32Array(Invaders.FEATURES));
+    // f[4..13]: bombs in the five columns around the player (flag, closeness)
+    const bomb = dx => f[4 + (dx + 2) * 2] > 0;
+    let nearest = null;
+    for (let c = 0; c < Invaders.COLS; c++) if (f[14 + c * 3] > 0 && (nearest === null || Math.abs(f[15 + c * 3]) < Math.abs(nearest))) nearest = f[15 + c * 3];
+    return [
+      {label: 'Bomb left', on: bomb(-1)}, {label: 'Bomb above', on: bomb(0)}, {label: 'Bomb right', on: bomb(1)},
+      {label: 'Shot in the air', on: !!e.bullet},
+      {label: 'Nearest aliens', value: nearest === null ? '–' : Math.abs(nearest) < .04 ? 'above' : nearest < 0 ? 'left' : 'right'},
+      {label: 'Aliens left', value: e.remaining},
+      {label: 'March', value: e.dir > 0 ? '→' : '←'},
+    ];
+  }
+  function refreshPanel() {
+    const isTable = which === 'table', p = isTable ? panels.table : panels.net;
+    $('inside-net').hidden = isTable; $('inside-table').hidden = !isTable;
+    const h = history[which], agent = agents[which];
+    if (which === 'trained') {
+      p.setStatus({live: false, text: 'Pre-trained offline',
+        train: trainedData ? `1,000,000 moves · ~2,000 games · now averages ${trainedData.eval.toFixed(0)}` : 'loading…',
+        curve: experiment ? experiment.dqn.map(q => q.avg) : []});
+      p.setBrainLabel('36 → 64 → 64 → 4');
+      p.mem = null;
+    } else if (which === 'dqn') {
+      p.setStatus({live: true, text: 'Learning live', train: `${fmt(agent.steps)} moves · ${fmt(h.length)} games`, curve: smooth(h)});
+      p.setBrainLabel('36 → 64 → 64 → 4 · fresh weights');
+    } else {
+      p.setStatus({live: true, text: 'Learning live', train: `${fmt(agent.episodes)} games`, curve: smooth(h)});
+      p.setBrainLabel(`${fmt(agent.q.size)} situations × 4 moves`);
+    }
+  }
+  const fmt = n => Math.round(n).toLocaleString('en-GB');
 
   let prevState = null;
   function agentTick(render) {
     const agent = agents[which];
     if (!agent) return;
-    let out;
+    let out, move, explored = false, exploration = 0;
     if (which === 'table') {
       const s = env.observe(), a = agent.choose(s);
-      out = env.step(Invaders.ACTIONS[a]);
+      const row = agent.q.get(s); explored = !!row && row[a] < Math.max(...row);
+      if (render) panels.table.setSees(seesFrom(env));
+      move = Invaders.ACTIONS[a];
+      out = env.step(move);
       agent.learn(s, a, out.reward, env.observe(), out.done);
+      exploration = agent.exploration;
+      if (render) {
+        panels.table.setTable(Viz.rowsFromMap(agent.q), Invaders.ACTIONS, s, a);
+        panels.table.brainText = `${fmt(agent.q.size)} situations`; panels.table.seesText = 'a short summary';
+      }
     } else if (which === 'dqn') {
       const s = env.features(new Float32Array(Invaders.FEATURES)), a = agent.choose(s);
-      if (render) showThinking(agent.net.forward(s));
-      out = env.step(Invaders.ACTIONS[a]);
+      if (render) {
+        explored = a !== argmax(agent.net.forward(s));
+        panels.net.setSees(seesFrom(env)); panels.net.setNet(agent.net, s, a, Invaders.ACTIONS);
+        panels.net.brainText = 'neural network'; panels.net.seesText = '36 numbers';
+      }
+      move = Invaders.ACTIONS[a];
+      out = env.step(move);
       agent.remember(s, a, out.reward, env.features(new Float32Array(Invaders.FEATURES)), out.done);
+      exploration = agent.exploration;
+      if (agent.steps % 400 === 0) panels.net.netChanged();
+      panels.net.setMemory({size: agent.size, capacity: agent.capacity, sinceSync: agent.steps % agent.syncEvery, syncEvery: agent.syncEvery, learning: agent.size >= agent.warmup});
     } else {
       env.features(feats);
       const q = agent.net.forward(feats);
-      if (render) showThinking(q);
-      let a = 0;
-      for (let i = 1; i < q.length; i++) if (q[i] > q[a]) a = i;
-      out = env.step(Invaders.ACTIONS[a]);
+      const a = argmax(q);
+      if (render) {
+        panels.net.setSees(seesFrom(env)); panels.net.setNet(agent.net, new Float32Array(feats), a, Invaders.ACTIONS);
+        panels.net.brainText = 'neural network'; panels.net.seesText = '36 numbers';
+      }
+      move = Invaders.ACTIONS[a];
+      out = env.step(move);
+    }
+    if (render) {
+      const p = which === 'table' ? panels.table : panels.net;
+      p.gameText = `wave ${env.wave + 1} · ${env.score} pts`;
+      p.step({move, reward: out.reward || (out.result === 'moved' ? 0 : null), exploration, explored});
     }
     if (out.done) {
       history[which].push(env.score);
@@ -153,6 +208,7 @@
       else agent.episodes++;
       env.reset();
       updateStats();
+      refreshPanel();
     }
   }
 
@@ -259,7 +315,7 @@
     ];
     $('exp-table').innerHTML = rows.map(([k, v]) => `<tr><td>${k}</td><td><b>${v.toFixed(1)}</b></td></tr>`).join('');
     $('exp-note').textContent = data.note;
-    drawExperiment();
+    drawExperiment(); refreshPanel();
   }).catch(error => console.warn('Could not load the experiment', error));
 
   // ---- Loop ---------------------------------------------------------------------------------------
