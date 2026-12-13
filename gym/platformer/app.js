@@ -367,9 +367,9 @@
     }
     // Adaptation may inherit clean training, never the other way round.
     const clean=scope()==='adapt'?pools.clean[k]:null;
-    if(clean){const base=clean.guard.best||{net:clean.net,visits:[...clean.visits]};agent.net.copyFrom(base.net);agent.target.copyFrom(base.net);for(const l of base.visits)agent.visits.add(l);for(const [l,e] of clean.elites)agent.elites.set(l,e);for(const [l,records] of clean.successes)agent.successes.set(l,[...records]);for(const [l,skill] of clean.skills)agent.skills.set(l,{...skill,net:CoinLearning.clone(skill.net)});}
+    if(clean){const base=clean.guard.best||{net:clean.net,visits:[...clean.visits]};agent.net.copyFrom(base.net);agent.target.copyFrom(base.net);for(const l of base.visits)agent.visits.add(l);if(clean.config.jumpPenalty===agent.config.jumpPenalty&&clean.config.gamma===agent.config.gamma)for(const [l,e] of clean.elites)agent.elites.set(l,e);for(const [l,records] of clean.successes)agent.successes.set(l,[...records]);for(const [l,skill] of clean.skills)agent.skills.set(l,{...skill,net:CoinLearning.clone(skill.net)});}
     agent.guard=new CoinLearning.Guard(v.Env,ACTIONS,scope()==='adapt'?[0,1,2,3,4]:[0,1]);
-    agent.guard.start(agent.net,agent.steps,agent.visits);
+    agent.guard.jumpPenalty=agent.config.jumpPenalty;agent.guard.start(agent.net,agent.steps,agent.visits);
     const memoryKey=scope()+':'+k+':'+(scope()==='clean'?'course-v5':'course-v6');
     agent.storageStatus='Loading skill memory…';
     const ready=CoinLearning.memoryStore(memoryKey,reset?'delete':'get').then(data=>{if(!reset)agent.importMemory(data);agent.storageStatus='Skills saved locally';}).catch(()=>{agent.storageStatus='Session memory only (storage unavailable)';});
@@ -417,6 +417,8 @@
     const recent=list.slice(-20),greedy=list.filter(a=>a.mode==='verify'||a.mode==='mastered').slice(-20);
     $('a-rate').textContent=recent.length?Math.round(100*recent.filter(a=>a.cleared).length/recent.length)+'%':'–';
     $('a-greedy').textContent=greedy.length?Math.round(100*greedy.filter(a=>a.cleared).length/greedy.length)+'%':'–';
+    const measured=recent.filter(a=>Number.isFinite(a.jumps)),jumps=measured.reduce((n,a)=>n+a.jumps,0),avoidable=measured.reduce((n,a)=>n+a.avoidable,0);
+    $('jump-quality').textContent=measured.length?`${avoidable} / ${jumps} flagged avoidable takeoffs · ${jumps?Math.round(100*avoidable/jumps):0}% (last ${measured.length} attempts)`:'No completed attempts yet';
     $('curriculum-note').textContent=multiCourse()?'Shared model and replay. Completed episodes: '+Array.from({length:continual()?5:2},(_,i)=>`L${i+1}: ${list.filter(a=>a.level===i).length}`).join(' · '):'';
     $('attempt-chart-title').textContent=multiCourse()?'Percentage of course covered in each attempt':'Tiles covered in each attempt';
     $('agent-note').textContent=(!isLive(kind)&&frozenSource==='curriculum'?'Frozen copy of your browser-trained Levels 1 + 2 model. No exploration or weight updates.':notes[kind])+' '+protocol;
@@ -447,7 +449,7 @@
     drawChart(); drawLiveCompare();
   }
   function smoothed(v, k = 20) { return v.map((_, i) => { const w = v.slice(Math.max(0, i - k + 1), i + 1); return w.reduce((a, b) => a + b, 0) / w.length; }); }
-  function newAttempt() { const level=multiCourse()?attempts[kind].length%(continual()?5:2):agentLevel; agentEnv=new VIEWS[kind].Env({level});game=agentEnv.game;COURSE=multiCourse()?100:game.pole.x-game.start.x;if(isLive(kind))lives[kind]?.beginEpisode(level);updateLevelUI(); }
+  function newAttempt() { const level=multiCourse()?attempts[kind].length%(continual()?5:2):agentLevel; agentEnv=new VIEWS[kind].Env({level,jumpPenalty:isLive(kind)?lives[kind]?.config.jumpPenalty||0:0});game=agentEnv.game;COURSE=multiCourse()?100:game.pole.x-game.start.x;if(isLive(kind))lives[kind]?.beginEpisode(level);updateLevelUI(); }
   // Audio is a presentation side channel: no effects during accelerated training,
   // no backlog, and at most one prioritised effect per wall-clock interval.
   const agentEvents = [];
@@ -483,9 +485,10 @@
       panel.setNet(net, s, a, ACTIONS.map(x => x.toLowerCase()));
       panel.seesText = v.screen ? 'the whole screen' : 'a window ahead'; panel.brainText = 'neural network';
     }
+    const priorAvoidable=agentEnv.jumpStats.avoidable;
     const o = agentEnv.step(ACTIONS[a], agentAudible() ? agentEvents : null);
     if (live) {
-      live.remember(s, a, o.reward, agentEnv.features(new Float32Array(v.F)), o.done);
+      live.remember(s, a, o.reward, agentEnv.features(new Float32Array(v.F)), o.done,agentEnv.jumpStats.avoidable>priorAvoidable);
       if (live.steps % 400 === 0) { panel.netChanged(); refreshAgent(); }
       panel.setMemory({size: live.size, capacity: live.capacity, sinceSync: live.steps % live.syncEvery, syncEvery: live.syncEvery, learning: live.size >= live.warmup});
     }
@@ -497,7 +500,7 @@
       const cleared=o.result==='cleared',ratio=cleared?1:Math.min(.999,agentEnv.distance/Math.max(1,game.pole.x-agentEnv.startX));
       if(live){const revision=live.memoryRevision;live.finishEpisode(ratio,cleared);if(live.memoryRevision!==revision)live.persist?.();if(!live.guard.pending&&(live.completed%3===0||!live.guard.best))live.guard.start(live.net,live.steps,live.visits);}
       const progress=multiCourse()?100*ratio:Math.round(agentEnv.distance);
-      attempts[kind].push({d:cleared?COURSE:progress,level:game.level,cleared:o.result==='cleared',moves:live?live.steps:0,mode:live?live.episodeMode:'verify'});
+      attempts[kind].push({d:cleared?COURSE:progress,level:game.level,cleared:o.result==='cleared',moves:live?live.steps:0,mode:live?live.episodeMode:'verify',jumps:agentEnv.jumpStats.total,avoidable:agentEnv.jumpStats.avoidable,score:game.score,seconds:agentEnv.steps/15});
       newAttempt(); refreshAgent();
     }
   }
@@ -665,7 +668,7 @@
   $('rl-preset').addEventListener('change',()=>{const p=CoinLearning.PRESETS[$('rl-preset').value];if(p)showConfig(p);});
   $('apply-hp').addEventListener('click',()=>{const live=lives[kind];if(!isLive(kind)||!live)return;
     const cfg=live.configure(readConfig());showConfig(cfg);newAttempt();refreshAgent();
-    $('hp-status').textContent='Applied to current learner. Working weights and verified skills retained; changing return horizon or discount clears incompatible replay.';
+    $('hp-status').textContent='Applied to current learner. Working weights and verified skills retained; changing reward penalty, return horizon or discount clears incompatible replay.';
   });
   $('new-hp-run').addEventListener('click',()=>{if(!isLive(kind)||!lives[kind])return;
     const cfg=readConfig(),next=newLive(kind,true,cfg);if(!next)return;lives[kind]=next;
@@ -701,7 +704,7 @@
       if(best){restored.net=restored.validated;restored.target=CoinLearning.clone(restored.net);}
       const agent=new CoinLearning.Learner(v.F,ACTIONS,{...restored.config,hidden:v.hidden,capacity:v.screen?6000:10000,compact:true,warmup:64,Env:v.Env});
       CoinLearning.restoreExperiment(agent,restored);
-      agent.guard=new CoinLearning.Guard(v.Env,ACTIONS,context==='adapt'?[0,1,2,3,4]:[0,1]);agent.guard.start(agent.net,agent.steps,agent.visits);
+      agent.guard=new CoinLearning.Guard(v.Env,ACTIONS,context==='adapt'?[0,1,2,3,4]:[0,1]);agent.guard.jumpPenalty=agent.config.jumpPenalty;agent.guard.start(agent.net,agent.steps,agent.visits);
       agent.storageStatus='Imported experiment · session memory; export to save';
       // Imported weights remain separate from the previous browser-local skill archive.
       // Any external certification is re-evaluated instead of trusted.
