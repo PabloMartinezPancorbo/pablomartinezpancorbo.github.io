@@ -75,11 +75,11 @@
         <div class="controls" style="margin-bottom:1rem;align-items:center;gap:.6em;flex-wrap:wrap">
           <label for="level-select" class="label" style="margin:0">World</label>
           <select id="level-select" aria-label="Select level" style="font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.6em;max-width:100%">
-            <option value="0">1 · Sunny Meadow</option>
-            <option value="1">2 · Amber Canyon</option>
-            <option value="2">3 · Frostpeak Pass</option>
-            <option value="3">4 · Moonlit Ruins</option>
-            <option value="4">5 · Ember Citadel</option>
+            <option value="0">1 · Sunny Meadow — Train</option>
+            <option value="1">2 · Amber Canyon — Test</option>
+            <option value="2">3 · Frostpeak Pass — Test</option>
+            <option value="3">4 · Moonlit Ruins — Test</option>
+            <option value="4">5 · Ember Citadel — Test</option>
           </select>
           <span id="level-info" class="note" aria-live="polite" style="margin:0"></span>
         </div>
@@ -125,15 +125,21 @@
 
         <div class="options agent-only">
           <div class="edges" role="group" aria-label="Agent">
-            <span>Pre-trained</span>
+            <span>Frozen evaluation · no learning</span>
             <button class="chip" data-kind="trained" type="button" aria-pressed="true">Partial view</button>
             <button class="chip" data-kind="screen" type="button" aria-pressed="false">Full-screen view</button>
           </div>
           <div class="edges" role="group" aria-label="Learning live">
-            <span>Learning live</span>
+            <span>Learning live · from scratch</span>
             <button class="chip" data-kind="live" type="button" aria-pressed="false">Partial view</button>
             <button class="chip" data-kind="liveScreen" type="button" aria-pressed="false">Full-screen view</button>
           </div>
+          <div class="edges" role="group" aria-label="Fine-tune pre-trained model">
+            <span>Learning live · from pre-trained</span>
+            <button class="chip" data-kind="transfer" type="button" aria-pressed="false">Partial view</button>
+            <button class="chip" data-kind="transferScreen" type="button" aria-pressed="false">Full-screen view</button>
+          </div>
+          <p class="note" id="agent-protocol" aria-live="polite">Training course (seen during offline training).</p>
         </div>
         <div class="stats agent-only">
           <div><span>Attempts</span><b id="a-tries">0</b></div>
@@ -154,18 +160,18 @@
         <canvas class="chart agent-only" id="chart" aria-label="Distance reached in each attempt"></canvas>
         <div class="legend agent-only"><span class="avg"><i></i>Each attempt</span><span class="goal"><i></i>The goal pole</span></div>
         <div class="agent-only" id="live-compare" hidden>
-          <p class="label" style="margin-top:1.4em">Learning live: average tiles per attempt, by moves practised</p>
+          <p class="label" id="live-comparison-title" style="margin-top:1.4em">Learning live · scratch vs pre-trained</p><p class="note">Average distance per attempt, by additional moves practised on this world. Fine-tuning uses a lower learning rate and starts with 10% exploration; scratch starts with 100% exploration. This compares practical learning strategies, not initialisation alone.</p>
           <canvas class="chart" id="live-chart" aria-label="The two live agents compared: tiles covered per attempt against moves practised"></canvas>
-          <div class="legend"><span class="netl"><i></i>Partial view</span><span class="avg"><i></i>Full-screen view</span><span class="goal"><i></i>The goal pole</span></div>
+          <div class="legend"><span class="netl"><i></i>From scratch</span><span class="avg"><i></i>From pre-trained</span><span class="goal"><i></i>The goal pole</span></div>
         </div>
         <div class="note agent-only">
           <p id="agent-note"></p>
-          <p>Choose a world to train or test an agent. Changing worlds resets the live agents and attempt charts. Pre-trained agents were trained on Level 1; later worlds test generalisation.</p>
+          <p>Level 1 is the offline training course. Levels 2–5 were not used to train the supplied models. Frozen evaluation measures generalisation without weight updates; live learning on a test course measures adaptation, not independent test performance. Changing worlds resets local learners and attempt charts; the original checkpoints stay frozen.</p>
           <p>Both trained agents get the same rewards and the same 800,000 moves of practice; only what they see differs. Every 4 frames they pick one of 7 button combinations. Rewards: +1 for each new tile covered, +1 per coin, +0.5 per enemy squashed, +30 for the goal, −10 for losing the life.</p>
         </div>
 
         <div class="compare agent-only">
-          <p class="eyebrow">Experiment · Level 1 benchmark</p>
+          <p class="eyebrow">Experiment · Level 1 training-course benchmark</p>
           <h2>How far does each player get?</h2>
           <p class="note">One life each, from the start of the course, measured offline with the code on this page. The hand-written runner is a few lines of rules: keep running right and jump at walls, pits and enemies.</p>
           <p class="label">From the start: tiles covered with one life</p>
@@ -191,6 +197,6 @@
   <script src="../viz.js?v=4"></script>
   <script src="game.js?v=5"></script>
   <script src="sprites.js?v=3"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
