@@ -57,7 +57,7 @@ function certify(net){
   if(!adapter.trainingLevels)return null;
   const rows=[];
   for(const level of adapter.trainingLevels){
-    let cleared=0,progress=0;
+    let cleared=0,progress=0,jumps=0,avoidableJumps=0;
     for(const seed of seeds){
       const e=adapter.make(G.seeded(seed));adapter.heldoutReset(e,level-1);
       let o,n=0;
@@ -67,9 +67,10 @@ function certify(net){
         o=e.step(adapter.actions[a]);n++;
       }while(!o.done&&n<4000);
       if(o.result==='cleared')cleared++;
+      jumps+=e.jumpStats?.total||0;avoidableJumps+=e.jumpStats?.avoidable||0;
       progress+=Math.min(1,e.distance/Math.max(1,e.game.pole.x-e.startX));
     }
-    rows.push({level,episodes:seeds.length,cleared,meanProgress:progress/seeds.length});
+    rows.push({level,episodes:seeds.length,cleared,meanProgress:progress/seeds.length,jumps,avoidableJumps});
   }
   return rows;
 }
@@ -86,10 +87,11 @@ function consider(){
 const t0 = Date.now();
 while (agent.steps < MOVES) {
   const a = agent.choose(s);
+  const beforeAvoidable=env.jumpStats?.avoidable||0;
   const o = env.step(adapter.actions[a]);
   if(adapter.trainingLevels)trainMoves[env.game.level+1]++;
   const s2 = adapter.features(env, new Float32Array(adapter.inputs));
-  agent.remember(s, a, o.reward, s2, o.done);
+  agent.remember(s, a, o.reward, s2, o.done, (env.jumpStats?.avoidable||0)>beforeAvoidable);
   s = s2;
   if (o.done) {
     if(adapter.trainingLevels){const progress=Math.min(1,env.distance/Math.max(1,env.game.pole.x-env.startX));agent.finishEpisode(progress,o.result==='cleared',Math.abs(env.startX-env.game.start.x-.14)<.001);}
@@ -139,4 +141,4 @@ if(adapter.heldoutLevels){
   console.log('Held-out evaluation:',JSON.stringify(heldout));
 }
 if(out)fs.writeFileSync(out,JSON.stringify({game,moves:MOVES+(initial?.moves||0),additionalMoves:MOVES,episodes,test:+best.toFixed(3),curve,net:bestNet,
-  ...(adapter.trainingLevels?{trainingLevels:adapter.trainingLevels,trainingMoves:trainMoves,validation:+best.toFixed(3),certification:bestCertification,heldout}: {})}));
+  ...(adapter.trainingLevels?{trainingLevels:adapter.trainingLevels,trainingMoves:trainMoves,rewardVersion:'intentional-jumps-v1',config:agent.config,validation:+best.toFixed(3),certification:bestCertification,heldout}: {})}));

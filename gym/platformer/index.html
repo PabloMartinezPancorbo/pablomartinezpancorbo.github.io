@@ -168,7 +168,7 @@
 <label style="display:flex;flex-direction:column;gap:.25em"><b>Imitation ratio</b><input data-hp="imitationWeight" type="number" min="0" max="2" step=".1" style="width:100%;box-sizing:border-box;font:inherit;padding:.4em;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)"><small>Auxiliary demonstration samples / batch; 0 disables</small></label>
 <label style="display:flex;flex-direction:column;gap:.25em"><b>Exploration burst length</b><input data-hp="burst" type="number" min="1" max="12" step="1" style="width:100%;box-sizing:border-box;font:inherit;padding:.4em;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)"><small>Temporally correlated actions</small></label>
 <label style="display:flex;flex-direction:column;gap:.25em"><b>Greedy verification interval</b><input data-hp="verifyEvery" type="number" min="1" max="20" step="1" style="width:100%;box-sizing:border-box;font:inherit;padding:.4em;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)"><small>Attempts between verification</small></label>
-<label style="display:flex;flex-direction:column;gap:.25em"><b>Use mastered skills</b><input data-hp="masteredFraction" type="number" min="0" max="1" step=".05" style="width:100%;box-sizing:border-box;font:inherit;padding:.4em;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)"><small>Fraction of attempts using protected specialist weights</small></label></div>
+<label style="display:flex;flex-direction:column;gap:.25em"><b>Use mastered skills</b><input data-hp="masteredFraction" type="number" min="0" max="1" step=".05" style="width:100%;box-sizing:border-box;font:inherit;padding:.4em;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)"><small>Fraction of attempts using protected specialist weights</small></label><label style="display:flex;flex-direction:column;gap:.25em"><b>Unnecessary jump penalty</b><input data-hp="jumpPenalty" type="number" min="0" max="1" step=".01" style="width:100%;box-sizing:border-box;font:inherit;padding:.4em;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)"><small>Per takeoff in a clear corridor; 0 disables reward shaping</small></label></div>
             <div class="controls"><button id="apply-hp" class="chip" type="button">Apply settings</button><button id="new-hp-run" class="chip" type="button">Start new experiment</button></div>
             <p class="note" id="hp-status" aria-live="polite"></p>
           </details>
@@ -199,6 +199,7 @@
         </div>
         <p class="note agent-only" id="agent-sound-note">Optional: hear the game while agents play or learn.</p>
         <div class="stats agent-only"><div><span>Last 20 attempts cleared</span><b id="a-rate">–</b></div><div><span>Last 20 greedy runs cleared</span><b id="a-greedy">–</b></div></div>
+        <p class="note agent-only" id="jump-quality">No completed attempts yet</p><p class="note agent-only">Jump quality: conservative estimate based on terrain, nearby enemies and airborne coins. Useful or uncertain jumps are not penalised. Existing frozen weights are unchanged.</p>
         <p class="label agent-only" id="attempt-chart-title">Tiles covered in each attempt</p>
         <canvas class="chart agent-only" id="chart" aria-label="Distance reached in each attempt"></canvas>
         <div class="legend agent-only"><span class="avg"><i></i>Each attempt</span><span class="goal"><i></i>Best distance so far</span><span class="goal"><i></i>The goal pole</span></div>
@@ -238,9 +239,9 @@
   <script src="../core.js?v=1"></script>
   <script src="../nn.js?v=3"></script>
   <script src="../viz.js?v=4"></script>
-  <script src="game.js?v=6"></script>
+  <script src="game.js?v=7"></script>
   <script src="sprites.js?v=3"></script>
-  <script src="learning.js?v=6"></script>
-  <script src="app.js?v=17"></script>
+  <script src="learning.js?v=7"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

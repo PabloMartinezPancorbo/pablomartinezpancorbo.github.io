@@ -6,6 +6,6 @@ const base = require('./platformer.js');
 module.exports = {
   ...base,
   inputs: P.SCREEN_FEATURES,
-  make: random => new P.ScreenCoinEnv({random}),
-  dqn: {hidden: [128, 64], gamma: 0.97},
+  make: random => new P.ScreenCoinEnv({random,jumpPenalty:base.dqn.jumpPenalty}),
+  dqn: {...base.dqn,hidden: [128, 64]},
 };

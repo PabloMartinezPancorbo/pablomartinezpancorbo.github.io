@@ -431,8 +431,32 @@
   // One life per attempt. Rewards: +1 per tile of new ground covered to the right,
   // +1 per coin, +0.5 per enemy stomped, +30 for the goal, −10 for dying,
   // and a small cost per decision so standing still is never worth it.
+  // Conservative training-only judgement, not an action mask. Scan the likely
+  // jump/landing envelope, including hazards approaching from behind. When in
+  // doubt, do not penalise. Uses simulator state for reward, not policy inputs.
+  function clearJumpCorridor(g,input){
+    const p=g.player,foot=Math.round(p.y+H);
+    if(Math.abs(p.y+H-foot)>.15||foot<1||foot>=g.h)return false;
+    const left=input.left||p.vx<-.5,right=input.right||p.vx>.5;
+    const lo=Math.floor(p.x)-(left||!right?11:3),hi=Math.floor(p.x+W)+(right||!left?11:3);
+    if(lo<0||hi>=g.w||g.pole&&g.pole.x>=lo&&g.pole.x<=hi)return false;
+    for(let x=lo;x<=hi;x++){
+      if(!g.solid(x,foot))return false;
+      for(let y=Math.max(0,foot-7);y<foot;y++)if(g.solid(x,y))return false;
+    }
+    // Any live enemy near the corridor, even one not active yet, could justify
+    // anticipating a collision; include moving shells with their larger reach.
+    for(const e of g.enemies){
+      if(e.state==='dead'||e.state==='flipped')continue;
+      const pad=e.state==='shell-moving'?14:4;
+      if(e.x+e.w>=lo-pad&&e.x<=hi+pad&&e.y+e.h>=foot-8&&e.y<=foot+2)return false;
+    }
+    // Ground-level coins are walkable. Airborne coins may justify a jump.
+    for(const c of g.coinItems)if(!c.taken&&c.x>=lo&&c.x<=hi&&c.y>=foot-7&&c.y<foot-1)return false;
+    return true;
+  }
   class CoinEnv {
-    constructor(options = {}) { this.random = options.random || Math.random; this.level = stageIndex(options.level); this.actions = ACTIONS; this.reset(); }
+    constructor(options = {}) { this.random = options.random || Math.random; this.level = stageIndex(options.level); this.actions = ACTIONS; this.jumpPenalty=Number.isFinite(options.jumpPenalty)?Math.max(0,Math.min(1,options.jumpPenalty)):0; this.reset(); }
     reset(startX = null) {
       this.game = new Game({random: this.random, lives: 1, level: this.level});
       const g = this.game;
@@ -441,18 +465,22 @@
         p.x = startX + .14; p.y = g.groundBelow(startX) + 1 - H;
         g.camera = Math.max(0, startX - 7.5);
       }
-      this.startX = g.player.x; this.maxX = g.player.x; this.steps = 0; this.stuck = 0; this.result = null;
+      this.startX = g.player.x; this.maxX = g.player.x; this.steps = 0; this.stuck = 0; this.result = null; this.jumpStats={total:0,avoidable:0};
     }
     get distance() { return this.maxX - this.startX; }
     step(action, soundEvents = null) {
       const g = this.game, press = PRESS[action];
       const input = {left: !!press.left, right: !!press.right, run: !!press.run, jump: !!press.jump};
       const coins = g.coins, stomps = g.events.length;
-      let stomped = 0;
+      let stomped = 0,avoidable=0;
       for (let f = 0; f < 4; f++) {
+        // Only judge a potential takeoff, then count the actual jump event.
+        // Holding jump while airborne is not a new jump.
+        const p=g.player,clear=((input.jump&&!p.jumpHeld)||p.buffer>DT)&&(p.onGround||p.coyote>DT)&&!p.dead&&!p.won&&clearJumpCorridor(g,input);
         g.step(input);
         for (const e of g.events) {
           if (e === 'stomp') stomped++;
+          if (e === 'jump'){this.jumpStats.total++;if(clear){this.jumpStats.avoidable++;avoidable++;}}
           if (soundEvents) soundEvents.push(e);
         }
         g.events.length = 0;
@@ -460,7 +488,7 @@
       }
       this.steps++;
       const p = g.player;
-      let reward = -0.02;
+      let reward = -0.02-this.jumpPenalty*avoidable;
       if (p.x > this.maxX) { reward += p.x - this.maxX; this.maxX = p.x; this.stuck = 0; } else this.stuck++;
       reward += (g.coins - coins) + stomped * .5;
       if (p.won) { this.result = 'cleared'; return {reward: reward + 30, done: true, result: 'cleared'}; }
@@ -522,7 +550,7 @@
     }
   }
 
-  const api = {Game, LEVEL, STAGES, DT, W, H, POINTS, ACTIONS, FEATURES, VIEW_W, VIEW_H, VIEW_BACK, VIEW_UP, CoinEnv,
+  const api = {Game, LEVEL, STAGES, DT, W, H, POINTS, clearJumpCorridor, ACTIONS, FEATURES, VIEW_W, VIEW_H, VIEW_BACK, VIEW_UP, CoinEnv,
     SCREEN_W, SCREEN_H, SCREEN_FEATURES, ScreenCoinEnv};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Platformer = api;
