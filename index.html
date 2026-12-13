@@ -111,7 +111,7 @@
               <li>Since November 2026 I have served as the team’s product portfolio lead, with responsibility for reusable designs, production readiness and sustained adoption after handover.</li>
             </ul>
           </details>
-          <a href="#banking" class="textlink out">How I evaluate AI in banking</a>
+          <a href="#banking" class="textlink out">How I evaluate AI agents for production</a>
         </article>
         <article id="aws">
           <p class="eyebrow">Jul 2024 – Sep 2026 <span>/</span> London, UK</p>
@@ -220,22 +220,23 @@
             </figure>
           </details>
           <details id="banking">
-            <summary><span class="eyebrow">ServiceNow &nbsp;/&nbsp; Regulated AI</span>Deciding when an AI agent is ready</summary>
-            <p>In banking, I start with the decision a person needs to make. I agree with users on what evidence they need, which checks must always run and which actions require approval.</p>
-            <h4>Separating extraction from policy</h4>
-            <p>A model can extract a field from a document and cite the passage it used. Code then applies mandatory policy checks. Tools operate with limited permissions and sensitive actions wait for a human decision. Each step leaves a record for review.</p>
+            <summary><span class="eyebrow">Cross-industry &nbsp;/&nbsp; Enterprise AI architecture</span>Deciding when an AI agent is ready</summary>
+            <p>I start with the business outcome an agent must deliver, not the model or platform it uses. Together with domain experts, I define what evidence it needs, which checks must always run, what it can do autonomously and when it must escalate. The same principles apply to financial services, healthcare, manufacturing, retail and enterprise IT, with controls proportionate to the consequences of failure.</p>
+            <h4>Separating AI reasoning from deterministic controls</h4>
+            <p>I use probabilistic AI where interpretation, extraction or reasoning adds value, and deterministic code for mandatory checks, permissions and well-defined business rules. Agents access tools through least-privilege interfaces, with human approval where the risk requires it. Evidence, tool calls, policy outcomes and decisions are traceable regardless of the underlying technology stack.</p>
             <figure class="case-visual workflow" aria-labelledby="workflow-title">
               <div class="visual-heading"><p class="eyebrow" id="workflow-title">Agent control architecture</p><span class="visual-meta">Evidence → decision</span></div>
               <ol class="process">
-                <li><span class="step-index">01</span><span class="step-kind">AI · Extraction</span><strong>Extract evidence</strong><span class="step-detail">Identify fields and cite source passages.</span></li>
+                <li><span class="step-index">01</span><span class="step-kind">AI · Extraction</span><strong>Extract evidence</strong><span class="step-detail">Retrieve relevant information and ground outputs in evidence.</span></li>
                 <li><span class="step-index">02</span><span class="step-kind">Code · Policy</span><strong>Run rules</strong><span class="step-detail">Execute mandatory checks deterministically.</span></li>
-                <li><span class="step-index">03</span><span class="step-kind">Human · Approval</span><strong>Review actions</strong><span class="step-detail">Approve sensitive actions before execution.</span></li>
-                <li><span class="step-index">04</span><span class="step-kind">Audit · Record</span><strong>Record decisions</strong><span class="step-detail">Preserve evidence and decisions for review.</span></li>
+                <li><span class="step-index">03</span><span class="step-kind">Human · Approval</span><strong>Review actions</strong><span class="step-detail">Review or escalate actions when risk requires it.</span></li>
+                <li><span class="step-index">04</span><span class="step-kind">Audit · Record</span><strong>Record decisions</strong><span class="step-detail">Preserve evidence, tool calls and decisions for review.</span></li>
               </ol>
-              <figcaption>Traceability across every step · Tools operate with limited permissions.</figcaption>
+              <figcaption>Platform-independent controls · Least-privilege tools · End-to-end traceability.</figcaption>
             </figure>
-            <h4>Testing the design</h4>
-            <p>I define a reference set of examples and measure recall, field accuracy, tool selection and reviewer acceptance separately. This helps us see whether a failure came from missing evidence, an incorrect value or the wrong action. The team uses those results to decide what is ready to release.</p>
+            <h4>Evidence-based release decisions</h4>
+            <p>I define representative evaluation datasets and risk-based release gates before testing begins. Depending on the use case, these measure evidence recall, accuracy, groundedness, tool execution, task completion, policy compliance, latency and cost. I separate deterministic tests from calibrated model-based and human evaluations, so teams can identify failures and improve the right component. A release requires evidence that mandatory gates pass, with monitoring, escalation and rollback in place.</p>
+            <p>For example, a financial-services agent may validate evidence before a decision, a healthcare administrative agent may check documentation before routing a case, and a manufacturing agent may triage maintenance alerts before triggering a work order. The evaluation framework remains consistent; the domain rules, risk tolerance and approval boundaries change.</p>
             <a href="#release-check" class="textlink down">Try the release check</a>
           </details>
           <details id="release-check">
