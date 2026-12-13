@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snake: play it, or watch an agent learn it · Dr Pablo Martinez Pancorbo</title>
+  <meta name="description" content="Play Snake in the browser, or watch a reinforcement learning agent learn to play it from scratch.">
+  <link rel="icon" href="../assets/mark.svg?v=2" type="image/svg+xml">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
+  </script>
+  <link rel="stylesheet" href="../assets/portfolio.css?v=4">
+  <style>
+    .top { display:flex; justify-content:space-between; align-items:center; padding:1.4rem 0; border-bottom:1px solid var(--line) }
+    .top a { font-weight:700; color:var(--ink) }
+    .top a:hover { color:var(--teal) }
+    .top .mode { font:400 .8rem/1 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal) }
+    .head { padding:clamp(2rem,4vw,3.2rem) 0 1.4rem }
+    .head h1 { font-size:clamp(2.2rem,4.4vw,3.6rem) }
+    .head p:not(.eyebrow) { max-width:38em; margin-top:.7em }
+    .tabs { display:flex; gap:.4em; margin:0 0 1.4rem; border-bottom:1px solid var(--line) }
+    .tabs button { padding:.7em .2em; margin-right:1.2em; font-weight:700; color:var(--body); border-bottom:2px solid transparent; margin-bottom:-1px }
+    .tabs button[aria-selected=true] { color:var(--ink); border-color:var(--accent) }
+    .stage { display:grid; grid-template-columns:minmax(0,560px) minmax(0,1fr); gap:clamp(1.5rem,4vw,3.5rem); align-items:start; padding-bottom:4rem }
+    .board { position:relative; aspect-ratio:1; border:1px solid var(--line); background:var(--paper) }
+    .board canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; display:block }
+    .overlay { position:absolute; inset:0; display:grid; place-content:center; text-align:center; gap:.6em; background:color-mix(in srgb,var(--paper) 82%,transparent); }
+    .overlay[hidden] { display:none }
+    .overlay h2 { font-size:clamp(1.8rem,4vw,2.6rem) }
+    .overlay .btn { justify-self:center; margin-top:.4em; background:var(--teal); border:0; cursor:pointer }
+    .overlay small { font:400 .78rem/1.4 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--teal) }
+    .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--ink); }
+    .stats div { padding:.9em 0 1em; border-bottom:1px solid var(--line) }
+    .stats div + div { padding-left:1em; border-left:1px solid var(--line) }
+    .stats span { display:block; font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal) }
+    .stats b { display:block; font:400 clamp(1.8rem,3vw,2.4rem)/1.1 var(--title); letter-spacing:-.03em; font-variant-numeric:tabular-nums }
+    .controls { display:flex; flex-wrap:wrap; gap:.6em; margin:1.3em 0 }
+    .chip { border:1px solid var(--line); border-radius:2em; padding:.5em 1em; font-weight:700; font-size:.92rem; color:var(--ink) }
+    .chip:hover { border-color:var(--teal); color:var(--teal) }
+    .chip[aria-pressed=true] { background:var(--teal); border-color:var(--teal); color:var(--paper) }
+    .chip.primary { background:var(--ink); border-color:var(--ink); color:var(--paper) }
+    .chip.primary:hover { background:var(--teal); border-color:var(--teal) }
+    .label { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-top:1.4em }
+    .chart { width:100%; height:150px; display:block; margin-top:.5em }
+    .legend { display:flex; gap:1.2em; font-size:.85rem; margin-top:.3em }
+    .legend i { display:inline-block; width:14px; height:3px; vertical-align:middle; margin-right:.4em; background:var(--line) }
+    .legend .avg i { background:var(--accent) }
+    .note { font-size:.95rem; margin-top:1.2em }
+    .note ul { margin:.5em 0 0; padding-left:1.1em }
+    .note li + li { margin-top:.25em }
+    .pad { display:none; grid-template-columns:repeat(3,54px); grid-template-rows:repeat(2,54px); gap:6px; justify-content:center; margin-top:1rem }
+    .pad button { border:1px solid var(--line); border-radius:12px; font-size:1.3rem; color:var(--teal) }
+    .pad button:active { background:var(--tint) }
+    .pad .up { grid-column:2 }
+    .pad .left { grid-column:1; grid-row:2 }
+    .pad .down { grid-column:2; grid-row:2 }
+    .pad .right { grid-column:3; grid-row:2 }
+    [data-mode=agent] .play-only, [data-mode=play] .agent-only { display:none }
+    @media (hover:none) { [data-mode=play] .pad { display:grid } .overlay small { display:none } }
+    @media (max-width:860px) { .stage { grid-template-columns:1fr } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="../#projects">← Portfolio</a>
+      <button class="mode" id="mode-toggle" type="button">Dark mode</button>
+    </header>
+
+    <section class="head">
+      <p class="eyebrow">Reinforcement learning <span>/</span> Game</p>
+      <h1>Snake, played by you or <em>learned</em> by an agent</h1>
+      <p>Play the classic game, or watch an agent learn it from nothing. The agent sees only 11 yes-or-no signals (is there danger ahead, left or right, which way am I going, where is the apple) and learns from rewards and penalties.</p>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-play" aria-selected="true" type="button">Play</button>
+      <button role="tab" id="tab-agent" aria-selected="false" type="button">Watch the agent learn</button>
+    </div>
+
+    <main class="stage" id="stage" data-mode="play">
+      <div>
+        <div class="board">
+          <canvas id="board" aria-label="Snake board"></canvas>
+          <div class="overlay" id="overlay">
+            <h2 id="ov-title">Ready?</h2>
+            <p id="ov-text">Arrow keys or WASD to steer. On a phone, swipe or use the buttons.</p>
+            <button class="btn" id="ov-btn" type="button">Start</button>
+            <small id="ov-hint">Space to pause</small>
+          </div>
+        </div>
+        <div class="pad play-only" aria-label="Direction buttons">
+          <button class="up" data-dir="UP" type="button" aria-label="Up">↑</button>
+          <button class="left" data-dir="LEFT" type="button" aria-label="Left">←</button>
+          <button class="down" data-dir="DOWN" type="button" aria-label="Down">↓</button>
+          <button class="right" data-dir="RIGHT" type="button" aria-label="Right">→</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="stats play-only">
+          <div><span>Score</span><b id="p-score">0</b></div>
+          <div><span>Your best</span><b id="p-best">0</b></div>
+          <div><span>Agent best</span><b id="p-agent">60</b></div>
+        </div>
+        <div class="note play-only">
+          <p>The snake speeds up as it grows. Your best score is kept in this browser.</p>
+          <p>Think you can beat the agent? The pre-trained one averages about 21 apples a game.</p>
+        </div>
+
+        <div class="stats agent-only">
+          <div><span>Games</span><b id="a-games">0</b></div>
+          <div><span>Average (last 50)</span><b id="a-avg">0</b></div>
+          <div><span>Best</span><b id="a-best">0</b></div>
+        </div>
+        <div class="controls agent-only" role="group" aria-label="Speed">
+          <button class="chip" data-speed="8" type="button" aria-pressed="false">Slow</button>
+          <button class="chip" data-speed="30" type="button" aria-pressed="true">Fast</button>
+          <button class="chip" data-speed="240" type="button" aria-pressed="false">Very fast</button>
+        </div>
+        <div class="controls agent-only">
+          <button class="chip primary" id="train" type="button">Train 500 games instantly</button>
+          <button class="chip" id="pretrained" type="button">Load trained agent</button>
+          <button class="chip" id="reset" type="button">Start from scratch</button>
+        </div>
+        <p class="label agent-only">Apples per game</p>
+        <canvas class="chart agent-only" id="chart" aria-label="Score for each game the agent has played"></canvas>
+        <div class="legend agent-only"><span><i></i>Each game</span><span class="avg"><i></i>Average of last 50</span></div>
+        <div class="note agent-only">
+          <p><b>How it learns.</b> This is tabular Q-learning: for each of the 11-signal situations it keeps a score for every move, and nudges that score after each step towards the reward it got plus the best it expects next.</p>
+          <ul>
+            <li>+10 for an apple, −100 for crashing</li>
+            <li>+1 for moving closer to the apple, −1 for moving away</li>
+            <li>−5 for going round in circles</li>
+          </ul>
+          <p>It starts by moving at random and explores less as it improves. Because it only sees its immediate surroundings, it eventually traps itself in its own body: that is the limit a deeper model will tackle next. <a class="textlink" href="https://github.com/PabloMartinezPancorbo/snakeproject">Python version on GitHub</a></p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="engine.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
