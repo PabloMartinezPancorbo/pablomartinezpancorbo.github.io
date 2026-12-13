@@ -198,6 +198,7 @@ experiment log once tried, with the result and the commit or pull request.
 | 2026-12-13 | User-observed live failure to consolidate | One clear in 285 attempts (~0.35%); historical maximum hid low repeatability; no controlled causal attribution | User screenshot / session report |
 | 2026-12-13 | Skill consolidation, protected neural specialists, browser-local persistence | 26 assertions; real full-view L1–2 replay after destroying working weights and export/import; toy lucky-run consolidation. Real browser IndexedDB not tested; specialist retention differs from shared mastery | [#48](https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/pull/48) |
 | 2026-12-13 | PER, n-step, exploration bursts, 17 controls, model + tuning portability | 42 assertions: arithmetic, real environment smoke learning, exact Float32 round-trip, tuning history, invalid file rejection. No controlled improvement curve; browser file UI unverified | [#52](https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/pull/52) |
+| 2026-12-13 | Lead v3: practise on 200 random variations per training level (arm A); arm B adds motion, dueling and frontier starts; full view, 2M moves, one seed each | Level 5 IQM: fixed-level v2 21% [14–24], A 20% [16–24], B 13% [13–13]. New variations of 1–4: v2 20%, A 21%, B 19%. Fixed 1–4: v2 26%, A 31%, B 26%. No clear generalisation gain yet; B's combined changes hurt. Next: bolder variations, 3+ seeds, one idea at a time. | Lead v3 PR |
 
 ### Test course version 6 (Coin Picker)
 
