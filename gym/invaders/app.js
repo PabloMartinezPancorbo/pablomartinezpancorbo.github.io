@@ -36,29 +36,31 @@
   const ALIEN = ['01110', '10101', '11111', '01010'];          // tiny pixel-art invader
   let env = new Invaders.InvadersEnv();
   function draw() {
-    if (!display.fit()) fit(canvas);
-    const paint = display.palette(colors);
+    const retro = display.fit(W * 12);
+    if (!retro) fit(canvas);
+    if (retro) GymArt.invaders(ctx, env, W, H);
+    else {
     const cw = canvas.width, ch = canvas.height, cx = cw / W, cy = ch / H;
     ctx.clearRect(0, 0, cw, ch);
-    ctx.strokeStyle = paint.line; ctx.lineWidth = Math.max(cy * .04, 1);
+    ctx.strokeStyle = colors.line; ctx.lineWidth = Math.max(cy * .04, 1);
     ctx.beginPath(); ctx.moveTo(0, (H - 1) * cy - .5); ctx.lineTo(cw, (H - 1) * cy - .5); ctx.stroke();
     // aliens
-    ctx.fillStyle = paint.teal;
+    ctx.fillStyle = colors.teal;
     const px = cx * .8 / 5, py = cy * .7 / 4;
     for (const a of env.alienCells()) {
       const x0 = a.x * cx + cx * .1, y0 = a.y * cy + cy * .15;
       ALIEN.forEach((row, r) => [...row].forEach((bit, c) => { if (bit === '1') ctx.fillRect(x0 + c * px, y0 + r * py, px + .5, py + .5); }));
     }
     // bombs and the player's shot
-    ctx.fillStyle = paint.accent;
+    ctx.fillStyle = colors.accent;
     for (const b of env.bombs) ctx.fillRect((b.x + .42) * cx, (b.y + .15) * cy, cx * .16, cy * .7);
-    if (env.bullet) { ctx.fillStyle = paint.ink; ctx.fillRect((env.bullet.x + .44) * cx, (env.bullet.y + .1) * cy, cx * .12, cy * .8); }
+    if (env.bullet) { ctx.fillStyle = colors.ink; ctx.fillRect((env.bullet.x + .44) * cx, (env.bullet.y + .1) * cy, cx * .12, cy * .8); }
     // player cannon
-    ctx.fillStyle = paint.ink;
+    ctx.fillStyle = colors.ink;
     const p = env.player * cx, y = (H - 1) * cy;
     ctx.fillRect(p + cx * .1, y + cy * .45, cx * .8, cy * .4);
     ctx.fillRect(p + cx * .4, y + cy * .15, cx * .2, cy * .35);
-    if (display.retro) { ctx.fillStyle = paint.highlight; ctx.fillRect(Math.round(p+cx*.4),Math.round(y+cy*.5),Math.max(1,Math.round(cx*.2)),Math.max(1,Math.round(cy*.18))); }
+    }
     $('hud-score').textContent = `Score ${env.score}`;
     $('hud-wave').textContent = `Wave ${env.wave + 1}`;
     $('hud-lives').textContent = `Lives ${env.lives}`;
