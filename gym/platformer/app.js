@@ -200,8 +200,9 @@
   const STAGES=Platformer.STAGES;
   function levelLabel(i){return `Level ${i+1} · ${STAGES[i].name}`;}
   function updateLevelUI(){
-    $('level-select').value=String(game.level);
-    $('level-info').textContent=levelLabel(game.level)+' · '+STAGES[game.level].difficulty+' · '+STAGES[game.level].time+' s'+(mode==='agent'?(game.level===0?' · Training course':' · Unseen offline test course'):'');
+    $('curriculum-option').hidden=mode!=='agent';
+    $('level-select').value=String(mode==='agent'?agentLevel:game.level);
+    $('level-info').textContent=levelLabel(game.level)+' · '+STAGES[game.level].difficulty+' · '+STAGES[game.level].time+' s'+(mode==='agent'?(game.level<2?' · Training course':' · Held-out test course'):'');
   }
   function showPlayState(){
     const title=levelLabel(game.level);
@@ -266,6 +267,8 @@
   const stage = $('stage');
   let mode = 'play', kind = 'trained', speed = 15, agentEnv = null, playGame = game, agentLevel = 0;
   const networks = {trained: null, screen: null};
+  const snapshots={trained:null,screen:null};
+  let frozenSource='offline';
   // which view each agent gets: a window around Pia (partial) or the whole screen.
   // Each view has a pre-trained network and a network that learns live in the browser.
   const PARTIAL = {Env: Platformer.CoinEnv, F: Platformer.FEATURES, w: Platformer.VIEW_W, h: Platformer.VIEW_H, hidden: [96, 64], screen: false};
@@ -274,6 +277,9 @@
   const isTransfer = k => k === 'transfer' || k === 'transferScreen';
   const isLive = k => k === 'live' || k === 'liveScreen' || isTransfer(k);
   const sourceKey = k => VIEWS[k].screen ? 'screen' : 'trained';
+  const frozenNetwork = k => frozenSource==='curriculum'?snapshots[sourceKey(k)]:networks[sourceKey(k)];
+  const curriculum = () => agentLevel===-1;
+  const metricUnit = () => curriculum()?'%':' tiles';
   const panel = new Viz.Panel($('inside'), {brain: 'net', memory: true});
   const attempts = Object.fromEntries(Object.keys(VIEWS).map(k => [k, []]));
   const lives = {live: null, liveScreen: null, transfer: null, transferScreen: null};
@@ -316,10 +322,18 @@
   function refreshAgent() {
     const list = attempts[kind];
     $('a-tries').textContent = fmt(list.length);
-    $('a-far').textContent = list.length ? `${fmt(Math.max(...list.map(a => a.d)))} of ${COURSE}` : '–';
+    $('a-far').textContent = list.length ? (curriculum()?`${fmt(Math.max(...list.map(a=>a.d)))}%`:`${fmt(Math.max(...list.map(a=>a.d)))} of ${COURSE}`) : '–';
     $('a-clear').textContent = list.filter(a => a.cleared).length;
-    const live=lives[kind], network=networks[sourceKey(kind)];
-    const protocol=agentLevel===0?'Training course (seen during offline training).':isLive(kind)?'Test course used here for adaptation: this is not a held-out evaluation once learning starts.':'Unseen test course: frozen, zero-shot evaluation.';
+    const live=lives[kind], network=isLive(kind)?networks[sourceKey(kind)]:frozenNetwork(kind);
+    const seen=network?.trainingLevels||[1];
+    const protocol=curriculum()?'Training curriculum: Levels 1 and 2 alternate each completed attempt. Metrics use percentage progress.':agentLevel<2?(seen.includes(agentLevel+1)?'Training course, seen by the selected checkpoint.':'Training course, unseen by the original Level 1 checkpoint.'):isLive(kind)?'Test course used for adaptation; no longer a held-out evaluation for these updated weights.':'Held-out test course: frozen zero-shot evaluation.';
+    $('frozen-source-wrap').hidden=isLive(kind);
+    $('frozen-source').value=frozenSource;
+    $('frozen-source').options[1].disabled=!snapshots[sourceKey(kind)];
+    $('freeze-curriculum').hidden=!isLive(kind)||!curriculum();
+    $('freeze-curriculum').disabled=!live||!live.net.adam?.t||!list.some(a=>a.level===0)||!list.some(a=>a.level===1);
+    $('curriculum-note').textContent=curriculum()?'One shared model and replay buffer per agent. Completed episodes: Level 1 '+list.filter(a=>a.level===0).length+' · Level 2 '+list.filter(a=>a.level===1).length+'.':'';
+    $('attempt-chart-title').textContent=curriculum()?'Percentage of course covered in each attempt':'Tiles covered in each attempt';
     $('agent-note').textContent=notes[kind]+' '+protocol;
     $('agent-protocol').textContent=protocol;
     $('reset').textContent=isTransfer(kind)?'Reset to pre-trained weights':'Restart from scratch';
@@ -331,8 +345,8 @@
     $('live-compare').hidden = !isLive(kind);
     if (!isLive(kind)) {
       panel.setStatus({live:false,text:'Frozen evaluation · no learning',
-        train:network?`${fmt(network.moves)} moves offline · Level 1 · weights locked`:modelLoadFailed?'Model unavailable':'Loading model…',
-        curve:network?network.curve.map(p=>p.avg):[]});
+        train:network?`${fmt(network.moves)} moves · trained on ${(network.trainingLevels||[1]).join(' + ')} · weights locked`:modelLoadFailed?'Model unavailable':'Loading model…',
+        curve:network?.curve?network.curve.map(p=>p.avg):[]});
     } else {
       panel.setStatus({live:!!live,text:isTransfer(kind)?'Fine-tuning · pre-trained weights':'Learning · random weights',
         train:live?`${fmt(live.steps)} new moves · ${fmt(list.length)} attempts`:modelLoadFailed?'Model unavailable':'Loading pre-trained weights…',
@@ -342,7 +356,7 @@
     drawChart(); drawLiveCompare();
   }
   function smoothed(v, k = 20) { return v.map((_, i) => { const w = v.slice(Math.max(0, i - k + 1), i + 1); return w.reduce((a, b) => a + b, 0) / w.length; }); }
-  function newAttempt() { agentEnv = new VIEWS[kind].Env({level:agentLevel}); game = agentEnv.game; COURSE=game.pole.x-game.start.x; updateLevelUI(); }
+  function newAttempt() { const level=curriculum()?attempts[kind].length%2:agentLevel; agentEnv = new VIEWS[kind].Env({level}); game = agentEnv.game; COURSE=curriculum()?100:game.pole.x-game.start.x; updateLevelUI(); }
   // Audio is a presentation side channel: no effects during accelerated training,
   // no backlog, and at most one prioritised effect per wall-clock interval.
   const agentEvents = [];
@@ -366,7 +380,7 @@
   updateAgentSoundNote();
   function decide(render) {
     const live = lives[kind], v = VIEWS[kind];
-    const net = isLive(kind) ? live && live.net : networks[sourceKey(kind)]?.net;
+    const net = isLive(kind) ? live && live.net : frozenNetwork(kind)?.net;
     if (!net) return;
     const s = agentEnv.features(new Float32Array(v.F));
     const greedy = argmax(net.forward(s));
@@ -381,7 +395,7 @@
     const o = agentEnv.step(ACTIONS[a], agentAudible() ? agentEvents : null);
     if (live) {
       live.remember(s, a, o.reward, agentEnv.features(new Float32Array(v.F)), o.done);
-      if (live.steps % 400 === 0) panel.netChanged();
+      if (live.steps % 400 === 0) { panel.netChanged(); refreshAgent(); }
       panel.setMemory({size: live.size, capacity: live.capacity, sinceSync: live.steps % live.syncEvery, syncEvery: live.syncEvery, learning: live.size >= live.warmup});
     }
     if (render) {
@@ -389,7 +403,8 @@
       panel.step({move: ACTIONS[a], reward: o.reward, exploration: live ? live.exploration : 0, explored: a !== greedy});
     }
     if (o.done) {
-      attempts[kind].push({d: Math.round(agentEnv.distance), cleared: o.result === 'cleared', moves: live ? live.steps : 0});
+      const progress=curriculum()?Math.min(100,100*agentEnv.distance/Math.max(1,game.pole.x-game.start.x)):Math.round(agentEnv.distance);
+      attempts[kind].push({d:progress,level:game.level,cleared:o.result==='cleared',moves:live?live.steps:0});
       newAttempt(); refreshAgent();
     }
   }
@@ -410,7 +425,7 @@
     const y = v => h - pad - (Math.min(v, COURSE) / COURSE) * (h - pad - top);
     cc.strokeStyle = css('teal'); cc.setLineDash([5 * dpr, 4 * dpr]); cc.lineWidth = 1.5 * dpr;
     cc.beginPath(); cc.moveTo(0, y(COURSE)); cc.lineTo(w, y(COURSE)); cc.stroke(); cc.setLineDash([]);
-    cc.fillText(`GOAL · ${COURSE} TILES`, 0, 11 * dpr);
+    cc.fillText(`GOAL · ${COURSE}${curriculum()?'%':' TILES'}`, 0, 11 * dpr);
     if (!list.length) { cc.fillText('NO ATTEMPTS YET', 0, h / 2); return; }
     list.forEach((a, i) => {
       cc.fillStyle = a.cleared ? css('teal') : css('accent');
@@ -439,7 +454,7 @@
       lcc.stroke();
     }
     lcc.font = `${11 * dpr}px Code, monospace`; lcc.fillStyle = css('teal');
-    lcc.fillText(`GOAL · ${COURSE} TILES`, 0, 11 * dpr);
+    lcc.fillText(`GOAL · ${COURSE}${curriculum()?'%':' TILES'}`, 0, 11 * dpr);
     if (!attempts[scratch].length && !attempts[transfer].length) { lcc.fillText('NO ATTEMPTS YET', 0, h / 2); return; }
     lcc.textAlign = 'right'; lcc.fillText(`${fmt(maxM)} MOVES`, w, h - 3 * dpr); lcc.textAlign = 'left';
   }
@@ -504,7 +519,7 @@
   }
   $('level-select').addEventListener('change', () => {
     const level=Number($('level-select').value);
-    if(!Number.isInteger(level)||level<0||level>=STAGES.length)return;
+    if(!Number.isInteger(level)||level<(mode==='agent'?-1:0)||level>=STAGES.length)return;
     if(mode==='play'){
       if(level===game.level)return;
       game=new Platformer.Game({level});playGame=game;state='title';
@@ -525,11 +540,30 @@
   $('tab-play').addEventListener('click', () => setMode('play'));
   $('tab-agent').addEventListener('click', () => setMode('agent'));
   document.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => {
-    kind = b.dataset.kind;
+    const wasLive=isLive(kind);kind=b.dataset.kind;
+    if(!wasLive&&isLive(kind)&&agentLevel===0){agentLevel=-1;for(const k of Object.keys(attempts))attempts[k]=[];for(const k of Object.keys(lives))lives[k]=null;}
+    if(!isLive(kind)&&!snapshots[sourceKey(kind)])frozenSource='offline';
     document.querySelectorAll('[data-kind]').forEach(o => o.setAttribute('aria-pressed', o === b));
     ensureLive();
     panel.netChanged(); newAttempt(); refreshAgent();
   }));
+  $('frozen-source').addEventListener('change',()=>{
+    if(isLive(kind))return;
+    frozenSource=$('frozen-source').value==='curriculum'&&snapshots[sourceKey(kind)]?'curriculum':'offline';
+    attempts[kind]=[];panel.netChanged();newAttempt();refreshAgent();
+  });
+  $('freeze-curriculum').addEventListener('click',()=>{
+    if(!isLive(kind)||!curriculum()||$('freeze-curriculum').disabled)return;
+    const live=lives[kind], key=sourceKey(kind), net=new NN.MLP(live.net.sizes,()=>.5);
+    net.copyFrom(live.net);
+    snapshots[key]={net,moves:live.steps+(isTransfer(kind)?networks[key].moves:0),trainingLevels:[1,2],curve:[]};
+    frozenSource='curriculum';kind=key;agentLevel=2;
+    // Never train the snapshot. Keep it independently of the local replay buffers.
+    for(const k of Object.keys(attempts))attempts[k]=[];
+    for(const k of Object.keys(lives))lives[k]=null;
+    document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===kind));
+    panel.netChanged();newAttempt();refreshAgent();
+  });
   $('reset').addEventListener('click', () => { if(!isLive(kind))return; const next=newLive(kind); if(!next)return; lives[kind]=next; attempts[kind]=[]; panel.netChanged(); newAttempt(); refreshAgent(); });
   document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
     speed = Number(b.dataset.speed);
