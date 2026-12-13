@@ -27,7 +27,7 @@
   }
   class Learner extends N.DQNAgent{
     constructor(inputs,actions,options={}){
-      const cfg=settings(options);super(inputs,actions,{...options,...cfg});this.config=cfg;this.configHistory=[{step:0,config:{...cfg}}];
+      const cfg=settings(options);super(inputs,actions,{...options,...cfg});this.config=cfg;this.configHistory=[{step:0,config:{...cfg}}];this.importedTuningHistory=[];
       this.priority=new Float32Array(this.capacity);this.priorities=new Priorities(this.capacity);this.discounts=new Float32Array(this.capacity);this.pendingSteps=[];this.maxPriority=1;
       this.elites=new Map();this.trajectory=[];this.level=0;this.visits=new Set();
       this.completed=0;this.rejected=0;this.recoveryCount=0;
@@ -174,7 +174,7 @@
         if(!o.done&&c.decisions<4000)continue;
         if(o.result!=='cleared'){
           c.round++;c.env=null;c.seedIndex=0;
-          if(c.round>=20){this.consolidationRuns++;this.consolidation=null;return {level:c.level,mastered:false};}
+          if(c.imported||c.round>=20){this.consolidationRuns++;this.consolidation=null;return {level:c.level,mastered:false};}
           c.phase='fit';return null;
         }
         c.env=null;c.seedIndex++;
@@ -195,7 +195,7 @@
       this.config=next;for(const k of ['lr','gamma','epsStart','epsEnd','epsSteps','batch','trainEvery','syncEvery'])this[k]=next[k];
       this.configHistory.push({step:this.steps,config:{...next}});this.consolidation=null;this.net.adam=null;return next;
     }
-    exportWeights(){const serialize=n=>({sizes:[...n.sizes],W:n.W.map(w=>Array.from(w)),b:n.b.map(b=>Array.from(b))});return {format:'coin-picker-weights-v1',algorithm:'Double DQN + proportional replay + n-step + optional demonstration loss',inputs:this.inputs,actions:[...this.actions],config:{...this.config},configHistory:this.configHistory.map(x=>({step:x.step,config:{...x.config}})),steps:this.steps,episodes:this.completed,visitedLevels:[...this.visits].map(l=>l+1),net:serialize(this.net),target:serialize(this.target),validated:this.guard?.best?{steps:this.guard.best.steps,scores:this.guard.best.scores,net:serialize(this.guard.best.net)}:null,skills:[...this.skills].map(([level,s])=>({level:level+1,verifiedRuns:s.runs,net:serialize(s.net)}))};}
+    exportWeights(){const serialize=n=>({sizes:[...n.sizes],W:n.W.map(w=>Array.from(w)),b:n.b.map(b=>Array.from(b))});return {format:'coin-picker-weights-v1',algorithm:'Double DQN + proportional replay + n-step + optional demonstration loss',inputs:this.inputs,actions:[...this.actions],config:{...this.config},configHistory:this.configHistory.map(x=>({step:x.step,config:{...x.config},...(x.event?{event:x.event}:{})})),importedTuningHistory:this.importedTuningHistory,steps:this.steps,episodes:this.completed,visitedLevels:[...this.visits].map(l=>l+1),net:serialize(this.net),target:serialize(this.target),validated:this.guard?.best?{steps:this.guard.best.steps,scores:this.guard.best.scores,net:serialize(this.guard.best.net)}:null,skills:[...this.skills].map(([level,s])=>({level:level+1,verifiedRuns:s.runs,net:serialize(s.net)}))};}
     exportMemory(){return {version:1,inputs:this.inputs,sizes:[...this.net.sizes],successes:[...this.successes],skills:[...this.skills].map(([level,s])=>[level,{runs:s.runs,updates:s.updates,weights:s.net.W.map(w=>new Float32Array(w)),biases:s.net.b.map(b=>new Float32Array(b))}])};}
     importMemory(data){
       if(!data||data.version!==1||data.inputs!==this.inputs||JSON.stringify(data.sizes)!==JSON.stringify(this.net.sizes))return false;
@@ -261,6 +261,7 @@
     }
     return settings(data.config);
   }
+  function readHistory(data){const steps=Number.isSafeInteger(data.steps)&&data.steps>=0?data.steps:0;return (Array.isArray(data.configHistory)?data.configHistory.slice(-1000):[]).filter(x=>x&&Number.isSafeInteger(x.step)&&x.step>=0&&x.step<=steps).map(x=>({step:x.step,config:readTuning({format:'coin-picker-tuning-v1',config:x.config})}));}
   function readNetwork(data,sizes){
     if(!data||!Array.isArray(data.sizes)||data.sizes.join(',')!==sizes.join(',')||!Array.isArray(data.W)||!Array.isArray(data.b)||data.W.length!==sizes.length-1||data.b.length!==sizes.length-1)throw Error('Network architecture does not match this observation type.');
     for(let i=0;i<sizes.length-1;i++){
@@ -275,11 +276,7 @@
     const integer=(x)=>Number.isSafeInteger(x)&&x>=0?x:0;
     const steps=integer(data.steps),episodes=integer(data.episodes);
     const visits=Array.isArray(data.visitedLevels)?[...new Set(data.visitedLevels.filter(v=>Number.isInteger(v)&&v>=1&&v<=5))].map(v=>v-1):[];
-    const history=[];
-    if(Array.isArray(data.configHistory))for(const item of data.configHistory.slice(-1000)){
-      if(!item||!Number.isSafeInteger(item.step)||item.step<0||item.step>steps)continue;
-      history.push({step:item.step,config:readTuning({format:'coin-picker-tuning-v1',config:item.config})});
-    }
+    const history=readHistory(data);
     if(!history.length)history.push({step:steps,config});
     const validated=data.validated?.net?readNetwork(data.validated.net,sizes):null;
     // Imported specialist weights are portable, but their external verification claims
@@ -289,15 +286,16 @@
       if(!item||!Number.isInteger(item.level)||item.level<1||item.level>5)continue;
       skills.push({level:item.level-1,net:readNetwork(item.net,sizes)});
     }
-    return {config,net,target,steps,episodes,visits,history,validated,skills};
+    return {config,net,target,steps,episodes,visits,history,validated,skills,importedTuningHistory:readImportedHistories(data)};
   }
+  function readImportedHistories(data){return (Array.isArray(data.importedTuningHistory)?data.importedTuningHistory.slice(-20):[]).filter(x=>x&&Array.isArray(x.configHistory)).map(x=>({steps:Number.isSafeInteger(x.steps)&&x.steps>=0?x.steps:0,configHistory:readHistory(x)}));}
   function restoreExperiment(agent,data){
     agent.configure(data.config);agent.net.copyFrom(data.net);agent.target.copyFrom(data.target);agent.net.adam=null;
     agent.steps=data.steps;agent.completed=data.episodes;agent.episodes=data.episodes;agent.visits=new Set(data.visits);
-    agent.configHistory=data.history.map(x=>({step:x.step,config:{...x.config}}));
+    agent.configHistory=data.history.map(x=>({step:x.step,config:{...x.config}}));agent.importedTuningHistory=data.importedTuningHistory||[];
     agent.configHistory.push({step:agent.steps,config:{...agent.config},event:'import'});
     return agent;
   }
-  const api={Learner,Guard,clone,memoryStore,settings,PRESETS,BOUNDS,Priorities,readTuning,readNetwork,readExperiment,restoreExperiment};
+  const api={Learner,Guard,clone,memoryStore,settings,PRESETS,BOUNDS,Priorities,readTuning,readHistory,readImportedHistories,readNetwork,readExperiment,restoreExperiment};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.CoinLearning=api;
 })(this);
