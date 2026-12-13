@@ -208,17 +208,17 @@
         <div class="compare agent-only">
           <p class="eyebrow">Experiment</p>
           <h2>Can it play a level it has never seen?</h2>
-          <p class="note">Levels 1 to 4 are the training levels. Level 5, The Foundry, is the test level: the network never sees it while it learns, so how it does there shows what it actually learned, rather than what it memorised. One life each, from the start of each level, measured offline with the code on this page. The hand-written runner is a few rules: run right with the trigger held, jump at walls, pits and incoming fire, aim up at anything flying overhead.</p>
+          <p class="note">Levels 1 to 4 are the training levels. Level 5, The Foundry, is the test level: the network never sees it while it learns, so how it does there shows what it actually learned, rather than what it memorised. Both networks get the same training (levels 1 to 4, 2 million moves) and the same 13 moves; only what they see differs. One life each, from the start of each level, measured offline with the code on this page. The hand-written runner is a few rules: run right with the trigger held, jump at walls, pits and incoming fire, aim up at anything flying overhead.</p>
           <p class="label">Test level (5, never seen): how far towards the boss</p>
           <div class="bars" id="exp-bars"></div>
           <p class="label">Training levels (1 to 4): how far towards the boss, on average</p>
           <div class="bars" id="exp-bars2"></div>
           <p class="label" style="margin-top:1.4em">Training on levels 1 to 4: average progress per attempt</p>
           <canvas class="chart" id="exp-chart" aria-label="The network's training curve"></canvas>
-          <div class="legend"><span class="netl"><i></i>Network while training</span><span class="goal"><i></i>The boss arena</span></div>
+          <div class="legend"><span class="netl"><i></i>Partial view while training</span><span class="avg"><i></i>Full screen while training</span><span class="goal"><i></i>The boss arena</span></div>
           <h3 class="att-title">Where it learned to look</h3>
           <div class="attgrid" id="att"></div>
-          <p class="note">For the network trained on levels 1 to 4, on all five levels. Brighter tiles change its decision more, averaged over thousands of moments of play. The dark tile is where the hero usually is.</p>
+          <p class="note">For the full-screen network, on all five levels. Brighter tiles change its decision more, averaged over thousands of moments of play. The dark tile is where the hero usually is.</p>
           <p class="note" id="exp-note"></p>
         </div>
       </div>
@@ -256,6 +256,6 @@
   <script src="game.js?v=5"></script>
   <script src="sprites.js?v=2"></script>
   <script src="themes.js?v=1"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
