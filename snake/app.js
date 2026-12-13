@@ -23,7 +23,7 @@
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem('portfolio-theme', next); } catch {}
-    readColors(); draw(); drawChart();
+    readColors(); draw(); drawChart(); drawCompare();
   });
 
   // ---- Drawing ------------------------------------------------------------------
@@ -34,7 +34,12 @@
     return dpr;
   }
 
-  let game = Snake.newGame();
+  // ---- Game type: deadly walls or wormholes ---------------------------------------
+  let edges = store.get('snake-edges', 'wrap');
+  if (edges !== 'walls' && edges !== 'wrap') edges = 'wrap';
+  const fresh = () => Snake.newGame(Math.random, edges === 'wrap');
+
+  let game = fresh();
   function draw() {
     fit(canvas);
     const w = canvas.width, cell = w / SIZE;
@@ -50,8 +55,19 @@
     // body as one rounded stroke, head as a darker disc
     ctx.lineCap = ctx.lineJoin = 'round';
     ctx.strokeStyle = colors.teal; ctx.lineWidth = cell * .72;
+    // Lift the pen where the body passes through an edge, and draw half a cell
+    // on each side so it visibly leaves one edge and enters the opposite one.
     ctx.beginPath();
-    game.snake.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo']((p.x + .5) * cell, (p.y + .5) * cell));
+    game.snake.forEach((p, i) => {
+      const px = (p.x + .5) * cell, py = (p.y + .5) * cell, prev = game.snake[i - 1];
+      if (!prev) { ctx.moveTo(px, py); return; }
+      const dx = p.x - prev.x, dy = p.y - prev.y;
+      if (Math.abs(dx) + Math.abs(dy) === 1) { ctx.lineTo(px, py); return; }
+      const ox = -Math.sign(dx) * cell, oy = -Math.sign(dy) * cell;   // direction of travel
+      ctx.lineTo((prev.x + .5) * cell + ox * .5, (prev.y + .5) * cell + oy * .5);
+      ctx.moveTo(px - ox * .5, py - oy * .5);
+      ctx.lineTo(px, py);
+    });
     if (game.snake.length === 1) ctx.lineTo((game.snake[0].x + .5) * cell + .1, (game.snake[0].y + .5) * cell);
     ctx.stroke();
     const head = game.snake[0];
@@ -71,9 +87,9 @@
     $('tab-play').setAttribute('aria-selected', next === 'play');
     $('tab-agent').setAttribute('aria-selected', next === 'agent');
     paused = false;
-    game = Snake.newGame();
+    game = fresh();
     if (next === 'play') { playing = false; showOverlay('Ready?', 'Arrow keys or WASD to steer. On a phone, swipe or use the buttons.', 'Start', 'Space to pause'); }
-    else { overlay.hidden = true; updateAgentStats(); drawChart(); }
+    else { overlay.hidden = true; updateAgentStats(); drawChart(); drawCompare(); }
     draw();
     loop();
   }
@@ -88,12 +104,13 @@
 
   // ---- Play -------------------------------------------------------------------------
   let playing = false, paused = false, queue = [];
-  let best = store.get('snake-best', 0);
+  const bestKey = () => 'snake-best-' + edges;
+  let best = store.get(bestKey(), 0);
   $('p-best').textContent = best;
   const playSpeed = () => Math.min(7 + game.score * 0.35, 16);   // steps per second
 
   function startPlay() {
-    game = Snake.newGame(); queue = []; playing = true; paused = false;
+    game = fresh(); queue = []; playing = true; paused = false;
     overlay.hidden = true; $('p-score').textContent = 0; draw(); loop();
     // On touch screens bring the board and the direction buttons into view together
     const box = canvas.getBoundingClientRect();
@@ -140,13 +157,17 @@
     if (result === 'died') {
       playing = false;
       const record = game.score > best;
-      if (record) { best = game.score; store.set('snake-best', best); $('p-best').textContent = best; }
+      if (record) { best = game.score; store.set(bestKey(), best); $('p-best').textContent = best; }
       showOverlay(record ? 'New best!' : 'Game over', `${game.score} apple${game.score === 1 ? '' : 's'}.`, 'Play again', 'Space to restart');
     }
   }
 
   // ---- Agent -------------------------------------------------------------------------
-  let agent = Snake.newAgent(), scores = [], speed = 30, trainedQ = null;
+  // Each game type keeps its own agent and its own scores.
+  const runs = {walls: {agent: Snake.newAgent(), scores: []}, wrap: {agent: Snake.newAgent(), scores: []}};
+  let agent = runs[edges].agent, scores = runs[edges].scores, speed = 30;
+  const trained = {};
+  const loadTrained = type => trained[type] || (trained[type] = fetch(`trained-${type}.json?v=1`).then(r => r.json()));
   const agentBest = () => scores.length ? Math.max(...scores) : 0;
   function average(n = 50) {
     const recent = scores.slice(-n);
@@ -154,6 +175,11 @@
   }
   function updateAgentStats() {
     $('a-games').textContent = agent.games;
+    for (const type of ['walls', 'wrap']) {
+      const r = runs[type], recent = r.scores.slice(-50);
+      $('c-you-' + type).textContent = r.scores.length
+        ? `${r.agent.games}, ${(recent.reduce((a, b) => a + b, 0) / recent.length).toFixed(1)}` : '–';
+    }
     $('a-avg').textContent = scores.length ? average().toFixed(1) : '—';
     $('a-best').textContent = scores.length ? agentBest() : '—';
   }
@@ -161,7 +187,7 @@
     scores.push(game.score);
     if (scores.length > 5000) scores.splice(0, scores.length - 5000);
     Snake.finishGame(agent);
-    game = Snake.newGame();
+    game = fresh();
     updateAgentStats(); drawChart();
   }
   function agentStep() {
@@ -174,20 +200,22 @@
     document.querySelectorAll('[data-speed]').forEach(o => o.setAttribute('aria-pressed', o === b));
   }));
   $('train').addEventListener('click', () => {
-    for (let i = 0; i < 500; i++) scores.push(Snake.playGame(agent));
-    game = Snake.newGame(); updateAgentStats(); drawChart(); draw();
+    for (let i = 0; i < 500; i++) scores.push(Snake.playGame(agent, true, Math.random, edges === 'wrap'));
+    game = fresh(); updateAgentStats(); drawChart(); draw();
   });
   $('reset').addEventListener('click', () => {
-    agent = Snake.newAgent(); scores = []; game = Snake.newGame();
+    agent = runs[edges].agent = Snake.newAgent(); scores = runs[edges].scores = []; game = fresh();
     updateAgentStats(); drawChart(); draw();
   });
   $('pretrained').addEventListener('click', async () => {
     try {
-      trainedQ = trainedQ || await (await fetch('trained.json?v=1')).json();
-      agent = Snake.newAgent({exploration: 0.01});
-      agent.q = JSON.parse(JSON.stringify(trainedQ.q));
-      agent.games = trainedQ.games;
-      scores = []; game = Snake.newGame();
+      const type = edges, brain = await loadTrained(type);
+      const next = Snake.newAgent({exploration: 0.01});
+      next.q = JSON.parse(JSON.stringify(brain.q));
+      next.games = brain.games;
+      runs[type] = {agent: next, scores: []};
+      if (type !== edges) return;
+      agent = next; scores = runs[type].scores; game = fresh();
       updateAgentStats(); drawChart(); draw();
     } catch (error) { console.warn('Could not load the trained agent', error); }
   });
@@ -245,8 +273,59 @@
     if (document.hidden) { if (mode === 'play' && playing && !paused) { paused = true; showOverlay('Paused', 'Your snake is waiting.', 'Resume', 'Space to carry on'); } }
     else loop();
   });
-  new ResizeObserver(() => { draw(); drawChart(); }).observe(canvas);
+  new ResizeObserver(() => { draw(); drawChart(); drawCompare(); }).observe(canvas);
+
+  // ---- Switching game type ---------------------------------------------------------
+  function setEdges(next) {
+    edges = next;
+    store.set('snake-edges', next);
+    document.querySelectorAll('[data-edges]').forEach(b => b.setAttribute('aria-pressed', b.dataset.edges === next));
+    $('edges-note').textContent = next === 'wrap'
+      ? 'With wormholes, leaving one edge brings you back on the opposite side; only running into yourself ends the game.'
+      : 'With deadly walls, touching the border ends the game, just like running into yourself.';
+    best = store.get(bestKey(), 0); $('p-best').textContent = best;
+    agent = runs[next].agent; scores = runs[next].scores;
+    loadTrained(next).then(t => {
+      if (edges !== next) return;
+      $('p-agent').textContent = t.best;
+      $('agent-claim').textContent = `The pre-trained agent averages about ${Math.round(t.avg)} apples a game with ${next === 'wrap' ? 'wormholes' : 'deadly walls'}.`;
+    }).catch(() => {});
+    setMode(mode);
+  }
+  document.querySelectorAll('[data-edges]').forEach(b => b.addEventListener('click', () => setEdges(b.dataset.edges)));
+
+  // ---- Experiment: which game type is learned better ---------------------------------
+  let curves = null;
+  const cmp = $('cmp-chart'), cc = cmp.getContext('2d');
+  function drawCompare() {
+    if (mode !== 'agent' || !curves) return;
+    const dpr = fit(cmp), w = cmp.width, h = cmp.height, pad = 8 * dpr;
+    cc.clearRect(0, 0, w, h);
+    cc.strokeStyle = colors.line; cc.lineWidth = dpr;
+    cc.beginPath(); cc.moveTo(0, h - .5); cc.lineTo(w, h - .5); cc.stroke();
+    const top = Math.ceil(Math.max(...curves.walls, ...curves.wrap) / 5) * 5;
+    const n = curves.walls.length;
+    for (const [type, color] of [['walls', colors.teal], ['wrap', colors.accent]]) {
+      cc.strokeStyle = color; cc.lineWidth = 2 * dpr; cc.beginPath();
+      curves[type].forEach((v, i) => cc[i ? 'lineTo' : 'moveTo']((i / (n - 1)) * w, h - pad - (v / top) * (h - pad * 2)));
+      cc.stroke();
+    }
+    cc.fillStyle = colors.teal; cc.font = `${11 * dpr}px Code, monospace`;
+    cc.fillText(String(top), 0, 11 * dpr);
+    cc.textAlign = 'right'; cc.fillText(`${curves.games.toLocaleString('en-GB')} GAMES`, w, h - 4 * dpr); cc.textAlign = 'left';
+  }
+  Promise.all([fetch('curves.json?v=1').then(r => r.json()), loadTrained('walls'), loadTrained('wrap')]).then(([c, walls, wrap]) => {
+    curves = c;
+    $('cmp-runs').textContent = c.runs; $('cmp-games').textContent = c.games.toLocaleString('en-GB');
+    for (const [type, t] of [['walls', walls], ['wrap', wrap]]) {
+      const late = c[type].slice(c[type].length / 2);
+      $('c-learn-' + type).textContent = (late.reduce((a, b) => a + b, 0) / late.length).toFixed(1);
+      $('c-avg-' + type).textContent = t.avg.toFixed(1);
+      $('c-best-' + type).textContent = t.best;
+    }
+    drawCompare();
+  }).catch(error => console.warn('Could not load the comparison', error));
 
   readColors();
-  setMode('play');
+  setEdges(edges);
 })();

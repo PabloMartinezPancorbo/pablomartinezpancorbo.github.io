@@ -43,6 +43,7 @@
     .label { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-top:1.4em }
     .chart { width:100%; height:150px; display:block; margin-top:.5em }
     .legend { display:flex; gap:1.2em; font-size:.85rem; margin-top:.3em }
+    .legend span { white-space:nowrap }
     .legend i { display:inline-block; width:14px; height:3px; vertical-align:middle; margin-right:.4em; background:var(--line) }
     .legend .avg i { background:var(--accent) }
     .note { font-size:.95rem; margin-top:1.2em }
@@ -55,6 +56,16 @@
     .pad .left { grid-column:1; grid-row:2 }
     .pad .down { grid-column:2; grid-row:2 }
     .pad .right { grid-column:3; grid-row:2 }
+    .edges { display:flex; flex-wrap:wrap; align-items:center; gap:.6em; margin:0 0 1.2em }
+    .edges span { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-right:.3em }
+    .compare { margin-top:2.2em; padding-top:1.4em; border-top:1px solid var(--ink) }
+    .compare h2 { font-size:clamp(1.5rem,2.4vw,2rem) }
+    .compare table { width:100%; border-collapse:collapse; margin-top:1em; font-size:.95rem }
+    .compare th,.compare td { text-align:left; padding:.55em .4em .55em 0; border-bottom:1px solid var(--line); vertical-align:top }
+    .compare th { font:400 .7rem/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--teal) }
+    .compare td b { font-variant-numeric:tabular-nums }
+    .legend .walls i { background:var(--teal) }
+    .legend .wrap i { background:var(--accent) }
     [data-mode=agent] .play-only, [data-mode=play] .agent-only { display:none }
     @media (hover:none) { [data-mode=play] .pad { display:grid } .overlay small { display:none } }
     @media (max-width:860px) { .stage { grid-template-columns:1fr } }
@@ -98,14 +109,19 @@
       </div>
 
       <div>
+        <div class="edges" role="group" aria-label="Edges">
+          <span>Edges</span>
+          <button class="chip" data-edges="walls" type="button" aria-pressed="false">Deadly walls</button>
+          <button class="chip" data-edges="wrap" type="button" aria-pressed="true">Wormholes</button>
+        </div>
         <div class="stats play-only">
           <div><span>Score</span><b id="p-score">0</b></div>
           <div><span>Your best</span><b id="p-best">0</b></div>
-          <div><span>Agent best</span><b id="p-agent">60</b></div>
+          <div><span>Agent best</span><b id="p-agent">–</b></div>
         </div>
         <div class="note play-only">
-          <p>The snake speeds up as it grows. Your best score is kept in this browser.</p>
-          <p>Think you can beat the agent? The pre-trained one averages about 21 apples a game.</p>
+          <p id="edges-note">With wormholes, leaving one edge brings you back on the opposite side; only running into yourself ends the game.</p>
+          <p>The snake speeds up as it grows, and your best score for each game type is kept in this browser. Think you can beat the agent? <span id="agent-claim"></span></p>
         </div>
 
         <div class="stats agent-only">
@@ -126,6 +142,24 @@
         <p class="label agent-only">Apples per game</p>
         <canvas class="chart agent-only" id="chart" aria-label="Score for each game the agent has played"></canvas>
         <div class="legend agent-only"><span><i></i>Each game</span><span class="avg"><i></i>Average of last 50</span></div>
+
+        <div class="compare agent-only">
+          <p class="eyebrow">Experiment</p>
+          <h2>Which game type does it learn better?</h2>
+          <p class="note">Average apples per game while learning from scratch, over <span id="cmp-runs">10</span> separate training runs of <span id="cmp-games">1,000</span> games for each game type.</p>
+          <canvas class="chart" id="cmp-chart" aria-label="Learning curves for deadly walls and wormholes"></canvas>
+          <div class="legend"><span class="walls"><i></i>Deadly walls</span><span class="wrap"><i></i>Wormholes</span></div>
+          <table>
+            <thead><tr><th></th><th>Deadly walls</th><th>Wormholes</th></tr></thead>
+            <tbody>
+              <tr><td>Average while learning, games 500–1,000</td><td><b id="c-learn-walls">–</b></td><td><b id="c-learn-wrap">–</b></td></tr>
+              <tr><td>Trained agent, average over 500 games</td><td><b id="c-avg-walls">–</b></td><td><b id="c-avg-wrap">–</b></td></tr>
+              <tr><td>Trained agent, best game</td><td><b id="c-best-walls">–</b></td><td><b id="c-best-wrap">–</b></td></tr>
+              <tr><td>Your runs here: games, last-50 average</td><td><b id="c-you-walls">–</b></td><td><b id="c-you-wrap">–</b></td></tr>
+            </tbody>
+          </table>
+          <p class="note">Wormholes remove one way to die. A likely reason for the gap: with deadly walls the agent must also learn to turn away from the border, and its 11 signals only warn it one step before a wall.</p>
+        </div>
         <div class="note agent-only">
           <p><b>How it learns.</b> This is tabular Q-learning: for each of the 11-signal situations it keeps a score for every move, and nudges that score after each step towards the reward it got plus the best it expects next.</p>
           <ul>
@@ -138,7 +172,7 @@
       </div>
     </main>
   </div>
-  <script src="engine.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="engine.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
