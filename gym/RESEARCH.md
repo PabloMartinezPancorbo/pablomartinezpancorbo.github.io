@@ -194,6 +194,10 @@ experiment log once tried, with the result and the commit or pull request.
 | 2026-12-13 | Skill consolidation, protected neural specialists, browser-local persistence | 26 assertions; real full-view L1–2 replay after destroying working weights and export/import; toy lucky-run consolidation. Real browser IndexedDB not tested; specialist retention differs from shared mastery | [#48](https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/pull/48) |
 | 2026-12-13 | PER, n-step, exploration bursts, 17 controls, model + tuning portability | 42 assertions: arithmetic, real environment smoke learning, exact Float32 round-trip, tuning history, invalid file rejection. No controlled improvement curve; browser file UI unverified | [#52](https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/pull/52) |
 
+### Test course version 6 (Coin Picker)
+
+Levels 3–5 were replaced by distinct hand-authored obstacle grammars: Frostpeak Pass (elevated terraces and suspended bridges), Moonlit Ruins (ceiling-constrained halls, brick passages and enemy chambers), and Ember Citadel (isolated platforms and a high fortress finish). The L1–2 training maps, physics and observation schema are unchanged. Engine-only planning and route replay cleared the three new courses in 294, 320 and 362 decisions respectively; these are feasibility checks, not trained neural policy results. 2,000 training-environment parity checks passed, and the certified full-screen checkpoint still cleared L1 and L2. Prior v5 test-world scores must not be pooled with v6 scores. Browser adaptation memory is versioned separately; clean L1–2 memory and compatible clean model exports remain usable. Visual browser QA is pending.
+
 ## References
 
 - Mnih et al. (2015). Human-level control through deep reinforcement learning. *Nature* 518.
