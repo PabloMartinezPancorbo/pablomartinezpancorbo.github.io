@@ -350,14 +350,17 @@
       this.startX = g.player.x; this.maxX = g.player.x; this.steps = 0; this.stuck = 0; this.result = null;
     }
     get distance() { return this.maxX - this.startX; }
-    step(action) {
+    step(action, soundEvents = null) {
       const g = this.game, press = PRESS[action];
       const input = {left: !!press.left, right: !!press.right, run: !!press.run, jump: !!press.jump};
       const coins = g.coins, stomps = g.events.length;
       let stomped = 0;
       for (let f = 0; f < 4; f++) {
         g.step(input);
-        for (const e of g.events) if (e === 'stomp') stomped++;
+        for (const e of g.events) {
+          if (e === 'stomp') stomped++;
+          if (soundEvents) soundEvents.push(e);
+        }
         g.events.length = 0;
         if (g.player.dead || g.player.won) break;
       }
