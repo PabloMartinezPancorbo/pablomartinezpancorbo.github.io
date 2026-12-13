@@ -196,7 +196,8 @@
       this.loopText.brain.textContent = this.brainText || '–';
       if (s.reward !== null) {
         const r = s.reward;
-        this.rewardText.textContent = r === 0 ? 'reward 0' : `reward ${r > 0 ? '+' : '−'}${+Math.abs(r).toFixed(1)}`;
+        const mag = Math.abs(r), digits = mag >= 1 ? 1 : mag >= .1 ? 2 : 3;
+        this.rewardText.textContent = r === 0 ? 'reward 0' : `reward ${r > 0 ? '+' : '−'}${+mag.toFixed(digits)}`;
         this.rewardTag.classList.toggle('pos', r > 0);
         this.rewardTag.classList.toggle('neg', r < 0);
         if (Math.abs(r) >= 1) { this.rewardTag.classList.remove('flash'); void this.rewardTag.getBBox(); this.rewardTag.classList.add('flash'); }
@@ -216,8 +217,10 @@
       this.dot.classList.toggle('learning', order[seg] === 'learn');
     }
     drawSees() {
-      this.seesBox.innerHTML = '<span class="in-k">What it sees</span><div class="chips">' + this.state.sees.map(it =>
-        `<span class="sig${it.on ? ' on' : ''}${it.value != null ? ' val' : ''}">${it.label}${it.value != null ? `<b>${it.value}</b>` : ''}</span>`).join('') + '</div>';
+      this.seesBox.innerHTML = '<span class="in-k">What it sees</span><div class="chips">' + this.state.sees.map(it => it.grid
+        // a small window of cells: 0 empty, 1 blocked, 2 the agent itself, 3 a target
+        ? `<span class="sgrid" style="grid-template-columns:repeat(${it.size},1fr)" title="${it.label}">${it.grid.map(v => `<i class="c${v}"></i>`).join('')}</span>`
+        : `<span class="sig${it.on ? ' on' : ''}${it.value != null ? ' val' : ''}">${it.label}${it.value != null ? `<b>${it.value}</b>` : ''}</span>`).join('') + '</div>';
     }
     drawMeters() {
       const e = this.state.exploration, box = this.meters.querySelector('.explore');
@@ -351,7 +354,8 @@
       });
       // layer captions
       ctx.fillStyle = col.teal; ctx.font = `${9.5 * dpr}px Code, monospace`; ctx.textBaseline = 'top';
-      const caps = [`${sizes[0]} INPUTS`, ...sizes.slice(1, -1).map(n => `${n} NEURONS`), 'MOVES'];
+      const narrow = w / dpr < 480;
+      const caps = [narrow ? `${sizes[0]} IN` : `${sizes[0]} INPUTS`, ...sizes.slice(1, -1).map(n => narrow ? String(n) : `${n} NEURONS`), 'MOVES'];
       caps.forEach((t, l) => { ctx.textAlign = l === 0 ? 'left' : l === caps.length - 1 ? 'right' : 'center'; ctx.fillText(t, l === caps.length - 1 ? xs[l] + 6 * dpr : xs[l], 0); });
       ctx.textAlign = 'left';
     }
