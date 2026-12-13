@@ -113,10 +113,14 @@
 
         <div class="options agent-only">
           <div class="edges" role="group" aria-label="Agent">
-            <span>Agent</span>
+            <span>Pre-trained</span>
             <button class="chip" data-kind="trained" type="button" aria-pressed="true">Partial view</button>
             <button class="chip" data-kind="screen" type="button" aria-pressed="false">Full-screen view</button>
-            <button class="chip" data-kind="live" type="button" aria-pressed="false">Learning live</button>
+          </div>
+          <div class="edges" role="group" aria-label="Learning live">
+            <span>Learning live</span>
+            <button class="chip" data-kind="live" type="button" aria-pressed="false">Partial view</button>
+            <button class="chip" data-kind="liveScreen" type="button" aria-pressed="false">Full-screen view</button>
           </div>
         </div>
         <div class="stats agent-only">
@@ -133,6 +137,11 @@
         <p class="label agent-only">Tiles covered in each attempt</p>
         <canvas class="chart agent-only" id="chart" aria-label="Distance reached in each attempt"></canvas>
         <div class="legend agent-only"><span class="avg"><i></i>Each attempt</span><span class="goal"><i></i>The goal pole</span></div>
+        <div class="agent-only" id="live-compare" hidden>
+          <p class="label" style="margin-top:1.4em">Learning live: average tiles per attempt, by moves practised</p>
+          <canvas class="chart" id="live-chart" aria-label="The two live agents compared: tiles covered per attempt against moves practised"></canvas>
+          <div class="legend"><span class="netl"><i></i>Partial view</span><span class="avg"><i></i>Full-screen view</span><span class="goal"><i></i>The goal pole</span></div>
+        </div>
         <div class="note agent-only">
           <p id="agent-note"></p>
           <p>Both trained agents get the same rewards and the same 800,000 moves of practice; only what they see differs. Every 4 frames they pick one of 7 button combinations. Rewards: +1 for each new tile covered, +1 per coin, +0.5 per enemy squashed, +30 for the goal, −10 for losing the life.</p>
@@ -161,10 +170,10 @@
     </main>
   </div>
   <script src="../core.js?v=1"></script>
-  <script src="../nn.js?v=2"></script>
+  <script src="../nn.js?v=3"></script>
   <script src="../viz.js?v=4"></script>
   <script src="game.js?v=3"></script>
   <script src="sprites.js?v=3"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
