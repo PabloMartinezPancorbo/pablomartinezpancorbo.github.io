@@ -17,6 +17,7 @@ const rnd = G.seeded(SEED);
 const options = Object.assign({random: rnd, hidden: [64, 64], epsSteps: MOVES * 0.3, gamma: 0.99, lr: 3e-4, epsEnd: 0.02, capacity: 100000, syncEvery: 2000}, adapter.dqn || {});
 const Learner = adapter.trainingLevels ? require('../platformer/learning.js').Learner : N.DQNAgent;
 const agent = new Learner(adapter.inputs, adapter.actions, options);
+if (adapter.setup) adapter.setup(agent);   // e.g. swap in a dueling network
 const fs = require('fs');
 const initial = initialCheckpoint ? JSON.parse(fs.readFileSync(initialCheckpoint,'utf8')) : null;
 if(initial){
