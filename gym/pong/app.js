@@ -4,6 +4,7 @@
   const {W, H, PADDLE} = Pong;
   const $ = id => document.getElementById(id);
   const stage = $('stage'), canvas = $('board'), ctx = canvas.getContext('2d'), overlay = $('overlay');
+  const display = GymDisplay.mount(canvas, 'pong', () => draw(1));
   const AGENT_OPTIONS = {learningRate: 0.3, discount: 0.95, explorationDecay: 0.995, minExploration: 0.02};
 
   // ---- Theme ----------------------------------------------------------------------
@@ -42,23 +43,27 @@
 
   // ---- Drawing (positions are blended between ticks so motion looks smooth) -----------------
   function draw(t) {
-    fit(canvas);
+    if (!display.fit()) fit(canvas);
+    const paint = display.palette(colors);
     const cw = canvas.width, ch = canvas.height, cx = cw / W, cy = ch / H;
     const now = snapshot(env), mix = (a, b) => a + (b - a) * t;
     const jump = Math.abs(now.bx - prev.bx) > 1.5;          // after a point the ball is re-served
     const bx = jump ? now.bx : mix(prev.bx, now.bx), by = jump ? now.by : mix(prev.by, now.by);
     ctx.clearRect(0, 0, cw, ch);
-    ctx.strokeStyle = colors.line; ctx.lineWidth = Math.max(cx * .1, 1);
+    ctx.strokeStyle = paint.line; ctx.lineWidth = Math.max(cx * .1, 1);
     ctx.setLineDash([cy * .5, cy * .5]);
     ctx.beginPath(); ctx.moveTo(cw / 2, 0); ctx.lineTo(cw / 2, ch); ctx.stroke(); ctx.setLineDash([]);
     const paddle = (col, row, color) => {
       ctx.fillStyle = color;
       ctx.fillRect((col + .25) * cx, row * cy + cy * .1, cx * .5, PADDLE * cy - cy * .2);
     };
-    paddle(0, mix(prev.l, now.l), colors.ink);
-    paddle(W - 1, mix(prev.r, now.r), colors.teal);
-    ctx.fillStyle = colors.accent;
-    ctx.beginPath(); ctx.arc((bx + .5) * cx, (by + .5) * cy, Math.min(cx, cy) * .42, 0, 7); ctx.fill();
+    paddle(0, mix(prev.l, now.l), paint.ink);
+    paddle(W - 1, mix(prev.r, now.r), paint.teal);
+    ctx.fillStyle = paint.accent;
+    if (display.retro) {
+      const r = Math.max(1,Math.round(Math.min(cx,cy)*.4));
+      ctx.fillRect(Math.round((bx+.5)*cx-r),Math.round((by+.5)*cy-r),r*2,r*2);
+    } else { ctx.beginPath(); ctx.arc((bx + .5) * cx, (by + .5) * cy, Math.min(cx, cy) * .42, 0, 7); ctx.fill(); }
   }
 
   // ---- Inside the agent ------------------------------------------------------------------------
