@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Synchronise the self-contained CV stylesheet and scripts, or verify it with --check."""
 import argparse
+import base64
 import re
 from pathlib import Path
 
@@ -37,10 +38,17 @@ def main():
         updated, count = re.subn(pattern, lambda m: m[1] + source + m[2], updated, flags=re.S)
         if count != 1:
             raise SystemExit("Expected one embedded script: " + script_id)
+    def embed_image(match):
+        path = match.group(1)
+        data = base64.b64encode((ROOT / path).read_bytes()).decode("ascii")
+        return 'data-embedded-image="' + path + '" src="data:image/webp;base64,' + data + '"'
+    updated, count = re.subn(r'data-embedded-image="(assets/papers/[a-z0-9-]+\.webp)" src="data:image/webp;base64,[A-Za-z0-9+/=]+"', embed_image, updated)
+    if count != 3:
+        raise SystemExit("Expected three embedded research figures")
     if args.check:
         if updated != html:
             raise SystemExit("Embedded assets are stale; run python3 scripts/sync-portfolio-css.py")
-        print("Embedded CSS and scripts match canonical assets.")
+        print("Embedded CSS, scripts and research figures match canonical assets.")
     elif updated != html:
         html_path.write_text(updated, encoding="utf-8")
         print("Updated inline portfolio assets.")
