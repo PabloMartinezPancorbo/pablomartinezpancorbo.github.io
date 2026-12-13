@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maze runner: play it, or watch an agent learn it · Retro RL Gym</title>
+  <meta name="description" content="Find your way out of a maze, or watch a reinforcement learning agent learn the route from scratch.">
+  <link rel="icon" href="../../assets/mark.svg?v=2" type="image/svg+xml">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
+  </script>
+  <link rel="stylesheet" href="../../assets/portfolio.css?v=4">
+  <link rel="stylesheet" href="../gym.css?v=1">
+  <style>
+    .board { aspect-ratio:1 }
+    .options { display:flex; flex-wrap:wrap; gap:.6em 1.4em; margin:0 0 1.2em }
+    .options .edges { margin:0 }
+    .toggle { display:flex; align-items:center; gap:.5em; font-size:.92rem; margin:.2em 0 0 }
+    .toggle input { accent-color:var(--teal); width:1.05em; height:1.05em }
+    .compare .chip.primary { margin-top:1em }
+    .compare .status { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-top:.8em; min-height:1.3em }
+    .legend .bump i { background:var(--teal) }
+    .legend .deadly i { background:var(--accent) }
+    .legend .best i { background:none; border-top:2px dashed var(--teal); height:0 }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="../">← Retro RL Gym</a>
+      <button class="mode" id="mode-toggle" type="button">Dark mode</button>
+    </header>
+
+    <section class="head">
+      <p class="eyebrow">Retro RL Gym <span>/</span> Maze runner</p>
+      <h1>Find the way out, or watch an agent <em>learn</em> it</h1>
+      <p>A single square starts in the top-left corner and has to reach the exit in the bottom-right. The agent only knows which tile it is standing on, so it has to discover the maze by trial and error.</p>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-play" aria-selected="false" type="button">Play</button>
+      <button role="tab" id="tab-agent" aria-selected="true" type="button">Watch the agent learn</button>
+    </div>
+
+    <main class="stage" id="stage" data-mode="agent">
+      <div>
+        <div class="board">
+          <canvas id="board" aria-label="Maze"></canvas>
+          <div class="overlay" id="overlay" hidden>
+            <h2 id="ov-title">Ready?</h2>
+            <p id="ov-text">Arrow keys or WASD to move. On a phone, swipe or use the buttons.</p>
+            <button class="btn" id="ov-btn" type="button">Start</button>
+          </div>
+        </div>
+        <div class="pad play-only" aria-label="Direction buttons">
+          <button class="up" data-dir="UP" type="button" aria-label="Up">↑</button>
+          <button class="left" data-dir="LEFT" type="button" aria-label="Left">←</button>
+          <button class="down" data-dir="DOWN" type="button" aria-label="Down">↓</button>
+          <button class="right" data-dir="RIGHT" type="button" aria-label="Right">→</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="options">
+          <div class="edges" role="group" aria-label="Walls">
+            <span>Walls</span>
+            <button class="chip" data-walls="bump" type="button" aria-pressed="true">Bump</button>
+            <button class="chip" data-walls="deadly" type="button" aria-pressed="false">Deadly</button>
+          </div>
+          <div class="edges" role="group" aria-label="Maze size">
+            <span>Size</span>
+            <button class="chip" data-size="7" type="button" aria-pressed="false">Small</button>
+            <button class="chip" data-size="10" type="button" aria-pressed="true">Medium</button>
+            <button class="chip" data-size="14" type="button" aria-pressed="false">Large</button>
+          </div>
+        </div>
+
+        <div class="stats play-only">
+          <div><span>Steps</span><b id="p-steps">0</b></div>
+          <div><span>Wall hits</span><b id="p-bumps">0</b></div>
+          <div><span>Shortest route</span><b id="p-short">–</b></div>
+        </div>
+        <div class="controls play-only">
+          <button class="chip" id="p-new" type="button">New maze</button>
+        </div>
+        <div class="note play-only">
+          <p id="walls-note">With bumping walls, hitting a wall costs you a step but you stay in the game.</p>
+          <p>Try to match the shortest route. The agent gets there by trial and error: switch to "Watch the agent learn" to see how.</p>
+        </div>
+
+        <div class="stats agent-only">
+          <div><span>Attempts</span><b id="a-eps">0</b></div>
+          <div><span>Last attempt</span><b id="a-last">–</b></div>
+          <div><span>Shortest route</span><b id="a-short">–</b></div>
+        </div>
+        <div class="controls agent-only" role="group" aria-label="Speed">
+          <button class="chip" data-speed="6" type="button" aria-pressed="false">Slow</button>
+          <button class="chip" data-speed="40" type="button" aria-pressed="true">Fast</button>
+          <button class="chip" data-speed="400" type="button" aria-pressed="false">Very fast</button>
+        </div>
+        <div class="controls agent-only">
+          <button class="chip primary" id="train" type="button">Train 50 attempts instantly</button>
+          <button class="chip" id="reset" type="button">Start from scratch</button>
+          <button class="chip" id="a-new" type="button">New maze</button>
+        </div>
+        <label class="toggle agent-only"><input type="checkbox" id="show-brain" checked> Show what it has learned (shading and arrows)</label>
+        <p class="label agent-only">Steps per attempt</p>
+        <canvas class="chart agent-only" id="chart" aria-label="Steps taken in each attempt"></canvas>
+        <div class="legend agent-only"><span><i></i>Each attempt</span><span class="best"><i></i>Shortest route</span></div>
+        <div class="note agent-only">
+          <p><b>How it learns.</b> For every tile it keeps a score for each of the four moves. Each step costs −1, hitting a wall −5 (or ends the attempt when walls are deadly) and the exit is worth +100. After every move it nudges that score towards what it got plus the best score of the tile it landed on.</p>
+          <p>The shading shows how close to the exit it thinks each tile is, and the arrows show its preferred move. Watch the shading spread backwards from the exit until the arrows trace the shortest route.</p>
+        </div>
+
+        <div class="compare agent-only">
+          <p class="eyebrow">Experiment</p>
+          <h2>Is it harder to learn when walls are deadly?</h2>
+          <p class="note">Trains 10 fresh agents with each kind of wall on the maze shown, for up to 400 attempts each, and tracks how many have mastered it: their preferred moves lead straight along the shortest route.</p>
+          <button class="chip primary" id="run-exp" type="button">Run the experiment on this maze</button>
+          <p class="status" id="exp-status"></p>
+          <canvas class="chart" id="exp-chart" aria-label="Share of agents that have mastered the maze after each attempt"></canvas>
+          <div class="legend"><span class="bump"><i></i>Bumping walls</span><span class="deadly"><i></i>Deadly walls</span></div>
+          <table>
+            <thead><tr><th></th><th>Bumping walls</th><th>Deadly walls</th></tr></thead>
+            <tbody>
+              <tr><td>Agents that mastered it</td><td><b id="e-n-bump">–</b></td><td><b id="e-n-deadly">–</b></td></tr>
+              <tr><td>Median attempts to master</td><td><b id="e-med-bump">–</b></td><td><b id="e-med-deadly">–</b></td></tr>
+            </tbody>
+          </table>
+          <p class="note" id="exp-note">Every crash into a deadly wall ends the attempt, so the agent rarely gets far enough to find the exit, and it stops exploring before it has learned the way.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../core.js?v=1"></script>
+  <script src="maze.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
