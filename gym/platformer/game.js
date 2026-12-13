@@ -456,7 +456,7 @@
     return true;
   }
   class CoinEnv {
-    constructor(options = {}) { this.random = options.random || Math.random; this.level = stageIndex(options.level); this.actions = ACTIONS; this.jumpPenalty=Number.isFinite(options.jumpPenalty)?Math.max(0,Math.min(1,options.jumpPenalty)):0; this.reset(); }
+    constructor(options = {}) { this.random = options.random || Math.random; this.level = stageIndex(options.level); this.actions = ACTIONS; this.progressFirst=!!options.progressFirst; this.jumpPenalty=Number.isFinite(options.jumpPenalty)?Math.max(0,Math.min(1,options.jumpPenalty)):0; this.reset(); }
     reset(startX = null) {
       this.game = new Game({random: this.random, lives: 1, level: this.level});
       const g = this.game;
@@ -488,11 +488,11 @@
       }
       this.steps++;
       const p = g.player;
-      let reward = -0.02-this.jumpPenalty*avoidable;
+      let reward = -(this.progressFirst?.05:.02)-this.jumpPenalty*avoidable;
       if (p.x > this.maxX) { reward += p.x - this.maxX; this.maxX = p.x; this.stuck = 0; } else this.stuck++;
-      reward += (g.coins - coins) + stomped * .5;
-      if (p.won) { this.result = 'cleared'; return {reward: reward + 30, done: true, result: 'cleared'}; }
-      if (p.dead) { this.result = 'died'; return {reward: reward - 10, done: true, result: 'died'}; }
+      reward += (g.coins - coins)*(this.progressFirst?.10:1) + stomped*(this.progressFirst?.05:.5);
+      if (p.won) { this.result = 'cleared'; return {reward: reward + (this.progressFirst?60:30), done: true, result: 'cleared'}; }
+      if (p.dead) { this.result = 'died'; return {reward: reward - (this.progressFirst?20:10), done: true, result: 'died'}; }
       if (this.stuck > 150) { this.result = 'stuck'; return {reward: reward - 2, done: true, result: 'stuck'}; }
       return {reward, done: false, result: 'moving'};
     }
