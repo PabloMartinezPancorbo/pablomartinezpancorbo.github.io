@@ -10,8 +10,25 @@
       this.priority=new Float32Array(this.capacity);
       this.elites=new Map();this.trajectory=[];this.level=0;this.visits=new Set();
       this.completed=0;this.rejected=0;this.recoveryCount=0;
+      this.successes=new Map();this.skills=new Map();this.levelAttempts=new Map();
+      this.consolidation=null;this.consolidationRuns=0;this.acting=null;this.episodeEpsilon=0;
+      this.episodeMode='practice';this.explored=0;this.skillSeeds=[17,37,61];
+      this.Env=options.Env||null;
     }
-    beginEpisode(level){this.level=level;this.trajectory=[];}
+    beginEpisode(level){
+      this.level=level;this.trajectory=[];this.explored=0;
+      const n=this.levelAttempts.get(level)||0,skill=this.skills.get(level);
+      // A stable policy for an entire attempt. Verification is genuinely greedy.
+      // Once a skill is certified, exploit it on four of every five episodes.
+      this.episodeMode=skill&&n%5!==4?'mastered':n%5===0?'verify':'practice';
+      this.acting=clone(this.episodeMode==='mastered'?skill.net:this.net);
+      this.episodeEpsilon=this.episodeMode==='practice'?(this.successes.has(level)?Math.min(.015,this.exploration):Math.min(.25,this.exploration)):0;
+    }
+    choose(features,explore=true){
+      const greedy=argmax((this.acting||this.net).forward(features));
+      if(explore&&this.random()<this.episodeEpsilon){this.explored++;return Math.floor(this.random()*this.actions.length);}
+      return greedy;
+    }
     remember(s,a,r,s2,done){
       // Keep every transition in normal replay; retain a separate compact copy
       // of the best completed trajectory per world, even after ring eviction.
@@ -23,7 +40,19 @@
     }
     finishEpisode(progress,cleared,eligible=true){
       this.completed++;
+      this.levelAttempts.set(this.level,(this.levelAttempts.get(this.level)||0)+1);
       const old=this.elites.get(this.level), score=cleared?1:Math.min(.999,progress);
+      if(eligible&&cleared&&this.trajectory.length){
+        // Never replace a success with a failure. Keep diverse successful traces
+        // (bounded, prefer shorter successful runs). No route playback at inference.
+        const records=this.successes.get(this.level)||[];
+        const trace=this.trajectory.map(t=>({s:t.s,a:t.a}));
+        if(this.trajectory[this.trajectory.length-1].done){
+          const previous=records.find(x=>x.length===trace.length&&x.every((t,i)=>t.a===trace[i].a));
+          if(!previous){records.push(trace);records.sort((a,b)=>a.length-b.length);if(records.length>4)records.pop();this.successes.set(this.level,records);}
+          if(!this.skills.has(this.level)&&!this.consolidation&&this.Env)this.startConsolidation(this.level,this.explored===0?this.acting:null);
+        }
+      }
       if(eligible&&(!old||score>old.score+1e-7)){
         const path=this.trajectory, samples=[];
         // Five-step returns credit the earlier actions leading to a useful outcome.
@@ -67,6 +96,54 @@
         batch.push({x:new Float32Array(s),grad});
       }
       this.net.train(batch,this.lr);
+      // Auxiliary supervised large-margin loss: DQN rewards alone need not make
+      // successful actions greedy. Train from the observations, not tile positions.
+      if(this.successes.size)this.imitation(this.net,12,Math.min(this.lr,1e-4));
+    }
+    imitation(net,count=24,lr=3e-4,focus=null){
+      const levels=[...this.successes.keys()];if(!levels.length)return;
+      const batch=[];
+      for(let i=0;i<count;i++){
+        const level=focus!==null&&i%2===0?focus:levels[Math.floor(this.random()*levels.length)];
+        const records=this.successes.get(level);if(!records?.length)continue;
+        const trace=records[Math.floor(this.random()*records.length)],t=trace[Math.floor(this.random()*trace.length)];
+        const x=Float32Array.from(t.s,v=>v/4096),q=net.forward(x),grad=new Float32Array(q.length);
+        let rival=-1;for(let a=0;a<q.length;a++)if(a!==t.a&&(rival<0||q[a]>q[rival]))rival=a;
+        const margin=.5+q[rival]-q[t.a];
+        if(margin>0){grad[rival]=Math.min(1,margin);grad[t.a]=-grad[rival];}
+        batch.push({x,grad});
+      }
+      if(batch.length)net.train(batch,lr);
+    }
+    startConsolidation(level,verifiedCandidate=null){
+      if(this.consolidation||!this.Env||!this.successes.has(level)||this.skills.has(level))return false;
+      this.consolidation={level,net:clone(verifiedCandidate||this.net),phase:verifiedCandidate?'verify':'fit',updates:0,round:0,seedIndex:0,env:null,decisions:0};
+      return true;
+    }
+    consolidationTick(budget=8){
+      const c=this.consolidation;if(!c)return null;
+      if(c.phase==='fit'){
+        this.imitation(c.net,24,3e-4,c.level);c.updates++;
+        if(c.updates%12===0){c.phase='verify';c.env=null;c.seedIndex=0;}
+        return null;
+      }
+      for(let i=0;i<budget;i++){
+        if(!c.env){let seed=this.skillSeeds[c.seedIndex];c.env=new this.Env({level:c.level,random:()=>((seed=seed*16807%2147483647)/2147483647)});c.decisions=0;}
+        const e=c.env,o=e.step(this.actions[argmax(c.net.forward(e.features()))]);c.decisions++;
+        if(!o.done&&c.decisions<4000)continue;
+        if(o.result!=='cleared'){
+          c.round++;c.env=null;c.seedIndex=0;
+          if(c.round>=20){this.consolidationRuns++;this.consolidation=null;return {level:c.level,mastered:false};}
+          c.phase='fit';return null;
+        }
+        c.env=null;c.seedIndex++;
+        if(c.seedIndex<this.skillSeeds.length)continue;
+        // Immutable neural checkpoint certified by independent end-to-end runs.
+        this.skills.set(c.level,{net:clone(c.net),runs:this.skillSeeds.length,updates:c.updates});
+        this.consolidationRuns++;this.consolidation=null;
+        return {level:c.level,mastered:true};
+      }
+      return null;
     }
     restore(net){this.net.copyFrom(net);this.target.copyFrom(net);this.net.adam=null;this.recoveryCount++;}
   }
