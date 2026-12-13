@@ -89,7 +89,7 @@
     paused = false;
     game = fresh();
     if (next === 'play') { playing = false; showOverlay('Ready?', 'Arrow keys or WASD to steer. On a phone, swipe or use the buttons.', 'Start', 'Space to pause'); }
-    else { overlay.hidden = true; updateAgentStats(); drawChart(); drawCompare(); }
+    else { overlay.hidden = true; updateAgentStats(); drawChart(); drawCompare(); refreshPanel(); }
     draw();
     loop();
   }
@@ -183,15 +183,56 @@
     $('a-avg').textContent = scores.length ? average().toFixed(1) : '—';
     $('a-best').textContent = scores.length ? agentBest() : '—';
   }
+  // ---- Inside the agent ------------------------------------------------------------------------
+  const panel = new Viz.Panel($('inside'), {brain: 'table'});
+  const MOVES = ['UP', 'DOWN', 'LEFT', 'RIGHT'];
+  const fmt = n => Math.round(n).toLocaleString('en-GB');
+  const source = {walls: 'live', wrap: 'live'};          // where each game type's brain came from
+  function smooth(list, k = 25) {
+    const out = [];
+    for (let i = 0; i < list.length; i++) { const w = list.slice(Math.max(0, i - k + 1), i + 1); out.push(w.reduce((a, b) => a + b, 0) / w.length); }
+    return out;
+  }
+  function refreshPanel() {
+    const n = Object.keys(agent.q).length;
+    if (source[edges] === 'trained' && trained[edges]) {
+      trained[edges].then(t => {
+        panel.setStatus({live: false, text: 'Pre-trained offline',
+          train: `${fmt(t.games)} games offline · averages ${Math.round(t.avg)} apples${scores.length ? ` · ${fmt(scores.length)} more here` : ''}`,
+          curve: curves ? curves[edges] : []});
+      });
+    } else {
+      panel.setStatus({live: true, text: 'Learning live', train: `${fmt(agent.games)} games${scores.length ? ` · last 50 average ${average().toFixed(1)}` : ''}`, curve: smooth(scores.slice(-400))});
+    }
+    panel.setBrainLabel(`${fmt(n)} situations × 4 moves`);
+  }
+  function seesFrom(g) {
+    const [ahead, left, right, dl, dr, du, dd, fl, fr, fu, fd] = Snake.signals(g);
+    return [
+      {label: 'Danger ahead', on: ahead}, {label: 'Danger left', on: left}, {label: 'Danger right', on: right},
+      {label: 'Heading ←', on: dl}, {label: 'Heading →', on: dr}, {label: 'Heading ↑', on: du}, {label: 'Heading ↓', on: dd},
+      {label: 'Apple ←', on: fl}, {label: 'Apple →', on: fr}, {label: 'Apple ↑', on: fu}, {label: 'Apple ↓', on: fd},
+    ];
+  }
   function endAgentGame() {
     scores.push(game.score);
     if (scores.length > 5000) scores.splice(0, scores.length - 5000);
     Snake.finishGame(agent);
     game = fresh();
-    updateAgentStats(); drawChart();
+    updateAgentStats(); drawChart(); refreshPanel();
   }
-  function agentStep() {
+  function agentStep(render) {
+    const key = Snake.stateKey(Snake.signals(game)), row = agent.q[key];
+    if (render) panel.setSees(seesFrom(game));
     const result = Snake.agentStep(agent, game);
+    if (render) {
+      const move = game.dir, a = MOVES.indexOf(move);
+      const best = row ? MOVES.filter(m => m !== Snake.OPPOSITE[move]).reduce((b, m) => row[m] > row[b] ? m : b, move) : move;
+      panel.setTable(Viz.rowsFromObject(agent.q, MOVES), MOVES, key, a);
+      panel.gameText = `${game.score} apple${game.score === 1 ? '' : 's'}`;
+      panel.seesText = '11 yes/no signals'; panel.brainText = `${fmt(Object.keys(agent.q).length)} situations`;
+      panel.step({move, reward: agent.lastReward, exploration: agent.exploration, explored: !!row && row[best] > row[move]});
+    }
     if (result === 'died' || Snake.starving(game)) endAgentGame();
   }
 
@@ -201,11 +242,12 @@
   }));
   $('train').addEventListener('click', () => {
     for (let i = 0; i < 500; i++) scores.push(Snake.playGame(agent, true, Math.random, edges === 'wrap'));
-    game = fresh(); updateAgentStats(); drawChart(); draw();
+    game = fresh(); updateAgentStats(); drawChart(); refreshPanel(); draw();
   });
   $('reset').addEventListener('click', () => {
     agent = runs[edges].agent = Snake.newAgent(); scores = runs[edges].scores = []; game = fresh();
-    updateAgentStats(); drawChart(); draw();
+    source[edges] = 'live';
+    updateAgentStats(); drawChart(); refreshPanel(); draw();
   });
   $('pretrained').addEventListener('click', async () => {
     try {
@@ -214,9 +256,10 @@
       next.q = JSON.parse(JSON.stringify(brain.q));
       next.games = brain.games;
       runs[type] = {agent: next, scores: []};
+      source[type] = 'trained';
       if (type !== edges) return;
       agent = next; scores = runs[type].scores; game = fresh();
-      updateAgentStats(); drawChart(); draw();
+      updateAgentStats(); drawChart(); refreshPanel(); draw();
     } catch (error) { console.warn('Could not load the trained agent', error); }
   });
 
@@ -263,7 +306,7 @@
     } else {
       acc += dt * speed;
       let n = 0;
-      while (acc >= 1 && n < 400) { acc -= 1; n++; agentStep(); }
+      while (acc >= 1 && n < 400) { acc -= 1; n++; agentStep(acc < 1); }
     }
     draw();
     if (!document.hidden) timer = requestAnimationFrame(frame);
@@ -315,7 +358,7 @@
     cc.textAlign = 'right'; cc.fillText(`${curves.games.toLocaleString('en-GB')} GAMES`, w, h - 4 * dpr); cc.textAlign = 'left';
   }
   Promise.all([fetch('curves.json?v=1').then(r => r.json()), loadTrained('walls'), loadTrained('wrap')]).then(([c, walls, wrap]) => {
-    curves = c;
+    curves = c; refreshPanel();
     $('cmp-runs').textContent = c.runs; $('cmp-games').textContent = c.games.toLocaleString('en-GB');
     for (const [type, t] of [['walls', walls], ['wrap', wrap]]) {
       const late = c[type].slice(c[type].length / 2);

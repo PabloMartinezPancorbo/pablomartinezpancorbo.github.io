@@ -61,3 +61,65 @@
 .options .edges { margin:0 }
 .compare .chip.primary { margin-top:1em }
 .compare .status { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-top:.8em; min-height:1.3em }
+
+/* ---- Inside the agent ------------------------------------------------------------ */
+.inside { margin-top:1.6rem; padding-top:1.1rem; border-top:1px solid var(--ink) }
+.inside .in-k { display:block; font:400 .7rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal) }
+.inside .in-k em { font-style:normal; color:var(--body) }
+.in-head { display:flex; justify-content:space-between; align-items:center; gap:1em }
+.in-head .eyebrow { margin:0 }
+.badge { display:inline-flex; align-items:center; gap:.5em; padding:.35em .8em; border-radius:2em; background:var(--teal); color:var(--paper); font-size:.78rem; white-space:nowrap }
+.badge i { width:.5em; height:.5em; border-radius:50%; background:currentColor }
+.badge.live { background:transparent; color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent) }
+.badge.live i { animation:livepulse 1.4s ease-in-out infinite }
+@keyframes livepulse { 50% { opacity:.25; transform:scale(.6) } }
+.in-train { display:grid; grid-template-columns:auto minmax(0,1fr); gap:1em; align-items:end; margin:.9em 0 .4em }
+.in-train b { display:block; font-size:.92rem; font-weight:700; color:var(--ink); margin-top:.15em }
+.spark { width:100%; height:38px; display:block }
+.loop { display:block; width:100%; height:auto; margin:.7em 0 .2em; overflow:visible }
+.loop .node rect { fill:var(--paper); stroke:var(--line); stroke-width:1.2 }
+.loop .node-brain rect { stroke:var(--teal); stroke-width:1.6 }
+.loop .node-k { font:400 9.5px var(--mono); letter-spacing:.08em; fill:var(--teal) }
+.loop .node-v { font:700 13px DM, sans-serif; fill:var(--ink) }
+.loop .edge { fill:none; stroke:var(--line); stroke-width:1.5 }
+.loop .edge-learn { stroke:var(--accent); stroke-dasharray:4 4; animation:dash 1.2s linear infinite }
+@keyframes dash { to { stroke-dashoffset:-16 } }
+.loop .arrowhead { fill:var(--line) }
+.loop .edge-label { font:400 9.5px var(--mono); letter-spacing:.06em; fill:var(--body); text-transform:uppercase }
+.loop .reward-tag rect { fill:var(--paper); stroke:var(--accent); stroke-width:1.2; transition:fill .2s }
+.loop .reward-tag text { font:400 10.5px var(--mono); fill:var(--ink) }
+.loop .reward-tag.pos rect { fill:var(--teal); stroke:var(--teal) }
+.loop .reward-tag.pos text,.loop .reward-tag.neg text { fill:var(--paper) }
+.loop .reward-tag.neg rect { fill:var(--accent) }
+.loop .reward-tag.flash { animation:pop .5s ease-out; transform-box:fill-box; transform-origin:center }
+@keyframes pop { 0% { transform:scale(1.25) } 100% { transform:scale(1) } }
+.loop .token { fill:var(--teal); transition:opacity .2s }
+.loop .token.learning { fill:var(--accent) }
+.in-sees { margin:.6em 0 1em }
+.in-sees .chips { display:flex; flex-wrap:wrap; gap:.35em; margin-top:.45em }
+.sig { font:400 .74rem/1 var(--mono); padding:.45em .65em; border-radius:2em; border:1px solid var(--line); color:var(--body); transition:background .15s,color .15s,border-color .15s }
+.sig.on { background:var(--teal); border-color:var(--teal); color:var(--paper) }
+.sig.val b { margin-left:.5em; color:var(--ink); font-weight:700 }
+.in-brain-head { display:flex; justify-content:space-between; align-items:baseline; gap:1em }
+.in-brain-label { font:400 .72rem/1.3 var(--mono); color:var(--body); text-align:right }
+.qstrip { width:100%; height:96px; display:block; margin-top:.5em }
+.net { width:100%; height:270px; display:block; margin-top:.5em }
+.in-cap { font-size:.84rem; margin:.5em 0 0; color:var(--body) }
+.in-meters { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1em 1.6em; margin-top:1.2em }
+.meter .track { position:relative; height:6px; border-radius:3px; background:var(--line); margin:.55em 0 .4em }
+.meter .fill { position:absolute; inset:0 auto 0 0; border-radius:3px; background:var(--teal); transition:width .3s }
+.meter .mark { position:absolute; top:-4px; width:2px; height:14px; background:var(--ink); transition:left .3s }
+.meter .ends { display:flex; justify-content:space-between; gap:.6em; font-size:.76rem; color:var(--body) }
+.meter .pct { color:var(--ink); font-weight:700 }
+.meter .mem { width:100%; height:14px; display:block; margin:.55em 0 .4em }
+.meter.target { display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto; column-gap:.8em; align-items:center }
+.meter.target .in-k { grid-column:1 / -1 }
+.meter .ring { width:40px; height:40px; margin-top:.4em; transform:rotate(-90deg) }
+.ring-bg { fill:none; stroke:var(--line); stroke-width:4 }
+.ring-fg { fill:none; stroke:var(--teal); stroke-width:4; stroke-linecap:round; transition:stroke-dashoffset .3s }
+.meter.target .ends { margin-top:.4em }
+@media (max-width:520px) { .net { height:220px } .in-train { grid-template-columns:1fr } }
+.stage > * { min-width:0 }
+.inside [hidden] { display:none !important }
+.meter .ends span:first-child,.meter .ends span:last-child { white-space:nowrap }
+.legend { flex-wrap:wrap; row-gap:.3em }
