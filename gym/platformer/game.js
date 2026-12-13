@@ -1,0 +1,330 @@
+'use strict';
+
+// Platformer engine for the Retro RL Gym. No drawing here: just the world, the
+// physics and the rules, so the page and (later) an agent can share it.
+// Units are tiles; time is in seconds, stepped at a fixed 60 updates a second.
+(function (root) {
+  const DT = 1 / 60;
+  const P = {
+    walk: 5.6, run: 9.2,                 // top speeds
+    accel: 16, runAccel: 22,             // ground acceleration
+    airAccel: 12,
+    friction: 20, skid: 38,              // slowing down, and turning against your momentum
+    gravity: 58, jumpGravity: 26,        // lighter gravity while rising with the jump held
+    jump: 14.2, jumpRunBonus: 2.2,       // jump speed, plus a little more when running fast
+    maxFall: 18, bounce: 11,             // stomp bounce
+    coyote: 0.09, buffer: 0.11,          // grace after leaving a ledge / before landing
+  };
+  const W = 0.72, H = 0.92;              // player hitbox
+  const SOLID = new Set(['#', 'B', 'S', '?', 'U', 'T', 'I']);
+  const POINTS = {coin: 200, brick: 50, stomp: 100, shell: 400, kick: 400, timeLeft: 50};
+
+  // ---- The course ------------------------------------------------------------------------
+  // # ground  B brick (breakable)  S stone (solid)  ? coin box  o coin
+  // T/I pillar top/body (solid)  E walker  K beetle  @ start  F goal pole
+  const LEVEL = [
+    '....................................................................................................................................................................................................',
+    '....................................................................................................................................................................................................',
+    '....................................................................................................................................................................................................',
+    '....................................................................................................................................................................................................',
+    '....................................................................................................................................................................................................',
+    '....................?.......................................B??B...........................?.....................oooooooo............................................S..............................',
+    '.............................................oo..................................................................BBBBBBBB...........................................SS..............................',
+    '.....................................oo..........................................oooo...........................................................oo.................SSS..............................',
+    '..........................................................oooooooo...................................................................oo...........................SSSS..............................',
+    '..............?...B?B?B.....................TT............BBBBBBBB...............S..S...B?BBB?B...S..S......BBBB...........??..............oo..TT........B?B.....SSSSS..............................',
+    '........ooo.........................TT......II..........................S.......SS..SS...........SS..SS............................TT..........II...............SSSSSS..............................',
+    '............................TT......II......II.................................SSS..SSS.........SSS..SSS...........................II....TT....II..............SSSSSSS..oooo........................',
+    '...@....................E...II...E..II...E..II.E..................K...........SSSS..SSSS..E.E.ESSSS..SSSS.....K.......E..E.........II..E.II..K.II.............SSSSSSSS.........F....................',
+    '#####################################################...###############...#########################..#########################...######################..###########################################',
+    '#####################################################...###############...#########################..#########################...######################..###########################################',
+  ];
+
+  function parse(rows) {
+    const h = rows.length, w = Math.max(...rows.map(r => r.length));
+    const tiles = [], enemies = [], coins = [];
+    let start = {x: 2, y: h - 3}, pole = null;
+    for (let y = 0; y < h; y++) {
+      const row = [];
+      for (let x = 0; x < w; x++) {
+        const c = rows[y][x] || '.';
+        if (c === 'E' || c === 'K') { enemies.push({kind: c === 'E' ? 'walker' : 'beetle', x, y}); row.push('.'); }
+        else if (c === 'o') { coins.push({x, y}); row.push('.'); }
+        else if (c === '@') { start = {x, y}; row.push('.'); }
+        else if (c === 'F') { pole = {x, y}; row.push('S'); }
+        else row.push(c);
+      }
+      tiles.push(row);
+    }
+    return {w, h, tiles, enemies, coins, start, pole};
+  }
+
+  class Game {
+    constructor(options = {}) {
+      this.random = options.random || Math.random;
+      this.lives = options.lives ?? 3;
+      this.score = 0; this.coins = 0;
+      this.events = [];                    // sounds and effects for the page to play
+      this.load();
+    }
+    load() {
+      const L = parse(LEVEL);
+      Object.assign(this, {w: L.w, h: L.h, tiles: L.tiles, pole: L.pole, start: L.start});
+      this.coinItems = L.coins.map(c => ({x: c.x, y: c.y, taken: false}));
+      this.spawns = L.enemies;
+      this.resetLife();
+    }
+    resetLife() {
+      // checkpoint: halfway through the course, once reached
+      const sx = this.checkpoint ? this.checkpoint.x : this.start.x, sy = this.checkpoint ? this.checkpoint.y : this.start.y;
+      this.player = {x: sx + .14, y: sy + 1 - H, vx: 0, vy: 0, onGround: false, facing: 1, coyote: 0, buffer: 0,
+        jumping: false, dead: false, deadTime: 0, won: false, winTime: 0, walkPhase: 0, skidding: false};
+      this.enemies = this.spawns.filter(s => !this.checkpoint || s.x > this.checkpoint.x + 6)
+        .map(s => ({kind: s.kind, x: s.x + .1, y: s.y + .2, vx: -2, vy: 0, w: .8, h: .8, state: 'walk', active: false, timer: 0, phase: 0}));
+      this.camera = Math.max(0, sx - 6);
+      this.time = 300;
+      this.bumps = [];                     // blocks bouncing after being hit
+      this.particles = [];
+      this.popups = [];
+      this.status = 'playing';
+    }
+    tile(x, y) {
+      if (x < 0 || x >= this.w) return '#';
+      if (y < 0) return '.';
+      if (y >= this.h) return '.';
+      return this.tiles[y][x];
+    }
+    solid(x, y) { return SOLID.has(this.tile(x, y)); }
+
+    // ---- one fixed step. input: {left, right, jump, run} --------------------------------
+    step(input) {
+      if (this.status === 'over' || this.status === 'cleared') return;
+      const p = this.player;
+      if (p.dead) { this.dying(); return; }
+      if (p.won) { this.winning(); return; }
+      this.time -= DT;
+      if (this.time <= 0) { this.time = 0; this.die(); return; }
+      this.movePlayer(input);
+      this.moveEnemies();
+      this.collect();
+      this.updateEffects();
+      // the camera follows to the right and never scrolls back
+      this.camera = Math.max(this.camera, Math.min(p.x - 7.5, this.w - 20));
+      if (p.x < this.camera) { p.x = this.camera; if (p.vx < 0) p.vx = 0; }
+      if (!this.checkpoint && p.x > this.w * .5) this.checkpoint = {x: Math.floor(p.x), y: this.groundBelow(Math.floor(p.x))};
+      if (p.y > this.h + 1) this.die();
+    }
+    groundBelow(x) { for (let y = 0; y < this.h; y++) if (this.solid(x, y) && !this.solid(x, y - 1)) return y - 1; return this.start.y; }
+
+    movePlayer(input) {
+      const p = this.player;
+      const dir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+      const top = input.run ? P.run : P.walk;
+      const accel = p.onGround ? (input.run ? P.runAccel : P.accel) : P.airAccel;
+      p.skidding = false;
+      if (dir) {
+        if (p.onGround && Math.sign(p.vx) === -dir && Math.abs(p.vx) > 1) { p.vx += dir * P.skid * DT; p.skidding = true; }
+        else p.vx += dir * accel * DT;
+        if (Math.abs(p.vx) > top) p.vx = Math.sign(p.vx) * Math.max(top, Math.abs(p.vx) - P.friction * DT);
+        if (p.onGround) p.facing = dir;
+      } else if (p.onGround) {
+        const s = Math.max(0, Math.abs(p.vx) - P.friction * DT); p.vx = Math.sign(p.vx) * s;
+      }
+      // jumping: buffered presses, coyote time, and a shorter hop if the button is let go early
+      if (input.jump && !p.jumpHeld) p.buffer = P.buffer;
+      p.jumpHeld = input.jump;
+      p.buffer = Math.max(0, p.buffer - DT);
+      p.coyote = p.onGround ? P.coyote : Math.max(0, p.coyote - DT);
+      if (p.buffer > 0 && p.coyote > 0) {
+        p.vy = -(P.jump + P.jumpRunBonus * Math.min(1, Math.abs(p.vx) / P.run));
+        p.buffer = 0; p.coyote = 0; p.onGround = false; p.jumping = true;
+        this.events.push('jump');
+      }
+      const g = p.vy < 0 && input.jump && p.jumping ? P.jumpGravity : P.gravity;
+      p.vy = Math.min(P.maxFall, p.vy + g * DT);
+      if (p.vy >= 0) p.jumping = false;
+      this.moveBody(p, W, H, true);
+      if (p.onGround && Math.abs(p.vx) > .1) p.walkPhase += Math.abs(p.vx) * DT * 1.6;
+    }
+
+    // move a box through the tiles, x then y; the player also bumps blocks with its head
+    moveBody(b, w, h, isPlayer) {
+      b.x += b.vx * DT;
+      const hitX = this.overlapTiles(b.x, b.y, w, h);
+      if (hitX) {
+        if (b.vx > 0) b.x = hitX.x - w - 1e-4; else if (b.vx < 0) b.x = hitX.x + 1 + 1e-4;
+        b.hitWall = true; b.vx = isPlayer ? 0 : b.vx;
+      } else b.hitWall = false;
+      b.y += b.vy * DT;
+      b.onGround = false;
+      const hitY = this.overlapTiles(b.x, b.y, w, h, b.vy < 0);
+      if (hitY) {
+        if (b.vy > 0) { b.y = hitY.y - h - 1e-4; b.onGround = true; }
+        else if (b.vy < 0) {
+          b.y = hitY.y + 1 + 1e-4;
+          if (isPlayer) this.headBump(b, w);
+        }
+        b.vy = 0;
+      }
+    }
+    // the first solid tile overlapping the box; when going up, the one nearest the head's centre
+    overlapTiles(x, y, w, h, preferCentre) {
+      const x0 = Math.floor(x), x1 = Math.floor(x + w - 1e-6), y0 = Math.floor(y), y1 = Math.floor(y + h - 1e-6);
+      let found = null, bestD = Infinity;
+      for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
+        if (!this.solid(tx, ty)) continue;
+        if (!preferCentre) return {x: tx, y: ty};
+        const d = Math.abs(tx + .5 - (x + w / 2));
+        if (d < bestD) { bestD = d; found = {x: tx, y: ty}; }
+      }
+      return found;
+    }
+    headBump(p, w) {
+      const tx = Math.floor(p.x + w / 2), ty = Math.floor(p.y - .5);
+      let x = tx;
+      if (!this.solid(x, ty)) x = this.solid(Math.floor(p.x), ty) ? Math.floor(p.x) : Math.floor(p.x + w - 1e-6);
+      const t = this.tile(x, ty);
+      // enemies standing on a bumped block are knocked out
+      for (const e of this.enemies) if (e.state !== 'dead' && Math.abs(e.x + e.w / 2 - (x + .5)) < .9 && Math.abs(e.y + e.h - ty) < .2) this.knockOut(e);
+      for (const c of this.coinItems) if (!c.taken && c.x === x && c.y === ty - 1) { c.taken = true; this.addCoin(c.x, c.y); }
+      if (t === 'B') {
+        this.tiles[ty][x] = '.'; this.score += POINTS.brick;
+        for (let i = 0; i < 4; i++) this.particles.push({x: x + .25 + (i % 2) * .5, y: ty + .25 + (i >> 1) * .5, vx: (i % 2 ? 1 : -1) * (2 + this.random()), vy: -8 - (i >> 1) * 3, life: 1.2});
+        this.events.push('break');
+      } else if (t === '?') {
+        this.tiles[ty][x] = 'U'; this.bumps.push({x, y: ty, t: 0});
+        this.addCoin(x, ty - 1, true);
+      } else {
+        this.bumps.push({x, y: ty, t: 0}); this.events.push('bump');
+      }
+    }
+    addCoin(x, y, fromBox) {
+      this.coins++; this.score += POINTS.coin; this.events.push('coin');
+      this.popups.push({x: x + .5, y, text: String(POINTS.coin), t: 0, coin: !!fromBox});
+      if (this.coins % 100 === 0) { this.lives++; this.events.push('life'); }
+    }
+
+    // ---- enemies ----------------------------------------------------------------------------
+    moveEnemies() {
+      const p = this.player;
+      for (const e of this.enemies) {
+        if (e.state === 'dead') { e.timer += DT; continue; }
+        if (e.state === 'flipped') { e.vy = Math.min(P.maxFall, e.vy + P.gravity * DT); e.y += e.vy * DT; e.x += e.vx * DT; continue; }
+        if (!e.active) { if (e.x < this.camera + 21) e.active = true; else continue; }
+        if (e.x < this.camera - 4 && e.state !== 'shell-moving') continue;
+        e.vy = Math.min(P.maxFall, e.vy + P.gravity * DT);
+        const before = e.vx;
+        this.moveBody(e, e.w, e.h, false);
+        if (e.hitWall) e.vx = -before;
+        if (e.state === 'walk') e.phase += DT * 4;
+        if (e.state === 'shell') { e.timer += DT; if (e.timer > 7) { e.state = 'walk'; e.vx = p.x < e.x ? -2 : 2; e.h = .8; } }
+        if (e.y > this.h + 1) e.state = 'dead';
+      }
+      // walkers turn round when they meet each other; moving shells knock others out
+      const live = this.enemies.filter(e => e.active && (e.state === 'walk' || e.state === 'shell' || e.state === 'shell-moving'));
+      for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) {
+        const a = live[i], b = live[j];
+        if (!overlap(a.x, a.y, a.w, a.h, b.x, b.y, b.w, b.h)) continue;
+        if (a.state === 'shell-moving' && b.state !== 'shell-moving') { this.knockOut(b); this.score += POINTS.shell; continue; }
+        if (b.state === 'shell-moving' && a.state !== 'shell-moving') { this.knockOut(a); this.score += POINTS.shell; continue; }
+        if (a.state === 'walk' && b.state === 'walk') { if (a.x < b.x) { a.vx = -Math.abs(a.vx); b.vx = Math.abs(b.vx); } else { a.vx = Math.abs(a.vx); b.vx = -Math.abs(b.vx); } }
+      }
+      // the player and enemies
+      if (p.dead) return;
+      for (const e of this.enemies) {
+        if (!e.active || e.state === 'dead' || e.state === 'flipped') continue;
+        if (!overlap(p.x, p.y, W, H, e.x, e.y, e.w, e.h)) continue;
+        const stomp = p.vy > 0 && p.y + H - e.y < .55;
+        if (e.state === 'shell') {
+          // a still shell is kicked away from the player
+          e.state = 'shell-moving'; e.vx = (p.x + W / 2 < e.x + e.w / 2 ? 1 : -1) * 12; e.timer = 0;
+          this.score += POINTS.kick; this.events.push('kick');
+          if (stomp) p.vy = -P.bounce * .7;
+          p.x += (e.vx > 0 ? -1 : 1) * .08;
+          e.kickGrace = .25;
+          continue;
+        }
+        if (stomp) {
+          p.vy = -(p.jumpHeld ? P.bounce * 1.25 : P.bounce); p.jumping = p.jumpHeld;
+          this.score += POINTS.stomp; this.events.push('stomp');
+          this.popups.push({x: e.x + .4, y: e.y, text: String(POINTS.stomp), t: 0});
+          if (e.kind === 'walker') { e.state = 'dead'; e.timer = 0; e.vx = 0; }
+          else if (e.state === 'shell-moving') { e.state = 'shell'; e.vx = 0; e.timer = 0; }
+          else { e.state = 'shell'; e.vx = 0; e.h = .6; e.y += .2; e.timer = 0; }
+          continue;
+        }
+        if (e.kickGrace > 0) continue;
+        this.die();
+        return;
+      }
+      for (const e of this.enemies) if (e.kickGrace > 0) e.kickGrace -= DT;
+    }
+    knockOut(e) {
+      e.state = 'flipped'; e.vy = -8; e.vx = (this.random() < .5 ? -1 : 1) * 1.5;
+      this.score += POINTS.stomp; this.events.push('stomp');
+    }
+
+    collect() {
+      const p = this.player;
+      for (const c of this.coinItems) {
+        if (c.taken) continue;
+        if (overlap(p.x, p.y, W, H, c.x + .25, c.y + .1, .5, .8)) { c.taken = true; this.addCoin(c.x, c.y); }
+      }
+      // the goal: touching the pole ends the course; higher is worth more
+      if (this.pole && p.x + W > this.pole.x - .02) {          // touching the pole or its base stone
+        const height = Math.max(0, Math.min(1, (this.pole.y - p.y) / 9));
+        const bonus = [100, 400, 800, 2000, 5000][Math.min(4, Math.floor(height * 5))];
+        this.score += bonus;
+        this.popups.push({x: this.pole.x + .5, y: p.y, text: String(bonus), t: 0});
+        p.won = true; p.vx = 0; p.vy = 0; p.x = this.pole.x - W + .3; p.winTime = 0;
+        this.events.push('goal');
+      }
+    }
+    updateEffects() {
+      for (const b of this.bumps) b.t += DT;
+      this.bumps = this.bumps.filter(b => b.t < .2);
+      for (const q of this.particles) { q.vy += P.gravity * DT; q.x += q.vx * DT; q.y += q.vy * DT; q.life -= DT; }
+      this.particles = this.particles.filter(q => q.life > 0);
+      for (const q of this.popups) q.t += DT;
+      this.popups = this.popups.filter(q => q.t < .8);
+    }
+
+    die() {
+      const p = this.player;
+      if (p.dead) return;
+      p.dead = true; p.deadTime = 0; p.vy = -14; p.vx = 0;
+      this.lives--; this.events.push('die');
+    }
+    dying() {
+      const p = this.player;
+      p.deadTime += DT;
+      if (p.deadTime > .4) { p.vy = Math.min(P.maxFall, p.vy + P.gravity * DT); p.y += p.vy * DT; }
+      if (p.deadTime > 2.4) {
+        if (this.lives <= 0) { this.status = 'over'; this.events.push('over'); }
+        else this.resetLife();
+      }
+    }
+    winning() {
+      const p = this.player;
+      p.winTime += DT;
+      // slide down the pole, then walk off; leftover time turns into points
+      const floor = this.pole.y - H;                         // the top of the base stone
+      if (p.y < floor) { p.y = Math.min(floor, p.y + 8 * DT); p.slid = true; return; }
+      if (!p.hopped) { p.hopped = true; p.x = this.pole.x + 1.1; p.y = this.pole.y + 1 - H; }   // hop off past the base
+      if (p.winTime < 1.6) { p.x += 3 * DT; p.facing = 1; p.walkPhase += DT * 5; return; }
+      if (this.time > 0) {
+        const step = Math.min(this.time, 120 * DT);
+        this.time -= step; this.score += Math.round(step * POINTS.timeLeft);
+        if (Math.floor(this.time) % 3 === 0) this.events.push('tick');
+        return;
+      }
+      this.time = 0;
+      if (p.winTime > 3) { this.status = 'cleared'; this.events.push('cleared'); }
+    }
+  }
+  function overlap(ax, ay, aw, ah, bx, by, bw, bh) { return ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by; }
+
+  const api = {Game, LEVEL, DT, W, H, POINTS};
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.Platformer = api;
+})(this);
