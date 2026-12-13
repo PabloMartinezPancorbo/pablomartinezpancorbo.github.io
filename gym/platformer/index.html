@@ -134,6 +134,10 @@
           <button class="chip" data-speed="2000" type="button" aria-pressed="false">Very fast</button>
           <button class="chip" id="reset" type="button">Start from scratch</button>
         </div>
+        <div class="controls agent-only" role="group" aria-label="Agent audio">
+          <button class="chip" id="agent-sound" type="button" aria-pressed="false">Agent sounds off</button>
+        </div>
+        <p class="note agent-only" id="agent-sound-note">Optional: hear the game while agents play or learn.</p>
         <p class="label agent-only">Tiles covered in each attempt</p>
         <canvas class="chart agent-only" id="chart" aria-label="Distance reached in each attempt"></canvas>
         <div class="legend agent-only"><span class="avg"><i></i>Each attempt</span><span class="goal"><i></i>The goal pole</span></div>
@@ -172,8 +176,8 @@
   <script src="../core.js?v=1"></script>
   <script src="../nn.js?v=3"></script>
   <script src="../viz.js?v=4"></script>
-  <script src="game.js?v=3"></script>
+  <script src="game.js?v=4"></script>
   <script src="sprites.js?v=3"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

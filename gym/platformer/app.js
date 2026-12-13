@@ -22,9 +22,27 @@
   });
   label();
   let soundOn = store.get('coin-sound', true), audio = null;
-  const soundBtn = $('sound');
-  const soundLabel = () => { soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off'; };
-  soundBtn.addEventListener('click', () => { soundOn = !soundOn; store.set('coin-sound', soundOn); soundLabel(); });
+  const soundBtn = $('sound'), agentSoundBtn = $('agent-sound');
+  let agentSoundOn = store.get('coin-agent-sound', false);
+  function unlockAudio() {
+    if (!soundOn) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume().catch(() => {});
+    } catch {}
+  }
+  const soundLabel = () => {
+    soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off';
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    agentSoundBtn.textContent = agentSoundOn ? 'Agent sounds on' : 'Agent sounds off';
+    agentSoundBtn.setAttribute('aria-pressed', String(agentSoundOn));
+  };
+  soundBtn.addEventListener('click', () => { soundOn = !soundOn; store.set('coin-sound', soundOn); if(soundOn) unlockAudio(); soundLabel(); updateAgentSoundNote(); });
+  agentSoundBtn.addEventListener('click', () => {
+    agentSoundOn = !agentSoundOn; store.set('coin-agent-sound', agentSoundOn);
+    if(agentSoundOn) { soundOn = true; store.set('coin-sound', true); unlockAudio(); }
+    soundLabel(); updateAgentSoundNote();
+  });
   soundLabel();
 
   // small square-wave effects, made on the fly
@@ -169,7 +187,7 @@
     state = 'playing'; overlay.hidden = true;
     const box = canvas.getBoundingClientRect();
     if (matchMedia('(hover: none)').matches) scrollTo({top: scrollY + box.top - 16, behavior: 'smooth'});
-    tone([523], .01, 'square', .0001);     // wake the audio on a user gesture
+    unlockAudio();
   }
   function pause() {
     if (state !== 'playing') return;
@@ -265,6 +283,27 @@
   }
   function smoothed(v, k = 20) { return v.map((_, i) => { const w = v.slice(Math.max(0, i - k + 1), i + 1); return w.reduce((a, b) => a + b, 0) / w.length; }); }
   function newAttempt() { agentEnv = new VIEWS[kind].Env(); game = agentEnv.game; }
+  // Audio is a presentation side channel: no effects during accelerated training,
+  // no backlog, and at most one prioritised effect per wall-clock interval.
+  const agentEvents = [];
+  let nextAgentSound = 0;
+  const audioPriority = ['goal','life','die','coin','stomp','kick','break','jump','bump','tick','over'];
+  function agentAudible() { return agentSoundOn && soundOn && speed <= 60 && !document.hidden && audio && audio.state === 'running'; }
+  function updateAgentSoundNote() {
+    $('agent-sound-note').textContent = !agentSoundOn ? 'Optional: hear the game while agents play or learn.' :
+      !soundOn ? 'Muted by the main Sound switch.' :
+      speed > 60 ? 'Sounds paused at Very fast to keep training quiet.' : 'Game effects enabled at Normal and Fast speed.';
+  }
+  function playAgentEvents(now) {
+    if (!agentAudible() || now < nextAgentSound) { agentEvents.length = 0; return; }
+    const ev = audioPriority.find(e => agentEvents.includes(e));
+    agentEvents.length = 0;
+    if (ev) {
+      SOUNDS[ev]?.();
+      nextAgentSound = now + (ev === 'goal' || ev === 'die' || ev === 'life' || ev === 'over' ? 700 : 100);
+    }
+  }
+  updateAgentSoundNote();
   function decide(render) {
     const live = lives[kind], v = VIEWS[kind];
     const net = isLive(kind) ? live && live.net : networks[kind] && networks[kind].net;
@@ -279,7 +318,7 @@
       panel.setNet(net, s, a, ACTIONS.map(x => x.toLowerCase()));
       panel.seesText = v.screen ? 'the whole screen' : 'a window ahead'; panel.brainText = 'neural network';
     }
-    const o = agentEnv.step(ACTIONS[a]);
+    const o = agentEnv.step(ACTIONS[a], agentAudible() ? agentEvents : null);
     if (live) {
       live.remember(s, a, o.reward, agentEnv.features(new Float32Array(v.F)), o.done);
       if (live.steps % 400 === 0) panel.netChanged();
@@ -391,6 +430,8 @@
     $('tab-play').setAttribute('aria-selected', next === 'play');
     $('tab-agent').setAttribute('aria-selected', next === 'agent');
     if (next === 'agent') {
+      if (agentSoundOn) unlockAudio();
+      agentEvents.length = 0; nextAgentSound = 0;
       if (state === 'playing') pause();
       playGame = game; overlay.hidden = true;
       newAttempt(); refreshAgent(); drawExperiment();
@@ -412,6 +453,8 @@
   $('reset').addEventListener('click', () => { lives[kind] = newLive(kind); attempts[kind] = []; panel.netChanged(); newAttempt(); refreshAgent(); });
   document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
     speed = Number(b.dataset.speed);
+    agentEvents.length = 0; nextAgentSound = 0;
+    updateAgentSoundNote();
     document.querySelectorAll('[data-speed]').forEach(o => o.setAttribute('aria-pressed', o === b));
   }));
   new ResizeObserver(() => { drawChart(); drawExperiment(); drawLiveCompare(); }).observe(chart);
@@ -428,6 +471,7 @@
       let n = 0;
       while (acc >= 1 && performance.now() - t0 < 12) { acc -= 1; n++; decide(acc < 1); }
       if (acc > speed) acc = 0;
+      playAgentEvents(now);
       frame++;
     } else if (state === 'playing') {
       acc += dt;
