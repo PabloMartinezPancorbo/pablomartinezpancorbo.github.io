@@ -147,7 +147,7 @@
           <div class="controls"><button class="chip" id="freeze-curriculum" type="button" hidden disabled>Freeze model &amp; test Level 3</button></div>
           <p class="note" id="curriculum-note"></p>
           <p class="note" id="policy-status" aria-live="polite" hidden></p>
-          <p class="note" id="mastery-status" aria-live="polite" hidden></p>
+          <p class="note" id="mastery-status" aria-live="polite" hidden></p><p class="note agent-only">Fine-tuning: the displayed shared policy is frozen between validated promotions. A separate candidate learns off-screen. Promotion requires no course regression: completion, distance if incomplete, time if complete, then coins and score. Exploration and candidate failures do not enter the visible attempt chart.</p>
           <details id="rl-lab" hidden style="border:1px solid var(--line);border-radius:10px;padding:1em;margin:.6em 0">
             <summary style="cursor:pointer;font-weight:bold">RL laboratory · hyperparameters</summary>
             <p class="note">Compare learning strategies. Choose a preset or edit individual values. Parameters are dimensionless unless noted. New run resets this learner's history and saved skills; Apply preserves weights.</p>
@@ -239,9 +239,9 @@
   <script src="../core.js?v=1"></script>
   <script src="../nn.js?v=3"></script>
   <script src="../viz.js?v=4"></script>
-  <script src="game.js?v=7"></script>
+  <script src="game.js?v=8"></script>
   <script src="sprites.js?v=3"></script>
-  <script src="learning.js?v=7"></script>
-  <script src="app.js?v=18"></script>
+  <script src="learning.js?v=8"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>
