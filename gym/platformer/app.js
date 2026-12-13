@@ -97,6 +97,59 @@
     for (let x = 0; x <= VW; x += 2) bx.lineTo(x, base - shape(((x + offset) % period + period) % period / period));
     bx.lineTo(VW, VH); bx.closePath(); bx.fill();
   }
+  // Distinct pixel-art scenery for each test world. These are decorative layers,
+  // never hidden collisions or inputs to the RL observation.
+  function specialScenery(level,px){
+    const rect=(x,y,w,h,c)=>{bx.fillStyle=c;bx.fillRect(Math.round(x),Math.round(y),w,h);};
+    const wrap=(n,p)=>((n%p)+p)%p;
+    if(level===2){
+      // Jagged snow-covered peaks and two bands of evergreen silhouettes.
+      const shift=wrap(px*.16,180);
+      for(let k=-1;k<4;k++){
+        const x=k*180-shift;
+        bx.fillStyle='#567fa9';bx.beginPath();bx.moveTo(x-20,185);bx.lineTo(x+55,35);bx.lineTo(x+120,185);bx.closePath();bx.fill();
+        bx.fillStyle='#e3f7ff';bx.beginPath();bx.moveTo(x+55,35);bx.lineTo(x+78,88);bx.lineTo(x+61,77);bx.lineTo(x+49,88);bx.lineTo(x+32,85);bx.closePath();bx.fill();
+      }
+      const pines=(speed,spacing,base,color,snow)=>{const off=wrap(px*speed,spacing);for(let k=-1;k<Math.ceil(VW/spacing)+2;k++){const x=k*spacing-off,h=24+((k+10)%3)*8;rect(x-2,base-12,4,12,color);for(let y=0;y<h;y+=4){const w=Math.round(2+y*.45);rect(x-w,base-h+y,w*2,4,color);if(snow&&y%8===0)rect(x-w,base-h+y,w,2,snow);}}};
+      pines(.27,33,205,'#729ab6','#cce9f7');pines(.52,46,228,'#527f9c','#d6f2fa');
+      // Soft, sparse snowflakes; deterministic and not part of the game physics.
+      for(let i=0;i<30;i++){const x=wrap(i*73+Math.floor(frame/5)-px*.12,VW),y=wrap(i*47+Math.floor(frame/7),VH);rect(x,y,i%4===0?2:1,1,'#ecfaff');}
+    }else if(level===3){
+      // Moon, broken gothic walls, pillars and repeated open archways.
+      bx.fillStyle='#d9dbf4';bx.beginPath();bx.arc(252-px*.025%35,40,18,0,Math.PI*2);bx.fill();
+      for(let i=0;i<34;i++){rect(wrap(i*91-px*.045,VW),(i*37)%107,1,1,i%3?'#9c9dce':'#e5dffc');}
+      const off=wrap(px*.26,144);
+      for(let k=-1;k<4;k++){const x=k*144-off,top=84+((k+8)%3)*12;
+        rect(x,top,17,240-top,'#303755');rect(x-3,top,23,5,'#454d72');
+        rect(x+17,top+22,100,16,'#303755');
+        rect(x+117,top+12,19,240-top,'#303755');
+        for(let j=0;j<4;j++)rect(x+23+j*24,top+15,11,7,'#303755');
+        for(let j=0;j<4;j++)rect(x+2,top+10+j*20,13,1,'#4b5675');
+        rect(x+28,top+63,2,8,'#e6b66c');rect(x+26,top+65,6,4,'#936b57');
+      }
+      // foreground rubble silhouettes behind the walkable tiles
+      for(let k=0;k<10;k++){const x=wrap(k*41-px*.58,VW);rect(x,218-(k%3)*5,20,30,'#30334e');rect(x+4,213-(k%3)*5,11,5,'#424768');}
+    }else if(level===4){
+      // Volcanic horizon, smoky crags and a looming crenellated fortress.
+      const off=wrap(px*.12,220);
+      for(let k=-1;k<3;k++){const x=k*220-off;
+        bx.fillStyle='#572c43';bx.beginPath();bx.moveTo(x-30,210);bx.lineTo(x+64,49);bx.lineTo(x+91,49);bx.lineTo(x+168,210);bx.closePath();bx.fill();
+        rect(x+69,49,17,5,'#fa9b55');rect(x+75,54,5,34,'#e65c39');rect(x+79,83,4,28,'#b74635');
+      }
+      const walls=wrap(px*.32,156);
+      for(let k=-1;k<4;k++){const x=k*156-walls,top=92+((k+9)%3)*15;
+        rect(x,top,30,150,'#46283b');rect(x+30,top+34,126,125,'#46283b');
+        for(let j=0;j<3;j++)rect(x+j*11,top-7,7,8,'#46283b');
+        for(let j=0;j<7;j++)rect(x+33+j*17,top+27,9,8,'#46283b');
+        for(let j=0;j<3;j++)rect(x+8,top+17+j*25,5,12,'#b85c45');
+      }
+      // Lava is a background below the floor: falling through a pit remains the
+      // same hazard as before. No additional invisible collision mechanic.
+      rect(0,228,VW,12,'#9f332e');rect(0,228,VW,3,'#f39743');
+      for(let i=0;i<17;i++){const x=wrap(i*31+Math.floor(frame/4)-px*.3,VW);rect(x,232+(i%3)*2,9,1,'#ffba60');}
+      for(let i=0;i<20;i++){const x=wrap(i*61-px*.18+Math.floor(frame/9),VW),y=wrap(i*39-Math.floor(frame/5),230);rect(x,y,i%4===0?2:1,1,'#efaa6e');}
+    }
+  }
   function drawScenery(cam) {
     const theme=themes[game.level]; bx.fillStyle = skies[game.level]; bx.fillRect(0, 0, VW, VH);
     const px = cam * T;
@@ -106,6 +159,7 @@
     // hills
     band(px * .3, 300, 196, theme.land[2], t => Math.round(Math.sin(t * Math.PI) * 38 / 2) * 2);
     band(px * .5 + 120, 240, 212, theme.land[3], t => Math.round(Math.max(0, Math.sin(t * Math.PI * 2)) * 26 / 2) * 2);
+    if(game.level>=2){specialScenery(game.level,px);return;}
     // clouds
     const cloud = (cx, cy, s) => {
       bx.fillStyle = theme.cloud[0];
@@ -132,9 +186,10 @@
     if (game.pole) {
       const px = game.pole.x * T - ox;
       if (px > -32 && px < VW + 16) {
-        bx.drawImage(SP.poleTop, px, (game.pole.y - 10) * T);
-        for (let y = game.pole.y - 9; y < game.pole.y; y++) bx.drawImage(SP.pole, px, y * T);
-        const p = game.player, flagY = p.won ? Math.min(p.y, game.pole.y - 1) : game.pole.y - 9;
+        const poleHeight=Math.min(10,game.pole.y);
+        bx.drawImage(SP.poleTop, px, (game.pole.y - poleHeight) * T);
+        for (let y = game.pole.y-poleHeight+1; y < game.pole.y; y++) bx.drawImage(SP.pole, px, y * T);
+        const p = game.player, flagY = p.won ? Math.min(p.y, game.pole.y - 1) : game.pole.y-poleHeight+1;
         bx.drawImage(SP.pennant, px + 8, Math.round(flagY * T));
       }
     }
@@ -203,7 +258,7 @@
     $('curriculum-option').hidden=mode!=='agent';
     $('continual-option').hidden=mode!=='agent';
     $('level-select').value=String(mode==='agent'?agentLevel:game.level);
-    $('level-info').textContent=levelLabel(game.level)+' · '+STAGES[game.level].difficulty+' · '+STAGES[game.level].time+' s'+(mode==='agent'?(game.level<2?' · Training course':' · Held-out test course'):'');
+    $('level-info').textContent=levelLabel(game.level)+' · '+STAGES[game.level].difficulty+' · '+STAGES[game.level].time+' s'+(STAGES[game.level].challenge?' · '+STAGES[game.level].challenge:'')+(mode==='agent'?(game.level<2?' · Training course':' · Held-out test course'):'');
   }
   function showPlayState(){
     const title=levelLabel(game.level);
@@ -315,7 +370,7 @@
     if(clean){const base=clean.guard.best||{net:clean.net,visits:[...clean.visits]};agent.net.copyFrom(base.net);agent.target.copyFrom(base.net);for(const l of base.visits)agent.visits.add(l);for(const [l,e] of clean.elites)agent.elites.set(l,e);for(const [l,records] of clean.successes)agent.successes.set(l,[...records]);for(const [l,skill] of clean.skills)agent.skills.set(l,{...skill,net:CoinLearning.clone(skill.net)});}
     agent.guard=new CoinLearning.Guard(v.Env,ACTIONS,scope()==='adapt'?[0,1,2,3,4]:[0,1]);
     agent.guard.start(agent.net,agent.steps,agent.visits);
-    const memoryKey=scope()+':'+k+':course-v5';
+    const memoryKey=scope()+':'+k+':'+(scope()==='clean'?'course-v5':'course-v6');
     agent.storageStatus='Loading skill memory…';
     const ready=CoinLearning.memoryStore(memoryKey,reset?'delete':'get').then(data=>{if(!reset)agent.importMemory(data);agent.storageStatus='Skills saved locally';}).catch(()=>{agent.storageStatus='Session memory only (storage unavailable)';});
     agent.persist=()=>{agent.storageStatus='Saving skills…';return ready.then(()=>CoinLearning.memoryStore(memoryKey,'put',agent.exportMemory())).then(()=>{agent.storageStatus='Skills saved locally';}).catch(()=>{agent.storageStatus='Session memory only (storage unavailable)';});};
@@ -663,7 +718,7 @@
     const live=isLive(kind)?lives[kind]:null,source=frozenNetwork(kind);if(!live&&!source)return;
     const serialize=n=>({sizes:[...n.sizes],W:n.W.map(w=>Array.from(w)),b:n.b.map(b=>Array.from(b))});
     const payload=live?live.exportWeights():{format:'coin-picker-weights-v1',algorithm:'Frozen neural policy',net:serialize(source.net),actions:[...ACTIONS],inputs:VIEWS[kind].F,trainingLevels:source.trainingLevels||[1],moves:source.moves,certification:source.certification||null};
-    Object.assign(payload,{game:'super-coin-picker',observation:VIEWS[kind].screen?'full-screen':'partial',environmentVersion:'course-v5',mode:kind,scope:live?scope():'frozen',selectedLevel:agentLevel,exportedAt:new Date().toISOString()});
+    Object.assign(payload,{game:'super-coin-picker',observation:VIEWS[kind].screen?'full-screen':'partial',environmentVersion:'course-v6',mode:kind,scope:live?scope():'frozen',selectedLevel:agentLevel,exportedAt:new Date().toISOString()});
     downloadJSON(payload,'coin-picker-'+kind+'-'+Date.now()+'.json');
     $('export-status').textContent='Experiment exported as JSON: weights, applied parameters, tuning history, and available validated/skill policies. Replay and optimizer state are not included.';
   });
