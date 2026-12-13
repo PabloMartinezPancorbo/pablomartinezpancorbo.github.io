@@ -1,15 +1,17 @@
 'use strict';
 // Training adapter: Lead for All, third generation — practise on random variations of
 // levels 1 to 4 (never level 5). Two arms, chosen with LEAD_ARM:
-//   A  variations only (full-screen view, 13 moves, as in the second generation)
+//   A  variations only (full-screen view, 13 moves, as in the second generation);
+//      LEAD_STRENGTH=2 LEAD_POOL=1000 for bold variations
 //   B  variations + motion (previous robot and fire layers) + dueling network + frontier starts
 // Checkpoints are chosen on the original levels 1–4 plus held-out variation seeds.
 const L = require('../lead/game.js'), LV = require('../lead/variants.js');
 const Motion = require('../rl/motion.js'), Dueling = require('../rl/dueling.js'), {Frontier} = require('../rl/frontier.js');
 const ARM = process.env.LEAD_ARM || 'A', VIEW = 'full', TRAIN = [0, 1, 2, 3];
 const N = L.VIEWS2.full.w * L.VIEWS2.full.h;
-const pools = TRAIN.map(s => LV.pool(s, {first: 1, size: 200}));            // training variations
-const held = TRAIN.map(s => LV.pool(s, {first: 100001, size: 3}));          // validation-only variations
+const STRENGTH = Number(process.env.LEAD_STRENGTH || 1), POOL = Number(process.env.LEAD_POOL || 200);   // 2 = bold variations
+const pools = TRAIN.map(s => LV.pool(s, {first: 1, size: POOL, strength: STRENGTH}));   // training variations
+const held = TRAIN.map(s => LV.pool(s, {first: 100001, size: 3, strength: STRENGTH}));   // validation-only variations
 const course = TRAIN.map(s => new L.Game(1, s).arena - 3);
 const safeStarts = layout => { const out = []; for (let x = 4; x < layout.arena; x++) if (layout.rows[L.GROUND][x] === '#' && layout.rows[L.GROUND - 1][x] === '.' && layout.rows[L.GROUND - 2][x] === '.') out.push(x); return out; };
 const frontier = new Frontier({starts: {}, share: .35, random: .2});

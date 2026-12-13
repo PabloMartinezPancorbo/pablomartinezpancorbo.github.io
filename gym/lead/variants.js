@@ -116,7 +116,44 @@
       }
     }
   }
-  const MUTATORS = [walls, pits, structures, clutter, shuffle, swap, density];
+  // 8 · (bold) splice in a stretch of another training level, so layouts mix and match
+  function splice(L, r, k = 1) {
+    if (k < 2) return;
+    const donors = [0, 1, 2, 3].filter(s => s !== L.stageIndex);
+    const n = randInt(r, 1, 3);
+    for (let i = 0; i < n; i++) {
+      const D = Lead.STAGES[donors[Math.floor(r() * donors.length)]].build();
+      const w = randInt(r, 18, 40), from = randInt(r, 8, D.arena - w - 4), to = randInt(r, 10, play(L) - w - 4);
+      for (let y = 1; y < ROWS; y++) for (let x = 0; x < w; x++) L.rows[y][to + x] = D.rows[y][from + x];
+      L.things = L.things.filter(t => t.kind === 'boss' || t.x < to || t.x >= to + w)
+        .concat(D.things.filter(t => t.kind !== 'boss' && t.kind !== 'hostage' && t.x >= from && t.x < from + w).map(t => ({...t, x: t.x - from + to})));
+    }
+  }
+  // 9 · (bold) a different mix of robots, including heavier ones and more from the air
+  function mix(L, r, k = 1) {
+    if (k < 2) return;
+    const heavy = ['robot', 'rabbit', 'mushroom', 'dog', 'wolf', 'mecha'];
+    for (const t of L.things) {
+      if (GROUND_ROBOTS.includes(t.kind) && r() < .5) t.kind = heavy[Math.floor(r() * (r() < .1 ? heavy.length : heavy.length - 1))];
+    }
+    const air = randInt(r, 0, 3);
+    for (let i = 0; i < air; i++) L.things.push({kind: r() < .15 ? 'dragon' : AIR_ROBOTS[Math.floor(r() * 2)], x: randInt(r, 20, play(L) - 10), feet: randInt(r, 4, 6)});
+  }
+  // 10 · (bold) wide gaps bridged by planks, like the lava pits further on
+  function bridges(L, r, k = 1) {
+    if (k < 2) return;
+    const n = randInt(r, 0, 2);
+    for (let i = 0; i < n; i++) {
+      const w = randInt(r, 5, 7), x0 = randInt(r, 15, play(L) - w - 6);
+      let ok = true; for (let x = x0 - 2; x <= x0 + w + 1; x++) { if (tile(L, x, GROUND) !== '#') ok = false; for (let y = GROUND - 6; y < GROUND; y++) if (tile(L, x, y) !== '.') ok = false; }
+      if (!ok) continue;
+      for (let x = x0; x < x0 + w; x++) for (let y = GROUND; y < ROWS; y++) L.rows[y][x] = '.';
+      const a = x0 + 1, b = x0 + w - 3, row = randInt(r, 12, 13);
+      for (let x = a; x <= Math.min(b + 1, x0 + w - 2); x++) L.rows[row][x] = '=';
+      L.things = L.things.filter(t => !(t.x >= x0 && t.x < x0 + w && t.feet === GROUND));
+    }
+  }
+  const MUTATORS = [splice, walls, pits, structures, bridges, clutter, shuffle, swap, density, mix];
 
   // Can the level still be run through? A simple runner that can't be hurt must reach the
   // boss arena: this checks the ground, walls and pits, not how hard the robots are.
@@ -141,11 +178,11 @@
       return false;
     };
   }
+  const builder = stage => () => Object.assign(Lead.STAGES[stage].build(), {stageIndex: stage});
   function make(stage, seed, strength = 1) {
-    const S = Lead.STAGES[stage];
-    return Variants.make(() => S.build(), MUTATORS, {seed, strength, check: beatable(stage)}).level;
+    return Variants.make(builder(stage), MUTATORS, {seed, strength, check: beatable(stage)}).level;
   }
-  const pool = (stage, opts = {}) => new Variants.Pool(() => Lead.STAGES[stage].build(), MUTATORS, {...opts, check: beatable(stage)});
+  const pool = (stage, opts = {}) => new Variants.Pool(builder(stage), MUTATORS, {...opts, check: beatable(stage)});
   const api = {make, pool, beatable, MUTATORS};
   if (node) module.exports = api;
   else root.LeadVariants = api;
