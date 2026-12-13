@@ -559,7 +559,8 @@
 
   // ---- Watching the agent ---------------------------------------------------------------------------
   const arena = $('arena');
-  let mode = 'play', kind = 'trained', speed = 15, agentStage = 0, agentEnv = null, network = null, live = null, playSaved = null;
+  let mode = 'play', kind = 'multi', speed = 15, agentStage = 4, agentEnv = null, live = null, playSaved = null;
+  const networks = {trained: null, multi: null};
   const F = Lead.FEATURES, ACTIONS = Lead.ACTIONS, fmt = n => Math.round(n).toLocaleString('en-GB');
   const attempts = {};
   const key = () => kind + agentStage;
@@ -568,7 +569,8 @@
   const argmax = q => { let b = 0; for (let i = 1; i < q.length; i++) if (q[i] > q[b]) b = i; return b; };
   const courses = {}, course = i => courses[i] ?? (courses[i] = new Lead.Game(1, i).arena - 3);
   const notes = {
-    trained: 'A neural network trained offline on stage 1 with the code on this page, then loaded here. It plays without exploring: every move is its best guess. Try it on the other stages to see how much of what it learned carries over.',
+    multi: 'A neural network trained offline on the four training levels, then loaded here. It has never seen level 5, the test level. It plays without exploring: every move is its best guess.',
+    trained: 'A neural network trained offline on level 1 only. Compare it with the one trained on four levels, especially on the test level.',
     live: 'A fresh network learning in your browser from random button presses, on the stage you pick. On Very fast it starts to get past the first robots after a few hundred attempts.',
   };
   function viewGrid(f) {
@@ -583,7 +585,8 @@
     $('a-clear').textContent = list.filter(a => a.cleared).length;
     $('agent-note').textContent = notes[kind];
     $('reset').hidden = kind !== 'live';
-    if (kind === 'trained') panel.setStatus({live: false, text: 'Pre-trained offline · stage 1', train: network ? `${fmt(network.moves)} moves · ${fmt(network.episodes)} attempts offline` : 'loading…', curve: network ? network.curve.map(p => p.avg) : []});
+    const network = networks[kind];
+    if (kind !== 'live') panel.setStatus({live: false, text: kind === 'multi' ? 'Pre-trained · levels 1–4' : 'Pre-trained · level 1', train: network ? `${fmt(network.moves)} moves · ${fmt(network.episodes)} attempts offline` : 'loading…', curve: network ? network.curve.map(p => p.avg) : []});
     else panel.setStatus({live: true, text: 'Learning live', train: `${fmt(live ? live.steps : 0)} moves · ${fmt(list.length)} attempts`, curve: smoothed(list.map(a => a.d))});
     panel.setBrainLabel(`${fmt(F)} → 128 → 64 → 9${kind === 'live' ? ' · fresh weights' : ''}`);
     drawChart();
@@ -595,7 +598,7 @@
     stageIndex = agentStage; lastCam = 0;
   }
   function decide(render) {
-    const net = kind === 'live' ? live && live.net : network && network.net;
+    const net = kind === 'live' ? live && live.net : networks[kind] && networks[kind].net;
     if (!net) return;
     const s = agentEnv.features(new Float32Array(F));
     const greedy = argmax(net.forward(s));
@@ -654,12 +657,12 @@
   const ex = $('exp-chart'), ec = ex.getContext('2d');
   function drawExperiment() {
     if (mode !== 'agent' || !experiment) return;
-    const dpr = fitC(ex), w = ex.width, h = ex.height, top = 18 * dpr, pad = 18 * dpr, C = experiment.course;
+    const dpr = fitC(ex), w = ex.width, h = ex.height, top = 18 * dpr, pad = 18 * dpr;
     ec.clearRect(0, 0, w, h);
-    const curve = experiment.curve; if (!curve.length) return;
-    const maxM = curve[curve.length - 1].moves;
-    const y = v => h - pad - (Math.min(v, C + 4) / (C + 4)) * (h - pad - top);
-    goalLine(ec, dpr, w, y(C), `BOSS ARENA · ${C} TILES`);
+    const curve = experiment.curves.multi; if (!curve.length) return;
+    const maxM = curve[curve.length - 1].moves, cap = 120;
+    const y = v => h - pad - (Math.min(v, cap) / cap) * (h - pad - top);
+    goalLine(ec, dpr, w, y(100), 'BOSS ARENA · 100%');
     ec.strokeStyle = css('ink'); ec.lineWidth = 2 * dpr; ec.beginPath();
     curve.forEach((p, i) => ec[i ? 'lineTo' : 'moveTo']((p.moves / maxM) * w, y(p.avg)));
     ec.stroke();
@@ -667,18 +670,18 @@
   }
   function showExperiment(e) {
     experiment = e;
-    $('exp-course').textContent = `${e.course} tiles`;
-    const bar = (p, v, max, text) => `<span>${p.name}</span><div class="bar2${p.net ? ' net' : ''}"><i style="width:${Math.min(100, v / max * 100)}%"></i></div><b>${text}</b>`;
-    $('exp-bars').innerHTML = e.players.map(p => bar(p, p.stage1, e.course, p.cleared ? 'cleared!' : `${Math.round(p.stage1)}`)).join('');
-    $('exp-bars2').innerHTML = e.players.map(p => bar(p, p.others, e.course, `${Math.round(p.others)}`)).join('');
+    const bar = (p, v, text) => `<span>${p.name}</span><div class="bar2${p.net === 'multi' ? ' net' : p.net ? ' one' : ''}"><i style="width:${Math.min(100, v)}%"></i></div><b>${text}</b>`;
+    $('exp-bars').innerHTML = e.players.map(p => bar(p, p.test, `${Math.round(p.test)}%${p.testClear ? ` · cleared ${p.testClear}%` : ''}`)).join('');
+    $('exp-bars2').innerHTML = e.players.map(p => bar(p, p.train, `${Math.round(p.train)}%`)).join('');
     const a = e.attention, box = $('att'), sorted = [...a.values].sort((x, y) => x - y), mx = sorted[Math.floor(sorted.length * .97)], mn = sorted[0];
     box.style.gridTemplateColumns = `repeat(${a.w}, 1fr)`;
     box.innerHTML = a.values.map((v, k) => `<i style="opacity:${(0.04 + 0.96 * Math.min(1, (v - mn) / (mx - mn)) ** 1.3).toFixed(3)}"${k === a.me ? ' class="me"' : ''}></i>`).join('');
     $('exp-note').textContent = e.note;
     drawExperiment();
   }
-  Promise.all(['network.json?v=1', 'experiment.json?v=1'].map(f => fetch(f).then(r => r.json()))).then(([n, e]) => {
-    network = {...n, net: NN.MLP.fromJSON(n.net)};
+  Promise.all(['network.json?v=1', 'network-multi.json?v=1', 'experiment.json?v=2'].map(f => fetch(f).then(r => r.json()))).then(([n, m, e]) => {
+    networks.trained = {...n, net: NN.MLP.fromJSON(n.net)};
+    networks.multi = {...m, net: NN.MLP.fromJSON(m.net)};
     panel.netChanged(); refreshAgent(); showExperiment(e);
   }).catch(error => console.warn('Could not load the agent', error));
 
