@@ -307,6 +307,8 @@
     if(source){
       // Copy both networks, never share mutable weights with frozen evaluation.
       agent.net.copyFrom(source);agent.target.copyFrom(source);
+      // The shipped checkpoint was already tested on these courses. Preserve its certified skills before any fine-tuning.
+      for(const c of networks[sourceKey(k)]?.certification||[])if(c.cleared===c.episodes)agent.seedSkill(c.level-1,source,c.episodes);
     }
     // Adaptation may inherit clean training, never the other way round.
     const clean=scope()==='adapt'?pools.clean[k]:null;
@@ -356,7 +358,7 @@
     $('policy-status').hidden=!isLive(kind);
     $('policy-status').textContent=live?(best?'Best validated policy · '+best.scores.map(x=>`L${x.level+1}: ${x.cleared?'clear':Math.round(x.progress*100)+'%'}`).join(' · ')+` · ${live.completed} attempts learned · ${live.elites.size} worlds remembered · ${live.recoveryCount} recoveries`:'Evaluating initial policy…'):'Waiting for model…';
     $('mastery-status').hidden=!isLive(kind);
-    $('mastery-status').textContent=live?`L${game.level+1} · ${live.episodeMode==='mastered'?'Mastered policy · no exploration':live.episodeMode==='verify'?'Greedy verification · no exploration':'Practice · '+(live.episodeEpsilon*100).toFixed(1)+'% exploration'} · ${live.successes.get(game.level)?.length||0} success demonstrations · ${live.skills.has(game.level)?'Neural skill verified 3/3':live.consolidation?.level===game.level?'Consolidating successful actions':'Skill not yet verified'} · ${live.storageStatus||'Session memory'}`:'Waiting for model…';
+    $('mastery-status').textContent=live?`L${game.level+1} · ${live.episodeMode==='mastered'?'Mastered policy · no exploration':live.episodeMode==='verify'?'Greedy verification · no exploration':'Practice · '+(live.episodeEpsilon*100).toFixed(1)+'% exploration'} · ${live.successes.get(game.level)?.length||0} success demonstrations · ${live.skills.has(game.level)?'Neural skill verified '+live.skills.get(game.level).runs+'/'+live.skills.get(game.level).runs:live.consolidation?.level===game.level?'Consolidating successful actions':'Skill not yet verified'} · ${live.storageStatus||'Session memory'}`:'Waiting for model…';
     const recent=list.slice(-20),greedy=list.filter(a=>a.mode==='verify'||a.mode==='mastered').slice(-20);
     $('a-rate').textContent=recent.length?Math.round(100*recent.filter(a=>a.cleared).length/recent.length)+'%':'–';
     $('a-greedy').textContent=greedy.length?Math.round(100*greedy.filter(a=>a.cleared).length/greedy.length)+'%':'–';
@@ -433,7 +435,7 @@
     }
     if (o.done) {
       const cleared=o.result==='cleared',ratio=cleared?1:Math.min(.999,agentEnv.distance/Math.max(1,game.pole.x-agentEnv.startX));
-      if(live){live.finishEpisode(ratio,cleared);if(cleared&&live.episodeMode!=='mastered')live.persist?.();if(!live.guard.pending&&(live.completed%3===0||!live.guard.best))live.guard.start(live.net,live.steps,live.visits);}
+      if(live){const revision=live.memoryRevision;live.finishEpisode(ratio,cleared);if(live.memoryRevision!==revision)live.persist?.();if(!live.guard.pending&&(live.completed%3===0||!live.guard.best))live.guard.start(live.net,live.steps,live.visits);}
       const progress=multiCourse()?100*ratio:Math.round(agentEnv.distance);
       attempts[kind].push({d:cleared?COURSE:progress,level:game.level,cleared:o.result==='cleared',moves:live?live.steps:0,mode:live?live.episodeMode:'verify'});
       newAttempt(); refreshAgent();
