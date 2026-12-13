@@ -25,6 +25,22 @@
     total(){let sum=0;for(let j=this.n;j>0;j-=j&-j)sum+=this.tree[j];return sum;}
     pick(u){let i=0,sum=0,bit=1;while(bit*2<=this.n)bit*=2;for(;bit;bit>>=1){const j=i+bit;if(j<=this.n&&sum+this.tree[j]<=u){sum+=this.tree[j];i=j;}}return Math.min(this.n-1,i);}
   }
+  // Lexicographic comparison: completion, then furthest progress (if not clear),
+  // then shortest time to clear, then coins, then score. No trade across courses.
+  function compareOutcome(a,b){
+    if(a.cleared!==b.cleared)return a.cleared?1:-1;
+    if(!a.cleared)return Math.abs(a.progress-b.progress)<1e-7?0:a.progress>b.progress?1:-1;
+    for(const [x,y] of [[b.decisions,a.decisions],[a.coins,b.coins],[a.gameScore,b.gameScore]]){
+      if(Number.isFinite(x)&&Number.isFinite(y)&&Math.abs(x-y)>1e-7)return x>y?1:-1;
+    }
+    return 0;
+  }
+  function compareCourses(candidate,incumbent){
+    if(!incumbent)return 1;
+    if(candidate.length!==incumbent.length)return -1;
+    const comparisons=candidate.map((s,j)=>s.level===incumbent[j].level?compareOutcome(s,incumbent[j]):-1);
+    return comparisons.some(x=>x<0)?-1:comparisons.some(x=>x>0)?1:0;
+  }
   class Learner extends N.DQNAgent{
     constructor(inputs,actions,options={}){
       const cfg=settings(options);super(inputs,actions,{...options,...cfg});this.config=cfg;this.configHistory=[{step:0,config:{...cfg}}];this.importedTuningHistory=[];
@@ -41,7 +57,7 @@
       const n=this.levelAttempts.get(level)||0,skill=this.skills.get(level);
       // A stable policy for an entire attempt. Verification is genuinely greedy.
       // Once a skill is certified, exploit it on four of every five episodes.
-      const useSkill=skill&&this.config.masteredFraction>0&&((n*37)%100)<100*this.config.masteredFraction;
+      const useSkill=!this.protectedMode&&skill&&this.config.masteredFraction>0&&((n*37)%100)<100*this.config.masteredFraction;
       this.episodeMode=useSkill?'mastered':n%this.config.verifyEvery===0?'verify':'practice';
       this.acting=clone(this.episodeMode==='mastered'?skill.net:this.net);
       this.episodeEpsilon=this.episodeMode==='practice'?(this.successes.has(level)?Math.min(this.config.successEps,this.exploration):this.exploration):0;
@@ -155,7 +171,7 @@
       if(batch.length)net.train(batch,lr);
     }
     startConsolidation(level,candidate=null,verifyFirst=false){
-      if(this.config.imitationWeight===0||this.consolidation||!this.Env||!this.successes.has(level)||this.skills.has(level))return false;
+      if(this.protectedMode||this.config.imitationWeight===0||this.consolidation||!this.Env||!this.successes.has(level)||this.skills.has(level))return false;
       const n=this.levelAttempts.get(level)||0,last=this.lastConsolidation.get(level);
       if(last!==undefined&&n-last<5)return false;
       this.lastConsolidation.set(level,n);
@@ -209,7 +225,7 @@
   // Only accept a checkpoint if no measured course regresses.
   class Guard{
     constructor(Env,actions,levels){
-      this.Env=Env;this.actions=actions;this.levels=[...levels];this.best=null;this.pending=null;this.rejected=0;this.runs=0;
+      this.Env=Env;this.actions=actions;this.levels=[...levels];this.best=null;this.pending=null;this.rejected=0;this.runs=0;this.promotions=0;this.totalRejected=0;this.strict=false;
     }
     start(net,steps,visits){
       if(this.pending)return false;
@@ -222,12 +238,12 @@
         const e=p.env,o=e.step(this.actions[argmax(p.net.forward(e.features()))]);p.decisions++;
         if(!o.done&&p.decisions<4000)continue;
         const clear=o.result==='cleared',progress=clear?1:Math.min(.999,e.distance/Math.max(1,e.game.pole.x-e.startX));
-        p.scores.push({level:this.levels[p.index],progress,cleared:clear,...(e.jumpStats?{jumps:e.jumpStats.total,avoidableJumps:e.jumpStats.avoidable,gameScore:e.game.score,seconds:e.steps/15,timeBonus:clear?50*e.game.time:0}:{})});p.env=null;p.index++;
+        p.scores.push({level:this.levels[p.index],progress,cleared:clear,decisions:p.decisions,coins:e.game.coins||0,...(e.jumpStats?{jumps:e.jumpStats.total,avoidableJumps:e.jumpStats.avoidable,gameScore:e.game.score,seconds:e.steps/15,timeBonus:clear?50*e.game.time:0}:{})});p.env=null;p.index++;
         if(p.index<this.levels.length)continue;
         const utility=s=>s.gameScore+s.timeBonus-200*(this.jumpPenalty||0)*s.avoidableJumps;
-        const accepted=!this.best||p.scores.every((s,j)=>{const old=this.best.scores[j];return s.progress+1e-9>=old.progress&&(!s.cleared||!old.cleared||!(this.jumpPenalty>0)||s.gameScore===undefined||old.gameScore===undefined||utility(s)+1e-6>=utility(old));});
-        if(accepted){this.best={net:p.net,scores:p.scores,steps:p.steps,visits:p.visits};this.rejected=0;}
-        else this.rejected++;
+        const accepted=this.strict?compareCourses(p.scores,this.best?.scores)>0:!this.best||p.scores.every((s,j)=>{const old=this.best.scores[j];return s.progress+1e-9>=old.progress&&(!s.cleared||!old.cleared||!(this.jumpPenalty>0)||s.gameScore===undefined||old.gameScore===undefined||utility(s)+1e-6>=utility(old));});
+        if(accepted){if(this.best)this.promotions++;this.best={net:p.net,scores:p.scores,steps:p.steps,visits:p.visits};this.rejected=0;}
+        else {this.rejected++;this.totalRejected++;}
         this.runs++;this.pending=null;return {accepted,scores:p.scores,best:this.best,rejected:this.rejected};
       }
       return null;
@@ -298,6 +314,6 @@
     agent.configHistory.push({step:agent.steps,config:{...agent.config},event:'import'});
     return agent;
   }
-  const api={Learner,Guard,clone,memoryStore,settings,PRESETS,BOUNDS,Priorities,readTuning,readHistory,readImportedHistories,readNetwork,readExperiment,restoreExperiment};
+  const api={Learner,Guard,clone,compareOutcome,compareCourses,memoryStore,settings,PRESETS,BOUNDS,Priorities,readTuning,readHistory,readImportedHistories,readNetwork,readExperiment,restoreExperiment};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.CoinLearning=api;
 })(this);
