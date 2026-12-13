@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <title>Super Coin Picker · Retro RL Gym</title>
-  <meta name="description" content="A handheld-style platformer: run, jump, squash enemies, smash bricks, pick up coins and reach the goal.">
+  <meta name="description" content="A 16-bit style platformer: run, jump, squash enemies, smash bricks, pick up coins and reach the goal.">
   <link rel="icon" href="../../assets/mark.svg?v=2" type="image/svg+xml">
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
@@ -12,17 +12,18 @@
   <link rel="stylesheet" href="../../assets/portfolio.css?v=4">
   <link rel="stylesheet" href="../gym.css?v=4">
   <style>
-    .board.screen { aspect-ratio:4/3; background:#cfe0a4; border:none; border-radius:10px; box-shadow:0 0 0 10px #1c3020, 0 0 0 11px var(--line); margin:11px }
+    .board.screen { aspect-ratio:4/3; background:#9fd8ff; border:none; border-radius:10px; box-shadow:0 0 0 10px #1a1c2c, 0 0 0 11px var(--line); margin:11px }
     .board.screen canvas { image-rendering:pixelated; border-radius:4px }
-    .screen .overlay { background:rgba(207,224,164,.88); color:#1c3020; border-radius:4px }
-    .screen .overlay h2 { color:#1c3020; font-family:var(--mono); letter-spacing:.06em; text-transform:uppercase; font-size:clamp(1.3rem,3.6vw,2.1rem) }
-    .screen .overlay p { color:#1c3020 }
-    .screen .overlay .btn { background:#1c3020; color:#e0ecc0 }
-    .screen .overlay small { color:#56783c }
+    .screen .overlay { background:rgba(26,28,44,.72); color:#fff; border-radius:4px }
+    .screen .overlay h2 { color:#ffcf3f; text-shadow:2px 2px 0 #a32638; font-family:var(--mono); letter-spacing:.06em; text-transform:uppercase; font-size:clamp(1.3rem,3.6vw,2.1rem) }
+    .screen .overlay p { color:#fff }
+    .screen .overlay .btn { background:#e83b3b; color:#fff }
+    .screen .overlay small { color:#9fd8ff }
     .pads { display:none; justify-content:space-between; align-items:center; margin:1.4rem 11px 0; user-select:none; -webkit-user-select:none; touch-action:none }
     .pads .grp { display:flex; gap:10px }
     .pads button { width:64px; height:64px; border-radius:50%; border:1px solid var(--line); font:700 1.4rem/1 DM,sans-serif; color:var(--teal); background:var(--paper); touch-action:none }
-    .pads button.ab { background:#1c3020; color:#e0ecc0; border-color:#1c3020; font-size:1rem; letter-spacing:.04em }
+    .pads button.ab { background:#e83b3b; color:#fff; border-color:#a32638; font-size:1rem; letter-spacing:.04em }
+    .pads button.ab[data-key=run] { background:#3b6fd6; border-color:#27418f }
     .pads button.on { transform:scale(.94); filter:brightness(1.25) }
     .pads .dir button { border-radius:14px; width:60px }
     @media (hover:none) { .pads { display:flex } }
@@ -45,7 +46,7 @@
     <section class="head">
       <p class="eyebrow">Retro RL Gym <span>/</span> Platformer</p>
       <h1>Super Coin <em>Picker</em></h1>
-      <p>Run and jump through a course of bricks, coin boxes, pillars and pits with Pia. Pick up coins, squash the blobs, kick the beetles' shells, and reach the lantern pole before time runs out.</p>
+      <p>Run and jump through a course of bricks, coin boxes, pillars and pits with Pia, the sky-courier. Pick up coins, squash the horned slimes, kick the armoured beetles' shells, and reach the lantern pole before time runs out.</p>
     </section>
 
     <main class="stage" data-mode="play">
@@ -85,14 +86,14 @@
         </div>
         <div class="note">
           <p><b>Scoring.</b> Coins 200, squashing an enemy 100, kicking a shell 400, a shell hitting an enemy 400, breaking a brick 50. At the goal: up to 5,000 for touching the pole high, plus 50 for every second left. Every 100 coins is an extra life.</p>
-          <p><b>Moves.</b> You speed up gradually and skid when you turn. Hold jump to go higher, and running jumps go further. Bump bricks from below to break them and coin boxes to empty them. Land on blobs to squash them; land on a beetle and it hides in its shell, which you can kick into other enemies.</p>
+          <p><b>Moves.</b> You speed up gradually and skid when you turn. Hold jump to go higher, and running jumps go further. Bump bricks from below to break them and coin boxes to empty them. Land on slimes to squash them; land on a beetle and it hides in its shell, which you can kick into other enemies.</p>
           <p>An agent that learns to play it is coming next.</p>
         </div>
       </div>
     </main>
   </div>
   <script src="game.js?v=1"></script>
-  <script src="sprites.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="sprites.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
