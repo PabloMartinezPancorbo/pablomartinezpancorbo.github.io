@@ -59,10 +59,11 @@
   // ---- Drawing ----------------------------------------------------------------------------
   function draw() {
     if (!maze) return;
-    if (!display.fit()) fit(canvas);
-    const paint = display.palette(colors);
+    const retro = display.fit(maze.w * 12);
+    if (!retro) fit(canvas);
     const W = canvas.width, cell = W / maze.w;
     ctx.clearRect(0, 0, W, W);
+    if (retro) GymArt.mazeFloor(ctx, maze);
     const {w, h, tiles, exit, start} = maze;
     const showBrain = mode === 'agent' && brain === 'table' && $('show-brain').checked;
 
@@ -71,7 +72,7 @@
       let lo = Infinity, hi = -Infinity;
       for (const [, r] of agent.q) { const v = Math.max(...r); if (v < lo) lo = v; if (v > hi) hi = v; }
       if (hi > lo) {
-        ctx.fillStyle = paint.teal;
+        ctx.fillStyle = retro ? '#126b5b' : colors.teal;
         for (const [key, r] of agent.q) {
           const c = +key, v = (Math.max(...r) - lo) / (hi - lo);
           ctx.globalAlpha = 0.06 + v * 0.42;
@@ -82,12 +83,12 @@
     }
     // trail of the current attempt
     const trail = mode === 'agent' ? env.trail : play.trail;
-    ctx.fillStyle = paint.accent; ctx.globalAlpha = 0.16;
+    ctx.fillStyle = retro ? '#e9813d' : colors.accent; ctx.globalAlpha = 0.16;
     for (const c of new Set(trail)) ctx.fillRect((c % w) * cell, ((c / w) | 0) * cell, cell, cell);
     ctx.globalAlpha = 1;
 
     if (showBrain) {
-      ctx.strokeStyle = paint.ink; ctx.globalAlpha = 0.55; ctx.lineWidth = Math.max(cell * .07, 1); ctx.lineCap = 'round';
+      ctx.strokeStyle = retro ? '#283950' : colors.ink; ctx.globalAlpha = 0.55; ctx.lineWidth = Math.max(cell * .07, 1); ctx.lineCap = 'round';
       for (const [key] of agent.q) {
         const a = agent.best(key);
         if (a < 0) continue;
@@ -103,17 +104,22 @@
       ctx.globalAlpha = 1;
     }
 
+    if (retro) {
+      GymArt.mazeWalls(ctx, maze);
+      GymArt.mazeActors(ctx, maze, mode === 'agent' ? env.pos : play.pos);
+      return;
+    }
     // walls
-    ctx.fillStyle = paint.ink;
+    ctx.fillStyle = colors.ink;
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (tiles[y * w + x]) ctx.fillRect(x * cell, y * cell, cell + .5, cell + .5);
 
     // start, exit and the runner
-    ctx.strokeStyle = paint.teal; ctx.lineWidth = Math.max(cell * .12, 1.5);
+    ctx.strokeStyle = colors.teal; ctx.lineWidth = Math.max(cell * .12, 1.5);
     ctx.strokeRect((start.x + .2) * cell, (start.y + .2) * cell, cell * .6, cell * .6);
-    ctx.fillStyle = paint.teal;
+    ctx.fillStyle = colors.teal;
     ctx.fillRect((exit.x + .12) * cell, (exit.y + .12) * cell, cell * .76, cell * .76);
     const pos = mode === 'agent' ? env.pos : play.pos;
-    ctx.fillStyle = paint.accent;
+    ctx.fillStyle = colors.accent;
     ctx.fillRect((pos.x + .18) * cell, (pos.y + .18) * cell, cell * .64, cell * .64);
   }
 
