@@ -6,7 +6,7 @@
   const VW = 320, VH = 240, T = 16;                         // virtual screen: 20 × 15 tiles
   const buffer = document.createElement('canvas'); buffer.width = VW; buffer.height = VH;
   const bx = buffer.getContext('2d'); bx.imageSmoothingEnabled = false;
-  const SP = CoinSprites.buildAll(), PAL = CoinSprites.PALETTE;
+  const SP = CoinSprites.buildAll(), COL = CoinSprites.COLORS;
   const store = {
     get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
@@ -56,32 +56,39 @@
 
   // ---- Drawing ----------------------------------------------------------------------------------
   const TILE_SPRITE = {'#': 'ground', B: 'brick', S: 'stone', '?': 'coinbox', U: 'used', T: 'pillarTop', I: 'pillar'};
+  // a sky gradient, far mountains, two layers of hills and clouds, each scrolling at its own pace
+  const sky = bx.createLinearGradient(0, 0, 0, VH);
+  sky.addColorStop(0, '#4aa3f0'); sky.addColorStop(.62, '#9fd8ff'); sky.addColorStop(1, '#d8f1ff');
+  function band(offset, period, base, color, shape) {
+    bx.fillStyle = color; bx.beginPath(); bx.moveTo(0, VH);
+    for (let x = 0; x <= VW; x += 2) bx.lineTo(x, base - shape(((x + offset) % period + period) % period / period));
+    bx.lineTo(VW, VH); bx.closePath(); bx.fill();
+  }
   function drawScenery(cam) {
-    bx.fillStyle = CoinSprites.BG; bx.fillRect(0, 0, VW, VH);
-    // far hills and clouds scroll slower than the course
-    const hill = (x0, w, h) => {
-      bx.fillStyle = PAL[2];
-      bx.beginPath(); bx.moveTo(x0, 208);
-      for (let i = 0; i <= w; i += 4) bx.lineTo(x0 + i, 208 - Math.sin((i / w) * Math.PI) * h);
-      bx.lineTo(x0 + w, 208); bx.fill();
+    bx.fillStyle = sky; bx.fillRect(0, 0, VW, VH);
+    const px = cam * T;
+    // pixel-stepped mountains
+    band(px * .1, 420, 168, '#8fb3e8', t => Math.round(Math.max(0, 1 - Math.abs(t * 2 - 1) * 1.6) * 70 / 4) * 4 + (t > .55 && t < .8 ? Math.round((1 - Math.abs((t - .675) * 8)) * 24 / 4) * 4 : 0));
+    band(px * .1 + 30, 420, 168, '#b9d0f2', t => t > .3 && t < .42 ? 46 - Math.abs(t - .36) * 300 : 0);
+    // hills
+    band(px * .3, 300, 196, '#6cc86a', t => Math.round(Math.sin(t * Math.PI) * 38 / 2) * 2);
+    band(px * .5 + 120, 240, 212, '#3fa84a', t => Math.round(Math.max(0, Math.sin(t * Math.PI * 2)) * 26 / 2) * 2);
+    // clouds
+    const cloud = (cx, cy, s) => {
+      bx.fillStyle = '#ffffff';
+      for (const [dx, dy, r] of [[0, 0, 9], [11, -5, 12], [24, 0, 9], [12, 3, 10]]) { bx.beginPath(); bx.arc(Math.round(cx + dx * s), Math.round(cy + dy * s), r * s, 0, 7); bx.fill(); }
+      bx.fillStyle = '#d6ecfb'; bx.fillRect(Math.round(cx - 6 * s), Math.round(cy + 6 * s), Math.round(36 * s), 2);
     };
-    const p1 = -(cam * T * .35) % 480;
-    for (let k = -1; k < 3; k++) { hill(p1 + k * 480 + 20, 150, 46); hill(p1 + k * 480 + 230, 110, 30); }
-    const p2 = -(cam * T * .15) % 360;
-    bx.fillStyle = PAL[1];
-    for (let k = -1; k < 3; k++) {
-      const cx = p2 + k * 360 + 60;
-      for (const [dx, dy, r] of [[0, 40, 10], [12, 34, 13], [26, 40, 10], [200, 66, 8], [210, 60, 11], [222, 66, 8]]) {
-        bx.beginPath(); bx.arc(Math.round(cx + dx), dy, r, 0, 7); bx.fill();
-      }
-    }
+    const c = -(px * .2) % 400;
+    for (let k = -1; k < 3; k++) { cloud(c + k * 400 + 40, 42, 1); cloud(c + k * 400 + 240, 70, .75); cloud(c + k * 400 + 330, 30, .6); }
   }
   function draw() {
     const cam = game.camera, ox = Math.round(cam * T);
     drawScenery(cam);
     const x0 = Math.floor(cam), x1 = Math.min(game.w - 1, x0 + 21);
     for (let y = 0; y < game.h; y++) for (let x = x0; x <= x1; x++) {
-      const t = game.tiles[y][x], name = TILE_SPRITE[t];
+      const t = game.tiles[y][x];
+      const name = t === '#' && game.tile(x, y - 1) !== '#' ? 'groundTop' : TILE_SPRITE[t];
       if (!name) continue;
       let dy = 0;
       const bump = game.bumps.find(b => b.x === x && b.y === y);
@@ -103,7 +110,7 @@
     for (const c of game.coinItems) if (!c.taken && c.x >= x0 - 1 && c.x <= x1) bx.drawImage(SP[coinFrame], c.x * T - ox, c.y * T);
     for (const q of game.popups) {
       if (q.coin) bx.drawImage(SP[coinFrame], Math.round(q.x * T - 8 - ox), Math.round((q.y - q.t * 3) * T));
-      else { bx.fillStyle = PAL[4]; bx.font = '8px monospace'; bx.textAlign = 'center'; bx.fillText(q.text, Math.round(q.x * T - ox), Math.round((q.y - q.t * 1.5) * T)); bx.textAlign = 'left'; }
+      else { bx.fillStyle = '#ffffff'; bx.font = 'bold 8px monospace'; bx.textAlign = 'center'; bx.fillText(q.text, Math.round(q.x * T - ox), Math.round((q.y - q.t * 1.5) * T)); bx.textAlign = 'left'; }
     }
     // enemies
     for (const e of game.enemies) {
@@ -118,7 +125,6 @@
       else bx.drawImage(SP[name], ex, ey);
     }
     // brick debris
-    bx.fillStyle = PAL[4];
     for (const q of game.particles) bx.drawImage(SP.debris, Math.round(q.x * T - ox), Math.round(q.y * T));
     // Pia
     const p = game.player;
@@ -127,7 +133,7 @@
       if (p.dead) name = 'piaJump';
       else if (!p.onGround && !p.won) name = 'piaJump';
       else if (p.skidding) name = 'piaSkid';
-      else if (Math.abs(p.vx) > .2 || (p.won && p.winTime > .1)) name = Math.floor(p.walkPhase * 2) % 2 ? 'piaWalk' : 'pia';
+      else if (Math.abs(p.vx) > .2 || (p.won && p.winTime > .1)) name = ['piaRun1', 'piaRun2', 'piaRun3', 'piaRun2'][Math.floor(p.walkPhase * 2.5) % 4];
       if (p.facing < 0) name += 'L';
       bx.drawImage(SP[name], Math.round(p.x * T - ox - 2.2), Math.round((p.y + Platformer.H) * T - 16));
     }
@@ -138,11 +144,16 @@
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(buffer, 0, 0, w, h);
     const fs = Math.max(10, Math.round(h / 24));
-    ctx.font = `${fs}px Code, monospace`; ctx.fillStyle = PAL[4]; ctx.textBaseline = 'top';
+    ctx.font = `700 ${fs}px Code, monospace`; ctx.textBaseline = 'top';
     const pad = Math.round(h / 40), cols = [
       `SCORE ${String(game.score).padStart(6, '0')}`, `◎×${String(game.coins).padStart(2, '0')}`,
       `TIME ${String(Math.ceil(game.time)).padStart(3, '0')}`, `♥${game.lives}`];
-    cols.forEach((t, i) => { ctx.textAlign = i === 0 ? 'left' : i === cols.length - 1 ? 'right' : 'center'; ctx.fillText(t, i === 0 ? pad : i === cols.length - 1 ? w - pad : (w * (i / (cols.length - 1))) * .78 + w * .11, pad); });
+    cols.forEach((t, i) => {
+      ctx.textAlign = i === 0 ? 'left' : i === cols.length - 1 ? 'right' : 'center';
+      const x = i === 0 ? pad : i === cols.length - 1 ? w - pad : (w * (i / (cols.length - 1))) * .78 + w * .11;
+      ctx.fillStyle = 'rgba(26,28,44,.55)'; ctx.fillText(t, x + Math.max(1, fs / 12), pad + Math.max(1, fs / 12));
+      ctx.fillStyle = '#ffffff'; ctx.fillText(t, x, pad);
+    });
     ctx.textAlign = 'left';
     $('s-score').textContent = game.score.toLocaleString('en-GB');
     $('s-coins').textContent = game.coins;
