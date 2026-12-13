@@ -1,0 +1,33 @@
+name: Portfolio rendering smoke test
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: ['index.html', 'assets/**', 'scripts/**', '.github/workflows/portfolio-smoke.yml']
+  deployment_status:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rendering:
+    if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 scripts/sync-portfolio-css.py --check
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Browser smoke test
+        run: |
+          python3 -m http.server 8765 >/tmp/portfolio-server.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node scripts/portfolio-smoke.mjs
+      - name: Live Pages smoke test
+        if: github.event_name == 'deployment_status'
+        env:
+          PORTFOLIO_URL: https://pablomartinezpancorbo.github.io/
+        run: node scripts/portfolio-smoke.mjs

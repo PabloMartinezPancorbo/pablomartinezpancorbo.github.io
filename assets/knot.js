@@ -11,7 +11,7 @@
   // can never leave the canvas free to grow with its own pixel size.
   Object.assign(canvas.style, {position: 'absolute', inset: '0', width: '100%', height: '100%', display: 'block'});
   const gl = canvas.getContext('webgl2', {antialias: true, alpha: true, premultipliedAlpha: true});
-  if (!gl) return;
+  if (!gl) { figure.dataset.knotStatus = 'webgl-unavailable'; return; }
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -101,6 +101,7 @@
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
   } catch (error) {
+    figure.dataset.knotStatus = 'shader-error';
     console.warn('Knot figure falls back to the image:', error);
     return;
   }
@@ -215,7 +216,9 @@
   }
   function draw() {
     resize();
-    gl.uniformMatrix3fv(U.rot, true, rot);
+    if (gl.isContextLost() || !canvas.width || !canvas.height) return;
+    // Upload column-major data explicitly; avoid transpose driver differences.
+    gl.uniformMatrix3fv(U.rot, false, [rot[0], rot[3], rot[6], rot[1], rot[4], rot[7], rot[2], rot[5], rot[8]]);
     gl.uniform1f(U.scale, 1 / 3.75);
     gl.uniform1f(U.aspect, canvas.width / canvas.height || 1);
     gl.uniform1f(U.band, band);
@@ -223,6 +226,9 @@
     gl.drawElements(gl.TRIANGLES, index.length, gl.UNSIGNED_INT, 0);
     dirty = false;
     if (!ready) {
+      if (gl.getError() !== gl.NO_ERROR) { figure.dataset.knotStatus = 'draw-error'; return; }
+      figure.dataset.knotStatus = 'live';
+      canvas.style.touchAction = 'none';
       ready = true;
       figure.classList.add('live');
       const img = figure.querySelector('img');
@@ -253,18 +259,22 @@
     if (!frame && visible && !document.hidden) frame = requestAnimationFrame(tick);
   }
 
-  new IntersectionObserver(entries => {
+  if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
     visible = entries[0].isIntersecting;
     if (visible) wake();
   }).observe(figure);
   document.addEventListener('visibilitychange', wake);
   new MutationObserver(() => { applyTheme(); draw(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
-  new ResizeObserver(() => { dirty = true; if (ready) draw(); }).observe(figure);
-  still.addEventListener('change', wake);
+  if ('ResizeObserver' in window) new ResizeObserver(() => { dirty = true; if (ready) draw(); }).observe(figure);
+  else window.addEventListener('resize', () => { dirty = true; wake(); });
+  if (still.addEventListener) still.addEventListener('change', wake);
+  else if (still.addListener) still.addListener(wake);
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
     figure.classList.remove('live');
+    figure.dataset.knotStatus = 'context-lost';
     canvas.style.opacity = '0';
+    canvas.style.pointerEvents = 'none';
     const img = figure.querySelector('img');
     if (img) img.style.opacity = '';
   });
