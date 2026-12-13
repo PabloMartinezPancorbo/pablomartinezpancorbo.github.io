@@ -78,6 +78,7 @@
             <option value="0">1 · Sunny Meadow — Train</option>
             <option value="1">2 · Amber Canyon — Train</option>
             <option id="curriculum-option" value="-1" hidden>Training curriculum · Levels 1 + 2</option>
+            <option id="continual-option" value="-2" hidden>Continual learning · All 5 levels</option>
             <option value="2">3 · Frostpeak Pass — Test</option>
             <option value="3">4 · Moonlit Ruins — Test</option>
             <option value="4">5 · Ember Citadel — Test</option>
@@ -144,6 +145,8 @@
           <div id="frozen-source-wrap"><label for="frozen-source">Frozen checkpoint</label> <select id="frozen-source"><option value="offline">Original · Level 1 offline</option><option value="curriculum" disabled>My Levels 1 + 2 checkpoint</option></select></div>
           <div class="controls"><button class="chip" id="freeze-curriculum" type="button" hidden disabled>Freeze model &amp; test Level 3</button></div>
           <p class="note" id="curriculum-note"></p>
+          <p class="note" id="policy-status" aria-live="polite" hidden></p>
+          <div class="controls"><button class="chip" id="restore-best" type="button" hidden disabled>Restore best validated policy</button></div>
         </div>
         <div class="stats agent-only">
           <div><span>Attempts</span><b id="a-tries">0</b></div>
@@ -162,7 +165,7 @@
         <p class="note agent-only" id="agent-sound-note">Optional: hear the game while agents play or learn.</p>
         <p class="label agent-only" id="attempt-chart-title">Tiles covered in each attempt</p>
         <canvas class="chart agent-only" id="chart" aria-label="Distance reached in each attempt"></canvas>
-        <div class="legend agent-only"><span class="avg"><i></i>Each attempt</span><span class="goal"><i></i>The goal pole</span></div>
+        <div class="legend agent-only"><span class="avg"><i></i>Each attempt</span><span class="goal"><i></i>Best distance so far</span><span class="goal"><i></i>The goal pole</span></div>
         <div class="agent-only" id="live-compare" hidden>
           <p class="label" id="live-comparison-title" style="margin-top:1.4em">Learning live · scratch vs pre-trained</p><p class="note">Average progress per attempt, by additional moves practised in the selected environment. Fine-tuning uses a lower learning rate and starts with 10% exploration; scratch starts with 100% exploration. This compares practical learning strategies, not initialisation alone.</p>
           <canvas class="chart" id="live-chart" aria-label="The two live agents compared: tiles covered per attempt against moves practised"></canvas>
@@ -170,7 +173,7 @@
         </div>
         <div class="note agent-only">
           <p id="agent-note"></p>
-          <p>Levels 1–2 form the training curriculum; Levels 3–5 are held-out test courses. The bundled original checkpoints were trained on Level 1 only. Train on both courses using the curriculum, then freeze your weights to test on Levels 3–5 without learning. Changing worlds resets local learners and attempt charts; frozen snapshots remain available for this browser session. Live learning on test courses is adaptation, not independent evaluation.</p>
+          <p>Levels 1–2 form the training curriculum; Levels 3–5 are held-out test courses. The bundled original checkpoints were trained on Level 1 only. Train on both courses using the curriculum, then freeze your weights to test on Levels 3–5 without learning. Learning progress and replay persist when changing worlds within the same training/adaptation group. Continual learning across all five worlds uses a separate adaptation model; held-out test data never updates the clean curriculum learner. Frozen snapshots remain available for this browser session. Exploratory attempts can be worse; the best validated policy is retained separately.</p>
           <p>Both trained agents get the same rewards and the same 800,000 moves of practice; only what they see differs. Every 4 frames they pick one of 7 button combinations. Rewards: +1 for each new tile covered, +1 per coin, +0.5 per enemy squashed, +30 for the goal, −10 for losing the life.</p>
         </div>
 
@@ -201,6 +204,7 @@
   <script src="../viz.js?v=4"></script>
   <script src="game.js?v=5"></script>
   <script src="sprites.js?v=3"></script>
-  <script src="app.js?v=10"></script>
+  <script src="learning.js?v=1"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
