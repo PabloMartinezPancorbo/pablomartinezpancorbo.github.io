@@ -476,7 +476,7 @@
       for (let f = 0; f < 4; f++) {
         // Only judge a potential takeoff, then count the actual jump event.
         // Holding jump while airborne is not a new jump.
-        const p=g.player,clear=(input.jump||p.buffer>0)&&!p.dead&&!p.won&&clearJumpCorridor(g,input);
+        const p=g.player,clear=((input.jump&&!p.jumpHeld)||p.buffer>DT)&&(p.onGround||p.coyote>DT)&&!p.dead&&!p.won&&clearJumpCorridor(g,input);
         g.step(input);
         for (const e of g.events) {
           if (e === 'stomp') stomped++;
