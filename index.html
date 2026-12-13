@@ -482,8 +482,6 @@ footer .email { font-size:clamp(1rem,1.5vw,1.5rem); margin-bottom:.9em; color:#9
 .latency-figure .case-stat > span { margin-top:.25rem; }
 .latency-figure figcaption { margin-top:.7rem; padding-top:.55rem; font-size:.76em; }
   </style>
-  <script defer src="assets/portfolio.js?v=6"></script>
-  <script defer src="assets/knot.js?v=2"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1115,5 +1113,550 @@ footer .email { font-size:clamp(1rem,1.5vw,1.5rem); margin-bottom:.9em; color:#9
       </div>
     </div>
   </footer>
+  <!-- Generated from the canonical assets; run scripts/sync-portfolio-css.py. -->
+  <script id="portfolio-runtime">
+'use strict';
+
+const page = document.documentElement;
+const toggle = document.querySelector('#theme');
+function themeLabel() {
+  const label = page.dataset.theme === 'dark' ? 'Use light theme' : 'Use dark theme';
+  toggle.title = label;
+  toggle.setAttribute('aria-label', label);
+}
+themeLabel();
+toggle.addEventListener('click', () => {
+  page.dataset.theme = page.dataset.theme === 'dark' ? 'light' : 'dark';
+  themeLabel();
+  try { localStorage.setItem('portfolio-theme', page.dataset.theme); } catch {}
+});
+
+const menu = document.querySelector('#menu');
+const nav = document.querySelector('#nav');
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('shown', open);
+  measure();                       // the bar changes height, so links must land below its new size
+}
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('shown')));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target) && (!nav.contains(event.target) || event.target.closest('a'))) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('shown')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+// The name bar is pinned: share its height so links and sticky side columns land below it
+const mast = document.querySelector('.mast');
+const measure = () => page.style.setProperty('--mast', mast.offsetHeight + 'px');
+measure();
+if ('ResizeObserver' in window) new ResizeObserver(measure).observe(mast);
+const stuck = () => mast.classList.toggle('stuck', scrollY > 0);
+addEventListener('scroll', stuck, {passive: true});
+stuck();
+document.querySelector('.mast').addEventListener('focusout', event => {
+  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
+});
+
+// Keep case studies linkable, including repeated clicks on a collapsed deep link.
+function reveal(hash) {
+  const target = document.getElementById(hash.slice(1));
+  if (target instanceof HTMLDetailsElement) {
+    target.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
+  }
+}
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', () => reveal(link.hash));
+});
+window.addEventListener('hashchange', () => reveal(location.hash));
+if (location.hash) reveal(location.hash);
+
+const projects = Array.from(document.querySelectorAll('[data-category]'));
+const filters = document.querySelectorAll('[data-show]');
+const expand = document.getElementById('more-projects');
+const count = document.getElementById('result-count');
+function showProjects(category, all) {
+  filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.show === category)));
+  const matching = projects.filter(project => category === 'all' || project.dataset.category.split(' ').includes(category));
+  const visible = all ? matching : matching.slice(0, 4);
+  projects.forEach(project => { project.hidden = !visible.includes(project); });
+  count.textContent = visible.length + ' of ' + matching.length + ' projects shown';
+  expand.hidden = category !== 'all';
+  expand.setAttribute('aria-expanded', String(all));
+  expand.textContent = all ? 'Show fewer projects' : 'Show all ' + projects.length + ' projects';
+}
+filters.forEach(filter => filter.addEventListener('click', () => {
+  showProjects(filter.dataset.show, true);
+}));
+expand.addEventListener('click', () => {
+  const opening = expand.getAttribute('aria-expanded') !== 'true';
+  showProjects('all', opening);
+  if (opening) projects[4].focus({preventScroll: true});
+  else document.querySelector('.filters').scrollIntoView({block: 'start'});
+});
+showProjects('all', false);
+
+const phase = document.getElementById('phase');
+function plotWaves() {
+  const shift = Number(phase.value) * Math.PI / 180;
+  const paths = [[], [], []];
+  for (let x = 0; x <= 400; x += 2) {
+    const a = 35 * Math.sin(x * Math.PI / 100);
+    const b = 35 * Math.sin(x * Math.PI / 100 + shift);
+    [a, b, a + b].forEach((value, i) => paths[i].push((x ? 'L' : 'M') + x + ' ' + (82 - value).toFixed(2)));
+  }
+  ['one', 'two', 'sum'].forEach((id, i) => document.getElementById(id).setAttribute('d', paths[i].join('')));
+  document.getElementById('angle').value = phase.value + '°';
+  phase.setAttribute('aria-valuetext', phase.value + ' degrees');
+}
+phase.addEventListener('input', plotWaves);
+plotWaves();
+
+document.querySelectorAll('.papers article').forEach(paper => {
+  const link = paper.querySelector('a');
+  const authors = paper.querySelector('p:last-of-type').textContent.split(' · ')[0];
+  const reference = authors + ' “' + link.textContent + '.” ' + paper.querySelector('.eyebrow').textContent + '. ' + link.href;
+  const copy = document.createElement('button');
+  copy.className = 'copy';
+  copy.textContent = 'Copy citation';
+  copy.setAttribute('aria-live', 'polite');
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(reference);
+      copy.textContent = 'Copied';
+      setTimeout(() => { copy.textContent = 'Copy citation'; }, 2000);
+    } catch {
+      const field = document.createElement('textarea');
+      field.readOnly = true;
+      field.setAttribute('aria-label', 'Citation to copy');
+      field.value = reference;
+      copy.replaceWith(field);
+      field.focus();
+      field.select();
+    }
+  });
+  paper.append(copy);
+});
+
+// Animate the headline results once they scroll into view. Starting values stay put; each result
+// number moves from its starting value to the result (2 to 10 people, 1 to 6 times faster, 5 min down
+// to 20 s) in step with its green bar. Without JavaScript, or with reduced motion, the final values simply show.
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// The bars' CSS easing, cubic-bezier(.2,.7,.2,1), so numbers and bars move together
+function ease(x) {
+  const bz = (t, a, b) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
+  let lo = 0, hi = 1, t = x;
+  for (let i = 0; i < 24; i++) { t = (lo + hi) / 2; if (bz(t, .2, .2) < x) lo = t; else hi = t; }
+  return bz(t, .7, 1);
+}
+// A duration in seconds: whole minutes while a minute or more, then seconds
+const show = (el, v) => {
+  if (el.dataset.format !== 'duration') return String(Math.round(v));
+  return v >= 60 ? Math.ceil(v / 60 - 1e-9) + ' min' : Math.round(v) + ' s';
+};
+const reset = el => { el.textContent = show(el, Number(el.dataset.from)); };
+function countTo(el, delay, duration) {
+  const from = Number(el.dataset.from), to = Number(el.dataset.count), start = performance.now() + delay;
+  const step = now => {
+    const t = Math.max(0, Math.min((now - start) / duration, 1));
+    el.textContent = show(el, from + (to - from) * ease(t));
+    if (t < 1) requestAnimationFrame(step);
+  };
+  reset(el);
+  requestAnimationFrame(step);
+}
+function play(group) {
+  group.classList.remove('play');
+  group.classList.add('armed');
+  void group.offsetWidth;                            // let the bars sit at their starting values for a frame
+  requestAnimationFrame(() => {
+    group.classList.add('play');
+    group.classList.remove('armed');
+    group.querySelectorAll('[data-count]').forEach(el => countTo(el, 250, 1300));     // same delay and length as the green bars
+  });
+}
+if (!calm && 'IntersectionObserver' in window) {
+  const highlights = document.querySelector('.highlights');
+  if (highlights) {
+    highlights.classList.add('armed');
+    highlights.querySelectorAll('[data-count]').forEach(reset);
+    const watch = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) { watch.disconnect(); play(highlights); }
+    }, {threshold: 0.4});
+    watch.observe(highlights);
+  }
+  document.querySelectorAll('details').forEach(detail => {
+    const chart = detail.querySelector('.comparison, .readiness');
+    if (chart) detail.addEventListener('toggle', () => { if (detail.open) play(chart); });
+  });
+}
+
+// Release check: which measures matter depends on what the agent does. Gates block a release; targets are
+// tuned after launch. Measures run in the order the agent works, so the advice names the earliest failing gate.
+const check = document.querySelector('.readiness');
+if (check) {
+  const presets = JSON.parse(document.getElementById('rd-presets').textContent);
+  const grid = check.querySelector('.rd-grid');
+  const status = check.querySelector('.rd-status');
+  const verdict = check.querySelector('.rd-verdict');
+  const about = check.querySelector('.rd-about');
+  const tabs = check.querySelectorAll('.rd-tabs button');
+  let measures = [];
+  const unit = m => m.unit === 's' ? ' s' : '%';
+  const passes = (m, v) => m.lower ? v <= m.bar : v >= m.bar;
+  const place = (m, v) => (v - (m.min ?? 80)) / ((m.max ?? 100) - (m.min ?? 80)) * 100 + '%';
+  const list = names => names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0];
+  const named = ids => ids.map(i => measures[i].name.toLowerCase());
+  function judge() {
+    const cells = Array.from(grid.children);
+    const values = cells.map(cell => Number(cell.querySelector('input').value));
+    const ok = values.map((v, i) => passes(measures[i], v));
+    cells.forEach((cell, i) => {
+      const m = measures[i], v = values[i];
+      cell.style.setProperty('--p', place(m, v));
+      cell.classList.toggle('short', !ok[i]);
+      cell.querySelector('output').innerHTML = v.toFixed(1) + '<small>' + unit(m).trim() + '</small>';
+      cell.querySelector('.rd-need').textContent = (ok[i] ? '✓ ' : '✕ ') + (m.lower ? 'max ' : 'needs ') + m.bar + unit(m);
+      cell.querySelector('input').setAttribute('aria-valuetext',
+        v.toFixed(1) + unit(m) + (ok[i] ? ', meets' : ', misses') + ' the ' + (m.gate ? 'gate' : 'target') + ' of ' + m.bar + unit(m));
+    });
+    const gates = measures.flatMap((m, i) => m.gate && !ok[i] ? [i] : []);
+    const targets = measures.flatMap((m, i) => !m.gate && !ok[i] ? [i] : []);
+    const met = ok.filter(Boolean).length + ' of ' + measures.length;
+    let text;
+    if (gates.length) {
+      status.textContent = 'Not ready · ' + met;
+      text = '<b>Not ready: fix ' + named(gates)[0] + ' first.</b> ' + measures[gates[0]].advice;
+      if (gates.length > 1) text += ' Then recheck ' + list(named(gates.slice(1))) + ': later steps often improve once an earlier one is fixed.';
+      const pct = measures.flatMap((m, i) => m.unit || m.lower ? [] : [i]);
+      const mean = xs => xs.reduce((a, b) => a + b) / xs.length;
+      const average = mean(pct.map(i => values[i]));
+      if (average >= mean(pct.map(i => measures[i].bar)))
+        text += '<span class="rd-avg">Averaged together, these scores come to ' + average.toFixed(1) + '%, which would look like a pass.</span>';
+    } else if (targets.length) {
+      status.textContent = 'Release and tune · ' + met;
+      text = '<b>Release, and keep tuning ' + list(named(targets)) + '.</b> Every gate is met. ' + measures[targets[0]].advice;
+    } else {
+      status.textContent = 'Ready · ' + met;
+      text = '<b>Release.</b> Every measure clears its bar. Keep running the same tests after launch to catch drift.';
+    }
+    status.classList.toggle('ok', !gates.length);
+    verdict.classList.toggle('ok', !gates.length);
+    verdict.innerHTML = text;
+  }
+  function render(preset) {
+    measures = preset.measures;
+    about.textContent = preset.about + ' Drag any measure to see how the decision changes.';
+    grid.innerHTML = measures.map((m, i) => `<div class="rd-cell${m.lower ? ' lower' : ''}${m.gate ? '' : ' target'}" style="--tp:${place(m, m.bar)}">
+      <p class="rd-how">${m.how} · ${m.gate ? 'Gate' : 'Target'}</p>
+      <div class="rd-top"><label class="rd-name" for="rd-${i}">${m.name}</label><output class="rd-num" for="rd-${i}"></output></div>
+      <div class="rd-track"><i class="rd-zone"></i><i class="rd-dot"></i><input type="range" id="rd-${i}" min="${m.min ?? 80}" max="${m.max ?? 100}" step="${m.step ?? 0.5}" value="${m.value}"></div>
+      <div class="rd-sub"><span>${m.sub}</span><span class="rd-need"></span></div></div>`).join('');
+    judge();
+  }
+  tabs.forEach((tab, k) => tab.addEventListener('click', () => {
+    tabs.forEach(other => other.setAttribute('aria-pressed', String(other === tab)));
+    render(presets[k]);
+    if (!calm) play(check);
+  }));
+  check.addEventListener('input', () => { check.classList.remove('play', 'armed'); judge(); });
+  render(presets[0]);
+}
+  </script>
+  <script id="knot-runtime">
+'use strict';
+
+// Interactive trefoil knot for the hero figure.
+// Draws the same ringed tube as trefoil.webp with WebGL2, turns slowly on its own
+// and can be dragged in any direction. The static image stays as the fallback.
+(() => {
+  const figure = document.querySelector('.figure');
+  if (!figure) return;
+  const canvas = document.createElement('canvas');
+  // Sizing lives here, not only in the stylesheet, so a cached older stylesheet
+  // can never leave the canvas free to grow with its own pixel size.
+  Object.assign(canvas.style, {position: 'absolute', inset: '0', width: '100%', height: '100%', display: 'block'});
+  const gl = canvas.getContext('webgl2', {antialias: true, alpha: true, premultipliedAlpha: true});
+  if (!gl) { figure.dataset.knotStatus = 'webgl-unavailable'; return; }
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // ---- Geometry: a tube around the trefoil curve -------------------------------
+  const SEG = 720, SIDES = 56, RADIUS = 0.66, RINGS = 165;
+  const curve = t => [
+    Math.sin(t) + 2 * Math.sin(2 * t),
+    Math.cos(t) - 2 * Math.cos(2 * t),
+    -Math.sin(3 * t),
+  ];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm = a => { const l = Math.hypot(a[0], a[1], a[2]); return [a[0] / l, a[1] / l, a[2] / l]; };
+
+  const data = new Float32Array((SEG + 1) * (SIDES + 1) * 7);
+  let k = 0;
+  for (let i = 0; i <= SEG; i++) {
+    const u = i / SEG, t = u * Math.PI * 2, h = 1e-3;
+    const p = curve(t);
+    const T = norm(sub(curve(t + h), curve(t - h)));
+    const A = sub(sub(curve(t + h), p), sub(p, curve(t - h)));
+    const B = norm(cross(T, A));
+    const N = cross(B, T);
+    for (let j = 0; j <= SIDES; j++) {
+      const a = j / SIDES * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+      const n = [N[0] * c + B[0] * s, N[1] * c + B[1] * s, N[2] * c + B[2] * s];
+      data.set([p[0] + n[0] * RADIUS, p[1] + n[1] * RADIUS, p[2] + n[2] * RADIUS, n[0], n[1], n[2], u], k);
+      k += 7;
+    }
+  }
+  const index = new Uint32Array(SEG * SIDES * 6);
+  k = 0;
+  for (let i = 0; i < SEG; i++) for (let j = 0; j < SIDES; j++) {
+    const a = i * (SIDES + 1) + j, b = a + SIDES + 1;
+    index.set([a, b, a + 1, a + 1, b, b + 1], k);
+    k += 6;
+  }
+
+  // ---- Shaders ----------------------------------------------------------------
+  const vs = `#version 300 es
+  in vec3 pos; in vec3 nrm; in float u;
+  uniform mat3 rot; uniform float scale, aspect;
+  out vec3 vN; out vec3 vP; out float vU;
+  void main() {
+    vec3 p = rot * pos;
+    vN = rot * nrm; vP = p; vU = u;
+    float w = 1.0 - p.z * 0.045;               // gentle perspective
+    gl_Position = vec4(p.x * scale / aspect, p.y * scale, -p.z * 0.1, w);
+  }`;
+  const fs = `#version 300 es
+  precision highp float;
+  in vec3 vN; in vec3 vP; in float vU;
+  uniform vec3 front, edge, line, warmFront, warmEdge, warmLine;
+  uniform float band, rings, dpr;
+  out vec4 color;
+  void main() {
+    vec3 n = normalize(vN);
+    float facing = clamp(n.z, 0.0, 1.0);
+    float light = clamp(dot(n, normalize(vec3(-0.45, -0.35, 0.82))), 0.0, 1.0);
+    float shade = clamp(0.04 + 0.72 * pow(facing, 0.6) + 0.22 * light, 0.0, 1.0);
+
+    float d = abs(fract(vU - band + 0.5) - 0.5);       // distance along the knot to the band
+    float warm = 1.0 - smoothstep(0.045, 0.05, d);
+
+    vec3 fill = mix(mix(edge, front, shade), mix(warmEdge, warmFront, shade), warm);
+    vec3 ink = mix(line, warmLine, warm);
+
+    float x = vU * rings;
+    float aa = max(fwidth(x), 1e-4);
+    float dist = abs(fract(x) - 0.5) * 2.0 * 0.5 / aa;  // pixels to the nearest ring
+    float px = 0.5 * dpr;
+    float stroke = 1.0 - smoothstep(px - 0.5, px + 0.5, dist);
+    stroke = mix(stroke, 0.85, smoothstep(0.3, 0.7, aa)); // rings packed tighter than a pixel read as solid
+    color = vec4(mix(fill, ink, stroke), 1.0);
+  }`;
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  const prog = gl.createProgram();
+  try {
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  } catch (error) {
+    figure.dataset.knotStatus = 'shader-error';
+    console.warn('Knot figure falls back to the image:', error);
+    return;
+  }
+  gl.useProgram(prog);
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+  [['pos', 3, 0], ['nrm', 3, 12], ['u', 1, 24]].forEach(([name, size, offset]) => {
+    const loc = gl.getAttribLocation(prog, name);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 28, offset);
+  });
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, index, gl.STATIC_DRAW);
+  const U = {};
+  ['rot', 'scale', 'aspect', 'front', 'edge', 'line', 'warmFront', 'warmEdge', 'warmLine', 'band', 'rings', 'dpr']
+    .forEach(name => { U[name] = gl.getUniformLocation(prog, name); });
+  gl.uniform1f(U.rings, RINGS);
+  gl.enable(gl.DEPTH_TEST);
+  gl.clearColor(0, 0, 0, 0);
+
+  // ---- Colours follow the site theme -----------------------------------------
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  const palettes = {
+    light: {front: '#f7fcfa', edge: '#9ccfc6', line: '#0b5d58', warmFront: '#fff1e6', warmEdge: '#f6c9ab', warmLine: '#c55228'},
+    dark: {front: '#2d5d60', edge: '#0f2c31', line: '#86e2cf', warmFront: '#6a3a26', warmEdge: '#2e1d18', warmLine: '#ff9864'},
+  };
+  function applyTheme() {
+    const p = palettes[document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'];
+    Object.entries(p).forEach(([name, value]) => gl.uniform3fv(U[name], hex(value)));
+    dirty = true;
+  }
+
+  // ---- Rotation state ----------------------------------------------------------
+  const mul = (a, b) => {
+    const r = new Array(9);
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++)
+      r[i * 3 + j] = a[i * 3] * b[j] + a[i * 3 + 1] * b[3 + j] + a[i * 3 + 2] * b[6 + j];
+    return r;
+  };
+  const axisAngle = (x, y, angle) => {               // rotation about (x, y, 0), unit length
+    const c = Math.cos(angle), s = Math.sin(angle), t = 1 - c;
+    return [t * x * x + c, t * x * y, y * s,
+            t * x * y, t * y * y + c, -x * s,
+            -y * s, x * s, c];
+  };
+  const orthonormal = m => {                          // keep floating-point drift out
+    let a = norm([m[0], m[3], m[6]]), b = [m[1], m[4], m[7]];
+    const d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    b = norm([b[0] - d * a[0], b[1] - d * a[1], b[2] - d * a[2]]);
+    const c = cross(a, b);
+    return [a[0], b[0], c[0], a[1], b[1], c[1], a[2], b[2], c[2]];
+  };
+  let rot = mul(axisAngle(1, 0, 0.32), axisAngle(0, 1, -0.28));
+  let vx = 0, vy = 0;                                 // spin velocity, radians per second
+  const IDLE = 0.16;
+  let band = 0.62, dirty = true;
+
+  function spin(dx, dy) {
+    const angle = Math.hypot(dx, dy);
+    if (angle < 1e-6) return;
+    rot = orthonormal(mul(axisAngle(dy / angle, dx / angle, angle), rot));
+    dirty = true;
+  }
+
+  // ---- Dragging ----------------------------------------------------------------
+  let drag = null;
+  canvas.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    drag = {id: event.pointerId, x: event.clientX, y: event.clientY, t: event.timeStamp};
+    vx = vy = 0;
+    canvas.setPointerCapture(event.pointerId);
+    canvas.classList.add('grabbing');
+    figure.classList.add('touched');
+  });
+  canvas.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const speed = 3.2 / (figure.clientWidth || 1);           // a full-width drag is about half a turn
+    const dx = (event.clientX - drag.x) * speed, dy = (event.clientY - drag.y) * speed;
+    const dt = Math.max((event.timeStamp - drag.t) / 1000, 1 / 240);
+    spin(dx, dy);
+    vx = vx * 0.3 + dx / dt * 0.7;
+    vy = vy * 0.3 + dy / dt * 0.7;
+    Object.assign(drag, {x: event.clientX, y: event.clientY, t: event.timeStamp});
+    wake();
+  });
+  const release = event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    if (event.timeStamp - drag.t > 80) vx = vy = 0;   // held still before letting go
+    drag = null;
+    canvas.classList.remove('grabbing');
+    wake();
+  };
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+
+  // ---- Render loop -------------------------------------------------------------
+  let visible = true, frame = 0, last = 0, ready = false;
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const box = figure.getBoundingClientRect();
+    const w = Math.min(Math.round(box.width * dpr), 2048), h = Math.min(Math.round(box.height * dpr), 2048);
+    if (!w || !h) return;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      gl.viewport(0, 0, w, h);
+      gl.uniform1f(U.dpr, dpr);
+      dirty = true;
+    }
+  }
+  function draw() {
+    resize();
+    if (gl.isContextLost() || !canvas.width || !canvas.height) return;
+    // Upload column-major data explicitly; avoid transpose driver differences.
+    gl.uniformMatrix3fv(U.rot, false, [rot[0], rot[3], rot[6], rot[1], rot[4], rot[7], rot[2], rot[5], rot[8]]);
+    gl.uniform1f(U.scale, 1 / 3.75);
+    gl.uniform1f(U.aspect, canvas.width / canvas.height || 1);
+    gl.uniform1f(U.band, band);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.drawElements(gl.TRIANGLES, index.length, gl.UNSIGNED_INT, 0);
+    dirty = false;
+    if (!ready) {
+      if (gl.getError() !== gl.NO_ERROR) { figure.dataset.knotStatus = 'draw-error'; return; }
+      figure.dataset.knotStatus = 'live';
+      canvas.style.touchAction = 'none';
+      ready = true;
+      figure.classList.add('live');
+      const img = figure.querySelector('img');
+      if (img) img.style.opacity = '0';
+    }
+  }
+  function tick(now) {
+    frame = 0;
+    const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+    last = now;
+    const calm = still.matches;
+    if (!drag) {
+      const friction = Math.exp(-dt * 2.2);
+      vx *= friction;
+      vy *= friction;
+      const idle = calm ? 0 : IDLE;
+      // ease back towards the slow idle turn once a flick has died down
+      if (Math.hypot(vx, vy) < idle) vx += (idle - vx) * Math.min(dt * 1.5, 1);
+      spin(vx * dt, vy * dt);
+      if (!calm) { band = (band + dt * 0.012) % 1; dirty = true; }
+    }
+    if (dirty) draw();
+    const moving = drag || Math.hypot(vx, vy) > 1e-3 || !calm;
+    if (visible && !document.hidden && moving) frame = requestAnimationFrame(tick);
+    else last = 0;
+  }
+  function wake() {
+    if (!frame && visible && !document.hidden) frame = requestAnimationFrame(tick);
+  }
+
+  if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    if (visible) wake();
+  }).observe(figure);
+  document.addEventListener('visibilitychange', wake);
+  new MutationObserver(() => { applyTheme(); draw(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+  if ('ResizeObserver' in window) new ResizeObserver(() => { dirty = true; if (ready) draw(); }).observe(figure);
+  else window.addEventListener('resize', () => { dirty = true; wake(); });
+  if (still.addEventListener) still.addEventListener('change', wake);
+  else if (still.addListener) still.addListener(wake);
+  canvas.addEventListener('webglcontextlost', event => {
+    event.preventDefault();
+    figure.classList.remove('live');
+    figure.dataset.knotStatus = 'context-lost';
+    canvas.style.opacity = '0';
+    canvas.style.pointerEvents = 'none';
+    const img = figure.querySelector('img');
+    if (img) img.style.opacity = '';
+  });
+
+  figure.append(canvas);
+  const hint = document.createElement('span');
+  hint.className = 'hint';
+  hint.textContent = 'Drag to turn';
+  figure.append(hint);
+  applyTheme();
+  draw();
+  wake();
+})();
+  </script>
 </body>
 </html>
