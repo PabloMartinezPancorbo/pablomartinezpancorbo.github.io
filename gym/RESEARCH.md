@@ -17,14 +17,11 @@ ideas with evidence behind them, and say where the evidence comes from.
   Foundry) is the held-out test level. Never use the test level to choose checkpoints,
   tune hyperparameters or shape rewards. Checkpoints are chosen on the training levels
   only (`gym/train/dqn.js` does this).
-- **Metric.** Percentage of the way to the boss arena from the start, one life, greedy
-  policy (no exploration). Also report the share of attempts that clear the level.
-- **Baselines.** Always report random presses and the hand-written runner in
-  `gym/train/lead-eval.js` next to any network.
-- **Seeds.** One training run is an anecdote. Aim for 3 to 5 seeds per configuration and
-  report the interquartile mean with a confidence interval (Agarwal et al., 2021).
-- **Same code as the page.** Train with `gym/train/dqn.js` and the adapters in
-  `gym/train/`, which use the exact environment and network code the browser runs.
+- **Coin Picker split.** Sunny Meadow and Amber Canyon (L1–2) are training courses; Frostpeak Pass, Moonlit Ruins and Ember Citadel (L3–5) are held out. The two-level curriculum uses one shared network; clean training never consumes test transitions. All-five-level continual learning is an explicitly separate adaptation experiment.
+- **Metric.** Lead: percentage of the way to the boss arena; Coin Picker: percentage of the distance to the goal pole. From the normal start, one life, greedy policy (no exploration). Report level-clear rate separately from maximum distance. A clear is 100% even if the character's reference coordinate stops just short of the pole. Record reward, coins, deaths/stalls, decisions and compute separately.
+- **Baselines.** Always report random presses and the hand-written runner (Lead: `gym/train/lead-eval.js`) next to any network. For Coin Picker retain original Level 1 checkpoints and a uniform-replay Double DQN control; use a common observation/action interface and budget. The interactive DQN-style preset is not a pure original DQN replication.
+- **Seeds.** One training run is an anecdote. Aim for 3–5 independent training seeds per configuration initially, more if uncertainty is large. Report per-course completion, interquartile mean (IQM) across tasks/runs and stratified bootstrap confidence intervals (Agarwal et al., 2021). Ten rollouts of an identical deterministic policy in an effectively deterministic course are a reproducibility check, not ten independent training runs.
+- **Same environment as the page.** Train with `gym/train/dqn.js` and adapters in `gym/train/`. Environment and network code are shared; browser/CLI settings, consolidation scheduling and evaluation must be checked for parity rather than assumed identical. Log environment decisions (four physics frames per Coin Picker decision), optimizer updates, validation/specialist evaluation calls, and wall-clock time separately.
 
 ## Where we are (13 December 2026)
 
@@ -39,20 +36,122 @@ The second generation (13 actions with every human move, inventory inputs, and a
 partial 10 × 8 view versus the full 20 × 16 screen) is training. Early sign: the
 partial view learns faster on the training levels than the full screen.
 
+### Super Coin Picker: observed results and checkpoint provenance (13 December 2026)
+
+| Frozen model / experiment | L1 progress / result | L2 progress / result | Status |
+|---|---|---|---|
+| Original partial-view checkpoint, 800k offline decisions | 80.96%, died | 33.68%, died | Bundled partial model; L1-only training |
+| Original full-screen checkpoint, 800k offline decisions | Cleared | 9.08%, stuck | Legacy benchmark, retained in repo |
+| Initial warm-start DQN pilot, 5,000 extra decisions per view | Neither candidate certified on both courses | Neither candidate certified on both courses | Negative result; not released |
+| Full-screen reward-guided evolutionary fine-tuning on L1–2 | 20/20 complete | 20/20 complete | Released in PR #46; 76 candidates, 90 rollouts, 15,261 extra decisions |
+| Best attempted partial-view evolutionary candidate | 86.79%, died | 10/10 complete | Not released: failed L1 acceptance gate |
+| User's live-learning observation | — | One completion in 285 attempts (~0.35%), then repeated earlier failures | Discovery without reliable mastery; single observed session, not a controlled benchmark |
+
+The 20/20 figures combine ten certification runs and ten additional engine runs after retrieving the saved serialized checkpoint. The full-screen model (`network-curriculum-screen.json`) is a neural policy, not a scripted controller; its original DQN weights were optimized by episode-level evolutionary search using only L1–2. The partial candidate remains a negative result, not a delivered checkpoint. Repeated fixed-course successes demonstrate **reproducibility on these courses**, not generalisation. The full-screen file records 815,261 total decisions (800,000 original + 15,261 additional); its older `test` field and legacy curve refer to the old benchmark and must not be interpreted as L3–5 results. No new held-out success rates have been established here.
+
+### What the Coin Picker implementation actually does (PRs #40–#52)
+
+- `gym/platformer/game.js`: five fixed courses, four new layouts; original L1 retained. Seven actions, each held for four frames. Partial view: 10 × 8 × 3 tile channels plus five motion/position features (245 inputs); full screen: 20 × 15 × 4 channels plus four scalars (1,204 inputs). Both use MLPs (96/64 or 128/64 hidden units). Reward: newly reached distance, coins and stomps, −0.02 per decision, +30 for goal, −10 for death, −2 for stalling. The running maximum and stall counter are not fully encoded in the current observation.
+- `gym/nn.js`: online and target Q networks, Adam, Huber-gradient updates, Double DQN action selection/target evaluation. Other games may still use the simpler base learner.
+- `gym/platformer/learning.js`: proportional TD-error prioritization using a Fenwick tree, importance weights, ordinary n-step returns plus five-step elite returns, bounded best trajectories per world and up to four successful observation/action traces. This is a custom Rainbow-inspired learner, not an exact reproduction of Rainbow, DQfD or SIL.
+- Stable acting-network weights within each episode; configurable bursts of repeated random actions; periodic greedy evaluation. After a successful trajectory, margin-based imitation trains a candidate while the visible learning loop pauses. A successful neural candidate is tested on three seeded end-to-end runs before becoming a protected per-level specialist.
+- The guard evaluates a single shared candidate across its allowed courses and rejects any measured regression; after three consecutive rejections the browser restores the shared incumbent weights without discarding replay. Specialists protect particular courses but can mask shared-policy forgetting. Live play may choose a specialist; frozen evaluation must use a single shared policy without level routing. Current protected specialists are not automatically improved once certified.
+- `gym/platformer/app.js` and `index.html`: six modes (frozen, scratch, warm-start × two views), clean vs adaptation learners, per-context histories, optional sound, rolling completion/greedy completion rates, hyperparameter presets, and model/tuning import/export. Browser skill memory uses IndexedDB when available. Imported specialists are re-verified; temporary replay and Adam state are not exported. Imported provenance labels are metadata, not cryptographic proof of training isolation.
+- `gym/train/platformer.js` and `platformer-screen.js`: alternate L1–2 by episode; half of training attempts may start at safe positions. Validation starts at the beginning. `gym/train/dqn.js` uses a 10/10 full-start greedy completion gate on each training level before writing an eligible checkpoint; L3–5 evaluation follows selection. The CLI currently does not run the complete browser specialist/consolidation/guard schedule, so parity is an open task.
+
+### Why success can be followed by failure
+
+A successful trajectory is a sequence of actions under particular observations, not evidence that the current Q-network implements that sequence greedily. Epsilon-greedy exploration, delayed rewards, partial observability, correlated samples and interference from new gradients can all reduce reproducibility. Even independent 2% exploration over 400 decisions gives only 0.98^400 ≈ 0.000309 (0.031%) probability of *no* exploratory selections, not the probability of success. Bursts alter that calculation and random actions sometimes coincide with good actions. A historical best-distance line is monotonic by definition, not a monotonic learning curve.
+
+Our observed problem is consistent with detachment/derailment (Go-Explore), distribution shift in imitation (DAgger), and catastrophic forgetting (CLEAR); these are plausible mechanisms, not individually established causal diagnoses. Every completed attempt currently triggers an extra gradient update, but no deep-RL algorithm here guarantees that every future attempt is better. Separate discovery, reproducibility, shared-policy generalisation and specialist retention in the UI and evaluation.
+
+### Literature-to-implementation gap analysis
+
+| Research | What the paper contributes | Current implementation / next experiment |
+|---|---|---|
+| DQN (Mnih 2015); Double DQN (van Hasselt 2016) | Replay/target networks; reduce overestimation through separate action selection and evaluation | Implemented Double DQN. Test motion channels or frame history instead of relying on a single snapshot; add observation-version migrations. |
+| PER (Schaul 2016); Rainbow (Hessel 2018); Revisiting Rainbow (Obando Ceron & Castro 2021) | Priority sampling, bias correction and several complementary DQN extensions; relative gains depend on environment | Implemented proportional PER, fixed beta, n-step and Double DQN; not full Rainbow. Audit target finalization and mixed replay probabilities; compare components separately before adding dueling, NoisyNet and distributional heads. |
+| DQfD (Hester 2018); SIL (Oh 2018) | Learn from good demonstrations alongside RL; SIL specifically exploits the learner's own higher-return experiences | Current successful-trace large-margin loss is inspired by these ideas. Retain full returns, prefer useful actions rather than all actions of a lucky run, sample recovery states, and train one shared network on successes across levels. |
+| DAgger (Ross 2011) | Collect corrective labels at the states the learner actually visits | Demonstration replay alone may fail when a small error changes subsequent observations. Compare recovery-state correction using a clearly labelled training-only teacher, not an inference-time fallback. |
+| Go-Explore (Ecoffet 2021) | Return to promising states before exploring beyond them | Random safe starts are not Go-Explore. Implement reproducible state archive, restore full simulator/RNG state, explore locally, and distil successes into a neural policy evaluated from normal starts. |
+| Bootstrapped DQN (Osband 2016); NoisyNet (Fortunato 2018) | Temporally coherent exploration via randomized policies or learnable parameter noise | Action bursts are a cheap heuristic, not either algorithm. Test episode-level exploration and uncertainty-driven approaches against independent epsilon-greedy. |
+| CLEAR (Rolnick 2019) | Replay and behavioral cloning to reduce forgetting in continual RL | Protected specialists avoid overwriting weights but do not demonstrate retained skills in the shared network. Compare balanced cross-level replay and distillation of prior policies, measuring forgetting in a single policy. |
+| Procgen (Cobbe 2020); RAD (Laskin 2020); DrAC (Raileanu 2021) | Diverse generated environments and appropriate augmentations can improve generalisation | Two fixed training maps are insufficient evidence of transferable skills. Generate solvable courses and fixed disjoint seed sets. Transform observation, player/enemies and labels consistently; do not blindly delete hazards or flip directional actions. |
+| Dueling DQN (Wang 2016); distributional RL (Bellemare 2017); R2D2 (Kapturowski 2019) | State-value/action-advantage factorization, return distributions, recurrent replay | Candidate architectures, not implemented. Test simple frame stacking/velocity first; CNN with parameter sharing is a sensible comparison, recurrent sequence replay if temporal ambiguity persists. |
+| PPO (Schulman 2017) | Alternative on-policy actor-critic baseline | Compare a small PPO policy with vectorized environments offline. Equal environment interaction and compute reporting; do not claim PPO automatically dominates DQN. |
+| Ng, Harada & Russell (1999) | Potential-based shaping under stated MDP assumptions can preserve optimal policies | Current progress/coin/stomp rewards alter the objective. Compare terminal-completion rewards and discount-consistent potential shaping; measure objective completion independently of reward. |
+| Henderson (2018); Agarwal (2021) | Reproducibility, uncertainty and robust aggregate evaluation | One seeded learner and repeated deterministic rollouts are insufficient for algorithm comparison. Run a small multi-seed ablation matrix. |
+
+### RL lab settings and portable experiments
+
+Current Balanced preset in `learning.js`; the warm-start browser variant overrides learning rate to 1e-4, initial exploration to 0.10 and decay to 30,000 decisions. The presets are engineering starting points, not literature-optimized hyperparameters.
+
+| Setting | Balanced | First screening values (proposed) |
+|---|---:|---|
+| Adam learning rate | 0.0002 | 0.00005, 0.0001, 0.0002, 0.0003 |
+| Discount gamma | 0.99 | 0.97, 0.99, 0.995 |
+| Initial exploration | 0.25 | 0.10, 0.25, 0.45 |
+| Final exploration | 0.02 | 0.005, 0.02, 0.05 |
+| Exploration decay (decisions) | 60,000 | 30k, 60k, 150k |
+| After-success exploration | 0.01 | 0, 0.002, 0.01 |
+| Batch size | 24 | 16, 24, 32, 64 |
+| Gradient update interval | 4 | 2, 4, 8 |
+| Target sync interval | 1,000 | 500, 1,000, 2,000 |
+| Ordinary n-step horizon | 3 | 1, 3, 5 |
+| PER alpha | 0.6 | 0, 0.4, 0.6, 0.8 |
+| Importance beta | 0.4 | 0.4, 1.0, anneal 0.4→1 (proposed) |
+| Elite replay fraction | 0.25 | 0, 0.15, 0.25, 0.45 |
+| Imitation sample ratio | 0.5 | 0, 0.5, 1 |
+| Random-action burst length | 4 | 1, 2, 4, 6 |
+| Greedy verification interval (episodes) | 5 | 1, 5, 10 |
+| Specialist use fraction | 0.8 | 0, 0.5, 0.8, 0.9 |
+
+Do **not** run the full Cartesian product. First screen presets, then ablate one mechanism at a time at matched budgets and seeds, then refine the most influential parameters. The DQN-style preset disables ordinary multi-step/PER emphasis/elite imitation/specialist use, but still has stable acting weights, greedy verification and guard logic; construct a true baseline separately. Changes to gamma/horizon clear incompatible replay; changing alpha rebuilds priorities; applying settings resets Adam. Distinguish an episode-level verification from a specialist-protected episode and report shared-policy performance separately.
+
+Use Save / load experiment to export exact float32 model/target weights, configuration, applied tuning history, imported tuning lineage, counters, visited levels, best shared checkpoint and available specialists. Tuning-only imports leave weights unchanged. Model imports require matching architecture, action space, environment version and training scope, with specialist re-verification. Export formats: `coin-picker-weights-v1` and `coin-picker-tuning-v1`. This is model portability, not a full reproducible training checkpoint: replay, successful traces, optimizer moments, RNG and environment state are not included in the JSON weight export. Browser-local skill storage is separate.
+
 ## Backlog, highest yield first
 
 | # | Idea | Why we expect it to help | Evidence | Effort | Status |
 |---|---|---|---|---|---|
-| 1 | **Many procedurally generated training levels**, keeping the five hand-made levels as tests | Four levels is far too few to generalise; agents memorise them. This is the biggest lever on the unseen level. | Procgen: agents need roughly 500–1,000 training levels before they generalise to new ones, and overfit strongly to small training sets (Cobbe et al., 2020) | Medium: a level generator in `stages.js` built from the existing pieces, themes and enemy mixes | Proposed |
+| 1 | **Many procedurally generated training levels** with disjoint validation and test seeds | Fixed levels encourage layout overfitting; sample diverse solvable obstacles and enemies. Retain existing game-specific splits for comparable benchmarks. | Procgen (Cobbe et al., 2020): generalisation depends on training diversity; no universal minimum number of maps. | Medium: generators using existing pieces and themes | Proposed |
 | 2 | **Motion in the observation**: add the previous frame's robot and projectile layers (or their velocities) | A single snapshot does not show which way a bullet or robot is moving, so dodging is guesswork | DQN stacks the last four frames because a single frame lacks velocity (Mnih et al., 2015) | Small | Proposed |
 | 3 | **Go-Explore-style starts**: archive the furthest and most novel states reached and start attempts from them | Late sections and bosses are rarely reached, so they are rarely practised. The simulator can save and restore any state. | Go-Explore: remember visited states, return to promising ones, then explore (Ecoffet et al., 2021) | Small to medium | Partly done: random safe starts |
-| 4 | **Finish Rainbow**: dueling heads, n-step returns in offline training, noisy nets, distributional values | Each fixes a different failure mode; together they beat any single one | Rainbow (Hessel et al., 2018); its ablations rank prioritised replay and multi-step returns as the most important parts | Medium | Double DQN done. Prioritised replay and best-run replay only in the browser learners (`gym/platformer/learning.js`). |
+| 4 | **Audit and finish Rainbow-inspired components**: dueling heads, NoisyNet, distributional values | Complementary mechanisms can help, but test effects on our small environments | Rainbow (Hessel et al., 2018); Revisiting Rainbow (Obando Ceron & Castro, 2021) | Medium | Coin Picker has Double DQN, proportional PER, importance weights and n-step in shared learner; Lead and other games need separate parity checks. |
 | 5 | **Data augmentation** of the grid (random shifts or crops, dropout of cells) | Forces features that survive small changes, which helps on unseen levels | RAD: random crop and cutout improve Procgen generalisation, sometimes more than doubling the training levels (Laskin et al., 2020); DrAC picks augmentations automatically (Raileanu et al., 2021) | Small | Proposed |
 | 6 | **Several seeds with intervals**: 3 to 5 runs per configuration, interquartile mean and bootstrap confidence intervals | Our differences of a few percentage points may be noise | Agarwal et al., 2021 (NeurIPS outstanding paper, `rliable`) | Small, mostly compute | Proposed |
 | 7 | **Convolutional network** over the grid instead of a flat MLP | The same robot means the same thing anywhere on screen, which should transfer to new layouts | DQN's convolutional network; Procgen also finds larger models generalise better | Large: needs a conv layer in `gym/nn.js` and a JS training loop fast enough | Proposed |
 | 8 | **Train longer** (10M+ moves offline) | We train for 1–2M moves; published agents use 25M–200M | Procgen trains for 200M steps; DrAC reports at 25M | Small, compute only | Proposed |
 | 9 | **Partial versus full view** as a deliberate experiment, at equal training budget and seeds | Smaller inputs learn faster but see less. Which generalises better? | Our own early result on Lead for All; Super Coin Picker's attention maps | Small | Running |
 | 10 | **Reward checks**: compare progress-only, score-only and mixed rewards, and log what the agent actually does (e.g. how often it uses grenades) | Reward shaping can produce unintended behaviour | Our own finding: the level-1 agent throws grenades almost only at bosses | Small | Proposed |
+
+### Immediate engineering/research priorities (Coin Picker; apply to Lead when appropriate)
+
+These P0 items precede expensive training sweeps. They are code-review findings or proposed experiments, not completed fixes.
+
+| Priority | Idea | Concrete implementation and acceptance test | Evidence / motivation | Effort | Status |
+|---|---|---|---|---|---|
+| P0 | **Correct ordinary n-step replay semantics** | In `Learner.remember`, the base call may update before pending multi-step targets are finalized. Queue transitions until horizon/terminal, insert once, handle explicit truncation/switch/reset without crossing episode boundaries. Compare hand-calculated discounted returns, terminal flags and ring wrap. | Current code inspection; Rainbow | Small | Partial implementation; audit needed |
+| P0 | **Make PER correction precise and observable** | Log priority histogram, effective sample size and sampling fractions; verify Fenwick sampling against known distributions. Current within-batch normalization and unweighted elite mixture are not an exact globally corrected uniform-replay estimator. Compare beta annealing and fixed beta; report mixture distribution explicitly. | Schaul; current implementation | Small | Implemented approximation; ablation pending |
+| P0 | **Fix evaluation/training accounting** | Separate historical best, live practice, shared greedy, specialist greedy, and holdout scores. Log active policy ID, epsilon/burst and attempt type. A verified specialist completing a course must not inflate evidence that the shared network mastered it. Log validation decisions and gradient count. | Observed 1/285 completion; Agarwal | Small | Partial UI; needs dedicated shared-policy curve |
+| P0 | **Reproduce experiment end-to-end** | Seed browser initialization, action RNG, replay sampling, environment and evaluator independently; save run manifest (commit, level seed, observation/action schema, reward definition, all settings, evaluation budget). Add automated browser UI/import/download smoke test. | Henderson; Agarwal; current exports | Small–medium | Exact weight round-trip tested; full replay and browser verification pending |
+| P0 | **Separate selection, certification and held-out test** | Select on training/validation only; for generated environments use independent validation seeds. Lock configs/checkpoint before final L3–5 evaluation. Repeatedly tuning after observing test performance contaminates that test set: reserve fresh test seeds. | Procgen; existing gate | Small | Fixed-course isolation implemented; protocol expansion needed |
+| P1 | **State-return curriculum (Go-Explore inspired)** | Build training-only archive keyed by level, progress band, player motion and hazard context; retain RNG, enemies, coins, timers and other mutable state. Sample frontier states and replay starts; demonstrate exact restoration. Measure unique bins and full-start clearance. Never use privileged restore at test time. | Ecoffet; current safe starts | Medium | Proposed |
+| P1 | **Consolidate the shared policy** | Retain diverse successes and near-success recoveries across levels with discounted returns. Apply margin loss / return-filtered self-imitation or Q/logit distillation from protected specialists; accept shared candidates based on per-course greedy performance and held-out-free validation. Do not force all updates to improve every level instantly: compare Pareto archive and periodic promotion. | DQfD, SIL, CLEAR, DAgger | Medium | Specialist consolidation done; shared consolidation not benchmarked |
+| P1 | **Fix consolidation retry and throughput** | Instrument candidate fit steps and verification failures, expose progress while gameplay pauses. Bound attempts, avoid repeatedly fitting a failing candidate without new data, validate imported specialists before trust. Re-check offline vs browser paths: CLI passes no Env to Learner and does not tick the consolidation state machine. | Current code inspection | Small–medium | Proposed |
+| P1 | **Observation state and temporal consistency** | Compare velocity/motion channels, jump-held/cooldown, sub-tile position and relevant timers or frame stacks; preserve consistent schema and add new version rather than silently changing checkpoint inputs. Audit partial/full features for missing state (including enemy direction and progress-dependent reward). | DQN, R2D2; code review | Medium | Proposed |
+| P1 | **Certified partial-view checkpoint** | Warm-start, train on balanced L1–2/full and safe starts; try the above fixes; evaluate serialized weights 10/10 on each normal start, zero exploration. Preserve legacy checkpoint until both pass. Then measure L3–5 once on locked weights. | Failed partial candidate at 86.79% L1 | Compute + medium | Open |
+| P2 | **Model portability v2 and experiment comparison** | Export optional compressed replay/elite demos, Adam state, RNG state, actual steps, training manifest and version; import into matching schema, verify output parity and deterministic continuation. Add file checksum and clear distinction between trusted local verification and claimed metadata. Compare multiple saved runs on same chart. | PR #52; reproducibility literature | Medium | Weights/settings import/export done; full resume proposed |
+| P2 | **Alternative architecture/algorithm** | Compare spatial CNN + scalar features with matched parameter/compute budgets; dueling head, distributional targets or recurrent replay as separate ablations; PPO offline as a separate baseline. | Rainbow, Dueling, C51, R2D2, PPO | Large | Proposed |
+
+### Practical experiment sequence
+
+1. **Correctness gate:** finalize n-step targets before learning; test terminal vs truncation, priority sampling and serialization. Keep game mechanics unchanged. Record unit/integration tests in the log.
+2. **Baseline:** legacy uniform-replay Double DQN; enhanced DQN with no imitation/specialists; balanced preset; consolidation preset; exploration preset. Run both observation types with the same predeclared training seeds (e.g. 7, 17, 37, 61, 89), interaction budgets and full-start evaluation schedule. Scratch vs warm-start are different experimental arms.
+3. **Ablations:** PER on/off, n=1 vs 3/5, success imitation on/off, bursts=1 vs 4, state-return starts on/off, specialist routing on/off (report separately). Start with affordable 100k-decision screening, extend promising configurations to 800k, 2M and beyond only when justified. Report gradient updates and time; do not compare raw decisions to Atari frames without conversion.
+4. **Generalisation:** add procedural levels in stages (e.g. 10, 50, 200, 500 distinct train seeds; counts are hypotheses), prove solvability with a verifier, preserve independent validation/test pools. Track local hazard success (pit crossing, obstacle jumps, enemy encounters), full-start clear rate, progress IQM and uncertainty. No new hyperparameter choice based on final held-out levels.
+5. **Retention:** train on one group, adapt on another; evaluate the same shared weights on earlier groups before/after adaptation. Report forgetting per group (previous best minus current performance), improvement and forward transfer relative to scratch. Separately report the specialist ensemble; it is a useful deployment strategy, not proof of universal policy learning.
+6. **Release:** preserve prior checkpoints, publish only reproducibly certified artifacts with source commit, exact weights/config, scope, run logs and test procedure. A passing training-course gate is necessary for our target, not evidence of robust unseen-course performance.
 
 ## Adding an idea (template)
 
@@ -70,6 +169,14 @@ experiment log once tried, with the result and the commit or pull request.
 | 2026-12-13 | Lead for All agent, level 1, 9 actions, jump released after 3 frames | Stuck at 42 tiles: short hops could not climb the first wall | Fixed before merge |
 | 2026-12-13 | Jump held for the whole move, retrained on level 1 (1M moves) | 91 of 173 tiles, clears level 1 in 20% of attempts | PR #43 |
 | 2026-12-13 | Trained on levels 1–4 (2M moves), level 5 held out | 22% on training levels, 6% on level 5: no better than level-1-only on the unseen level | PR #47 |
+| 2026-12-13 | Five Coin Picker courses and RL audio; original course parity | Four new layouts traversable by rule-based engine playtests; 2,000 baseline moves unchanged; no claim of neural mastery | [#39](https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/pull/39), [#40](https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/pull/40) |
+| 2026-12-13 | Frozen, scratch and transfer modes; L1–2 curriculum / L3–5 holdout | Exact checkpoint clone and frozen-weight preservation; 653 curriculum checks; full offline retraining not complete | [#41](https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/pull/41), [#42](https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/pull/42) |
+| 2026-12-13 | Baseline checkpoint evaluation, 5k additional RL decisions each, release gate | Neither view cleared both courses; gate rejected both without overwriting files | [#44](https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/pull/44) |
+| 2026-12-13 | Elite replay, continual learning, regression guard | 38 checks passed on memory/update/guard behavior; no long-run convergence evidence | [#45](https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/pull/45) |
+| 2026-12-13 | Reward-guided evolutionary fine-tuning | Full-screen 20/20 each L1–2; partial candidate 10/10 L2, ~87% L1; partial not shipped | [#46](https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/pull/46) |
+| 2026-12-13 | User-observed live failure to consolidate | One clear in 285 attempts (~0.35%); historical maximum hid low repeatability; no controlled causal attribution | User screenshot / session report |
+| 2026-12-13 | Skill consolidation, protected neural specialists, browser-local persistence | 26 assertions; real full-view L1–2 replay after destroying working weights and export/import; toy lucky-run consolidation. Real browser IndexedDB not tested; specialist retention differs from shared mastery | [#48](https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/pull/48) |
+| 2026-12-13 | PER, n-step, exploration bursts, 17 controls, model + tuning portability | 42 assertions: arithmetic, real environment smoke learning, exact Float32 round-trip, tuning history, invalid file rejection. No controlled improvement curve; browser file UI unverified | [#52](https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/pull/52) |
 
 ## References
 
@@ -80,3 +187,27 @@ experiment log once tried, with the result and the commit or pull request.
 - Raileanu et al. (2021). Automatic data augmentation for generalization in deep RL. arXiv:2006.12862
 - Ecoffet et al. (2021). First return, then explore. *Nature* 590.
 - Agarwal et al. (2021). Deep reinforcement learning at the edge of the statistical precipice. NeurIPS. arXiv:2108.13264
+
+### Additional primary research for Coin Picker
+
+- van Hasselt, Guez & Silver (2016). [Deep Reinforcement Learning with Double Q-learning](https://arxiv.org/abs/1509.06461). AAAI.
+- Schaul et al. (2016). [Prioritized Experience Replay](https://arxiv.org/abs/1511.05952). ICLR.
+- Hester et al. (2018). [Deep Q-learning from Demonstrations](https://arxiv.org/abs/1704.03732). AAAI.
+- Oh et al. (2018). [Self-Imitation Learning](https://proceedings.mlr.press/v80/oh18b.html). ICML.
+- Ross, Gordon & Bagnell (2011). [A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning](https://proceedings.mlr.press/v15/ross11a.html). AISTATS (DAgger).
+- Rolnick et al. (2019). [Experience Replay for Continual Learning](https://proceedings.neurips.cc/paper_files/paper/2019/hash/fa7cdfad1a5aaf8370ebeda47a1ff1c3-Abstract.html). NeurIPS (CLEAR).
+- Osband et al. (2016). [Deep Exploration via Bootstrapped DQN](https://arxiv.org/abs/1602.04621). NeurIPS.
+- Fortunato et al. (2018). [Noisy Networks for Exploration](https://arxiv.org/abs/1706.10295). ICLR.
+- Wang et al. (2016). [Dueling Network Architectures for Deep Reinforcement Learning](https://proceedings.mlr.press/v48/wangf16.html). ICML.
+- Bellemare, Dabney & Munos (2017). [A Distributional Perspective on Reinforcement Learning](https://proceedings.mlr.press/v70/bellemare17a.html). ICML.
+- Kapturowski et al. (2019). [Recurrent Experience Replay in Distributed Reinforcement Learning](https://openreview.net/pdf/387fb2fcee8f74c53cf707a9856f40c458f33933.pdf). ICLR (R2D2).
+- Obando Ceron & Castro (2021). [Revisiting Rainbow: Promoting more Insightful and Inclusive Deep Reinforcement Learning Research](https://proceedings.mlr.press/v139/ceron21a.html). ICML.
+- Schulman et al. (2017). [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347).
+- Henderson et al. (2018). [Deep Reinforcement Learning that Matters](https://arxiv.org/abs/1709.06560). AAAI.
+- Ng, Harada & Russell (1999). [Policy Invariance under Reward Transformations: Theory and Application to Reward Shaping](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/NgHaradaRussell-shaping-ICML1999.pdf). ICML.
+
+### Linked foundational references (also listed above)
+
+[DQN](https://www.nature.com/articles/nature14236) · [Rainbow](https://arxiv.org/abs/1710.02298) · [Procgen](https://proceedings.mlr.press/v119/cobbe20a.html) · [RAD](https://arxiv.org/abs/2004.14990) · [DrAC](https://arxiv.org/abs/2006.12862) · [Go-Explore](https://www.nature.com/articles/s41586-020-03157-9) · [Statistical Precipice / rliable](https://agarwl.github.io/rliable/).
+
+Research record: literature and source-code inspection on 2026-12-13, based on repository main at `bdf8384f5e2146040e765b8efdcd0dee25a22871`. This is a living engineering review, not a systematic literature review or a new benchmark run.
