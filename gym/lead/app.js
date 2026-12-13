@@ -561,7 +561,7 @@
   // Two ways of seeing (a window around the hero, or the whole screen), and three ways to run
   // each: a frozen pre-trained network, a fresh one learning from scratch, or the pre-trained
   // one carrying on learning. Learning agents replay their best runs so they don't repeat old
-  // mistakes, and keep a copy of their best policy so far that you can restore.
+  // mistakes; what you watch is a champion that is only replaced by a measurably better version.
   const arena = $('arena');
   let mode = 'play', kind = 'frozen-full', speed = 15, agentStage = 4, agentEnv = null, playSaved = null;
   const fmt = n => Math.round(n).toLocaleString('en-GB');
@@ -581,8 +581,8 @@
   const courses = {}, course = i => courses[i] ?? (courses[i] = new Lead.Game(1, i).arena - 3);
   const notes = {
     frozen: 'A network trained offline on the four training levels, then loaded here and frozen: it never learns anything new, and plays without exploring. It has never seen level 5, the test level.',
-    scratch: 'A fresh network learning in your browser from random button presses, on the level you pick. It replays its best runs so it doesn\'t repeat old mistakes. On Very fast it starts to get past the first robots after a few hundred attempts.',
-    tune: 'The pre-trained network, carrying on learning in your browser on the level you pick. It explores a little, replays its best runs, and keeps a copy of its best policy so far, which you can restore if it gets worse. Once it learns on level 5, that level is no longer an unseen test for it.',
+    scratch: 'Learning from scratch, out of sight, on the level you pick, replaying its best runs. What you watch is its champion: a copy that is only replaced when a newer version, tested on three fixed runs without random moves, gets further, or as far but faster, or as far and as fast with more Pb, and never loses a run the champion cleared. So what you watch never gets worse.',
+    tune: 'The pre-trained network carrying on learning, out of sight, on the level you pick. What you watch is its champion, starting as the pre-trained network: a newer version replaces it only if, on three fixed runs without random moves, it gets further, or as far but faster, or as far and as fast with more Pb, and never loses a run the champion cleared. So what you watch never gets worse. Once it learns on level 5, that level is no longer an unseen test for it.',
   };
   const viewText = v => v === 'full' ? 'the whole screen' : 'a 10 × 8 window around the hero';
   function viewGrid(f, w, h) {
@@ -596,8 +596,46 @@
     if (learn === 'tune' && !pre) return null;
     const agent = new CoinLearning.Learner(F, actions, {...LIVE_OPTIONS, ...(pre ? {epsStart: .15, epsSteps: 40000, warmup: 500} : {})});
     if (pre) { agent.net.copyFrom(pre.net); agent.target.copyFrom(pre.net); }
-    agent.history = []; agent.best = null; agent.bestAvg = -1;
+    agent.trainEnv = null; agent.sinceOffer = 0; agent.trainAttempts = [];
+    agent.champ = makeChampion(k, agent.net);
     return agent;
+  }
+  // the shown policy: a champion that is only replaced by a measurably better challenger
+  function makeChampion(k, net) {
+    const {view} = spec(k), stage = agentStage, F = F_OF(k), C = course(stage);
+    const ch = new GymChampion.Champion({
+      runs: [101, 202, 303].map(seed => ({seed})), actions: ACTIONS_OF(k),
+      features: env => env.features(new Float32Array(F)),
+      play: {
+        start: run => new Lead.LeadEnv2({random: Gym.seeded(run.seed), stage, view}),
+        step: (env, a) => env.step(a),
+        // reaching the boss arena is 90%; the last 10% is damage to the boss; a clear is 100%
+        measure: (env, o) => {
+          const b = env.game.boss, boss = b && b.maxHp && isFinite(b.maxHp) ? 1 - Math.max(0, b.hp) / b.maxHp : 0;
+          const progress = o.result === 'cleared' ? 1 : .9 * Math.min(1, env.distance / C) + .1 * boss;
+          return {progress, cleared: o.result === 'cleared', extra: env.game.score};
+        },
+      },
+    });
+    ch.stage = stage; ch.setChampion(net);
+    return ch;
+  }
+  // learning happens out of sight on its own copy of the level, with exploration
+  function trainSome(live, n) {
+    const F = F_OF(kind), actions = ACTIONS_OF(kind), {view} = spec(kind);
+    if (live.champ.stage !== agentStage) live.champ = makeChampion(kind, live.champ.net);
+    for (let i = 0; i < n; i++) {
+      if (!live.trainEnv) { live.trainEnv = new Lead.LeadEnv2({stage: agentStage, view}); live.beginEpisode(agentStage); }
+      const env = live.trainEnv, s = env.features(new Float32Array(F)), a = live.choose(s), o = env.step(actions[a]);
+      live.remember(s, a, o.reward, env.features(new Float32Array(F)), o.done);
+      if (o.done) {
+        const cleared = o.result === 'cleared', pct = cleared ? 100 : Math.min(100, 100 * env.distance / course(agentStage));
+        live.finishEpisode(pct / 100, cleared); live.trainAttempts.push(pct); live.trainEnv = null;
+        if (++live.sinceOffer >= 3 && live.champ.offer(live.net)) live.sinceOffer = 0;
+      }
+    }
+    const ev = live.champ.tick(40);
+    if (ev) { if (ev.kind === 'promoted') panel.netChanged(); refreshAgent(); }
   }
   const learner = () => learners[kind] || (learners[kind] = makeLearner(kind));
   function refreshAgent() {
@@ -608,13 +646,16 @@
     const pre = nets[view];
     $('agent-note').textContent = (learn !== 'scratch' && !pre ? 'This pre-trained network is still training offline and will appear here soon. ' : '') + notes[learn] + ` It sees ${viewText(view)}.`;
     $('reset').hidden = learn === 'frozen';
-    $('restore').hidden = learn === 'frozen'; $('restore').disabled = !(live && live.best);
+
     const label = `${fmt(F_OF(kind))} → 128 → 64 → ${ACTIONS_OF(kind).length}`;
     if (learn === 'frozen') {
       panel.setStatus({live: false, text: `Frozen · ${view === 'full' ? 'full screen' : 'partial view'}`, train: pre ? `${fmt(pre.moves)} moves · ${fmt(pre.episodes)} attempts offline` : 'still training…', curve: pre ? pre.curve.map(p => p.avg) : []});
       panel.setBrainLabel(label + ' · frozen weights');
     } else {
-      panel.setStatus({live: true, text: learn === 'tune' ? 'Learning on from pre-trained' : 'Learning from scratch', train: `${fmt(live ? live.steps : 0)} moves · ${fmt(list.length)} attempts${live && live.best ? ` · best average ${Math.round(live.bestAvg)}%` : ''}`, curve: smoothed(list.map(a => a.d))});
+      const ch = live && live.champ, rec = ch && ch.history.length ? ch.history[ch.history.length - 1] : null;
+      panel.setStatus({live: true, text: learn === 'tune' ? 'Learning on from pre-trained' : 'Learning from scratch',
+        train: `${fmt(live ? live.steps : 0)} practice moves · champion ${rec ? `${rec.progress}%${rec.cleared ? ` · ${rec.cleared}/${rec.runs} cleared` : ''}` : 'being measured'} · ${ch ? ch.promotions : 0} promoted, ${ch ? ch.rejections : 0} turned down`,
+        curve: ch ? ch.history.filter(h => h.kind !== 'rejected').map(h => h.progress) : []});
       panel.setBrainLabel(label + (learn === 'tune' ? ' · fine-tuning' : ' · fresh weights'));
     }
     drawChart();
@@ -626,17 +667,16 @@
     game = agentEnv.game;
     if (theme !== themeFor(agentStage)) { theme = themeFor(agentStage); resetWeather(); }
     stageIndex = agentStage; lastCam = 0;
-    const live = spec(kind).learn !== 'frozen' ? learner() : null;
-    if (live) live.beginEpisode(agentStage);
   }
   function decide(render) {
     const {learn, view} = spec(kind), live = learn !== 'frozen' ? learner() : null;
-    const net = live ? live.net : nets[view] && nets[view].net;
+    if (live) trainSome(live, speed > 60 ? 6 : 4);
+    const net = live ? live.champ.net : nets[view] && nets[view].net;
     if (!net) return;
     const F = F_OF(kind), actions = ACTIONS_OF(kind), V = VIEW_OF(kind);
     const s = agentEnv.features(new Float32Array(F));
     const greedy = argmax(net.forward(s));
-    const a = live ? live.choose(s) : greedy;
+    const a = greedy;
     if (render) {
       const p = agentEnv.game.player;
       panel.setSees([{grid: viewGrid(s, V.w, V.h), size: V.w, label: view === 'full' ? 'The whole screen' : 'A window around the hero'},
@@ -646,27 +686,14 @@
     }
     const o = agentEnv.step(actions[a]);
     frame += 4; updateWeather(game.camera);
-    if (live) {
-      live.remember(s, a, o.reward, agentEnv.features(new Float32Array(F)), o.done);
-      if (live.steps % 400 === 0) panel.netChanged();
-      panel.setMemory({size: live.size, capacity: live.capacity, sinceSync: live.steps % live.syncEvery, syncEvery: live.syncEvery, learning: live.size >= live.warmup});
-    }
+    if (live) panel.setMemory({size: live.size, capacity: live.capacity, sinceSync: live.steps % live.syncEvery, syncEvery: live.syncEvery, learning: live.size >= live.warmup});
     if (render) {
       panel.gameText = `${Math.round(agentEnv.distance)} tiles`;
-      panel.step({move: actions[a], reward: o.reward, exploration: live ? live.exploration : 0, explored: a !== greedy});
+      panel.step({move: actions[a], reward: o.reward, exploration: live ? live.exploration : 0, explored: false});
     }
     if (o.done) {
       const pct = Math.min(100, 100 * agentEnv.distance / course(agentStage)), cleared = o.result === 'cleared';
       (attempts[key()] = attempts[key()] || []).push({d: Math.round(agentEnv.distance), cleared});
-      if (live) {
-        live.finishEpisode(pct / 100, cleared);
-        // keep the best policy so far, judged on the last 20 attempts
-        live.history.push(cleared ? 100 : pct);
-        if (live.history.length >= 20) {
-          const avg = live.history.slice(-20).reduce((x, y) => x + y, 0) / 20;
-          if (avg > live.bestAvg + 1) { live.bestAvg = avg; live.best = CoinLearning.clone(live.net); }
-        }
-      }
       newAttempt(); refreshAgent();
     }
   }
@@ -763,7 +790,7 @@
     newAttempt(); refreshAgent();
   }));
   $('reset').addEventListener('click', () => { learners[kind] = makeLearner(kind); for (const k in attempts) if (k.startsWith(kind)) delete attempts[k]; panel.netChanged(); newAttempt(); refreshAgent(); });
-  $('restore').addEventListener('click', () => { const live = learners[kind]; if (!live || !live.best) return; live.restore(live.best); panel.netChanged(); newAttempt(); refreshAgent(); });
+
   document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
     speed = Number(b.dataset.speed);
     document.querySelectorAll('[data-speed]').forEach(o => o.setAttribute('aria-pressed', o === b));
