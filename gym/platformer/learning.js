@@ -10,7 +10,7 @@
       this.priority=new Float32Array(this.capacity);
       this.elites=new Map();this.trajectory=[];this.level=0;this.visits=new Set();
       this.completed=0;this.rejected=0;this.recoveryCount=0;
-      this.successes=new Map();this.skills=new Map();this.levelAttempts=new Map();
+      this.successes=new Map();this.skills=new Map();this.levelAttempts=new Map();this.memoryRevision=0;
       this.consolidation=null;this.consolidationRuns=0;this.lastConsolidation=new Map();this.acting=null;this.episodeEpsilon=0;
       this.episodeMode='practice';this.explored=0;this.skillSeeds=[17,37,61];
       this.Env=options.Env||null;
@@ -49,7 +49,7 @@
         const trace=this.trajectory.map(t=>({s:t.s,a:t.a}));
         if(this.trajectory[this.trajectory.length-1].done){
           const previous=records.find(x=>x.length===trace.length&&x.every((t,i)=>t.a===trace[i].a));
-          if(!previous){records.push(trace);records.sort((a,b)=>a.length-b.length);if(records.length>4)records.pop();this.successes.set(this.level,records);}
+          if(!previous){records.push(trace);records.sort((a,b)=>a.length-b.length);if(records.length>4)records.pop();this.successes.set(this.level,records);this.memoryRevision++;}
           if(!this.skills.has(this.level)&&!this.consolidation&&this.Env)this.startConsolidation(this.level,this.acting,this.explored===0);
         }
       }
@@ -142,18 +142,19 @@
         c.env=null;c.seedIndex++;
         if(c.seedIndex<this.skillSeeds.length)continue;
         // Immutable neural checkpoint certified by independent end-to-end runs.
-        this.skills.set(c.level,{net:clone(c.net),runs:this.skillSeeds.length,updates:c.updates});
+        this.skills.set(c.level,{net:clone(c.net),runs:this.skillSeeds.length,updates:c.updates});this.memoryRevision++;
         this.consolidationRuns++;this.consolidation=null;
         return {level:c.level,mastered:true};
       }
       return null;
     }
     restore(net){this.net.copyFrom(net);this.target.copyFrom(net);this.net.adam=null;this.recoveryCount++;}
+    seedSkill(level,net,runs){if(!this.skills.has(level)&&runs>=this.skillSeeds.length)this.skills.set(level,{net:clone(net),runs,updates:0});}
     exportMemory(){return {version:1,inputs:this.inputs,sizes:[...this.net.sizes],successes:[...this.successes],skills:[...this.skills].map(([level,s])=>[level,{runs:s.runs,updates:s.updates,weights:s.net.W.map(w=>new Float32Array(w)),biases:s.net.b.map(b=>new Float32Array(b))}])};}
     importMemory(data){
       if(!data||data.version!==1||data.inputs!==this.inputs||JSON.stringify(data.sizes)!==JSON.stringify(this.net.sizes))return false;
       for(const [level,records] of data.successes||[]){if(!Number.isInteger(level)||level<0||level>4||!Array.isArray(records))continue;const current=this.successes.get(level)||[];for(const trace of records){if(!Array.isArray(trace)||!trace.length||trace.length>2048||!trace.every(t=>t.s instanceof Int16Array&&t.s.length===this.inputs&&Number.isInteger(t.a)&&t.a>=0&&t.a<this.actions.length))continue;if(!current.some(x=>x.length===trace.length&&x.every((t,i)=>t.a===trace[i].a)))current.push(trace);}if(current.length)this.successes.set(level,current.sort((a,b)=>a.length-b.length).slice(0,4));}
-      for(const [level,s] of data.skills||[]){if(this.skills.has(level)||!this.successes.has(level)||s.runs!==this.skillSeeds.length)continue;const n=clone(this.net);if(!Array.isArray(s.weights)||!Array.isArray(s.biases)||!n.W.every((w,i)=>s.weights[i]?.length===w.length&&s.biases[i]?.length===n.b[i].length))continue;n.W.forEach((w,i)=>{w.set(s.weights[i]);n.b[i].set(s.biases[i]);});if(n.W.some(w=>!w.every(Number.isFinite))||n.b.some(w=>!w.every(Number.isFinite)))continue;this.skills.set(level,{net:n,runs:s.runs,updates:s.updates});}
+      for(const [level,s] of data.skills||[]){if(this.skills.has(level)||!this.successes.has(level)||!Number.isInteger(s.runs)||s.runs<this.skillSeeds.length)continue;const n=clone(this.net);if(!Array.isArray(s.weights)||!Array.isArray(s.biases)||!n.W.every((w,i)=>s.weights[i]?.length===w.length&&s.biases[i]?.length===n.b[i].length))continue;n.W.forEach((w,i)=>{w.set(s.weights[i]);n.b[i].set(s.biases[i]);});if(n.W.some(w=>!w.every(Number.isFinite))||n.b.some(w=>!w.every(Number.isFinite)))continue;this.skills.set(level,{net:n,runs:s.runs,updates:s.updates});}
       return true;
     }
   }
