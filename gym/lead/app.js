@@ -759,11 +759,18 @@
       $('var-note').textContent = e.variations.note || '';
       $('var-exp').hidden = false;
     }
+    if (e.seeds) {
+      const groups = [['Fixed levels only', e.seeds.fixed, ' one'], ['Bold variations', e.seeds.bold, ' net']];
+      const sbar = metric => groups.map(([name, g, cls]) => `<span>${name}</span><div class="bar2${cls}"><i style="width:${Math.min(100, g[metric].iqm)}%"></i></div><b>${Math.round(g[metric].iqm)}% <small>[${Math.round(g[metric].lo)}–${Math.round(g[metric].hi)}] · runs ${g.runs.map(r => Math.round(r[metric])).join(', ')}</small></b>`).join('');
+      $('seed-test').innerHTML = sbar('test'); $('seed-new').innerHTML = sbar('variations'); $('seed-fixed').innerHTML = sbar('fixed');
+      $('seed-note').textContent = e.seeds.note || '';
+      $('seed-exp').hidden = false;
+    }
     drawExperiment();
   }
   // pre-trained networks: the second generation if present, else the older full-screen one
   const getJSON = f => fetch(f).then(r => r.ok ? r.json() : null).catch(() => null);
-  Promise.all([getJSON('network-v2-partial.json?v=1'), getJSON('network-v2-full.json?v=1'), getJSON('network-multi.json?v=1'), getJSON('experiment.json?v=3')]).then(([p, f, m, e]) => {
+  Promise.all([getJSON('network-v2-partial.json?v=1'), getJSON('network-v2-full.json?v=1'), getJSON('network-multi.json?v=1'), getJSON('experiment.json?v=4')]).then(([p, f, m, e]) => {
     if (p) nets.partial = {...p, net: NN.MLP.fromJSON(p.net)};
     if (f) nets.full = {...f, net: NN.MLP.fromJSON(f.net)};
     else if (m) nets.full = {...m, net: NN.MLP.fromJSON(m.net), v1: true};
