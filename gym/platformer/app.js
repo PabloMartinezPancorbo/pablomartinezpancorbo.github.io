@@ -127,7 +127,7 @@
       if (p.dead) name = 'piaJump';
       else if (!p.onGround && !p.won) name = 'piaJump';
       else if (p.skidding) name = 'piaSkid';
-      else if (Math.abs(p.vx) > .2 || (p.won && p.winTime > .1)) name = Math.floor(p.walkPhase * 2) % 2 ? 'piaWalk' : 'pia';
+      else if (Math.abs(p.vx) > .2 || (p.won && p.winTime > .1)) name = ['piaRun1', 'piaRun2', 'piaRun3', 'piaRun2'][Math.floor(p.walkPhase * 2.5) % 4];
       if (p.facing < 0) name += 'L';
       bx.drawImage(SP[name], Math.round(p.x * T - ox - 2.2), Math.round((p.y + Platformer.H) * T - 16));
     }
