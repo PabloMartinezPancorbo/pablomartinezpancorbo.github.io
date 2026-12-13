@@ -28,9 +28,13 @@
   }
 
   // ---- State --------------------------------------------------------------------------
-  let mode = 'agent', view = 'full', speed = 30;
+  // kind: 'trained' or 'net' (neural networks), 'full' or 'simple' (lookup tables)
+  let mode = 'agent', kind = 'trained', view = 'full', speed = 30;
+  let network = null;                    // the pre-trained network, loaded from network.json
+  const isNet = () => kind === 'trained' || kind === 'net';
+  const NET_OPTIONS = {hidden: [64, 64], gamma: 0.97, lr: 3e-4, epsSteps: 45000, epsEnd: 0.02, capacity: 100000, syncEvery: 2000};
   let env = new Pong.PongEnv({view});
-  let agent = new Gym.QAgent(Pong.ACTIONS, AGENT_OPTIONS);
+  let agent = {episodes: 0};
   let points = [];                       // {won, hits} for each point the learning agent played
   let prev = snapshot(env);
 
@@ -59,6 +63,15 @@
 
   // ---- Inside the agent ------------------------------------------------------------------------
   const panel = new Viz.Panel($('inside'), {brain: 'table'});
+  const netPanel = new Viz.Panel($('inside-net'), {brain: 'net', memory: true});
+  const feats = new Float32Array(Pong.FEATURES);
+  const argmax = q => { let b = 0; for (let i = 1; i < q.length; i++) if (q[i] > q[b]) b = i; return b; };
+  const notes = {
+    trained: 'A neural network trained offline with the code on this page, then loaded here. It sees exact positions and directions as 7 numbers.',
+    net: 'A fresh neural network learning in your browser. On Very fast it needs about a minute (around 1,000 points) before it starts winning.',
+    full: 'A lookup table that sees the ball\'s column, its height relative to the paddle and its direction: about 1,400 situations.',
+    simple: 'A lookup table that only sees whether the ball is above, level with or below its paddle: 6 situations.',
+  };
   const fmt = n => Math.round(n).toLocaleString('en-GB');
   function seesFrom(e) {
     if (view === 'simple') {
@@ -71,14 +84,62 @@
       {label: 'Ball heading', value: `${vx > 0 ? '→' : '←'}${vy > 0 ? '↓' : vy < 0 ? '↑' : ''}`}];
   }
   function refreshPanel() {
+    $('inside').hidden = isNet(); $('inside-net').hidden = !isNet();
     const curve = [];
     for (let i = 0; i + 50 <= points.length; i += 50) curve.push(points.slice(i, i + 50).filter(p => p.won).length / 50);
-    panel.setStatus({live: true, text: 'Learning live', train: `${fmt(agent.episodes)} points played${curve.length ? ` · winning ${Math.round(curve[curve.length - 1] * 100)}%` : ''}`, curve});
-    panel.setBrainLabel(`${fmt(agent.q.size)} situations × 3 moves`);
+    const winning = curve.length ? ` · winning ${Math.round(curve[curve.length - 1] * 100)}%` : '';
+    if (kind === 'trained') {
+      netPanel.setStatus({live: false, text: 'Pre-trained offline',
+        train: network ? `${fmt(network.moves)} moves · ${fmt(network.points)} points · test win rate ${Math.round(network.test * 100)}%` : 'loading…',
+        curve: network ? network.curve.map(p => p[1]) : []});
+      netPanel.setBrainLabel('7 → 64 → 64 → 3');
+      netPanel.mem = null;
+    } else if (kind === 'net') {
+      netPanel.setStatus({live: true, text: 'Learning live', train: `${fmt(agent.steps)} moves · ${fmt(points.length)} points${winning}`, curve});
+      netPanel.setBrainLabel('7 → 64 → 64 → 3 · fresh weights');
+    } else {
+      panel.setStatus({live: true, text: 'Learning live', train: `${fmt(agent.episodes)} points played${winning}`, curve});
+      panel.setBrainLabel(`${fmt(agent.q.size)} situations × 3 moves`);
+    }
+    $('kind-note').textContent = notes[kind];
+    $('train').hidden = isNet(); $('reset').hidden = kind === 'trained';
+  }
+  function netSees(e) {
+    return [{label: 'Ball x', value: e.ball.x}, {label: 'Ball y', value: e.ball.y}, {label: 'Heading', value: `${e.vx > 0 ? '→' : '←'}${e.vy > 0 ? '↓' : e.vy < 0 ? '↑' : ''}`},
+      {label: 'My paddle', value: e.right}, {label: 'Their paddle', value: e.left}];
   }
 
   // ---- Watching the agent learn --------------------------------------------------------------
+  function netTick(render) {
+    prev = snapshot(env);
+    const s = env.features(new Float32Array(Pong.FEATURES));
+    const net = kind === 'trained' ? network.net : agent.net;
+    let a;
+    if (kind === 'trained') a = argmax(net.forward(s)); else a = agent.choose(s);
+    if (render) {
+      netPanel.setSees(netSees(env)); netPanel.setNet(net, s, a, Pong.ACTIONS);
+      netPanel.seesText = '7 numbers'; netPanel.brainText = 'neural network';
+    }
+    const out = env.step(Pong.ACTIONS[a]);
+    if (kind === 'net') {
+      agent.remember(s, a, out.reward, env.features(new Float32Array(Pong.FEATURES)), out.done);
+      if (agent.steps % 400 === 0) netPanel.netChanged();
+      netPanel.setMemory({size: agent.size, capacity: agent.capacity, sinceSync: agent.steps % agent.syncEvery, syncEvery: agent.syncEvery, learning: agent.size >= agent.warmup});
+    }
+    if (render) {
+      netPanel.gameText = `${env.hits} return${env.hits === 1 ? '' : 's'}`;
+      netPanel.step({move: Pong.ACTIONS[a], reward: out.reward, exploration: kind === 'net' ? agent.exploration : 0, explored: kind === 'net' && a !== argmax(net.forward(s))});
+    }
+    if (out.done) {
+      points.push({won: out.result === 'scored', hits: env.hits});
+      if (points.length > 20000) points.splice(0, points.length - 20000);
+      agent.episodes = (agent.episodes || 0) + 1;
+      env.reset(); prev = snapshot(env);
+      updateAgentStats(); drawChart(); refreshPanel();
+    }
+  }
   function agentTick(render) {
+    if (isNet()) { if (kind === 'net' || network) netTick(render); return; }
     prev = snapshot(env);
     const state = env.observe();
     if (render) panel.setSees(seesFrom(env));
@@ -110,8 +171,11 @@
     $('a-ret').textContent = recent.length ? (recent.reduce((s, p) => s + p.hits, 0) / recent.length).toFixed(1) : '–';
   }
   function newAgent() {
+    view = kind === 'simple' ? 'simple' : 'full';
     env = new Pong.PongEnv({view});
-    agent = new Gym.QAgent(Pong.ACTIONS, AGENT_OPTIONS);
+    agent = kind === 'net' ? new NN.DQNAgent(Pong.FEATURES, Pong.ACTIONS, NET_OPTIONS)
+      : kind === 'trained' ? {episodes: 0} : new Gym.QAgent(Pong.ACTIONS, AGENT_OPTIONS);
+    netPanel.netChanged();
     points = []; prev = snapshot(env);
     updateAgentStats(); drawChart(); refreshPanel(); draw(0);
   }
@@ -123,11 +187,15 @@
     env.reset(); prev = snapshot(env); updateAgentStats(); drawChart(); refreshPanel(); draw(0);
   });
   $('reset').addEventListener('click', newAgent);
-  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
-    view = b.dataset.view;
-    document.querySelectorAll('[data-view]').forEach(o => o.setAttribute('aria-pressed', o === b));
+  document.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => {
+    kind = b.dataset.kind;
+    document.querySelectorAll('[data-kind]').forEach(o => o.setAttribute('aria-pressed', o === b));
     newAgent();
   }));
+  fetch('network.json?v=1').then(r => r.json()).then(data => {
+    network = {...data, net: NN.MLP.fromJSON(data.net)};
+    netPanel.netChanged(); refreshPanel(); showNetworkResults();
+  }).catch(error => console.warn('Could not load the trained network', error));
   document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
     speed = Number(b.dataset.speed);
     document.querySelectorAll('[data-speed]').forEach(o => o.setAttribute('aria-pressed', o === b));
@@ -147,7 +215,7 @@
     const y = v => h - pad - v * (h - pad - top);
     gc.strokeStyle = colors.line; gc.setLineDash([4 * dpr, 4 * dpr]);
     gc.beginPath(); gc.moveTo(0, y(.5)); gc.lineTo(w, y(.5)); gc.stroke(); gc.setLineDash([]);
-    gc.strokeStyle = view === 'full' ? colors.teal : colors.accent; gc.lineWidth = 2 * dpr; gc.beginPath();
+    gc.strokeStyle = isNet() ? colors.ink : view === 'full' ? colors.teal : colors.accent; gc.lineWidth = 2 * dpr; gc.beginPath();
     bins.forEach((v, i) => gc[i ? 'lineTo' : 'moveTo']((i / (bins.length - 1)) * w, y(v)));
     gc.stroke();
     gc.fillStyle = colors.teal; gc.fillText('100%', 0, 11 * dpr);
@@ -268,16 +336,30 @@
     ec.strokeStyle = colors.line; ec.lineWidth = dpr;
     ec.beginPath(); ec.moveTo(0, h - pad + .5); ec.lineTo(w, h - pad + .5); ec.stroke();
     ec.font = `${11 * dpr}px Code, monospace`; ec.fillStyle = colors.teal;
-    if (!experiment) { ec.fillText('NOT RUN YET', 0, h / 2); return; }
+    if (!experiment && !network) { ec.fillText('NOT RUN YET', 0, h / 2); return; }
     const y = v => h - pad - v * (h - pad - top);
-    for (const [type, color] of [['full', colors.teal], ['simple', colors.accent]]) {
+    for (const [type, color] of experiment ? [['full', colors.teal], ['simple', colors.accent]] : []) {
       const curve = experiment[type].curve;
       ec.strokeStyle = color; ec.lineWidth = 2 * dpr; ec.beginPath();
       curve.forEach((v, i) => ec[i ? 'lineTo' : 'moveTo']((i / (curve.length - 1)) * w, y(v)));
       ec.stroke();
     }
+    if (network) {
+      ec.strokeStyle = colors.ink; ec.lineWidth = 2 * dpr; ec.beginPath();
+      network.curve.forEach(([pts, v], i) => ec[i ? 'lineTo' : 'moveTo'](Math.min(pts / POINTS, 1) * w, y(v)));
+      ec.stroke();
+    }
     ec.fillStyle = colors.teal; ec.fillText('100% OF POINTS WON', 0, 11 * dpr);
     ec.textAlign = 'right'; ec.fillText(`${POINTS.toLocaleString('en-GB')} POINTS`, w, h - 3 * dpr); ec.textAlign = 'left';
+  }
+  function showNetworkResults() {
+    if (!network) return;
+    const reach = network.curve.find(([, v]) => v >= .6);
+    $('e-reach-net').textContent = reach ? reach[0].toLocaleString('en-GB') : '–';
+    const last = network.curve.slice(-3);
+    $('e-final-net').textContent = Math.round(100 * last.reduce((a, [, v]) => a + v, 0) / last.length) + '%';
+    $('e-test-net').textContent = Math.round(network.test * 100) + '%';
+    drawExperiment();
   }
   function runExperiment() {
     const button = $('run-exp'); button.disabled = true;
@@ -304,7 +386,7 @@
         result[type].curve = curve;
         const reach = curve.findIndex(v => v >= .6);
         const last = curve.slice(-5);
-        $('e-states-' + type).textContent = Math.round(result[type].states / RUNS).toLocaleString('en-GB');
+        $('e-states-' + type).textContent = Math.round(result[type].states / RUNS).toLocaleString('en-GB') + ' situations';
         $('e-reach-' + type).textContent = reach < 0 ? `not within ${POINTS.toLocaleString('en-GB')}` : ((reach + 1) * BIN).toLocaleString('en-GB');
         $('e-final-' + type).textContent = Math.round(100 * last.reduce((a, b) => a + b, 0) / last.length) + '%';
       }

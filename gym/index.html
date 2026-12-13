@@ -39,22 +39,22 @@
 
     <main class="games">
       <a href="../snake/">
-        <span class="eyebrow out">Q-learning <span>/</span> 11 signals</span>
+        <span class="eyebrow out">Lookup table <span>/</span> Neural network</span>
         <h2>Snake</h2>
-        <p>Deadly walls or wormholes. Watch the agent learn to chase apples, and see which version it learns better.</p>
+        <p>Deadly walls or wormholes. A lookup table seeing 11 signals against a network seeing a 7 × 7 window: which learns better, and on which version?</p>
       </a>
       <a href="maze/">
-        <span class="eyebrow out">Q-learning <span>/</span> Grid world</span>
+        <span class="eyebrow out">Lookup table <span>/</span> Neural network</span>
         <h2>Maze runner</h2>
-        <p>A single square finds its way out of a random maze. Watch its map of the maze fill in, and test whether deadly walls make learning harder.</p>
+        <p>A lookup table memorises one maze; a network trained on thousands finds its way out of mazes it has never seen. Test both.</p>
       </a>
       <a href="pong/">
-        <span class="eyebrow out">Q-learning <span>/</span> Two views</span>
+        <span class="eyebrow out">Lookup table <span>/</span> Neural network</span>
         <h2>Pong</h2>
-        <p>Play against a trained agent, or watch one learn to return the ball. Then test how much it needs to see to play well.</p>
+        <p>Play against a trained agent, or compare two lookup tables and a network learning to return the ball.</p>
       </a>
       <a href="invaders/">
-        <span class="eyebrow out">Deep Q-network <span>/</span> Neural network</span>
+        <span class="eyebrow out">Lookup table <span>/</span> Neural network</span>
         <h2>Invaders</h2>
         <p>Too many situations for a lookup table, so a small neural network takes over. Watch it play, watch it learn live, and see how it compares.</p>
       </a>
@@ -63,6 +63,7 @@
     <section class="ideas">
       <p class="eyebrow">How the gym works</p>
       <p>Each game exposes the same four things: start a new attempt, describe what the agent can see, list the moves it may make, and take a move, returning a reward and whether the attempt is over. That is the same contract used by standard reinforcement learning toolkits, so any agent can play any game.</p>
+      <p>Every game has two kinds of brain: a lookup table (tabular Q-learning) and a neural network (a deep Q-network with experience replay and a target network). The networks are written from scratch in plain JavaScript and trained offline with the same code the pages run.</p>
       <p><a class="textlink" href="https://github.com/PabloMartinezPancorbo/snakeproject">Code on GitHub</a></p>
     </section>
   </div>

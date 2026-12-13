@@ -7,6 +7,7 @@
   const W = 24, H = 16, PADDLE = 4;
   const ACTIONS = ['UP', 'STAY', 'DOWN'];
   const REWARD = {hit: 1, miss: -10, point: 2};
+  const FEATURES = 7;
 
   // What the agent sees.
   //   full:   ball column, ball row relative to its paddle, ball direction
@@ -40,6 +41,19 @@
       this.humanMove = 0; this.human = false;
     }
     observe() { return VIEWS[this.view](this); }
+
+    // What the neural network sees: exact positions and directions as numbers.
+    features(out = new Float32Array(FEATURES)) {
+      const mid = this.right + PADDLE / 2 - .5;
+      out[0] = this.ball.x / (W - 1);
+      out[1] = this.ball.y / (H - 1);
+      out[2] = this.vx;
+      out[3] = this.vy;
+      out[4] = mid / (H - 1);
+      out[5] = (this.ball.y - mid) / H;
+      out[6] = (this.left + PADDLE / 2 - .5) / (H - 1);
+      return out;
+    }
 
     // The computer player follows the ball, but not perfectly.
     computer() {
@@ -93,7 +107,7 @@
     }
   }
 
-  const api = {W, H, PADDLE, ACTIONS, REWARD, VIEWS, PongEnv};
+  const api = {W, H, PADDLE, ACTIONS, REWARD, VIEWS, FEATURES, PongEnv};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Pong = api;
 })(this);

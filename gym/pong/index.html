@@ -10,7 +10,7 @@
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
   </script>
   <link rel="stylesheet" href="../../assets/portfolio.css?v=4">
-  <link rel="stylesheet" href="../gym.css?v=3">
+  <link rel="stylesheet" href="../gym.css?v=4">
   <style>
     .board { aspect-ratio:3/2 }
     .score { position:absolute; top:.4em; left:0; right:0; display:flex; justify-content:center; gap:2.2em; font:400 clamp(1.6rem,4vw,2.6rem)/1 var(--title); color:var(--line); pointer-events:none; font-variant-numeric:tabular-nums }
@@ -21,6 +21,7 @@
     .pad .down { grid-column:2 }
     .legend .full i { background:var(--teal) }
     .legend .simple i { background:var(--accent) }
+    .legend .netl i { background:var(--ink) }
     .compare .chip.primary { margin-top:1em }
     .compare .status { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-top:.8em; min-height:1.3em }
   </style>
@@ -59,6 +60,7 @@
           <button class="down" data-move="1" type="button" aria-label="Down">↓</button>
         </div>
         <div class="agent-only" id="inside"></div>
+        <div class="agent-only" id="inside-net"></div>
       </div>
 
       <div>
@@ -74,9 +76,11 @@
 
         <div class="options agent-only">
           <div class="edges" role="group" aria-label="What the agent sees">
-            <span>Agent sees</span>
-            <button class="chip" data-view="full" type="button" aria-pressed="true">Everything</button>
-            <button class="chip" data-view="simple" type="button" aria-pressed="false">Only above or below</button>
+            <span>Agent</span>
+            <button class="chip" data-kind="trained" type="button" aria-pressed="true">Trained network</button>
+            <button class="chip" data-kind="net" type="button" aria-pressed="false">Network, learning live</button>
+            <button class="chip" data-kind="full" type="button" aria-pressed="false">Table, sees everything</button>
+            <button class="chip" data-kind="simple" type="button" aria-pressed="false">Table, above or below</button>
           </div>
         </div>
         <div class="stats agent-only">
@@ -96,33 +100,35 @@
         <p class="label agent-only">Share of points won, per 50 points</p>
         <canvas class="chart agent-only" id="chart" aria-label="Share of points won over time"></canvas>
         <div class="note agent-only">
-          <p>Rewards: +1 for returning the ball, +2 for winning the point, −10 for missing. "Everything" means about 1,400 situations to learn; "Only above or below" just 6.</p>
+          <p id="kind-note"></p>
+          <p>Rewards: +1 for returning the ball, +2 for winning the point, −10 for missing.</p>
         </div>
 
         <div class="compare agent-only">
           <p class="eyebrow">Experiment</p>
           <h2>How much does the agent need to see?</h2>
-          <p class="note">Trains 5 fresh agents with each view for 3,000 points against the same computer player, and tracks the share of points they win.</p>
+          <p class="note">Trains 5 fresh lookup tables with each view for 3,000 points against the same computer player, and tracks the share of points they win. The neural network's curve comes from its offline training run, against the same player.</p>
           <button class="chip primary" id="run-exp" type="button">Run the experiment</button>
           <p class="status" id="exp-status"></p>
           <canvas class="chart" id="exp-chart" aria-label="Share of points won while learning, for each view"></canvas>
-          <div class="legend"><span class="full"><i></i>Sees everything</span><span class="simple"><i></i>Only above or below</span></div>
+          <div class="legend"><span class="full"><i></i>Table, sees everything</span><span class="simple"><i></i>Table, above or below</span><span class="netl"><i></i>Neural network</span></div>
           <table>
-            <thead><tr><th></th><th>Everything</th><th>Above or below</th></tr></thead>
+            <thead><tr><th></th><th>Table, everything</th><th>Table, above or below</th><th>Network</th></tr></thead>
             <tbody>
-              <tr><td>Situations it can tell apart</td><td><b id="e-states-full">–</b></td><td><b id="e-states-simple">–</b></td></tr>
-              <tr><td>Points to reach 60% wins</td><td><b id="e-reach-full">–</b></td><td><b id="e-reach-simple">–</b></td></tr>
-              <tr><td>Points won, last 500</td><td><b id="e-final-full">–</b></td><td><b id="e-final-simple">–</b></td></tr>
+              <tr><td>What it sees</td><td><b id="e-states-full">–</b></td><td><b id="e-states-simple">–</b></td><td><b>7 exact numbers</b></td></tr>
+              <tr><td>Points to reach 60% wins</td><td><b id="e-reach-full">–</b></td><td><b id="e-reach-simple">–</b></td><td><b id="e-reach-net">–</b></td></tr>
+              <tr><td>Points won at the end</td><td><b id="e-final-full">–</b></td><td><b id="e-final-simple">–</b></td><td><b id="e-final-net">–</b></td></tr>
             </tbody>
           </table>
-          <p class="note" id="exp-note">The simple view learns faster because it has far less to learn. Seeing everything takes longer but usually ends up slightly stronger, probably because it can anticipate where the ball will arrive and learn to angle its returns. The gap is small, so it can flip on a single run.</p>
+          <p class="note" id="exp-note">The simple table learns fastest because it has almost nothing to learn, but levels off. The full table ends a little higher. The network sees exact positions instead of buckets. It starts slower, then overtakes both while still exploring a little, and in a test of 300 points without exploring it won <span id="e-test-net">–</span>.</p>
         </div>
       </div>
     </main>
   </div>
   <script src="../core.js?v=1"></script>
-  <script src="../viz.js?v=2"></script>
-  <script src="pong.js?v=1"></script>
-  <script src="app.js?v=2"></script>
+  <script src="../viz.js?v=3"></script>
+  <script src="../nn.js?v=1"></script>
+  <script src="pong.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

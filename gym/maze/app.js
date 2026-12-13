@@ -20,7 +20,7 @@
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem('portfolio-theme', next); } catch {}
-    readColors(); draw(); drawChart(); drawExperiment();
+    readColors(); draw(); drawChart(); drawExperiment(); drawGeneralisation();
   });
 
   function fit(c) {
@@ -36,6 +36,9 @@
   if (![7, 10, 14].includes(size)) size = 10;
   let maze, best, env, agent, attempts = [];
   let mode = 'agent', speed = 40;
+  // brain: 'table' (lookup table, learns this maze) or 'net' (network trained offline on thousands of mazes)
+  let brain = 'table', network = null;
+  const argmax = q => { let b = 0; for (let i = 1; i < q.length; i++) if (q[i] > q[b]) b = i; return b; };
 
   function newMaze() {
     maze = Maze.generate(size, size, Math.random);
@@ -46,8 +49,8 @@
     clearExperiment();
   }
   function newAgent() {
-    env = new Maze.MazeEnv(maze, walls);
-    agent = new Gym.QAgent(Maze.ACTIONS);
+    if (brain === 'net') { env = new Maze.NetMazeEnv(maze, walls); agent = {episodes: 0, q: new Map()}; }
+    else { env = new Maze.MazeEnv(maze, walls); agent = new Gym.QAgent(Maze.ACTIONS); }
     attempts = [];
     updateAgentStats(); drawChart(); refreshPanel(); draw();
   }
@@ -59,7 +62,7 @@
     const W = canvas.width, cell = W / maze.w;
     ctx.clearRect(0, 0, W, W);
     const {w, h, tiles, exit, start} = maze;
-    const showBrain = mode === 'agent' && $('show-brain').checked;
+    const showBrain = mode === 'agent' && brain === 'table' && $('show-brain').checked;
 
     // what the agent has learned: shading by value, arrows for its preferred move
     if (showBrain) {
@@ -144,14 +147,30 @@
   function finishAttempt(result) {
     attempts.push({steps: env.steps, result});
     if (attempts.length > 2000) attempts.splice(0, attempts.length - 2000);
-    agent.endEpisode();
+    if (brain === 'net') agent.episodes++; else agent.endEpisode();
     env.reset();
     updateAgentStats(); drawChart(); refreshPanel();
   }
   // ---- Inside the agent ------------------------------------------------------------------------
   const panel = new Viz.Panel($('inside'), {brain: 'table'});
+  const netPanel = new Viz.Panel($('inside-net'), {brain: 'net'});
+  const notes = {
+    table: 'Lookup table. Rewards: −1 per step, −5 for hitting a wall (or the end of the attempt when walls are deadly), +100 for the exit. On the maze, shading shows how close to the exit it thinks each tile is and arrows show its preferred move.',
+    net: 'Neural network trained offline on thousands of random small and medium mazes. It sees the walls in a 7 × 7 window around it, breadcrumbs (how often it has stood on the tiles next to it), its last move and the direction of the exit. It does not learn here: every new maze is new to it.',
+  };
   const fmt = n => Math.round(n).toLocaleString('en-GB');
   function refreshPanel() {
+    $('inside').hidden = brain === 'net'; $('inside-net').hidden = brain !== 'net';
+    $('train').hidden = $('reset').hidden = brain === 'net';
+    $('show-brain-row').hidden = brain === 'net';
+    $('brain-note').textContent = notes[brain];
+    if (brain === 'net') {
+      netPanel.setStatus({live: false, text: 'Pre-trained offline',
+        train: network ? `${fmt(network.moves)} moves · ${fmt(network.episodes)} random mazes` : 'loading…',
+        curve: network ? network.curve.map(p => p[1]) : []});
+      netPanel.setBrainLabel(`${Maze.FEATURES} → 64 → 64 → 4`);
+      return;
+    }
     const done = attempts.filter(a => a.result === 'escaped');
     const lastEsc = done[done.length - 1];
     panel.setStatus({live: true, text: 'Learning live',
@@ -159,7 +178,30 @@
       curve: attempts.slice(-200).map(a => Math.min(a.steps, best * 6))});
     panel.setBrainLabel(`${fmt(agent.q.size)} tiles visited × 4 moves`);
   }
+  function netSees(e) {
+    const f = e.features(), grid = [];
+    for (let i = 0; i < 49; i++) grid.push(i === 24 ? 2 : f[i] ? 1 : 0);
+    const {x, y} = e.pos, ex = maze.exit.x - x, ey = maze.exit.y - y;
+    if (Math.abs(ex) <= 3 && Math.abs(ey) <= 3) grid[(ey + 3) * 7 + ex + 3] = 3;
+    const crumbs = [f[50], f[51], f[52], f[53]].filter(v => v > 0).length;
+    return [{grid, size: 7, label: 'Walls in a 7 × 7 window'},
+      {label: 'Exit', value: `${ex > 0 ? '→' : ex < 0 ? '←' : ''}${ey > 0 ? '↓' : ey < 0 ? '↑' : ''} ${Math.abs(ex) + Math.abs(ey)} away`},
+      {label: 'Visited neighbours', value: crumbs}];
+  }
+  function netStep(render) {
+    if (!network) return;
+    const s = env.features(new Float32Array(Maze.FEATURES));
+    const a = argmax(network.net.forward(s));
+    if (render) { netPanel.setSees(netSees(env)); netPanel.setNet(network.net, s, a, Maze.ACTIONS); netPanel.seesText = 'its surroundings'; netPanel.brainText = 'neural network'; }
+    const out = env.step(Maze.ACTIONS[a]);
+    if (render) {
+      netPanel.gameText = `step ${env.steps}`;
+      netPanel.step({move: Maze.ACTIONS[a], reward: out.reward, exploration: 0, explored: false});
+    }
+    if (out.done) finishAttempt(out.result);
+  }
   function agentStep(render) {
+    if (brain === 'net') { netStep(render); return; }
     const state = env.observe();
     const row = agent.q.get(state);
     const a = agent.choose(state);
@@ -273,7 +315,7 @@
     mode = next; stage.dataset.mode = next;
     $('tab-play').setAttribute('aria-selected', next === 'play');
     $('tab-agent').setAttribute('aria-selected', next === 'agent');
-    if (next === 'play') resetPlay(); else { overlay.hidden = true; updateAgentStats(); drawChart(); drawExperiment(); }
+    if (next === 'play') resetPlay(); else { overlay.hidden = true; updateAgentStats(); drawChart(); drawExperiment(); drawGeneralisation(); }
     draw(); loop();
   }
   $('tab-play').addEventListener('click', () => setMode('play'));
@@ -342,6 +384,80 @@
   }
   $('run-exp').addEventListener('click', runExperiment);
 
+  // ---- Brain switch ------------------------------------------------------------------------------
+  function setBrain(next) {
+    brain = next;
+    document.querySelectorAll('[data-brain]').forEach(b => b.setAttribute('aria-pressed', b.dataset.brain === next));
+    newAgent();
+  }
+  document.querySelectorAll('[data-brain]').forEach(b => b.addEventListener('click', () => setBrain(b.dataset.brain)));
+  fetch('network.json?v=1').then(r => r.json()).then(d => {
+    network = {...d, net: NN.MLP.fromJSON(d.net)};
+    netPanel.netChanged(); refreshPanel();
+  }).catch(error => console.warn('Could not load the trained network', error));
+
+  // ---- Experiment: escaping mazes it has never seen -----------------------------------------------
+  let generalisation = null;
+  const gc2 = $('gen-chart'), gx = gc2.getContext('2d');
+  function attempt(envObj, choose) {
+    envObj.reset();
+    let o;
+    do o = envObj.step(Maze.ACTIONS[choose(envObj)]); while (!o.done);
+    return {escaped: o.result === 'escaped', steps: envObj.steps};
+  }
+  function runGeneralisation() {
+    if (!network) return;
+    const results = [], N = 20;
+    for (let i = 0; i < N; i++) {
+      const m = Maze.generate(size, size, Math.random), shortestRoute = Maze.shortest(m);
+      const ne = new Maze.NetMazeEnv(m, walls), f = new Float32Array(Maze.FEATURES);
+      const net = attempt(ne, e => argmax(network.net.forward(e.features(f))));
+      const te = new Maze.MazeEnv(m, walls), fresh = new Gym.QAgent(Maze.ACTIONS);
+      const table = attempt(te, e => fresh.choose(e.observe()));
+      results.push({shortest: shortestRoute, net, table, limit: te.limit});
+    }
+    generalisation = results;
+    const median = list => { const v = [...list].sort((a, b) => a - b); return v.length ? v[Math.floor((v.length - 1) / 2)] : null; };
+    for (const k of ['net', 'table']) {
+      const ok = results.filter(r => r[k].escaped);
+      $(`g-esc-${k}`).textContent = `${ok.length} of ${N}`;
+      const m = median(ok.map(r => r[k].steps / r.shortest));
+      $(`g-ratio-${k}`).textContent = m ? `${m.toFixed(1)}×` : '–';
+    }
+    const netOk = results.filter(r => r.net.escaped).length;
+    $('gen-status').textContent = `${size} × ${size} mazes, ${walls === 'bump' ? 'bumping' : 'deadly'} walls`;
+    $('gen-note').textContent = netOk >= N * .75
+      ? `The network escaped ${netOk} of 20 mazes it had never seen, on its first attempt. A fresh lookup table can only wander at random until it has learned each maze, which takes around a hundred attempts.`
+      : `The network escaped ${netOk} of 20 unseen mazes on its first attempt. It does better on the small and medium sizes it trained on than on large mazes.`;
+    drawGeneralisation();
+  }
+  $('run-gen').addEventListener('click', runGeneralisation);
+  function drawGeneralisation() {
+    if (mode !== 'agent') return;
+    const dpr = fit(gc2), w = gc2.width, h = gc2.height, top = 18 * dpr, pad = 18 * dpr;
+    gx.clearRect(0, 0, w, h);
+    gx.font = `${11 * dpr}px Code, monospace`; gx.fillStyle = colors.teal;
+    if (!generalisation) { gx.fillText(network ? 'NOT RUN YET' : 'LOADING THE NETWORK', 0, h / 2); return; }
+    const n = generalisation.length, bw = w / n;
+    const topV = Math.max(...generalisation.map(r => Math.max(r.net.steps, r.table.steps)));
+    const y = v => h - pad - (Math.log(Math.max(v, 1)) / Math.log(topV)) * (h - pad - top);
+    generalisation.forEach((r, i) => {
+      const x = i * bw;
+      gx.fillStyle = r.table.escaped ? colors.accent : rgba(colors.accent, .35);
+      gx.fillRect(x + bw * .52, y(r.table.steps), bw * .3, h - pad - y(r.table.steps));
+      gx.fillStyle = r.net.escaped ? colors.ink : rgba(colors.ink, .3);
+      gx.fillRect(x + bw * .18, y(r.net.steps), bw * .3, h - pad - y(r.net.steps));
+      gx.strokeStyle = colors.teal; gx.lineWidth = 2 * dpr; gx.setLineDash([3 * dpr, 2 * dpr]);
+      gx.beginPath(); gx.moveTo(x + bw * .1, y(r.shortest)); gx.lineTo(x + bw * .9, y(r.shortest)); gx.stroke(); gx.setLineDash([]);
+    });
+    gx.fillStyle = colors.teal; gx.fillText(`${topV} STEPS (LOG SCALE)`, 0, 11 * dpr);
+    gx.textAlign = 'right'; gx.fillText('20 NEW MAZES · FADED = DID NOT ESCAPE', w, h - 3 * dpr); gx.textAlign = 'left';
+  }
+  function rgba(hex, a) {
+    const m = hex.replace('#', ''), n = m.length === 3 ? m.split('').map(c => parseInt(c + c, 16)) : [0, 2, 4].map(i => parseInt(m.slice(i, i + 2), 16));
+    return `rgba(${n[0]},${n[1]},${n[2]},${a})`;
+  }
+
   // ---- Loop ----------------------------------------------------------------------------------------
   let timer = 0, last = 0, acc = 0;
   function frame(now) {
@@ -358,7 +474,7 @@
   }
   function loop() { if (!timer && mode === 'agent') { last = 0; acc = 0; timer = requestAnimationFrame(frame); } }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loop(); });
-  new ResizeObserver(() => { draw(); drawChart(); drawExperiment(); }).observe(canvas);
+  new ResizeObserver(() => { draw(); drawChart(); drawExperiment(); drawGeneralisation(); }).observe(canvas);
 
   readColors();
   document.querySelectorAll('[data-size]').forEach(o => o.setAttribute('aria-pressed', Number(o.dataset.size) === size));

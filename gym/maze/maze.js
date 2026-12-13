@@ -110,7 +110,45 @@
     return -1;
   }
 
-  const api = {ACTIONS, MOVES, REWARD, generate, shortest, MazeEnv, greedyRoute};
+  // ---- For the neural network ------------------------------------------------------------
+  // The network sees what a person in the maze could: the walls in a 7×7 window
+  // around it, how often it has already stood on the tiles next to it
+  // (breadcrumbs), its last move and the direction of the exit. It never sees
+  // the whole maze, so what it learns works on mazes it has never met.
+  const VIEW = 3, FEATURES = (2 * VIEW + 1) ** 2 + 5 + 4 + 2;
+  class NetMazeEnv {
+    constructor(maze, walls = 'bump') { this.actions = ACTIONS; this.setMaze(maze, walls); }
+    setMaze(maze, walls = this.walls) { this.inner = new MazeEnv(maze, walls); this.maze = maze; this.walls = walls; this.reset(); }
+    reset() { this.inner.reset(); this.visits = new Map([[this.key(), 1]]); this.last = -1; }
+    key() { return this.inner.pos.y * this.maze.w + this.inner.pos.x; }
+    get pos() { return this.inner.pos; }
+    get steps() { return this.inner.steps; }
+    get trail() { return this.inner.trail; }
+    step(action) {
+      const o = this.inner.step(action);
+      this.last = ACTIONS.indexOf(action);
+      const k = this.key(), seen = this.visits.get(k) || 0;
+      this.visits.set(k, seen + 1);
+      // the same rewards as the table, scaled down, plus a small cost for retracing steps
+      let reward = o.reward / 100;
+      if (o.result === 'moved' && seen) reward -= 0.02 * Math.min(seen, 3);
+      return {...o, reward};
+    }
+    features(out = new Float32Array(FEATURES)) {
+      const {w, h, tiles, exit} = this.maze, {x, y} = this.inner.pos;
+      let k = 0;
+      for (let dy = -VIEW; dy <= VIEW; dy++) for (let dx = -VIEW; dx <= VIEW; dx++) {
+        const X = x + dx, Y = y + dy;
+        out[k++] = X < 0 || Y < 0 || X >= w || Y >= h || tiles[Y * w + X] ? 1 : 0;
+      }
+      for (const [dx, dy] of [[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0]]) out[k++] = Math.min(this.visits.get((y + dy) * w + x + dx) || 0, 4) / 4;
+      for (let i = 0; i < 4; i++) out[k++] = this.last === i ? 1 : 0;
+      out[k++] = (exit.x - x) / w; out[k++] = (exit.y - y) / h;
+      return out;
+    }
+  }
+
+  const api = {ACTIONS, MOVES, REWARD, generate, shortest, MazeEnv, greedyRoute, FEATURES, NetMazeEnv};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Maze = api;
 })(this);

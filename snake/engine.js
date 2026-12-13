@@ -151,7 +151,56 @@
     return game.score;
   }
 
-  const api = {SIZE, MOVES, OPPOSITE, newGame, step, signals, stateKey, newAgent, agentStep, choose, starving, finishGame, playGame};
+  // ---- For the neural network ------------------------------------------------------------
+  // 56 numbers: a 7×7 window around the head (1 = wall or body), the apple's
+  // direction and distance, the heading, and the snake's length.
+  const VIEW = 3, FEATURES = (2 * VIEW + 1) ** 2 + 7;
+  function features(game, out = new Float32Array(FEATURES)) {
+    const head = game.snake[0], body = new Set();
+    for (let i = 0; i < game.snake.length - 1; i++) body.add(game.snake[i].y * SIZE + game.snake[i].x);
+    let k = 0;
+    for (let dy = -VIEW; dy <= VIEW; dy++) for (let dx = -VIEW; dx <= VIEW; dx++) {
+      let x = head.x + dx, y = head.y + dy;
+      if (game.wrap) { x = (x + SIZE) % SIZE; y = (y + SIZE) % SIZE; }
+      const blocked = x < 0 || y < 0 || x >= SIZE || y >= SIZE || ((dx || dy) && body.has(y * SIZE + x));
+      out[k++] = blocked ? 1 : 0;
+    }
+    const food = game.food || head;
+    let fx = food.x - head.x, fy = food.y - head.y;
+    if (game.wrap) {                       // shortest way round on a wrapping board
+      if (fx > SIZE / 2) fx -= SIZE; else if (fx < -SIZE / 2) fx += SIZE;
+      if (fy > SIZE / 2) fy -= SIZE; else if (fy < -SIZE / 2) fy += SIZE;
+    }
+    out[k++] = fx / SIZE; out[k++] = fy / SIZE;
+    for (const d of ['UP', 'DOWN', 'LEFT', 'RIGHT']) out[k++] = game.dir === d ? 1 : 0;
+    out[k++] = game.snake.length / (SIZE * SIZE);
+    return out;
+  }
+
+  // The game as an environment for the network: one game per episode.
+  // Rewards: +1 for an apple, −1 for dying, ±0.02 for moving towards / away from the apple.
+  class SnakeEnv {
+    constructor(random = Math.random, wrap = false) { this.random = random; this.wrap = wrap; this.actions = ['UP', 'DOWN', 'LEFT', 'RIGHT']; this.reset(); }
+    reset() { this.game = newGame(this.random, this.wrap); }
+    get steps() { return this.game.steps; }
+    get score() { return this.game.score; }
+    features(out) { return features(this.game, out); }
+    step(action) {
+      const g = this.game, head = g.snake[0], food = g.food;
+      const result = step(g, action);
+      if (result === 'died') return {reward: -1, done: true, result};
+      if (result === 'ate') return {reward: 1, done: false, result};
+      if (starving(g)) return {reward: -0.5, done: true, result: 'starved'};
+      const near = (a, b) => {
+        let dx = Math.abs(a.x - b.x), dy = Math.abs(a.y - b.y);
+        if (g.wrap) { dx = Math.min(dx, SIZE - dx); dy = Math.min(dy, SIZE - dy); }
+        return dx + dy;
+      };
+      return {reward: near(g.snake[0], food) < near(head, food) ? 0.02 : -0.02, done: false, result};
+    }
+  }
+
+  const api = {SIZE, MOVES, OPPOSITE, newGame, step, signals, stateKey, newAgent, agentStep, choose, starving, finishGame, playGame, FEATURES, features, SnakeEnv};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Snake = api;
 })(this);
