@@ -1,0 +1,59 @@
+/* Retro RL Gym: page styles shared by the games (on top of the portfolio styles) */
+.top { display:flex; justify-content:space-between; align-items:center; padding:1.4rem 0; border-bottom:1px solid var(--line) }
+.top a { font-weight:700; color:var(--ink) }
+.top a:hover { color:var(--teal) }
+.top .mode { font:400 .8rem/1 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal) }
+.head { padding:clamp(2rem,4vw,3.2rem) 0 1.4rem }
+.head h1 { font-size:clamp(2.2rem,4.4vw,3.6rem) }
+.head p:not(.eyebrow) { max-width:38em; margin-top:.7em }
+.tabs { display:flex; gap:.4em; margin:0 0 1.4rem; border-bottom:1px solid var(--line) }
+.tabs button { padding:.7em .2em; margin-right:1.2em; font-weight:700; color:var(--body); border-bottom:2px solid transparent; margin-bottom:-1px }
+.tabs button[aria-selected=true] { color:var(--ink); border-color:var(--accent) }
+.stage { display:grid; grid-template-columns:minmax(0,560px) minmax(0,1fr); gap:clamp(1.5rem,4vw,3.5rem); align-items:start; padding-bottom:4rem }
+.board { position:relative; aspect-ratio:1; border:1px solid var(--line); background:var(--paper) }
+.board canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; display:block }
+.overlay { position:absolute; inset:0; display:grid; place-content:center; text-align:center; gap:.6em; background:color-mix(in srgb,var(--paper) 82%,transparent); }
+.overlay[hidden] { display:none }
+.overlay h2 { font-size:clamp(1.8rem,4vw,2.6rem) }
+.overlay .btn { justify-self:center; margin-top:.4em; background:var(--teal); border:0; cursor:pointer }
+.overlay small { font:400 .78rem/1.4 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--teal) }
+.stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--ink); }
+.stats div { padding:.9em 0 1em; border-bottom:1px solid var(--line) }
+.stats div + div { padding-left:1em; border-left:1px solid var(--line) }
+.stats span { display:block; font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal) }
+.stats b { display:block; font:400 clamp(1.8rem,3vw,2.4rem)/1.1 var(--title); letter-spacing:-.03em; font-variant-numeric:tabular-nums }
+.controls { display:flex; flex-wrap:wrap; gap:.6em; margin:1.3em 0 }
+.chip { border:1px solid var(--line); border-radius:2em; padding:.5em 1em; font-weight:700; font-size:.92rem; color:var(--ink) }
+.chip:hover { border-color:var(--teal); color:var(--teal) }
+.chip[aria-pressed=true] { background:var(--teal); border-color:var(--teal); color:var(--paper) }
+.chip.primary { background:var(--ink); border-color:var(--ink); color:var(--paper) }
+.chip.primary:hover { background:var(--teal); border-color:var(--teal) }
+.label { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-top:1.4em }
+.chart { width:100%; height:150px; display:block; margin-top:.5em }
+.legend { display:flex; gap:1.2em; font-size:.85rem; margin-top:.3em }
+.legend span { white-space:nowrap }
+.legend i { display:inline-block; width:14px; height:3px; vertical-align:middle; margin-right:.4em; background:var(--line) }
+.legend .avg i { background:var(--accent) }
+.note { font-size:.95rem; margin-top:1.2em }
+.note ul { margin:.5em 0 0; padding-left:1.1em }
+.note li + li { margin-top:.25em }
+.pad { display:none; grid-template-columns:repeat(3,54px); grid-template-rows:repeat(2,54px); gap:6px; justify-content:center; margin-top:1rem }
+.pad button { border:1px solid var(--line); border-radius:12px; font-size:1.3rem; color:var(--teal) }
+.pad button:active { background:var(--tint) }
+.pad .up { grid-column:2 }
+.pad .left { grid-column:1; grid-row:2 }
+.pad .down { grid-column:2; grid-row:2 }
+.pad .right { grid-column:3; grid-row:2 }
+.edges { display:flex; flex-wrap:wrap; align-items:center; gap:.6em; margin:0 0 1.2em }
+.edges span { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-right:.3em }
+.compare { margin-top:2.2em; padding-top:1.4em; border-top:1px solid var(--ink) }
+.compare h2 { font-size:clamp(1.5rem,2.4vw,2rem) }
+.compare table { width:100%; border-collapse:collapse; margin-top:1em; font-size:.95rem }
+.compare th,.compare td { text-align:left; padding:.55em .4em .55em 0; border-bottom:1px solid var(--line); vertical-align:top }
+.compare th { font:400 .7rem/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--teal) }
+.compare td b { font-variant-numeric:tabular-nums }
+.legend .walls i { background:var(--teal) }
+.legend .wrap i { background:var(--accent) }
+[data-mode=agent] .play-only, [data-mode=play] .agent-only { display:none }
+@media (hover:none) { [data-mode=play] .pad { display:grid } .overlay small { display:none } }
+@media (max-width:860px) { .stage { grid-template-columns:1fr } }
