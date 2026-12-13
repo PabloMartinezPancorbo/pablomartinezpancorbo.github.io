@@ -270,7 +270,7 @@
     return N.MLP.fromJSON(data);
   }
   function readExperiment(data,sizes,actions){
-    if(!data||data.format!=='coin-picker-weights-v1'||data.game!=='super-coin-picker'||data.environmentVersion!=='course-v5')throw Error('Incompatible model file or course version.');
+    if(!data||data.format!=='coin-picker-weights-v1'||data.game!=='super-coin-picker'||!(data.environmentVersion==='course-v6'||(data.environmentVersion==='course-v5'&&data.scope==='clean'&&Array.isArray(data.visitedLevels)&&data.visitedLevels.every(v=>v===1||v===2)&&(!Array.isArray(data.skills)||data.skills.every(v=>v.level===1||v.level===2)))))throw Error('Incompatible model file or course version.');
     if(data.inputs!==sizes[0]||!Array.isArray(data.actions)||JSON.stringify(data.actions)!==JSON.stringify(actions))throw Error('Model observation or action space does not match.');
     const config=readTuning(data),net=readNetwork(data.net,sizes),target=data.target?readNetwork(data.target,sizes):clone(net);
     const integer=(x)=>Number.isSafeInteger(x)&&x>=0?x:0;
