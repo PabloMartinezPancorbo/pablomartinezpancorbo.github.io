@@ -27,7 +27,7 @@
   }
   class Learner extends N.DQNAgent{
     constructor(inputs,actions,options={}){
-      const cfg=settings(options);super(inputs,actions,{...options,...cfg});this.config=cfg;
+      const cfg=settings(options);super(inputs,actions,{...options,...cfg});this.config=cfg;this.configHistory=[{step:0,config:{...cfg}}];
       this.priority=new Float32Array(this.capacity);this.priorities=new Priorities(this.capacity);this.discounts=new Float32Array(this.capacity);this.pendingSteps=[];this.maxPriority=1;
       this.elites=new Map();this.trajectory=[];this.level=0;this.visits=new Set();
       this.completed=0;this.rejected=0;this.recoveryCount=0;
@@ -106,7 +106,7 @@
     }
     learn(){
       if(!this.size)return;
-      const n=this.inputs,batch=[],weights=[],elite=[...this.elites.values()].filter(e=>e.samples.length),total=this.priorities.total();
+      const n=this.inputs,batch=[],weights=[],elite=[...this.elites.values()].filter(e=>e.samples.length);
       const decode=x=>Float32Array.from(x,v=>v/4096);
       for(let b=0;b<this.batch;b++){
         let s,s2,a,r,done,discount=this.gamma,k=-1,importance=1;
@@ -116,6 +116,7 @@
           const e=pool[Math.floor(this.random()*pool.length)];
           s=decode(e.s);s2=decode(e.s2);({a,r,done,discount}=e);
         }else{
+          const total=this.priorities.total();
           k=total>0?this.priorities.pick(this.random()*total):Math.floor(this.random()*this.size);
           if(k>=this.size)k=Math.floor(this.random()*this.size);
           const probability=total>0?this.priorities.weights[k]/total:1/this.size;
@@ -187,7 +188,14 @@
     }
     restore(net){this.net.copyFrom(net);this.target.copyFrom(net);this.net.adam=null;this.recoveryCount++;}
     seedSkill(level,net,runs){if(!this.skills.has(level)&&runs>=this.skillSeeds.length)this.skills.set(level,{net:clone(net),runs,updates:0});}
-    exportWeights(){const serialize=n=>({sizes:[...n.sizes],W:n.W.map(w=>Array.from(w)),b:n.b.map(b=>Array.from(b))});return {format:'coin-picker-weights-v1',algorithm:'Double DQN + proportional replay + n-step + optional demonstration loss',inputs:this.inputs,actions:[...this.actions],config:{...this.config},steps:this.steps,episodes:this.completed,visitedLevels:[...this.visits].map(l=>l+1),net:serialize(this.net),target:serialize(this.target),validated:this.guard?.best?{steps:this.guard.best.steps,scores:this.guard.best.scores,net:serialize(this.guard.best.net)}:null,skills:[...this.skills].map(([level,s])=>({level:level+1,verifiedRuns:s.runs,net:serialize(s.net)}))};}
+    configure(raw){
+      const next=settings({...this.config,...raw}),old=this.config;
+      if(next.gamma!==old.gamma||next.nStep!==old.nStep){this.size=0;this.pos=0;this.pendingSteps=[];this.priority.fill(0);this.discounts.fill(0);this.priorities=new Priorities(this.capacity);this.maxPriority=1;this.elites.clear();}
+      else if(next.alpha!==old.alpha){this.priorities=new Priorities(this.capacity);for(let i=0;i<this.size;i++)this.priorities.set(i,Math.pow(this.priority[i]||1,next.alpha));}
+      this.config=next;for(const k of ['lr','gamma','epsStart','epsEnd','epsSteps','batch','trainEvery','syncEvery'])this[k]=next[k];
+      this.configHistory.push({step:this.steps,config:{...next}});this.consolidation=null;this.net.adam=null;return next;
+    }
+    exportWeights(){const serialize=n=>({sizes:[...n.sizes],W:n.W.map(w=>Array.from(w)),b:n.b.map(b=>Array.from(b))});return {format:'coin-picker-weights-v1',algorithm:'Double DQN + proportional replay + n-step + optional demonstration loss',inputs:this.inputs,actions:[...this.actions],config:{...this.config},configHistory:this.configHistory.map(x=>({step:x.step,config:{...x.config}})),steps:this.steps,episodes:this.completed,visitedLevels:[...this.visits].map(l=>l+1),net:serialize(this.net),target:serialize(this.target),validated:this.guard?.best?{steps:this.guard.best.steps,scores:this.guard.best.scores,net:serialize(this.guard.best.net)}:null,skills:[...this.skills].map(([level,s])=>({level:level+1,verifiedRuns:s.runs,net:serialize(s.net)}))};}
     exportMemory(){return {version:1,inputs:this.inputs,sizes:[...this.net.sizes],successes:[...this.successes],skills:[...this.skills].map(([level,s])=>[level,{runs:s.runs,updates:s.updates,weights:s.net.W.map(w=>new Float32Array(w)),biases:s.net.b.map(b=>new Float32Array(b))}])};}
     importMemory(data){
       if(!data||data.version!==1||data.inputs!==this.inputs||JSON.stringify(data.sizes)!==JSON.stringify(this.net.sizes))return false;
