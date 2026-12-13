@@ -10,7 +10,7 @@
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
   </script>
   <link rel="stylesheet" href="../../assets/portfolio.css?v=4">
-  <link rel="stylesheet" href="../gym.css?v=1">
+  <link rel="stylesheet" href="../gym.css?v=3">
   <style>
     .board { aspect-ratio:1 }
     .options { display:flex; flex-wrap:wrap; gap:.6em 1.4em; margin:0 0 1.2em }
@@ -58,6 +58,7 @@
           <button class="down" data-dir="DOWN" type="button" aria-label="Down">↓</button>
           <button class="right" data-dir="RIGHT" type="button" aria-label="Right">→</button>
         </div>
+        <div class="agent-only" id="inside"></div>
       </div>
 
       <div>
@@ -108,8 +109,7 @@
         <canvas class="chart agent-only" id="chart" aria-label="Steps taken in each attempt"></canvas>
         <div class="legend agent-only"><span><i></i>Each attempt</span><span class="best"><i></i>Shortest route</span></div>
         <div class="note agent-only">
-          <p><b>How it learns.</b> For every tile it keeps a score for each of the four moves. Each step costs −1, hitting a wall −5 (or ends the attempt when walls are deadly) and the exit is worth +100. After every move it nudges that score towards what it got plus the best score of the tile it landed on.</p>
-          <p>The shading shows how close to the exit it thinks each tile is, and the arrows show its preferred move. Watch the shading spread backwards from the exit until the arrows trace the shortest route.</p>
+          <p>Rewards: −1 per step, −5 for hitting a wall (or the end of the attempt when walls are deadly), +100 for the exit. On the maze, shading shows how close to the exit it thinks each tile is and arrows show its preferred move.</p>
         </div>
 
         <div class="compare agent-only">
@@ -133,7 +133,8 @@
     </main>
   </div>
   <script src="../core.js?v=1"></script>
+  <script src="../viz.js?v=2"></script>
   <script src="maze.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

@@ -10,6 +10,7 @@
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
   </script>
   <link rel="stylesheet" href="../assets/portfolio.css?v=4">
+  <link rel="stylesheet" href="../gym/gym.css?v=3">
   <style>
     .top { display:flex; justify-content:space-between; align-items:center; padding:1.4rem 0; border-bottom:1px solid var(--line) }
     .top a { font-weight:700; color:var(--ink) }
@@ -106,6 +107,7 @@
           <button class="down" data-dir="DOWN" type="button" aria-label="Down">↓</button>
           <button class="right" data-dir="RIGHT" type="button" aria-label="Right">→</button>
         </div>
+        <div class="agent-only" id="inside"></div>
       </div>
 
       <div>
@@ -172,7 +174,8 @@
       </div>
     </main>
   </div>
-  <script src="engine.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="../gym/viz.js?v=2"></script>
+  <script src="engine.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
