@@ -147,6 +147,7 @@
           <div class="controls"><button class="chip" id="freeze-curriculum" type="button" hidden disabled>Freeze model &amp; test Level 3</button></div>
           <p class="note" id="curriculum-note"></p>
           <p class="note" id="policy-status" aria-live="polite" hidden></p>
+          <p class="note" id="mastery-status" aria-live="polite" hidden></p>
           <div class="controls"><button class="chip" id="restore-best" type="button" hidden disabled>Restore best validated policy</button></div>
         </div>
         <div class="stats agent-only">
@@ -164,11 +165,12 @@
           <button class="chip" id="agent-sound" type="button" aria-pressed="false">Agent sounds off</button>
         </div>
         <p class="note agent-only" id="agent-sound-note">Optional: hear the game while agents play or learn.</p>
+        <div class="stats agent-only"><div><span>Last 20 attempts cleared</span><b id="a-rate">–</b></div><div><span>Last 20 greedy runs cleared</span><b id="a-greedy">–</b></div></div>
         <p class="label agent-only" id="attempt-chart-title">Tiles covered in each attempt</p>
         <canvas class="chart agent-only" id="chart" aria-label="Distance reached in each attempt"></canvas>
         <div class="legend agent-only"><span class="avg"><i></i>Each attempt</span><span class="goal"><i></i>Best distance so far</span><span class="goal"><i></i>The goal pole</span></div>
         <div class="agent-only" id="live-compare" hidden>
-          <p class="label" id="live-comparison-title" style="margin-top:1.4em">Learning live · scratch vs pre-trained</p><p class="note">Average progress per attempt, by additional moves practised in the selected environment. Fine-tuning uses a lower learning rate and starts with 10% exploration; scratch starts with 100% exploration. This compares practical learning strategies, not initialisation alone.</p>
+          <p class="label" id="live-comparison-title" style="margin-top:1.4em">Learning live · scratch vs pre-trained</p><p class="note">Average progress per attempt, by additional moves practised in the selected environment. Practice uses adaptive exploration, with regular zero-exploration verification. Successful trajectories train the network through a large-margin imitation loss. A verified per-level skill is used on four of five live attempts; remaining attempts continue learning. Frozen evaluation still uses one shared neural network with no per-level routing.</p>
           <canvas class="chart" id="live-chart" aria-label="The two live agents compared: tiles covered per attempt against moves practised"></canvas>
           <div class="legend"><span class="netl"><i></i>From scratch</span><span class="avg"><i></i>From pre-trained</span><span class="goal"><i></i>The goal pole</span></div>
         </div>
@@ -205,7 +207,7 @@
   <script src="../viz.js?v=4"></script>
   <script src="game.js?v=5"></script>
   <script src="sprites.js?v=3"></script>
-  <script src="learning.js?v=1"></script>
-  <script src="app.js?v=12"></script>
+  <script src="learning.js?v=2"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>
