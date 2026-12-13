@@ -10,8 +10,25 @@
       this.priority=new Float32Array(this.capacity);
       this.elites=new Map();this.trajectory=[];this.level=0;this.visits=new Set();
       this.completed=0;this.rejected=0;this.recoveryCount=0;
+      this.successes=new Map();this.skills=new Map();this.levelAttempts=new Map();this.memoryRevision=0;
+      this.consolidation=null;this.consolidationRuns=0;this.lastConsolidation=new Map();this.acting=null;this.episodeEpsilon=0;
+      this.episodeMode='practice';this.explored=0;this.skillSeeds=[17,37,61];
+      this.Env=options.Env||null;
     }
-    beginEpisode(level){this.level=level;this.trajectory=[];}
+    beginEpisode(level){
+      this.level=level;this.trajectory=[];this.explored=0;
+      const n=this.levelAttempts.get(level)||0,skill=this.skills.get(level);
+      // A stable policy for an entire attempt. Verification is genuinely greedy.
+      // Once a skill is certified, exploit it on four of every five episodes.
+      this.episodeMode=skill&&n%5!==4?'mastered':n%5===0?'verify':'practice';
+      this.acting=clone(this.episodeMode==='mastered'?skill.net:this.net);
+      this.episodeEpsilon=this.episodeMode==='practice'?(this.successes.has(level)?Math.min(.015,this.exploration):Math.min(.25,this.exploration)):0;
+    }
+    choose(features,explore=true){
+      const greedy=argmax((this.acting||this.net).forward(features));
+      if(explore&&this.random()<this.episodeEpsilon){this.explored++;return Math.floor(this.random()*this.actions.length);}
+      return greedy;
+    }
     remember(s,a,r,s2,done){
       // Keep every transition in normal replay; retain a separate compact copy
       // of the best completed trajectory per world, even after ring eviction.
@@ -23,7 +40,19 @@
     }
     finishEpisode(progress,cleared,eligible=true){
       this.completed++;
+      this.levelAttempts.set(this.level,(this.levelAttempts.get(this.level)||0)+1);
       const old=this.elites.get(this.level), score=cleared?1:Math.min(.999,progress);
+      if(eligible&&cleared&&this.trajectory.length){
+        // Never replace a success with a failure. Keep diverse successful traces
+        // (bounded, prefer shorter successful runs). No route playback at inference.
+        const records=this.successes.get(this.level)||[];
+        const trace=this.trajectory.map(t=>({s:t.s,a:t.a}));
+        if(this.trajectory[this.trajectory.length-1].done){
+          const previous=records.find(x=>x.length===trace.length&&x.every((t,i)=>t.a===trace[i].a));
+          if(!previous){records.push(trace);records.sort((a,b)=>a.length-b.length);if(records.length>4)records.pop();this.successes.set(this.level,records);this.memoryRevision++;}
+          if(!this.skills.has(this.level)&&!this.consolidation&&this.Env)this.startConsolidation(this.level,this.acting,this.explored===0);
+        }
+      }
       if(eligible&&(!old||score>old.score+1e-7)){
         const path=this.trajectory, samples=[];
         // Five-step returns credit the earlier actions leading to a useful outcome.
@@ -67,8 +96,67 @@
         batch.push({x:new Float32Array(s),grad});
       }
       this.net.train(batch,this.lr);
+      // Auxiliary supervised large-margin loss: DQN rewards alone need not make
+      // successful actions greedy. Train from the observations, not tile positions.
+      if(this.successes.size)this.imitation(this.net,12,Math.min(this.lr,1e-4));
+    }
+    imitation(net,count=24,lr=3e-4,focus=null){
+      const levels=[...this.successes.keys()];if(!levels.length)return;
+      const batch=[];
+      for(let i=0;i<count;i++){
+        const level=focus!==null&&i%2===0?focus:levels[Math.floor(this.random()*levels.length)];
+        const records=this.successes.get(level);if(!records?.length)continue;
+        const trace=records[Math.floor(this.random()*records.length)],t=trace[Math.floor(this.random()*trace.length)];
+        const x=Float32Array.from(t.s,v=>v/4096),q=net.forward(x),grad=new Float32Array(q.length);
+        let rival=-1;for(let a=0;a<q.length;a++)if(a!==t.a&&(rival<0||q[a]>q[rival]))rival=a;
+        const margin=.5+q[rival]-q[t.a];
+        if(margin>0){grad[rival]=Math.min(1,margin);grad[t.a]=-grad[rival];}
+        batch.push({x,grad});
+      }
+      if(batch.length)net.train(batch,lr);
+    }
+    startConsolidation(level,candidate=null,verifyFirst=false){
+      if(this.consolidation||!this.Env||!this.successes.has(level)||this.skills.has(level))return false;
+      const n=this.levelAttempts.get(level)||0,last=this.lastConsolidation.get(level);
+      if(last!==undefined&&n-last<5)return false;
+      this.lastConsolidation.set(level,n);
+      this.consolidation={level,net:clone(candidate||this.net),phase:verifyFirst?'verify':'fit',updates:0,round:0,seedIndex:0,env:null,decisions:0};
+      return true;
+    }
+    consolidationTick(budget=8){
+      const c=this.consolidation;if(!c)return null;
+      if(c.phase==='fit'){
+        this.imitation(c.net,24,3e-4,c.level);c.updates++;
+        if(c.updates%12===0){c.phase='verify';c.env=null;c.seedIndex=0;}
+        return null;
+      }
+      for(let i=0;i<budget;i++){
+        if(!c.env){let seed=this.skillSeeds[c.seedIndex];c.env=new this.Env({level:c.level,random:()=>((seed=seed*16807%2147483647)/2147483647)});c.decisions=0;}
+        const e=c.env,o=e.step(this.actions[argmax(c.net.forward(e.features()))]);c.decisions++;
+        if(!o.done&&c.decisions<4000)continue;
+        if(o.result!=='cleared'){
+          c.round++;c.env=null;c.seedIndex=0;
+          if(c.round>=20){this.consolidationRuns++;this.consolidation=null;return {level:c.level,mastered:false};}
+          c.phase='fit';return null;
+        }
+        c.env=null;c.seedIndex++;
+        if(c.seedIndex<this.skillSeeds.length)continue;
+        // Immutable neural checkpoint certified by independent end-to-end runs.
+        this.skills.set(c.level,{net:clone(c.net),runs:this.skillSeeds.length,updates:c.updates});this.memoryRevision++;
+        this.consolidationRuns++;this.consolidation=null;
+        return {level:c.level,mastered:true};
+      }
+      return null;
     }
     restore(net){this.net.copyFrom(net);this.target.copyFrom(net);this.net.adam=null;this.recoveryCount++;}
+    seedSkill(level,net,runs){if(!this.skills.has(level)&&runs>=this.skillSeeds.length)this.skills.set(level,{net:clone(net),runs,updates:0});}
+    exportMemory(){return {version:1,inputs:this.inputs,sizes:[...this.net.sizes],successes:[...this.successes],skills:[...this.skills].map(([level,s])=>[level,{runs:s.runs,updates:s.updates,weights:s.net.W.map(w=>new Float32Array(w)),biases:s.net.b.map(b=>new Float32Array(b))}])};}
+    importMemory(data){
+      if(!data||data.version!==1||data.inputs!==this.inputs||JSON.stringify(data.sizes)!==JSON.stringify(this.net.sizes))return false;
+      for(const [level,records] of data.successes||[]){if(!Number.isInteger(level)||level<0||level>4||!Array.isArray(records))continue;const current=this.successes.get(level)||[];for(const trace of records){if(!Array.isArray(trace)||!trace.length||trace.length>2048||!trace.every(t=>t.s instanceof Int16Array&&t.s.length===this.inputs&&Number.isInteger(t.a)&&t.a>=0&&t.a<this.actions.length))continue;if(!current.some(x=>x.length===trace.length&&x.every((t,i)=>t.a===trace[i].a)))current.push(trace);}if(current.length)this.successes.set(level,current.sort((a,b)=>a.length-b.length).slice(0,4));}
+      for(const [level,s] of data.skills||[]){if(this.skills.has(level)||!this.successes.has(level)||!Number.isInteger(s.runs)||s.runs<this.skillSeeds.length)continue;const n=clone(this.net);if(!Array.isArray(s.weights)||!Array.isArray(s.biases)||!n.W.every((w,i)=>s.weights[i]?.length===w.length&&s.biases[i]?.length===n.b[i].length))continue;n.W.forEach((w,i)=>{w.set(s.weights[i]);n.b[i].set(s.biases[i]);});if(n.W.some(w=>!w.every(Number.isFinite))||n.b.some(w=>!w.every(Number.isFinite)))continue;this.skills.set(level,{net:n,runs:s.runs,updates:s.updates});}
+      return true;
+    }
   }
   // A separate deterministic greedy evaluation of a frozen candidate.
   // Only accept a checkpoint if no measured course regresses.
@@ -97,6 +185,26 @@
       return null;
     }
   }
-  const api={Learner,Guard,clone};
+  // Browser-local persistence, isolated by view, training scope and start type.
+  // Only successful observations and verified neural weights are persisted;
+  // the large temporary replay buffer is intentionally not saved.
+  function memoryStore(key,action,value){
+    return new Promise((resolve,reject)=>{
+      if(typeof indexedDB==='undefined'){reject(Error('IndexedDB unavailable'));return;}
+      const request=indexedDB.open('coin-picker-skills-v1',1);
+      request.onupgradeneeded=()=>request.result.createObjectStore('memory');
+      request.onerror=()=>reject(request.error);
+      request.onsuccess=()=>{
+        const db=request.result;
+        try{
+          const tx=db.transaction('memory',action==='get'?'readonly':'readwrite'),store=tx.objectStore('memory');
+          const op=action==='get'?store.get(key):action==='delete'?store.delete(key):store.put(value,key);
+          tx.oncomplete=()=>{db.close();resolve(op.result);};
+          tx.onerror=tx.onabort=()=>{db.close();reject(tx.error||Error('Skill storage failed'));};
+        }catch(e){db.close();reject(e);}
+      };
+    });
+  }
+  const api={Learner,Guard,clone,memoryStore};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.CoinLearning=api;
 })(this);
