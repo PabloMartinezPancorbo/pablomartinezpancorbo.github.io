@@ -27,6 +27,17 @@ try {
       assert.equal(await page.locator('#menu').getAttribute('aria-expanded'), 'true');
       await page.locator('#menu').click();
     }
+    // Exercise every lazy image and verify it actually decodes, including publication figures.
+    const images = page.locator('img');
+    for (let i = 0; i < await images.count(); i++) {
+      const image = images.nth(i);
+      const status = await image.evaluate(async el => {
+        el.loading = 'eager';
+        try { await el.decode(); return {ok: el.naturalWidth > 0, src: el.getAttribute('data-embedded-image') || el.getAttribute('src')}; }
+        catch { return {ok: false, src: el.getAttribute('data-embedded-image') || el.getAttribute('src')}; }
+      });
+      assert(status.ok, 'Image failed to decode: ' + status.src);
+    }
     const figure = page.locator('.figure');
     await figure.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector('.figure').dataset.knotStatus === 'live');
