@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Lead for All · Retro RL Gym</title>
+  <meta name="description" content="A handheld-style run-and-gun: fight a robot invasion with lead, rescue captive engineers and take down the Scrap Crab.">
+  <link rel="icon" href="../../assets/mark.svg?v=2" type="image/svg+xml">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
+  </script>
+  <link rel="stylesheet" href="../../assets/portfolio.css?v=4">
+  <link rel="stylesheet" href="../gym.css?v=5">
+  <style>
+    /* a handheld console around the screen */
+    .shell { background:linear-gradient(160deg, #7c3fb0, #5a2a86); border-radius:16px 16px 44px 16px; padding:18px 18px 14px; box-shadow:inset 0 -4px 0 rgba(0,0,0,.18), 0 10px 30px rgba(60,20,90,.25) }
+    .bezel { background:#2c2c3c; border-radius:10px 10px 30px 10px; padding:14px 22px 10px; position:relative }
+    .bezel .led { position:absolute; left:8px; top:44%; width:7px; height:7px; border-radius:50%; background:#ff4040; box-shadow:0 0 8px #ff4040 }
+    .bezel .brand { font:700 .62rem/1 var(--mono); letter-spacing:.2em; color:#b8b8d0; text-align:center; margin-top:9px; text-transform:uppercase }
+    .bezel .brand b { color:#f8d830 } .bezel .brand i { color:#78e0f8; font-style:normal } .bezel .brand em { color:#f080b8; font-style:normal }
+    .board.screen { aspect-ratio:10/9; background:#283070; border:none; border-radius:2px; margin:0 }
+    .board.screen canvas { image-rendering:pixelated }
+    .screen .overlay { background:rgba(24,24,32,.8); color:#fff; border-radius:2px; padding:1rem }
+    .screen .overlay h2 { color:#f8d830; text-shadow:2px 2px 0 #b04810; font-family:var(--mono); letter-spacing:.06em; text-transform:uppercase; font-size:clamp(1.2rem,3.4vw,2rem) }
+    .screen .overlay p { color:#fff; max-width:30ch }
+    .screen .overlay .btn { background:#e83c3c; color:#fff }
+    .screen .overlay small { color:#78e0f8 }
+    .pads { display:none; justify-content:space-between; align-items:center; margin:1.1rem 4px 0; user-select:none; -webkit-user-select:none; touch-action:none }
+    .dpad { display:grid; grid-template-columns:repeat(3,46px); grid-template-rows:repeat(3,46px) }
+    .dpad button { background:#2c2c3c; color:#b8b8d0; border:none; font-size:1.1rem; touch-action:none }
+    .dpad [data-key=up] { grid-area:1/2; border-radius:8px 8px 0 0 } .dpad [data-key=left] { grid-area:2/1; border-radius:8px 0 0 8px }
+    .dpad [data-key=right] { grid-area:2/3; border-radius:0 8px 8px 0 } .dpad [data-key=down] { grid-area:3/2; border-radius:0 0 8px 8px }
+    .dpad span { grid-area:2/2; background:#2c2c3c }
+    .abs { display:grid; grid-template-columns:repeat(2,62px); gap:10px 12px; transform:rotate(-18deg) }
+    .abs button { width:62px; height:62px; border-radius:50%; border:none; font:700 .8rem/1 var(--mono); letter-spacing:.05em; color:#fff; touch-action:none; box-shadow:inset 0 -4px 0 rgba(0,0,0,.25) }
+    .abs [data-key=fire] { background:#e83c3c } .abs [data-key=jump] { background:#3c78e0; margin-top:-26px } .abs [data-key=bomb] { background:#4a6c20; width:52px; height:52px; border-radius:16px; justify-self:center } .abs [data-key=super] { background:#a8b0c0; color:#181820; width:52px; height:52px; border-radius:16px; justify-self:center; font-size:.68rem }
+    .pads button.on { filter:brightness(1.35); transform:scale(.95) }
+    @media (hover:none), (max-width:700px) { .pads { display:flex } }
+    @media (hover:none) { .keys { display:none } }
+    .keys { display:grid; grid-template-columns:auto 1fr; gap:.4em 1em; font-size:.92rem; margin:1em 0 }
+    .keys kbd { font:400 .76rem/1 var(--mono); border:1px solid var(--line); border-radius:4px; padding:.3em .45em; color:var(--ink); white-space:nowrap }
+    .toggles button { font:400 .8rem/1 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal) }
+    .guide { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:1.2em 1em; margin-top:1em }
+    .guide figure { margin:0; display:grid; grid-template-rows:64px auto auto; gap:.3em }
+    .guide canvas { image-rendering:pixelated; align-self:end; max-width:100% }
+    .guide b { font-size:.95rem } .guide span { font-size:.85rem; color:var(--muted, #667) }
+    .stages { display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; width:min(100%, 420px); margin:.2rem 0 .3rem }
+    .stages[hidden] { display:none }
+    .stages button { font:700 .95rem/1 var(--mono); color:#f8f8f0; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2); border-radius:6px; padding:.45rem .2rem .35rem; position:relative }
+    .stages button span { display:block; font:400 .5rem/1.15 var(--mono); letter-spacing:.02em; margin-top:.3rem; color:#b8c0d8; text-transform:uppercase }
+    .stages button i { position:absolute; top:2px; right:4px; font-style:normal; font-size:.6rem; color:#90f060 }
+    .stages button[aria-pressed=true] { background:#f8d830; color:#181820; border-color:#f8d830 } .stages button[aria-pressed=true] span { color:#3a3020 }
+    @media (max-width:560px) { .stages button span { display:none } .screen .overlay p { font-size:.85rem } .screen .overlay h2 { margin:0 } }
+    .weapons { display:grid; grid-template-columns:auto 1fr; gap:.35em .8em; font-size:.9rem; margin:.6em 0 1em; align-items:center }
+    .weapons canvas { image-rendering:pixelated }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="../">← Retro RL Gym</a>
+      <span class="toggles">
+        <button id="sound" type="button">Sound on</button>
+        &nbsp;·&nbsp;
+        <button id="music" type="button">Music on</button>
+        &nbsp;·&nbsp;
+        <button class="mode" id="mode-toggle" type="button">Dark mode</button>
+      </span>
+    </header>
+
+    <section class="head">
+      <p class="eyebrow">Retro RL Gym <span>/</span> Run and gun</p>
+      <h1>Lead for <em>All</em></h1>
+      <p>The machines have risen: physical AI has taken the world, and the one thing their sensors can't stop is lead. Fight through five stages as Sgt. Plumb, from the desert outskirts and a neon city to the frozen north, the jungle ruins and the Foundry where the machines are made. Free the captive engineers, collect every bar of Pb, and bring down each boss.</p>
+    </section>
+
+    <main class="stage" data-mode="play">
+      <div>
+        <div class="shell">
+          <div class="bezel">
+            <i class="led" aria-hidden="true"></i>
+            <div class="board screen">
+              <canvas id="board" aria-label="Lead for All"></canvas>
+              <div class="overlay" id="overlay">
+                <h2 id="ov-title">Lead for All</h2>
+                <p id="ov-text">Robots everywhere, and lead is all we have. Pick a stage: 1 is the gentlest, 5 the hardest.</p>
+                <div class="stages" id="stage-list" aria-label="Stages"></div>
+                <button class="btn" id="ov-btn" type="button">Start</button>
+                <small id="ov-hint">Enter to start</small>
+              </div>
+            </div>
+            <p class="brand"><b>Lead</b> for <i>All</i> · <em>Colour</em></p>
+          </div>
+        </div>
+        <div class="pads" aria-label="Controls">
+          <div class="dpad">
+            <button data-key="up" type="button" aria-label="Aim up">▲</button>
+            <button data-key="left" type="button" aria-label="Left">◀</button>
+            <span></span>
+            <button data-key="right" type="button" aria-label="Right">▶</button>
+            <button data-key="down" type="button" aria-label="Crouch">▼</button>
+          </div>
+          <div class="abs">
+            <button data-key="fire" type="button" aria-label="Fire">FIRE</button>
+            <button data-key="jump" type="button" aria-label="Jump">JUMP</button>
+            <button data-key="bomb" type="button" aria-label="Grenade">BOMB</button>
+            <button data-key="super" type="button" aria-label="Lead Storm">STORM</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="stats">
+          <div><span>Pb collected</span><b id="s-score">0</b></div>
+          <div><span>Engineers freed</span><b id="s-rescued">0</b></div>
+          <div><span>Best</span><b id="s-best">0</b></div>
+        </div>
+        <div class="keys">
+          <kbd>← →</kbd><span>Move (or A and D)</span>
+          <kbd>↑ / ↓</kbd><span>Aim up / crouch. In the air, ↓ aims down</span>
+          <kbd>Z or Space</kbd><span>Jump. ↓ + jump drops through a plank</span>
+          <kbd>X</kbd><span>Fire. Up close, it's a knife</span>
+          <kbd>C</kbd><span>Throw a grenade</span>
+          <kbd>V</kbd><span>Lead Storm, when the gauge is full</span>
+          <kbd>1 to 5</kbd><span>Pick a stage on the title screen</span>
+          <kbd>P</kbd><span>Pause</span>
+        </div>
+        <div class="note">
+          <p><b>One hit and you're down.</b> You have three lives and come back where you fell. Free an engineer by shooting the rope or walking up to them: each one hands you a weapon crate or a pile of lead. Robots sometimes drop crates too.</p>
+          <div class="weapons">
+            <canvas data-sprite="item_R" data-scale="2"></canvas><span><b>Rapid gun</b> · 200 rounds of heavy fire</span>
+            <canvas data-sprite="item_S" data-scale="2"></canvas><span><b>Spread gun</b> · 40 three-way blasts</span>
+            <canvas data-sprite="item_L" data-scale="2"></canvas><span><b>Laser</b> · a beam that pierces every robot in a line</span>
+            <canvas data-sprite="item_F" data-scale="2"></canvas><span><b>Flamethrower</b> · short range, burns through crowds</span>
+            <canvas data-sprite="item_M" data-scale="2"></canvas><span><b>Missiles</b> · 30 rockets that home in and explode</span>
+            <canvas data-sprite="item_G" data-scale="2"></canvas><span><b>Grenades</b> · ten more</span>
+          </div>
+          <p>Ammo runs out and you're back to the pistol, so pick up the same crate again to top it up. Collecting Pb charges the <b>Lead Storm</b> gauge at the top of the screen: when it flashes, press V to rain lead bars on every robot in sight.</p>
+          <p><b>Scoring is in Pb.</b> Robots are worth 100 to 1,500, a lead bar 100, a knife takedown 50 extra, a boss 10,000, and 1,000 for every engineer you rescued. Every 20,000 Pb is an extra life.</p>
+        </div>
+      </div>
+    </main>
+
+    <section class="compare">
+      <p class="eyebrow">Field guide</p>
+      <h2>Know your machines</h2>
+      <div class="guide">
+        <figure><canvas data-sprite="robot_walk1"></canvas><b>Sentinel</b><span>Walks up, aims for a moment (its visor turns red), then fires a laser. Jump it.</span></figure>
+        <figure><canvas data-sprite="rabbit_hop"></canvas><b>Hopper</b><span>A robot rabbit that bounds straight at you. Don't let it land on you.</span></figure>
+        <figure><canvas data-sprite="mush_idle"></canvas><b>Sporecap</b><span>Never moves, but puffs out four slow spores in an arc.</span></figure>
+        <figure><canvas data-sprite="dog_fire"></canvas><b>Gun hound</b><span>A four-legged robot with a machine gun on its back. Crouch under the bursts.</span></figure>
+        <figure><canvas data-sprite="wolf_run1"></canvas><b>Ironwolf</b><span>Fast, and pounces from close range. Shoot it early.</span></figure>
+        <figure><canvas data-sprite="drone_a"></canvas><b>Drone</b><span>Hovers over your head and drops bombs. Aim up.</span></figure>
+        <figure><canvas data-sprite="ship_a" data-scale="2.5"></canvas><b>Saucer</b><span>Sweeps the sky, dropping pairs of plasma bombs.</span></figure>
+        <figure><canvas data-sprite="mecha_walk1" data-scale="2.4"></canvas><b>Walker mech</b><span>Heavy armour, homing missiles from both shoulders. Grenades help.</span></figure>
+        <figure><canvas data-sprite="dragon_head"></canvas><b>Wyrm</b><span>A flying serpent robot that breathes three fireballs at a time.</span></figure>
+      </div>
+      <h2 style="margin-top:1.6em">The five bosses</h2>
+      <div class="guide">
+        <figure><canvas data-sprite="crab0" data-scale="1.6"></canvas><b>1 · Scrap Crab</b><span>Cannon, mortars, and claws that send shockwaves along the ground. Jump them.</span></figure>
+        <figure><canvas data-sprite="gunship0" data-scale="1.8"></canvas><b>2 · Gunship</b><span>Hovers over the street raining bolts, bombs and missiles. Aim up.</span></figure>
+        <figure><canvas data-sprite="mammoth0" data-scale="1.5"></canvas><b>3 · Frost Mammoth</b><span>Charges the length of the arena: get up on a ledge. Watch for falling icicles.</span></figure>
+        <figure><canvas data-sprite="hydraHeadOpen" data-scale="3"></canvas><b>4 · Hydra</b><span>Armoured body, three heads that spit fire and bite. Take out every head.</span></figure>
+        <figure><canvas data-sprite="coreOpen" data-scale="1"></canvas><b>5 · The Core</b><span>Only the eye can be hurt, and only while open. Jump or crouch under its beam.</span></figure>
+      </div>
+    </section>
+  </div>
+  <script src="stages.js?v=1"></script>
+  <script src="game.js?v=2"></script>
+  <script src="sprites.js?v=2"></script>
+  <script src="themes.js?v=1"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
