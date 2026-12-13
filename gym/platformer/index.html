@@ -62,7 +62,7 @@
     <section class="head">
       <p class="eyebrow">Retro RL Gym <span>/</span> Platformer</p>
       <h1>Super Coin <em>Picker</em></h1>
-      <p>Run and jump through a course of bricks, coin boxes, pillars and pits with Pia, the sky-courier. Pick up coins, squash the horned slimes, kick the armoured beetles' shells, and reach the lantern pole before time runs out.</p>
+      <p>Run and jump through five increasingly challenging worlds of bricks, coin boxes, pillars and pits with Pia, the sky-courier. Pick up coins, squash the horned slimes, kick the armoured beetles' shells, and reach the lantern pole before time runs out.</p>
     </section>
 
     <div class="tabs" role="tablist">
@@ -72,6 +72,17 @@
 
     <main class="stage" id="stage" data-mode="play">
       <div>
+        <div class="controls" style="margin-bottom:1rem;align-items:center;gap:.6em;flex-wrap:wrap">
+          <label for="level-select" class="label" style="margin:0">World</label>
+          <select id="level-select" aria-label="Select level" style="font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.6em;max-width:100%">
+            <option value="0">1 · Sunny Meadow</option>
+            <option value="1">2 · Amber Canyon</option>
+            <option value="2">3 · Frostpeak Pass</option>
+            <option value="3">4 · Moonlit Ruins</option>
+            <option value="4">5 · Ember Citadel</option>
+          </select>
+          <span id="level-info" class="note" aria-live="polite" style="margin:0"></span>
+        </div>
         <div class="board screen">
           <canvas id="board" aria-label="Super Coin Picker"></canvas>
           <div class="overlay" id="overlay">
@@ -107,6 +118,7 @@
           <kbd>P</kbd><span>Pause</span>
         </div>
         <div class="note play-only">
+          <p><b>Campaign.</b> Clear each world to continue with your score, coins and remaining lives. Choose any world for practice; selecting a world manually starts a fresh run.</p>
           <p><b>Scoring.</b> Coins 200, squashing an enemy 100, kicking a shell 400, a shell hitting an enemy 400, breaking a brick 50. At the goal: up to 5,000 for touching the pole high, plus 50 for every second left. Every 100 coins is an extra life.</p>
           <p><b>Moves.</b> You speed up gradually and skid when you turn. Hold jump to go higher, and running jumps go further. Bump bricks from below to break them and coin boxes to empty them. Land on slimes to squash them; land on a beetle and it hides in its shell, which you can kick into other enemies.</p>
         </div>
@@ -148,11 +160,12 @@
         </div>
         <div class="note agent-only">
           <p id="agent-note"></p>
+          <p>Choose a world to train or test an agent. Changing worlds resets the live agents and attempt charts. Pre-trained agents were trained on Level 1; later worlds test generalisation.</p>
           <p>Both trained agents get the same rewards and the same 800,000 moves of practice; only what they see differs. Every 4 frames they pick one of 7 button combinations. Rewards: +1 for each new tile covered, +1 per coin, +0.5 per enemy squashed, +30 for the goal, −10 for losing the life.</p>
         </div>
 
         <div class="compare agent-only">
-          <p class="eyebrow">Experiment</p>
+          <p class="eyebrow">Experiment · Level 1 benchmark</p>
           <h2>How far does each player get?</h2>
           <p class="note">One life each, from the start of the course, measured offline with the code on this page. The hand-written runner is a few lines of rules: keep running right and jump at walls, pits and enemies.</p>
           <p class="label">From the start: tiles covered with one life</p>
@@ -176,8 +189,8 @@
   <script src="../core.js?v=1"></script>
   <script src="../nn.js?v=3"></script>
   <script src="../viz.js?v=4"></script>
-  <script src="game.js?v=4"></script>
+  <script src="game.js?v=5"></script>
   <script src="sprites.js?v=3"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
