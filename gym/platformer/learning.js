@@ -11,7 +11,7 @@
       this.elites=new Map();this.trajectory=[];this.level=0;this.visits=new Set();
       this.completed=0;this.rejected=0;this.recoveryCount=0;
       this.successes=new Map();this.skills=new Map();this.levelAttempts=new Map();
-      this.consolidation=null;this.consolidationRuns=0;this.acting=null;this.episodeEpsilon=0;
+      this.consolidation=null;this.consolidationRuns=0;this.lastConsolidation=new Map();this.acting=null;this.episodeEpsilon=0;
       this.episodeMode='practice';this.explored=0;this.skillSeeds=[17,37,61];
       this.Env=options.Env||null;
     }
@@ -50,7 +50,7 @@
         if(this.trajectory[this.trajectory.length-1].done){
           const previous=records.find(x=>x.length===trace.length&&x.every((t,i)=>t.a===trace[i].a));
           if(!previous){records.push(trace);records.sort((a,b)=>a.length-b.length);if(records.length>4)records.pop();this.successes.set(this.level,records);}
-          if(!this.skills.has(this.level)&&!this.consolidation&&this.Env)this.startConsolidation(this.level,this.explored===0?this.acting:null);
+          if(!this.skills.has(this.level)&&!this.consolidation&&this.Env)this.startConsolidation(this.level,this.acting,this.explored===0);
         }
       }
       if(eligible&&(!old||score>old.score+1e-7)){
@@ -115,9 +115,12 @@
       }
       if(batch.length)net.train(batch,lr);
     }
-    startConsolidation(level,verifiedCandidate=null){
+    startConsolidation(level,candidate=null,verifyFirst=false){
       if(this.consolidation||!this.Env||!this.successes.has(level)||this.skills.has(level))return false;
-      this.consolidation={level,net:clone(verifiedCandidate||this.net),phase:verifiedCandidate?'verify':'fit',updates:0,round:0,seedIndex:0,env:null,decisions:0};
+      const n=this.levelAttempts.get(level)||0,last=this.lastConsolidation.get(level);
+      if(last!==undefined&&n-last<5)return false;
+      this.lastConsolidation.set(level,n);
+      this.consolidation={level,net:clone(candidate||this.net),phase:verifyFirst?'verify':'fit',updates:0,round:0,seedIndex:0,env:null,decisions:0};
       return true;
     }
     consolidationTick(budget=8){
@@ -146,6 +149,13 @@
       return null;
     }
     restore(net){this.net.copyFrom(net);this.target.copyFrom(net);this.net.adam=null;this.recoveryCount++;}
+    exportMemory(){return {version:1,inputs:this.inputs,sizes:[...this.net.sizes],successes:[...this.successes],skills:[...this.skills].map(([level,s])=>[level,{runs:s.runs,updates:s.updates,weights:s.net.W.map(w=>new Float32Array(w)),biases:s.net.b.map(b=>new Float32Array(b))}])};}
+    importMemory(data){
+      if(!data||data.version!==1||data.inputs!==this.inputs||JSON.stringify(data.sizes)!==JSON.stringify(this.net.sizes))return false;
+      for(const [level,records] of data.successes||[]){if(!Number.isInteger(level)||level<0||level>4||!Array.isArray(records))continue;const current=this.successes.get(level)||[];for(const trace of records){if(!Array.isArray(trace)||!trace.length||trace.length>2048||!trace.every(t=>t.s instanceof Int16Array&&t.s.length===this.inputs&&Number.isInteger(t.a)&&t.a>=0&&t.a<this.actions.length))continue;if(!current.some(x=>x.length===trace.length&&x.every((t,i)=>t.a===trace[i].a)))current.push(trace);}if(current.length)this.successes.set(level,current.sort((a,b)=>a.length-b.length).slice(0,4));}
+      for(const [level,s] of data.skills||[]){if(this.skills.has(level)||!this.successes.has(level)||s.runs!==this.skillSeeds.length)continue;const n=clone(this.net);if(!Array.isArray(s.weights)||!Array.isArray(s.biases)||!n.W.every((w,i)=>s.weights[i]?.length===w.length&&s.biases[i]?.length===n.b[i].length))continue;n.W.forEach((w,i)=>{w.set(s.weights[i]);n.b[i].set(s.biases[i]);});if(n.W.some(w=>!w.every(Number.isFinite))||n.b.some(w=>!w.every(Number.isFinite)))continue;this.skills.set(level,{net:n,runs:s.runs,updates:s.updates});}
+      return true;
+    }
   }
   // A separate deterministic greedy evaluation of a frozen candidate.
   // Only accept a checkpoint if no measured course regresses.
@@ -174,6 +184,26 @@
       return null;
     }
   }
-  const api={Learner,Guard,clone};
+  // Browser-local persistence, isolated by view, training scope and start type.
+  // Only successful observations and verified neural weights are persisted;
+  // the large temporary replay buffer is intentionally not saved.
+  function memoryStore(key,action,value){
+    return new Promise((resolve,reject)=>{
+      if(typeof indexedDB==='undefined'){reject(Error('IndexedDB unavailable'));return;}
+      const request=indexedDB.open('coin-picker-skills-v1',1);
+      request.onupgradeneeded=()=>request.result.createObjectStore('memory');
+      request.onerror=()=>reject(request.error);
+      request.onsuccess=()=>{
+        const db=request.result;
+        try{
+          const tx=db.transaction('memory',action==='get'?'readonly':'readwrite'),store=tx.objectStore('memory');
+          const op=action==='get'?store.get(key):action==='delete'?store.delete(key):store.put(value,key);
+          tx.oncomplete=()=>{db.close();resolve(op.result);};
+          tx.onerror=tx.onabort=()=>{db.close();reject(tx.error||Error('Skill storage failed'));};
+        }catch(e){db.close();reject(e);}
+      };
+    });
+  }
+  const api={Learner,Guard,clone,memoryStore};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.CoinLearning=api;
 })(this);
