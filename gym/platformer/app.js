@@ -188,7 +188,7 @@
   const KEYS = {ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right',
     ' ': 'jump', z: 'jump', Z: 'jump', ArrowUp: 'jump', w: 'jump', W: 'jump', Shift: 'run', x: 'run', X: 'run'};
   addEventListener('keydown', e => {
-    if (e.metaKey || e.ctrlKey) return;
+    if (e.metaKey || e.ctrlKey || mode === 'agent') return;
     if (e.key === 'Enter') { if (e.target.closest && e.target.closest('button')) return; e.preventDefault(); if (state === 'paused') { state = 'playing'; overlay.hidden = true; } else if (state !== 'playing') start(); return; }
     if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { if (state === 'playing') pause(); else if (state === 'paused') { state = 'playing'; overlay.hidden = true; } return; }
     const k = KEYS[e.key];
@@ -208,7 +208,181 @@
     for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, off);
     b.addEventListener('contextmenu', e => e.preventDefault());
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play') pause(); });
+
+  // ---- Watching the agent ---------------------------------------------------------------------------
+  const stage = $('stage');
+  let mode = 'play', kind = 'trained', speed = 15, live = null, agentEnv = null, playGame = game;
+  const networks = {trained: null, screen: null};
+  // which view each agent gets: a window around Pia (partial) or the whole screen
+  const VIEWS = {
+    trained: {Env: Platformer.CoinEnv, F: Platformer.FEATURES, w: Platformer.VIEW_W, h: Platformer.VIEW_H, hidden: '96 → 64'},
+    screen: {Env: Platformer.ScreenCoinEnv, F: Platformer.SCREEN_FEATURES, w: Platformer.SCREEN_W, h: Platformer.SCREEN_H, hidden: '128 → 64'},
+  };
+  VIEWS.live = VIEWS.trained;
+  const panel = new Viz.Panel($('inside'), {brain: 'net', memory: true});
+  const attempts = {trained: [], screen: [], live: []};
+  const F = Platformer.FEATURES, ACTIONS = Platformer.ACTIONS, fmt = n => Math.round(n).toLocaleString('en-GB');
+  const COURSE = game.pole.x - game.start.x;
+  const LIVE_OPTIONS = {hidden: [96, 64], gamma: 0.97, lr: 3e-4, epsSteps: 150000, epsEnd: 0.02, capacity: 100000, syncEvery: 2000};
+  const argmax = q => { let b = 0; for (let i = 1; i < q.length; i++) if (q[i] > q[b]) b = i; return b; };
+  const notes = {
+    trained: 'Partial view: a network trained offline that only sees a 10 × 8 tile window around Pia, mostly ahead of her. It plays without exploring: every move is its best guess.',
+    screen: 'Full-screen view: a network trained offline that sees the whole 20 × 15 tile screen, like a human player, and has to work out for itself which parts matter. It plays without exploring.',
+    live: 'A fresh network learning in your browser, from random button presses. On Very fast it starts to clear the first pits and enemies after a few hundred attempts.',
+  };
+  function viewGrid(f) {
+    const v = VIEWS[kind], N = v.w * v.h, grid = [];
+    for (let k = 0; k < N; k++) grid.push(f[N + k] ? 3 : f[2 * N + k] ? 4 : f[k] ? 1 : 0);
+    if (kind === 'screen') { for (let k = 0; k < N; k++) if (f[3 * N + k]) grid[k] = 2; }
+    else grid[Platformer.VIEW_UP * Platformer.VIEW_W + Platformer.VIEW_BACK] = 2;
+    return grid;
+  }
+  function refreshAgent() {
+    const list = attempts[kind];
+    $('a-tries').textContent = fmt(list.length);
+    $('a-far').textContent = list.length ? `${fmt(Math.max(...list.map(a => a.d)))} of ${COURSE}` : '–';
+    $('a-clear').textContent = list.filter(a => a.cleared).length;
+    $('agent-note').textContent = notes[kind];
+    $('reset').hidden = kind !== 'live';
+    const network = networks[kind];
+    if (kind !== 'live') {
+      panel.setStatus({live: false, text: 'Pre-trained offline',
+        train: network ? `${fmt(network.moves)} moves · ${fmt(network.episodes)} attempts offline` : 'loading…',
+        curve: network ? network.curve.map(p => p.avg) : []});
+    } else {
+      panel.setStatus({live: true, text: 'Learning live', train: `${fmt(live ? live.steps : 0)} moves · ${fmt(list.length)} attempts`, curve: smoothed(list.map(a => a.d))});
+    }
+    panel.setBrainLabel(`${fmt(VIEWS[kind].F)} → ${VIEWS[kind].hidden} → 7${kind === 'live' ? ' · fresh weights' : ''}`);
+    drawChart();
+  }
+  function smoothed(v, k = 20) { return v.map((_, i) => { const w = v.slice(Math.max(0, i - k + 1), i + 1); return w.reduce((a, b) => a + b, 0) / w.length; }); }
+  function newAttempt() { agentEnv = new VIEWS[kind].Env(); game = agentEnv.game; }
+  function decide(render) {
+    const net = kind === 'live' ? live && live.net : networks[kind] && networks[kind].net;
+    if (!net) return;
+    const s = agentEnv.features(new Float32Array(VIEWS[kind].F));
+    const greedy = argmax(net.forward(s));
+    const a = kind !== 'live' ? greedy : live.choose(s);
+    if (render) {
+      const p = agentEnv.game.player;
+      panel.setSees([{grid: viewGrid(s), size: VIEWS[kind].w, label: kind === 'screen' ? 'The whole screen' : 'What it sees around Pia'},
+        {label: 'Speed', value: p.vx.toFixed(1)}, {label: 'On the ground', on: p.onGround}]);
+      panel.setNet(net, s, a, ACTIONS.map(x => x.toLowerCase()));
+      panel.seesText = kind === 'screen' ? 'the whole screen' : 'a window ahead'; panel.brainText = 'neural network';
+    }
+    const o = agentEnv.step(ACTIONS[a]);
+    if (kind === 'live') {
+      live.remember(s, a, o.reward, agentEnv.features(new Float32Array(F)), o.done);
+      if (live.steps % 400 === 0) panel.netChanged();
+      panel.setMemory({size: live.size, capacity: live.capacity, sinceSync: live.steps % live.syncEvery, syncEvery: live.syncEvery, learning: live.size >= live.warmup});
+    }
+    if (render) {
+      panel.gameText = `${Math.round(agentEnv.distance)} tiles`;
+      panel.step({move: ACTIONS[a], reward: o.reward, exploration: kind === 'live' ? live.exploration : 0, explored: a !== greedy});
+    }
+    if (o.done) {
+      attempts[kind].push({d: Math.round(agentEnv.distance), cleared: o.result === 'cleared'});
+      newAttempt(); refreshAgent();
+    }
+  }
+  const chart = $('chart'), cc = chart.getContext('2d');
+  function fitC(c) {
+    const dpr = Math.min(devicePixelRatio || 1, 2), box = c.getBoundingClientRect();
+    const w = Math.round(box.width * dpr), h = Math.round(box.height * dpr);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    return dpr;
+  }
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue('--' + name).trim(); }
+  function drawChart() {
+    if (mode !== 'agent') return;
+    const dpr = fitC(chart), w = chart.width, h = chart.height, top = 18 * dpr, pad = 6 * dpr;
+    cc.clearRect(0, 0, w, h);
+    cc.font = `${11 * dpr}px Code, monospace`; cc.fillStyle = css('teal');
+    const list = attempts[kind].slice(-300);
+    const y = v => h - pad - (Math.min(v, COURSE) / COURSE) * (h - pad - top);
+    cc.strokeStyle = css('teal'); cc.setLineDash([5 * dpr, 4 * dpr]); cc.lineWidth = 1.5 * dpr;
+    cc.beginPath(); cc.moveTo(0, y(COURSE)); cc.lineTo(w, y(COURSE)); cc.stroke(); cc.setLineDash([]);
+    cc.fillText(`GOAL · ${COURSE} TILES`, 0, 11 * dpr);
+    if (!list.length) { cc.fillText('NO ATTEMPTS YET', 0, h / 2); return; }
+    list.forEach((a, i) => {
+      cc.fillStyle = a.cleared ? css('teal') : css('accent');
+      const x = list.length < 2 ? w / 2 : (i / (list.length - 1)) * (w - 4 * dpr) + 2 * dpr;
+      cc.fillRect(x - 2 * dpr, y(a.d) - 2 * dpr, 4 * dpr, 4 * dpr);
+    });
+  }
+  // experiment, measured offline
+  let experiment = null;
+  const ex = $('exp-chart'), ec = ex.getContext('2d');
+  function drawExperiment() {
+    if (mode !== 'agent' || !experiment) return;
+    const dpr = fitC(ex), w = ex.width, h = ex.height, top = 18 * dpr, pad = 18 * dpr;
+    ec.clearRect(0, 0, w, h);
+    const runs = [[experiment.curves.partial, css('ink')], [experiment.curves.screen, css('accent')]];
+    const maxM = Math.max(...runs.map(([c]) => c[c.length - 1].moves));
+    const y = v => h - pad - (Math.min(v, COURSE) / COURSE) * (h - pad - top);
+    ec.strokeStyle = css('teal'); ec.setLineDash([5 * dpr, 4 * dpr]); ec.lineWidth = 1.5 * dpr;
+    ec.beginPath(); ec.moveTo(0, y(COURSE)); ec.lineTo(w, y(COURSE)); ec.stroke(); ec.setLineDash([]);
+    for (const [curve, colour] of runs) {
+      ec.strokeStyle = colour; ec.lineWidth = 2 * dpr; ec.beginPath();
+      curve.forEach((p, i) => ec[i ? 'lineTo' : 'moveTo']((p.moves / maxM) * w, y(p.avg)));
+      ec.stroke();
+    }
+    ec.font = `${11 * dpr}px Code, monospace`; ec.fillStyle = css('teal');
+    ec.fillText(`GOAL · ${COURSE} TILES`, 0, 11 * dpr);
+    ec.textAlign = 'right'; ec.fillText(`${fmt(maxM)} MOVES`, w, h - 3 * dpr); ec.textAlign = 'left';
+  }
+  // where each network learned to look: average influence of each tile on its choice
+  function drawAttention(e) {
+    for (const [id, a] of [['att-partial', e.attention.partial], ['att-screen', e.attention.screen]]) {
+      const box = $(id), sorted = [...a.values].sort((x, y) => x - y);
+      const mx = sorted[Math.floor(sorted.length * .97)], mn = sorted[0];   // ignore a few outliers
+      box.style.gridTemplateColumns = `repeat(${a.w}, 1fr)`;
+      box.style.aspectRatio = `${a.w} / ${a.h}`;
+      box.innerHTML = a.values.map((v, k) => `<i style="opacity:${(0.04 + 0.96 * Math.min(1, (v - mn) / (mx - mn)) ** 1.3).toFixed(3)}"${k === a.pia ? ' class="pia"' : ''}></i>`).join('');
+    }
+  }
+  Promise.all(['network.json?v=1', 'network-screen.json?v=1', 'experiment.json?v=1'].map(f => fetch(f).then(r => r.json()))).then(([n, sn, e]) => {
+    networks.trained = {...n, net: NN.MLP.fromJSON(n.net)};
+    networks.screen = {...sn, net: NN.MLP.fromJSON(sn.net)};
+    drawAttention(e);
+    experiment = e;
+    const bar = (p, v, text) => `<span>${p.name}</span><div class="bar2${p.net ? ' net' : ''}${p.view === 'screen' ? ' screen' : ''}"><i style="width:${Math.min(100, v)}%"></i></div><b>${text}</b>`;
+    $('exp-bars').innerHTML = e.players.map(p => bar(p, p.avg / COURSE * 100, p.clear === 100 ? 'goal!' : `${Math.round(p.avg)} of ${COURSE}`)).join('');
+    $('exp-bars2').innerHTML = e.players.map(p => bar(p, p.rest, `${p.rest}%`)).join('');
+    $('exp-note').textContent = e.note;
+    panel.netChanged(); refreshAgent(); drawExperiment();
+  }).catch(error => console.warn('Could not load the agent', error));
+
+  function setMode(next) {
+    mode = next; stage.dataset.mode = next;
+    $('tab-play').setAttribute('aria-selected', next === 'play');
+    $('tab-agent').setAttribute('aria-selected', next === 'agent');
+    if (next === 'agent') {
+      if (state === 'playing') pause();
+      playGame = game; overlay.hidden = true;
+      newAttempt(); refreshAgent(); drawExperiment();
+    } else {
+      game = playGame;
+      if (state === 'paused') show('Paused', 'Pia is waiting.', 'Resume', 'P or Enter to carry on');
+      else if (state === 'title') show('Super Coin Picker', 'Reach the lantern pole at the end of the course.', 'Start', 'Enter to start');
+      else overlay.hidden = state === 'playing';
+    }
+  }
+  $('tab-play').addEventListener('click', () => setMode('play'));
+  $('tab-agent').addEventListener('click', () => setMode('agent'));
+  document.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => {
+    kind = b.dataset.kind;
+    document.querySelectorAll('[data-kind]').forEach(o => o.setAttribute('aria-pressed', o === b));
+    if (kind === 'live' && !live) live = new NN.DQNAgent(F, ACTIONS, LIVE_OPTIONS);
+    panel.netChanged(); newAttempt(); refreshAgent();
+  }));
+  $('reset').addEventListener('click', () => { live = new NN.DQNAgent(F, ACTIONS, LIVE_OPTIONS); attempts.live = []; panel.netChanged(); newAttempt(); refreshAgent(); });
+  document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
+    speed = Number(b.dataset.speed);
+    document.querySelectorAll('[data-speed]').forEach(o => o.setAttribute('aria-pressed', o === b));
+  }));
+  new ResizeObserver(() => { drawChart(); drawExperiment(); }).observe(chart);
 
   // ---- Loop: fixed 60 updates a second ---------------------------------------------------------------
   let last = 0, acc = 0;
@@ -216,7 +390,14 @@
     requestAnimationFrame(loop);
     const dt = last ? Math.min((now - last) / 1000, .1) : 0;
     last = now;
-    if (state === 'playing') {
+    if (mode === 'agent') {
+      acc += dt * speed;
+      const t0 = performance.now();
+      let n = 0;
+      while (acc >= 1 && performance.now() - t0 < 12) { acc -= 1; n++; decide(acc < 1); }
+      if (acc > speed) acc = 0;
+      frame++;
+    } else if (state === 'playing') {
       acc += dt;
       while (acc >= Platformer.DT) {
         acc -= Platformer.DT;
