@@ -4,14 +4,14 @@
   const N=typeof module==='object'&&module.exports?require('../nn.js'):root.NN;
   const clone=net=>{const c=new N.MLP(net.sizes,()=>.5);c.copyFrom(net);return c;};
   const argmax=q=>{let a=0;for(let i=1;i<q.length;i++)if(q[i]>q[a])a=i;return a;};
-  const DEFAULTS={lr:.0002,gamma:.99,epsStart:.25,epsEnd:.02,epsSteps:60000,successEps:.01,batch:24,trainEvery:4,syncEvery:1000,nStep:3,alpha:.6,beta:.4,eliteFraction:.25,imitationWeight:.5,burst:4,verifyEvery:5,masteredFraction:.8};
-  const BOUNDS={lr:[.000001,.005],gamma:[.8,.999],epsStart:[0,1],epsEnd:[0,1],epsSteps:[100,500000],successEps:[0,1],batch:[8,64],trainEvery:[1,32],syncEvery:[100,10000],nStep:[1,10],alpha:[0,1],beta:[0,1],eliteFraction:[0,.8],imitationWeight:[0,2],burst:[1,12],verifyEvery:[1,20],masteredFraction:[0,1]};
+  const DEFAULTS={lr:.0002,gamma:.99,epsStart:.25,epsEnd:.02,epsSteps:60000,successEps:.01,batch:24,trainEvery:4,syncEvery:1000,nStep:3,alpha:.6,beta:.4,eliteFraction:.25,imitationWeight:.5,burst:4,verifyEvery:5,masteredFraction:.8,jumpPenalty:.15};
+  const BOUNDS={lr:[.000001,.005],gamma:[.8,.999],epsStart:[0,1],epsEnd:[0,1],epsSteps:[100,500000],successEps:[0,1],batch:[8,64],trainEvery:[1,32],syncEvery:[100,10000],nStep:[1,10],alpha:[0,1],beta:[0,1],eliteFraction:[0,.8],imitationWeight:[0,2],burst:[1,12],verifyEvery:[1,20],masteredFraction:[0,1],jumpPenalty:[0,1]};
   const integers=new Set(['epsSteps','batch','trainEvery','syncEvery','nStep','burst','verifyEvery']);
   const PRESETS={
     balanced:{...DEFAULTS},
     consolidate:{...DEFAULTS,lr:.0001,epsStart:.10,successEps:.002,eliteFraction:.45,imitationWeight:1,masteredFraction:.9},
     explore:{...DEFAULTS,lr:.0003,epsStart:.45,epsEnd:.05,successEps:.03,burst:6,eliteFraction:.15,masteredFraction:.5},
-    baseline:{...DEFAULTS,nStep:1,alpha:0,beta:0,eliteFraction:0,imitationWeight:0,burst:1,masteredFraction:0}
+    baseline:{...DEFAULTS,nStep:1,alpha:0,beta:0,eliteFraction:0,imitationWeight:0,burst:1,masteredFraction:0,jumpPenalty:0}
   };
   function settings(raw={}){
     const out={};for(const [k,[lo,hi]] of Object.entries(BOUNDS)){
@@ -52,12 +52,12 @@
       if(explore&&this.random()<this.episodeEpsilon){this.explored++;this.burstAction=Math.floor(this.random()*this.actions.length);this.burstLeft=this.config.burst-1;return this.burstAction;}
       return greedy;
     }
-    remember(s,a,r,s2,done){
+    remember(s,a,r,s2,done,avoidableJump=false){
       // Keep every transition in normal replay; retain a separate compact copy
       // of the best completed trajectory per world, even after ring eviction.
       this.visits.add(this.level);
       const encode=x=>Int16Array.from(x,v=>Math.max(-32767,Math.min(32767,Math.round(v*4096))));
-      if(this.trajectory.length<2048)this.trajectory.push({s:encode(s),a,r,s2:encode(s2),done});
+      if(this.trajectory.length<2048)this.trajectory.push({s:encode(s),a,r,s2:encode(s2),done,avoidableJump:!!avoidableJump});
       const k=this.pos;this.priority[k]=this.maxPriority;this.priorities.set(k,Math.pow(this.maxPriority,this.config.alpha));this.discounts[k]=this.gamma;
       // Insert ordinary transitions as usual, then extend recent targets to n steps.
       // The base implementation may train once here on the valid one-step target.
@@ -81,7 +81,7 @@
         // Never replace a success with a failure. Keep diverse successful traces
         // (bounded, prefer shorter successful runs). No route playback at inference.
         const records=this.successes.get(this.level)||[];
-        const trace=this.trajectory.map(t=>({s:t.s,a:t.a}));
+        const trace=this.trajectory.map(t=>({s:t.s,a:t.a,avoidableJump:t.avoidableJump}));
         if(this.trajectory[this.trajectory.length-1].done){
           const previous=records.find(x=>x.length===trace.length&&x.every((t,i)=>t.a===trace[i].a));
           if(!previous){records.push(trace);records.sort((a,b)=>a.length-b.length);if(records.length>4)records.pop();this.successes.set(this.level,records);this.memoryRevision++;}
@@ -145,6 +145,7 @@
         const level=focus!==null&&i%2===0?focus:levels[Math.floor(this.random()*levels.length)];
         const records=this.successes.get(level);if(!records?.length)continue;
         const trace=records[Math.floor(this.random()*records.length)],t=trace[Math.floor(this.random()*trace.length)];
+        if(this.config.jumpPenalty>0&&t.avoidableJump)continue; // do not imitate a known wasteful takeoff
         const x=Float32Array.from(t.s,v=>v/4096),q=net.forward(x),grad=new Float32Array(q.length);
         let rival=-1;for(let a=0;a<q.length;a++)if(a!==t.a&&(rival<0||q[a]>q[rival]))rival=a;
         const margin=.5+q[rival]-q[t.a];
@@ -190,9 +191,9 @@
     seedSkill(level,net,runs){if(!this.skills.has(level)&&runs>=this.skillSeeds.length)this.skills.set(level,{net:clone(net),runs,updates:0});}
     configure(raw){
       const next=settings({...this.config,...raw}),old=this.config;
-      if(next.gamma!==old.gamma||next.nStep!==old.nStep){this.size=0;this.pos=0;this.pendingSteps=[];this.priority.fill(0);this.discounts.fill(0);this.priorities=new Priorities(this.capacity);this.maxPriority=1;this.elites.clear();}
+      if(next.gamma!==old.gamma||next.nStep!==old.nStep||next.jumpPenalty!==old.jumpPenalty){this.size=0;this.pos=0;this.pendingSteps=[];this.priority.fill(0);this.discounts.fill(0);this.priorities=new Priorities(this.capacity);this.maxPriority=1;this.elites.clear();}
       else if(next.alpha!==old.alpha){this.priorities=new Priorities(this.capacity);for(let i=0;i<this.size;i++)this.priorities.set(i,Math.pow(this.priority[i]||1,next.alpha));}
-      this.config=next;for(const k of ['lr','gamma','epsStart','epsEnd','epsSteps','batch','trainEvery','syncEvery'])this[k]=next[k];
+      this.config=next;if(this.guard)this.guard.jumpPenalty=next.jumpPenalty;for(const k of ['lr','gamma','epsStart','epsEnd','epsSteps','batch','trainEvery','syncEvery'])this[k]=next[k];
       this.configHistory.push({step:this.steps,config:{...next}});this.consolidation=null;this.net.adam=null;return next;
     }
     exportWeights(){const serialize=n=>({sizes:[...n.sizes],W:n.W.map(w=>Array.from(w)),b:n.b.map(b=>Array.from(b))});return {format:'coin-picker-weights-v1',algorithm:'Double DQN + proportional replay + n-step + optional demonstration loss',inputs:this.inputs,actions:[...this.actions],config:{...this.config},configHistory:this.configHistory.map(x=>({step:x.step,config:{...x.config},...(x.event?{event:x.event}:{})})),importedTuningHistory:this.importedTuningHistory,steps:this.steps,episodes:this.completed,visitedLevels:[...this.visits].map(l=>l+1),net:serialize(this.net),target:serialize(this.target),validated:this.guard?.best?{steps:this.guard.best.steps,scores:this.guard.best.scores,net:serialize(this.guard.best.net)}:null,skills:[...this.skills].map(([level,s])=>({level:level+1,verifiedRuns:s.runs,net:serialize(s.net)}))};}
@@ -221,9 +222,10 @@
         const e=p.env,o=e.step(this.actions[argmax(p.net.forward(e.features()))]);p.decisions++;
         if(!o.done&&p.decisions<4000)continue;
         const clear=o.result==='cleared',progress=clear?1:Math.min(.999,e.distance/Math.max(1,e.game.pole.x-e.startX));
-        p.scores.push({level:this.levels[p.index],progress,cleared:clear});p.env=null;p.index++;
+        p.scores.push({level:this.levels[p.index],progress,cleared:clear,...(e.jumpStats?{jumps:e.jumpStats.total,avoidableJumps:e.jumpStats.avoidable,gameScore:e.game.score,seconds:e.steps/15,timeBonus:clear?50*e.game.time:0}:{})});p.env=null;p.index++;
         if(p.index<this.levels.length)continue;
-        const accepted=!this.best||p.scores.every((s,j)=>s.progress+1e-9>=this.best.scores[j].progress);
+        const utility=s=>s.gameScore+s.timeBonus-200*(this.jumpPenalty||0)*s.avoidableJumps;
+        const accepted=!this.best||p.scores.every((s,j)=>{const old=this.best.scores[j];return s.progress+1e-9>=old.progress&&(!s.cleared||!old.cleared||!(this.jumpPenalty>0)||s.gameScore===undefined||old.gameScore===undefined||utility(s)+1e-6>=utility(old));});
         if(accepted){this.best={net:p.net,scores:p.scores,steps:p.steps,visits:p.visits};this.rejected=0;}
         else this.rejected++;
         this.runs++;this.pending=null;return {accepted,scores:p.scores,best:this.best,rejected:this.rejected};
@@ -256,10 +258,10 @@
     if(!data||!['coin-picker-weights-v1','coin-picker-tuning-v1'].includes(data.format))throw Error('Unsupported Coin Picker file format.');
     if(!data.config||typeof data.config!=='object'||Array.isArray(data.config))throw Error('This file does not contain hyperparameters.');
     for(const k of Object.keys(BOUNDS)){
-      const v=data.config[k];if(typeof v!=='number'||!Number.isFinite(v)||v<BOUNDS[k][0]||v>BOUNDS[k][1])throw Error('Invalid hyperparameter: '+k);
+      const v=k==='jumpPenalty'&&data.config[k]===undefined?0:data.config[k];if(typeof v!=='number'||!Number.isFinite(v)||v<BOUNDS[k][0]||v>BOUNDS[k][1])throw Error('Invalid hyperparameter: '+k);
       if(integers.has(k)&&!Number.isInteger(v))throw Error('Expected an integer: '+k);
     }
-    return settings(data.config);
+    return settings({jumpPenalty:0,...data.config});
   }
   function readHistory(data){const steps=Number.isSafeInteger(data.steps)&&data.steps>=0?data.steps:0;return (Array.isArray(data.configHistory)?data.configHistory.slice(-1000):[]).filter(x=>x&&Number.isSafeInteger(x.step)&&x.step>=0&&x.step<=steps).map(x=>({step:x.step,config:readTuning({format:'coin-picker-tuning-v1',config:x.config})}));}
   function readNetwork(data,sizes){
