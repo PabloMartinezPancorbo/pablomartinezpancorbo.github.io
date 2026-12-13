@@ -10,7 +10,7 @@
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
   </script>
   <link rel="stylesheet" href="../../assets/portfolio.css?v=4">
-  <link rel="stylesheet" href="../gym.css?v=3">
+  <link rel="stylesheet" href="../gym.css?v=4">
   <style>
     .board { aspect-ratio:1 }
     .options { display:flex; flex-wrap:wrap; gap:.6em 1.4em; margin:0 0 1.2em }
@@ -21,6 +21,7 @@
     .compare .status { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-top:.8em; min-height:1.3em }
     .legend .bump i { background:var(--teal) }
     .legend .deadly i { background:var(--accent) }
+    .legend .netl i { background:var(--ink) }
     .legend .best i { background:none; border-top:2px dashed var(--teal); height:0 }
   </style>
 </head>
@@ -59,6 +60,7 @@
           <button class="right" data-dir="RIGHT" type="button" aria-label="Right">→</button>
         </div>
         <div class="agent-only" id="inside"></div>
+        <div class="agent-only" id="inside-net"></div>
       </div>
 
       <div>
@@ -89,6 +91,13 @@
           <p>Try to match the shortest route. The agent gets there by trial and error: switch to "Watch the agent learn" to see how.</p>
         </div>
 
+        <div class="options agent-only">
+          <div class="edges" role="group" aria-label="Brain">
+            <span>Brain</span>
+            <button class="chip" data-brain="table" type="button" aria-pressed="true">Lookup table</button>
+            <button class="chip" data-brain="net" type="button" aria-pressed="false">Neural network</button>
+          </div>
+        </div>
         <div class="stats agent-only">
           <div><span>Attempts</span><b id="a-eps">0</b></div>
           <div><span>Last attempt</span><b id="a-last">–</b></div>
@@ -104,18 +113,36 @@
           <button class="chip" id="reset" type="button">Start from scratch</button>
           <button class="chip" id="a-new" type="button">New maze</button>
         </div>
-        <label class="toggle agent-only"><input type="checkbox" id="show-brain" checked> Show what it has learned (shading and arrows)</label>
+        <label class="toggle agent-only" id="show-brain-row"><input type="checkbox" id="show-brain" checked> Show what it has learned (shading and arrows)</label>
         <p class="label agent-only">Steps per attempt</p>
         <canvas class="chart agent-only" id="chart" aria-label="Steps taken in each attempt"></canvas>
         <div class="legend agent-only"><span><i></i>Each attempt</span><span class="best"><i></i>Shortest route</span></div>
         <div class="note agent-only">
-          <p>Rewards: −1 per step, −5 for hitting a wall (or the end of the attempt when walls are deadly), +100 for the exit. On the maze, shading shows how close to the exit it thinks each tile is and arrows show its preferred move.</p>
+          <p id="brain-note"></p>
+        </div>
+
+        <div class="compare agent-only">
+          <p class="eyebrow">Experiment</p>
+          <h2>Can it escape a maze it has never seen?</h2>
+          <p class="note">The lookup table memorises one maze, so every new maze starts from zero. The neural network was trained on thousands of random mazes and only ever sees its surroundings, so it should cope with new ones. This test makes 20 new mazes of the size chosen above and gives each brain one attempt per maze, without learning.</p>
+          <button class="chip primary" id="run-gen" type="button">Test on 20 new mazes</button>
+          <p class="status" id="gen-status"></p>
+          <canvas class="chart" id="gen-chart" aria-label="Steps taken in each of the 20 test mazes, compared with the shortest route"></canvas>
+          <div class="legend"><span class="netl"><i></i>Neural network</span><span class="deadly"><i></i>Lookup table, fresh</span><span class="best"><i></i>Shortest route</span></div>
+          <table>
+            <thead><tr><th></th><th>Network</th><th>Fresh table</th></tr></thead>
+            <tbody>
+              <tr><td>Escaped on the first attempt</td><td><b id="g-esc-net">–</b></td><td><b id="g-esc-table">–</b></td></tr>
+              <tr><td>Steps compared with the shortest route (median)</td><td><b id="g-ratio-net">–</b></td><td><b id="g-ratio-table">–</b></td></tr>
+            </tbody>
+          </table>
+          <p class="note" id="gen-note"></p>
         </div>
 
         <div class="compare agent-only">
           <p class="eyebrow">Experiment</p>
           <h2>Is it harder to learn when walls are deadly?</h2>
-          <p class="note">Trains 10 fresh agents with each kind of wall on the maze shown, for up to 400 attempts each, and tracks how many have mastered it: their preferred moves lead straight along the shortest route.</p>
+          <p class="note">Trains 10 fresh lookup tables with each kind of wall on the maze shown, for up to 400 attempts each, and tracks how many have mastered it: their preferred moves lead straight along the shortest route.</p>
           <button class="chip primary" id="run-exp" type="button">Run the experiment on this maze</button>
           <p class="status" id="exp-status"></p>
           <canvas class="chart" id="exp-chart" aria-label="Share of agents that have mastered the maze after each attempt"></canvas>
@@ -133,8 +160,9 @@
     </main>
   </div>
   <script src="../core.js?v=1"></script>
-  <script src="../viz.js?v=2"></script>
-  <script src="maze.js?v=1"></script>
-  <script src="app.js?v=2"></script>
+  <script src="../viz.js?v=3"></script>
+  <script src="../nn.js?v=1"></script>
+  <script src="maze.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
