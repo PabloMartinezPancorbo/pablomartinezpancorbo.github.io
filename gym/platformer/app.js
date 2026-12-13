@@ -201,7 +201,7 @@
   function levelLabel(i){return `Level ${i+1} · ${STAGES[i].name}`;}
   function updateLevelUI(){
     $('level-select').value=String(game.level);
-    $('level-info').textContent=levelLabel(game.level)+' · '+STAGES[game.level].difficulty+' · '+STAGES[game.level].time+' s';
+    $('level-info').textContent=levelLabel(game.level)+' · '+STAGES[game.level].difficulty+' · '+STAGES[game.level].time+' s'+(mode==='agent'?(game.level===0?' · Training course':' · Unseen offline test course'):'');
   }
   function showPlayState(){
     const title=levelLabel(game.level);
@@ -270,25 +270,41 @@
   // Each view has a pre-trained network and a network that learns live in the browser.
   const PARTIAL = {Env: Platformer.CoinEnv, F: Platformer.FEATURES, w: Platformer.VIEW_W, h: Platformer.VIEW_H, hidden: [96, 64], screen: false};
   const SCREEN = {Env: Platformer.ScreenCoinEnv, F: Platformer.SCREEN_FEATURES, w: Platformer.SCREEN_W, h: Platformer.SCREEN_H, hidden: [128, 64], screen: true};
-  const VIEWS = {trained: PARTIAL, screen: SCREEN, live: PARTIAL, liveScreen: SCREEN};
-  const isLive = k => k === 'live' || k === 'liveScreen';
+  const VIEWS = {trained: PARTIAL, screen: SCREEN, live: PARTIAL, liveScreen: SCREEN, transfer: PARTIAL, transferScreen: SCREEN};
+  const isTransfer = k => k === 'transfer' || k === 'transferScreen';
+  const isLive = k => k === 'live' || k === 'liveScreen' || isTransfer(k);
+  const sourceKey = k => VIEWS[k].screen ? 'screen' : 'trained';
   const panel = new Viz.Panel($('inside'), {brain: 'net', memory: true});
-  const attempts = {trained: [], screen: [], live: [], liveScreen: []};
-  const lives = {live: null, liveScreen: null};
+  const attempts = Object.fromEntries(Object.keys(VIEWS).map(k => [k, []]));
+  const lives = {live: null, liveScreen: null, transfer: null, transferScreen: null};
+  let modelLoadFailed = false;
   const ACTIONS = Platformer.ACTIONS, fmt = n => Math.round(n).toLocaleString('en-GB');
   const BASE_COURSE = game.pole.x - game.start.x;
   let COURSE = BASE_COURSE;
-  // same learning settings for both views; the full screen has 5 times the inputs, so its memory is
-  // kept in compact 16-bit form to stay around the same size in the browser as the partial view's
-  const LIVE_OPTIONS = {gamma: 0.97, lr: 3e-4, epsSteps: 150000, epsEnd: 0.02, capacity: 100000, syncEvery: 2000};
-  const newLive = k => new NN.DQNAgent(VIEWS[k].F, ACTIONS, {...LIVE_OPTIONS, hidden: VIEWS[k].hidden,
-    ...(VIEWS[k].screen ? {capacity: 50000, compact: true} : {})});
+  // Four independent live learners can coexist. Bound replay allocation for phones.
+  // Scratch and transfer use the same replay budget within each observation type.
+  const LIVE_OPTIONS = {gamma: 0.97, lr: 3e-4, epsSteps: 150000, epsEnd: 0.02, syncEvery: 2000};
+  function newLive(k) {
+    const v=VIEWS[k], transfer=isTransfer(k), source=transfer?networks[sourceKey(k)]?.net:null;
+    if(transfer&&!source)return null;
+    const agent=new NN.DQNAgent(v.F,ACTIONS,{...LIVE_OPTIONS,hidden:v.hidden,
+      capacity:v.screen?10000:20000,compact:v.screen,
+      ...(transfer?{lr:1e-4,epsStart:.10,epsSteps:30000,warmup:256}:{})});
+    if(source){
+      // Copy both networks, never share mutable weights with frozen evaluation.
+      agent.net.copyFrom(source);agent.target.copyFrom(source);
+    }
+    return agent;
+  }
+  function ensureLive(){if(isLive(kind)&&!lives[kind])lives[kind]=newLive(kind);}
   const argmax = q => { let b = 0; for (let i = 1; i < q.length; i++) if (q[i] > q[b]) b = i; return b; };
   const notes = {
     trained: 'Pre-trained, partial view: a network trained offline that only sees a 10 × 8 tile window around Pia, mostly ahead of her. It plays without exploring: every move is its best guess.',
     screen: 'Pre-trained, full-screen view: a network trained offline that sees the whole 20 × 15 tile screen, like a human player, and has to work out for itself which parts matter. It plays without exploring.',
     live: 'Learning live, partial view: a fresh network learning in your browser from random button presses, seeing only the 10 × 8 tile window around Pia. On Very fast it starts to clear the first pits and enemies after a few hundred attempts.',
-    liveScreen: 'Learning live, full-screen view: a fresh network learning in your browser from random button presses, seeing the whole 20 × 15 tile screen. It has five times as many inputs to make sense of, so expect it to wander longer before it finds what matters. Switch between the two live agents at any time: each keeps its progress, and the second chart compares them move for move.',
+    liveScreen: 'Learning from scratch: a randomly initialised network learns using the whole 20 × 15 tile screen.',
+    transfer: 'Fine-tuning from the Level 1 pre-trained partial-view model. It starts with existing knowledge, explores occasionally, and updates its own weights from successes and failures.',
+    transferScreen: 'Fine-tuning from the Level 1 pre-trained full-screen model. It starts with existing knowledge, explores occasionally, and updates its own weights from successes and failures.',
   };
   function viewGrid(f) {
     const v = VIEWS[kind], N = v.w * v.h, grid = [];
@@ -302,18 +318,27 @@
     $('a-tries').textContent = fmt(list.length);
     $('a-far').textContent = list.length ? `${fmt(Math.max(...list.map(a => a.d)))} of ${COURSE}` : '–';
     $('a-clear').textContent = list.filter(a => a.cleared).length;
-    $('agent-note').textContent = notes[kind] + (agentLevel>0&&!isLive(kind) ? ' This is a new, unseen course; the pre-trained weights come from Level 1.' : '');
+    const live=lives[kind], network=networks[sourceKey(kind)];
+    const protocol=agentLevel===0?'Training course (seen during offline training).':isLive(kind)?'Test course used here for adaptation: this is not a held-out evaluation once learning starts.':'Unseen test course: frozen, zero-shot evaluation.';
+    $('agent-note').textContent=notes[kind]+' '+protocol;
+    $('agent-protocol').textContent=protocol;
+    $('reset').textContent=isTransfer(kind)?'Reset to pre-trained weights':'Restart from scratch';
+    $('reset').disabled=isTransfer(kind)&&!network;
+    $('live-comparison-title').textContent='Learning live · '+(VIEWS[kind].screen?'Full-screen':'Partial')+' view: scratch vs pre-trained';
+    if(!live)panel.mem=null;
+    else panel.setMemory({size:live.size,capacity:live.capacity,sinceSync:live.steps%live.syncEvery,syncEvery:live.syncEvery,learning:live.size>=live.warmup});
     $('reset').hidden = !isLive(kind);
     $('live-compare').hidden = !isLive(kind);
-    const network = networks[kind], live = lives[kind];
     if (!isLive(kind)) {
-      panel.setStatus({live: false, text: 'Pre-trained offline',
-        train: network ? `${fmt(network.moves)} moves · ${fmt(network.episodes)} attempts offline` : 'loading…',
-        curve: network ? network.curve.map(p => p.avg) : []});
+      panel.setStatus({live:false,text:'Frozen evaluation · no learning',
+        train:network?`${fmt(network.moves)} moves offline · Level 1 · weights locked`:modelLoadFailed?'Model unavailable':'Loading model…',
+        curve:network?network.curve.map(p=>p.avg):[]});
     } else {
-      panel.setStatus({live: true, text: `Learning live · ${VIEWS[kind].screen ? 'full-screen' : 'partial'} view`, train: `${fmt(live ? live.steps : 0)} moves · ${fmt(list.length)} attempts`, curve: smoothed(list.map(a => a.d))});
+      panel.setStatus({live:!!live,text:isTransfer(kind)?'Fine-tuning · pre-trained weights':'Learning · random weights',
+        train:live?`${fmt(live.steps)} new moves · ${fmt(list.length)} attempts`:modelLoadFailed?'Model unavailable':'Loading pre-trained weights…',
+        curve:smoothed(list.map(a=>a.d))});
     }
-    panel.setBrainLabel(`${fmt(VIEWS[kind].F)} → ${VIEWS[kind].hidden.join(' → ')} → 7${isLive(kind) ? ' · fresh weights' : ''}`);
+    panel.setBrainLabel(`${fmt(VIEWS[kind].F)} → ${VIEWS[kind].hidden.join(' → ')} → 7 · ${isTransfer(kind)?'fine-tuning':isLive(kind)?'fresh weights':'frozen weights'}`);
     drawChart(); drawLiveCompare();
   }
   function smoothed(v, k = 20) { return v.map((_, i) => { const w = v.slice(Math.max(0, i - k + 1), i + 1); return w.reduce((a, b) => a + b, 0) / w.length; }); }
@@ -341,7 +366,7 @@
   updateAgentSoundNote();
   function decide(render) {
     const live = lives[kind], v = VIEWS[kind];
-    const net = isLive(kind) ? live && live.net : networks[kind] && networks[kind].net;
+    const net = isLive(kind) ? live && live.net : networks[sourceKey(kind)]?.net;
     if (!net) return;
     const s = agentEnv.features(new Float32Array(v.F));
     const greedy = argmax(net.forward(s));
@@ -399,7 +424,8 @@
     if (mode !== 'agent' || !isLive(kind)) return;
     const dpr = fitC(lc), w = lc.width, h = lc.height, top = 18 * dpr, pad = 18 * dpr;
     lcc.clearRect(0, 0, w, h);
-    const runs = [[attempts.live, css('ink')], [attempts.liveScreen, css('accent')]];
+    const scratch=VIEWS[kind].screen?'liveScreen':'live', transfer=VIEWS[kind].screen?'transferScreen':'transfer';
+    const runs = [[attempts[scratch], css('ink')], [attempts[transfer], css('accent')]];
     const maxM = Math.max(1, ...runs.map(([a]) => a.length ? a[a.length - 1].moves : 0));
     const y = v => h - pad - (Math.min(v, COURSE) / COURSE) * (h - pad - top);
     lcc.strokeStyle = css('teal'); lcc.setLineDash([5 * dpr, 4 * dpr]); lcc.lineWidth = 1.5 * dpr;
@@ -414,7 +440,7 @@
     }
     lcc.font = `${11 * dpr}px Code, monospace`; lcc.fillStyle = css('teal');
     lcc.fillText(`GOAL · ${COURSE} TILES`, 0, 11 * dpr);
-    if (!attempts.live.length && !attempts.liveScreen.length) { lcc.fillText('NO ATTEMPTS YET', 0, h / 2); return; }
+    if (!attempts[scratch].length && !attempts[transfer].length) { lcc.fillText('NO ATTEMPTS YET', 0, h / 2); return; }
     lcc.textAlign = 'right'; lcc.fillText(`${fmt(maxM)} MOVES`, w, h - 3 * dpr); lcc.textAlign = 'left';
   }
   // experiment, measured offline
@@ -457,8 +483,8 @@
     $('exp-bars').innerHTML = e.players.map(p => bar(p, p.avg / BASE_COURSE * 100, p.clear === 100 ? 'goal!' : `${Math.round(p.avg)} of ${BASE_COURSE}`)).join('');
     $('exp-bars2').innerHTML = e.players.map(p => bar(p, p.rest, `${p.rest}%`)).join('');
     $('exp-note').textContent = e.note;
-    panel.netChanged(); refreshAgent(); drawExperiment();
-  }).catch(error => console.warn('Could not load the agent', error));
+    ensureLive(); panel.netChanged(); refreshAgent(); drawExperiment();
+  }).catch(error => { modelLoadFailed=true; console.warn('Could not load the agent',error); refreshAgent(); });
 
   function setMode(next) {
     if (next===mode) return;
@@ -470,7 +496,7 @@
       agentEvents.length = 0; nextAgentSound = 0;
       if (state === 'playing') pause();
       playGame = game; overlay.hidden = true;
-      newAttempt(); refreshAgent(); drawExperiment();
+      ensureLive(); newAttempt(); refreshAgent(); drawExperiment();
     } else {
       game = playGame;
       showPlayState(); updateLevelUI();
@@ -487,10 +513,10 @@
     }else{
       if(level===agentLevel)return;
       agentLevel=level;
-      // New level = independent experiment. Do not mix measurements or allocate ten replay buffers.
+      // Reset all local experiments; frozen offline checkpoints remain unchanged.
       for(const k of Object.keys(attempts))attempts[k]=[];
-      lives.live=lives.liveScreen=null;
-      if(isLive(kind))lives[kind]=newLive(kind);
+      for(const k of Object.keys(lives))lives[k]=null;
+      ensureLive();
       agentEvents.length=0;nextAgentSound=0;
       panel.netChanged();newAttempt();refreshAgent();drawExperiment();
     }
@@ -501,10 +527,10 @@
   document.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => {
     kind = b.dataset.kind;
     document.querySelectorAll('[data-kind]').forEach(o => o.setAttribute('aria-pressed', o === b));
-    if (isLive(kind) && !lives[kind]) lives[kind] = newLive(kind);
+    ensureLive();
     panel.netChanged(); newAttempt(); refreshAgent();
   }));
-  $('reset').addEventListener('click', () => { lives[kind] = newLive(kind); attempts[kind] = []; panel.netChanged(); newAttempt(); refreshAgent(); });
+  $('reset').addEventListener('click', () => { if(!isLive(kind))return; const next=newLive(kind); if(!next)return; lives[kind]=next; attempts[kind]=[]; panel.netChanged(); newAttempt(); refreshAgent(); });
   document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
     speed = Number(b.dataset.speed);
     agentEvents.length = 0; nextAgentSound = 0;
