@@ -160,7 +160,7 @@
         <canvas class="chart agent-only" id="chart" aria-label="Distance reached in each attempt"></canvas>
         <div class="legend agent-only"><span class="avg"><i></i>Each attempt</span><span class="goal"><i></i>The goal pole</span></div>
         <div class="agent-only" id="live-compare" hidden>
-          <p class="label" id="live-comparison-title" style="margin-top:1.4em">Learning live · scratch vs pre-trained</p><p class="note">Average distance per attempt, by additional moves practised on this world.</p>
+          <p class="label" id="live-comparison-title" style="margin-top:1.4em">Learning live · scratch vs pre-trained</p><p class="note">Average distance per attempt, by additional moves practised on this world. Fine-tuning uses a lower learning rate and starts with 10% exploration; scratch starts with 100% exploration. This compares practical learning strategies, not initialisation alone.</p>
           <canvas class="chart" id="live-chart" aria-label="The two live agents compared: tiles covered per attempt against moves practised"></canvas>
           <div class="legend"><span class="netl"><i></i>From scratch</span><span class="avg"><i></i>From pre-trained</span><span class="goal"><i></i>The goal pole</span></div>
         </div>
