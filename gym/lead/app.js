@@ -751,11 +751,19 @@
     box.style.gridTemplateColumns = `repeat(${a.w}, 1fr)`;
     box.innerHTML = a.values.map((v, k) => `<i style="opacity:${(0.04 + 0.96 * Math.min(1, (v - mn) / (mx - mn)) ** 1.3).toFixed(3)}"${k === a.me ? ' class="me"' : ''}></i>`).join('');
     $('exp-note').textContent = e.note;
+    if (e.variations) {
+      const vbar = (p, c, i) => `<span>${p.name}</span><div class="bar2${i === 0 ? ' one' : ' net'}"><i style="width:${Math.min(100, c.iqm)}%"></i></div><b>${Math.round(c.iqm)}% <small>[${Math.round(c.lo)}–${Math.round(c.hi)}]</small></b>`;
+      $('var-test').innerHTML = e.variations.players.map((p, i) => vbar(p, p.test, i)).join('');
+      $('var-new').innerHTML = e.variations.players.map((p, i) => vbar(p, p.variations, i)).join('');
+      $('var-fixed').innerHTML = e.variations.players.map((p, i) => vbar(p, p.fixed, i)).join('');
+      $('var-note').textContent = e.variations.note || '';
+      $('var-exp').hidden = false;
+    }
     drawExperiment();
   }
   // pre-trained networks: the second generation if present, else the older full-screen one
   const getJSON = f => fetch(f).then(r => r.ok ? r.json() : null).catch(() => null);
-  Promise.all([getJSON('network-v2-partial.json?v=1'), getJSON('network-v2-full.json?v=1'), getJSON('network-multi.json?v=1'), getJSON('experiment.json?v=2')]).then(([p, f, m, e]) => {
+  Promise.all([getJSON('network-v2-partial.json?v=1'), getJSON('network-v2-full.json?v=1'), getJSON('network-multi.json?v=1'), getJSON('experiment.json?v=3')]).then(([p, f, m, e]) => {
     if (p) nets.partial = {...p, net: NN.MLP.fromJSON(p.net)};
     if (f) nets.full = {...f, net: NN.MLP.fromJSON(f.net)};
     else if (m) nets.full = {...m, net: NN.MLP.fromJSON(m.net), v1: true};
