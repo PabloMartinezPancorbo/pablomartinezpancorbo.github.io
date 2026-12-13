@@ -57,3 +57,7 @@
 [data-mode=agent] .play-only, [data-mode=play] .agent-only { display:none }
 @media (hover:none) { [data-mode=play] .pad { display:grid } .overlay small { display:none } }
 @media (max-width:860px) { .stage { grid-template-columns:1fr } }
+.options { display:flex; flex-wrap:wrap; gap:.6em 1.4em; margin:0 0 1.2em }
+.options .edges { margin:0 }
+.compare .chip.primary { margin-top:1em }
+.compare .status { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-top:.8em; min-height:1.3em }
