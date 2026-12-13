@@ -44,9 +44,9 @@
   const STAGES = [
     {name:'Sunny Meadow', difficulty:'Original', time:300, rows:LEVEL},
     {name:'Amber Canyon', difficulty:'Easy+', time:280, width:222, gaps:[[34,3],[65,3],[98,4],[132,3],[167,4],[192,3]], towers:[[23,1],[51,2],[82,2],[116,2],[150,3],[181,2]], enemies:[15,28,45,57,77,91,109,124,145,158,178,187,204]},
-    {name:'Frostpeak Pass', difficulty:'Intermediate', time:260, width:244, gaps:[[29,4],[57,4],[86,4],[115,4],[146,4],[174,4],[202,5],[221,4]], towers:[[18,2],[43,2],[73,3],[101,2],[134,3],[161,2],[190,3],[214,2]], enemies:[12,23,39,49,68,79,97,108,127,140,156,168,186,197,211,231]},
-    {name:'Moonlit Ruins', difficulty:'Hard', time:240, width:268, gaps:[[27,4],[53,5],[80,4],[107,5],[134,4],[162,5],[190,4],[216,5],[240,4]], towers:[[17,2],[42,3],[69,3],[96,3],[124,3],[151,3],[179,3],[207,3],[231,3],[252,2]], enemies:[11,22,36,47,65,75,91,101,118,129,145,156,173,184,201,229,251,257]},
-    {name:'Ember Citadel', difficulty:'Expert', time:220, width:292, gaps:[[25,5],[51,5],[77,5],[103,5],[129,5],[155,5],[181,5],[207,5],[233,5],[259,5],[273,4]], towers:[[15,3],[40,3],[66,3],[92,3],[118,3],[144,3],[170,3],[196,3],[222,3],[248,3]], enemies:[10,20,34,45,60,71,86,97,112,123,138,149,164,175,190,201,216,227,242,253,267,280,284]}
+    {name:'Frostpeak Pass', difficulty:'Intermediate', time:260, width:198, challenge:'Mountain ledges · elevation changes · ice bridges'},
+    {name:'Moonlit Ruins', difficulty:'Hard', time:240, width:222, challenge:'Low ceilings · breakable passages · beetle chambers'},
+    {name:'Ember Citadel', difficulty:'Expert', time:220, width:244, challenge:'Lava islands · aerial crossings · fortress ascent'}
   ];
   function buildCourse(spec, index) {
     const rows=Array.from({length:15},()=>Array(spec.width).fill('.'));
@@ -66,7 +66,67 @@
     for(let x=8;x<spec.width-12;x+=11){if(rows[12][x]==='.'&&rows[13][x]==='#'&&rows[11][x]==='.')rows[11][x]='o';}
     return rows.map(r=>r.join(''));
   }
-  for(let i=1;i<STAGES.length;i++)STAGES[i].rows=buildCourse(STAGES[i],i);
+  // Test worlds are deliberately different obstacle grammars, not variations of
+  // the training-course gap/stair loop. Static geometry uses existing physics and
+  // observation channels; decoration is handled separately by the renderer.
+  function authoredWorld(index){
+    const spec=STAGES[index], rows=Array.from({length:15},()=>Array(spec.width).fill('.'));
+    const rect=(x,y,w,h,t)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(rows[j]&&i>=0&&i<spec.width)rows[j][i]=t;};
+    const ground=(x,w,y=13)=>rect(x,y,w,15-y,'#');
+    const ledge=(x,y,w,t='S')=>rect(x,y,w,1,t);
+    const coins=(x,y,w)=>{for(let i=x;i<x+w;i++)if(rows[y][i]==='.')rows[y][i]='o';};
+    const enemy=(x,y,t='E')=>{if(rows[y][x]!=='.')throw Error('Occupied enemy spawn '+index+':'+x);rows[y][x]=t;};
+    if(index===2){
+      // Alpine traverse: alternating raised ground, descending terraces,
+      // broad ice bridges and isolated ledges above deep open chasms.
+      ground(0,18);ground(18,12,11);ground(30,10,9);
+      ledge(43,9,7);ledge(53,8,7);ground(63,13,10);
+      ground(76,15,12);ground(91,12,13);
+      ledge(105,11,7);ledge(115,9,6);ledge(124,11,7);ground(134,12,12);
+      ground(146,11,10);ground(157,9,8);ledge(169,9,8);ground(180,18,13);
+      coins(20,10,7);coins(32,8,6);coins(44,8,5);coins(54,7,5);coins(78,11,8);
+      coins(106,10,5);coins(116,8,4);coins(125,10,5);coins(159,7,5);coins(170,8,6);
+      enemy(11,12);enemy(70,9);enemy(87,11,'K');enemy(96,12);enemy(141,11);enemy(184,12);
+    }else if(index===3){
+      // Ruined halls: long solid floor with intermittent pits; ceiling height,
+      // brick walls, upper balconies and enemy chambers change jump timing.
+      ground(0,71);ground(75,66);ground(145,77);
+      ledge(12,10,13,'B');ledge(30,8,10,'S');
+      rect(25,11,2,2,'B');rect(43,10,2,3,'B');
+      ledge(48,9,12,'B');ledge(60,7,8,'S');
+      ledge(69,11,8,'S');rect(81,7,2,4,'S');ledge(81,10,12,'S');
+      rect(98,12,2,1,'T');rect(104,11,2,2,'S');
+      ledge(111,9,15,'B');rect(128,11,2,2,'B');
+      ledge(138,11,9,'S');ledge(151,10,13,'B');
+      rect(170,10,2,3,'B');ledge(176,8,10,'S');
+      rect(190,12,3,1,'S');rect(193,11,3,2,'S');
+      coins(13,9,10);coins(31,7,8);coins(49,8,10);coins(82,9,10);
+      coins(113,8,11);coins(152,9,10);coins(178,7,7);coins(198,11,7);
+      enemy(7,12);enemy(34,12,'K');enemy(55,12);enemy(85,12,'K');
+      enemy(94,12);enemy(118,12);enemy(134,12,'K');enemy(159,12);
+      enemy(182,12,'K');enemy(205,12);
+    }else{
+      // Citadel: open lava basin, wide islands, alternating elevated crossings,
+      // and a rising fortress approach. All mandatory jumps are physically tested.
+      ground(0,17);ledge(20,11,7);ledge(30,9,6);ground(39,10,11);
+      ledge(52,12,6);ledge(61,10,8);ledge(72,8,6);ground(81,12,10);
+      ground(93,14,13);ledge(110,11,6);ledge(119,9,6);ledge(128,7,7);
+      ground(138,12,9);ground(150,11,11);ground(161,14,13);
+      ledge(178,11,8);ledge(189,9,7);ground(199,10,11);
+      ground(209,9,9);ground(218,8,7);ledge(229,8,6);ground(238,6,13);
+      // End the fortress on its final elevated landing, before the drop.
+      rows[7][231]='F';
+      coins(21,10,5);coins(31,8,4);coins(53,11,4);coins(62,9,6);
+      coins(73,7,4);coins(111,10,4);coins(120,8,4);coins(129,6,5);
+      coins(179,10,6);coins(190,8,5);coins(219,6,6);
+      enemy(10,12);enemy(44,10,'K');enemy(87,9);enemy(100,12,'K');
+      enemy(146,8);enemy(168,12,'K');enemy(204,10);enemy(214,8,'K');
+    }
+    rows[12][3]='@';if(index!==4)rows[12][spec.width-8]='F';
+    return rows.map(r=>r.join(''));
+  }
+  STAGES[1].rows=buildCourse(STAGES[1],1);
+  for(let i=2;i<STAGES.length;i++)STAGES[i].rows=authoredWorld(i);
   function stageIndex(value) { return Number.isInteger(value)&&value>=0&&value<STAGES.length?value:0; }
 
   function parse(rows) {
