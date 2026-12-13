@@ -297,7 +297,7 @@
   let COURSE = BASE_COURSE;
   // Four independent live learners can coexist. Bound replay allocation for phones.
   // Scratch and transfer use the same replay budget within each observation type.
-  const LIVE_OPTIONS = {gamma: 0.97, lr: 3e-4, epsSteps: 150000, epsEnd: 0.02, syncEvery: 2000};
+  const LIVE_OPTIONS = {...CoinLearning.PRESETS.balanced};
   function newLive(k,reset=false,config=null) {
     const v=VIEWS[k], transfer=isTransfer(k), source=transfer?networks[sourceKey(k)]?.net:null;
     if(transfer&&!source)return null;
@@ -623,7 +623,7 @@
   }
   $('export-tuning').addEventListener('click',()=>{
     const live=lives[kind];if(!isLive(kind)||!live)return;
-    downloadJSON({format:'coin-picker-tuning-v1',game:'super-coin-picker',config:{...live.config},configHistory:live.configHistory,steps:live.steps,observation:VIEWS[kind].screen?'full-screen':'partial',exportedAt:new Date().toISOString()},'coin-picker-tuning-'+Date.now()+'.json');
+    downloadJSON({format:'coin-picker-tuning-v1',game:'super-coin-picker',config:{...live.config},configHistory:live.configHistory,importedTuningHistory:live.importedTuningHistory,steps:live.steps,observation:VIEWS[kind].screen?'full-screen':'partial',exportedAt:new Date().toISOString()},'coin-picker-tuning-'+Date.now()+'.json');
     $('export-status').textContent='Tuning exported: applied parameters and their change history. Unapplied edits are not included.';
   });
   async function importSelected(withModel){
@@ -635,8 +635,8 @@
       const data=JSON.parse(await file.text());
       if(mode!=='agent'||kind!==selected||scope()!==context||lives[kind]!==current)throw Error('Agent changed while reading the file. Please retry.');
       if(!withModel){
-        const cfg=CoinLearning.readTuning(data);current.configure(cfg);showConfig(cfg);$('rl-preset').value='custom';newAttempt();refreshAgent();
-        status.textContent='Imported and applied hyperparameters only. Existing model weights and verified skills retained.';
+        const cfg=CoinLearning.readTuning(data),history=CoinLearning.readHistory(data),ancestors=CoinLearning.readImportedHistories(data);current.configure(cfg);current.importedTuningHistory=[...current.importedTuningHistory,...ancestors,{steps:Number.isSafeInteger(data.steps)&&data.steps>=0?data.steps:0,configHistory:history}].slice(-20);showConfig(cfg);$('rl-preset').value='custom';newAttempt();refreshAgent();
+        status.textContent='Imported and applied hyperparameters only, including source tuning history. Existing model weights and verified skills retained.';
         return;
       }
       const v=VIEWS[kind],sizes=[v.F,...v.hidden,ACTIONS.length],restored=CoinLearning.readExperiment(data,sizes,ACTIONS);
