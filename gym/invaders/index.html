@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invaders: play it, or watch a neural network learn it · Retro RL Gym</title>
+  <meta name="description" content="Play a compact Space Invaders, or watch a deep Q-network and a lookup table learn to play it.">
+  <link rel="icon" href="../../assets/mark.svg?v=2" type="image/svg+xml">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
+  </script>
+  <link rel="stylesheet" href="../../assets/portfolio.css?v=4">
+  <link rel="stylesheet" href="../gym.css?v=2">
+  <style>
+    .board { aspect-ratio:17/15 }
+    .hud { position:absolute; top:.5em; left:.7em; right:.7em; display:flex; justify-content:space-between; font:400 .78rem/1 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); pointer-events:none }
+    .pad { grid-template-columns:72px 96px 72px; grid-template-rows:54px }
+    .pad .left,.pad .fire,.pad .right { grid-row:1 }
+    .pad .left { grid-column:1 }
+    .pad .fire { grid-column:2; font:700 .9rem/1 DM,sans-serif; letter-spacing:.06em }
+    .pad .right { grid-column:3 }
+    .thinking { margin-top:1.2em }
+    .thinking .bars { display:grid; grid-template-columns:auto 1fr auto; gap:.35em .7em; align-items:center; margin-top:.5em; font-size:.88rem }
+    .thinking .bar { height:8px; border-radius:4px; background:var(--line); width:0; transition:width .12s }
+    .thinking .bar.top { background:var(--teal) }
+    .thinking .val { font:400 .75rem/1 var(--mono); color:var(--teal); min-width:4ch; text-align:right }
+    .legend .dqn i { background:var(--teal) }
+    .legend .table i { background:var(--accent) }
+    .legend .base i { background:none; border-top:2px dashed var(--line); height:0 }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="../">← Retro RL Gym</a>
+      <button class="mode" id="mode-toggle" type="button">Dark mode</button>
+    </header>
+
+    <section class="head">
+      <p class="eyebrow">Retro RL Gym <span>/</span> Invaders</p>
+      <h1>Invaders, and the agent that needed a <em>neural network</em></h1>
+      <p>A lookup table can learn Snake, a maze and Pong. Invaders has too many situations for that, so this agent uses a deep Q-network: a small neural network that estimates how good each move is from 36 numbers describing the screen.</p>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-play" aria-selected="false" type="button">Play</button>
+      <button role="tab" id="tab-agent" aria-selected="true" type="button">Watch the agents</button>
+    </div>
+
+    <main class="stage" id="stage" data-mode="agent">
+      <div>
+        <div class="board">
+          <canvas id="board" aria-label="Invaders"></canvas>
+          <div class="hud"><span id="hud-score">Score 0</span><span id="hud-wave">Wave 1</span><span id="hud-lives">Lives 3</span></div>
+          <div class="overlay" id="overlay" hidden>
+            <h2 id="ov-title">Defend the bottom row</h2>
+            <p id="ov-text">Left and right arrows to move, space to fire. On a phone, use the buttons.</p>
+            <button class="btn" id="ov-btn" type="button">Start</button>
+          </div>
+        </div>
+        <div class="pad play-only" aria-label="Controls">
+          <button class="left" data-act="LEFT" type="button" aria-label="Left">←</button>
+          <button class="fire" data-act="FIRE" type="button">FIRE</button>
+          <button class="right" data-act="RIGHT" type="button" aria-label="Right">→</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="stats play-only">
+          <div><span>Score</span><b id="p-score">0</b></div>
+          <div><span>Your best</span><b id="p-best">0</b></div>
+          <div><span>Network's average</span><b id="p-agent">–</b></div>
+        </div>
+        <div class="note play-only">
+          <p>Each alien is worth a point. You have three lives; if the aliens reach your row, the game ends. They speed up as there are fewer of them, and each new wave is faster.</p>
+        </div>
+
+        <div class="options agent-only">
+          <div class="edges" role="group" aria-label="Agent">
+            <span>Agent</span>
+            <button class="chip" data-agent="trained" type="button" aria-pressed="true">Trained network</button>
+            <button class="chip" data-agent="dqn" type="button" aria-pressed="false">Network, learning live</button>
+            <button class="chip" data-agent="table" type="button" aria-pressed="false">Lookup table, learning live</button>
+          </div>
+        </div>
+        <div class="stats agent-only">
+          <div><span>Games</span><b id="a-games">0</b></div>
+          <div><span>Average score (last 20)</span><b id="a-avg">–</b></div>
+          <div><span>Best score</span><b id="a-best">–</b></div>
+        </div>
+        <div class="controls agent-only" role="group" aria-label="Speed">
+          <button class="chip" data-speed="12" type="button" aria-pressed="true">Normal</button>
+          <button class="chip" data-speed="60" type="button" aria-pressed="false">Fast</button>
+          <button class="chip" data-speed="1500" type="button" aria-pressed="false">Very fast</button>
+        </div>
+        <div class="controls agent-only">
+          <button class="chip" id="reset" type="button">Start from scratch</button>
+        </div>
+        <p class="note agent-only" id="agent-note"></p>
+        <div class="thinking agent-only" id="thinking">
+          <p class="label">What the network is thinking</p>
+          <div class="bars" id="bars"></div>
+          <p class="note">Its estimate of the future score after each move. It takes the highest, except when it is exploring at random.</p>
+        </div>
+
+        <div class="compare agent-only">
+          <p class="eyebrow">Experiment</p>
+          <h2>Lookup table or neural network?</h2>
+          <p class="note">Average score per game while learning, from training runs made offline with the code on this page (the network: one run of a million moves; the table: five runs averaged). Dashed lines: playing at random, and a simple hand-written strategy (dodge bombs, line up under the nearest aliens, fire).</p>
+          <canvas class="chart" id="exp-chart" aria-label="Average score while learning, neural network against lookup table"></canvas>
+          <div class="legend"><span class="dqn"><i></i>Neural network (DQN)</span><span class="table"><i></i>Lookup table</span><span class="base"><i></i>Random / hand-written</span></div>
+          <table>
+            <thead><tr><th></th><th>Average score</th></tr></thead>
+            <tbody id="exp-table"></tbody>
+          </table>
+          <p class="note" id="exp-note"></p>
+        </div>
+
+        <div class="note agent-only">
+          <p><b>How the network learns.</b> It plays, and stores every move in a memory of the last 50,000. Every few moves it samples a batch from that memory and nudges its estimates towards the reward it got plus its own estimate of what follows, judged by a copy of itself that is only refreshed every 1,000 moves. Those two tricks, experience replay and a target network, are what made deep Q-learning work on Atari games.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../core.js?v=1"></script>
+  <script src="../nn.js?v=1"></script>
+  <script src="invaders.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
