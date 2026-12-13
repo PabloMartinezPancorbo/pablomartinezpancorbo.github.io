@@ -23,7 +23,10 @@
     .board[data-gym-display=gbc] canvas#board { image-rendering:pixelated; }
     .board[data-gym-display=gbc] .overlay { color:var(--gbc-ink); background:color-mix(in srgb,var(--gbc-paper) 90%,transparent); }
     .board[data-gym-display=gbc] .overlay h2,.board[data-gym-display=gbc] .overlay p,.board[data-gym-display=gbc] .overlay small { color:var(--gbc-ink); }
-    .board[data-gym-display=gbc] .hud,.board[data-gym-display=gbc] .score { color:var(--gbc-ink); }
+    .board[data-gym-display=gbc] .hud,.board[data-gym-display=gbc] .score { color:#fff5d4; text-shadow:1px 1px #17243b; }
+    .board[data-gym-display=gbc] .hud span { padding:.2em .35em; background:#17243bd9; border:1px solid #617a98; border-radius:2px; }
+    .board[data-gym-display=gbc] .score { top:.35em; }
+    .board[data-gym-display=gbc] .overlay .btn { background:#354e76; color:#fff5d4; }
   `;
   function mount(canvas, game, redraw) {
     const board = canvas.closest('.board'), palette = palettes[game];
@@ -57,11 +60,11 @@
     return {
       get retro() { return enabled; },
       palette(originalColors) { return enabled ? {...originalColors,...palette} : originalColors; },
-      fit() {
+      fit(virtualWidth = 160) {
         if (!enabled) return false;
         const box = canvas.getBoundingClientRect();
         if (!(box.width > 0 && box.height > 0)) return false;
-        const width = 160, height = Math.max(1,Math.round(width * box.height / box.width));
+        const width = virtualWidth, height = Math.max(1,Math.round(width * box.height / box.width));
         if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
         return true;
       }
