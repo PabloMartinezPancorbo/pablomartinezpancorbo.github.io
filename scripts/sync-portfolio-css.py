@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synchronise the self-contained CV stylesheet, or verify it with --check."""
+"""Synchronise the self-contained CV stylesheet and scripts, or verify it with --check."""
 import argparse
 import re
 from pathlib import Path
@@ -29,13 +29,21 @@ def main():
     updated, count = re.subn(pattern, lambda m: m[1] + css + m[2], html, flags=re.S)
     if count != 1:
         raise SystemExit("Expected exactly one embedded portfolio style block")
+    for script_id, source_name in (("portfolio-runtime", "portfolio.js"), ("knot-runtime", "knot.js")):
+        source = (ROOT / "assets" / source_name).read_text(encoding="utf-8").rstrip()
+        if "</script" in source.lower():
+            raise SystemExit("Unsafe script closing tag: " + source_name)
+        pattern = r'(<script id="' + script_id + r'">\n).*?(\n  </script>)'
+        updated, count = re.subn(pattern, lambda m: m[1] + source + m[2], updated, flags=re.S)
+        if count != 1:
+            raise SystemExit("Expected one embedded script: " + script_id)
     if args.check:
         if updated != html:
-            raise SystemExit("Embedded CSS is stale; run python3 scripts/sync-portfolio-css.py")
-        print("Embedded CSS matches canonical stylesheet.")
+            raise SystemExit("Embedded assets are stale; run python3 scripts/sync-portfolio-css.py")
+        print("Embedded CSS and scripts match canonical assets.")
     elif updated != html:
         html_path.write_text(updated, encoding="utf-8")
-        print("Updated inline portfolio CSS.")
+        print("Updated inline portfolio assets.")
 
 if __name__ == "__main__":
     main()
