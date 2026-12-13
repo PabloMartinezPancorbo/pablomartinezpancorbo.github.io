@@ -279,7 +279,6 @@
   const sourceKey = k => VIEWS[k].screen ? 'screen' : 'trained';
   const frozenNetwork = k => frozenSource==='curriculum'?snapshots[sourceKey(k)]:networks[sourceKey(k)];
   const curriculum = () => agentLevel===-1;
-  const metricUnit = () => curriculum()?'%':' tiles';
   const panel = new Viz.Panel($('inside'), {brain: 'net', memory: true});
   const attempts = Object.fromEntries(Object.keys(VIEWS).map(k => [k, []]));
   const lives = {live: null, liveScreen: null, transfer: null, transferScreen: null};
@@ -326,7 +325,7 @@
     $('a-clear').textContent = list.filter(a => a.cleared).length;
     const live=lives[kind], network=isLive(kind)?networks[sourceKey(kind)]:frozenNetwork(kind);
     const seen=network?.trainingLevels||[1];
-    const protocol=curriculum()?'Training curriculum: Levels 1 and 2 alternate each completed attempt. Metrics use percentage progress.':agentLevel<2?(seen.includes(agentLevel+1)?'Training course, seen by the selected checkpoint.':'Training course, unseen by the original Level 1 checkpoint.'):isLive(kind)?'Test course used for adaptation; no longer a held-out evaluation for these updated weights.':'Held-out test course: frozen zero-shot evaluation.';
+    const protocol=curriculum()?(isLive(kind)?'Training curriculum: Levels 1 and 2 alternate each completed attempt. Metrics use percentage progress.':'Frozen evaluation on both training courses. No weight updates.'):agentLevel<2?(seen.includes(agentLevel+1)?'Training course, seen by the selected checkpoint.':'Training course, unseen by the original Level 1 checkpoint.'):isLive(kind)?'Test course used for adaptation; no longer a held-out evaluation for these updated weights.':'Held-out test course: frozen zero-shot evaluation.';
     $('frozen-source-wrap').hidden=isLive(kind);
     $('frozen-source').value=frozenSource;
     $('frozen-source').options[1].disabled=!snapshots[sourceKey(kind)];
@@ -334,7 +333,7 @@
     $('freeze-curriculum').disabled=!live||!live.net.adam?.t||!list.some(a=>a.level===0)||!list.some(a=>a.level===1);
     $('curriculum-note').textContent=curriculum()?'One shared model and replay buffer per agent. Completed episodes: Level 1 '+list.filter(a=>a.level===0).length+' · Level 2 '+list.filter(a=>a.level===1).length+'.':'';
     $('attempt-chart-title').textContent=curriculum()?'Percentage of course covered in each attempt':'Tiles covered in each attempt';
-    $('agent-note').textContent=notes[kind]+' '+protocol;
+    $('agent-note').textContent=(!isLive(kind)&&frozenSource==='curriculum'?'Frozen copy of your browser-trained Levels 1 + 2 model. No exploration or weight updates.':notes[kind])+' '+protocol;
     $('agent-protocol').textContent=protocol;
     $('reset').textContent=isTransfer(kind)?'Reset to pre-trained weights':'Restart from scratch';
     $('reset').disabled=isTransfer(kind)&&!network;
