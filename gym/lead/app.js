@@ -23,9 +23,18 @@
   label();
   let soundOn = store.get('lead-sound', true), musicOn = store.get('lead-music', true), audio = null;
   const soundBtn = $('sound'), musicBtn = $('music');
-  const labels = () => { soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off'; musicBtn.textContent = musicOn ? 'Music on' : 'Music off'; };
-  soundBtn.addEventListener('click', () => { soundOn = !soundOn; store.set('lead-sound', soundOn); labels(); });
-  musicBtn.addEventListener('click', () => { musicOn = !musicOn; store.set('lead-music', musicOn); labels(); });
+  const labels = () => {
+    soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off';
+    musicBtn.textContent = musicOn ? 'Music on' : 'Music off';
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    musicBtn.setAttribute('aria-pressed', String(musicOn));
+  };
+  function unlockAudio() {
+    if (!soundOn) return;
+    try { const a = ac(); if (a.state === 'suspended') a.resume().catch(() => {}); } catch {}
+  }
+  soundBtn.addEventListener('click', () => { soundOn = !soundOn; store.set('lead-sound', soundOn); if(soundOn) unlockAudio(); labels(); });
+  musicBtn.addEventListener('click', () => { musicOn = !musicOn; store.set('lead-music', musicOn); if(musicOn) unlockAudio(); labels(); });
   labels();
 
   // chip sounds: square and noise channels, like a handheld's sound chip
