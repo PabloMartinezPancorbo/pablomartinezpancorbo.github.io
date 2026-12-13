@@ -46,6 +46,8 @@ function evaluate(net, episodes = adapter.evalEpisodes || 50) {
 }
 
 const env = adapter.make(rnd);
+const protectedTransfer=!!initial&&!!adapter.trainingLevels&&!!env.jumpStats;
+if(protectedTransfer){env.progressFirst=true;agent.protectedMode=true;}
 adapter.reset(env, rnd, 0);
 if(adapter.trainingLevels)agent.beginEpisode(env.game.level);
 let s = adapter.features(env, new Float32Array(adapter.inputs));
@@ -58,7 +60,7 @@ function certify(net){
   if(!adapter.trainingLevels)return null;
   const rows=[];
   for(const level of adapter.trainingLevels){
-    let cleared=0,progress=0,jumps=0,avoidableJumps=0;
+    let cleared=0,progress=0,jumps=0,avoidableJumps=0;const runs=[];
     for(const seed of seeds){
       const e=adapter.make(G.seeded(seed));adapter.heldoutReset(e,level-1);
       let o,n=0;
@@ -69,12 +71,15 @@ function certify(net){
       }while(!o.done&&n<4000);
       if(o.result==='cleared')cleared++;
       jumps+=e.jumpStats?.total||0;avoidableJumps+=e.jumpStats?.avoidable||0;
-      progress+=Math.min(1,e.distance/Math.max(1,e.game.pole.x-e.startX));
+      const distance=o.result==='cleared'?1:Math.min(.999,e.distance/Math.max(1,e.game.pole.x-e.startX));progress+=distance;
+      runs.push({level,seed,cleared:o.result==='cleared',progress:distance,decisions:n,coins:e.game.coins||0,gameScore:e.game.score||0});
     }
-    rows.push({level,episodes:seeds.length,cleared,meanProgress:progress/seeds.length,jumps,avoidableJumps});
+    rows.push({level,episodes:seeds.length,cleared,meanProgress:progress/seeds.length,jumps,avoidableJumps,runs});
   }
   return rows;
 }
+const compareCourses=protectedTransfer?require('../platformer/learning.js').compareCourses:null;
+let incumbentCertification=protectedTransfer?certify(agent.net):null;
 function consider(){
   const ev=evaluate(agent.net);
   if(!adapter.trainingLevels){if(ev>best){best=ev;bestNet=agent.net.toJSON();}return {ev};}
@@ -82,7 +87,8 @@ function consider(){
   const data=agent.net.toJSON(),cert=certify(N.MLP.fromJSON(data));
   const passed=cert.every(row=>row.cleared===row.episodes);
   const exposed=adapter.trainingLevels.every(l=>trainMoves[l]>0);
-  if(passed&&exposed&&ev>best){best=ev;bestNet=data;bestCertification=cert;}
+  const improved=!protectedTransfer?ev>best:compareCourses(cert.flatMap(x=>x.runs),incumbentCertification.flatMap(x=>x.runs))>0;
+  if(passed&&exposed&&improved){best=ev;bestNet=data;bestCertification=cert;if(protectedTransfer)incumbentCertification=cert;}
   return {ev,cert,passed:passed&&exposed};
 }
 const t0 = Date.now();
@@ -142,4 +148,4 @@ if(adapter.heldoutLevels){
   console.log('Held-out evaluation:',JSON.stringify(heldout));
 }
 if(out)fs.writeFileSync(out,JSON.stringify({game,moves:MOVES+(initial?.moves||0),additionalMoves:MOVES,episodes,test:+best.toFixed(3),curve,net:bestNet,
-  ...(adapter.trainingLevels?{trainingLevels:adapter.trainingLevels,trainingMoves:trainMoves,rewardVersion:'intentional-jumps-v1',config:agent.config,validation:+best.toFixed(3),certification:bestCertification,heldout}: {})}));
+  ...(adapter.trainingLevels?{trainingLevels:adapter.trainingLevels,trainingMoves:trainMoves,rewardVersion:protectedTransfer?'completion-progress-time-coins-v1':'intentional-jumps-v1',config:agent.config,validation:+best.toFixed(3),certification:bestCertification,heldout}: {})}));
