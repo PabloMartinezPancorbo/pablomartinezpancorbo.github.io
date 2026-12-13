@@ -42,38 +42,21 @@
 
   let game = fresh();
   function draw() {
-    if (!display.fit()) fit(canvas);
-    const paint = display.palette(colors);
+    if (display.fit(SIZE * 12)) { GymArt.snake(ctx, game, SIZE); return; }
+    fit(canvas);
     const w = canvas.width, cell = w / SIZE;
     ctx.clearRect(0, 0, w, w);
-    ctx.fillStyle = paint.grid;
+    ctx.fillStyle = colors.grid;
     for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {
       ctx.beginPath(); ctx.arc((x + .5) * cell, (y + .5) * cell, Math.max(cell * .045, 1), 0, 7); ctx.fill();
     }
-    if (display.retro) {
-      const tile = (x,y,color,inset=.08) => {
-        ctx.fillStyle = color;
-        const left=Math.round((x+inset)*cell), top=Math.round((y+inset)*cell);
-        ctx.fillRect(left,top,Math.max(1,Math.round((x+1-inset)*cell)-left),Math.max(1,Math.round((y+1-inset)*cell)-top));
-      };
-      if (game.food) {
-        const {x,y}=game.food; tile(x,y,paint.accent,.19);
-        ctx.fillStyle=paint.ink; ctx.fillRect(Math.round((x+.48)*cell),Math.round(y*cell),1,Math.max(1,Math.round(cell*.23)));
-      }
-      game.snake.forEach((p,i)=>tile(p.x,p.y,i===0?paint.ink:paint.teal,.04));
-      const head=game.snake[0];
-      ctx.fillStyle=paint.highlight;
-      for (const dx of [.23,.62]) ctx.fillRect(Math.round((head.x+dx)*cell),Math.round((head.y+.22)*cell),Math.max(1,Math.round(cell*.14)),Math.max(1,Math.round(cell*.14)));
-      if (!game.alive) { ctx.strokeStyle=paint.accent; ctx.lineWidth=1; ctx.strokeRect(Math.floor(head.x*cell)+.5,Math.floor(head.y*cell)+.5,Math.max(1,Math.floor(cell)-1),Math.max(1,Math.floor(cell)-1)); }
-      return;
-    }
     if (game.food) {
-      ctx.fillStyle = paint.accent;
+      ctx.fillStyle = colors.accent;
       ctx.beginPath(); ctx.arc((game.food.x + .5) * cell, (game.food.y + .5) * cell, cell * .34, 0, 7); ctx.fill();
     }
     // body as one rounded stroke, head as a darker disc
     ctx.lineCap = ctx.lineJoin = 'round';
-    ctx.strokeStyle = paint.teal; ctx.lineWidth = cell * .72;
+    ctx.strokeStyle = colors.teal; ctx.lineWidth = cell * .72;
     // Lift the pen where the body passes through an edge, and draw half a cell
     // on each side so it visibly leaves one edge and enters the opposite one.
     ctx.beginPath();
@@ -90,10 +73,10 @@
     if (game.snake.length === 1) ctx.lineTo((game.snake[0].x + .5) * cell + .1, (game.snake[0].y + .5) * cell);
     ctx.stroke();
     const head = game.snake[0];
-    ctx.fillStyle = paint.ink;
+    ctx.fillStyle = colors.ink;
     ctx.beginPath(); ctx.arc((head.x + .5) * cell, (head.y + .5) * cell, cell * .42, 0, 7); ctx.fill();
     if (!game.alive) {
-      ctx.strokeStyle = paint.accent; ctx.lineWidth = Math.max(cell * .08, 2);
+      ctx.strokeStyle = colors.accent; ctx.lineWidth = Math.max(cell * .08, 2);
       ctx.beginPath(); ctx.arc((head.x + .5) * cell, (head.y + .5) * cell, cell * .6, 0, 7); ctx.stroke();
     }
   }
