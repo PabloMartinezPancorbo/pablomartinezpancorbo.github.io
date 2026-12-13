@@ -123,6 +123,7 @@ and don't depend on each other:
 | `gym/rl/frontier.js` (`GymFrontier.Frontier`) | Starts some attempts just before where recent attempts ended (a light step towards Go-Explore; not full state restore) | 3 |
 | `gym/rl/dueling.js` (`GymDueling.wrap`) | Swaps a DQN agent's network for a dueling one (Q = V + A − mean A) | 4 |
 | `gym/rl/variants.js` (`GymVariants`) | Makes random, checked-beatable variations of a level from game-specific mutators; seeded pools keep training and validation seeds disjoint | 1 |
+| `gym/platformer/variants.js` (`CoinVariants`) | Super Coin Picker's mutators for levels 1–2 (gap widths, new gaps, stone steps, brick rows, enemy and coin moves, swaps, additions and removals) and a beatable check; plays variations through a temporary extra level slot, so `game.js` is unchanged | 1 |
 | `gym/lead/variants.js` (`LeadVariants`) | Lead for All's mutators (walls, gaps, new structures, clutter, robot moves, swaps and density) and a beatable check | 1 |
 
 `gym/platformer/learning.js` is used by both Super Coin Picker and Lead for All; move it
