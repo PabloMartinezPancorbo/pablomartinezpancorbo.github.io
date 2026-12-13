@@ -57,20 +57,50 @@
     ctx.beginPath(); ctx.arc((bx + .5) * cx, (by + .5) * cy, Math.min(cx, cy) * .42, 0, 7); ctx.fill();
   }
 
+  // ---- Inside the agent ------------------------------------------------------------------------
+  const panel = new Viz.Panel($('inside'), {brain: 'table'});
+  const fmt = n => Math.round(n).toLocaleString('en-GB');
+  function seesFrom(e) {
+    if (view === 'simple') {
+      const [where, dir] = e.observe().split('|');
+      return [{label: 'Ball above', on: where === 'above'}, {label: 'Level', on: where === 'level'}, {label: 'Ball below', on: where === 'below'},
+        {label: 'Coming towards me', on: dir === 'coming'}];
+    }
+    const [col, rel, vx, vy] = e.observe().split('|').map(Number);
+    return [{label: 'Ball column', value: col}, {label: 'Height vs my paddle', value: rel > 0 ? `${rel} below` : rel < 0 ? `${-rel} above` : 'level'},
+      {label: 'Ball heading', value: `${vx > 0 ? '→' : '←'}${vy > 0 ? '↓' : vy < 0 ? '↑' : ''}`}];
+  }
+  function refreshPanel() {
+    const curve = [];
+    for (let i = 0; i + 50 <= points.length; i += 50) curve.push(points.slice(i, i + 50).filter(p => p.won).length / 50);
+    panel.setStatus({live: true, text: 'Learning live', train: `${fmt(agent.episodes)} points played${curve.length ? ` · winning ${Math.round(curve[curve.length - 1] * 100)}%` : ''}`, curve});
+    panel.setBrainLabel(`${fmt(agent.q.size)} situations × 3 moves`);
+  }
+
   // ---- Watching the agent learn --------------------------------------------------------------
-  function agentTick() {
+  function agentTick(render) {
     prev = snapshot(env);
     const state = env.observe();
+    if (render) panel.setSees(seesFrom(env));
+    const row = agent.q.get(state);
     const a = agent.choose(state);
+    const explored = !!row && row[a] < Math.max(...row);
     const out = env.step(Pong.ACTIONS[a]);
     agent.learn(state, a, out.reward, env.observe(), out.done);
+    if (render) {
+      panel.setTable(Viz.rowsFromMap(agent.q), Pong.ACTIONS, state, a);
+      panel.gameText = `${env.hits} return${env.hits === 1 ? '' : 's'}`;
+      panel.seesText = view === 'simple' ? 'above or below' : 'ball position';
+      panel.brainText = `${fmt(agent.q.size)} situations`;
+      panel.step({move: Pong.ACTIONS[a], reward: out.reward, exploration: agent.exploration, explored});
+    }
     if (out.done) {
       points.push({won: out.result === 'scored', hits: env.hits});
       if (points.length > 20000) points.splice(0, points.length - 20000);
       agent.endEpisode();
       env.reset();
       prev = snapshot(env);
-      updateAgentStats(); drawChart();
+      updateAgentStats(); drawChart(); refreshPanel();
     }
   }
   function updateAgentStats() {
@@ -83,14 +113,14 @@
     env = new Pong.PongEnv({view});
     agent = new Gym.QAgent(Pong.ACTIONS, AGENT_OPTIONS);
     points = []; prev = snapshot(env);
-    updateAgentStats(); drawChart(); draw(0);
+    updateAgentStats(); drawChart(); refreshPanel(); draw(0);
   }
   $('train').addEventListener('click', () => {
     for (let i = 0; i < 500; i++) {
       const r = Gym.runEpisode(env, agent);
       points.push({won: r.result === 'scored', hits: env.hits});
     }
-    env.reset(); prev = snapshot(env); updateAgentStats(); drawChart(); draw(0);
+    env.reset(); prev = snapshot(env); updateAgentStats(); drawChart(); refreshPanel(); draw(0);
   });
   $('reset').addEventListener('click', newAgent);
   document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
@@ -219,7 +249,7 @@
       game.running = false; overlay.hidden = true;
       if (watchState) ({env, agent, points} = watchState);
       prev = snapshot(env);
-      updateAgentStats(); drawChart(); drawExperiment();
+      updateAgentStats(); drawChart(); drawExperiment(); refreshPanel();
     }
     loop();
   }
@@ -293,7 +323,7 @@
     if (mode === 'agent') {
       acc += dt * speed;
       let n = 0;
-      while (acc >= 1 && n < 3000) { acc -= 1; n++; agentTick(); }
+      while (acc >= 1 && n < 3000) { acc -= 1; n++; agentTick(acc < 1); }
       draw(speed > 60 ? 1 : acc);
     } else {
       if (!game.running) { draw(1); last = 0; return; }

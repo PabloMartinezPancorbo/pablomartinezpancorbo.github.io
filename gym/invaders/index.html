@@ -10,7 +10,7 @@
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
   </script>
   <link rel="stylesheet" href="../../assets/portfolio.css?v=4">
-  <link rel="stylesheet" href="../gym.css?v=2">
+  <link rel="stylesheet" href="../gym.css?v=3">
   <style>
     .board { aspect-ratio:17/15 }
     .hud { position:absolute; top:.5em; left:.7em; right:.7em; display:flex; justify-content:space-between; font:400 .78rem/1 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); pointer-events:none }
@@ -19,11 +19,6 @@
     .pad .left { grid-column:1 }
     .pad .fire { grid-column:2; font:700 .9rem/1 DM,sans-serif; letter-spacing:.06em }
     .pad .right { grid-column:3 }
-    .thinking { margin-top:1.2em }
-    .thinking .bars { display:grid; grid-template-columns:auto 1fr auto; gap:.35em .7em; align-items:center; margin-top:.5em; font-size:.88rem }
-    .thinking .bar { height:8px; border-radius:4px; background:var(--line); width:0; transition:width .12s }
-    .thinking .bar.top { background:var(--teal) }
-    .thinking .val { font:400 .75rem/1 var(--mono); color:var(--teal); min-width:4ch; text-align:right }
     .legend .dqn i { background:var(--teal) }
     .legend .table i { background:var(--accent) }
     .legend .base i { background:none; border-top:2px dashed var(--line); height:0 }
@@ -63,6 +58,8 @@
           <button class="fire" data-act="FIRE" type="button">FIRE</button>
           <button class="right" data-act="RIGHT" type="button" aria-label="Right">→</button>
         </div>
+        <div class="agent-only" id="inside-net"></div>
+        <div class="agent-only" id="inside-table"></div>
       </div>
 
       <div>
@@ -97,11 +94,6 @@
           <button class="chip" id="reset" type="button">Start from scratch</button>
         </div>
         <p class="note agent-only" id="agent-note"></p>
-        <div class="thinking agent-only" id="thinking">
-          <p class="label">What the network is thinking</p>
-          <div class="bars" id="bars"></div>
-          <p class="note">Its estimate of the future score after each move. It takes the highest, except when it is exploring at random.</p>
-        </div>
 
         <div class="compare agent-only">
           <p class="eyebrow">Experiment</p>
@@ -116,15 +108,13 @@
           <p class="note" id="exp-note"></p>
         </div>
 
-        <div class="note agent-only">
-          <p><b>How the network learns.</b> It plays, and stores every move in a memory of the last 50,000. Every few moves it samples a batch from that memory and nudges its estimates towards the reward it got plus its own estimate of what follows, judged by a copy of itself that is only refreshed every 1,000 moves. Those two tricks, experience replay and a target network, are what made deep Q-learning work on Atari games.</p>
-        </div>
       </div>
     </main>
   </div>
   <script src="../core.js?v=1"></script>
   <script src="../nn.js?v=1"></script>
+  <script src="../viz.js?v=2"></script>
   <script src="invaders.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
