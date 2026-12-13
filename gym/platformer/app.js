@@ -75,27 +75,42 @@
   // ---- Drawing ----------------------------------------------------------------------------------
   const TILE_SPRITE = {'#': 'ground', B: 'brick', S: 'stone', '?': 'coinbox', U: 'used', T: 'pillarTop', I: 'pillar'};
   // a sky gradient, far mountains, two layers of hills and clouds, each scrolling at its own pace
-  const sky = bx.createLinearGradient(0, 0, 0, VH);
-  sky.addColorStop(0, '#4aa3f0'); sky.addColorStop(.62, '#9fd8ff'); sky.addColorStop(1, '#d8f1ff');
+  const themes = [
+    {sky:['#4aa3f0','#9fd8ff','#d8f1ff'],land:['#8fb3e8','#b9d0f2','#6cc86a','#3fa84a'],cloud:['#ffffff','#d6ecfb']},
+    {sky:['#805b9e','#f2a365','#ffe0a2'],land:['#9c6079','#c7887d','#d99856','#ad653b'],cloud:['#ffdfa8','#e9b17f'],tiles:{f:'#dfb252',F:'#a76b38',e:'#bc8542',E:'#86502d',h:'#ffe39b',b:'#995130',B:'#c87c46'}},
+    {sky:['#355a9b','#9ac7e6','#dff5ff'],land:['#7296bd','#e6f4ff','#9cbfd2','#678eae'],cloud:['#f8fcff','#bddeee'],tiles:{f:'#d8f6ff',F:'#91c2dc',e:'#9ed4e9',E:'#527fa5',h:'#ffffff',b:'#526e91',B:'#819eba',d:'#354b71'}},
+    {sky:['#171a40','#454477','#9276aa'],land:['#3d426f','#7776a4','#484b72','#313b55'],cloud:['#b8abc9','#8f83aa'],tiles:{f:'#8b94b6',F:'#515c85',e:'#6a7893',E:'#414963',h:'#bcc6df',b:'#53435f',B:'#786581'}},
+    {sky:['#301b39','#913d4b','#e58b52'],land:['#6b374d','#ae5b55','#8f453d','#552c39'],cloud:['#edb084','#bd6960'],tiles:{f:'#ec8b46',F:'#9e492c',e:'#c76a37',E:'#743e35',h:'#ffc077',b:'#73392f',B:'#ab563b',d:'#442c36'}}
+  ];
+  const skies=themes.map(t=>{const g=bx.createLinearGradient(0,0,0,VH);t.sky.forEach((c,i)=>g.addColorStop([0,.62,1][i],c));return g;});
+  const stageTiles=themes.map(t=>{
+    if(!t.tiles)return SP;
+    const out={...SP};
+    for(const name of ['ground','groundTop','brick','stone','pillar','pillarTop']){
+      const art=CoinSprites.art[name];if(!art)continue;
+      const cv=document.createElement('canvas');cv.width=art[0].length;cv.height=art.length;const c=cv.getContext('2d');
+      art.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.'){c.fillStyle=t.tiles[ch]||COL[ch];c.fillRect(x,y,1,1);}}));out[name]=cv;
+    }return out;
+  });
   function band(offset, period, base, color, shape) {
     bx.fillStyle = color; bx.beginPath(); bx.moveTo(0, VH);
     for (let x = 0; x <= VW; x += 2) bx.lineTo(x, base - shape(((x + offset) % period + period) % period / period));
     bx.lineTo(VW, VH); bx.closePath(); bx.fill();
   }
   function drawScenery(cam) {
-    bx.fillStyle = sky; bx.fillRect(0, 0, VW, VH);
+    const theme=themes[game.level]; bx.fillStyle = skies[game.level]; bx.fillRect(0, 0, VW, VH);
     const px = cam * T;
     // pixel-stepped mountains
-    band(px * .1, 420, 168, '#8fb3e8', t => Math.round(Math.max(0, 1 - Math.abs(t * 2 - 1) * 1.6) * 70 / 4) * 4 + (t > .55 && t < .8 ? Math.round((1 - Math.abs((t - .675) * 8)) * 24 / 4) * 4 : 0));
-    band(px * .1 + 30, 420, 168, '#b9d0f2', t => t > .3 && t < .42 ? 46 - Math.abs(t - .36) * 300 : 0);
+    band(px * .1, 420, 168, theme.land[0], t => Math.round(Math.max(0, 1 - Math.abs(t * 2 - 1) * 1.6) * 70 / 4) * 4 + (t > .55 && t < .8 ? Math.round((1 - Math.abs((t - .675) * 8)) * 24 / 4) * 4 : 0));
+    band(px * .1 + 30, 420, 168, theme.land[1], t => t > .3 && t < .42 ? 46 - Math.abs(t - .36) * 300 : 0);
     // hills
-    band(px * .3, 300, 196, '#6cc86a', t => Math.round(Math.sin(t * Math.PI) * 38 / 2) * 2);
-    band(px * .5 + 120, 240, 212, '#3fa84a', t => Math.round(Math.max(0, Math.sin(t * Math.PI * 2)) * 26 / 2) * 2);
+    band(px * .3, 300, 196, theme.land[2], t => Math.round(Math.sin(t * Math.PI) * 38 / 2) * 2);
+    band(px * .5 + 120, 240, 212, theme.land[3], t => Math.round(Math.max(0, Math.sin(t * Math.PI * 2)) * 26 / 2) * 2);
     // clouds
     const cloud = (cx, cy, s) => {
-      bx.fillStyle = '#ffffff';
+      bx.fillStyle = theme.cloud[0];
       for (const [dx, dy, r] of [[0, 0, 9], [11, -5, 12], [24, 0, 9], [12, 3, 10]]) { bx.beginPath(); bx.arc(Math.round(cx + dx * s), Math.round(cy + dy * s), r * s, 0, 7); bx.fill(); }
-      bx.fillStyle = '#d6ecfb'; bx.fillRect(Math.round(cx - 6 * s), Math.round(cy + 6 * s), Math.round(36 * s), 2);
+      bx.fillStyle = theme.cloud[1]; bx.fillRect(Math.round(cx - 6 * s), Math.round(cy + 6 * s), Math.round(36 * s), 2);
     };
     const c = -(px * .2) % 400;
     for (let k = -1; k < 3; k++) { cloud(c + k * 400 + 40, 42, 1); cloud(c + k * 400 + 240, 70, .75); cloud(c + k * 400 + 330, 30, .6); }
@@ -111,7 +126,7 @@
       let dy = 0;
       const bump = game.bumps.find(b => b.x === x && b.y === y);
       if (bump) dy = -Math.round(Math.sin(bump.t / .2 * Math.PI) * 5);
-      bx.drawImage(SP[name], x * T - ox, y * T + dy);
+      bx.drawImage(stageTiles[game.level][name], x * T - ox, y * T + dy);
     }
     // goal pole with lantern and pennant
     if (game.pole) {
@@ -182,8 +197,28 @@
     $('ov-title').textContent = title; $('ov-text').textContent = text; $('ov-btn').textContent = button; $('ov-hint').textContent = hint || '';
     overlay.hidden = false;
   }
+  const STAGES=Platformer.STAGES;
+  function levelLabel(i){return `Level ${i+1} · ${STAGES[i].name}`;}
+  function updateLevelUI(){
+    $('level-select').value=String(game.level);
+    $('level-info').textContent=levelLabel(game.level)+' · '+STAGES[game.level].difficulty+' · '+STAGES[game.level].time+' s';
+  }
+  function showPlayState(){
+    const title=levelLabel(game.level);
+    if(state==='paused')show('Paused','Pia is waiting.','Resume','P or Enter to carry on');
+    else if(state==='cleared'){
+      const last=game.level===STAGES.length-1;
+      show(last?'Campaign complete!':'Level clear!',title+' · '+game.score.toLocaleString('en-GB')+' points · '+game.coins+' coins.',last?'Play again':'Next level','Enter to continue');
+    }else if(state==='over')show('Game over',title+' · '+game.score.toLocaleString('en-GB')+' points.','Try again','Enter to retry');
+    else if(state==='title')show(title,'Reach the lantern pole. Clear the stage to advance.','Start','Enter to start');
+    else overlay.hidden=true;
+  }
   function start() {
-    if (state === 'over' || state === 'cleared' || state === 'title') game = new Platformer.Game();
+    if (state === 'cleared') {
+      const level=game.level+1;
+      game=level<STAGES.length?new Platformer.Game({level,score:game.score,coins:game.coins,lives:game.lives}):new Platformer.Game();
+    } else if (state === 'over' || state === 'title') game = new Platformer.Game({level:game.level});
+    updateLevelUI();
     state = 'playing'; overlay.hidden = true;
     const box = canvas.getBoundingClientRect();
     if (matchMedia('(hover: none)').matches) scrollTo({top: scrollY + box.top - 16, behavior: 'smooth'});
@@ -198,8 +233,7 @@
     const record = game.score > best;
     if (record) { best = game.score; store.set('coin-best', best); $('s-best').textContent = best.toLocaleString('en-GB'); }
     state = kind;
-    if (kind === 'cleared') show(record ? 'New best!' : 'Course clear!', `${game.score.toLocaleString('en-GB')} points and ${game.coins} coins.`, 'Play again', 'Enter to play again');
-    else show('Game over', `${game.score.toLocaleString('en-GB')} points and ${game.coins} coins.`, 'Try again', 'Enter to try again');
+    showPlayState();
   }
 
   // ---- Input ----------------------------------------------------------------------------------------
@@ -230,7 +264,7 @@
 
   // ---- Watching the agent ---------------------------------------------------------------------------
   const stage = $('stage');
-  let mode = 'play', kind = 'trained', speed = 15, agentEnv = null, playGame = game;
+  let mode = 'play', kind = 'trained', speed = 15, agentEnv = null, playGame = game, agentLevel = 0;
   const networks = {trained: null, screen: null};
   // which view each agent gets: a window around Pia (partial) or the whole screen.
   // Each view has a pre-trained network and a network that learns live in the browser.
@@ -242,7 +276,8 @@
   const attempts = {trained: [], screen: [], live: [], liveScreen: []};
   const lives = {live: null, liveScreen: null};
   const ACTIONS = Platformer.ACTIONS, fmt = n => Math.round(n).toLocaleString('en-GB');
-  const COURSE = game.pole.x - game.start.x;
+  const BASE_COURSE = game.pole.x - game.start.x;
+  let COURSE = BASE_COURSE;
   // same learning settings for both views; the full screen has 5 times the inputs, so its memory is
   // kept in compact 16-bit form to stay around the same size in the browser as the partial view's
   const LIVE_OPTIONS = {gamma: 0.97, lr: 3e-4, epsSteps: 150000, epsEnd: 0.02, capacity: 100000, syncEvery: 2000};
@@ -267,7 +302,7 @@
     $('a-tries').textContent = fmt(list.length);
     $('a-far').textContent = list.length ? `${fmt(Math.max(...list.map(a => a.d)))} of ${COURSE}` : '–';
     $('a-clear').textContent = list.filter(a => a.cleared).length;
-    $('agent-note').textContent = notes[kind];
+    $('agent-note').textContent = notes[kind] + (agentLevel>0&&!isLive(kind) ? ' This is a new, unseen course; the pre-trained weights come from Level 1.' : '');
     $('reset').hidden = !isLive(kind);
     $('live-compare').hidden = !isLive(kind);
     const network = networks[kind], live = lives[kind];
@@ -282,7 +317,7 @@
     drawChart(); drawLiveCompare();
   }
   function smoothed(v, k = 20) { return v.map((_, i) => { const w = v.slice(Math.max(0, i - k + 1), i + 1); return w.reduce((a, b) => a + b, 0) / w.length; }); }
-  function newAttempt() { agentEnv = new VIEWS[kind].Env(); game = agentEnv.game; }
+  function newAttempt() { agentEnv = new VIEWS[kind].Env({level:agentLevel}); game = agentEnv.game; COURSE=game.pole.x-game.start.x; updateLevelUI(); }
   // Audio is a presentation side channel: no effects during accelerated training,
   // no backlog, and at most one prioritised effect per wall-clock interval.
   const agentEvents = [];
@@ -391,16 +426,16 @@
     ec.clearRect(0, 0, w, h);
     const runs = [[experiment.curves.partial, css('ink')], [experiment.curves.screen, css('accent')]];
     const maxM = Math.max(...runs.map(([c]) => c[c.length - 1].moves));
-    const y = v => h - pad - (Math.min(v, COURSE) / COURSE) * (h - pad - top);
+    const y = v => h - pad - (Math.min(v, BASE_COURSE) / BASE_COURSE) * (h - pad - top);
     ec.strokeStyle = css('teal'); ec.setLineDash([5 * dpr, 4 * dpr]); ec.lineWidth = 1.5 * dpr;
-    ec.beginPath(); ec.moveTo(0, y(COURSE)); ec.lineTo(w, y(COURSE)); ec.stroke(); ec.setLineDash([]);
+    ec.beginPath(); ec.moveTo(0, y(BASE_COURSE)); ec.lineTo(w, y(BASE_COURSE)); ec.stroke(); ec.setLineDash([]);
     for (const [curve, colour] of runs) {
       ec.strokeStyle = colour; ec.lineWidth = 2 * dpr; ec.beginPath();
       curve.forEach((p, i) => ec[i ? 'lineTo' : 'moveTo']((p.moves / maxM) * w, y(p.avg)));
       ec.stroke();
     }
     ec.font = `${11 * dpr}px Code, monospace`; ec.fillStyle = css('teal');
-    ec.fillText(`GOAL · ${COURSE} TILES`, 0, 11 * dpr);
+    ec.fillText(`GOAL · ${BASE_COURSE} TILES`, 0, 11 * dpr);
     ec.textAlign = 'right'; ec.fillText(`${fmt(maxM)} MOVES`, w, h - 3 * dpr); ec.textAlign = 'left';
   }
   // where each network learned to look: average influence of each tile on its choice
@@ -419,13 +454,14 @@
     drawAttention(e);
     experiment = e;
     const bar = (p, v, text) => `<span>${p.name}</span><div class="bar2${p.net ? ' net' : ''}${p.view === 'screen' ? ' screen' : ''}"><i style="width:${Math.min(100, v)}%"></i></div><b>${text}</b>`;
-    $('exp-bars').innerHTML = e.players.map(p => bar(p, p.avg / COURSE * 100, p.clear === 100 ? 'goal!' : `${Math.round(p.avg)} of ${COURSE}`)).join('');
+    $('exp-bars').innerHTML = e.players.map(p => bar(p, p.avg / BASE_COURSE * 100, p.clear === 100 ? 'goal!' : `${Math.round(p.avg)} of ${BASE_COURSE}`)).join('');
     $('exp-bars2').innerHTML = e.players.map(p => bar(p, p.rest, `${p.rest}%`)).join('');
     $('exp-note').textContent = e.note;
     panel.netChanged(); refreshAgent(); drawExperiment();
   }).catch(error => console.warn('Could not load the agent', error));
 
   function setMode(next) {
+    if (next===mode) return;
     mode = next; stage.dataset.mode = next;
     $('tab-play').setAttribute('aria-selected', next === 'play');
     $('tab-agent').setAttribute('aria-selected', next === 'agent');
@@ -437,11 +473,29 @@
       newAttempt(); refreshAgent(); drawExperiment();
     } else {
       game = playGame;
-      if (state === 'paused') show('Paused', 'Pia is waiting.', 'Resume', 'P or Enter to carry on');
-      else if (state === 'title') show('Super Coin Picker', 'Reach the lantern pole at the end of the course.', 'Start', 'Enter to start');
-      else overlay.hidden = state === 'playing';
+      showPlayState(); updateLevelUI();
     }
   }
+  $('level-select').addEventListener('change', () => {
+    const level=Number($('level-select').value);
+    if(!Number.isInteger(level)||level<0||level>=STAGES.length)return;
+    if(mode==='play'){
+      if(level===game.level)return;
+      game=new Platformer.Game({level});playGame=game;state='title';
+      for(const k in input)input[k]=false;
+      showPlayState();updateLevelUI();
+    }else{
+      if(level===agentLevel)return;
+      agentLevel=level;
+      // New level = independent experiment. Do not mix measurements or allocate ten replay buffers.
+      for(const k of Object.keys(attempts))attempts[k]=[];
+      lives.live=lives.liveScreen=null;
+      if(isLive(kind))lives[kind]=newLive(kind);
+      agentEvents.length=0;nextAgentSound=0;
+      panel.netChanged();newAttempt();refreshAgent();drawExperiment();
+    }
+  });
+  updateLevelUI();showPlayState();
   $('tab-play').addEventListener('click', () => setMode('play'));
   $('tab-agent').addEventListener('click', () => setMode('agent'));
   document.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => {
