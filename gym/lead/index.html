@@ -226,6 +226,17 @@
             <div class="bars" id="var-fixed"></div>
             <p class="note" id="var-note"></p>
           </div>
+          <div id="seed-exp" hidden>
+            <h3 class="att-title">Bold variations, three training runs each</h3>
+            <p class="note">One run is an anecdote, so this compares three independent training runs per setup (2 million moves each, full screen): training on the four fixed levels, and training on 1,000 bold variations per level (stretches spliced in from other levels, heavier and airborne robot mixes, wide gaps bridged by planks, plus the earlier changes). Each bar is the interquartile mean across the three runs, with a 95% bootstrap interval; the small numbers are the individual runs.</p>
+            <p class="label">Test level (5, never seen)</p>
+            <div class="bars" id="seed-test"></div>
+            <p class="label">New bold variations of levels 1–4 it never practised on</p>
+            <div class="bars" id="seed-new"></div>
+            <p class="label">The four fixed training levels</p>
+            <div class="bars" id="seed-fixed"></div>
+            <p class="note" id="seed-note"></p>
+          </div>
           <h3 class="att-title">Where it learned to look</h3>
           <div class="attgrid" id="att"></div>
           <p class="note">For the full-screen network, on all five levels. Brighter tiles change its decision more, averaged over thousands of moments of play. The dark tile is where the hero usually is.</p>
@@ -267,6 +278,6 @@
   <script src="game.js?v=5"></script>
   <script src="sprites.js?v=2"></script>
   <script src="themes.js?v=1"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
