@@ -40,6 +40,35 @@
     '#####################################################...###############...#########################..#########################...######################..###########################################',
   ];
 
+  // Hand-authored obstacle coordinates. Keep the original training course byte-for-byte.
+  const STAGES = [
+    {name:'Sunny Meadow', difficulty:'Original', time:300, rows:LEVEL},
+    {name:'Amber Canyon', difficulty:'Easy+', time:280, width:222, gaps:[[34,3],[65,3],[98,4],[132,3],[167,4],[192,3]], towers:[[23,1],[51,2],[82,2],[116,2],[150,3],[181,2]], enemies:[15,28,45,57,77,91,109,124,145,158,178,187,204]},
+    {name:'Frostpeak Pass', difficulty:'Intermediate', time:260, width:244, gaps:[[29,4],[57,4],[86,4],[115,4],[146,4],[174,4],[202,5],[221,4]], towers:[[18,2],[43,2],[73,3],[101,2],[134,3],[161,2],[190,3],[214,2]], enemies:[12,23,39,49,68,79,97,108,127,140,156,168,186,197,211,231]},
+    {name:'Moonlit Ruins', difficulty:'Hard', time:240, width:268, gaps:[[27,4],[53,5],[80,4],[107,5],[134,4],[162,5],[190,4],[216,5],[240,5]], towers:[[17,2],[42,3],[69,3],[96,3],[124,3],[151,3],[179,3],[207,3],[231,3],[252,2]], enemies:[11,22,36,47,65,75,91,101,118,129,145,156,173,184,201,211,229,235,251,257]},
+    {name:'Ember Citadel', difficulty:'Expert', time:220, width:292, gaps:[[25,5],[51,5],[77,5],[103,5],[129,5],[155,5],[181,5],[207,5],[233,5],[259,5],[273,4]], towers:[[15,3],[40,3],[66,3],[92,3],[118,3],[144,3],[170,3],[196,3],[222,3],[248,3]], enemies:[10,20,34,45,60,71,86,97,112,123,138,149,164,175,190,201,216,227,242,253,267,280,284]}
+  ];
+  function buildCourse(spec, index) {
+    const rows=Array.from({length:15},()=>Array(spec.width).fill('.'));
+    for(let x=0;x<spec.width;x++)rows[13][x]=rows[14][x]='#';
+    rows[12][3]='@';rows[12][spec.width-8]='F';
+    for(const [x,n] of spec.gaps){
+      for(let i=x;i<x+n;i++)rows[13][i]=rows[14][i]='.';
+      for(let i=x-1;i<=x+n;i++)rows[9][i]='o';
+    }
+    for(const [x,height] of spec.towers){
+      // Stair-shaped approach, with a solid landing and a clear exit.
+      for(let i=0;i<height;i++)for(let j=0;j<=i;j++)rows[12-j][x+i]='S';
+      rows[12-height][x+height-1]='o';
+      rows[8][x]='?';
+    }
+    spec.enemies.forEach((x,i)=>{if(rows[12][x]==='.'&&rows[13][x]==='#')rows[12][x]=(i+index)%Math.max(2,5-index)===0?'K':'E';});
+    for(let x=8;x<spec.width-12;x+=11){if(rows[12][x]==='.'&&rows[13][x]==='#'&&rows[11][x]==='.')rows[11][x]='o';}
+    return rows.map(r=>r.join(''));
+  }
+  for(let i=1;i<STAGES.length;i++)STAGES[i].rows=buildCourse(STAGES[i],i);
+  function stageIndex(value) { return Number.isInteger(value)&&value>=0&&value<STAGES.length?value:0; }
+
   function parse(rows) {
     const h = rows.length, w = Math.max(...rows.map(r => r.length));
     const tiles = [], enemies = [], coins = [];
@@ -62,13 +91,14 @@
   class Game {
     constructor(options = {}) {
       this.random = options.random || Math.random;
+      this.level = stageIndex(options.level);
       this.lives = options.lives ?? 3;
-      this.score = 0; this.coins = 0;
+      this.score = options.score ?? 0; this.coins = options.coins ?? 0;
       this.events = [];                    // sounds and effects for the page to play
       this.load();
     }
     load() {
-      const L = parse(LEVEL);
+      const L = parse(STAGES[this.level].rows);
       Object.assign(this, {w: L.w, h: L.h, tiles: L.tiles, pole: L.pole, start: L.start});
       this.coinItems = L.coins.map(c => ({x: c.x, y: c.y, taken: false}));
       this.spawns = L.enemies;
@@ -82,7 +112,7 @@
       this.enemies = this.spawns.filter(s => !this.checkpoint || s.x > this.checkpoint.x + 6)
         .map(s => ({kind: s.kind, x: s.x + .1, y: s.y + .2, vx: -2, vy: 0, w: .8, h: .8, state: 'walk', active: false, timer: 0, phase: 0}));
       this.camera = Math.max(0, sx - 6);
-      this.time = 300;
+      this.time = STAGES[this.level].time;
       this.bumps = [];                     // blocks bouncing after being hit
       this.particles = [];
       this.popups = [];
@@ -111,7 +141,11 @@
       // the camera follows to the right and never scrolls back
       this.camera = Math.max(this.camera, Math.min(p.x - 7.5, this.w - 20));
       if (p.x < this.camera) { p.x = this.camera; if (p.vx < 0) p.vx = 0; }
-      if (!this.checkpoint && p.x > this.w * .5) this.checkpoint = {x: Math.floor(p.x), y: this.groundBelow(Math.floor(p.x))};
+      if (!this.checkpoint && p.x > this.w * .5) {
+        const x=Math.floor(p.x);
+        if(this.level===0) this.checkpoint={x,y:this.groundBelow(x)};
+        else if(p.onGround && this.tile(x,13)==='#' && this.tile(x,12)==='.' && this.tile(x+1,13)==='#' && this.tile(x+1,12)==='.') this.checkpoint={x,y:12};
+      }
       if (p.y > this.h + 1) this.die();
     }
     groundBelow(x) { for (let y = 0; y < this.h; y++) if (this.solid(x, y) && !this.solid(x, y - 1)) return y - 1; return this.start.y; }
@@ -338,9 +372,9 @@
   // +1 per coin, +0.5 per enemy stomped, +30 for the goal, −10 for dying,
   // and a small cost per decision so standing still is never worth it.
   class CoinEnv {
-    constructor(options = {}) { this.random = options.random || Math.random; this.actions = ACTIONS; this.reset(); }
+    constructor(options = {}) { this.random = options.random || Math.random; this.level = stageIndex(options.level); this.actions = ACTIONS; this.reset(); }
     reset(startX = null) {
-      this.game = new Game({random: this.random, lives: 1});
+      this.game = new Game({random: this.random, lives: 1, level: this.level});
       const g = this.game;
       if (startX !== null) {
         const p = g.player;
@@ -428,7 +462,7 @@
     }
   }
 
-  const api = {Game, LEVEL, DT, W, H, POINTS, ACTIONS, FEATURES, VIEW_W, VIEW_H, VIEW_BACK, VIEW_UP, CoinEnv,
+  const api = {Game, LEVEL, STAGES, DT, W, H, POINTS, ACTIONS, FEATURES, VIEW_W, VIEW_H, VIEW_BACK, VIEW_UP, CoinEnv,
     SCREEN_W, SCREEN_H, SCREEN_FEATURES, ScreenCoinEnv};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Platformer = api;
