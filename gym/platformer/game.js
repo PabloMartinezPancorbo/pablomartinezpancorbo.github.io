@@ -324,7 +324,109 @@
   }
   function overlap(ax, ay, aw, ah, bx, by, bw, bh) { return ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by; }
 
-  const api = {Game, LEVEL, DT, W, H, POINTS};
+  // ---- For reinforcement learning ----------------------------------------------------------
+  // The agent picks one of these button combinations every 4 frames, like a player would.
+  const ACTIONS = ['WAIT', 'RIGHT', 'RUN', 'JUMP', 'RIGHT+JUMP', 'RUN+JUMP', 'LEFT'];
+  const PRESS = {
+    WAIT: {}, RIGHT: {right: true}, RUN: {right: true, run: true}, JUMP: {jump: true},
+    'RIGHT+JUMP': {right: true, jump: true}, 'RUN+JUMP': {right: true, run: true, jump: true}, LEFT: {left: true},
+  };
+  const VIEW_W = 10, VIEW_H = 8, VIEW_BACK = 2, VIEW_UP = 5;          // tiles: 2 behind, 7 ahead; 5 above, 2 below the feet
+  const FEATURES = VIEW_W * VIEW_H * 3 + 5;
+
+  // One life per attempt. Rewards: +1 per tile of new ground covered to the right,
+  // +1 per coin, +0.5 per enemy stomped, +30 for the goal, −10 for dying,
+  // and a small cost per decision so standing still is never worth it.
+  class CoinEnv {
+    constructor(options = {}) { this.random = options.random || Math.random; this.actions = ACTIONS; this.reset(); }
+    reset(startX = null) {
+      this.game = new Game({random: this.random, lives: 1});
+      const g = this.game;
+      if (startX !== null) {
+        const p = g.player;
+        p.x = startX + .14; p.y = g.groundBelow(startX) + 1 - H;
+        g.camera = Math.max(0, startX - 7.5);
+      }
+      this.startX = g.player.x; this.maxX = g.player.x; this.steps = 0; this.stuck = 0; this.result = null;
+    }
+    get distance() { return this.maxX - this.startX; }
+    step(action) {
+      const g = this.game, press = PRESS[action];
+      const input = {left: !!press.left, right: !!press.right, run: !!press.run, jump: !!press.jump};
+      const coins = g.coins, stomps = g.events.length;
+      let stomped = 0;
+      for (let f = 0; f < 4; f++) {
+        g.step(input);
+        for (const e of g.events) if (e === 'stomp') stomped++;
+        g.events.length = 0;
+        if (g.player.dead || g.player.won) break;
+      }
+      this.steps++;
+      const p = g.player;
+      let reward = -0.02;
+      if (p.x > this.maxX) { reward += p.x - this.maxX; this.maxX = p.x; this.stuck = 0; } else this.stuck++;
+      reward += (g.coins - coins) + stomped * .5;
+      if (p.won) { this.result = 'cleared'; return {reward: reward + 30, done: true, result: 'cleared'}; }
+      if (p.dead) { this.result = 'died'; return {reward: reward - 10, done: true, result: 'died'}; }
+      if (this.stuck > 150) { this.result = 'stuck'; return {reward: reward - 2, done: true, result: 'stuck'}; }
+      return {reward, done: false, result: 'moving'};
+    }
+    // What the network sees: three layers over a 10 × 8 window around Pia (solid ground and
+    // blocks, enemies, coins) plus her speed and whether she is standing on something.
+    features(out = new Float32Array(FEATURES)) {
+      const g = this.game, p = g.player;
+      const px = Math.floor(p.x + W / 2), py = Math.floor(p.y + H - .01);
+      out.fill(0);
+      const N = VIEW_W * VIEW_H;
+      for (let j = 0; j < VIEW_H; j++) for (let i = 0; i < VIEW_W; i++) {
+        const x = px - VIEW_BACK + i, y = py - VIEW_UP + j;
+        out[j * VIEW_W + i] = y >= g.h ? 0 : g.solid(x, y) ? 1 : 0;
+      }
+      for (const e of g.enemies) {
+        if (!e.active || e.state === 'dead' || e.state === 'flipped') continue;
+        const i = Math.floor(e.x + e.w / 2) - px + VIEW_BACK, j = Math.floor(e.y + e.h - .01) - py + VIEW_UP;
+        if (i >= 0 && i < VIEW_W && j >= 0 && j < VIEW_H) out[N + j * VIEW_W + i] = e.state === 'shell' ? .5 : 1;
+      }
+      for (const c of g.coinItems) {
+        if (c.taken) continue;
+        const i = c.x - px + VIEW_BACK, j = c.y - py + VIEW_UP;
+        if (i >= 0 && i < VIEW_W && j >= 0 && j < VIEW_H) out[2 * N + j * VIEW_W + i] = 1;
+      }
+      let k = 3 * N;
+      out[k++] = p.vx / 9.2; out[k++] = p.vy / 18; out[k++] = p.onGround ? 1 : 0;
+      out[k++] = p.x + W / 2 - px - .5; out[k++] = p.y + H - py - .5;
+      return out;
+    }
+  }
+
+  // Full-screen view: the whole 20 × 15 tile screen the player sees, as four layers
+  // (ground and blocks, enemies, coins, Pia), plus her speed and the scroll offset.
+  const SCREEN_W = 20, SCREEN_H = 15, SCREEN_FEATURES = SCREEN_W * SCREEN_H * 4 + 4; // 1204
+  class ScreenCoinEnv extends CoinEnv {
+    features(out = new Float32Array(SCREEN_FEATURES)) {
+      const g = this.game, p = g.player, N = SCREEN_W * SCREEN_H;
+      const cx = Math.floor(g.camera);
+      out.fill(0);
+      const put = (layer, x, y, v) => {
+        const i = Math.floor(x) - cx, j = Math.floor(y);
+        if (i >= 0 && i < SCREEN_W && j >= 0 && j < SCREEN_H) out[layer * N + j * SCREEN_W + i] = v;
+      };
+      for (let j = 0; j < SCREEN_H; j++) for (let i = 0; i < SCREEN_W; i++) if (g.solid(cx + i, j)) out[j * SCREEN_W + i] = 1;
+      for (const e of g.enemies) {
+        if (!e.active || e.state === 'dead' || e.state === 'flipped') continue;
+        put(1, e.x + e.w / 2, e.y + e.h - .01, e.state === 'shell' ? .5 : 1);
+      }
+      for (const c of g.coinItems) if (!c.taken) put(2, c.x, c.y, 1);
+      put(3, p.x + W / 2, p.y + H - .01, 1);
+      put(3, p.x + W / 2, p.y + .01, 1);
+      let k = 4 * N;
+      out[k++] = p.vx / 9.2; out[k++] = p.vy / 18; out[k++] = p.onGround ? 1 : 0; out[k++] = g.camera - cx;
+      return out;
+    }
+  }
+
+  const api = {Game, LEVEL, DT, W, H, POINTS, ACTIONS, FEATURES, VIEW_W, VIEW_H, VIEW_BACK, VIEW_UP, CoinEnv,
+    SCREEN_W, SCREEN_H, SCREEN_FEATURES, ScreenCoinEnv};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Platformer = api;
 })(this);
