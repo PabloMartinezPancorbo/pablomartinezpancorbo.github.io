@@ -21,12 +21,13 @@
       const acts = [x];
       for (let l = 0; l < this.W.length; l++) {
         const n = this.sizes[l], m = this.sizes[l + 1], w = this.W[l], b = this.b[l], a = acts[l];
-        const out = new Float32Array(m);
-        for (let j = 0; j < m; j++) {
-          let s = b[j];
-          for (let i = 0; i < n; i++) s += a[i] * w[i * m + j];
-          out[j] = l < this.W.length - 1 && s < 0 ? 0 : s;
+        const out = new Float32Array(b);
+        for (let i = 0; i < n; i++) {               // inputs are often mostly zeros: skip them
+          const ai = a[i];
+          if (!ai) continue;
+          for (let j = 0, o = i * m; j < m; j++) out[j] += ai * w[o + j];
         }
+        if (l < this.W.length - 1) for (let j = 0; j < m; j++) if (out[j] < 0) out[j] = 0;
         acts.push(out);
       }
       this.lastActs = acts;
@@ -48,11 +49,11 @@
         let delta = grad;
         for (let l = L - 1; l >= 0; l--) {
           const n = this.sizes[l], m = this.sizes[l + 1], a = acts[l], w = this.W[l];
-          for (let j = 0; j < m; j++) {
-            const d = delta[j];
-            if (!d) continue;
-            gb[l][j] += d;
-            for (let i = 0; i < n; i++) gW[l][i * m + j] += a[i] * d;
+          for (let j = 0; j < m; j++) gb[l][j] += delta[j];
+          for (let i = 0; i < n; i++) {
+            const ai = a[i];
+            if (!ai) continue;
+            for (let j = 0, o = i * m, g = gW[l]; j < m; j++) g[o + j] += ai * delta[j];
           }
           if (l === 0) break;
           const prev = new Float32Array(n);

@@ -128,4 +128,5 @@
 .sgrid i.c1 { background:var(--ink) }
 .sgrid i.c2 { background:var(--teal) }
 .sgrid i.c3 { background:var(--accent) }
+.sgrid i.c4 { background:#f0b429 }
 .in-sees .chips { align-items:center }
