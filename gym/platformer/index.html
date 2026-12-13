@@ -172,7 +172,15 @@
             <div class="controls"><button id="apply-hp" class="chip" type="button">Apply settings</button><button id="new-hp-run" class="chip" type="button">Start new experiment</button></div>
             <p class="note" id="hp-status" aria-live="polite"></p>
           </details>
-          <div class="controls"><button id="export-weights" class="chip" type="button" disabled>Export model weights (JSON)</button></div><p class="note" id="export-status" aria-live="polite"></p>
+          <details style="border:1px solid var(--line);border-radius:10px;padding:1em;margin:.6em 0">
+            <summary style="cursor:pointer;font-weight:bold">Save / load experiment</summary>
+            <p class="note">Export your exact model weights with applied hyperparameters and tuning history, or save just the settings to reuse across both views. Import into a live agent of the matching observation type; importing a model replaces that session learner. Experience replay and Adam state restart.</p>
+            <div class="controls"><button id="export-weights" class="chip" type="button" disabled>Export model + tuning (JSON)</button><button id="export-tuning" class="chip" type="button" disabled>Export tuning only (JSON)</button></div>
+            <label style="display:block;margin:.8em 0">Choose experiment file <input id="import-file" type="file" accept=".json,application/json" style="max-width:100%;font:inherit"></label>
+            <label>Import policy <select id="import-policy"><option value="working">Working weights</option><option value="validated">Best validated shared weights</option></select></label>
+            <div class="controls" style="margin-top:.7em"><button id="import-model" class="chip" type="button" disabled>Import model + tuning</button><button id="import-tuning" class="chip" type="button" disabled>Import tuning only</button></div>
+            <p class="note" id="export-status" aria-live="polite"></p>
+          </details>
           <div class="controls"><button class="chip" id="restore-best" type="button" hidden disabled>Restore best validated policy</button></div>
         </div>
         <div class="stats agent-only">
@@ -232,7 +240,7 @@
   <script src="../viz.js?v=4"></script>
   <script src="game.js?v=5"></script>
   <script src="sprites.js?v=3"></script>
-  <script src="learning.js?v=4"></script>
-  <script src="app.js?v=15"></script>
+  <script src="learning.js?v=5"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
