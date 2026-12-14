@@ -21,10 +21,14 @@
   const AMMO = {R: 200, S: 40, L: 240, F: 150, M: 30};
   const GUN = {R: 'rapid', S: 'spread', L: 'laser', F: 'flame', M: 'missile'};
   const Stages = typeof module === 'object' && module.exports ? require('./stages.js') : root.LeadStages;
+  const Snap = typeof module === 'object' && module.exports ? require('../rl/snapshot.js') : root.GymSnapshot;
 
+  // a seeded generator whose state can be copied, so a whole game can be saved and restored
   function seeded(seed) {
-    let a = seed >>> 0;
-    return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const f = () => { f.a = (f.a + 0x6D2B79F5) >>> 0; let t = f.a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    f.a = seed >>> 0;
+    f.clone = () => { const g = seeded(0); g.a = f.a; return g; };
+    return f;
   }
 
   const SOLID = new Set(['#', 'b', 's', 'm', 'c']);
@@ -840,6 +844,9 @@
       return this;
     }
     get distance() { return (this.maxX - this.startX) / T; }
+    // save and restore the whole state (used by search: Go-Explore and look-ahead)
+    snapshot() { return Snap.clone({game: this.game, maxX: this.maxX, startX: this.startX, decisions: this.decisions, idle: this.idle, result: this.result}, {share: [this.game.stage]}); }
+    restore(s) { const c = Snap.clone(s, {share: [s.game.stage]}); Object.assign(this, c); return this; }
     step(action) {
       const g = this.game, inp = INPUTS[action] || {};
       const before = {score: g.score, bossHp: g.boss && !g.boss.dead ? g.boss.hp : null};
