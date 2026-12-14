@@ -123,6 +123,11 @@ and don't depend on each other:
 | `gym/rl/frontier.js` (`GymFrontier.Frontier`) | Starts some attempts just before where recent attempts ended (a light step towards Go-Explore; not full state restore) | 3 |
 | `gym/rl/dueling.js` (`GymDueling.wrap`) | Swaps a DQN agent's network for a dueling one (Q = V + A − mean A) | 4 |
 | `gym/rl/champion.js` (`GymChampion`) | Champion and challenger: the shown policy is only replaced by a frozen challenger that, on fixed greedy runs, is better in strict priority order (progress and never losing a cleared run, then speed, then coins/Pb). Used by Lead for All's learning modes; Super Coin Picker has its own equivalent (protected mode with the Guard in `gym/platformer/learning.js`), so converge both on one shared module. | Monotonic shown performance |
+| `gym/rl/snapshot.js` (`GymSnapshot`) | Save and restore any game's full state (classes, Maps, cycles, seeded random generators) | 3 |
+| `gym/rl/goexplore.js` (`GymGoExplore`) | Go-Explore: archive of cells with saved states; return, then explore; returns a move list that replays exactly | 3 |
+| `gym/rl/lookahead.js` (`GymLookahead`) | Look-ahead with the simulator: one-step `plan` and a receding-horizon `Planner` (random shooting with plan reuse) | Look-ahead agent |
+| `gym/rl/imitation.js` (`GymImitation`) | Sparse dataset, cross-entropy behavioural cloning, DAgger corrections from a solver | Imitation |
+| `gym/lead/solver.js` (`LeadSolver`) | Lead for All's cells, scores, rollout policy and the hybrid look-ahead `Agent` (planner, plus Go-Explore search at bosses or when every plan ends in death) | — |
 | `gym/rl/variants.js` (`GymVariants`) | Makes random, checked-beatable variations of a level from game-specific mutators; seeded pools keep training and validation seeds disjoint | 1 |
 | `gym/platformer/variants.js` (`CoinVariants`) | Super Coin Picker's mutators for levels 1–2 (gap widths, new gaps, stone steps, brick rows, enemy and coin moves, swaps, additions and removals) and a beatable check; plays variations through a temporary extra level slot, so `game.js` is unchanged | 1 |
 | `gym/lead/variants.js` (`LeadVariants`) | Lead for All's mutators (walls, gaps, new structures, clutter, robot moves, swaps and density) and a beatable check | 1 |
