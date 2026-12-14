@@ -233,6 +233,14 @@ The pre-trained browser fine-tuning modes now show a protected shared incumbent,
 
 **Engine verification:** 118 assertions; the saved full-screen policy cleared L1 in 313 decisions (20.87 simulated seconds, 28 coins) and L2 in 417 decisions (27.8 simulated seconds, 36 coins). A deliberately destroyed candidate was rejected, identical weights were not promoted, and the incumbent continued to clear L2. The comparator rejected lost progress, lost completion, slower clears and fewer coins at equal speed. Physics parity tested under both reward schemes. No new trained improvement or guarantee on novel states; browser integration and long-run sample efficiency remain unverified. Strict per-course monotonic promotion can be conservative and slow; compare against tolerance/Pareto alternatives only as separate experiments.
 
+### Lead for All: look-ahead agent reaches 100% on training levels (Dec 2026)
+
+- **Go-Explore** (`gym/rl/goexplore.js` + `gym/lead/solver.js`) solves every training level from start to clear, bosses included; solutions replay exactly from snapshots. Levels 1 and 3 need about 400k simulator steps, level 2 about 474k, level 4 about 877k.
+- **Plain look-ahead (MPC planner, horizon 40, 24 samples)** clears levels 1–2 but dies in boss fights: every sampled future ends in death near the Mammoth, Hydra and Core. A longer horizon (70/96) did not help.
+- **Hybrid look-ahead agent** (`LeadSolver.Agent`): MPC while running, then a Go-Explore search from the exact current state when a boss fight starts or when every visible plan dies. Result on 5 evaluation seeds per level (1001–1005, not the seeds used to build anything): **level 1 5/5, level 2 5/5, level 3 5/5, level 4 5/5 = 100% of training levels.** Wall time 34–136 s per level batch on 2 CPU cores.
+- **Behavioural cloning from raw Go-Explore demos failed** (action accuracy 0.57, 0/20 clears): the demos are noisy. Next: use the hybrid agent as the DAgger expert on the network's own states (`gym/train/lead-imitate.js`), so the pure network learns from clean, consistent labels.
+- Level 5 (unseen) with the hybrid agent: evaluation still running at the time of writing; the plain planner reached the Core boss but died there.
+
 ## References
 
 - Mnih et al. (2015). Human-level control through deep reinforcement learning. *Nature* 518.
