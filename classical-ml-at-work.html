@@ -15,6 +15,7 @@
 .lk-pane { position: relative; margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 8px; background: color-mix(in srgb, var(--bg) 30%, var(--panel)); }
 .lk-pane.span { grid-row: span 2; }
 .lk-pane.wide { grid-column: 1 / -1; }
+@media (max-width: 760px) { .lk-pane.wide .lk-hint { top: 10px; bottom: auto; right: 12px; display: none; } }
 .lk-cat-cases{display:flex;gap:7px;flex-wrap:wrap;padding:10px 26px 0}.lk-cat-cases button{font:500 11px var(--sans);border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);padding:7px 10px;cursor:pointer;min-height:34px}.lk-cat-cases button:hover{border-color:var(--accent);color:var(--accent)}@media(max-width:760px){.lk-cat-cases{padding:10px 12px 0}.lk-cat-cases button{flex:1 1 auto}}
 .lk-pane.is3d { background: radial-gradient(ellipse 80% 70% at 50% 35%, color-mix(in srgb, var(--glow) 70%, var(--panel)), color-mix(in srgb, var(--bg) 40%, var(--panel))); }
 .lk-pane .ph { margin-bottom: 4px; }
@@ -3429,14 +3430,14 @@ function lkDrawBodyMesh(ctx, cam, M, hc, scanZ) {
   const Vx = -cam.sa * cam.ce, Vy = -cam.ca * cam.ce, Vz = cam.se, buckets = [[], [], [], [], []];
   for (let t = 0; t < M.nt; t++) { const f = N[t * 3] * Vx + N[t * 3 + 1] * Vy + N[t * 3 + 2] * Vz; buckets[f < 0 ? 4 : Math.min(3, Math.floor((1 - f) * 4))].push(t); }
   // fresnel look: faces seen edge-on glow brightest, faces turned away are faint
-  const alpha = DARK ? [0.07, 0.1, 0.17, 0.32, 0.035] : [0.1, 0.13, 0.2, 0.34, 0.04];
+  const alpha = DARK ? [0.07, 0.1, 0.17, 0.32, 0.035] : [0.17, 0.22, 0.32, 0.5, 0.06];
   for (const bk of [4, 0, 1, 2, 3]) {
     const L = buckets[bk]; if (!L.length) continue; ctx.beginPath();
     for (const t of L) { const a = I[t * 3] * 2, b = I[t * 3 + 1] * 2, c = I[t * 3 + 2] * 2; ctx.moveTo(S[a], S[a + 1]); ctx.lineTo(S[b], S[b + 1]); ctx.lineTo(S[c], S[c + 1]); ctx.closePath(); }
     ctx.fillStyle = rgba(hc, alpha[bk]); ctx.fill();
   }
   // scan lines, brighter close to the moving scan plane
-  const G = M.seg; ctx.lineWidth = 0.7; ctx.strokeStyle = rgba(hc, DARK ? 0.18 : 0.22); ctx.beginPath(); const hot = [];
+  const G = M.seg; ctx.lineWidth = 0.7; ctx.strokeStyle = rgba(hc, DARK ? 0.18 : 0.38); ctx.beginPath(); const hot = [];
   for (let i = 0; i < G.length; i += 6) { const a = cam.p(G[i], G[i + 1], G[i + 2]), b = cam.p(G[i + 3], G[i + 4], G[i + 5]); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); if (Math.abs(G[i + 2] - scanZ) < 0.03) hot.push(a, b); }
   ctx.stroke();
   if (hot.length) { ctx.lineWidth = 1.6; ctx.strokeStyle = rgba(mix(hc, [255, 255, 255], 0.35), 0.9); ctx.beginPath(); for (let i = 0; i < hot.length; i += 2) { ctx.moveTo(hot[i][0], hot[i][1]); ctx.lineTo(hot[i + 1][0], hot[i + 1][1]); } ctx.stroke(); }
@@ -3456,19 +3457,20 @@ function lkHoloPane(ch) {
     if (this.user || REDUCED) return false; this.idleT += dt; if (this.idleT > 40) return false; this.yaw += dt * 0.45; return true;
   };
   // the hologram takes the colour of the selected patient's dot in the chart beside it
-  const holoCol = b => (DARK ? mix(bmiCol(b), [255, 255, 255], 0.2) : mix(bmiCol(b), [0, 0, 0], 0.12));
+  const holoCol = b => (DARK ? mix(bmiCol(b), [255, 255, 255], 0.2) : mix(bmiCol(b), [0, 0, 0], 0.22));
   let scan = 0, chips = [], shown = null, H = 1.7, hooked = false;
   // the body shown: the selected patient's BMI, or a what-if weight and height the reader sets with the chips
   const person = V => { const sp = ch.P[V.sel], h = V.height || 1.7, kg = V.wkg != null ? V.wkg : (sp ? sp.x : 24) * h * h; return { sp, h, kg, bmi: kg / (h * h), whatIf: V.wkg != null }; };
   lkHoloPane.person = person;
   return {
-    kicker: "The patient as a body", tag: "BMI = weight ÷ height²", wide: true, cam, h: [540, 430],
+    kicker: "The patient as a body", tag: "BMI = weight ÷ height²", wide: true, cam, h: [540, 560],
     aria: "A holographic human body whose girth follows the selected patient's BMI, on a rotating plinth, beside a BMI scale with the adult categories",
     draw(ctx, w, h, V, api) {
       if (!hooked && ch.LS) { hooked = true; ch.LS.on((s2, chg) => { if ("sel" in chg && !("wkg" in chg) && s2.wkg != null) ch.LS.set({ wkg: null }); }); }
       const who = person(V), sp = who.sp, target = who.bmi; if (shown === null || REDUCED) shown = target; shown += (target - shown) * (1 - Math.exp(-api.dt * 7));
       const moving = Math.abs(target - shown) > 0.02; if (!moving) shown = target;
       const ht = who.h; H += (ht - H) * (REDUCED ? 1 : 1 - Math.exp(-api.dt * 7)); if (Math.abs(ht - H) < 0.002) H = ht;
+      const narrow = w < 560; cam.pad = narrow ? [34, 76, 128, 104] : [44, 96, 64, 44];
       cam.frame(w, h); const bmi = shown, hc = holoCol(bmi), hs = H / 1.7; scan = (scan + api.dt * 0.28) % 1.25;
       ctx.save(); if (DARK) ctx.globalCompositeOperation = "lighter";
       for (const [r, a] of [[0.34, 0.5], [0.27, 0.25], [0.2, 0.15]]) { ctx.strokeStyle = rgba(hc, a); ctx.lineWidth = 1.2; ctx.beginPath(); for (let j = 0; j <= 48; j++) { const t = j / 48 * Math.PI * 2, s = cam.p(Math.cos(t) * r, Math.sin(t) * r, -0.02); j ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); } ctx.stroke(); }
@@ -3477,24 +3479,24 @@ function lkHoloPane(ch) {
       if (scan < 1.02) { ctx.strokeStyle = rgba(hc, 0.5); ctx.lineWidth = 1; ctx.beginPath(); for (let j = 0; j <= 48; j++) { const t = j / 48 * Math.PI * 2, s = cam.p(Math.cos(t) * 0.3, Math.sin(t) * 0.3, scan * hs); j ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); } ctx.stroke(); }
       ctx.restore();
       // height ruler and height chips (the data records no height, so the reader picks one)
-      { const a = cam.p(-0.3, 0, 0), b = cam.p(-0.3, 0, hs); ctx.strokeStyle = rgba(hc, 0.7); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.moveTo(a[0] - 4, a[1]); ctx.lineTo(a[0] + 4, a[1]); ctx.moveTo(b[0] - 4, b[1]); ctx.lineTo(b[0] + 4, b[1]); ctx.stroke(); lkText(ctx, `${H.toFixed(2)} m`, b[0], b[1] - 8, { font: FONT(500, 10.5, true), col: C.ink, align: "center" }); }
-      chips = []; { const y = h - 14; let x = 10;
+      { const a = cam.p(-0.3, 0, 0), b = cam.p(-0.3, 0, hs); ctx.strokeStyle = rgba(hc, 0.7); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.moveTo(a[0] - 4, a[1]); ctx.lineTo(a[0] + 4, a[1]); ctx.moveTo(b[0] - 4, b[1]); ctx.lineTo(b[0] + 4, b[1]); ctx.stroke(); lkText(ctx, `${H.toFixed(2)} m`, narrow ? a[0] - 6 : b[0], narrow ? (a[1] + b[1]) / 2 : b[1] - 8, { font: FONT(500, 10.5, true), col: C.ink, align: narrow ? "right" : "center", base: narrow ? "middle" : "alphabetic" }); }
+      chips = []; { let y = narrow ? h - 50 : h - 14, x = 10;
         for (const [lab, key, d, val] of [["WEIGHT", "wkg", 5, `${Math.round(who.kg)} kg`], ["HEIGHT", "height", 0.05, `${ht.toFixed(2)} m`]]) {
-          lkText(ctx, lab, x, y + 4, { font: FONT(500, 9.5), col: C.muted }); x += lab.length * 7 + 8;
-          for (const [t, dd] of [["−", -d], [val, 0], ["+", d]]) { ctx.font = FONT(500, 11); const tw = ctx.measureText(t).width + 18; roundRect(ctx, x, y - 10, tw, 22, 11); ctx.fillStyle = rgba(dd ? mix(C.panel, hc, 0.18) : C.panel); ctx.fill(); ctx.strokeStyle = rgba(hc, 0.6); ctx.lineWidth = 1; ctx.stroke(); lkText(ctx, t, x + tw / 2, y + 1, { font: FONT(500, 11), col: C.ink, align: "center", base: "middle" }); if (dd) chips.push({ x, y: y - 10, w: tw, h: 22, key, d: dd }); x += tw + 6; }
-          x += 10; } }
+          lkText(ctx, lab, x, y + 4, { font: FONT(500, 9.5), col: C.muted }); x += narrow ? 62 : lab.length * 7 + 8;
+          for (const [t, dd] of [["−", -d], [val, 0], ["+", d]]) { ctx.font = FONT(500, narrow ? 12 : 11); const tw = Math.max(narrow ? 36 : 0, ctx.measureText(t).width + 18), th = narrow ? 28 : 22; roundRect(ctx, x, y - th / 2, tw, th, th / 2); ctx.fillStyle = rgba(dd ? mix(C.panel, hc, 0.18) : C.panel); ctx.fill(); ctx.strokeStyle = rgba(hc, 0.6); ctx.lineWidth = 1; ctx.stroke(); lkText(ctx, t, x + tw / 2, y + 1, { font: FONT(500, narrow ? 12 : 11), col: C.ink, align: "center", base: "middle" }); if (dd) chips.push({ x: x - 3, y: y - th / 2 - 3, w: tw + 6, h: th + 6, key, d: dd }); x += tw + 6; }
+          if (narrow) { y += 36; x = 10; } else x += 10; } }
       // BMI scale
-      const gx = w - (w < 520 ? 58 : 84), gy0 = 34, gy1 = h - 44, B0 = 15, B1 = 45, Yb = b => gy1 - (Math.min(B1, Math.max(B0, b)) - B0) / (B1 - B0) * (gy1 - gy0);
-      BMI_BANDS.forEach(([a, b, nm], i) => { const y0 = Yb(Math.min(b, B1)), y1 = Yb(Math.max(a, B0)); { const g2 = ctx.createLinearGradient(0, y1, 0, y0); g2.addColorStop(0, rgba(bmiCol(Math.max(a, B0)), 0.85)); g2.addColorStop(1, rgba(bmiCol(Math.min(b, B1)), 0.85)); ctx.fillStyle = g2; ctx.fillRect(gx, y0, 10, y1 - y0); } lkText(ctx, w < 520 ? nm.split(" ")[0].replace("Underweight", "Under").replace("Overweight", "Over") : nm, gx + 16, (y0 + y1) / 2, { font: FONT(400, 9.5), base: "middle", col: bmiBand(bmi) === nm ? C.ink : C.faint }); });
+      const gx = w - (narrow ? 58 : 84), gy0 = narrow ? 30 : 34, gy1 = narrow ? h - 96 : h - 44, B0 = 15, B1 = 45, Yb = b => gy1 - (Math.min(B1, Math.max(B0, b)) - B0) / (B1 - B0) * (gy1 - gy0);
+      BMI_BANDS.forEach(([a, b, nm], i) => { const y0 = Yb(Math.min(b, B1)), y1 = Yb(Math.max(a, B0)); if (narrow) nm = nm; { const g2 = ctx.createLinearGradient(0, y1, 0, y0); g2.addColorStop(0, rgba(bmiCol(Math.max(a, B0)), 0.85)); g2.addColorStop(1, rgba(bmiCol(Math.min(b, B1)), 0.85)); ctx.fillStyle = g2; ctx.fillRect(gx, y0, 10, y1 - y0); } lkText(ctx, w < 520 ? nm.split(" ")[0].replace("Underweight", "Under").replace("Overweight", "Over") : nm, gx + 16, (y0 + y1) / 2, { font: FONT(400, 9.5), base: "middle", col: bmiBand(bmi) === nm ? C.ink : C.faint }); });
       for (const b of [18.5, 25, 30, 40]) lkText(ctx, b, gx - 4, Yb(b), { font: FONT(400, 9, true), align: "right", base: "middle" });
       const my = Yb(bmi); ctx.fillStyle = rgba(C.ink); ctx.beginPath(); ctx.moveTo(gx - 1, my); ctx.lineTo(gx - 9, my - 5); ctx.lineTo(gx - 9, my + 5); ctx.fill();
-      lkText(ctx, "BMI (WHO adult)", gx - 6, gy0 - 14, { font: FONT(500, 9.5), col: C.muted });
+      lkText(ctx, narrow ? "BMI" : "BMI (WHO adult)", narrow ? gx + 5 : gx - 6, gy0 - 12, { font: FONT(500, 9.5), col: C.muted, align: narrow ? "center" : "left" });
       // read-out
       lkText(ctx, bmi.toFixed(1), 10, 34, { font: FONT(500, 30, true), col: hc }); lkText(ctx, `BMI · ${bmiBand(bmi).toLowerCase()}`, 12, 52, { font: FONT(400, 11) });
       if (sp) lkText(ctx, who.whatIf ? `What if: ${Math.round(who.kg)} kg at ${ht.toFixed(2)} m` : `Patient ${sp.id + 1} · progression ${sp.y}`, 12, 70, { font: FONT(500, 10.5), col: who.whatIf ? C.ink : C.muted });
       { const L = ch.final; if (L && isFinite(L.W)) lkText(ctx, `Line predicts ${Math.round(L.W * who.bmi + L.B)} progression`, 12, 88, { font: FONT(400, 10.5, true), col: C.muted }); }
       lkText(ctx, who.whatIf ? "Tap a patient to go back to real data" : `≈ ${Math.round(who.kg)} kg at ${ht.toFixed(2)} m`, 12, 106, { font: FONT(400, 10.5), col: C.faint });
-      lkText(ctx, w < 520 ? "Illustrative. The data has no height: set one." : "Illustrative figure: girth scales with BMI. The data records no height, so you choose one. Not a body-fat measurement.", 10, h - 34, { font: FONT(400, 9.5), col: C.faint });
+      lkText(ctx, narrow ? "Illustrative. The data has no height: set one." : "Illustrative figure: girth scales with BMI. The data records no height, so you choose one. Not a body-fat measurement.", 10, narrow ? h - 78 : h - 34, { font: FONT(400, 9.5), col: C.faint });
       return moving || Math.abs(ht - H) > 0.002 || (!REDUCED && !cam.user && cam.idleT <= 40);
     },
     hit(px, py) { for (const c of chips) if (px >= c.x && px <= c.x + c.w && py >= c.y && py <= c.y + c.h) { const s2 = ch.LS ? ch.LS.s : {}, who = person(s2); if (c.key === "height") return { height: Math.round(Math.min(2.05, Math.max(1.45, who.h + c.d)) * 100) / 100, wkg: Math.round(who.kg) }; return { wkg: Math.min(180, Math.max(35, Math.round(who.kg) + c.d)) }; } return null; },
