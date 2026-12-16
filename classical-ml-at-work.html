@@ -14,6 +14,7 @@
 .lk-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; padding: 16px 26px 4px; }
 .lk-pane { position: relative; margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 8px; background: color-mix(in srgb, var(--bg) 30%, var(--panel)); }
 .lk-pane.span { grid-row: span 2; }
+.lk-cat-cases{display:flex;gap:7px;flex-wrap:wrap;padding:10px 26px 0}.lk-cat-cases button{font:500 11px var(--sans);border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);padding:7px 10px;cursor:pointer;min-height:34px}.lk-cat-cases button:hover{border-color:var(--accent);color:var(--accent)}@media(max-width:760px){.lk-cat-cases{padding:10px 12px 0}.lk-cat-cases button{flex:1 1 auto}}
 .lk-pane.is3d { background: radial-gradient(ellipse 80% 70% at 50% 35%, color-mix(in srgb, var(--glow) 70%, var(--panel)), color-mix(in srgb, var(--bg) 40%, var(--panel))); }
 .lk-pane .ph { margin-bottom: 4px; }
 .lk-pane .lk-tag { text-transform: none; letter-spacing: .02em; font-family: var(--mono); font-size: 10px; color: var(--faint); }
@@ -3462,15 +3463,89 @@ const MLX = (() => {
   const leaf=pane("Inside the current node","Training counts and class shares",(ctx,w,h,V)=>{let n=at(ch.P[V.sel],V.step);bars(ctx,w,h-55,n.counts.map((v,k)=>[ch.names[k],v,C.cls[k],String(v)]),Math.max(1,n.n));text(ctx,"Gini impurity "+n.imp.toFixed(3),13,h-29,{col:C.ink,font:FONT(500,12)});text(ctx,n.leaf?"Terminal leaf":"More questions possible",13,h-10);return false});
   mount(ch,{init:{sel:ids()[0],step:max()},kicker:"recursive partitioning",title:"Follow a wine through the tree.",lead:"The real flavanoid and colour measurements define the floor. Each terrace is an actual rectangular decision region, coloured by its dominant training class and raised according to that class's share. Follow a selected wine through the learned questions.",label:"Depth inspected",max,fmt:v=>"Depth "+Math.min(v,Math.max(...ch.t.nodes.map(n=>n.depth))),play:"Follow the splits",cases:ids,views:[terrain,cascade,leaf],caption:s=>{let p=ch.P[s.sel],n=at(p,s.step);return "<b>Wine "+(p.id+1)+"</b> · node "+(n.id+1)+" · "+n.n+" training wines · "+(n.leaf?"leaf":"intermediate node")+". Class shares use only training records."},fit:"fit",sync:(st,refresh,hook)=>hook("onClick",()=>{if(ch.sel)refresh({sel:ch.sel.id})}),select:id=>{let p=ch.P[id],a=walk(p),n=a[a.length-1];ch.sel=p;ch.setSel(ch.selectHTML(p,n.value,"<p class=\"hint\">Leaf holds "+n.n+" training wines.</p>"));ch.dirty=true}});
  }
+
  function cat(ch){
-  const c=cam(),ids=()=>ch.P.filter(p=>p.split==="val"||p.split==="train"&&p.nTrain===1).map(p=>p.id),max=()=>ch.cur.m.trees.length;
-  const pred=(p,n)=>{let m=ch.cur.m,x=ch.cur.X[p.id],v=m.base;for(let i=0;i<Math.min(n,m.trees.length);i++)v+=m.lr*m.trees[i].predict(x);return v};
-  const cohort=p=>{let E=ch.res.ordered.E,order=E.order,rows=order.map(i=>ch.P[i]).filter(q=>q.nb===p.nb);return p.split==="train"?rows:rows.concat([p])};
-  let scaleCache=null;const priceScale=rows=>{let key=rows.map(p=>p.id).join(",");if(scaleCache&&scaleCache.m===ch.cur.m&&scaleCache.key===key)return scaleCache.max;let m=ch.cur.m,hi=1;for(const q of rows){let v=m.base;hi=Math.max(hi,q.y,Math.abs(v));for(const tree of m.trees){v+=m.lr*tree.predict(ch.cur.X[q.id]);hi=Math.max(hi,Math.abs(v))}}scaleCache={m,key,max:hi};return hi};
-  let hits=[];const city=pane("The neighbourhood sales","Roof = actual price · marker = model",(ctx,w,h,V)=>{c.frame(w,h);floor(ctx,c);let p=ch.P[V.sel],rows=cohort(p),ymax=priceScale(rows),n=rows.length,cols=Math.ceil(Math.sqrt(n)),items=[],loc=[];for(let i=0;i<n;i++){let q=rows[i],x=-.84+1.68*(i%cols+.5)/cols,y=-.84+1.68*(Math.floor(i/cols)+.5)/cols,side=.67/cols,z=q.y/ymax*.85,pp=pred(q,V.step)/ymax*.85,col=q.id===p.id?C.accent:q.split==="train"?C.c1:C.c2,pts=[[x-side,y-side,0],[x+side,y-side,0],[x+side,y+side,0],[x-side,y+side,0]],top=pts.map(a=>[a[0],a[1],z]);for(let k=0;k<4;k++)items.push(poly3(c,[pts[k],pts[(k+1)%4],top[(k+1)%4],top[k]],mix(col,C.bg,.15+k*.12),{a:.9}));items.push(poly3(c,top,col,{stroke:q.id===p.id?C.ink:col,lw:q.id===p.id?2:1}));loc.push({q,x,y,z,pp})}paint3(ctx,items);hits=[];for(const a of loc){let roof=c.p(a.x,a.y,a.z),q=c.p(a.x,a.y,clamp(a.pp,0,1));seg(ctx,roof,q,a.pp>a.z?C.c2:C.accent,1,2);dot(ctx,q,4,C.ink);if(a.q.id===p.id){ring(ctx,roof,6);text(ctx,"£"+a.q.y+"k",roof[0],roof[1]-9,{align:"center",col:C.ink})}hits.push({id:a.q.id,x:roof[0],y:roof[1]})}text(ctx,"£"+Math.round(ymax)+"k scale · layout follows sale order, not geography",w/2,14,{align:"center",font:FONT(400,10)});return false},{span:true,cam:c,hit:(x,y)=>closest(hits,x,y)});
-  const encoded=pane("What the encoding can see","Prior + neighbourhood history",(ctx,w,h,V)=>{let p=ch.P[V.sel],E=ch.res.ordered.E,N=ch.res.naive.E,prior=E.prior,ord=E.enc[p.id],nv=N.enc[p.id];text(ctx,ch.names[p.nb],12,20,{font:FONT(500,13),col:C.ink});ctx.save();ctx.translate(0,22);bars(ctx,w,h-64,[["Prior",prior,C.muted,"£"+prior.toFixed(0)+"k"],["Ordered",ord,C.accent,"£"+ord.toFixed(0)+"k"],["Naive",nv,C.c2,"£"+nv.toFixed(0)+"k"]],Math.max(1,prior,ord,nv));ctx.restore();text(ctx,p.split==="train"?"Naive includes this sale's price.":"Both use training sales only.",12,h-13,{font:FONT(400,10),col:p.split==="train"?C.c2:C.muted});return false});
-  const correction=pane("Building the estimate","Actual boosting rounds",(ctx,w,h,V)=>{let p=ch.P[V.sel],m=ch.cur.m,values=[m.base],n=Math.min(V.step,m.trees.length);for(let t=0;t<m.trees.length;t++)values.push(values[t]+m.lr*m.trees[t].predict(ch.cur.X[p.id]));let lo=Math.min(p.y,...values),hi=Math.max(p.y,...values),pad=Math.max(1,(hi-lo)*.1);lo-=pad;hi+=pad;plot(ctx,w,h-32,values.slice(0,n+1).map((v,i)=>[i/Math.max(1,m.trees.length),(v-lo)/(hi-lo)]),[[n/Math.max(1,m.trees.length),(values[n]-lo)/(hi-lo)]],["£"+hi.toFixed(0)+"k","Round"]);text(ctx,"Actual £"+p.y+"k · predicted £"+values[n].toFixed(1)+"k",12,h-10,{font:FONT(500,11),col:C.ink});return false});
-  mount(ch,{init:{sel:ch.exRare?.id??ids()[0],step:max()},kicker:"categorical evidence and boosting",title:"What does the model know about this neighbourhood?",lead:"The fictional house-sales example illustrates ordered target statistics. Towers show actual prices for the selected neighbourhood, in the training permutation—not real buildings or locations. Compare the ordered and naive encodings while the real boosting corrections accumulate.",label:"Boosting round",max,fmt:v=>v+" / "+max(),play:"Build the estimate",cases:ids,views:[city,encoded,correction],caption:s=>{let p=ch.P[s.sel];return "<b>"+esc(ch.names[p.nb])+"</b> · sale "+(p.id+1)+" · "+p.nTrain+" training sales · "+ch.enc+" encoding · estimate £"+pred(p,s.step).toFixed(1)+"k. The model is the chapter's simplified CatBoost-style implementation."},fit:"pick",sync:(st,refresh,hook)=>hook("onClick",()=>{if(ch.sel)refresh({sel:ch.sel.id})}),select:id=>{let p=ch.P[id];ch.sel=p;ch.setSel("<div class=\"sel-h\">"+esc(ch.names[p.nb])+"</div>"+ch.splitBadge(p.split)+"<div class=\"kv\"><span>Actual price</span><strong>£"+p.y+"k</strong></div><div class=\"kv\"><span>Model</span><strong>£"+ch.cur.m.F[id].toFixed(0)+"k</strong></div>");ch.dirty=true}});
+  const c=cam(), max=()=>ch.cur.m.trees.length;
+  const ordered=()=>ch.res.ordered.E, naive=()=>ch.res.naive.E;
+  const cases=()=>{const E=ordered(), common=E.order.filter(i=>ch.P[i].nTrain>=4), rare=E.order.filter(i=>ch.P[i].nTrain===1);return [...new Set([...common,...rare,...ch.vaIdx,...(ch.revealed?ch.teIdx:[])])]};
+  const initial=()=>{const E=ordered(),p=E.order.find(i=>{let q=ch.P[i];return q.nTrain>=4&&q.nTrain<=6&&E.order.slice(0,E.order.indexOf(i)).filter(j=>ch.P[j].nb===q.nb).length===2});return p??cases()[0]};
+  const price=(v,n=1)=>"£"+v.toFixed(n)+"k";
+  const pred=(p,n,R=ch.cur)=>{let m=R.m,x=R.X[p.id],v=m.base;for(let i=0;i<Math.min(n,m.trees.length);i++)v+=m.lr*m.trees[i].predict(x);return v};
+  // The category's true order and exact sufficient statistics in the chapter's implementation.
+  const evidence=p=>{const E=ordered(),rows=E.order.map(i=>ch.P[i]).filter(q=>q.nb===p.nb),pos=p.split==="train"?rows.findIndex(q=>q.id===p.id):rows.length,prior=E.prior,known=rows.slice(0,pos),sum=known.reduce((s,q)=>s+q.y,0);return {rows,pos,prior,known,sum,ordered:(sum+prior)/(known.length+1),naive:naive().enc[p.id]}};
+  // The union of learned thresholds gives exact constant-prediction rectangles.
+  // Cache the cumulative value in each rectangle at every round; camera motion never retrains.
+  const cache=new WeakMap();
+  function geometry(){
+   const R=ch.cur,m=R.m,features=R.X[0].length,visible=ch.P.filter(p=>vis(ch,p)),key=ch.revealed?1:0,old=cache.get(m);if(old&&old.key===key)return old;
+   const ext=(f)=>{let v=visible.map(p=>R.X[p.id][f]),lo=Math.min(...v),hi=Math.max(...v),pad=Math.max(1,(hi-lo)*.045);return [lo-pad,hi+pad]};
+   const ax=ext(0),ay=features===2?ext(1):[0,1];
+   const bounds=(f,r)=>[...new Set([r[0],...m.trees.flatMap(t=>t.splits.filter(s=>s.f===f&&s.thr>r[0]&&s.thr<r[1]).map(s=>s.thr)),r[1]])].sort((a,b)=>a-b);
+   const xs=bounds(0,ax),ys=features===2?bounds(1,ay):ay,cells=[];
+   let low=0,high=Math.max(1,...visible.map(p=>p.y),m.base);
+   for(let i=0;i<xs.length-1;i++)for(let j=0;j<ys.length-1;j++){
+    let x=(xs[i]+xs[i+1])/2,y=(ys[j]+ys[j+1])/2,inp=features===2?[x,y]:[x],v=m.base,values=[v];
+    for(const t of m.trees){v+=m.lr*t.predict(inp);values.push(v);low=Math.min(low,v);high=Math.max(high,v)}
+    cells.push({x0:xs[i],x1:xs[i+1],y0:ys[j],y1:ys[j+1],values});
+   }
+   const range=[low,high+Math.max(1,(high-low)*.06)],g={key,ax,ay,xs,ys,cells,range,features};cache.set(m,g);return g;
+  }
+  let hits=[];
+  const surface=pane("The learned price surface","Height = model estimate in £k",(ctx,w,h,V)=>{
+   const g=geometry(),R=ch.cur,n=Math.min(V.step,max()),p=ch.P[V.sel],X=x=>-1+2*(x-g.ax[0])/(g.ax[1]-g.ax[0]),Y=y=>-1+2*(y-g.ay[0])/(g.ay[1]-g.ay[0]),Z=z=>.85*(z-g.range[0])/(g.range[1]-g.range[0])+.02;
+   c.frame(w,h);floor(ctx,c);const items=[];
+   for(const cell of g.cells){const x=X(cell.x0),u=X(cell.x1),y=Y(cell.y0),v=Y(cell.y1),z=Z(cell.values[n]),col=rampAt((cell.values[n]-g.range[0])/(g.range[1]-g.range[0]));items.push(poly3(c,[[x,y,z],[u,y,z],[u,v,z],[x,v,z]],mix(C.panel,col,.82),{a:.94,stroke:mix(C.panel,col,.7),lw:.5}));}
+   // Exact vertical walls between neighbouring constant-value cells, not interpolated curves.
+   const ny=g.ys.length-1,nx=g.xs.length-1;
+   for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){
+    const q=g.cells[i*ny+j],z=Z(q.values[n]),x=X(q.x0),u=X(q.x1),y=Y(q.y0),v=Y(q.y1);
+    if(i+1<nx){let z2=Z(g.cells[(i+1)*ny+j].values[n]);if(Math.abs(z-z2)>1e-7)items.push(poly3(c,[[u,y,z],[u,v,z],[u,v,z2],[u,y,z2]],mix(C.panel,rampAt(Math.min(z,z2)/.87),.52),{a:.87}));}
+    if(j+1<ny){let z2=Z(g.cells[i*ny+j+1].values[n]);if(Math.abs(z-z2)>1e-7)items.push(poly3(c,[[x,v,z],[u,v,z],[u,v,z2],[x,v,z2]],mix(C.panel,rampAt(Math.min(z,z2)/.87),.44),{a:.87}));}
+   }
+   paint3(ctx,items);hits=[];
+   const loc=q=>[X(q.area),g.features===2?Y(R.X[q.id][1]):0];
+   // Validation observations in the real model's feature space. Price dots show actual labels.
+   for(const q of ch.P.filter(q=>q.split==="val"||ch.revealed&&q.split==="test")){
+    const xy=loc(q),s=c.p(...xy,Z(q.y));dot(ctx,s,2.1,C.ink,.26);hits.push({id:q.id,x:s[0],y:s[1]});
+   }
+   const xy=loc(p),estimate=pred(p,n),actual=c.p(...xy,Z(p.y)),predicted=c.p(...xy,Z(estimate)),bottom=c.p(...xy,0);
+   seg(ctx,bottom,predicted,C.accent,.75,1.2);seg(ctx,predicted,actual,C.neg,1,2.8);dot(ctx,predicted,5.5,C.accent);ring(ctx,predicted,8,C.accent);dot(ctx,actual,4.5,C.ink);ring(ctx,actual,7,C.ink);
+   hits.push({id:p.id,x:actual[0],y:actual[1]},{id:p.id,x:predicted[0],y:predicted[1]});
+   axis(ctx,c,[-1,-1,0],[1,-1,0],"Area (m²)");axis(ctx,c,[-1,-1,0],[-1,1,0],g.features===2?"Encoded £k":"No feature");
+   const origin=c.p(-1,-1,0),top=c.p(-1,-1,.88);seg(ctx,origin,top,C.ink,.65);text(ctx,"Price £k",top[0],top[1]-10,{align:"center",font:FONT(500,10)});
+   text(ctx,Math.round(g.ax[0]),origin[0]-3,origin[1]+12,{align:"right",font:FONT(400,9)});const end=c.p(1,-1,0);text(ctx,Math.round(g.ax[1]),end[0],end[1]+12,{align:"center",font:FONT(400,9)});
+   if(g.features===2){const q=c.p(-1,1,0);text(ctx,Math.round(g.ay[1]),q[0],q[1]+13,{align:"center",font:FONT(400,9)});text(ctx,Math.round(g.ay[0]),origin[0]+4,origin[1]-5,{font:FONT(400,9)});}
+   // Keep the selected case readout stable on mobile, independent of camera angle.
+   text(ctx,"Round "+n+" / "+max()+" · "+(ch.enc==="none"?"area only":ch.enc+" encoding"),10,15,{font:FONT(500,10),col:C.muted});
+   dot(ctx,[12,h-39],4,C.ink);text(ctx,"Actual "+price(p.y,0),22,h-35,{col:C.ink,font:FONT(500,10)});
+   dot(ctx,[12,h-22],4,C.accent);text(ctx,"Estimate "+price(estimate,0),22,h-18,{col:C.accent,font:FONT(500,10)});
+   text(ctx,g.features===2?"Terraces = exact tree partitions":"Extrusion only: model ignores neighbourhood",w-7,15,{align:"right",font:FONT(400,9),col:C.muted});return false;
+  },{span:true,cam:c,hit:(x,y)=>closest(hits,x,y)});
+  let historyHits=[];
+  const history=pane("What could this row know?","Actual random training order",(ctx,w,h,V)=>{
+   const p=ch.P[V.sel],e=evidence(p),n=e.rows.length,train=p.split==="train",limit=9,lo=Math.max(0,Math.min(e.pos-4,n-limit)),shown=e.rows.slice(lo,lo+limit),slotCount=shown.length+(!train?1:0),L=25,R=w-14,top=51,B=h-71,scale=Math.max(1,e.prior,e.naive,...e.rows.map(q=>q.y)),Y=v=>B-(B-top)*v/scale,X=i=>L+(R-L)*(i+.5)/Math.max(1,slotCount);
+   historyHits=[];text(ctx,ch.names[p.nb],10,15,{font:FONT(500,13),col:C.ink});text(ctx,e.known.length+" earlier same-category sale"+(e.known.length===1?"":"s")+(train?" · selected training row":" · all training rows"),10,32,{font:FONT(400,10)});
+   if(!n){text(ctx,"No matching training sales",w/2,(top+B)/2,{align:"center",font:FONT(500,12),col:C.muted});}
+   else{
+    seg(ctx,[L,B],[R,B],C.line);seg(ctx,[L,Y(e.prior)],[R,Y(e.prior)],C.muted,.75,1);text(ctx,"Prior",L,Y(e.prior)-4,{font:FONT(400,9),col:C.muted});
+    const bw=Math.min(24,(R-L)/Math.max(1,slotCount)*.57);
+    shown.forEach((q,i)=>{let k=lo+i,x=X(i),y=Y(q.y),eligible=k<e.pos,isCurrent=train&&q.id===p.id,col=isCurrent?C.neg:eligible?C.accent:C.line;box(ctx,x-bw/2,y,bw,B-y,col,eligible||isCurrent?.9:.8);if(isCurrent){seg(ctx,[x,top-4],[x,B+4],C.neg,.7,1);text(ctx,"Self",x,top-8,{align:"center",font:FONT(500,9),col:C.neg})}else if(k===e.pos-1)text(ctx,"Seen",x,top-8,{align:"center",font:FONT(400,9),col:C.accent});text(ctx,k+1,x,B+12,{align:"center",font:FONT(400,9)});historyHits.push({id:q.id,x,y:(y+B)/2});});
+    if(!train){const x=X(shown.length);seg(ctx,[x,top-4],[x,B+4],C.ink,.7);text(ctx,"Query",x,top-8,{align:"center",font:FONT(500,9),col:C.ink});text(ctx,"?",x,B-12,{align:"center",font:FONT(500,16),col:C.muted})}
+   }
+   text(ctx,"Earlier: usable  ·  Self/future: excluded",10,h-39,{font:FONT(400,10),col:C.muted});text(ctx,train?"Naive includes self and later rows.":"Held-out rows use the full training history.",10,h-23,{font:FONT(500,10),col:train?C.neg:C.accent});
+   if(n>shown.length)text(ctx,"Showing "+(lo+1)+"–"+(lo+shown.length)+" of "+n+" training rows",10,h-7,{font:FONT(400,9)});return false;
+  },{hit:(x,y)=>closest(historyHits,x,y),h:[244,244]});
+  const comparison=pane("Encoding, then prediction","The same sale in three models",(ctx,w,h,V)=>{
+   const p=ch.P[V.sel],e=evidence(p),r=Math.min(V.step,max()),modes=["ordered","naive","none"],values=modes.map(mode=>pred(p,r,ch.res[mode])),maxv=Math.max(1,e.prior,e.ordered,e.naive,...values.map(Math.abs),p.y);
+   text(ctx,"Category statistic (£k)",10,14,{font:FONT(500,11),col:C.ink});ctx.save();ctx.translate(0,16);bars(ctx,w,91,[["Ordered",e.ordered,C.accent,price(e.ordered,0)],["Naive",e.naive,C.neg,price(e.naive,0)]],maxv);ctx.restore();
+   seg(ctx,[10,100],[w-10,100],C.line);text(ctx,"Prediction after "+r+" rounds",10,115,{font:FONT(500,11),col:C.ink});ctx.save();ctx.translate(0,117);bars(ctx,w,109,modes.map((mode,i)=>[mode==="none"?"Area only":mode==="ordered"?"Ordered":"Naive",Math.max(0,values[i]),mode===ch.enc?C.accent:C.muted,price(values[i],0)]),maxv);ctx.restore();
+   text(ctx,"Actual "+price(p.y,0)+" · same floor area: "+p.area+" m²",10,h-10,{font:FONT(500,10),col:C.ink});return false;
+  },{h:[244,244]});
+  const lk=mount(ch,{init:{sel:initial(),step:0},kicker:"categorical encoding and symmetric trees",title:"From a neighbourhood name to a price surface.",lead:"Each point uses floor area and the neighbourhood’s encoded price, the two actual model inputs. Flat terraces are the sum of learned symmetric-tree predictions. Select a sale to see which training rows were available to its encoding, then compare ordered, naive and area-only models at the same boosting round.",label:"Boosting round",max,fmt:v=>v+" / "+max(),play:"Build the surface",cases,views:[surface,history,comparison],caption:s=>{const p=ch.P[s.sel],e=evidence(p),estimate=pred(p,s.step);return "<b>"+esc(ch.names[p.nb])+"</b> · "+esc(SPLIT_NAME[p.split])+" · "+p.area+" m² · Ordered statistic = ("+price(e.sum,0)+" + "+price(e.prior,0)+") / "+(e.known.length+1)+" = <b>"+price(e.ordered,1)+"</b>. Naive = "+price(e.naive,1)+". "+(p.split==="train"?"The naive numerator includes this row and later matching rows; ordered excludes them. The global training-mean prior is shared in this teaching implementation. ":"Both encodings use the same complete training history. ")+"Active "+ch.enc+" model: "+price(estimate,1)+"; actual "+price(p.y,0)+". This is simplified CatBoost-style boosting, not full ordered boosting."},fit:"pick",sync:(st,refresh,hook)=>hook("onClick",()=>{if(ch.sel&&vis(ch,ch.sel))refresh({sel:ch.sel.id})}),select:id=>{let p=ch.P[id];ch.sel=p;ch.setSel('<div class="sel-h">'+esc(ch.names[p.nb])+'</div>'+ch.splitBadge(p.split)+'<div class="kv"><span>Floor area</span><strong>'+p.area+' m²</strong></div><div class="kv"><span>Actual price</span><strong>£'+p.y+'k</strong></div><div class="kv"><span>Model (final round)</span><strong>£'+ch.cur.m.F[id].toFixed(0)+'k</strong></div>');ch.dirty=true}});
+  // Direct case presets expose the three most important regimes without cycling through hundreds of rows.
+  const controls=document.createElement("div");controls.className="lk-cat-cases";controls.setAttribute("aria-label","Illustrative sale cases");
+  for(const [label,pick] of [["Several earlier sales",initial],["Only one training sale",()=>ch.exRare?.id],["Unseen neighbourhood",()=>ch.vaIdx.find(i=>!ch.P[i].nTrain)]]){const button=document.createElement("button");button.type="button";button.textContent=label;button.onclick=()=>{const id=pick();if(id!==undefined){lk.stopPlay(true);lk.st.set({sel:id},"panel");}};controls.append(button)}
+  lk.el.querySelector(".lk-grid").before(controls);
  }
  function svm(ch){
   const c=cam(),ids=()=>val(ch),max=()=>Math.max(1,ch.m.snaps.length),stAt=i=>i>=ch.m.snaps.length?{al:ch.m.al,b:ch.m.b,steps:ch.m.steps}:ch.m.snaps[Math.max(0,i)],score=(p,i)=>{let s=stAt(i);return svmDecision(ch.m,ch.sc.t([p.x,p.y]),s.al,s.b)};
