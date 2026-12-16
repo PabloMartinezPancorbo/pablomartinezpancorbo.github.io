@@ -157,6 +157,9 @@ input[type="range"]::-moz-range-thumb { width: 11px; height: 11px; border-radius
 .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 .c3d { display: block; width: 100%; height: 430px; margin-top: 4px; cursor: grab; }
 .c3d:active { cursor: grabbing; }
+.workbench.e2e-wb { grid-template-columns: minmax(0,1fr) 300px; }
+.e2e-c { height: 580px; }
+@media (max-width: 860px) { .workbench.e2e-wb { grid-template-columns: minmax(0,1fr); } .e2e-c { height: 460px; } }
 .drag-hint { text-align: center; font-size: 11px; color: var(--faint); }
 .who { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin: 16px 0 2px; }
 .sub { font-size: 11.5px; color: var(--muted); }
@@ -336,11 +339,12 @@ input[type="range"]::-moz-range-thumb { width: 11px; height: 11px; border-radius
     <a href="#position" data-ch="position"><span>03</span>Position</a>
     <a href="#attention" data-ch="attention"><span>04</span>Attention</a>
     <a href="#block" data-ch="block"><span>05</span>Inside a layer</a>
-    <a href="#predict" data-ch="predict"><span>06</span>Prediction</a>
-    <a href="#training" data-ch="training"><span>07</span>Training</a>
-    <a href="#family" data-ch="family"><span>08</span>The family</a>
-    <a href="#scale" data-ch="scale"><span>09</span>At scale</a>
-    <a href="#homework" data-ch="homework"><span>10</span>What's real</a>
+    <a href="#e2e" data-ch="e2e"><span>06</span>End to end</a>
+    <a href="#predict" data-ch="predict"><span>07</span>Prediction</a>
+    <a href="#training" data-ch="training"><span>08</span>Training</a>
+    <a href="#family" data-ch="family"><span>09</span>The family</a>
+    <a href="#scale" data-ch="scale"><span>10</span>At scale</a>
+    <a href="#homework" data-ch="homework"><span>11</span>What's real</a>
   </nav>
 
   <div class="prompt">
@@ -591,9 +595,38 @@ input[type="range"]::-moz-range-thumb { width: 11px; height: 11px; border-radius
   </section>
 
   <!-- 06 -->
+  <section class="chapter" id="e2e">
+    <div class="ch-head">
+      <div><span class="cap-label">06 · End to end</span><h2>The whole model, <span>one pass at a time.</span></h2></div>
+      <p>Every part from the previous chapters, stacked as it really runs: words become vectors, two layers of attention and MLP each add to the stream, and the last word's vector becomes a probability for every word. Everything that lights up is a real number from this run.</p>
+    </div>
+    <div class="bench">
+      <div class="workbench e2e-wb">
+        <div class="p-mid">
+          <div class="ph"><span class="cap-label">The architecture, live</span><span class="cap-label" id="e2eTag"></span></div>
+          <canvas class="c3d e2e-c" id="e2e3d" aria-label="3D view of the whole transformer: token tiles, the residual stream rising through two attention and MLP layers, and the output probabilities, lighting up step by step"></canvas>
+          <div class="drag-hint">Drag to turn · pinch or scroll to zoom</div>
+        </div>
+        <div class="p-out">
+          <div class="ph"><span class="cap-label">What is happening</span><span class="dot"></span></div>
+          <h3 class="tour-title" id="e2eTitle"></h3>
+          <p id="e2eText"></p>
+          <div class="ph" style="margin-top:12px"><span class="cap-label">If it stopped here, it would guess</span></div>
+          <div class="bars" id="e2eLens"></div>
+          <div class="legend-inline"><span><i style="background:var(--accent)"></i>residual stream</span><span><i style="background:var(--c1)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><i style="background:var(--c2)"></i>4 heads</span><span><i style="background:var(--gold)"></i>MLP units</span></div>
+        </div>
+      </div>
+      <div class="transport">
+        <div class="grp"><button id="e2ePrev" aria-label="Previous step">◀</button><button class="primary" id="e2ePlay" aria-pressed="true">Pause</button><button id="e2eNext" aria-label="Next step">▶</button></div>
+        <div class="tour-steps" id="e2eSteps" aria-label="Steps"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 -->
   <section class="chapter" id="predict">
     <div class="ch-head">
-      <div><span class="cap-label">06 · Prediction</span><h2>A probability for <span>every word it knows.</span></h2></div>
+      <div><span class="cap-label">07 · Prediction</span><h2>A probability for <span>every word it knows.</span></h2></div>
       <p>The final vector is compared with every word's embedding, giving one score per word. Softmax turns the scores into probabilities. Then a decoding rule picks a word, which is appended and fed back in. That loop is all "generation" is.</p>
     </div>
     <div class="bench">
@@ -631,7 +664,7 @@ input[type="range"]::-moz-range-thumb { width: 11px; height: 11px; border-radius
   <!-- 07 -->
   <section class="chapter" id="training">
     <div class="ch-head">
-      <div><span class="cap-label">07 · Training</span><h2>Guess the next word, <span>again and again.</span></h2></div>
+      <div><span class="cap-label">08 · Training</span><h2>Guess the next word, <span>again and again.</span></h2></div>
       <p>Training shows the model sentences and, at every position at once, asks it to predict the next word. The causal mask makes that possible. The error (cross-entropy) is pushed back through every weight. It saw 288,000 example sentences (its 738 training sentences, over and over) in 3,000 steps, about four minutes on two CPU cores.</p>
     </div>
     <div class="row2" style="margin-top:0">
@@ -659,7 +692,7 @@ input[type="range"]::-moz-range-thumb { width: 11px; height: 11px; border-radius
   <!-- 08 -->
   <section class="chapter" id="family">
     <div class="ch-head">
-      <div><span class="cap-label">08 · The family</span><h2>Same block, <span>different jobs.</span></h2></div>
+      <div><span class="cap-label">09 · The family</span><h2>Same block, <span>different jobs.</span></h2></div>
       <p>Since 2017 the transformer block has been rearranged for almost everything: chatbots, search, translation, vision and image generation. Before it, generative adversarial networks (GANs) led image generation, and diffusion models have since largely replaced them.</p>
     </div>
     <div class="seg famtabs" id="famTabs" role="tablist" aria-label="Architecture"></div>
@@ -669,8 +702,8 @@ input[type="range"]::-moz-range-thumb { width: 11px; height: 11px; border-radius
   <!-- 09 -->
   <section class="chapter" id="scale">
     <div class="ch-head">
-      <div><span class="cap-label">09 · At scale</span><h2>The same design, <span>a million times bigger.</span></h2></div>
-      <p>Llama 3.1 405B has 126 layers where this model has 2, and 16,384 numbers per token where this one has 64. It also has a few design changes, described in chapter 08. Almost everything else on this page carries over unchanged. Pick a model to see what that size means for memory, compute and training. Every number below is computed live from the model's published shape, then checked against the published total.</p>
+      <div><span class="cap-label">10 · At scale</span><h2>The same design, <span>a million times bigger.</span></h2></div>
+      <p>Llama 3.1 405B has 126 layers where this model has 2, and 16,384 numbers per token where this one has 64. It also has a few design changes, described in chapter 09. Almost everything else on this page carries over unchanged. Pick a model to see what that size means for memory, compute and training. Every number below is computed live from the model's published shape, then checked against the published total.</p>
     </div>
     <div class="bench">
       <div class="workbench" style="grid-template-columns:220px minmax(0,1fr) 340px">
@@ -739,14 +772,14 @@ input[type="range"]::-moz-range-thumb { width: 11px; height: 11px; border-radius
     <div class="row3" style="margin-top:0">
       <div class="card"><span class="cap-label">In-context learning</span><h3>Learning from the prompt</h3><p>Large models can pick up a pattern from examples in the prompt without any training. Researchers traced part of this to “induction heads”: pairs of heads that find an earlier occurrence of the current token and copy what came after it. This page's name-copying head (chapter 04) is a small cousin: it finds the earlier name and copies it.</p></div>
       <div class="card"><span class="cap-label">Emergence, debated</span><h3>Sudden abilities, or sudden metrics?</h3><p>Some benchmarks jump from chance to good performance once models pass a certain size, which was described as “emergent abilities”. Later work showed that many of these jumps smooth out when scored with a continuous metric instead of all-or-nothing accuracy. Both effects are real; how much is genuinely sudden is still argued.</p></div>
-      <div class="card"><span class="cap-label">What size doesn't fix</span><h3>The same mistakes, at scale</h3><p>The reversal curse this page reproduces (chapter 07) also appears in large models. They can also state false things fluently, because training rewards plausible next tokens, not checked facts. That is why chatbots are paired with retrieval, tools and evaluation, not just made bigger.</p></div>
+      <div class="card"><span class="cap-label">What size doesn't fix</span><h3>The same mistakes, at scale</h3><p>The reversal curse this page reproduces (chapter 08) also appears in large models. They can also state false things fluently, because training rewards plausible next tokens, not checked facts. That is why chatbots are paired with retrieval, tools and evaluation, not just made bigger.</p></div>
     </div>
   </section>
 
   <!-- 09 -->
   <section class="chapter" id="homework">
     <div class="ch-head">
-      <div><span class="cap-label">10 · What's real here</span><h2>What each model learned from, <span>and what it never saw.</span></h2></div>
+      <div><span class="cap-label">11 · What's real here</span><h2>What each model learned from, <span>and what it never saw.</span></h2></div>
       <p>A model tested on its training data is marking its own homework. Every training sentence is listed below, with the held-out ones marked. All the code that trained these models is in one notebook you can download.</p>
     </div>
     <div class="row2" style="margin-top:0">
@@ -2700,7 +2733,127 @@ function drawJourneySide() {
 }
 onSentence(() => { drawBlockSvg(); drawLens(); drawJourneySide(); jr.t = 0; jr.kick(); });
 
-// ---------- 06 prediction ----------
+// ---------- 06 end to end: the whole architecture in 3D, one pass at a time ----------
+// Every light is a value from this run of the model: token embeddings, attention weights per head, MLP hidden units,
+// the residual stream after each step, and the final probabilities.
+const E2E_ST = [
+  { name: "Tokens", lvl: 0, lens: 0 }, { name: "Embeddings", lvl: 1, lens: 0 },
+  { name: "Layer 1 · attention", lvl: 2, lens: 1, l: 0, att: true }, { name: "Layer 1 · MLP", lvl: 3, lens: 2, l: 0 },
+  { name: "Layer 2 · attention", lvl: 4, lens: 3, l: 1, att: true }, { name: "Layer 2 · MLP", lvl: 5, lens: 4, l: 1 },
+  { name: "Final norm · scores", lvl: 6, lens: 4 }, { name: "Softmax · next word", lvl: 7, lens: -1 },
+];
+const E2E = { s: 0, t0: performance.now(), playing: !reduceMotion, dur: 3.2 };
+const E2E_Y = [0, 0.75, 1.65, 2.5, 3.4, 4.25, 5.05, 5.85];
+function e2eGeo() {
+  const n = S.words.length, gap = Math.min(0.85, 6.2 / Math.max(1, n - 1)), X = i => (i - (n - 1) / 2) * gap;
+  return { n, gap, X, last: n - 1 };
+}
+// 16 MLP hidden units per layer, the ones the last word uses most, so every token shows the same units
+function e2eUnits(l) { const u = S.trace.mlp[l].at(-1); return [...u].map((v, i) => [Math.abs(v), i]).sort((a, b) => b[0] - a[0]).slice(0, 16).map(x => x[1]); }
+const e2e = new Scene3D($("e2e3d"), { yaw: -0.5, pitch: 0.22, dist: 12.5, spin: 0.05, sway: 0.35, target: [-0.2, 3.2, 0], minPitch: -0.3, maxPitch: 1.1, phoneBoost: false });
+e2e.animating = true;
+const e2eNarrow = () => $("e2e3d").clientWidth < 560;
+if (e2eNarrow()) e2e.dist = 9.2;
+const vw = i => ({ "<s>": "start", "<pad>": "(pad)" })[VOCAB[i]] ?? VOCAB[i];
+e2e.draw = (sc, dt) => {
+  if (!S.trace) return;
+  const tr = S.trace, G = e2eGeo(), now = performance.now();
+  let t = (now - E2E.t0) / 1000 / E2E.dur;
+  if (E2E.playing && t >= 1) { E2E.s = (E2E.s + 1) % E2E_ST.length; E2E.t0 = now; t = 0; e2eSide(); }
+  t = E2E.playing ? Math.min(1, Math.max(0, t)) : 1; const cur = E2E.s, st = E2E_ST[cur];
+  const lit = lvl => (lvl < cur ? 1 : lvl === cur ? Math.min(1, 0.25 + t * 1.6) : 0.12);
+  const accent = PAL.accent, ink = PAL.ink, line = PAL.line, gold = PAL.gold || PAL.c4;
+  // the residual stream: one rod per token, lit up to the current stage, with a pulse climbing it
+  for (let i = 0; i < G.n; i++) {
+    const x = G.X(i), top = E2E_Y[Math.min(cur, 5)] + (cur >= 6 ? 0.4 : 0), last = i === G.last;
+    sc.line([x, 0.2, 0], [x, 5.3, 0], hexA(line, 0.6), 1.2);
+    if (cur >= 1) sc.line([x, 0.2, 0], [x, top, 0], hexA(last ? accent : colorOf(S.words[i]), 0.85), last ? 3.2 : 2, { glow: last ? 10 : 0 });
+    if (cur >= 1 && cur <= 6 && E2E.playing) { const y0 = E2E_Y[Math.max(0, cur - 1)], y1 = E2E_Y[cur], yp = y0 + (y1 - y0) * t; sc.point([x, yp, 0], last ? 5.5 : 3.5, last ? accent : colorOf(S.words[i]), { glow: 16, fog: false }); }
+  }
+  // stage 0: token tiles; 1: embedding vectors (8 numbers shown per token)
+  S.words.forEach((w, i) => {
+    const x = G.X(i), a = lit(0);
+    sc.box([x, 0, 0], [G.gap * 0.78, 0.16, 0.5], colorOf(w), { alpha: 0.35 + 0.55 * a, stroke: hexA(colorOf(w), 0.9) });
+    sc.text([x, -0.28, 0.3], w === "<s>" ? "start" : w, i === G.last ? ink : PAL.muted, { size: e2eNarrow() ? 10 : 11.5, fixed: true, pri: i === G.last ? 4 : 3, force: i === G.last || !e2eNarrow(), weight: i === G.last ? 600 : 500 });
+    const e = tr.resid[0][i], m = Math.max(1e-6, ...Array.from(e.slice(0, 8), Math.abs)), b = lit(1);
+    for (let c = 0; c < 8; c++) { const v = e[c] / m; sc.box([x, E2E_Y[1], -0.35 + c * 0.1], [G.gap * 0.32, 0.06 + Math.abs(v) * 0.22 * b, 0.08], v >= 0 ? accent : PAL.neg, { alpha: 0.2 + 0.75 * b * Math.abs(v) }); }
+  });
+  // the layers: a translucent slab per sublayer
+  const slab = (y, a, label, col) => {
+    const w = G.gap * G.n / 2 + 0.45; sc.face([[-w, y, -0.62], [w, y, -0.62], [w, y, 0.62], [-w, y, 0.62]], col, { alpha: 0.05 + 0.13 * a, shadeless: true, stroke: hexA(col, 0.25 + 0.5 * a), sw: 1.2, bias: 0.4 });
+    sc.text([-w - 0.15, y, 0], label, hexA(a > 0.5 ? ink : PAL.muted, 1), { align: "right", size: 11, fixed: true, pri: 2 });
+  };
+  for (let l = 0; l < TX.L; l++) {
+    const ya = E2E_Y[2 + 2 * l], ym = E2E_Y[3 + 2 * l], aa = lit(2 + 2 * l), am = lit(3 + 2 * l);
+    slab(ya, aa, `L${l + 1} attention`, accent); slab(ym, am, `L${l + 1} MLP`, gold);
+    // attention: each head on its own lane (z), arcs from earlier words into the last word, width = real weight
+    const heads = tr.att[l];
+    for (let h = 0; h < TX.H; h++) {
+      const z = -0.42 + h * 0.28, col = PAL[HEADC[h]], A = heads[h][G.last];
+      for (let j = 0; j <= G.last; j++) {
+        const wgt = A[j]; if (wgt < 0.03) continue;
+        const pts = arcPts([G.X(j), ya + 0.02, z], [G.X(G.last), ya + 0.02, z], 0.35 + 0.25 * Math.abs(G.last - j) * G.gap);
+        sc.path(pts, hexA(col, (0.15 + 0.8 * wgt) * aa), 1 + 5 * wgt);
+        if ((2 + 2 * l === cur) && E2E.playing) { const k = Math.min(pts.length - 1, Math.floor(((t * 1.4 + j * 0.13) % 1) * pts.length)); sc.point(pts[k], 2 + 4 * wgt, col, { glow: 12, fog: false }); }
+      }
+      // the other words' strongest link, faint, to show every word attends at once
+      for (let i = 1; i < G.last; i++) { const r = heads[h][i]; let jb = 0; for (let j = 1; j <= i; j++) if (r[j] > r[jb]) jb = j; if (jb !== i) sc.path(arcPts([G.X(jb), ya + 0.02, z], [G.X(i), ya + 0.02, z], 0.18), hexA(col, 0.12 * aa), 1); }
+    }
+    // MLP: 16 hidden units per word in a 4 × 4 grid; brightness = real activation after GELU
+    const U = e2eUnits(l), hid = tr.mlp[l], mx = Math.max(1e-6, ...S.words.map((_, i) => Math.max(...U.map(u => Math.abs(hid[i][u])))));
+    S.words.forEach((_, i) => U.forEach((u, k) => {
+      const v = hid[i][u] / mx, on = Math.max(0, v) * am, x = G.X(i) + ((k % 4) - 1.5) * G.gap * 0.18, z = (Math.floor(k / 4) - 1.5) * 0.22;
+      sc.box([x, ym + 0.05 + on * 0.18, z], [G.gap * 0.14, 0.08 + on * 0.36, 0.16], v > 0 ? gold : PAL.faint, { alpha: v > 0 ? 0.3 + 0.7 * on : 0.35 });
+    }));
+  }
+  // final norm and the output scores: the last word's vector is compared with every word
+  const xl = G.X(G.last), yf = E2E_Y[6], af = lit(6), ap = lit(7);
+  sc.box([xl, yf, 0], [0.5, 0.1, 0.5], accent, { alpha: 0.3 + 0.6 * af, stroke: hexA(accent, 0.9) });
+  sc.text([xl + 0.45, yf, 0], e2eNarrow() ? "final norm" : "final norm · × every word's embedding", hexA(af > 0.5 ? ink : PAL.muted, 1), { align: "left", size: 10.5, fixed: true, pri: 2 });
+  const top = S.top.slice(0, 7), y0 = E2E_Y[7] - 0.25, grow = cur >= 7 ? (E2E.playing ? Math.min(1, t * 1.6) : 1) : 0;
+  top.forEach(([p, id], k) => {
+    const ang = (k - (top.length - 1) / 2) * 0.36, bx = xl - 0.9 + Math.sin(ang) * 1.6, bz = -0.55 + (1 - Math.cos(ang)) * 1.4, win = k === 0, hgt = 0.06 + 1.1 * p * grow;
+    if (cur >= 6) sc.line([xl, yf + 0.06, 0], [bx, y0, bz], hexA(accent, 0.15 + 0.35 * af * (win ? 1 : 0.5)), win ? 2 : 1, cur === 6 && E2E.playing ? { glow: 6 } : {});
+    sc.box([bx, y0 + hgt / 2, bz], [0.22, hgt, 0.22], win && cur >= 7 ? accent : colorOf(VOCAB[id]), { alpha: win && cur >= 7 ? 1 : 0.3 + 0.5 * ap });
+    if (cur >= 6) sc.text([bx, y0 + hgt + 0.2, bz], win && cur >= 7 ? `${vw(id)} ${pct(p)}` : vw(id), win ? (cur >= 7 ? accent : ink) : PAL.muted, { size: win ? 13 : 10.5, fixed: true, pri: win ? 9 : 1, force: win, weight: win ? 650 : 500 });
+    if (win && cur >= 7) sc.point([bx, y0 + hgt, bz], 7, accent, { glow: 26, fog: false, flat: true });
+  });
+  $("e2eTag").textContent = `${E2E_ST[cur].name}`;
+};
+function e2eLens(st) {
+  const idx = E2E_ST[st].lens, p = idx < 0 ? S.probs : TX.softmax(S.trace.lens[idx].at(-1));
+  return p.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).slice(0, 5);
+}
+function e2eSide() {
+  if (!S.trace) return;
+  const st = E2E.s, tr = S.trace, last = S.words.at(-1), lw = last === "<s>" ? "start" : last;
+  const steps = $("e2eSteps"); steps.querySelectorAll("button").forEach((b, i) => { b.setAttribute("aria-current", String(i === st)); b.classList.toggle("done", i < st); });
+  let title = E2E_ST[st].name, text = "";
+  if (st === 0) text = `The sentence is split into ${S.words.length - 1} words plus a start token. Each becomes an ID in a vocabulary of ${VOCAB.length}.`;
+  else if (st === 1) text = `Each ID picks a row of the embedding table (${TX.d} numbers) and adds a position vector. The bars show the first 8 of the ${TX.d} numbers for each word. This running vector is the residual stream: every later step adds to it.`;
+  else if (E2E_ST[st].att) { const l = E2E_ST[st].l, best = tr.att[l].map((A, h) => { const r = A.at(-1); let j = 0; r.forEach((v, k) => { if (v > r[j]) j = k; }); return [r[j], j, h]; }).sort((a, b) => b[0] - a[0])[0];
+    text = `${TX.H} heads run in parallel, one lane each. The arcs are the real weights for the last word, “${lw}”: head ${best[2] + 1} puts ${pct(best[0])} of its attention on “${S.words[best[1]] === "<s>" ? "start" : S.words[best[1]]}”. What it gathers is added to the stream.`; }
+  else if (st === 3 || st === 5) { const l = E2E_ST[st].l, u = tr.mlp[l].at(-1), on = u.filter(v => v > 0.1).length;
+    text = `Each word now goes through its own small network, ${TX.d} → ${4 * TX.d} → ${TX.d}. The cubes are 16 of the ${4 * TX.d} hidden units; for “${lw}”, ${on} of ${4 * TX.d} are switched on. Their output is added to the stream.`; }
+  else if (st === 6) { const lg = tr.logits.at(-1), o = [...lg].map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).slice(0, 3);
+    text = `Only the last word's vector is used to predict. After a final normalisation it is compared with every word's embedding, giving ${VOCAB.length} scores: ${o.map(([v, i]) => `${VOCAB[i]} ${fmt(v)}`).join(", ")}.`; }
+  else text = `Softmax turns the scores into probabilities that add up to 1. The tallest bar wins: “${VOCAB[S.top[0][1]]}” at ${pct(S.top[0][0])}. Appending it and running again is how the model writes.`;
+  $("e2eTitle").textContent = title; $("e2eText").textContent = text;
+  const L = e2eLens(st);
+  $("e2eLens").innerHTML = L.map(([p, i], k) => `<div class="bar" style="grid-template-columns:80px minmax(0,1fr) 46px"><span class="nm">${vw(i)}</span><span class="tr"><i style="width:${Math.max(1, p * 100)}%${k === 0 ? "" : ";opacity:.5"}"></i></span><span class="v">${pct(p)}</span></div>`).join("");
+}
+(() => {
+  $("e2eSteps").innerHTML = E2E_ST.map((s, i) => `<button type="button"><span>${i + 1}</span>${s.name}</button>`).join("");
+  $("e2eSteps").querySelectorAll("button").forEach((b, i) => b.onclick = () => { E2E.s = i; E2E.t0 = performance.now(); e2eSide(); e2e.kick(); });
+  const setPlay = p => { E2E.playing = p; $("e2ePlay").textContent = p ? "Pause" : "Play"; $("e2ePlay").setAttribute("aria-pressed", String(p)); E2E.t0 = performance.now(); e2e.kick(); };
+  $("e2ePlay").onclick = () => setPlay(!E2E.playing);
+  $("e2ePrev").onclick = () => { setPlay(false); E2E.s = (E2E.s + E2E_ST.length - 1) % E2E_ST.length; e2eSide(); };
+  $("e2eNext").onclick = () => { setPlay(false); E2E.s = (E2E.s + 1) % E2E_ST.length; e2eSide(); };
+  setPlay(E2E.playing);
+})();
+onSentence(() => { E2E.s = 0; E2E.t0 = performance.now(); e2eSide(); e2e.kick(); });
+
+// ---------- 07 prediction ----------
 const G = { words: null, log: [] };
 function decodeDist(logits) {
   const T = +$("temp").value, K = +$("topk").value, Pp = +$("topp").value;
@@ -2871,11 +3024,11 @@ $("famPanels").innerHTML = `<div class="bench fam" data-fam="llm">
     </ul>
   </div>
   <div class="row3 stages3" style="margin:0;padding:20px 22px 22px;border-bottom:1px solid var(--line)">
-    <div><span class="cap-label">Stage 1 · pre-training</span><h4>Predict the next token</h4><p>Exactly what chapter 07 does, on trillions of tokens of web pages, books and code. The result can continue any text but doesn't follow instructions reliably. Most of the compute is spent here.</p></div>
+    <div><span class="cap-label">Stage 1 · pre-training</span><h4>Predict the next token</h4><p>Exactly what chapter 08 does, on trillions of tokens of web pages, books and code. The result can continue any text but doesn't follow instructions reliably. Most of the compute is spent here.</p></div>
     <div><span class="cap-label">Stage 2 · supervised fine-tuning</span><h4>Learn from example conversations</h4><p>The same next-token training, on a much smaller set of example prompts and good answers. The model learns the shape of a helpful reply.</p></div>
     <div><span class="cap-label">Stage 3 · preference tuning</span><h4>Learn which answer is better</h4><p>People (or other models) compare pairs of answers, and methods such as RLHF or DPO nudge the model towards the preferred ones. This shapes tone, helpfulness and refusals.</p></div>
   </div>
-  <div class="maths" style="border-bottom:1px solid var(--line)"><div><span class="cap-label">A chat is still just text</span><h3>The model only ever predicts the next token</h3><p>A chat app joins the conversation into one long sequence, with special tokens marking who is speaking, and asks the model to continue it. The reply is generated with exactly the loop from chapter 06. Each model family uses its own special tokens; this example is generic.</p></div>
+  <div class="maths" style="border-bottom:1px solid var(--line)"><div><span class="cap-label">A chat is still just text</span><h3>The model only ever predicts the next token</h3><p>A chat app joins the conversation into one long sequence, with special tokens marking who is speaking, and asks the model to continue it. The reply is generated with exactly the loop from chapter 07. Each model family uses its own special tokens; this example is generic.</p></div>
     <div class="eq">&lt;system&gt; You are a helpful assistant. &lt;/system&gt;<br>&lt;user&gt; What is the capital of Spain? &lt;/user&gt;<br>&lt;assistant&gt; <b>The capital of Spain is Madrid.</b> &lt;/assistant&gt;<br><span class="l">← the model writes the bold part, one token at a time</span></div></div>
   <div class="workbench" style="grid-template-columns:minmax(0,1fr) 300px">
     <div class="p-mid"><div class="ph"><span class="cap-label">Mixture of experts · illustration</span><span class="cap-label">each token uses 2 of 8 expert MLPs</span></div>
