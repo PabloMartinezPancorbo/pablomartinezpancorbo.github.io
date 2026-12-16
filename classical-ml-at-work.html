@@ -3445,8 +3445,10 @@ function lkDrawBodyMesh(ctx, cam, M, hc, scanZ) {
 // ---------- A holographic body pane for the linear-regression lab: the selected patient's BMI, as a body ----------
 const BMI_BANDS = [[0, 18.5, "Underweight"], [18.5, 25, "Healthy range"], [25, 30, "Overweight"], [30, 99, "Obesity"]];
 const bmiBand = b => BMI_BANDS.find(r => b >= r[0] && b < r[1])[2];
-// one colour per BMI, from the same cool-to-warm ramp as the 3D surfaces: the hologram, its scale and the chart's points all share it
-const bmiCol = b => rampAt((b - 16) / (42 - 16));
+// one colour per BMI, shared by the hologram, its scale and the chart's points. A teal-to-magenta palette of its own,
+// deliberately different from the loss landscape's blue-to-red error ramp, so no one reads a link between the two.
+const BMI_RAMP = ["#1fbfae", "#3b9ee0", "#6f78ea", "#a85ee0", "#d84fc0", "#f0509a"].map(hexToRgb);
+const bmiCol = b => { const t = clamp01((b - 16) / (42 - 16)) * (BMI_RAMP.length - 1), i = Math.min(BMI_RAMP.length - 2, Math.floor(t)); return mix(BMI_RAMP[i], BMI_RAMP[i + 1], t - i); };
 function lkHoloPane(ch) {
   const cam = new Orbit3D({ yaw: 0.35, pitch: 0.14, zc: 0.5, D: 6, bounds: [[-0.26, 0.26], [-0.26, 0.26], [-0.04, 1.18]], pad: [44, 96, 64, 44] });
   cam.tick = function (dt) { // a hologram turns slowly on its plinth until the user grabs it
