@@ -3445,6 +3445,8 @@ function lkDrawBodyMesh(ctx, cam, M, hc, scanZ) {
 // ---------- A holographic body pane for the linear-regression lab: the selected patient's BMI, as a body ----------
 const BMI_BANDS = [[0, 18.5, "Underweight"], [18.5, 25, "Healthy range"], [25, 30, "Overweight"], [30, 99, "Obesity"]];
 const bmiBand = b => BMI_BANDS.find(r => b >= r[0] && b < r[1])[2];
+// one colour per BMI, from the same cool-to-warm ramp as the 3D surfaces: the hologram, its scale and the chart's points all share it
+const bmiCol = b => rampAt((b - 16) / (42 - 16));
 function lkHoloPane(ch) {
   const cam = new Orbit3D({ yaw: 0.35, pitch: 0.14, zc: 0.5, D: 6, bounds: [[-0.26, 0.26], [-0.26, 0.26], [-0.04, 1.18]], pad: [44, 96, 64, 44] });
   cam.tick = function (dt) { // a hologram turns slowly on its plinth until the user grabs it
@@ -3452,16 +3454,20 @@ function lkHoloPane(ch) {
     if (this.user || REDUCED) return false; this.idleT += dt; if (this.idleT > 40) return false; this.yaw += dt * 0.45; return true;
   };
   // the hologram takes the colour of the selected patient's dot in the chart beside it
-  const holoCol = () => (DARK ? mix(C.c1, [255, 255, 255], 0.25) : mix(C.c1, [0, 0, 0], 0.1));
-  let scan = 0, chips = [], shown = null, H = 1.7;
+  const holoCol = b => (DARK ? mix(bmiCol(b), [255, 255, 255], 0.2) : mix(bmiCol(b), [0, 0, 0], 0.12));
+  let scan = 0, chips = [], shown = null, H = 1.7, hooked = false;
+  // the body shown: the selected patient's BMI, or a what-if weight and height the reader sets with the chips
+  const person = V => { const sp = ch.P[V.sel], h = V.height || 1.7, kg = V.wkg != null ? V.wkg : (sp ? sp.x : 24) * h * h; return { sp, h, kg, bmi: kg / (h * h), whatIf: V.wkg != null }; };
+  lkHoloPane.person = person;
   return {
     kicker: "The patient as a body", tag: "BMI = weight ÷ height²", wide: true, cam, h: [540, 430],
     aria: "A holographic human body whose girth follows the selected patient's BMI, on a rotating plinth, beside a BMI scale with the adult categories",
     draw(ctx, w, h, V, api) {
-      const sp = ch.P[V.sel], target = sp ? sp.x : 24; if (shown === null || REDUCED) shown = target; shown += (target - shown) * (1 - Math.exp(-api.dt * 7));
+      if (!hooked && ch.LS) { hooked = true; ch.LS.on((s2, chg) => { if ("sel" in chg && !("wkg" in chg) && s2.wkg != null) ch.LS.set({ wkg: null }); }); }
+      const who = person(V), sp = who.sp, target = who.bmi; if (shown === null || REDUCED) shown = target; shown += (target - shown) * (1 - Math.exp(-api.dt * 7));
       const moving = Math.abs(target - shown) > 0.02; if (!moving) shown = target;
-      const ht = V.height || 1.7; H += (ht - H) * (REDUCED ? 1 : 1 - Math.exp(-api.dt * 7)); if (Math.abs(ht - H) < 0.002) H = ht;
-      cam.frame(w, h); const bmi = shown, hc = holoCol(), hs = H / 1.7; scan = (scan + api.dt * 0.28) % 1.25;
+      const ht = who.h; H += (ht - H) * (REDUCED ? 1 : 1 - Math.exp(-api.dt * 7)); if (Math.abs(ht - H) < 0.002) H = ht;
+      cam.frame(w, h); const bmi = shown, hc = holoCol(bmi), hs = H / 1.7; scan = (scan + api.dt * 0.28) % 1.25;
       ctx.save(); if (DARK) ctx.globalCompositeOperation = "lighter";
       for (const [r, a] of [[0.34, 0.5], [0.27, 0.25], [0.2, 0.15]]) { ctx.strokeStyle = rgba(hc, a); ctx.lineWidth = 1.2; ctx.beginPath(); for (let j = 0; j <= 48; j++) { const t = j / 48 * Math.PI * 2, s = cam.p(Math.cos(t) * r, Math.sin(t) * r, -0.02); j ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); } ctx.stroke(); }
       { const c = cam.p(0, 0, -0.02), gr = ctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], cam.S * 0.38); gr.addColorStop(0, rgba(hc, 0.28)); gr.addColorStop(1, rgba(hc, 0)); ctx.fillStyle = gr; ctx.beginPath(); ctx.ellipse(c[0], c[1], cam.S * 0.38, cam.S * 0.38 * Math.sin(cam.pitch) + 4, 0, 0, 7); ctx.fill(); }
@@ -3470,22 +3476,26 @@ function lkHoloPane(ch) {
       ctx.restore();
       // height ruler and height chips (the data records no height, so the reader picks one)
       { const a = cam.p(-0.3, 0, 0), b = cam.p(-0.3, 0, hs); ctx.strokeStyle = rgba(hc, 0.7); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.moveTo(a[0] - 4, a[1]); ctx.lineTo(a[0] + 4, a[1]); ctx.moveTo(b[0] - 4, b[1]); ctx.lineTo(b[0] + 4, b[1]); ctx.stroke(); lkText(ctx, `${H.toFixed(2)} m`, b[0], b[1] - 8, { font: FONT(500, 10.5, true), col: C.ink, align: "center" }); }
-      chips = []; { const y = h - 14; let x = 10; lkText(ctx, "HEIGHT", x, y + 4, { font: FONT(500, 9.5), col: C.muted }); x += 52;
-        for (const [lab, d] of [["−", -0.05], [`${ht.toFixed(2)} m`, 0], ["+", 0.05]]) { ctx.font = FONT(500, 11); const tw = ctx.measureText(lab).width + 18; roundRect(ctx, x, y - 10, tw, 22, 11); ctx.fillStyle = rgba(d ? mix(C.panel, hc, 0.18) : C.panel); ctx.fill(); ctx.strokeStyle = rgba(hc, 0.6); ctx.lineWidth = 1; ctx.stroke(); lkText(ctx, lab, x + tw / 2, y + 1, { font: FONT(500, 11), col: C.ink, align: "center", base: "middle" }); if (d) chips.push({ x, y: y - 10, w: tw, h: 22, d }); x += tw + 6; } }
+      chips = []; { const y = h - 14; let x = 10;
+        for (const [lab, key, d, val] of [["WEIGHT", "wkg", 5, `${Math.round(who.kg)} kg`], ["HEIGHT", "height", 0.05, `${ht.toFixed(2)} m`]]) {
+          lkText(ctx, lab, x, y + 4, { font: FONT(500, 9.5), col: C.muted }); x += lab.length * 7 + 8;
+          for (const [t, dd] of [["−", -d], [val, 0], ["+", d]]) { ctx.font = FONT(500, 11); const tw = ctx.measureText(t).width + 18; roundRect(ctx, x, y - 10, tw, 22, 11); ctx.fillStyle = rgba(dd ? mix(C.panel, hc, 0.18) : C.panel); ctx.fill(); ctx.strokeStyle = rgba(hc, 0.6); ctx.lineWidth = 1; ctx.stroke(); lkText(ctx, t, x + tw / 2, y + 1, { font: FONT(500, 11), col: C.ink, align: "center", base: "middle" }); if (dd) chips.push({ x, y: y - 10, w: tw, h: 22, key, d: dd }); x += tw + 6; }
+          x += 10; } }
       // BMI scale
       const gx = w - (w < 520 ? 58 : 84), gy0 = 34, gy1 = h - 44, B0 = 15, B1 = 45, Yb = b => gy1 - (Math.min(B1, Math.max(B0, b)) - B0) / (B1 - B0) * (gy1 - gy0);
-      BMI_BANDS.forEach(([a, b, nm], i) => { const y0 = Yb(Math.min(b, B1)), y1 = Yb(Math.max(a, B0)); ctx.fillStyle = rgba(mix(C.panel, hc, 0.1 + i * 0.1)); ctx.fillRect(gx, y0, 10, y1 - y0); lkText(ctx, w < 520 ? nm.split(" ")[0].replace("Underweight", "Under").replace("Overweight", "Over") : nm, gx + 16, (y0 + y1) / 2, { font: FONT(400, 9.5), base: "middle", col: bmiBand(bmi) === nm ? C.ink : C.faint }); });
+      BMI_BANDS.forEach(([a, b, nm], i) => { const y0 = Yb(Math.min(b, B1)), y1 = Yb(Math.max(a, B0)); { const g2 = ctx.createLinearGradient(0, y1, 0, y0); g2.addColorStop(0, rgba(bmiCol(Math.max(a, B0)), 0.85)); g2.addColorStop(1, rgba(bmiCol(Math.min(b, B1)), 0.85)); ctx.fillStyle = g2; ctx.fillRect(gx, y0, 10, y1 - y0); } lkText(ctx, w < 520 ? nm.split(" ")[0].replace("Underweight", "Under").replace("Overweight", "Over") : nm, gx + 16, (y0 + y1) / 2, { font: FONT(400, 9.5), base: "middle", col: bmiBand(bmi) === nm ? C.ink : C.faint }); });
       for (const b of [18.5, 25, 30, 40]) lkText(ctx, b, gx - 4, Yb(b), { font: FONT(400, 9, true), align: "right", base: "middle" });
       const my = Yb(bmi); ctx.fillStyle = rgba(C.ink); ctx.beginPath(); ctx.moveTo(gx - 1, my); ctx.lineTo(gx - 9, my - 5); ctx.lineTo(gx - 9, my + 5); ctx.fill();
       lkText(ctx, "BMI (WHO adult)", gx - 6, gy0 - 14, { font: FONT(500, 9.5), col: C.muted });
       // read-out
-      lkText(ctx, bmi.toFixed(1), 10, 34, { font: FONT(500, 30, true), col: C.ink }); lkText(ctx, `BMI · ${bmiBand(bmi).toLowerCase()}`, 12, 52, { font: FONT(400, 11) });
-      if (sp) lkText(ctx, `Patient ${sp.id + 1} · progression ${sp.y}`, 12, 70, { font: FONT(500, 10.5), col: C.muted });
-      lkText(ctx, `≈ ${Math.round(bmi * ht * ht)} kg at ${ht.toFixed(2)} m`, 12, 88, { font: FONT(400, 10.5, true), col: C.muted });
+      lkText(ctx, bmi.toFixed(1), 10, 34, { font: FONT(500, 30, true), col: hc }); lkText(ctx, `BMI · ${bmiBand(bmi).toLowerCase()}`, 12, 52, { font: FONT(400, 11) });
+      if (sp) lkText(ctx, who.whatIf ? `What if: ${Math.round(who.kg)} kg at ${ht.toFixed(2)} m` : `Patient ${sp.id + 1} · progression ${sp.y}`, 12, 70, { font: FONT(500, 10.5), col: who.whatIf ? C.ink : C.muted });
+      { const L = ch.final; if (L && isFinite(L.W)) lkText(ctx, `Line predicts ${Math.round(L.W * who.bmi + L.B)} progression`, 12, 88, { font: FONT(400, 10.5, true), col: C.muted }); }
+      lkText(ctx, who.whatIf ? "Tap a patient to go back to real data" : `≈ ${Math.round(who.kg)} kg at ${ht.toFixed(2)} m`, 12, 106, { font: FONT(400, 10.5), col: C.faint });
       lkText(ctx, w < 520 ? "Illustrative. The data has no height: set one." : "Illustrative figure: girth scales with BMI. The data records no height, so you choose one. Not a body-fat measurement.", 10, h - 34, { font: FONT(400, 9.5), col: C.faint });
       return moving || Math.abs(ht - H) > 0.002 || (!REDUCED && !cam.user && cam.idleT <= 40);
     },
-    hit(px, py) { for (const c of chips) if (px >= c.x && px <= c.x + c.w && py >= c.y && py <= c.y + c.h) return { height: Math.round(Math.min(2.0, Math.max(1.45, ((ch.LS && ch.LS.s.height) || 1.7) + c.d)) * 100) / 100 }; return null; },
+    hit(px, py) { for (const c of chips) if (px >= c.x && px <= c.x + c.w && py >= c.y && py <= c.y + c.h) { const s2 = ch.LS ? ch.LS.s : {}, who = person(s2); if (c.key === "height") return { height: Math.round(Math.min(2.05, Math.max(1.45, who.h + c.d)) * 100) / 100, wkg: Math.round(who.kg) }; return { wkg: Math.min(180, Math.max(35, Math.round(who.kg) + c.d)) }; } return null; },
   };
 }
 
@@ -3529,9 +3539,9 @@ const MLX = (() => {
    const p=coords(snap(V.step)),o=c.p(0,0,z(0,0));ring(ctx,o,5,C.accent);if(Math.abs(p[0])<=1&&Math.abs(p[1])<=1){let q=c.p(...p,z(...p)+.02);dot(ctx,q,5,C.c2);ring(ctx,q,8,C.ink)}else text(ctx,"Current step outside plotted range",w/2,15,{align:"center",col:C.neg,font:FONT(500,11)});
    axis(ctx,c,[-1,-1,0],[1,-1,0],"Slope (std.)");axis(ctx,c,[-1,-1,0],[-1,1,0],"Intercept");return false;
   },{span:true,cam:c});
-  const fitted=pane("Patient and prediction","Actual − predicted",(ctx,w,h,V)=>{const s=snap(V.step),p=ch.P[V.sel],x=v=>35+(w-48)*(v-17)/26,y=v=>h-27-(h-48)*v/360;hits=[];for(let i=0;i<=4;i++)seg(ctx,[35,y(i*90)],[w-13,y(i*90)],C.line,.7);for(const q of ch.P.filter(p=>vis(ch,p))){let xy=[x(q.x),y(q.y)];dot(ctx,xy,q.id===V.sel?4.6:2.1,q.id===V.sel?C.c1:q.split==="val"?C.c1:C.muted,q.id===V.sel?1:.6);hits.push({id:q.id,x:xy[0],y:xy[1]})}let pred=s.W*p.x+s.B;if(Number.isFinite(pred)&&Math.abs(pred)<1500){ctx.save();ctx.beginPath();ctx.rect(35,15,w-48,h-42);ctx.clip();seg(ctx,[x(17),y(s.W*17+s.B)],[x(43),y(s.W*43+s.B)],C.accent,1,2.5);seg(ctx,[x(p.x),y(p.y)],[x(p.x),y(pred)],C.c2,1,2);ctx.restore()}ring(ctx,[x(p.x),y(p.y)],6);heading(ctx,"Progression",35,11);text(ctx,"BMI",w-13,h-7,{align:"right"});return false},{hit:(x,y)=>closest(hits,x,y)});
+  const fitted=pane("Patient and prediction","Actual − predicted",(ctx,w,h,V)=>{const s=snap(V.step),p=ch.P[V.sel],x=v=>35+(w-48)*(v-17)/26,y=v=>h-27-(h-48)*v/360;hits=[];for(let i=0;i<=4;i++)seg(ctx,[35,y(i*90)],[w-13,y(i*90)],C.line,.7);for(const q of ch.P.filter(p=>vis(ch,p))){let xy=[x(q.x),y(q.y)];dot(ctx,xy,q.id===V.sel?5:2.1,q.id===V.sel?bmiCol(q.x):q.split==="val"?C.c1:C.muted,q.id===V.sel?1:.6);hits.push({id:q.id,x:xy[0],y:xy[1]})}let pred=s.W*p.x+s.B;if(Number.isFinite(pred)&&Math.abs(pred)<1500){ctx.save();ctx.beginPath();ctx.rect(35,15,w-48,h-42);ctx.clip();seg(ctx,[x(17),y(s.W*17+s.B)],[x(43),y(s.W*43+s.B)],C.accent,1,2.5);seg(ctx,[x(p.x),y(p.y)],[x(p.x),y(pred)],C.c2,1,2);ctx.restore()}ring(ctx,[x(p.x),y(p.y)],6);heading(ctx,"Progression",35,11);text(ctx,"BMI",w-13,h-7,{align:"right"});return false},{hit:(x,y)=>closest(hits,x,y)});
   const detail=pane("The selected patient","One real observation",(ctx,w,h,V)=>{const p=ch.P[V.sel],s=snap(V.step),yh=s.W*p.x+s.B;text(ctx,"Patient "+(p.id+1)+" · "+SPLIT_NAME[p.split],14,23,{font:FONT(500,14),col:C.ink});text(ctx,"BMI "+p.x.toFixed(1),14,44);if(!Number.isFinite(yh)||Math.abs(yh)>1e6){text(ctx,"Training diverged",14,86,{col:C.neg});return false}ctx.save();ctx.translate(0,48);bars(ctx,w,h-48,[["Observed",p.y,C.c1,String(p.y)],["Predicted",Math.max(0,yh),C.accent,yh.toFixed(1)],["|Residual|",Math.abs(p.y-yh),C.c2,Math.abs(p.y-yh).toFixed(1)]],Math.max(360,p.y,yh,Math.abs(p.y-yh)));ctx.restore();return false});
-  mount(ch,{init:{sel:ids()[0],step:max()},kicker:"optimisation and patients",title:"Find the valley, then inspect the patient.",lead:"The model has one measured feature (BMI). The 3D bowl is the exact training loss over two model parameters, not a fabricated second patient feature. Follow the saved descent steps.",label:"Saved step",max,fmt:v=>ch.method==="exact"?"Exact solution":"Iteration "+snap(v).it,play:"Play descent",cases:ids,views:[surface,fitted,detail,lkHoloPane(ch)],caption:s=>{const p=ch.P[s.sel],f=snap(s.step);return "<b>Patient "+(p.id+1)+"</b> · Actual "+p.y+" · Prediction "+(f.W*p.x+f.B).toPrecision(4)+". The valley minimum is the least-squares solution. Large learning rates may leave the plotted range."},fit:"fit",sync:(st,refresh,hook)=>hook("onClick",()=>{if(ch.sel)refresh({sel:ch.sel.id})}),select:id=>{const p=ch.P[id];ch.sel=p;ch.onClick(ch.plot.sx(p.x),ch.plot.sy(p.y));ch.dirty=true}});
+  mount(ch,{init:{sel:ids()[0],step:max()},kicker:"optimisation and patients",title:"Find the valley, then inspect the patient.",lead:"The model has one measured feature (BMI). The 3D bowl is the exact training loss over two model parameters, not a fabricated second patient feature. Follow the saved descent steps.",label:"Saved step",max,fmt:v=>ch.method==="exact"?"Exact solution":"Iteration "+snap(v).it,play:"Play descent",cases:ids,views:[surface,(()=>{const d0=fitted.draw;fitted.draw=(ctx,w,h,V,api)=>{const r=d0(ctx,w,h,V,api),who=lkHoloPane.person&&lkHoloPane.person(V),L=ch.final;if(who&&who.whatIf&&L&&isFinite(L.W)){const x=v=>35+(w-48)*(v-17)/26,y=v=>h-27-(h-48)*v/360,b=Math.max(15,Math.min(45,who.bmi)),q=[x(b),y(L.W*b+L.B)];glow(ctx,SP.acc,q[0],q[1],16,.8);dot(ctx,q,6,bmiCol(who.bmi));ring(ctx,q,9);lkTag(ctx,`What if · BMI ${who.bmi.toFixed(1)}`,q[0]+(q[0]<w*.6?12:-12),q[1]-16,{align:q[0]<w*.6?"left":"right",font:FONT(500,10.5),col:bmiCol(who.bmi),maxX:w})}return r};return fitted})(),detail,lkHoloPane(ch)],caption:s=>{const p=ch.P[s.sel],f=snap(s.step);return "<b>Patient "+(p.id+1)+"</b> · Actual "+p.y+" · Prediction "+(f.W*p.x+f.B).toPrecision(4)+". The valley minimum is the least-squares solution. Large learning rates may leave the plotted range."},fit:"fit",sync:(st,refresh,hook)=>hook("onClick",()=>{if(ch.sel)refresh({sel:ch.sel.id})}),select:id=>{const p=ch.P[id];ch.sel=p;ch.onClick(ch.plot.sx(p.x),ch.plot.sy(p.y));ch.dirty=true}});
  }
  function neighbours(ch){
   const c=cam(),ids=()=>val(ch),max=()=>ch.k, state=()=>ch.qp, ranked=()=>ch.res.nn, rows=()=>ch.S.train;
