@@ -2716,7 +2716,11 @@ BoostChap.prototype.initLinked = function () {
     scrub: { key: "m", label: "Rounds", toU: v => Math.log(v + 1) / Math.log(ch.rounds + 1), fromU: u => Math.pow(ch.rounds + 1, u) - 1, snap: v => Math.round(v), fmt: v => `${Math.round(v)} of ${ch.rounds}` },
     play: { label: "Play rounds", dur: 9 },
     cases: () => ch.S.val.slice().sort((a, b) => a.x - b.x).map(p => p.id),
-    views: [view3d, viewCurve, viewFall], caption,
+    views: [view3d, viewCurve, viewFall, RW.house({ kicker: "The house itself", tag: "distance on the road sign", aria: "The selected sale drawn as a home typical of its distance from the centre, with a road sign and its actual and estimated price per square metre",
+      tone: s => tone(s.y),
+      sale: V => { const p = ch.P[V.sel]; if (!p || !shown(p)) return null; const m = Math.round(V.m), est = predAt(p.id, V.m), e = Math.abs(est - p.y);
+        return { km: p.x, y: p.y, sign: `Centre ${p.x} km`, title: `SALE ${p.id + 1} · ${SPLIT_NAME[p.split].toUpperCase()}`, facts: [`${p.x} km from the city centre`, p.x < 3 ? "A flat in the centre" : p.x < 10 ? "A terraced house" : "A detached house in the suburbs"],
+          actual: `${gbpm(p.y)} per m²`, model: `${gbpm(est)} after ${m} round${m === 1 ? "" : "s"}`, good: e <= 0.1 * p.y, note: e <= 0.1 * p.y ? "Within 10% of the actual price" : `Off by ${gbpm(e)} per m²` }; } })], caption,
     onInvalidate: () => { prep(); st.set({ m: ch.rounds }, "chapter"); },
   });
   st.on((s, chg, src) => { if ("sel" in chg && src !== "chapter") ch.selectSale(ch.P[s.sel]); });
@@ -3560,6 +3564,238 @@ function lkJuicePane(ch) {
   };
 }
 
+// ---------- Real-world 3D models: houses and an iris flower, lit and turning on a plinth ----------
+const RW3 = (() => {
+  const viewDir = cam => [-cam.sa * cam.ce, -cam.ca * cam.ce, cam.se];
+  const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const norm = (a, b, c) => { const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], L = Math.hypot(...n) || 1; return n.map(x => x / L); };
+  // a lit face (two-sided unless o.cull); the painter's sort puts the far side behind the near one
+  function face(S, pts, col, o = {}) { const n = norm(pts[0], pts[1], pts[2]); if (o.cull && dot3(n, S.V) < 0) return; const nn = dot3(n, S.V) < 0 ? n.map(x => -x) : n; S.items.push(poly3(S.cam, pts, o.flat ? col : S.cam.shade(col, nn, o.amb ?? 0.55), { a: o.a ?? 1, bias: o.bias || 0, stroke: o.stroke, lw: o.lw })); }
+  function box(S, x0, y0, z0, x1, y1, z1, col, o = {}) {
+    const P = (x, y, z) => [x, y, z];
+    face(S, [P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1)], col, o); face(S, [P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)], col, o);
+    face(S, [P(x1, y1, z0), P(x0, y1, z0), P(x0, y1, z1), P(x1, y1, z1)], col, o); face(S, [P(x0, y1, z0), P(x0, y0, z0), P(x0, y0, z1), P(x0, y1, z1)], col, o);
+    face(S, [P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)], o.top || col, o);
+  }
+  // windows on the four walls of a box, glowing warm, each with a dark frame
+  function windows(S, x0, y0, x1, y1, z0, z1, cols, rows, glass, o = {}) {
+    const e = 0.004, fr = mix(glass, [40, 40, 50], 0.65);
+    const walls = [[[x0, y0 - e], [x1, y0 - e]], [[x1 + e, y0], [x1 + e, y1]], [[x1, y1 + e], [x0, y1 + e]], [[x0 - e, y1], [x0 - e, y0]]];
+    for (const [[ax, ay], [bx, by]] of walls) {
+      const L = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.round(cols * L / Math.max(x1 - x0, y1 - y0)));
+      for (let c = 0; c < n; c++) for (let r = 0; r < rows; r++) {
+        const u0 = (c + 0.22) / n, u1 = (c + 0.78) / n, h = (z1 - z0) / rows, za = z0 + r * h + h * 0.28, zb = z0 + r * h + h * 0.78;
+        if (o.skipDoor && r === 0 && Math.abs((u0 + u1) / 2 - 0.5) < 0.5 / n && ay === y0 - e) continue;
+        const P = u => [ax + (bx - ax) * u, ay + (by - ay) * u], A = P(u0), Bp = P(u1), lit = ((c * 7 + r * 13) % 5) ? glass : mix(glass, [70, 80, 100], 0.55);
+        face(S, [[A[0], A[1], za], [Bp[0], Bp[1], za], [Bp[0], Bp[1], zb], [A[0], A[1], zb]], lit, { flat: true, bias: 0.003, stroke: fr, lw: 1 });
+      }
+    }
+  }
+  // a gabled house: walls, pitched roof, chimney, door, windows
+  function gabled(S, cx, cy, w, d, h, roofH, wall, roof, glass, o = {}) {
+    const x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy - d / 2, y1 = cy + d / 2, rz = h + roofH, ov = 0.025;
+    face(S, [[x0, y0, 0], [x1, y0, 0], [x1, y0, h], [x0, y0, h]], wall); face(S, [[x1, y1, 0], [x0, y1, 0], [x0, y1, h], [x1, y1, h]], wall);
+    face(S, [[x1, y0, 0], [x1, y1, 0], [x1, y1, h], [cx + w / 2, cy, rz], [x1, y0, h]].map(p => p), wall, {}); // gable end
+    face(S, [[x0, y1, 0], [x0, y0, 0], [x0, y0, h], [x0, cy, rz], [x0, y1, h]], wall);
+    face(S, [[x0 - ov, y0 - ov, h - 0.01], [x1 + ov, y0 - ov, h - 0.01], [x1 + ov, cy, rz], [x0 - ov, cy, rz]], roof, { two: true });
+    face(S, [[x1 + ov, y1 + ov, h - 0.01], [x0 - ov, y1 + ov, h - 0.01], [x0 - ov, cy, rz], [x1 + ov, cy, rz]], roof, { two: true });
+    if (o.chimney) box(S, x1 - w * 0.25, cy + d * 0.12, h + roofH * 0.4, x1 - w * 0.12, cy + d * 0.26, rz + 0.06, mix(roof, [120, 60, 50], 0.5));
+    face(S, [[cx - w * 0.08, y0 - 0.005, 0], [cx + w * 0.08, y0 - 0.005, 0], [cx + w * 0.08, y0 - 0.005, h * 0.62], [cx - w * 0.08, y0 - 0.005, h * 0.62]], mix(roof, [30, 30, 30], 0.3), { bias: 0.003 });
+    windows(S, x0, y0, x1, y1, h * 0.05, h * 0.95, 3, 2, glass, { skipDoor: true });
+  }
+  function tree(S, x, y, s, t) { const base = S.cam.p(x, y, 0), top = S.cam.p(x, y, s * 1.4), cr = S.cam.p(x, y, s * 1.55);
+    S.items.push({ d: cr[2], draw: c => { c.strokeStyle = rgba([110, 82, 58]); c.lineWidth = Math.max(2, 5 * base[3] * s * 3); c.lineCap = "round"; c.beginPath(); c.moveTo(base[0], base[1]); c.lineTo(top[0], top[1]); c.stroke();
+      const R = s * 0.75 * S.cam.S * cr[3]; for (const [dx, dy, k] of [[-0.35, 0.1, 0.8], [0.35, 0.05, 0.85], [0, -0.3, 1]]) { const g = c.createRadialGradient(cr[0] + dx * R - R * 0.3, cr[1] + dy * R - R * 0.35, R * 0.1, cr[0] + dx * R, cr[1] + dy * R, R * k); g.addColorStop(0, "#9fd17a"); g.addColorStop(0.6, "#4f9a48"); g.addColorStop(1, "#2c6331"); c.fillStyle = g; c.beginPath(); c.arc(cr[0] + dx * R, cr[1] + dy * R, R * k, 0, 7); c.fill(); } } }); }
+  function ground(ctx, cam, r, col, road) {
+    ctx.beginPath(); for (let j = 0; j <= 64; j++) { const a = j / 64 * Math.PI * 2, s = cam.p(Math.cos(a) * r, Math.sin(a) * r, 0); j ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); } ctx.closePath();
+    const c = cam.p(0, 0, 0), g = ctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], cam.S * r * 1.1); g.addColorStop(0, rgba(col)); g.addColorStop(1, rgba(col, 0.15)); ctx.fillStyle = g; ctx.fill();
+    if (road) { const q = [[-r * 0.98, -0.42], [r * 0.98, -0.42], [r * 0.98, -0.3], [-r * 0.98, -0.3]].map(p => cam.p(p[0], p[1], 0.001)); ctx.beginPath(); q.forEach((s, i) => (i ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]))); ctx.closePath(); ctx.fillStyle = rgba(mix(C.panel, [70, 74, 82], 0.75)); ctx.fill();
+      ctx.setLineDash([6, 6]); ctx.strokeStyle = "rgba(255,255,255,0.7)"; ctx.lineWidth = 1.2; const a = cam.p(-r * 0.95, -0.36, 0.002), b = cam.p(r * 0.95, -0.36, 0.002); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.setLineDash([]); }
+  }
+  // the scene for a home of a given kind: 0 flat in a block, 1 terraced house, 2 detached house with a garden
+  function home(ctx, cam, kind, tone, t) {
+    const S = { cam, items: [], V: viewDir(cam) }, glass = DARK ? [255, 214, 140] : [255, 226, 160];
+    ground(ctx, cam, 1, kind === 2 ? [120, 176, 104] : kind === 1 ? [150, 170, 140] : [168, 172, 180], true);
+    if (kind === 0) {
+      const wall = mix([214, 210, 202], tone, 0.25); box(S, -0.32, -0.22, 0, 0.32, 0.3, 1.25, wall, { top: mix(wall, [90, 90, 96], 0.35) });
+      windows(S, -0.32, -0.22, 0.32, 0.3, 0.12, 1.2, 4, 8, glass);
+      box(S, -0.1, -0.29, 0, 0.1, -0.22, 0.16, mix(tone, [30, 30, 30], 0.4)); box(S, 0.05, 0.02, 1.25, 0.22, 0.18, 1.35, [150, 154, 160]);
+      box(S, 0.42, -0.05, 0, 0.7, 0.2, 0.55, mix([200, 196, 188], tone, 0.2)); windows(S, 0.42, -0.05, 0.7, 0.2, 0.05, 0.52, 2, 3, glass);
+      box(S, -0.72, -0.02, 0, -0.44, 0.22, 0.75, mix([190, 194, 200], tone, 0.15)); windows(S, -0.72, -0.02, -0.44, 0.22, 0.05, 0.72, 2, 5, glass);
+    } else if (kind === 1) {
+      const walls = [[196, 140, 112], mix([226, 214, 196], tone, 0.3), [184, 150, 128]];
+      [-0.42, 0, 0.42].forEach((x, i) => gabled(S, x, 0.05, 0.42, 0.42, 0.42, 0.22, walls[i], i === 1 ? mix([90, 70, 66], tone, 0.25) : [96, 78, 74], glass, { chimney: i !== 1 }));
+      tree(S, 0.78, -0.12, 0.16, t);
+    } else {
+      gabled(S, -0.05, 0.08, 0.6, 0.44, 0.38, 0.24, mix([236, 228, 214], tone, 0.3), mix([84, 70, 66], tone, 0.2), glass, { chimney: true });
+      box(S, 0.3, 0.02, 0, 0.58, 0.3, 0.26, [206, 202, 194], { top: [120, 112, 106] }); face(S, [[0.33, 0.015, 0.01], [0.55, 0.015, 0.01], [0.55, 0.015, 0.2], [0.33, 0.015, 0.2]], [150, 150, 156], { bias: 0.003 });
+      tree(S, -0.62, 0.32, 0.18, t); tree(S, 0.7, 0.4, 0.14, t); tree(S, -0.75, -0.15, 0.12, t);
+    }
+    paint3(ctx, S.items);
+  }
+  // ----- the iris: 3 falls (the measured petals) curving out and down, 3 standards upright, stem and leaf -----
+  function petal(S, phi, kind, L, W, col, t) {
+    const NU = 10, NV = 6, H0 = 0.62, c = Math.cos(phi), s = Math.sin(phi), tx = -s, ty = c, pts = [];
+    for (let i = 0; i <= NU; i++) { const u = i / NU, row = [];
+      const r = kind === "fall" ? L * (0.15 + 0.85 * u) * 0.95 : L * (0.12 + 0.3 * u - 0.12 * u * u), z = kind === "fall" ? H0 + L * (0.22 * u - 0.75 * u * u) : H0 + L * 0.95 * u;
+      const wu = W * Math.pow(Math.sin(Math.PI * Math.min(0.98, 0.12 + 0.88 * u)), 0.65) * (kind === "fall" ? 1 : 0.85);
+      for (let j = 0; j <= NV; j++) { const v = j / NV * 2 - 1, ruffle = 0.018 * L * Math.sin(9 * u + 2.5 * v + t * 0.6) * Math.abs(v), cup = (kind === "fall" ? -0.16 : 0.12) * W * v * v;
+        row.push(kind === "fall" ? [c * r + tx * v * wu, s * r + ty * v * wu, z + cup + ruffle] : [c * (r + cup) + tx * v * wu, s * (r + cup) + ty * v * wu, z + ruffle]); }
+      pts.push(row); }
+    for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) {
+      const u = (i + 0.5) / NU, v = (j + 0.5) / NV * 2 - 1, beard = kind === "fall" && u < 0.45 && Math.abs(v) < 0.25;
+      let cc = kind === "fall" ? mix(mix(col, [255, 255, 255], 0.45 * (1 - Math.abs(v)) * (u < 0.6 ? 1 - u : 0.4)), mix(col, [20, 0, 40], 0.25), u * 0.6) : mix(col, [255, 255, 255], 0.3 + 0.2 * (1 - u));
+      if (kind === "fall" && u < 0.55 && Math.abs(v) < 0.6 && (i + j) % 2 === 0) cc = mix(cc, mix(col, [30, 0, 60], 0.5), 0.35); // veins
+      if (beard) cc = mix([255, 205, 60], cc, 0.15);
+      face(S, [pts[i][j], pts[i + 1][j], pts[i + 1][j + 1], pts[i][j + 1]], cc, { two: true, amb: 0.5 });
+    }
+  }
+  function iris(ctx, cam, len, wid, col, t) {
+    const S = { cam, items: [], V: viewDir(cam) }, k = 0.13, L = len * k, W = wid * k * 1.2;
+    ground(ctx, cam, 0.55, mix(C.panel, [120, 170, 100], 0.4), false);
+    // stem and leaf
+    for (let i = 0; i < 6; i++) { const z0 = i / 6 * 0.62, z1 = (i + 1) / 6 * 0.62, r = 0.016; for (let a = 0; a < 8; a++) { const a0 = a / 8 * Math.PI * 2, a1 = (a + 1) / 8 * Math.PI * 2; face(S, [[Math.cos(a0) * r, Math.sin(a0) * r, z0], [Math.cos(a1) * r, Math.sin(a1) * r, z0], [Math.cos(a1) * r, Math.sin(a1) * r, z1], [Math.cos(a0) * r, Math.sin(a0) * r, z1]], [86, 140, 70]); } }
+    for (let i = 0; i < 8; i++) { const u0 = i / 8, u1 = (i + 1) / 8, P = (u, v) => [0.03 + 0.12 * u * u + v * 0.025 * Math.sin(Math.PI * u), 0.02 + v * 0.03 * Math.sin(Math.PI * u), 0.75 * u]; face(S, [P(u0, -1), P(u1, -1), P(u1, 1), P(u0, 1)], [96, 156, 78], { two: true }); }
+    for (let i = 0; i < 3; i++) petal(S, i * 2 * Math.PI / 3 + 0.3, "fall", L, W, col, t);
+    for (let i = 0; i < 3; i++) petal(S, i * 2 * Math.PI / 3 + 0.3 + Math.PI / 3, "standard", L * 0.82, W * 0.8, mix(col, [190, 170, 255], 0.25), t);
+    paint3(ctx, S.items);
+  }
+  return { home, iris };
+})();
+
+// ---------- Real-world views: each lab also shows its example as an everyday object ----------
+// Simple illustrations (a glass, a cell, a flower, an email, a house, a handwritten digit) that sit beside the charts and the
+// 3D views, so the concept connects to something anyone recognises. All are drawn from the selected example's own values.
+const RW = (() => {
+  const T = (ctx, s, x, y, o) => lkText(ctx, String(s), x, y, o || {});
+  // wrapped text; returns the y after the last line
+  const TW = (ctx, s, x, y, maxW, o = {}) => { ctx.font = o.font || FONT(400, 11); let line = ""; const lh = o.lh || 15;
+    for (const wd of String(s).split(" ")) { const t = line ? line + " " + wd : wd; if (ctx.measureText(t).width > maxW && line) { T(ctx, line, x, y, o); y += lh; line = wd; } else line = t; }
+    if (line) T(ctx, line, x, y, o); return y + lh; };
+  const roundBox = (ctx, x, y, w, h, r, fill, stroke) => { roundRect(ctx, x, y, w, h, r); if (fill) { ctx.fillStyle = rgba(fill[0], fill[1] ?? 1); ctx.fill(); } if (stroke) { ctx.strokeStyle = rgba(stroke[0], stroke[1] ?? 1); ctx.lineWidth = stroke[2] || 1; ctx.stroke(); } };
+  const wide = (o) => ({ wide: true, ...o });
+  // a camera that turns slowly for the first 40 seconds on screen, until the reader drags it
+  const turntable = o => { const cam = new Orbit3D(o); cam.tick = function (dt) { if (this.down) return true; if (Math.abs(this.vel) > 1e-3) { this.yaw += this.vel; this.vel *= Math.pow(0.02, dt); return true; } if (this.user || REDUCED) return false; this.idleT += dt; if (this.idleT > 40) return false; this.yaw += dt * 0.35; return true; }; return cam; };
+  const turning = cam => !REDUCED && !cam.user && cam.idleT <= 40;
+  // ----- a cell under the microscope (schematic: size from mean radius, outline dents from mean concave points) -----
+  function cyto(x, cx, cy, R, a) { const g = x.createRadialGradient(cx, cy, R * 0.25, cx, cy, R); g.addColorStop(0, `rgba(228,172,208,${0.85 * a})`); g.addColorStop(0.72, `rgba(224,166,202,${0.5 * a})`); g.addColorStop(1, "rgba(224,166,202,0)"); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fill(); }
+  function nucleus(x, cx, cy, R, con, r, a) {
+    const nd = Math.max(1, Math.min(11, Math.round(1 + con * 50))), depth = Math.min(0.3, 0.04 + con * 1.3), dents = [], ph1 = r() * 6, ph2 = r() * 6, path = [];
+    for (let k = 0; k < nd; k++) dents.push(r() * Math.PI * 2);
+    for (let k = 0; k <= 180; k++) { const t = k / 180 * Math.PI * 2; let rr = 1 + 0.045 * Math.sin(2 * t + ph1) + 0.025 * Math.sin(5 * t + ph2); for (const dt of dents) { const q = Math.atan2(Math.sin(t - dt), Math.cos(t - dt)); rr -= depth * Math.exp(-((q / 0.17) ** 2)); } path.push([cx + Math.cos(t) * R * rr, cy + Math.sin(t) * R * rr * 0.93]); }
+    const trace = () => { x.beginPath(); path.forEach((q, k) => (k ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]))); x.closePath(); };
+    x.save(); x.globalAlpha = a; trace(); const g = x.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R * 1.05); g.addColorStop(0, "#8c66c6"); g.addColorStop(0.6, "#5c3b99"); g.addColorStop(1, "#3a2070"); x.fillStyle = g; x.fill(); x.clip();
+    const n = Math.round(R * R * 0.32); for (let k = 0; k < n; k++) { const u = r() * Math.PI * 2, v = Math.sqrt(r()) * R; x.fillStyle = r() < 0.66 ? `rgba(38,12,72,${0.22 + 0.3 * r()})` : `rgba(196,166,238,${0.1 + 0.2 * r()})`; x.beginPath(); x.arc(cx + Math.cos(u) * v, cy + Math.sin(u) * v * 0.93, 0.45 + 1.2 * r(), 0, 7); x.fill(); }
+    x.fillStyle = "rgba(30,8,55,0.8)"; x.beginPath(); x.arc(cx + R * 0.22, cy - R * 0.12, Math.max(1.2, R * 0.09), 0, 7); x.fill();
+    x.restore(); x.save(); x.globalAlpha = a * 0.9; trace(); x.strokeStyle = "rgba(40,14,70,0.85)"; x.lineWidth = Math.max(1, R * 0.04); x.stroke(); x.restore();
+  }
+  const scopes = new Map();
+  function microscope(p, d) {
+    const key = `${p.id}|${Math.round(d)}`; if (scopes.has(key)) return scopes.get(key);
+    const dpr = Math.min(2, window.devicePixelRatio || 1), cv = document.createElement("canvas"); cv.width = cv.height = Math.round(d * dpr);
+    const x = cv.getContext("2d"); x.scale(dpr, dpr); const r = mulberry32(1000 + p.id * 7), R0 = d / 2, cx = R0, cy = R0;
+    x.save(); x.beginPath(); x.arc(cx, cy, R0 - 1, 0, 7); x.clip();
+    const bg = x.createRadialGradient(cx * 0.8, cy * 0.7, 0, cx, cy, R0); bg.addColorStop(0, "#f8e0ea"); bg.addColorStop(1, "#e7b6cd"); x.fillStyle = bg; x.fillRect(0, 0, d, d);
+    x.lineCap = "round";
+    for (let k = 0; k < 60; k++) { const a = r() * Math.PI * 2, L = d * (0.2 + 0.5 * r()), x0 = r() * d, y0 = r() * d, j = () => (r() - 0.5) * d * 0.12; x.strokeStyle = `rgba(${200 + r() * 30 | 0},${100 + r() * 40 | 0},${150 + r() * 30 | 0},${0.1 + 0.18 * r()})`; x.lineWidth = 0.6 + 2.2 * r(); x.beginPath(); x.moveTo(x0, y0); x.bezierCurveTo(x0 + Math.cos(a) * L * 0.3 + j(), y0 + Math.sin(a) * L * 0.3 + j(), x0 + Math.cos(a) * L * 0.7 + j(), y0 + Math.sin(a) * L * 0.7 + j(), x0 + Math.cos(a) * L, y0 + Math.sin(a) * L); x.stroke(); }
+    x.filter = "blur(1.6px)"; for (let k = 0; k < 7; k++) { const a = r() * Math.PI * 2, rr = R0 * (0.62 + 0.38 * r()), nx = cx + Math.cos(a) * rr, ny = cy + Math.sin(a) * rr, nr = d * (0.045 + 0.03 * r()); cyto(x, nx, ny, nr * 1.9, 0.8); nucleus(x, nx, ny, nr, 0.01 + 0.03 * r(), r, 0.7); } x.filter = "none";
+    const Rn = d * 0.3 * Math.min(1, p.x / 28.5); cyto(x, cx, cy, Rn * 1.85, 1); nucleus(x, cx, cy, Rn, p.y, mulberry32(77 + p.id), 1); x.restore();
+    const vg = x.createRadialGradient(cx, cy, R0 * 0.5, cx, cy, R0); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(24,6,24,0.5)"); x.fillStyle = vg; x.beginPath(); x.arc(cx, cy, R0 - 1, 0, 7); x.fill();
+    if (scopes.size > 40) scopes.clear(); scopes.set(key, cv); return cv;
+  }
+  // ----- a handwritten digit on an index card -----
+  const inkCache = new Map();
+  function ink(v) {
+    const k = v.join(","); if (inkCache.has(k)) return inkCache.get(k);
+    const c = document.createElement("canvas"); c.width = c.height = 8; const x = c.getContext("2d"), im = x.createImageData(8, 8);
+    for (let i = 0; i < 64; i++) { const z = clamp01(v[i] / 16); im.data[i * 4] = 18; im.data[i * 4 + 1] = 32; im.data[i * 4 + 2] = 92; im.data[i * 4 + 3] = Math.round(255 * z); }
+    x.putImageData(im, 0, 0); if (inkCache.size > 60) inkCache.clear(); inkCache.set(k, c); return c;
+  }
+  function card(ctx, x, y, s, v, title) {
+    roundBox(ctx, x, y, s, s * 1.12, 6, [[252, 250, 242]], [C.ink, 0.25]); ctx.strokeStyle = "rgba(90,140,200,0.35)"; ctx.lineWidth = 1;
+    for (let k = 1; k < 7; k++) { ctx.beginPath(); ctx.moveTo(x + 6, y + s * 0.12 + k * s * 0.14); ctx.lineTo(x + s - 6, y + s * 0.12 + k * s * 0.14); ctx.stroke(); }
+    ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.filter = `blur(${Math.max(0.35, s / 260)}px) contrast(1.25)`; ctx.drawImage(ink(v), x + s * 0.12, y + s * 0.2, s * 0.76, s * 0.76); ctx.filter = "none"; ctx.restore();
+    T(ctx, title, x + s / 2, y + s * 1.12 + 16, { font: FONT(500, 11), col: C.ink, align: "center" });
+  }
+  // ----- panes -----
+  return {
+    microscope,
+    biopsy: (ch, verdict) => wide({ kicker: "Under the microscope", tag: "rendered from 2 measurements · not a photo", h: [300, 380],
+      aria: "A rendered microscope view of the selected biopsy's cell nucleus with the model's verdict and the pathology result",
+      draw(ctx, w, h, V) {
+        const p = ch.P[V.sel]; if (!p) return false; const narrow = w < 560, d = Math.round(narrow ? Math.min(170, w * 0.5) : Math.min(h - 30, 250)), x0 = narrow ? (w - d) / 2 : 20, y0 = narrow ? 10 : (h - d) / 2;
+        ctx.drawImage(microscope(p, d), x0, y0, d, d); ctx.strokeStyle = rgba(C.line); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x0 + d / 2, y0 + d / 2, d / 2 - 0.5, 0, 7); ctx.stroke();
+        const v = verdict(p, V), rx = narrow ? 14 : x0 + d + 30; let y = narrow ? y0 + d + 30 : y0 + 26;
+        T(ctx, `BIOPSY #${p.id + 1} · ${SPLIT_NAME[p.split].toUpperCase()}`, rx, y, { font: FONT(500, 10), col: C.muted }); y += 22;
+        T(ctx, `Mean radius ${p.x} · concave points ${p.y}`, rx, y, { font: FONT(400, 11.5) }); y += 24;
+        y = TW(ctx, "A bigger nucleus with a more indented outline looks more like the malignant cells in the training data.", rx, y, w - rx - 12, { font: FONT(400, 10.5), col: C.faint }) + 10;
+        lkTag(ctx, `Model: ${v.label}${v.extra ? " · " + v.extra : ""}`, rx, y, { col: v.mal ? C.c2 : C.c1, font: FONT(500, 11.5), maxX: w }); y += 28;
+        const ok = v.mal === (p.cls === 1); T(ctx, `Pathology: ${p.cls ? "malignant" : "benign"} ${ok ? "✓" : "✕"}`, rx, y, { font: FONT(500, 11.5), col: ok ? C.accent : C.neg });
+        return false;
+      } }),
+    juices: (ch, opts) => wide({ kicker: opts.kicker, tag: opts.tag, h: [300, 420], aria: opts.aria,
+      draw(ctx, w, h, V, api) {
+        const p = opts.query(V); if (!p) return false; const narrow = w < 560, gH = narrow ? 120 : Math.min(h - 70, 180), gx = narrow ? 56 : 70, top = narrow ? 26 : (h - gH) / 2 - 10;
+        lkDrawJuiceGlass(ctx, gx, top, gH, juiceCol(p.cls >= 0 ? p.cls : opts.pred(V), p.y), api.t);
+        T(ctx, opts.queryLabel(p), gx, top + gH + 22, { font: FONT(500, 10.5), col: C.ink, align: "center" });
+        const L = opts.cups(V), n = L.length, x0 = narrow ? 14 : gx + gH * 0.45 + 40, y0 = narrow ? top + gH + 52 : top - 4, aw = w - x0 - 10;
+        const ty = TW(ctx, opts.cupsTitle(V), x0, y0, aw, { font: FONT(500, 10), col: C.muted, lh: 13 });
+        const size = Math.max(16, Math.min(opts.big ? 54 : 34, aw / Math.max(1, Math.min(n, opts.perRow || 12)) - 8)), per = Math.max(1, Math.floor(aw / (size + 8)));
+        L.forEach((c, i) => { const cx = x0 + (i % per) * (size + 8) + size / 2, cy = ty - 4 + Math.floor(i / per) * (size * 1.55 + 22); ctx.globalAlpha = c.on === false ? 0.3 : 1; lkDrawJuiceGlass(ctx, cx, cy, size * 1.25, juiceCol(c.cls, c.ci), 0); ctx.globalAlpha = 1; if (c.label) T(ctx, c.label, cx, cy + size * 1.25 + 14, { font: FONT(400, 9.5, true), align: "center" }); });
+        const v = opts.verdict(V); if (v) lkTag(ctx, v.text, x0, h - 22, { col: C.cls[v.cls], font: FONT(500, 11.5), maxX: w });
+        return false;
+      } }),
+    flower: (ch, centre) => { const cam = turntable({ yaw: -0.4, pitch: 0.38, zc: 0.45, D: 5, bounds: [[-0.4, 0.4], [-0.4, 0.4], [0.05, 1.05]], pad: [6, 6, 8, 6] });
+      return wide({ kicker: "The flower itself", tag: "3D iris · petals at their measured size", h: [340, 440], cam, aria: "A three-dimensional iris whose petals are built to the selected flower's measured petal length and width, coloured by its nearest cluster centre",
+      draw(ctx, w, h, V, api) {
+        const p = ch.P[V.sel]; if (!p) return false; const k = centre(p, V), col = k >= 0 ? C.cls[k] : C.muted, narrow = w < 560, w3 = narrow ? w : w * 0.46, h3 = narrow ? 250 : h;
+        cam.frame(w3, h3); RW3.iris(ctx, cam, p.x, p.y, col, api.t);
+        const tx = narrow ? 14 : w * 0.5; let y = narrow ? h3 + 26 : h * 0.3;
+        T(ctx, `FLOWER ${p.id + 1}`, tx, y, { font: FONT(500, 10), col: C.muted }); y += 24; T(ctx, `Petal ${p.x} × ${p.y} cm`, tx, y, { font: FONT(500, narrow ? 15 : 18), col: C.ink }); y += 26;
+        if (k >= 0) lkTag(ctx, `Nearest centre: cluster ${k + 1}`, tx, y, { col: col, font: FONT(500, 11), maxX: w }); y += 30;
+        TW(ctx, "The three drooping petals are drawn to this flower's measured length and width. k-means never sees the species; it only groups similar petals.", tx, y, w - tx - 12, { font: FONT(400, 10.5), col: C.faint });
+        return turning(cam);
+      } }); },
+    digit: (ch, k) => wide({ kicker: "On paper", tag: "the same 64 pixels, as ink", h: [290, 330], aria: "The selected handwritten digit drawn as ink on an index card, beside the version rebuilt from the chosen number of principal components",
+      draw(ctx, w, h, V) {
+        const p = ch.P[V.sel]; if (!p) return false; const K = k(V), r = ch.recon(p.v, K), s = Math.min((w - 70) / 2, h - 70, 190), x0 = (w - 2 * s - 40) / 2;
+        card(ctx, x0, 12, s, p.v, "As written"); card(ctx, x0 + s + 40, 12, s, r.map(v => Math.max(0, v)), `Rebuilt from ${K} components`);
+        ctx.strokeStyle = rgba(C.accent); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0 + s + 8, 12 + s * 0.56); ctx.lineTo(x0 + s + 32, 12 + s * 0.56); ctx.lineTo(x0 + s + 26, 12 + s * 0.56 - 5); ctx.moveTo(x0 + s + 32, 12 + s * 0.56); ctx.lineTo(x0 + s + 26, 12 + s * 0.56 + 5); ctx.stroke();
+        return false;
+      } }),
+    email: (ch, calc) => wide({ kicker: "In the inbox", tag: "words coloured by their evidence", h: [300, 420], aria: "The selected email shown as a message in a mail app, its words coloured by how much they point to spam or normal, and the folder it lands in",
+      draw(ctx, w, h, V, api) {
+        const e = ch.EM[V.sel]; if (!e) return false; const r = calc(V.step), used = new Map(r.used.map(u => [u.w, u.llr])), spam = r.p >= 0.5, narrow = w < 560;
+        const cw = narrow ? w - 20 : Math.min(520, w * 0.62), x0 = 10, y0 = 10, chH = h - 20;
+        roundBox(ctx, x0, y0, cw, chH, 14, [C.panel], [C.line, 1, 1]); roundBox(ctx, x0, y0, cw, 34, 14, [mix(C.panel, C.ink, 0.05)]);
+        T(ctx, spam ? "Spam" : "Inbox", x0 + 14, y0 + 21, { font: FONT(500, 12), col: spam ? C.c2 : C.c1 }); T(ctx, `${pct(r.p, 0)} spam`, x0 + cw - 14, y0 + 21, { font: FONT(500, 11, true), col: C.muted, align: "right" });
+        const words = e.t.split(/\s+/); roundBox(ctx, x0 + 14, y0 + 48, 30, 30, 15, [mix(C.panel, spam ? C.c2 : C.c1, 0.35)]); T(ctx, String(e.id % 9 + 1), x0 + 29, y0 + 64, { font: FONT(500, 12), col: C.ink, align: "center", base: "middle" });
+        T(ctx, `Message ${e.id + 1}`, x0 + 54, y0 + 60, { font: FONT(500, 12.5), col: C.ink }); T(ctx, SPLIT_NAME[e.split], x0 + 54, y0 + 76, { font: FONT(400, 10.5) });
+        let x = x0 + 16, y = y0 + 106; ctx.font = FONT(400, 13.5);
+        for (const wd of words) { const key = wd.toLowerCase().replace(/[^a-z0-9£$€%]/g, ""), ll = used.get(key), tw = ctx.measureText(wd).width; if (x + tw > x0 + cw - 16) { x = x0 + 16; y += 24; } if (y > y0 + chH - 40) break;
+          if (ll !== undefined) roundBox(ctx, x - 3, y - 15, tw + 6, 21, 5, [ll > 0 ? C.c2 : C.c1, Math.min(0.55, 0.12 + Math.abs(ll) * 0.12)]);
+          T(ctx, wd, x, y, { font: FONT(400, 13.5), col: C.ink }); x += tw + ctx.measureText(" ").width + 2; }
+        T(ctx, `${r.used.length} of ${ch.ex.used.length} known words read · orange pushes to spam, blue to normal`, x0 + 16, y0 + chH - 14, { font: FONT(400, 10), col: C.faint });
+        if (!narrow) { const fx = x0 + cw + 30, fw = w - fx - 14; for (const [lab, on, col, i] of [["Inbox", !spam, C.c1, 0], ["Spam", spam, C.c2, 1]]) { const fy = 30 + i * 70; roundBox(ctx, fx, fy, fw, 54, 10, [on ? mix(C.panel, col, 0.18) : C.panel], [col, on ? 0.9 : 0.3, on ? 1.6 : 1]); T(ctx, lab, fx + 14, fy + 32, { font: FONT(500, 15), col: on ? C.ink : C.faint }); if (on) T(ctx, "← lands here", fx + fw - 12, fy + 32, { font: FONT(400, 11), col: col, align: "right" }); }
+          T(ctx, `Truth: ${e.y ? "spam" : "normal"} ${(e.y === 1) === spam ? "✓" : "✕"}`, fx, 190, { font: FONT(500, 12), col: (e.y === 1) === spam ? C.accent : C.neg }); }
+        return false;
+      } }),
+    house: (opts) => { const cam = turntable({ yaw: -0.55, pitch: 0.5, zc: 0.35, D: 5.5, bounds: [[-0.72, 0.72], [-0.72, 0.72], [0, 1.15]], pad: [4, 4, 8, 4] });
+      return wide({ kicker: opts.kicker, tag: opts.tag, h: [330, 440], cam, aria: opts.aria,
+      draw(ctx, w, h, V, api) {
+        const s = opts.sale(V); if (!s) return false; const narrow = w < 560, w3 = narrow ? w : w * 0.48, h3 = narrow ? 240 : h;
+        cam.frame(w3, h3); RW3.home(ctx, cam, s.km < 3 ? 0 : s.km < 10 ? 1 : 2, opts.tone(s), api.t);
+        const a = cam.p(0.86, -0.56, 0), b = cam.p(0.86, -0.56, 0.36); ctx.strokeStyle = rgba(C.ink, 0.6); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        ctx.font = FONT(500, 10.5); const tw = ctx.measureText(s.sign).width + 16; roundBox(ctx, b[0] - tw / 2, b[1] - 20, tw, 20, 4, [[34, 120, 70]], [[255, 255, 255], 0.7, 1]); T(ctx, s.sign, b[0], b[1] - 10, { font: FONT(500, 10.5), col: [255, 255, 255], align: "center", base: "middle" });
+        const tx = narrow ? 14 : w * 0.52; let y = narrow ? h3 + 24 : 40;
+        T(ctx, s.title, tx, y, { font: FONT(500, 10), col: C.muted }); y += 22; for (const l of s.facts) { T(ctx, l, tx, y, { font: FONT(400, 11.5) }); y += 18; } y += 8;
+        lkTag(ctx, `Actual ${s.actual}`, tx, y, { col: C.ink, font: FONT(500, 12), maxX: w }); y += 30; lkTag(ctx, `Model ${s.model}`, tx, y, { col: C.accent, font: FONT(500, 12), maxX: w }); y += 28;
+        T(ctx, s.note, tx, y, { font: FONT(400, 10.5), col: s.good ? C.accent : C.neg });
+        return turning(cam);
+      } }); },
+  };
+})();
+
 // Six linked teaching labs. Reuse the logistic-regression shared state, renderer and theme.
 const MLX = (() => {
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), vis=(ch,p)=>p.split!=="test"||ch.revealed;
@@ -3610,35 +3846,45 @@ const MLX = (() => {
   let hits=[];const space=pane("The neighbourhood","Height = actual metric distance",(ctx,w,h,V)=>{c.frame(w,h);floor(ctx,c);const g=geo(),rr=ranked(),n=Math.min(ch.k,Math.round(V.step)),kept=new Set(rr.slice(0,n).map(a=>a.i)),dmax=g.L*(ch.metric==="manhattan"?2:Math.SQRT2),radius=n?rr[n-1].d:0;const distance=p=>ch.metric==="manhattan"?Math.abs(p[0]-g.q[0])+Math.abs(p[1]-g.q[1]):Math.hypot(p[0]-g.q[0],p[1]-g.q[1]);let mesh=[];for(let i=0;i<24;i++)for(let j=0;j<24;j++){let x=-1+i/12,y=-1+j/12,u=x+1/12,v=y+1/12,z=(a,b)=>ch.metric==="manhattan"?(Math.abs(a)+Math.abs(b))/2:Math.hypot(a,b)/Math.SQRT2;mesh.push(poly3(c,[[x,y,z(x,y)],[u,y,z(u,y)],[u,v,z(u,v)],[x,v,z(x,v)]],rampAt(z(x+.04,y+.04)),{a:.19}))}paint3(ctx,mesh);hits=[];const pts=ch.Z.map((p,i)=>{let xy=g.xy(p),z=distance(p)/dmax;return {i,a:c.p(...xy,z),base:c.p(...xy,0)}}).sort((a,b)=>a.a[2]-b.a[2]);for(const p of pts){const k=kept.has(p.i),col=C.cls[rows()[p.i].cls];if(k)seg(ctx,p.base,p.a,col,.9,1.6);dot(ctx,p.a,k?4.5:2.6,col,k?1:.42);if(k)ring(ctx,p.a,6,col);hits.push({x:p.a[0],y:p.a[1],id:rows()[p.i].id})}const q=c.p(0,0,0);ring(ctx,q,8,C.ink);dot(ctx,q,4,C.ink);if(n){const level=radius/dmax,rad=radius/g.L;let prev=null;for(let a=0;a<=Math.PI*2+.03;a+=Math.PI/64){const den=ch.metric==="manhattan"?Math.abs(Math.cos(a))+Math.abs(Math.sin(a)):1;const ax=rad*Math.cos(a)/den,ay=rad*Math.sin(a)/den;if(Math.abs(ax)>1||Math.abs(ay)>1){prev=null;continue}const p=c.p(ax,ay,level);if(prev)seg(ctx,prev,p,C.accent,.9,2);prev=p}}axis(ctx,c,[-1,-1,0],[1,-1,0],ch.fx);axis(ctx,c,[-1,-1,0],[-1,1,0],ch.fy);return false},{span:true,cam:c,hit:(x,y)=>closest(hits,x,y)});
   const rank=pane("Nearest juices","Sorted by distance",(ctx,w,h,V)=>{const n=Math.min(ch.k,Math.round(V.step)),a=ranked().slice(0,Math.min(8,ch.k));bars(ctx,w,h,a.map((p,i)=>["#"+(rows()[p.i].id+1),p.d,i<n?C.cls[rows()[p.i].cls]:C.line,p.d.toFixed(2)]),Math.max(.01,...a.map(x=>x.d)));if(ch.k>8)text(ctx,"First 8 of "+ch.k+" neighbours",8,h-8);return false});
   const votes=pane("The vote","Only included neighbours",(ctx,w,h,V)=>{let n=Math.min(ch.k,Math.round(V.step)),v=[0,0,0];ranked().slice(0,n).forEach(p=>v[rows()[p.i].cls]++);bars(ctx,w,h-45,v.map((a,i)=>[ch.names[i],a,C.cls[i],String(a)]),Math.max(1,n));text(ctx,n?"Leading class: "+ch.names[argmaxA(v)]:"No votes yet",14,h-17,{col:C.ink,font:FONT(500,13)});return false});
-  mount(ch,{init:{sel:ch.qp.id??ids()[0],step:max()},kicker:"metric geometry and voting",title:"Enter the neighbourhood.",lead:"The two juice measurements define the floor. Height is distance from the current query in the model's actual units. Euclidean distance makes a cone; Manhattan distance makes a pyramid.",label:"Neighbours counted",max,fmt:v=>v+" / "+ch.k,play:"Collect neighbours",cases:ids,views:[space,rank,votes],caption:s=>"<b>"+Math.min(s.step,ch.k)+" of "+ch.k+" neighbours counted.</b> "+(ch.metric==="manhattan"?"Manhattan":"Euclidean")+" distance · "+ch.scale+" units. The full prediction remains the chapter's k-neighbour vote.",sync:(st,refresh,hook)=>hook("setQuery",()=>refresh({sel:ch.qp.id??st.s.sel,step:max()})),select:id=>ch.setQuery(ch.P[id],false)});
+  mount(ch,{init:{sel:ch.qp.id??ids()[0],step:max()},kicker:"metric geometry and voting",title:"Enter the neighbourhood.",lead:"The two juice measurements define the floor. Height is distance from the current query in the model's actual units. Euclidean distance makes a cone; Manhattan distance makes a pyramid.",label:"Neighbours counted",max,fmt:v=>v+" / "+ch.k,play:"Collect neighbours",cases:ids,views:[space,rank,votes,RW.juices(ch,{kicker:"Its closest juices",tag:"neighbours poured side by side",aria:"The query juice in a glass, beside its nearest training juices in smaller glasses, closest first",big:true,perRow:6,
+   query:V=>{const q=ch.qp;if(!q)return null;const o=q.id!=null&&ch.P[q.id]&&!q.isNew?ch.P[q.id]:null;return {x:q.x,y:q.y,cls:o?o.cls:-1,id:o?o.id:null}},
+   pred:V=>{const n=Math.max(1,Math.min(ch.k,Math.round(V.step))),v=[0,0,0];ranked().slice(0,n).forEach(p=>v[rows()[p.i].cls]++);return argmaxA(v)},
+   queryLabel:p=>p.id!=null?"Juice "+(p.id+1):"A new juice",
+   cups:V=>{const n=Math.min(ch.k,Math.round(V.step));return ranked().slice(0,Math.min(ch.k,12)).map((p,i)=>({cls:rows()[p.i].cls,ci:rows()[p.i].y,label:"d "+p.d.toFixed(2),on:i<n}))},
+   cupsTitle:V=>"Its "+ch.k+" nearest training juices, closest first"+(ch.k>12?" (first 12 drawn)":""),
+   verdict:V=>{const n=Math.min(ch.k,Math.round(V.step));if(!n)return null;const v=[0,0,0];ranked().slice(0,n).forEach(p=>v[rows()[p.i].cls]++);const k=argmaxA(v);return {cls:k,text:v[k]+" of "+n+" say "+ch.names[k]}}})],caption:s=>"<b>"+Math.min(s.step,ch.k)+" of "+ch.k+" neighbours counted.</b> "+(ch.metric==="manhattan"?"Manhattan":"Euclidean")+" distance · "+ch.scale+" units. The full prediction remains the chapter's k-neighbour vote.",sync:(st,refresh,hook)=>hook("setQuery",()=>refresh({sel:ch.qp.id??st.s.sel,step:max()})),select:id=>ch.setQuery(ch.P[id],false)});
  }
  function clusters(ch){
   const c=cam(),ids=()=>ch.P.map(p=>p.id),max=()=>ch.m.steps.length-1,stage=v=>ch.m.steps[clamp(Math.round(v),0,max())],xy=p=>[(p[0]-4)/3.5,(p[1]-1.3)/1.5];let hits=[];
   const terrain=pane("Iris distance terrain","Height = squared distance to nearest centre",(ctx,w,h,V)=>{const s=stage(V.step),cc=s.C;c.frame(w,h);floor(ctx,c);const ds=(a,b)=>Math.min(...cc.map(p=>(a-p[0])**2+(b-p[1])**2));const nearest=(a,b)=>argmaxA(cc.map(p=>-((a-p[0])**2+(b-p[1])**2)));const z=(x,y)=>Math.min(.96,ds(x*3.5+4,y*1.5+1.3)/16);let mesh=[];for(let i=0;i<28;i++)for(let j=0;j<24;j++){let x=-1+i/14,y=-1+j/12,u=x+1/14,v=y+1/12,k=nearest((x+u)*1.75+4,(y+v)*.75+1.3);mesh.push(poly3(c,[[x,y,z(x,y)],[u,y,z(u,y)],[u,v,z(u,v)],[x,v,z(x,v)]],mix(C.panel,C.cls[k],.53),{a:.68}))}paint3(ctx,mesh);hits=[];for(const p of ch.P){let a=xy([p.x,p.y]),q=c.p(...a,z(...a)+.02),k=s.asg[p.id];dot(ctx,q,p.id===V.sel?5:2.5,C.cls[k],.95);if(p.id===V.sel)ring(ctx,q,8);hits.push({id:p.id,x:q[0],y:q[1]})}cc.forEach((p,i)=>{let a=xy(p),q=c.p(...a,0),u=c.p(...a,.22);seg(ctx,q,u,C.cls[i],1,3);dot(ctx,u,7,C.cls[i]);ring(ctx,u,9,C.ink);text(ctx,"C"+(i+1),u[0],u[1]-12,{align:"center",col:C.ink})});axis(ctx,c,[-1,-1,0],[1,-1,0],"Petal length");axis(ctx,c,[-1,-1,0],[-1,1,0],"Petal width");return false},{span:true,cam:c,hit:(x,y)=>closest(hits,x,y)});
   const loss=pane("The objective","Within-cluster squared distance",(ctx,w,h,V)=>{let a=ch.m.steps,hi=Math.max(1,...a.map(s=>s.inertia));plot(ctx,w,h,a.map((s,i)=>[i/Math.max(1,a.length-1),s.inertia/hi]),[[V.step/Math.max(1,a.length-1),stage(V.step).inertia/hi]],["Inertia · "+hi.toFixed(1)+" max","Assignment / update"]);return false});
   const flower=pane("A flower and its centres","Actual measurements",(ctx,w,h,V)=>{let p=ch.P[V.sel],s=stage(V.step),d=s.C.map(q=>Math.hypot(p.x-q[0],p.y-q[1]));text(ctx,"Flower "+(p.id+1)+" · "+p.x+" × "+p.y+" cm",10,21,{col:C.ink,font:FONT(500,12)});ctx.save();ctx.translate(0,25);bars(ctx,w,h-25,d.map((a,i)=>["Centre "+(i+1),a,C.cls[i],a.toFixed(2)]),Math.max(.01,...d));ctx.restore();return false});
-  mount(ch,{init:{sel:75,step:max()},kicker:"clustering geometry",title:"Watch the centres carve out their groups.",lead:"The floor is actual iris petal length and width. Each basin has its minimum at a centre. Colour shows nearest-centre regions; dots show the recorded assignment at this step (these can differ immediately after a centre moves). Species stay hidden until comparison.",label:"Lloyd step",max,fmt:v=>"Round "+stage(v).it+" · "+stage(v).kind,play:"Play clustering",cases:ids,views:[terrain,loss,flower],caption:s=>"<b>Round "+stage(s.step).it+" · "+stage(s.step).kind+"</b> · inertia "+stage(s.step).inertia.toFixed(2)+" cm². This is the recorded state of the actual algorithm.",fit:"fit",sync:(st,refresh,hook)=>hook("onClick",()=>{if(ch.sel)refresh({sel:ch.sel.id})}),select:id=>{const p=ch.P[id];ch.sel=p;ch.onClick(ch.plot.sx(p.x),ch.plot.sy(p.y));ch.dirty=true}});
+  mount(ch,{init:{sel:75,step:max()},kicker:"clustering geometry",title:"Watch the centres carve out their groups.",lead:"The floor is actual iris petal length and width. Each basin has its minimum at a centre. Colour shows nearest-centre regions; dots show the recorded assignment at this step (these can differ immediately after a centre moves). Species stay hidden until comparison.",label:"Lloyd step",max,fmt:v=>"Round "+stage(v).it+" · "+stage(v).kind,play:"Play clustering",cases:ids,views:[terrain,loss,flower,RW.flower(ch,(p,V)=>{const s=stage(V.step);if(!s||!s.C)return -1;const d=s.C.map(q=>Math.hypot(p.x-q[0],p.y-q[1]));return d.indexOf(Math.min(...d))})],caption:s=>"<b>Round "+stage(s.step).it+" · "+stage(s.step).kind+"</b> · inertia "+stage(s.step).inertia.toFixed(2)+" cm². This is the recorded state of the actual algorithm.",fit:"fit",sync:(st,refresh,hook)=>hook("onClick",()=>{if(ch.sel)refresh({sel:ch.sel.id})}),select:id=>{const p=ch.P[id];ch.sel=p;ch.onClick(ch.plot.sx(p.x),ch.plot.sy(p.y));ch.dirty=true}});
  }
  function pca(ch){
   const c=cam(),ids=()=>ch.P.filter(p=>vis(ch,p)&&(ch.hl<0||p.lab===ch.hl)).map(p=>p.id),scores=ch.P.map(p=>pcaProject(ch.m,p.v,3)),scale=Math.max(1,...scores.flat().map(Math.abs)),max=()=>PCA_K.length-1;let hits=[];
   const cloud=pane("The digit cloud","Actual PC1 · PC2 · PC3 scores",(ctx,w,h,V)=>{c.frame(w,h);floor(ctx,c);let k=PCA_K[V.step],p0=ch.P[V.sel];hits=[];const points=ch.P.filter(p=>vis(ch,p)&&(ch.hl<0||p.lab===ch.hl)).map(p=>{const a=scores[p.id],z=(k>=3?a[2]/scale:0)*.5+.5;return {p,q:c.p(a[0]/scale*.5,k>=2?a[1]/scale*.5:0,z)}}).sort((a,b)=>a.q[2]-b.q[2]);for(const {p,q} of points){const col=rampAt(p.lab/9);dot(ctx,q,p===p0?5:1.9,col,p===p0?1:.5);if(p===p0)ring(ctx,q,8);hits.push({id:p.id,x:q[0],y:q[1]})}axis(ctx,c,[-1,0,.5],[1,0,.5],"PC1");axis(ctx,c,[0,-1,.5],[0,1,.5],"PC2");axis(ctx,c,[0,0,.1],[0,0,.95],"PC3");text(ctx,k===1?"Projected onto PC1":k===2?"Projected onto PC1–PC2":"First 3 retained components",w/2,12,{align:"center",col:C.ink});return false},{span:true,cam:c,hit:(x,y)=>closest(hits,x,y)});
   const pixels=pane("Original and reconstructed","64 measured pixels",(ctx,w,h,V)=>{let p=ch.P[V.sel],k=PCA_K[V.step],r=ch.recon(p.v,k),size=Math.min((w-40)/16,(h-60)/8,23);const image=(v,x)=>{for(let i=0;i<64;i++){let z=clamp(v[i]/16,0,1);box(ctx,x+i%8*size,35+Math.floor(i/8)*size,size-1,size-1,mix(C.bg,C.ink,z))}};let x=(w-16*size-16)/2;image(p.v,x);image(r,x+8*size+16);text(ctx,"Original",x,22,{col:C.ink});text(ctx,k+" PCs",x+8*size+16,22,{col:C.ink});text(ctx,"MSE / pixel: "+meanA(r.map((v,i)=>(v-p.v[i])**2)).toFixed(2),w/2,h-10,{align:"center"});return false});
   const variance=pane("Information retained","Cumulative training variance",(ctx,w,h,V)=>{let k=PCA_K[V.step],sum=0,pts=[[0,0]];ch.m.ratio.forEach((v,i)=>{sum+=v;pts.push([(i+1)/64,sum])});let v=pts[k][1];plot(ctx,w,h,pts,[[k/64,v]],["Variance fraction","64 components"]);text(ctx,pct(v,1)+" retained",w-17,16,{align:"right",font:FONT(500,12),col:C.accent});return false});
-  mount(ch,{init:{sel:ids()[0],step:PCA_K.indexOf(ch.k)},kicker:"compression in real feature space",title:"Turn the digit cloud. Remove dimensions.",lead:"Every point is a real handwritten digit projected on the first three training-fitted principal axes. Removing components collapses the cloud onto a plane or line while the selected digit is reconstructed from exactly the retained coefficients.",label:"Components",max,fmt:v=>PCA_K[v]+" / 64",play:"Reveal components",cases:ids,views:[cloud,pixels,variance],caption:s=>"<b>Digit "+ch.P[s.sel].lab+"</b> · "+PCA_K[s.step]+" coefficients instead of 64. The 3D view displays only the first three; reconstruction uses all retained components.",sync:(st,refresh,hook)=>{hook("score",()=>refresh({step:PCA_K.indexOf(ch.k)},!!ch._linkedPcaStep));hook("showSel",p=>refresh({sel:p.id},!!ch._linkedPcaStep));ch.sec.addEventListener("click",e=>{if(e.target.closest(".s-h")){const allowed=ids();if(!allowed.includes(st.s.sel)&&allowed.length)refresh({sel:allowed[0]});else refresh()}})},select:id=>{ch.sel=ch.selP=ch.P[id];ch.showSel(ch.selP);ch.dirty=true},step:i=>{const k=PCA_K[i];if(ch.k!==k){ch._linkedPcaStep=true;try{ch.k=k;ch.settingChanged();ch.score();ch.redrawCards();if(ch.selP)ch.showSel(ch.selP);const input=ch.q(".s-k"),out=ch.q(".s-k-out");if(input)input.value=i;if(out)out.textContent=k}finally{ch._linkedPcaStep=false}}}});
+  mount(ch,{init:{sel:ids()[0],step:PCA_K.indexOf(ch.k)},kicker:"compression in real feature space",title:"Turn the digit cloud. Remove dimensions.",lead:"Every point is a real handwritten digit projected on the first three training-fitted principal axes. Removing components collapses the cloud onto a plane or line while the selected digit is reconstructed from exactly the retained coefficients.",label:"Components",max,fmt:v=>PCA_K[v]+" / 64",play:"Reveal components",cases:ids,views:[cloud,pixels,variance,RW.digit(ch,V=>PCA_K[V.step])],caption:s=>"<b>Digit "+ch.P[s.sel].lab+"</b> · "+PCA_K[s.step]+" coefficients instead of 64. The 3D view displays only the first three; reconstruction uses all retained components.",sync:(st,refresh,hook)=>{hook("score",()=>refresh({step:PCA_K.indexOf(ch.k)},!!ch._linkedPcaStep));hook("showSel",p=>refresh({sel:p.id},!!ch._linkedPcaStep));ch.sec.addEventListener("click",e=>{if(e.target.closest(".s-h")){const allowed=ids();if(!allowed.includes(st.s.sel)&&allowed.length)refresh({sel:allowed[0]});else refresh()}})},select:id=>{ch.sel=ch.selP=ch.P[id];ch.showSel(ch.selP);ch.dirty=true},step:i=>{const k=PCA_K[i];if(ch.k!==k){ch._linkedPcaStep=true;try{ch.k=k;ch.settingChanged();ch.score();ch.redrawCards();if(ch.selP)ch.showSel(ch.selP);const input=ch.q(".s-k"),out=ch.q(".s-k-out");if(input)input.value=i;if(out)out.textContent=k}finally{ch._linkedPcaStep=false}}}});
  }
  function forest(ch){
   const c=cam(),ids=()=>val(ch),max=()=>ch.n,probs=(s)=>ch.trees.slice(0,Math.min(ch.n,Math.round(s.step))).map(t=>treePredict(t,[ch.P[s.sel].x,ch.P[s.sel].y]));
   const orchard=pane("The voting forest","Each tree's actual leaf distribution",(ctx,w,h,V)=>{c.frame(w,h);floor(ctx,c);const P=probs(V),n=ch.n,cols=Math.ceil(Math.sqrt(n)),items=[];for(let i=0;i<n;i++){let x=-.9+1.8*(i%cols+.5)/cols,y=-.9+1.8*(Math.floor(i/cols)+.5)/cols,a=P[i],col=a?C.cls[argmaxA(a)]:C.line,ht=a?.[argmaxA(a)]??.04,base=.72/cols;const z=ht*.85;const points=[[x-base,y-base,0],[x+base,y-base,0],[x+base,y+base,0],[x-base,y+base,0]],top=points.map(p=>[p[0],p[1],z]);for(let k=0;k<4;k++)items.push(poly3(c,[points[k],points[(k+1)%4],top[(k+1)%4],top[k]],mix(col,C.bg,.25+k*.09),{a:a?.9:.35}));items.push(poly3(c,top,col,{a:a?1:.35}))}paint3(ctx,items);text(ctx,"Height = largest leaf probability",w/2,14,{align:"center"});return false},{span:true,cam:c});
   const ballot=pane("Aggregate probabilities","Mean of leaf class shares",(ctx,w,h,V)=>{const P=probs(V),p=[0,0,0];P.forEach(a=>a.forEach((v,i)=>p[i]+=v/Math.max(1,P.length)));bars(ctx,w,h-45,p.map((v,i)=>[ch.names[i],v,C.cls[i],pct(v,0)]),1);text(ctx,P.length?"Prediction: "+ch.names[argmaxA(p)]:"No trees counted",12,h-17,{col:C.ink,font:FONT(500,12)});return false});
   const boot=pane("How trees differ","Actual bootstrap samples",(ctx,w,h,V)=>{let rows=ch.trees.slice(0,Math.min(4,ch.n));let x=70,ww=w-x-12;rows.forEach((t,i)=>{let n=ch.S.train.length,unique=new Set(t.bag).size,y=24+i*40;heading(ctx,"Tree "+(i+1),8,y+12);box(ctx,x,y,ww,16,C.line);box(ctx,x,y,ww*unique/n,16,C.accent,.85);text(ctx,unique+" distinct · "+t.oob.length+" OOB",x,y+30,{font:FONT(400,10)})});return false});
-  mount(ch,{init:{sel:ids()[0],step:max()},kicker:"ensemble diversity",title:"One juice. A forest of independent opinions.",lead:"Every tower represents an actual trained tree. Colour is its leading class and height is the largest class share in the selected juice's leaf. The ensemble averages the full class distributions, not just hard votes.",label:"Trees counted",max,fmt:v=>v+" / "+ch.n,play:"Collect tree votes",cases:ids,views:[orchard,ballot,boot],caption:s=>"<b>Juice "+(s.sel+1)+"</b> · "+Math.min(ch.n,s.step)+" of "+ch.n+" trees counted. The right-hand probabilities are the actual partial ensemble.",fit:"fit",sync:(st,refresh,hook)=>hook("onClick",()=>{if(ch.sel)refresh({sel:ch.sel.id})}),select:id=>{ch.sel=ch.P[id];ch.setSel(ch.selectHTML(ch.sel,forestProba(ch.trees,[ch.sel.x,ch.sel.y])));ch.dirty=true}});
+  mount(ch,{init:{sel:ids()[0],step:max()},kicker:"ensemble diversity",title:"One juice. A forest of independent opinions.",lead:"Every tower represents an actual trained tree. Colour is its leading class and height is the largest class share in the selected juice's leaf. The ensemble averages the full class distributions, not just hard votes.",label:"Trees counted",max,fmt:v=>v+" / "+ch.n,play:"Collect tree votes",cases:ids,views:[orchard,ballot,boot,RW.juices(ch,{kicker:"The tasting panel",tag:"each tree is one taster",aria:"The selected juice in a glass, and one small cup per tree tinted by the grape type that tree names",
+   query:V=>ch.P[V.sel],pred:V=>0,queryLabel:p=>"Juice "+(p.id+1)+" · "+ch.names[p.cls]+" grapes",
+   cups:V=>probs(V).slice(0,36).map(a=>({cls:argmaxA(a),ci:ch.P[V.sel].y})),
+   cupsTitle:V=>{const n=probs(V).length;return n+" tree"+(n===1?"":"s")+" taste it; each cup shows the grape that tree names"+(n>36?" (first 36 drawn)":"")},
+   verdict:V=>{const P=probs(V);if(!P.length)return null;const p=[0,0,0];P.forEach(a=>a.forEach((v,i)=>p[i]+=v/P.length));const k=argmaxA(p);return {cls:k,text:"Forest says "+ch.names[k]+" · "+pct(p[k],0)+(k===ch.P[V.sel].cls?" ✓":" ✕")}}})],caption:s=>"<b>Juice "+(s.sel+1)+"</b> · "+Math.min(ch.n,s.step)+" of "+ch.n+" trees counted. The right-hand probabilities are the actual partial ensemble.",fit:"fit",sync:(st,refresh,hook)=>hook("onClick",()=>{if(ch.sel)refresh({sel:ch.sel.id})}),select:id=>{ch.sel=ch.P[id];ch.setSel(ch.selectHTML(ch.sel,forestProba(ch.trees,[ch.sel.x,ch.sel.y])));ch.dirty=true}});
  }
  function bayes(ch){
   const c=cam(),ids=()=>ch.EM.filter(e=>e.split==="val").map(e=>e.id),max=()=>Math.max(1,ch.ex.used.length),calc=n=>{let used=ch.ex.used.slice(0,n),a=ch.m.logPrior[0],b=ch.m.logPrior[1],seq=[{a,b,p:sigmoid(b-a)}];for(const u of used){a+=u.l0;b+=u.l1;seq.push({a,b,p:sigmoid(b-a)})}return {used,seq,a,b,p:sigmoid(b-a)}};
   const chamber=pane("Evidence in log space","Two class likelihood paths",(ctx,w,h,V)=>{c.frame(w,h);floor(ctx,c);const full=calc(ch.ex.used.length),lo=Math.min(...full.seq.flatMap(s=>[s.a,s.b])),hi=Math.max(...full.seq.flatMap(s=>[s.a,s.b])),z=v=>(v-lo)/Math.max(1,hi-lo)*.9+.03,X=i=>-1+2*i/Math.max(1,ch.ex.used.length);for(let k=0;k<2;k++){const y=k?.55:-.55,col=k?C.c2:C.c1;let prev=null;for(let i=0;i<full.seq.length;i++){const q=c.p(X(i),y,z(k?full.seq[i].b:full.seq[i].a));if(prev)seg(ctx,prev,q,col,i<=V.step?1:.15,i<=V.step?2.6:1);dot(ctx,q,i===V.step?5:2,col,i<=V.step?1:.2);if(i===V.step)ring(ctx,q,8,col);prev=q}let q=c.p(-1,y,z(k?full.seq[0].b:full.seq[0].a));text(ctx,k?"Spam":"Normal",q[0],q[1]-12,{align:"center",col})}axis(ctx,c,[-1,-1,0],[1,-1,0],"Words read");axis(ctx,c,[-1,-1,0],[-1,-1,1],"Log joint score");return false},{span:true,cam:c});
   const post=pane("The inbox verdict","Posterior after selected words",(ctx,w,h,V)=>{let p=calc(V.step).p;bars(ctx,w,h-65,[["Normal",1-p,C.c1,pct(1-p,1)],["Spam",p,C.c2,pct(p,1)]],1);text(ctx,p>=.5?"Spam":"Normal",14,h-25,{font:FONT(500,24),col:p>=.5?C.c2:C.c1});return false});
   const evidence=pane("Words and evidence","Actual log-likelihood contributions",(ctx,w,h,V)=>{const used=calc(V.step).used.slice(-7),m=Math.max(.1,...used.map(u=>Math.abs(u.llr)));let x=w*.46,r=Math.min(25,(h-28)/Math.max(1,used.length));seg(ctx,[x,12],[x,h-15],C.line);used.forEach((u,i)=>{let y=16+i*r,a=u.llr/m*(w*.37);text(ctx,u.w.slice(0,12),x-8,y+10,{align:"right",font:FONT(400,10)});box(ctx,a<0?x+a:x,y,Math.abs(a),12,a>=0?C.c2:C.c1,.8)});text(ctx,"Negative → normal · positive → spam",w/2,h-6,{align:"center",font:FONT(400,9.5)});return false});
-  mount(ch,{init:{sel:ids()[0],step:max()},kicker:"probability from language",title:"Watch an email accumulate evidence.",lead:"The tracks begin at the class log priors and descend as each word adds its log likelihood. Their difference, not their absolute height, determines the posterior. This is the exact multinomial Naive Bayes model for the message above.",label:"Known words read",max,fmt:v=>Math.min(v,ch.ex.used.length)+" / "+ch.ex.used.length,play:"Read the email",cases:ids,views:[chamber,post,evidence],caption:s=>"<b>P(spam) = "+pct(calc(s.step).p,1)+"</b> after "+Math.min(s.step,ch.ex.used.length)+" known words. Unknown vocabulary contributes nothing.",sync:(st,refresh,hook)=>hook("setMsg",()=>refresh({sel:ch.cur?.id??st.s.sel,step:max()})),select:id=>{let e=ch.EM[id];ch.q(".msg").value=e.t;ch.setMsg(e.t,e,false)}});
+  mount(ch,{init:{sel:ids()[0],step:max()},kicker:"probability from language",title:"Watch an email accumulate evidence.",lead:"The tracks begin at the class log priors and descend as each word adds its log likelihood. Their difference, not their absolute height, determines the posterior. This is the exact multinomial Naive Bayes model for the message above.",label:"Known words read",max,fmt:v=>Math.min(v,ch.ex.used.length)+" / "+ch.ex.used.length,play:"Read the email",cases:ids,views:[chamber,post,evidence,RW.email(ch,calc)],caption:s=>"<b>P(spam) = "+pct(calc(s.step).p,1)+"</b> after "+Math.min(s.step,ch.ex.used.length)+" known words. Unknown vocabulary contributes nothing.",sync:(st,refresh,hook)=>hook("setMsg",()=>refresh({sel:ch.cur?.id??st.s.sel,step:max()})),select:id=>{let e=ch.EM[id];ch.q(".msg").value=e.t;ch.setMsg(e.t,e,false)}});
  }
 
  function decisionTree(ch){
@@ -3728,7 +3974,10 @@ const MLX = (() => {
    seg(ctx,[10,100],[w-10,100],C.line);text(ctx,"Prediction after "+r+" rounds",10,115,{font:FONT(500,11),col:C.ink});ctx.save();ctx.translate(0,117);bars(ctx,w,109,modes.map((mode,i)=>[mode==="none"?"Area only":mode==="ordered"?"Ordered":"Naive",Math.max(0,values[i]),mode===ch.enc?C.accent:C.muted,price(values[i],0)]),maxv);ctx.restore();
    text(ctx,"Actual "+price(p.y,0)+" · same floor area: "+p.area+" m²",10,h-10,{font:FONT(500,10),col:C.ink});return false;
   },{h:[244,244]});
-  const lk=mount(ch,{init:{sel:initial(),step:0},kicker:"categorical encoding and symmetric trees",title:"From a neighbourhood name to a price surface.",lead:"Each point uses floor area and the neighbourhood’s encoded price, the two actual model inputs. Flat terraces are the sum of learned symmetric-tree predictions. Select a sale to see which training rows were available to its encoding, then compare ordered, naive and area-only models at the same boosting round.",label:"Boosting round",max,fmt:v=>v+" / "+max(),play:"Build the surface",cases,views:[surface,history,comparison],caption:s=>{const p=ch.P[s.sel],e=evidence(p),estimate=pred(p,s.step);return "<b>"+esc(ch.names[p.nb])+"</b> · "+esc(SPLIT_NAME[p.split])+" · "+p.area+" m² · Ordered statistic = ("+price(e.sum,0)+" + "+price(e.prior,0)+") / "+(e.known.length+1)+" = <b>"+price(e.ordered,1)+"</b>. Naive = "+price(e.naive,1)+". "+(p.split==="train"?"The naive numerator includes this row and later matching rows; ordered excludes them. The global training-mean prior is shared in this teaching implementation. ":"Both encodings use the same complete training history. ")+"Active "+ch.enc+" model: "+price(estimate,1)+"; actual "+price(p.y,0)+". This is simplified CatBoost-style boosting, not full ordered boosting."},fit:"pick",sync:(st,refresh,hook)=>hook("onClick",()=>{if(ch.sel&&vis(ch,ch.sel))refresh({sel:ch.sel.id})}),select:id=>{let p=ch.P[id];ch.sel=p;ch.setSel('<div class="sel-h">'+esc(ch.names[p.nb])+'</div>'+ch.splitBadge(p.split)+'<div class="kv"><span>Floor area</span><strong>'+p.area+' m²</strong></div><div class="kv"><span>Actual price</span><strong>£'+p.y+'k</strong></div><div class="kv"><span>Model (final round)</span><strong>£'+ch.cur.m.F[id].toFixed(0)+'k</strong></div>');ch.dirty=true}});
+  const lk=mount(ch,{init:{sel:initial(),step:0},kicker:"categorical encoding and symmetric trees",title:"From a neighbourhood name to a price surface.",lead:"Each point uses floor area and the neighbourhood’s encoded price, the two actual model inputs. Flat terraces are the sum of learned symmetric-tree predictions. Select a sale to see which training rows were available to its encoding, then compare ordered, naive and area-only models at the same boosting round.",label:"Boosting round",max,fmt:v=>v+" / "+max(),play:"Build the surface",cases,views:[surface,history,comparison,RW.house({kicker:"The sale itself",tag:"neighbourhood on the street sign",aria:"The selected sale drawn as a home with its neighbourhood on a street sign, its floor area, and its actual and predicted prices",
+   tone:()=>C.accent,
+   sale:V=>{const p=ch.P[V.sel];if(!p)return null;const r=Math.min(V.step,max()),v=pred(p,r,ch.cur),e=Math.abs(v-p.y);return {km:p.area<75?1:p.area<120?5:12,sign:ch.names[p.nb],title:"SALE "+(p.id+1)+" · "+SPLIT_NAME[p.split].toUpperCase(),
+     facts:[p.area+" m² floor area",ch.names[p.nb]+": "+p.nTrain+" training sale"+(p.nTrain===1?"":"s")],actual:price(p.y,0),model:price(v,0)+" after "+r+" round"+(r===1?"":"s"),good:e<=0.1*p.y,note:e<=0.1*p.y?"Within 10% of the actual price":"Off by "+price(e,0)}}})],caption:s=>{const p=ch.P[s.sel],e=evidence(p),estimate=pred(p,s.step);return "<b>"+esc(ch.names[p.nb])+"</b> · "+esc(SPLIT_NAME[p.split])+" · "+p.area+" m² · Ordered statistic = ("+price(e.sum,0)+" + "+price(e.prior,0)+") / "+(e.known.length+1)+" = <b>"+price(e.ordered,1)+"</b>. Naive = "+price(e.naive,1)+". "+(p.split==="train"?"The naive numerator includes this row and later matching rows; ordered excludes them. The global training-mean prior is shared in this teaching implementation. ":"Both encodings use the same complete training history. ")+"Active "+ch.enc+" model: "+price(estimate,1)+"; actual "+price(p.y,0)+". This is simplified CatBoost-style boosting, not full ordered boosting."},fit:"pick",sync:(st,refresh,hook)=>hook("onClick",()=>{if(ch.sel&&vis(ch,ch.sel))refresh({sel:ch.sel.id})}),select:id=>{let p=ch.P[id];ch.sel=p;ch.setSel('<div class="sel-h">'+esc(ch.names[p.nb])+'</div>'+ch.splitBadge(p.split)+'<div class="kv"><span>Floor area</span><strong>'+p.area+' m²</strong></div><div class="kv"><span>Actual price</span><strong>£'+p.y+'k</strong></div><div class="kv"><span>Model (final round)</span><strong>£'+ch.cur.m.F[id].toFixed(0)+'k</strong></div>');ch.dirty=true}});
   // Direct case presets expose the three most important regimes without cycling through hundreds of rows.
   const controls=document.createElement("div");controls.className="lk-cat-cases";controls.setAttribute("aria-label","Illustrative sale cases");
   for(const [label,pick] of [["Several earlier sales",initial],["Only one training sale",()=>ch.exRare?.id],["Unseen neighbourhood",()=>ch.vaIdx.find(i=>!ch.P[i].nTrain)]]){const button=document.createElement("button");button.type="button";button.textContent=label;button.onclick=()=>{const id=pick();if(id!==undefined){lk.stopPlay(true);lk.st.set({sel:id},"panel");}};controls.append(button)}
@@ -3743,7 +3992,7 @@ const MLX = (() => {
   }hits=[];const s=stAt(V.step),train=new Map(ch.S.train.map((p,i)=>[p.id,i]));for(const p of ch.P.filter(p=>vis(ch,p))){let a=xy(p.x,p.y),q=c.p(...a,z(score(p,V.step))+.012),i=train.get(p.id),support=i!==undefined&&s.al[i]>1e-8;dot(ctx,q,p.id===V.sel?5:2,C.cls[p.cls],p.id===V.sel?1:p.split==="train"?.38:.8);if(support)ring(ctx,q,3.6,C.cls[p.cls]);if(p.id===V.sel)ring(ctx,q,8);hits.push({id:p.id,x:q[0],y:q[1]})}axis(ctx,c,[-1,-1,0],[1,-1,0],ch.fx);axis(ctx,c,[-1,-1,0],[-1,1,0],ch.fy);text(ctx,"Decision f=0 · margins f=±1 · score scale ±"+scale.toFixed(2),w/2,13,{align:"center",font:FONT(400,10)});return false},{span:true,cam:c,hit:(x,y)=>closest(hits,x,y)});
   const margin=pane("The selected biopsy","Signed score and margin",(ctx,w,h,V)=>{let p=ch.P[V.sel],v=score(p,V.step),m=Math.max(1.4,Math.abs(v)*1.15),X=t=>20+(w-40)*(t+m)/(2*m),y=h*.48;box(ctx,X(-m),y-16,X(0)-X(-m),32,C.c1,.24);box(ctx,X(0),y-16,X(m)-X(0),32,C.c2,.24);box(ctx,X(-1),y-16,X(1)-X(-1),32,C.accent,.18);for(const t of [-1,0,1]){seg(ctx,[X(t),y-23],[X(t),y+23],C.ink,.7);text(ctx,t,X(t),y+37,{align:"center"})}dot(ctx,[X(v),y],6,v>=0?C.c2:C.c1);ring(ctx,[X(v),y],9);text(ctx,"f(x) = "+v.toFixed(3),12,23,{font:FONT(500,15),col:C.ink});text(ctx,"Prediction: "+ch.names[v>=0?1:0],12,h-18,{font:FONT(500,12),col:C.ink});return false});
   const influence=pane("Who shapes the boundary?","Largest signed kernel contributions",(ctx,w,h,V)=>{let p=ch.P[V.sel],s=stAt(V.step),x=ch.sc.t([p.x,p.y]),a=ch.m.X.map((v,i)=>({i,t:s.al[i]*ch.m.y[i]*ch.m.K(v,x)})).filter(v=>Math.abs(v.t)>1e-10).sort((a,b)=>Math.abs(b.t)-Math.abs(a.t)).slice(0,5),m=Math.max(.01,...a.map(v=>Math.abs(v.t))),cx=w*.53;seg(ctx,[cx,16],[cx,h-28],C.line);for(let j=0;j<a.length;j++){let v=a[j],y=18+j*26,d=v.t/m*w*.34;text(ctx,"#"+(ch.S.train[v.i].id+1),8,y+11,{font:FONT(400,10)});box(ctx,d<0?cx+d:cx,y,Math.abs(d),13,d<0?C.c1:C.c2,.85)}text(ctx,"Bias "+s.b.toFixed(2)+" · "+s.al.filter(a=>a>1e-8).length+" support vectors",9,h-9,{font:FONT(400,10)});return false});
-  mount(ch,{init:{sel:ids()[0],step:max()},kicker:"margin geometry",title:"See the street become a decision surface.",lead:"The same real breast-biopsy features as logistic regression, now plotted against the SVM's signed decision function. The zero contour separates classes and ±1 are functional margins. Switch between linear and RBF kernels to see how the surface changes.",label:"Optimisation checkpoint",max,fmt:v=>v>=ch.m.snaps.length?"Final model":"Update "+stAt(v).steps,play:"Optimise the margin",cases:ids,views:[landscape,margin,influence],caption:s=>{let p=ch.P[s.sel],v=score(p,s.step);return "<b>Biopsy "+(p.id+1)+"</b> · "+ch.kind+" kernel · f(x) = "+v.toFixed(3)+" · "+(Math.abs(v)<1?"inside":"outside")+" functional margin. Scores are not probabilities."},fit:"fit",sync:(st,refresh,hook)=>hook("onClick",()=>{if(ch.sel)refresh({sel:ch.sel.id})}),select:id=>{let p=ch.P[id],v=svmDecision(ch.m,ch.sc.t([p.x,p.y]));ch.sel=p;ch.setSel("<div class=\"sel-h\">"+esc(ch.names[p.cls])+" · #"+(p.id+1)+"</div>"+ch.splitBadge(p.split)+"<div class=\"kv\"><span>Model says</span><strong>"+esc(ch.names[v>=0?1:0])+"</strong></div><div class=\"kv\"><span>Score f(x)</span><strong>"+v.toFixed(3)+"</strong></div>");ch.dirty=true}});
+  mount(ch,{init:{sel:ids()[0],step:max()},kicker:"margin geometry",title:"See the street become a decision surface.",lead:"The same real breast-biopsy features as logistic regression, now plotted against the SVM's signed decision function. The zero contour separates classes and ±1 are functional margins. Switch between linear and RBF kernels to see how the surface changes.",label:"Optimisation checkpoint",max,fmt:v=>v>=ch.m.snaps.length?"Final model":"Update "+stAt(v).steps,play:"Optimise the margin",cases:ids,views:[landscape,margin,influence,RW.biopsy(ch,(p,V)=>{const v=score(p,V.step);return {mal:v>=0,label:ch.names[v>=0?1:0],extra:"f(x) = "+v.toFixed(2)}})],caption:s=>{let p=ch.P[s.sel],v=score(p,s.step);return "<b>Biopsy "+(p.id+1)+"</b> · "+ch.kind+" kernel · f(x) = "+v.toFixed(3)+" · "+(Math.abs(v)<1?"inside":"outside")+" functional margin. Scores are not probabilities."},fit:"fit",sync:(st,refresh,hook)=>hook("onClick",()=>{if(ch.sel)refresh({sel:ch.sel.id})}),select:id=>{let p=ch.P[id],v=svmDecision(ch.m,ch.sc.t([p.x,p.y]));ch.sel=p;ch.setSel("<div class=\"sel-h\">"+esc(ch.names[p.cls])+" · #"+(p.id+1)+"</div>"+ch.splitBadge(p.split)+"<div class=\"kv\"><span>Model says</span><strong>"+esc(ch.names[v>=0?1:0])+"</strong></div><div class=\"kv\"><span>Score f(x)</span><strong>"+v.toFixed(3)+"</strong></div>");ch.dirty=true}});
  }
 
  return {linreg:linear,forest,nb:bayes,knn:neighbours,kmeans:clusters,pca,tree:decisionTree,cat,svm};
