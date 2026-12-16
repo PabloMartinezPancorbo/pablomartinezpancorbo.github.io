@@ -3467,7 +3467,7 @@ const MLX = (() => {
  function cat(ch){
   const c=cam(), max=()=>ch.cur.m.trees.length;
   const ordered=()=>ch.res.ordered.E, naive=()=>ch.res.naive.E;
-  const cases=()=>{const E=ordered(), common=E.order.filter(i=>ch.P[i].nTrain>=4), rare=E.order.filter(i=>ch.P[i].nTrain===1);return [...new Set([...common,...rare,...ch.vaIdx,...(ch.revealed?ch.teIdx:[])])]};
+  const cases=()=>{const E=ordered(), common=E.order.filter(i=>ch.P[i].nTrain>=4), rare=E.order.filter(i=>ch.P[i].nTrain===1);return [...new Set([...common,...rare,...E.order,...ch.vaIdx,...(ch.revealed?ch.teIdx:[])])]};
   const initial=()=>{const E=ordered(),p=E.order.find(i=>{let q=ch.P[i];return q.nTrain>=4&&q.nTrain<=6&&E.order.slice(0,E.order.indexOf(i)).filter(j=>ch.P[j].nb===q.nb).length===2});return p??cases()[0]};
   const price=(v,n=1)=>"£"+v.toFixed(n)+"k";
   const pred=(p,n,R=ch.cur)=>{let m=R.m,x=R.X[p.id],v=m.base;for(let i=0;i<Math.min(n,m.trees.length);i++)v+=m.lr*m.trees[i].predict(x);return v};
@@ -3519,7 +3519,7 @@ const MLX = (() => {
    text(ctx,"Round "+n+" / "+max()+" · "+(ch.enc==="none"?"area only":ch.enc+" encoding"),10,15,{font:FONT(500,10),col:C.muted});
    dot(ctx,[12,h-39],4,C.ink);text(ctx,"Actual "+price(p.y,0),22,h-35,{col:C.ink,font:FONT(500,10)});
    dot(ctx,[12,h-22],4,C.accent);text(ctx,"Estimate "+price(estimate,0),22,h-18,{col:C.accent,font:FONT(500,10)});
-   text(ctx,g.features===2?"Terraces = exact tree partitions":"Extrusion only: model ignores neighbourhood",w-7,15,{align:"right",font:FONT(400,9),col:C.muted});return false;
+   text(ctx,g.features===2?"Terraces = exact tree partitions":"Extrusion only: model ignores neighbourhood",10,29,{font:FONT(400,9),col:C.muted});return false;
   },{span:true,cam:c,hit:(x,y)=>closest(hits,x,y)});
   let historyHits=[];
   const history=pane("What could this row know?","Actual random training order",(ctx,w,h,V)=>{
