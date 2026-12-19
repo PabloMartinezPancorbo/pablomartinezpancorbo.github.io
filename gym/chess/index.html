@@ -55,8 +55,8 @@
 <div class="panel-heading"><h2>Train the agents</h2><span class="status-tag" id="training-badge">Idle</span></div>
 <p class="small-detail">Two separate networks, optimisers, replay buffers and training histories. Pick a model to train or let both learn together. Training runs in a worker without changing the weights of an in-progress visible match.</p>
 <div class="profile-grid">
-<button type="button" class="profile-card" id="profile-a" aria-pressed="true"><span class="eyebrow">Model A</span><strong>Monte Carlo</strong><span>Learn from the final result of the entire game.</span><div class="profile-metrics"><div><b id="a-games">0</b><small>Games</small></div><div><b id="a-updates">0</b><small>Updates</small></div><div><b id="a-human">0</b><small>Human games</small></div></div></button>
-<button type="button" class="profile-card" id="profile-b" aria-pressed="false"><span class="eyebrow">Model B</span><strong>TD(0)</strong><span>Learn by bootstrapping from the next afterstate.</span><div class="profile-metrics"><div><b id="b-games">0</b><small>Games</small></div><div><b id="b-updates">0</b><small>Updates</small></div><div><b id="b-human">0</b><small>Human games</small></div></div></button>
+<button type="button" class="profile-card" id="profile-a" aria-pressed="true"><span class="eyebrow">Model A</span><strong>Monte Carlo</strong><span>Learn from the final result of the entire game.</span><div class="profile-metrics"><div><b id="a-games">0</b><small>Learned games</small></div><div><b id="a-updates">0</b><small>Updates</small></div><div><b id="a-human">0</b><small>Human games</small></div></div></button>
+<button type="button" class="profile-card" id="profile-b" aria-pressed="false"><span class="eyebrow">Model B</span><strong>TD(0)</strong><span>Learn by bootstrapping from the next afterstate.</span><div class="profile-metrics"><div><b id="b-games">0</b><small>Learned games</small></div><div><b id="b-updates">0</b><small>Updates</small></div><div><b id="b-human">0</b><small>Human games</small></div></div></button>
 </div>
 <div class="training-grid">
 <div>
