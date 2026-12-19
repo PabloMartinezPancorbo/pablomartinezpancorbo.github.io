@@ -237,7 +237,18 @@
     if (brain === 'net') agent.episodes++; else if (brain === 'table') agent.endEpisode();
     if (policyMode()) {
       stageAttempts++; stageWins += +(result === 'escaped');
-      if(stageAttempts>=20){ if(stageWins>=18) curriculumSize=Math.min(size,curriculumSize===3?5:curriculumSize===5?7:curriculumSize===7?10:14); stageAttempts=stageWins=0; }
+      if(stageAttempts>=20){
+        if(stageWins>=18 && curriculumSize<size){
+          let wins=0;
+          for(let i=0;i<20;i++){
+            const e=new Maze.NetMazeEnv(checkedMaze(curriculumSize),walls);
+            let o;do{o=e.step(Maze.ACTIONS[agent.choose(e.features(),false)]);}while(!o.done);
+            wins+=+(o.result==='escaped');
+          }
+          if(wins>=18) curriculumSize=Math.min(size,curriculumSize===3?5:curriculumSize===5?7:curriculumSize===7?10:14);
+        }
+        stageAttempts=stageWins=0;
+      }
       maze = checkedMaze(curriculumSize); best = Maze.shortest(maze);
       $('p-short').textContent = $('a-short').textContent = best;
       env.setMaze(maze,walls); resetPlay(); clearExperiment();
@@ -249,7 +260,7 @@
   const netPanel = new Viz.Panel($('inside-net'), {brain: 'net'});
   const notes = {
     table: 'Lookup table. Rewards: −1 per step, −5 for hitting a wall (or the end of the attempt when walls are deadly), +100 for the exit. On the maze, shading shows how close to the exit it thinks each tile is and arrows show its preferred move.',
-    ppo: 'Experimental PPO with GAE, short rollouts and random solvable mazes. Curriculum advances after 18 of 20 training escapes; this is not independent validation.',
+    ppo: 'Experimental PPO with GAE, short rollouts and random solvable mazes. Curriculum advances after 18 of 20 training escapes and 18 of 20 fresh greedy validation escapes.',
     reinforce: 'Experimental REINFORCE policy gradient. Learns from scratch across a new solvable random maze every episode, retaining its policy and learned baseline. Entropy regularisation encourages exploration. The displayed percentages show actual action probabilities, not Q-values. Learning is not guaranteed to improve every attempt.',
     net: 'Neural network trained offline on thousands of random small and medium mazes. It sees the walls in a 7 × 7 window around it, breadcrumbs (how often it has stood on the tiles next to it), its last move and the direction of the exit. It does not learn here: every new maze is new to it.',
   };
@@ -318,7 +329,7 @@
       const s = env.features(new Float32Array(Maze.FEATURES));
       const a = agent.choose(s), out = env.step(Maze.ACTIONS[a]);
       agent.remember(s,a,out.reward,env.features(new Float32Array(Maze.FEATURES)),out.done,out.done && out.result !== 'gave up');
-      if (render) renderPolicy(s);
+      if (render) renderPolicy(env.features());
       if (out.done) finishAttempt(out.result);
       return;
     }
