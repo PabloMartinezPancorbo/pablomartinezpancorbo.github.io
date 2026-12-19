@@ -18,6 +18,7 @@
     .legend .simple i { background:var(--accent) }
     .legend .netl i { background:var(--ink) }
     .legend .winl i { background:var(--accent) }
+    .legend .bothl i { background:var(--teal) }
     .compare .chip.primary { margin-top:1em }
     .compare .status { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-top:.8em; min-height:1.3em }
   </style>
@@ -77,6 +78,7 @@
             <span>Agent</span>
             <button class="chip" data-kind="trained" type="button" aria-pressed="true">Network, measures routes</button>
             <button class="chip" data-kind="window" type="button" aria-pressed="false">Network, sees a 9 × 9 window</button>
+            <button class="chip" data-kind="both" type="button" aria-pressed="false">Network, sees both</button>
             <button class="chip" data-kind="net" type="button" aria-pressed="false">Network, learning live</button>
             <button class="chip" data-kind="near" type="button" aria-pressed="false">Table, sees the wisps</button>
             <button class="chip" data-kind="simple" type="button" aria-pressed="false">Table, blind to the wisps</button>
@@ -124,20 +126,25 @@
 
         <div class="compare agent-only">
           <p class="eyebrow">Experiment</p>
-          <h2>Routes or a window?</h2>
-          <p class="note">Two ways for a network to see the maze. One measures, for each direction, how far it is along the corridors to the nearest seed, lantern, wisp and pale wisp: 22 numbers. The other sees a 9 × 9 window of the maze around the hero, as in Snake and Maze runner, plus where each wisp was a move ago: 492 numbers. Both were trained offline with the same rewards, the same learner and the same budget of 600,000 moves, twice each with different seeds, and tested on 200 attempts with wisps they never trained against.</p>
+          <h2>Routes, a window, or both?</h2>
+          <p class="note">Two ways for a network to see the maze. One measures, for each direction, how far it is along the corridors to the nearest seed, lantern, wisp and pale wisp: 22 numbers. The other sees a 9 × 9 window of the maze around the hero, as in Snake and Maze runner, plus where each wisp was a move ago: 492 numbers. The third sees both: 514 numbers. All were trained offline with the same rewards, the same learner and the same budget of 600,000 moves, twice each with different seeds, and tested on 200 attempts with wisps they never trained against.</p>
           <canvas class="chart" id="exp2-chart" aria-label="Share of the maze eaten while training, for each way of seeing"></canvas>
           <div class="legend"><span class="netl"><i></i>Measures routes</span><span class="winl"><i></i>Sees a window</span></div>
+          <p class="note">Share of the maze eaten while training. Sees both is not drawn: its training was scored on mazes cleared as well as share eaten, so its curve is on a different scale.</p>
           <table>
-            <thead><tr><th></th><th>Measures routes</th><th>Sees a 9 × 9 window</th></tr></thead>
+            <thead><tr><th></th><th>Routes</th><th>Window</th><th>Both</th></tr></thead>
             <tbody>
-              <tr><td>What it sees</td><td><b>22 numbers</b></td><td><b>492 numbers</b></td></tr>
-              <tr><td>Network</td><td><b>22 → 64 → 64 → 4</b></td><td><b>492 → 128 → 64 → 4</b></td></tr>
-              <tr><td>Maze eaten (test)</td><td><b id="e2-eaten-routes">–</b></td><td><b id="e2-eaten-window">–</b></td></tr>
-              <tr><td>Mazes cleared (test)</td><td><b id="e2-cleared-routes">–</b></td><td><b id="e2-cleared-window">–</b></td></tr>
+              <tr><td>What it sees</td><td><b>22 numbers</b></td><td><b>492 numbers</b></td><td><b>514 numbers</b></td></tr>
+              <tr><td>Network</td><td><b>22 → 64 → 64 → 4</b></td><td><b>492 → 128 → 64 → 4</b></td><td><b>514 → 128 → 64 → 4</b></td></tr>
+              <tr><td>Maze eaten (test)</td><td><b id="e2-eaten-routes">–</b></td><td><b id="e2-eaten-window">–</b></td><td><b id="e2-eaten-both">–</b></td></tr>
+              <tr><td>Mazes cleared (test)</td><td><b id="e2-cleared-routes">–</b></td><td><b id="e2-cleared-window">–</b></td><td><b id="e2-cleared-both">–</b></td></tr>
+              <tr><td>Moves that undo the last one</td><td><b id="e2-rev-routes">–</b></td><td><b id="e2-rev-window">–</b></td><td><b id="e2-rev-both">–</b></td></tr>
+              <tr><td>Moves within 3 steps of a dangerous wisp</td><td><b id="e2-near-routes">–</b></td><td><b id="e2-near-window">–</b></td><td><b id="e2-near-both">–</b></td></tr>
+              <tr><td>Steps to nearest wisp: pale (hunter) / dangerous (prey)</td><td><b id="e2-modes-routes">–</b></td><td><b id="e2-modes-window">–</b></td><td><b id="e2-modes-both">–</b></td></tr>
             </tbody>
           </table>
           <p class="note" id="exp2-note">Loading results…</p>
+          <p class="note">The last three rows measure how each network plays. A human would rarely undo a move, would keep away from wisps that can eat them, and would close in on pale ones: a smaller first number than second in the last row. None of these networks does that yet.</p>
         </div>
       </div>
     </main>
@@ -146,8 +153,8 @@
   <script src="../viz.js?v=4"></script>
   <script src="../nn.js?v=3"></script>
   <script src="../rl/motion.js?v=1"></script>
-  <script src="chase.js?v=3"></script>
+  <script src="chase.js?v=4"></script>
   <script src="../display.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
