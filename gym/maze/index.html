@@ -31,7 +31,7 @@
     #policy-decimal-row { margin:.5rem 0; }
     #policy-status { font-variant-numeric:tabular-nums; white-space:nowrap; font-size:clamp(10px,3vw,14px); }
     #inside-policy { min-width:0; }
-    #neural-algorithm[hidden] { display:none; }
+    #training-strategy[hidden], #neural-algorithm[hidden] { display:none; }
     #policy-curriculum { white-space:nowrap; font-size:clamp(10px,3vw,14px); font-variant-numeric:tabular-nums; }
   </style>
 </head>
@@ -114,6 +114,12 @@
             <button class="chip" data-brain="reinforce" type="button" aria-pressed="false">REINFORCE (live)</button>
             <button class="chip" data-brain="ppo" type="button" aria-pressed="false">PPO (live)</button>
           </div>
+          <div class="edges" id="training-strategy" role="group" aria-label="Training strategy" hidden>
+            <span>Training</span>
+            <button class="chip" data-strategy="direct" type="button" aria-pressed="true">Direct</button>
+            <button class="chip" data-strategy="curriculum" type="button" aria-pressed="false">Curriculum</button>
+            <p class="note">Direct uses the selected size. Curriculum starts small and progresses to the selected size. Changing strategy restarts training.</p>
+          </div>
         </div>
         <div class="stats agent-only">
           <div><span>Attempts</span><b id="a-eps">0</b></div>
@@ -182,6 +188,6 @@
   <script src="maze.js?v=3"></script>
   <script src="../display.js?v=2"></script>
   <script src="../rl/learners.js?v=3"></script>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>
