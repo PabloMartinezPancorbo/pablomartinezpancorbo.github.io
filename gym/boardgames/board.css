@@ -1,0 +1,51 @@
+/* Shared board-game lab, aligned with Retro RL Gym's portfolio styling. */
+.boardlab{display:grid;grid-template-columns:minmax(0,570px) minmax(0,1fr);gap:clamp(1.4rem,4vw,3rem);padding-bottom:3rem;align-items:start}
+.boardlab>div{min-width:0}
+.board-shell{background:#182522;border:1px solid #263b33;border-radius:12px;padding:10px;color:#e5eddf;box-shadow:0 12px 28px #15231a20}
+.board-top,.board-bottom{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.25rem .4rem;font:500 .83rem/1.5 var(--mono);min-height:28px}
+.board-top span:last-child,.board-bottom span:last-child{color:#9ab7a9}
+.squares{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));aspect-ratio:1;overflow:hidden;border-radius:5px}
+.square{position:relative;aspect-ratio:1;display:grid;place-items:center;min-width:0;min-height:0;line-height:1;background:#e0e4ca;touch-action:manipulation;cursor:pointer;padding:0;border:0;border-radius:0}
+.square.dark{background:#668b72}
+.square.last{box-shadow:inset 0 0 0 4px #edc66b9c}
+.square.selected{box-shadow:inset 0 0 0 4px #e9bf53}
+.square.legal::after{content:"";position:absolute;width:24%;height:24%;border-radius:50%;background:#183f3290;pointer-events:none}
+.square.legal.occupied::after{width:90%;height:90%;background:none;border:4px solid #204c41b0}
+.square:focus-visible{outline:3px solid #e8b74e;outline-offset:-3px;z-index:2}
+.square .coord{position:absolute;font:700 clamp(9px,1.6vw,13px)/1 var(--mono);pointer-events:none;color:#315b48}
+.square.dark .coord{color:#f5efd8}
+.coord.file{bottom:3px;right:4px}.coord.rank{top:3px;left:4px}
+.piece{font-family:"DejaVu Sans","Segoe UI Symbol","Noto Sans Symbols 2",serif;font-size:clamp(24px,7.1vw,60px);line-height:1;position:relative;pointer-events:none}
+.piece.white{color:#fff8da;text-shadow:0 1px #16261f,1px 0 #16261f,-1px 0 #16261f,0 -1px #16261f,0 2px 4px #14271c80}
+.piece.black{color:#172824;text-shadow:0 1px #abc3a2,0 2px 4px #14271c70}
+.disc{width:72%;aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;box-shadow:0 2px 0 1px #182a2580, inset 0 0 0 4px #ffffff32;border:2px solid #122b23}
+.disc.white{background:#f1d99e;color:#684c28}.disc.black{background:#30423c;color:#d7d9ab}.disc:before{content:"";position:absolute;width:76%;height:76%;border:1px solid currentColor;border-radius:50%;opacity:.6}
+.disc.king:after{content:"★";font-size:clamp(13px,3.6vw,30px);line-height:1}
+.board-status{font-weight:700;line-height:1.4;margin:.8rem 0 .2rem;min-height:2.8em}
+.boardlab .controls{margin:.65rem 0 1rem}
+.boardlab .chip:disabled{opacity:.4;cursor:not-allowed}
+.board-config{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:.8rem 0}
+.board-config label{font-size:.78rem;font-weight:700;color:var(--body);display:flex;flex-direction:column;gap:.3rem}
+.board-config select{width:100%;padding:.55rem .5rem;border:1px solid var(--line);border-radius:7px;color:var(--ink);background:var(--paper);font-size:.92rem}
+.boardlab h2{font-size:clamp(1.45rem,3vw,1.9rem);margin:0 0 .5rem}
+.boardlab .note{margin-top:.65rem}
+.board-panel{padding:1.15rem 0;border-top:1px solid var(--line)}
+.board-panel:first-child{border-top:0;padding-top:0}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;border-block:1px solid var(--line);padding:.75rem 0}
+.metrics span{display:block;font:400 .7rem/1.3 var(--mono);color:var(--teal);text-transform:uppercase}
+.metrics b{font:700 1.55rem/1.2 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.wdl{display:flex;height:10px;border-radius:4px;overflow:hidden;background:var(--line);margin:.65rem 0}
+.wdl span:nth-child(1){background:#4e9278}.wdl span:nth-child(2){background:#a8a997}.wdl span:nth-child(3){background:#c56757}
+.wdl-label{display:flex;justify-content:space-between;gap:.3rem;font-size:.82rem;font-variant-numeric:tabular-nums}
+.scoretable{width:100%;table-layout:fixed;border-collapse:collapse;margin:.75rem 0;font:400 .85rem/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.scoretable th,.scoretable td{padding:.4rem .35rem;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:2.4rem}
+.scoretable th:last-child,.scoretable td:last-child{text-align:right;width:34%}
+.scoretable tr:first-child td{color:var(--teal);font-weight:700}
+#history{display:block;width:100%;height:88px;margin:.3rem 0}
+#move-log{max-height:130px;overflow:auto;font:400 .82rem/1.9 var(--mono);overflow-wrap:anywhere;color:var(--body)}
+#choices{display:flex;flex-wrap:wrap;gap:.35rem;margin:.45rem 0}#choices:empty{display:none}
+.boardlab [hidden]{display:none!important}
+.eval-box{margin-top:.6rem;padding:.7rem;border:1px solid var(--line);border-radius:7px;font-size:.9rem;min-height:3em}
+.small-detail{font-size:.83rem;color:var(--body);line-height:1.55}
+@media(max-width:860px){.boardlab{grid-template-columns:1fr}.board-shell{max-width:570px}.piece{font-size:clamp(24px,9.4vw,61px)}}
+@media(max-width:420px){.board-shell{padding:5px}.board-config{gap:.5rem}.board-config select{font-size:.82rem;padding:.5rem .3rem}.board-bottom,.board-top{font-size:.72rem}.metrics b{font-size:1.25rem}}
