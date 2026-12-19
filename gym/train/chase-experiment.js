@@ -25,7 +25,7 @@ for (const spec of runs) {
   fs.unlinkSync(tmp);
   const seed = Number((/-(\d+)\.json$/.exec(file) || [])[1]) || null;
   (result[arm] = result[arm] || []).push({seed, moves: d.moves, episodes: d.episodes, validation: d.test, evaluation: d.evaluation,
-    behaviour: measure(file, sense, arm.startsWith('hunt')), curve: d.curve.map(p => ({episodes: p.episodes, avg: p.avg}))});
+    behaviour: measure(file, sense, arm.startsWith('hunt')), curve: d.curve.map(p => ({episodes: p.episodes, moves: p.moves, avg: p.avg}))});
   console.log(arm, file, 'validation', d.test, 'test', d.evaluation.eaten, d.evaluation.cleared);
 }
 fs.writeFileSync(out, JSON.stringify(result));
