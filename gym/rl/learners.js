@@ -54,7 +54,48 @@
       this.net=NN.MLP.fromJSON(data.network);if(this.baseline)this.baseline=new NN.MLP(this.baseline.sizes,this.random);this.trajectory=[];this.steps=0;this.episodes=0;
     }
   }
-  const registry=Object.freeze({ddqn:NN.DQNAgent,reinforce:ReinforceAgent});
+  // On-policy clipped PPO, separate actor and critic, bootstrapped GAE.
+  function gae(rewards,values,nextValues,terminated,boundary,gamma,lambda){
+    const out=new Array(rewards.length);let a=0;
+    for(let i=rewards.length-1;i>=0;i--){
+      const delta=rewards[i]+gamma*(terminated[i]?0:nextValues[i])-values[i];
+      out[i]=a=delta+gamma*lambda*(boundary[i]?0:a);
+    }return out;
+  }
+  class PPOAgent extends ReinforceAgent {
+    constructor(inputs,actions,o={}){
+      super(inputs,actions,{...o,baseline:true});
+      this.lambda=o.lambda??.95;this.clip=o.clip??.2;this.rollout=o.rollout??128;
+      this.epochs=o.epochs??4;this.entropy=o.entropy??.01;this.minibatch=o.minibatch??32;
+      this.updates=0;
+    }
+    remember(s,a,r,s2,done,terminated=done){
+      this.trajectory.push({x:Float32Array.from(s),a,r,p:this.probabilities(s)[a],v:this.baseline.forward(s)[0],nv:terminated?0:this.baseline.forward(s2)[0],done,terminated});
+      this.steps++;if(done)this.episodes++;if(this.trajectory.length>=this.rollout)this.learn();
+    }
+    learn(){
+      const t=this.trajectory;if(!t.length)return;
+      const adv=gae(t.map(x=>x.r),t.map(x=>x.v),t.map(x=>x.nv),t.map(x=>x.terminated),t.map(x=>x.done),this.gamma,this.lambda);
+      const mean=adv.reduce((a,b)=>a+b,0)/adv.length,sd=Math.sqrt(adv.reduce((a,b)=>a+(b-mean)**2,0)/adv.length+1e-8);
+      for(let epoch=0;epoch<this.epochs;epoch++){
+        const ids=t.map((_,i)=>i);for(let i=ids.length-1;i>0;i--){const j=Math.floor(this.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}
+        for(let k=0;k<ids.length;k+=this.minibatch){
+          const actor=[],critic=[];
+          for(const i of ids.slice(k,k+this.minibatch)){
+            const x=t[i],p=this.probabilities(x.x),ratio=p[x.a]/Math.max(x.p,1e-30),A=(adv[i]-mean)/sd;
+            const active=!(A>0&&ratio>1+this.clip||A<0&&ratio<1-this.clip);
+            const h=p.reduce((a,v)=>a+v*Math.log(Math.max(v,1e-30)),0);
+            actor.push({x:x.x,grad:Float32Array.from(p,(v,j)=>(active?A*ratio*(v-(j===x.a?1:0)):0)+this.entropy*v*(Math.log(Math.max(v,1e-30))-h))});
+            critic.push({x:x.x,grad:Float32Array.of(this.baseline.forward(x.x)[0]-x.v-adv[i])});
+          }
+          this.net.train(actor,this.lr);this.baseline.train(critic,this.lr);
+        }
+      }this.trajectory=[];this.updates++;
+    }
+    exportWeights(){return {...super.exportWeights(),algorithm:"ppo"};}
+    importWeights(data){if(data.algorithm!=="ppo")throw Error("Incompatible PPO weights");super.importWeights({...data,algorithm:"reinforce"});this.updates=0;}
+  }
+  const registry=Object.freeze({ddqn:NN.DQNAgent,reinforce:ReinforceAgent,ppo:PPOAgent});
   function create(id,inputs,actions,options){if(!Object.prototype.hasOwnProperty.call(registry,id))throw Error("Unknown learner: "+id);return new registry[id](inputs,actions,options);}
-  return {softmax,returns,ReinforceAgent,registry,create};
+  return {softmax,returns,gae,ReinforceAgent,PPOAgent,registry,create};
 });
