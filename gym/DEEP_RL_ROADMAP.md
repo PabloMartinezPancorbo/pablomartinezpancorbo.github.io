@@ -107,5 +107,8 @@ For each algorithm: reference equations and paper; deterministic unit tests (inc
 - Commit 17dd013: experimental PPO with separate actor/critic, clipped surrogate, normalized GAE, shuffled minibatches, entropy and termination-aware bootstrapping. GAE arithmetic test passed; three bandit seeds after 512 decisions reached optimal-action probabilities .988805, .994113, .996794.
 - Maze pilot: [{"seed":42,"train":33,"test":14,"steps":2049},{"seed":43,"train":28,"test":13,"steps":2168},{"seed":44,"train":22,"test":15,"steps":2535}]. 40 training mazes (seeds 1–40), 20 frozen stochastic evaluation mazes (1001–1020), 3x3 rooms, hidden [16], lr .001, gamma .99, default PPO settings. Evaluation sampling uses agent RNG after training. No claim of superiority or large-maze readiness. Curriculum, persistent tests, gradient clipping, KL diagnostics and UI remain pending.
 
+## Live PPO and curriculum integration
+- 12e2512 / 5adc9a9: PPO and REINFORCE live selector, separate architecture/algorithm controls, fixed probability table, random solvable mazes and progressive curriculum 3/5/7/10/14 rooms capped by selected size. Promotion now requires 18/20 training escapes and 18/20 fresh greedy validation escapes, without updates during validation. Validation is not a final test; random browser seeds are not persisted yet. Browser rendering and actual curriculum progression not verified. Spatial memory, independent final evaluation and persistent tests remain open.
+
 ## Maintenance
 Update this roadmap as implementation progresses; record empirical outcomes in RESEARCH.md or linked experiment logs. First milestone: audit existing learners and establish shared contracts, then implement REINFORCE, A2C and PPO alongside faithful DQN controls.
