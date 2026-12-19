@@ -2,7 +2,7 @@
 
 // Held-out evaluation for Lantern Maze (Node.js).
 //
-//   node gym/train/chase-eval.js <network.json> [routes|window] [output.json]
+//   node gym/train/chase-eval.js <network.json> [routes|window|both] [output.json]
 //   node gym/train/chase-eval.js baselines
 //
 // Plays 200 attempts greedily (no exploring) with wisp seeds 20000–20199, which are never
@@ -14,7 +14,7 @@ const SEEDS = Array.from({length: 200}, (_, i) => 20000 + i);
 
 function makeEnv(seed, sense) {
   const env = new C.ChaseEnv({random: G.seeded(seed), sense});
-  return sense === 'window' ? Motion.wrap(env, C.WISP_LAYER) : env;
+  return sense === 'routes' ? env : Motion.wrap(env, C.WISP_LAYER);
 }
 function evaluate(policy, sense = 'routes') {
   let eaten = 0, cleared = 0;
