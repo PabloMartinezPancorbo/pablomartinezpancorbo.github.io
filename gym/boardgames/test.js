@@ -25,3 +25,31 @@ for(const game of ['chess','checkers']){
  console.log(game,'learning:',a.games,'games,',a.updates,'updates, frozen evaluation:',o1);
 }
 console.log('All board-game tests passed.');
+
+
+// Adversarial lab: independent MC and TD networks, frozen evaluation, actual decision traces.
+const B=require('./arena');
+for(const game of ['chess','checkers']){
+ const r=A.rng(340),models={a:new B.Learner('a',A.rng(11)),b:new B.Learner('b',A.rng(12))};
+ const a0=JSON.stringify(models.a.snapshot()),b0=JSON.stringify(models.b.snapshot());
+ const g=new R.Game(game);
+ for(const kind of ['a','b','random','minimax','minimax3']){
+  const d=B.inspect(g,kind,models[kind],A.rng(4));assert(g.moves.includes(d.chosen.m));assert.equal(d.options.length,g.moves.length);
+  if(B.isModel(kind)){assert.deepEqual(d.network.activations.map(a=>a.length),[146,32,16,1]);assert(Math.abs(Math.tanh(d.network.activations[3][0])-d.chosen.score)<1e-6);}
+  else if(kind==='random')assert(Math.abs(d.options.reduce((s,o)=>s+o.score,0)-1)<1e-9);
+  else assert(d.details.nodes>0&&d.chosen.pv.length>0);
+ }
+ for(let i=0;i<6;i++)B.contest(game,models,{white:i%2?'a':'b',black:i%2?'b':'a',learn:['a','b'],mode:'endgame',random:r});
+ assert(models.a.games>0&&models.b.games>0);assert.notEqual(JSON.stringify(models.a.snapshot()),a0);assert.notEqual(JSON.stringify(models.b.snapshot()),b0);
+ assert.equal(models.a.last.bootstrap,false);assert(models.b.replay.some(rec=>rec.next));
+ const snapshots=JSON.stringify([models.a.snapshot(),models.b.snapshot()]);
+ const ev=B.contest(game,models,{white:'a',black:'b',mode:'endgame',random:A.rng(19)});assert.equal(JSON.stringify([models.a.snapshot(),models.b.snapshot()]),snapshots);
+ // Only Model A receives a trace from a real completed human-versus-agent game.
+ const h=A.start(game,'endgame',r),trace=[];let n=0;while(!h.result&&n<180){n++;const m=A.choose(h.moves,r);if(h.s.turn===1)trace.push(B.traceMove(h,m,n));else h.step(m);}
+ trace.totalPly=n;const untouched=JSON.stringify(models.b.snapshot());
+ if(trace.length){models.a.learn(trace,h.result?.winner||0,'human');assert.equal(models.a.humanGames,1);assert.equal(JSON.stringify(models.b.snapshot()),untouched);}
+ const bbefore=JSON.stringify(models.b.snapshot());const league=B.clone('b',models.b);
+ B.contest(game,models,{white:'a',black:'b',mode:'endgame',learn:['a'],random:r,opponentModels:{b:league}});assert.equal(JSON.stringify(models.b.snapshot()),bbefore);
+ console.log(game,'competitive updates:',models.a.updates,models.b.updates,'frozen evaluation:',ev.reason);
+}
+console.log('Competitive arena tests passed.');
