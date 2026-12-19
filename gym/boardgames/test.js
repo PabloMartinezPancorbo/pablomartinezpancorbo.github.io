@@ -53,3 +53,5 @@ for(const game of ['chess','checkers']){
  console.log(game,'competitive updates:',models.a.updates,models.b.updates,'frozen evaluation:',ev.reason);
 }
 console.log('Competitive arena tests passed.');
+for(const game of ['chess','checkers']){const r=A.rng(82);for(let i=0;i<12;i++){const g=B.tacticalStart(game,r);assert(!g.result&&g.moves.length);assert(g.moves.some(m=>{const s=R.apply(g.s,m);return R.outcome(s,R.legal(s))?.winner===g.s.turn;}));if(game==='chess')assert(!R.inCheck(g.s,-g.s.turn));}}
+console.log('Tactical curriculum legality and immediate-win tests passed.');
