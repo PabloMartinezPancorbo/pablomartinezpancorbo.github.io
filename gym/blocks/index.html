@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brick Fall: play it, or watch an agent learn it · Retro RL Gym</title>
+  <meta name="description" content="A falling-block puzzle: fill rows to clear them before the well overflows. Play it, or watch a reinforcement learning agent learn it from scratch.">
+  <link rel="icon" href="../../assets/mark.svg?v=2" type="image/svg+xml">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
+  </script>
+  <link rel="stylesheet" href="../../assets/portfolio.css?v=4">
+  <link rel="stylesheet" href="../gym.css?v=5">
+  <style>
+    .board { aspect-ratio:3/4; max-width:440px; margin:0 auto }
+    .bpad { display:none; grid-template-columns:repeat(5,minmax(0,64px)); gap:6px; justify-content:center; margin-top:1rem }
+    .bpad button { border:1px solid var(--line); border-radius:12px; font-size:1.15rem; color:var(--teal); height:54px }
+    .bpad button:active { background:var(--tint) }
+    @media (hover:none) { [data-mode=play] .bpad { display:grid } }
+    .legend .tidy i { background:var(--teal) }
+    .legend .simple i { background:var(--accent) }
+    .legend .netl i { background:var(--ink) }
+    .compare .chip.primary { margin-top:1em }
+    .compare .status { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-top:.8em; min-height:1.3em }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="../">← Retro RL Gym</a>
+      <button class="mode" id="mode-toggle" type="button">Dark mode</button>
+    </header>
+
+    <section class="head">
+      <p class="eyebrow">Retro RL Gym <span>/</span> Brick Fall</p>
+      <h1>Stack falling bricks and clear rows, or watch an agent <em>learn</em> to</h1>
+      <p>Bricks of four squares fall into a well eight squares wide. Fill a row and it disappears. The game ends when a new brick has no room to appear. The agent doesn't steer bricks: it picks where each one should land, judging every option by the well it would leave behind.</p>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-play" aria-selected="false" type="button">Play</button>
+      <button role="tab" id="tab-agent" aria-selected="true" type="button">Watch the agent learn</button>
+    </div>
+
+    <main class="stage" id="stage" data-mode="agent">
+      <div>
+        <div class="board">
+          <canvas id="board" aria-label="Brick Fall well"></canvas>
+          <div class="overlay" id="overlay" hidden>
+            <h2 id="ov-title">Brick Fall</h2>
+            <p id="ov-text">← → move, ↑ turns, ↓ drops faster, space drops at once. On a phone, swipe sideways to move, tap to turn, swipe down to drop.</p>
+            <button class="btn" id="ov-btn" type="button">Start</button>
+          </div>
+        </div>
+        <div class="bpad play-only" aria-label="Brick buttons">
+          <button data-key="left" type="button" aria-label="Move left">←</button>
+          <button data-key="turn" type="button" aria-label="Turn">⟳</button>
+          <button data-key="right" type="button" aria-label="Move right">→</button>
+          <button data-key="down" type="button" aria-label="Drop faster">↓</button>
+          <button data-key="drop" type="button" aria-label="Drop at once">⤓</button>
+        </div>
+        <div class="agent-only" id="inside"></div>
+        <div class="agent-only" id="inside-net"></div>
+      </div>
+
+      <div>
+        <div class="stats play-only">
+          <div><span>Rows cleared</span><b id="p-lines">0</b></div>
+          <div><span>Score</span><b id="p-score">0</b></div>
+          <div><span>Best rows</span><b id="p-best">0</b></div>
+        </div>
+        <div class="note play-only">
+          <p>Clearing several rows with one brick scores more: 100, 300, 500 or 800 points for one to four rows. Bricks fall faster as you clear more rows.</p>
+          <p>The faint outline shows where the brick would land.</p>
+        </div>
+
+        <div class="options agent-only">
+          <div class="edges" role="group" aria-label="Which agent">
+            <span>Agent</span>
+            <button class="chip" data-kind="trained" type="button" aria-pressed="true">Trained network</button>
+            <button class="chip" data-kind="net" type="button" aria-pressed="false">Network, learning live</button>
+            <button class="chip" data-kind="tidy" type="button" aria-pressed="false">Table, sees holes and bumps</button>
+            <button class="chip" data-kind="simple" type="button" aria-pressed="false">Table, sees height only</button>
+          </div>
+        </div>
+        <div class="stats agent-only">
+          <div><span>Games</span><b id="a-games">0</b></div>
+          <div><span>Rows per game (last 20)</span><b id="a-lines">–</b></div>
+          <div><span>Rows this game</span><b id="a-now">0</b></div>
+        </div>
+        <div class="controls agent-only" role="group" aria-label="Speed">
+          <button class="chip" data-speed="3" type="button" aria-pressed="false">Slow</button>
+          <button class="chip" data-speed="15" type="button" aria-pressed="true">Fast</button>
+          <button class="chip" data-speed="600" type="button" aria-pressed="false">Very fast</button>
+        </div>
+        <div class="controls agent-only">
+          <button class="chip primary" id="train" type="button">Train 200 games instantly</button>
+          <button class="chip" id="reset" type="button">Start from scratch</button>
+        </div>
+        <p class="label agent-only">Rows cleared per game, averaged over 10 games</p>
+        <canvas class="chart agent-only" id="chart" aria-label="Rows cleared per game over time"></canvas>
+        <div class="note agent-only">
+          <p id="kind-note"></p>
+          <p>Rewards: +0.1 for every brick placed, +1, +3, +5 or +8 for clearing one to four rows at once, and −10 when the well overflows. A game stops after 500 bricks, so 250 rows is the most anyone can clear.</p>
+        </div>
+
+        <div class="compare agent-only">
+          <p class="eyebrow">Experiment</p>
+          <h2>What should the agent look at?</h2>
+          <p class="note">Trains 3 fresh lookup tables with each view for 600 games and tracks the rows they clear. One table sees only how tall the stack is; the other also sees holes and how bumpy the surface is, in coarse steps. The neural network's curve is the first 600 games of its offline training run.</p>
+          <button class="chip primary" id="run-exp" type="button">Run the experiment</button>
+          <p class="status" id="exp-status"></p>
+          <canvas class="chart" id="exp-chart" aria-label="Rows cleared per game while learning, for each agent"></canvas>
+          <div class="legend"><span class="tidy"><i></i>Table, holes and bumps</span><span class="simple"><i></i>Table, height only</span><span class="netl"><i></i>Neural network</span></div>
+          <table>
+            <thead><tr><th></th><th>Table, holes and bumps</th><th>Table, height only</th><th>Network</th></tr></thead>
+            <tbody>
+              <tr><td>What it sees</td><td><b id="e-states-tidy">–</b></td><td><b id="e-states-simple">–</b></td><td><b>16 numbers</b></td></tr>
+              <tr><td>Rows per game at the end</td><td><b id="e-final-tidy">–</b></td><td><b id="e-final-simple">–</b></td><td><b id="e-final-net">–</b></td></tr>
+            </tbody>
+          </table>
+          <p class="note" id="exp-note">Seeing more does not help a lookup table here: the height-only table usually ends ahead, because it has only about 16 kinds of well to learn a score for, while the other has nearly 200 and sees each one far less often. Neither can tell apart two wells that land in the same bucket. The network sees the exact numbers and every column's height, so what it learns about one well carries over to similar ones it has never met. In 20 test games with brick sequences it never trained on, it cleared <span id="e-test-net">–</span> rows per game, close to the 250 the 500-brick limit allows.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../core.js?v=1"></script>
+  <script src="../viz.js?v=4"></script>
+  <script src="../nn.js?v=3"></script>
+  <script src="../rl/afterstate.js?v=1"></script>
+  <script src="blocks.js?v=1"></script>
+  <script src="../display.js?v=3"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
