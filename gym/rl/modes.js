@@ -75,8 +75,13 @@
     agent.target.copyFrom(agent.net);
     return agent;
   }
-  // load any saved network: plain, two heads or two experts
-  const load = data => (data.modes === 'experts' ? ExpertsMLP.fromJSON(data) : data.modes === 'heads' ? HeadsMLP.fromJSON(data) : N.MLP.fromJSON(data));
+  // load any saved network: plain, dueling, two heads or two experts
+  const load = data => {
+    if (data.modes === 'experts') return ExpertsMLP.fromJSON(data);
+    if (data.modes === 'heads') return HeadsMLP.fromJSON(data);
+    if (data.dueling) return (typeof module === 'object' && module.exports ? require('./dueling.js') : root.GymDueling).load(data);
+    return N.MLP.fromJSON(data);
+  };
   const api = {HeadsMLP, ExpertsMLP, wrap, load, modeOf};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.GymModes = api;

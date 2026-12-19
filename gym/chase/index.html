@@ -192,6 +192,7 @@
           <p class="note" id="exp4-note">Loading results…</p>
         </div>
         <div class="agent-only" id="algorithms"></div>
+        <div class="agent-only" id="rainbow"></div>
       </div>
     </main>
   </div>
@@ -203,7 +204,7 @@
   <script src="chase.js?v=6"></script>
   <script src="../display.js?v=3"></script>
   <script src="app.js?v=7"></script>
-  <script src="../algorithms.js?v=1"></script>
+  <script src="../algorithms.js?v=2"></script>
   <script>
     GymAlgorithms.mount(document.getElementById('algorithms'), 'experiment-algorithms.json?v=1', {
       prefix: 'hunt-',
@@ -218,6 +219,27 @@
         {label: 'Steps to nearest pale wisp', value: run => run.behaviour.paleDistance, format: 'decimal'},
       ],
       curveLabel: '5,000 POINTS', curveMax: 1, caption: 'Game points per attempt while training (top of the chart: 5,000), averaged over the two seeds. PPO and PPO with 5× moves are the same runs for their first 600,000 moves, so their lines overlap.',
+    });
+    GymAlgorithms.mount(document.getElementById('rainbow'), 'experiment-rainbow.json?v=1', {
+      prefix: 'hunt-', title: 'Which DQN upgrades help?', blurbLabel: 'What it adds',
+      intro: "Rainbow (Hessel et al., 2018) combined six upgrades to DQN. The gym's DQN already uses Double DQN; here are four more, each added on its own and then all together, on the same maze under the hunting rule, with the same 26 inputs, network and 600,000 moves. Each was trained twice and tested on the same 200 attempts. n-step returns are the one most likely to help hunting, because a chase pays off several moves after it starts.",
+      arms: [
+        {key: 'base', name: 'DQN', blurb: 'Double DQN: the standard learner in this gym'},
+        {key: 'nstep', name: '+ n-step', blurb: 'learns from the next 3 rewards at once, so credit reaches earlier moves faster'},
+        {key: 'per', name: '+ priorities', blurb: 'replays the memories it got most wrong more often'},
+        {key: 'noisy', name: '+ noisy', blurb: 'explores through learned randomness in its weights, not random moves'},
+        {key: 'dueling', name: '+ dueling', blurb: 'learns how good a situation is separately from which move is best'},
+        {key: 'rainbow', name: 'All four', blurb: 'n-step, priorities, noisy and dueling together'},
+      ],
+      rows: [
+        {label: 'Points per attempt', value: run => run.behaviour.points, format: 'number'},
+        {label: 'Pale wisps eaten per attempt', value: run => run.behaviour.wispsEaten, format: 'decimal'},
+        {label: 'Steps to nearest pale wisp', value: run => run.behaviour.paleDistance, format: 'decimal'},
+        {label: 'Maze eaten', value: run => run.behaviour.eaten, format: 'percent'},
+        {label: 'Mazes cleared', value: run => run.behaviour.cleared, format: 'percent'},
+        {label: 'Moves that undo the last one', value: run => run.behaviour.reversals, format: 'percent'},
+      ],
+      curveLabel: '5,000 POINTS', curveMax: 1, caption: 'Game points per attempt while training (top of the chart: 5,000), averaged over the two seeds.',
     });
   </script>
 </body>
