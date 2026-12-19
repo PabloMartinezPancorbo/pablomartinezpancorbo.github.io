@@ -23,7 +23,7 @@ if (process.env.GYM_RAINBOW) require('../rl/rainbow.js').wrap(agent, process.env
 const fs = require('fs');
 const initial = initialCheckpoint ? JSON.parse(fs.readFileSync(initialCheckpoint,'utf8')) : null;
 if(initial){
-  const net=N.MLP.fromJSON(initial.net);
+  const net=N.netFromJSON(initial.net);
   if(JSON.stringify(net.sizes)!==JSON.stringify(agent.net.sizes))throw Error('Checkpoint architecture mismatch');
   agent.net.copyFrom(net);agent.target.copyFrom(net);
   agent.lr=1e-4;agent.epsStart=.2;agent.epsSteps=MOVES*.6;
@@ -93,7 +93,7 @@ function consider(){
     return {ev};
   }
   // Evaluate exactly the serialized weights that would be shipped.
-  const data=agent.net.toJSON(),cert=certify(N.MLP.fromJSON(data));
+  const data=agent.net.toJSON(),cert=certify(N.netFromJSON(data));
   const passed=cert.every(row=>row.cleared===row.episodes);
   const exposed=adapter.trainingLevels.every(l=>trainMoves[l]>0);
   const improved=!protectedTransfer?ev>best:compareCourses(cert.flatMap(x=>x.runs),incumbentCertification.flatMap(x=>x.runs))>0;
@@ -142,7 +142,7 @@ console.log(`${game} done: best validation score ${best.toFixed(2)}`);
 // back into the optimizer or use them to select the checkpoint.
 const heldout=[];
 if(adapter.heldoutLevels){
-  const net=N.MLP.fromJSON(bestNet);
+  const net=N.netFromJSON(bestNet);
   for(const level of adapter.heldoutLevels){
     const random=G.seeded(10000+level),env=adapter.make(random),f=new Float32Array(adapter.inputs);
     let total=0,cleared=0;
