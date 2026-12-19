@@ -118,6 +118,27 @@
       const h = idx(this.hero.x, this.hero.y);
       return LINKS[h].map(n => n < 0 ? null : {seed: this.maps.seed[n], lantern: this.maps.lantern[n], danger: this.maps.danger[n], pale: this.maps.pale[n]});
     }
+    // The route the agent is measuring when it says "the nearest seed is 4 steps away if I go up":
+    // from the hero, one step in direction d, then always downhill on that distance map.
+    // kind: 'seed', 'lantern', 'danger' or 'pale'. Returns cells [{x, y}], or null if there is none.
+    route(d, kind) {
+      this.refreshMaps();
+      const map = this.maps[kind], h = idx(this.hero.x, this.hero.y);
+      let c = LINKS[h][d];
+      if (c < 0 || map[c] < 0) return null;
+      const cells = [{x: this.hero.x, y: this.hero.y}, {x: c % W, y: (c / W) | 0}];
+      while (map[c] > 0) {
+        c = LINKS[c].find(n => n >= 0 && map[n] === map[c] - 1);
+        cells.push({x: c % W, y: (c / W) | 0});
+      }
+      return cells;
+    }
+    // Cells within n steps of the hero (what the "sees the wisps" table can notice).
+    within(n) {
+      const d = distances([idx(this.hero.x, this.hero.y)]), out = [];
+      for (let i = 0; i < d.length; i++) if (d[i] >= 0 && d[i] <= n) out.push({x: i % W, y: (i / W) | 0});
+      return out;
+    }
     // The direction that leads to the nearest seed (or lantern, once the seeds are gone).
     seedDirection(around = this.around()) {
       let best = -1;
