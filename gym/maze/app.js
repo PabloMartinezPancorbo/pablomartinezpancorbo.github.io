@@ -39,7 +39,7 @@
   let mode = 'agent', speed = 40;
   // brain: 'table' (lookup table, learns this maze) or 'net' (network trained offline on thousands of mazes)
   let brain = 'table', network = null;
-  const policyMode = () => brain === 'reinforce' || brain === 'ppo';
+  const policyMode = () => ['reinforce','ppo','a2c','dqn','ddqn','dueling'].includes(brain);
   let trainingStrategy = 'direct';
   let curriculumSize = 3, stageAttempts = 0, stageWins = 0;
   const argmax = q => { let b = 0; for (let i = 1; i < q.length; i++) if (q[i] > q[b]) b = i; return b; };
@@ -269,13 +269,13 @@
   function refreshPanel() {
     $('inside').hidden = brain !== 'table'; $('inside-net').hidden = brain !== 'net';
     $('inside-policy').hidden = !policyMode();
-    $('policy-title').textContent = brain === 'ppo' ? 'PPO · action probabilities' : 'REINFORCE · action probabilities';
+    $('policy-title').textContent = ({ppo:'PPO',reinforce:'REINFORCE',a2c:'A2C',dqn:'DQN',ddqn:'Double DQN',dueling:'Dueling Double DQN'}[brain]||'Policy') + (agent && agent.probabilities ? ' · action probabilities' : ' · Q-values');
     $('neural-algorithm').hidden = brain === 'table';
     $('training-strategy').hidden = !policyMode();
     $('architecture-neural').setAttribute('aria-pressed', brain !== 'table');
     $('train').hidden = brain !== 'table'; $('reset').hidden = brain === 'net';
     $('show-brain-row').hidden = brain !== 'table';
-    $('brain-note').textContent = notes[brain];
+    $('brain-note').textContent = notes[brain] || 'Live learning from random solvable mazes.';
     if (policyMode()) { renderPolicy(env.features()); return; }
     if (brain === 'net') {
       netPanel.setStatus({live: false, text: 'Pre-trained offline',
@@ -321,8 +321,9 @@
     });
   }
   function renderPolicy(s) {
-    const p = agent.probabilities(s);
-    Maze.ACTIONS.forEach((a,i) => { const cell = $('policy-' + a.toLowerCase()); const value = `${(100*p[i]).toFixed($('policy-decimals')?.checked ? 1 : 0)}%`; if (cell.textContent !== value) cell.textContent = value; });
+    const isPolicy=typeof agent.probabilities==='function';
+    const p = isPolicy?agent.probabilities(s):agent.q(s);
+    Maze.ACTIONS.forEach((a,i) => { const cell = $('policy-' + a.toLowerCase()); const value = isPolicy?`${(100*p[i]).toFixed($('policy-decimals')?.checked ? 1 : 0)}%`:p[i].toFixed($('policy-decimals')?.checked?2:0); if (cell.textContent !== value) cell.textContent = value; });
     $('policy-status').textContent = `${agent.episodes} episodes · ${agent.steps} decisions`;
     $('policy-curriculum').textContent = `${trainingStrategy==='direct'?'Direct':'Curriculum'}: ${curriculumSize} × ${curriculumSize} rooms · ${stageWins}/${stageAttempts} escapes`;
   }
@@ -526,7 +527,7 @@
 
   // ---- Brain switch ------------------------------------------------------------------------------
   function setBrain(next) {
-    if (['reinforce','ppo'].includes(next) && !window.GymLearners) return;
+    if (['reinforce','ppo','a2c','dqn','ddqn','dueling'].includes(next) && !window.GymLearners) return;
     brain = next;
     document.querySelectorAll('[data-brain]').forEach(b => b.setAttribute('aria-pressed', b.dataset.brain === next));
     if(next==='table'||next==='net') { maze=checkedMaze(size); best=Maze.shortest(maze); $('p-short').textContent=$('a-short').textContent=best; }
