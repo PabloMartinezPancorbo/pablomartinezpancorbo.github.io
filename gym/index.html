@@ -34,7 +34,7 @@
     <section class="head">
       <p class="eyebrow">Reinforcement learning <span>/</span> Games</p>
       <h1>Retro RL <em>Gym</em></h1>
-      <p>Classic games you can play in the browser, with agents that learn to play them from nothing, live in front of you. Every game shares the same interface, so the same agents can be trained and compared on each of them.</p>
+      <p>Classic games you can play in the browser, with agents that learn to play them from nothing, live in front of you. Each game exposes a reinforcement learning interface; board games add alternating turns and legal-move generation.</p>
     </section>
 
     <main class="games">
@@ -78,12 +78,22 @@
         <h2>Brick Fall</h2>
         <p>A falling-block puzzle. The agent judges every place a brick could land by the well it would leave behind, and a small network learns to clear rows for as long as the game allows.</p>
       </a>
+      <a href="checkers/">
+        <span class="eyebrow out">Self-play <span>/</span> Neural afterstates</span>
+        <h2>Checkers</h2>
+        <p>Play American checkers with mandatory captures and kings, train a neural policy against random moves or itself, and compare it against a minimax opponent.</p>
+      </a>
+      <a href="chess/">
+        <span class="eyebrow out">Self-play <span>/</span> Neural afterstates</span>
+        <h2>Chess</h2>
+        <p>Play a legal game of chess, then learn from randomized openings and endgames. Compare a neural policy with random and minimax baselines on reproducible test games.</p>
+      </a>
     </main>
 
     <section class="ideas">
       <p class="eyebrow">How the gym works</p>
       <p>Each game exposes the same four things: start a new attempt, describe what the agent can see, list the moves it may make, and take a move, returning a reward and whether the attempt is over. That is the same contract used by standard reinforcement learning toolkits, so any agent can play any game.</p>
-      <p>Every game has two kinds of brain: a lookup table (tabular Q-learning) and a neural network (a deep Q-network with experience replay and a target network). Brick Fall scores the situation each move leads to instead of the move itself (afterstate learning), with a table and a network in the same way. Pong and Lantern Maze also compare DQN with three policy-gradient methods (REINFORCE, A2C and PPO), which learn move probabilities directly. The networks are written from scratch in plain JavaScript and trained offline with the same code the pages run.</p>
+      <p>The arcade games use two kinds of brain: a lookup table (tabular Q-learning) and a neural network (a deep Q-network with experience replay and a target network). Brick Fall scores the situation each move leads to instead of the move itself (afterstate learning), with a table and a network in the same way. Pong and Lantern Maze also compare DQN with three policy-gradient methods (REINFORCE, A2C and PPO), which learn move probabilities directly. Chess and Checkers use neural afterstate Monte Carlo control and experience replay with random, minimax and self-play opponents. The networks are written from scratch in plain JavaScript; the board-game agents train directly in the browser.</p>
       <p><a class="textlink" href="https://github.com/PabloMartinezPancorbo/snakeproject">Code on GitHub</a></p>
     </section>
   </div>
