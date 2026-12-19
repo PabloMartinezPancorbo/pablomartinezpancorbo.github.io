@@ -174,7 +174,7 @@ function save(){try{localStorage.setItem(key,JSON.stringify({models:Object.fromE
 function launch(saved){
  if(worker)worker.terminate();ready=false;training=false;evaluating=false;controls();
  try{
-  worker=new Worker('../boardgames/arena-worker.js?v=2');
+  worker=new Worker('../boardgames/arena-worker.js?v=3');
   worker.onmessage=({data:d})=>{
    if(d.type==='progress'){for(const id of B.SLOTS)models[id].restore(d.models[id]);stats=d.stats;samples=d.samples;coRound=d.coRound;ready=true;if(d.active)active=d.active;if(d.last)lastEpisode=d.last;showProgress();save();}
    else if(d.type==='paused'){training=false;pausing=false;active=null;showProgress();}
