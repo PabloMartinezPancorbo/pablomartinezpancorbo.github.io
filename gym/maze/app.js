@@ -41,8 +41,12 @@
   let brain = 'table', network = null;
   const argmax = q => { let b = 0; for (let i = 1; i < q.length; i++) if (q[i] > q[b]) b = i; return b; };
 
+  function checkedMaze(n, random = Math.random) {
+    for (let i=0;i<32;i++) { const m=Maze.generate(n,n,random); if(Maze.shortest(m)>0)return m; }
+    throw new Error('Could not generate a solvable maze');
+  }
   function newMaze() {
-    maze = Maze.generate(size, size, Math.random);
+    maze = checkedMaze(size);
     best = Maze.shortest(maze);
     $('p-short').textContent = $('a-short').textContent = best;
     newAgent();
@@ -51,7 +55,7 @@
   }
   function newAgent() {
     if (brain === 'net') { env = new Maze.NetMazeEnv(maze, walls); agent = {episodes: 0, q: new Map()}; }
-    else if (brain === 'reinforce') { env = new Maze.NetMazeEnv(maze, walls); agent = GymLearners.create('reinforce', Maze.FEATURES, Maze.ACTIONS); }
+    else if (brain === 'reinforce') { env = new Maze.NetMazeEnv(maze, walls); agent = GymLearners.create('reinforce', Maze.FEATURES, Maze.ACTIONS, {baseline:true, entropy:0.03, gamma:0.995, lr:0.001}); }
     else { env = new Maze.MazeEnv(maze, walls); agent = new Gym.QAgent(Maze.ACTIONS); }
     attempts = [];
     updateAgentStats(); drawChart(); refreshPanel(); draw();
@@ -229,7 +233,11 @@
     attempts.push({steps: env.steps, result});
     if (attempts.length > 2000) attempts.splice(0, attempts.length - 2000);
     if (brain === 'net') agent.episodes++; else if (brain === 'table') agent.endEpisode();
-    env.reset();
+    if (brain === 'reinforce') {
+      maze = checkedMaze(size); best = Maze.shortest(maze);
+      $('p-short').textContent = $('a-short').textContent = best;
+      env.setMaze(maze,walls); resetPlay(); clearExperiment();
+    } else env.reset();
     updateAgentStats(); drawChart(); refreshPanel();
   }
   // ---- Inside the agent ------------------------------------------------------------------------
@@ -237,7 +245,7 @@
   const netPanel = new Viz.Panel($('inside-net'), {brain: 'net'});
   const notes = {
     table: 'Lookup table. Rewards: −1 per step, −5 for hitting a wall (or the end of the attempt when walls are deadly), +100 for the exit. On the maze, shading shows how close to the exit it thinks each tile is and arrows show its preferred move.',
-    reinforce: 'Experimental REINFORCE policy gradient. Learns from scratch on this maze using discounted episode rewards. The displayed percentages show actual action probabilities, not Q-values. Learning is not guaranteed to improve every attempt.',
+    reinforce: 'Experimental REINFORCE policy gradient. Learns from scratch across a new solvable random maze every episode, retaining its policy and learned baseline. Entropy regularisation encourages exploration. The displayed percentages show actual action probabilities, not Q-values. Learning is not guaranteed to improve every attempt.',
     net: 'Neural network trained offline on thousands of random small and medium mazes. It sees the walls in a 7 × 7 window around it, breadcrumbs (how often it has stood on the tiles next to it), its last move and the direction of the exit. It does not learn here: every new maze is new to it.',
   };
   const fmt = n => Math.round(n).toLocaleString('en-GB');
@@ -514,7 +522,7 @@
     if (!network) return;
     const results = [], N = 20;
     for (let i = 0; i < N; i++) {
-      const m = Maze.generate(size, size, Math.random), shortestRoute = Maze.shortest(m);
+      const m = checkedMaze(size), shortestRoute = Maze.shortest(m);
       const ne = new Maze.NetMazeEnv(m, walls), f = new Float32Array(Maze.FEATURES);
       const net = attempt(ne, e => argmax(network.net.forward(e.features(f))));
       const te = new Maze.MazeEnv(m, walls), fresh = new Gym.QAgent(Maze.ACTIONS);
