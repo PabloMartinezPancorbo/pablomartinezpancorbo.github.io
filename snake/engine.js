@@ -177,14 +177,123 @@
     return out;
   }
 
+  // ---- The wide-view network -------------------------------------------------------------
+  // The 7 × 7 window cannot see a long body, so the snake walls itself in before the trap
+  // shows up. This view sees the whole board, sharp near the head and coarse further out
+  // (like an eye), and is told what a flood fill finds after each possible move:
+  //   121  an 11 × 11 window around the head (1 = wall or body)
+  //   169  the whole board as 13 × 13 blocks of 3 × 3 cells around the head (share blocked)
+  //     8  for each move (↑ ↓ ← →): free cells still reachable afterwards, and whether the tail is
+  //     2  where the tail is
+  //     7  the apple's direction, the heading and the length, as in the 7 × 7 view
+  const NEAR = 5, NEAR_N = (2 * NEAR + 1) ** 2, FAR_BLOCK = 3, FAR_CELLS = 13, FAR_R = (FAR_BLOCK * FAR_CELLS - 1) / 2;
+  const WIDE_FEATURES = NEAR_N + FAR_CELLS * FAR_CELLS + 8 + 2 + 7;
+  const WIDE_LAYOUT = {near: NEAR, nearSize: 2 * NEAR + 1, farSize: FAR_CELLS, farBlock: FAR_BLOCK,
+    farStart: NEAR_N, spaceStart: NEAR_N + FAR_CELLS * FAR_CELLS};
+  WIDE_LAYOUT.tailStart = WIDE_LAYOUT.spaceStart + 8; WIDE_LAYOUT.appleStart = WIDE_LAYOUT.tailStart + 2;
+  const DIRS = ['UP', 'DOWN', 'LEFT', 'RIGHT'];
+
+  // Cells the snake will occupy after one more step without eating (the tail leaves).
+  function blockedGrid(game) {
+    const g = new Uint8Array(SIZE * SIZE), body = game.snake;
+    for (let i = 0; i < body.length - 1; i++) g[body[i].y * SIZE + body[i].x] = 1;
+    return g;
+  }
+  // Flood fill from a cell over free cells; returns how many were reached and whether the tail is
+  // next to (or is) one of them, because a snake that can follow its tail can always escape.
+  function reach(game, grid, start, tail) {
+    const seen = new Uint8Array(SIZE * SIZE), stack = [start];
+    seen[start] = 1;
+    let count = 0, tailFound = false;
+    const tx = tail % SIZE, ty = (tail / SIZE) | 0;
+    while (stack.length) {
+      const c = stack.pop(), x = c % SIZE, y = (c / SIZE) | 0;
+      count++;
+      if (Math.abs(x - tx) + Math.abs(y - ty) <= 1 || (game.wrap && (Math.min(Math.abs(x - tx), SIZE - Math.abs(x - tx)) + Math.min(Math.abs(y - ty), SIZE - Math.abs(y - ty)) <= 1))) tailFound = true;
+      for (const d of DIRS) {
+        let nx = x + MOVES[d][0], ny = y + MOVES[d][1];
+        if (game.wrap) { nx = (nx + SIZE) % SIZE; ny = (ny + SIZE) % SIZE; }
+        else if (nx < 0 || ny < 0 || nx >= SIZE || ny >= SIZE) continue;
+        const k = ny * SIZE + nx;
+        if (!seen[k] && !grid[k]) { seen[k] = 1; stack.push(k); }
+      }
+    }
+    return {count, tailFound};
+  }
+  // For each move: the share of free cells still reachable afterwards and whether the tail is.
+  function spaceAfterMoves(game) {
+    const head = game.snake[0], grid = blockedGrid(game), body = game.snake;
+    const free = Math.max(1, SIZE * SIZE - body.length), out = [];
+    for (const d of DIRS) {
+      let x = head.x + MOVES[d][0], y = head.y + MOVES[d][1];
+      if (game.wrap) { x = (x + SIZE) % SIZE; y = (y + SIZE) % SIZE; }
+      if (x < 0 || y < 0 || x >= SIZE || y >= SIZE || grid[y * SIZE + x]) { out.push({space: 0, tail: false}); continue; }
+      // after this move the head occupies (x, y); if it eats, the tail stays where it is
+      const eats = game.food && game.food.x === x && game.food.y === y;
+      const g = grid.slice(), tailCell = body[body.length - 1], newTail = eats ? tailCell : body[body.length - 2];
+      if (eats) g[tailCell.y * SIZE + tailCell.x] = 1;
+      g[newTail.y * SIZE + newTail.x] = 0;
+      g[y * SIZE + x] = 1;
+      let count = 0, tailFound = false;
+      for (const d2 of DIRS) {            // fill from the cells next to the new head
+        let nx = x + MOVES[d2][0], ny = y + MOVES[d2][1];
+        if (game.wrap) { nx = (nx + SIZE) % SIZE; ny = (ny + SIZE) % SIZE; }
+        else if (nx < 0 || ny < 0 || nx >= SIZE || ny >= SIZE) continue;
+        const k = ny * SIZE + nx;
+        if (k === newTail.y * SIZE + newTail.x) tailFound = true;
+        if (g[k]) continue;
+        const r = reach(game, g, k, newTail.y * SIZE + newTail.x);
+        if (r.count > count) count = r.count;
+        if (r.tailFound) tailFound = true;
+      }
+      out.push({space: Math.min(1, count / free), tail: tailFound});
+    }
+    return out;
+  }
+
+  function wideFeatures(game, out = new Float32Array(WIDE_FEATURES)) {
+    out.fill(0);
+    const head = game.snake[0], grid = blockedGrid(game);
+    const blocked = (x, y) => {
+      if (game.wrap) { x = (x + SIZE) % SIZE; y = (y + SIZE) % SIZE; }
+      else if (x < 0 || y < 0 || x >= SIZE || y >= SIZE) return 1;
+      return grid[y * SIZE + x];
+    };
+    let k = 0;
+    for (let dy = -NEAR; dy <= NEAR; dy++) for (let dx = -NEAR; dx <= NEAR; dx++)
+      out[k++] = (dx || dy) ? blocked(head.x + dx, head.y + dy) : 0;
+    for (let by = 0; by < FAR_CELLS; by++) for (let bx = 0; bx < FAR_CELLS; bx++) {
+      let n = 0;
+      for (let j = 0; j < FAR_BLOCK; j++) for (let i = 0; i < FAR_BLOCK; i++) {
+        const dx = bx * FAR_BLOCK + i - FAR_R, dy = by * FAR_BLOCK + j - FAR_R;
+        if (dx || dy) n += blocked(head.x + dx, head.y + dy);
+      }
+      out[k++] = n / (FAR_BLOCK * FAR_BLOCK);
+    }
+    for (const m of spaceAfterMoves(game)) { out[k++] = m.space; out[k++] = m.tail ? 1 : 0; }
+    const tail = game.snake[game.snake.length - 1];
+    let tx = tail.x - head.x, ty = tail.y - head.y;
+    if (game.wrap) {
+      if (tx > SIZE / 2) tx -= SIZE; else if (tx < -SIZE / 2) tx += SIZE;
+      if (ty > SIZE / 2) ty -= SIZE; else if (ty < -SIZE / 2) ty += SIZE;
+    }
+    out[k++] = tx / SIZE; out[k++] = ty / SIZE;
+    // the same apple, heading and length numbers as the 7 × 7 view (its last 7)
+    const near = features(game);
+    for (let i = FEATURES - 7; i < FEATURES; i++) out[k++] = near[i];
+    return out;
+  }
+
   // The game as an environment for the network: one game per episode.
   // Rewards: +1 for an apple, −1 for dying, ±0.02 for moving towards / away from the apple.
+  // view: 'near' (the 7 × 7 window, 56 numbers) or 'wide' (the whole board, 307 numbers).
   class SnakeEnv {
-    constructor(random = Math.random, wrap = false) { this.random = random; this.wrap = wrap; this.actions = ['UP', 'DOWN', 'LEFT', 'RIGHT']; this.reset(); }
+    constructor(random = Math.random, wrap = false, view = 'near') { this.random = random; this.wrap = wrap; this.view = view; this.actions = ['UP', 'DOWN', 'LEFT', 'RIGHT']; this.reset(); }
     reset() { this.game = newGame(this.random, this.wrap); }
     get steps() { return this.game.steps; }
     get score() { return this.game.score; }
-    features(out) { return features(this.game, out); }
+    get inputs() { return this.view === 'wide' ? WIDE_FEATURES : FEATURES; }
+    features(out) { return this.view === 'wide' ? wideFeatures(this.game, out) : features(this.game, out); }
     step(action) {
       const g = this.game, head = g.snake[0], food = g.food;
       const result = step(g, action);
@@ -200,7 +309,7 @@
     }
   }
 
-  const api = {SIZE, MOVES, OPPOSITE, newGame, step, signals, stateKey, newAgent, agentStep, choose, starving, finishGame, playGame, FEATURES, features, SnakeEnv};
+  const api = {SIZE, MOVES, OPPOSITE, newGame, step, signals, stateKey, newAgent, agentStep, choose, starving, finishGame, playGame, FEATURES, features, WIDE_FEATURES, WIDE_LAYOUT, wideFeatures, spaceAfterMoves, SnakeEnv};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Snake = api;
 })(this);

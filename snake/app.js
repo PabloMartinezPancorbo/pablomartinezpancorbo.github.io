@@ -93,7 +93,7 @@
     if (next === 'play') { playing = false; showOverlay('Ready?', 'Arrow keys or WASD to steer. On a phone, swipe or use the buttons.', 'Start', 'Space to pause'); }
     else {
       overlay.hidden = true;
-      if (brain === 'net') { if (!netRuns[edges].agent) useNetTrained(edges).catch(() => {}); startNetGame(); }
+      if (isNet(brain)) { if (!netRuns[brain][edges].agent) useNetTrained(edges).catch(() => {}); startNetGame(); }
       updateAgentStats(); drawChart(); drawCompare(); refreshPanel();
     }
     draw();
@@ -172,22 +172,30 @@
   // Each game type keeps its own agent and its own scores.
   const runs = {walls: {agent: Snake.newAgent(), scores: []}, wrap: {agent: Snake.newAgent(), scores: []}};
   let agent = runs[edges].agent, scores = runs[edges].scores, speed = 30;
-  // The neural-network brain: one per game type, pre-trained (loaded) or learning live.
+  // The neural-network brains: one per game type, pre-trained (loaded) or learning live.
+  // 'net' sees a 7 × 7 window around its head; 'wide' sees the whole board (sharp near the
+  // head, coarse further out) plus how much room each move leaves.
   let brain = store.get('snake-brain', 'table');
-  if (brain !== 'table' && brain !== 'net') brain = 'table';
-  const NET_OPTIONS = {hidden: [64, 64], gamma: 0.95, lr: 3e-4, epsSteps: 180000, epsEnd: 0.02, capacity: 100000, syncEvery: 2000};
-  const netRuns = {walls: {agent: null, scores: [], games: 0, source: 'trained'}, wrap: {agent: null, scores: [], games: 0, source: 'trained'}};
+  if (!['table', 'net', 'wide'].includes(brain)) brain = 'table';
+  const isNet = b => b === 'net' || b === 'wide';
+  const NETS = {
+    net: {inputs: Snake.FEATURES, view: 'near', hidden: [64, 64], file: type => `network-${type}.json?v=1`},
+    wide: {inputs: Snake.WIDE_FEATURES, view: 'wide', hidden: [128, 64], file: type => `network-wide-${type}.json?v=1`},
+  };
+  const netOptions = b => ({hidden: NETS[b].hidden, gamma: 0.95, lr: 3e-4, epsSteps: 180000, epsEnd: 0.02, capacity: 100000, syncEvery: 2000});
+  const emptyRun = () => ({agent: null, scores: [], games: 0, source: 'trained'});
+  const netRuns = {net: {walls: emptyRun(), wrap: emptyRun()}, wide: {walls: emptyRun(), wrap: emptyRun()}};
   const networks = {};
-  const loadNetwork = type => networks[type] || (networks[type] = fetch(`network-${type}.json?v=1`).then(r => r.json()).then(d => ({...d, net: NN.MLP.fromJSON(d.net)})));
+  const loadNetwork = (type, b = brain) => networks[b + type] || (networks[b + type] = fetch(NETS[b].file(type)).then(r => r.json()).then(d => ({...d, net: NN.MLP.fromJSON(d.net)})));
   let netEnv = null;
   const argmax = q => { let b = 0; for (let i = 1; i < q.length; i++) if (q[i] > q[b]) b = i; return b; };
-  function useNetTrained(type) {
-    return loadNetwork(type).then(d => {
-      netRuns[type] = {agent: {net: d.net}, scores: [], games: 0, source: 'trained'};
-      if (type === edges && brain === 'net') { scores = netRuns[type].scores; startNetGame(); netPanel.netChanged(); updateAgentStats(); drawChart(); refreshPanel(); }
+  function useNetTrained(type, b = brain) {
+    return loadNetwork(type, b).then(d => {
+      netRuns[b][type] = {agent: {net: d.net}, scores: [], games: 0, source: 'trained'};
+      if (type === edges && brain === b) { scores = netRuns[b][type].scores; startNetGame(); netPanel.netChanged(); updateAgentStats(); drawChart(); refreshPanel(); }
     });
   }
-  function startNetGame() { netEnv = new Snake.SnakeEnv(Math.random, edges === 'wrap'); game = netEnv.game; }
+  function startNetGame() { netEnv = new Snake.SnakeEnv(Math.random, edges === 'wrap', NETS[isNet(brain) ? brain : 'net'].view); game = netEnv.game; }
   const trained = {};
   const loadTrained = type => trained[type] || (trained[type] = fetch(`trained-${type}.json?v=1`).then(r => r.json()));
   const agentBest = () => scores.length ? Math.max(...scores) : 0;
@@ -196,7 +204,7 @@
     return recent.length ? recent.reduce((a, b) => a + b, 0) / recent.length : 0;
   }
   function updateAgentStats() {
-    $('a-games').textContent = brain === 'net' ? netRuns[edges].games : agent.games;
+    $('a-games').textContent = isNet(brain) ? netRuns[brain][edges].games : agent.games;
     for (const type of ['walls', 'wrap']) {
       const r = runs[type], recent = r.scores.slice(-50);
       $('c-you-' + type).textContent = r.scores.length
@@ -219,23 +227,24 @@
   const notes = {
     table: 'A lookup table: for each combination of its 11 yes/no signals it keeps a score for every move. Rewards: +10 for an apple, −100 for crashing, ±1 for moving closer to or away from the apple, −5 for circling. It only sees one step around its head, so it eventually traps itself in its own body.',
     net: 'A neural network that sees a 7 × 7 window around its head, where the apple is and which way it is going: 56 numbers. Rewards: +1 for an apple, −1 for dying, ±0.02 for moving closer or away. Seeing further lets it steer around its own body.',
+    wide: 'A neural network that sees the whole board: an 11 × 11 window around its head, the rest of the board in coarser 3 × 3 blocks, where its tail is, and for each move how much room would be left and whether it could still reach its tail: 307 numbers. Same rewards as the 7 × 7 network. A long body no longer hides outside its view, so it can tell when it is about to wall itself in.',
   };
   function refreshPanel() {
-    $('inside').hidden = brain === 'net'; $('inside-net').hidden = brain !== 'net';
+    $('inside').hidden = isNet(brain); $('inside-net').hidden = !isNet(brain);
     $('brain-note').textContent = notes[brain];
-    $('train').hidden = brain === 'net';
-    $('pretrained').textContent = brain === 'net' ? 'Load trained network' : 'Load trained agent';
-    if (brain === 'net') {
-      const r = netRuns[edges];
-      if (r.source === 'trained' && networks[edges]) {
-        networks[edges].then(d => netPanel.setStatus({live: false, text: 'Pre-trained offline',
+    $('train').hidden = isNet(brain);
+    $('pretrained').textContent = isNet(brain) ? 'Load trained network' : 'Load trained agent';
+    if (isNet(brain)) {
+      const r = netRuns[brain][edges], shown = brain;
+      if (r.source === 'trained' && networks[brain + edges]) {
+        networks[brain + edges].then(d => brain === shown && netPanel.setStatus({live: false, text: 'Pre-trained offline',
           train: `${fmt(d.moves)} moves · ${fmt(d.episodes)} games offline · averages ${d.test.toFixed(0)} apples`,
           curve: d.curve.map(p => p[1])}));
         netPanel.mem = null;
       } else {
         netPanel.setStatus({live: true, text: 'Learning live', train: `${fmt(r.agent ? r.agent.steps || 0 : 0)} moves · ${fmt(r.games)} games${scores.length ? ` · last 50 average ${average().toFixed(1)}` : ''}`, curve: smooth(scores.slice(-400))});
       }
-      netPanel.setBrainLabel(`56 → 64 → 64 → 4${r.source === 'live' ? ' · fresh weights' : ''}`);
+      netPanel.setBrainLabel(`${[NETS[brain].inputs, ...NETS[brain].hidden, 4].join(' → ')}${r.source === 'live' ? ' · fresh weights' : ''}`);
       return;
     }
     const n = Object.keys(agent.q).length;
@@ -281,19 +290,43 @@
       {label: 'Apple', value: `${ax < 0 ? '←' : ax > 0 ? '→' : ''}${ay < 0 ? '↑' : ay > 0 ? '↓' : ''} ${Math.round((Math.abs(ax) + Math.abs(ay)) * 20)} away`},
       {label: 'Heading', value: dir}, {label: 'Length', value: g.snake.length}];
   }
+  // What the wide-view network sees: the sharp window, the coarse whole board and the room left.
+  function wideSees(g) {
+    const f = Snake.wideFeatures(g), L = Snake.WIDE_LAYOUT, n = L.nearSize, near = [], far = [];
+    for (let i = 0; i < n * n; i++) near.push(i === (n * n - 1) / 2 ? 2 : f[i] ? 1 : 0);
+    const head = g.snake[0], food = g.food;
+    if (food) {
+      let dx = food.x - head.x, dy = food.y - head.y;
+      if (g.wrap) { if (dx > 10) dx -= 20; else if (dx < -10) dx += 20; if (dy > 10) dy -= 20; else if (dy < -10) dy += 20; }
+      if (Math.abs(dx) <= L.near && Math.abs(dy) <= L.near) near[(dy + L.near) * n + dx + L.near] = 3;
+    }
+    const m = L.farSize;
+    for (let i = 0; i < m * m; i++) { const v = f[L.farStart + i]; far.push(i === (m * m - 1) / 2 ? 2 : v >= 0.5 ? 1 : v > 0 ? 4 : 0); }
+    const arrows = ['↑', '↓', '←', '→'], room = [];
+    for (let d = 0; d < 4; d++) {
+      const space = f[L.spaceStart + 2 * d], tail = f[L.spaceStart + 2 * d + 1];
+      if (space > 0) room.push(`${arrows[d]} ${Math.round(space * 100)}%${tail ? '' : ' ✗tail'}`);
+    }
+    const ax = f[L.appleStart], ay = f[L.appleStart + 1];
+    return [{grid: near, size: n, cell: 9, label: '11 × 11 window around the head'},
+      {grid: far, size: m, cell: 8, label: 'Whole board in 3 × 3 blocks (dark: mostly blocked, gold: partly)'},
+      {label: 'Room after each move', value: room.join(' · ') || 'none'},
+      {label: 'Apple', value: `${ax < 0 ? '←' : ax > 0 ? '→' : ''}${ay < 0 ? '↑' : ay > 0 ? '↓' : ''} ${Math.round((Math.abs(ax) + Math.abs(ay)) * 20)} away`},
+      {label: 'Length', value: g.snake.length}];
+  }
   function netStep(render) {
-    const r = netRuns[edges];
+    const r = netRuns[brain][edges], spec = NETS[brain];
     if (!r.agent || !netEnv) return;
-    const s = netEnv.features(new Float32Array(Snake.FEATURES));
+    const s = netEnv.features(new Float32Array(spec.inputs));
     const net = r.agent.net, greedy = argmax(net.forward(s));
     const a = r.source === 'trained' ? greedy : r.agent.choose(s);
     if (render) {
-      netPanel.setSees(netSees(game)); netPanel.setNet(net, s, a, MOVES);
-      netPanel.seesText = '56 numbers'; netPanel.brainText = 'neural network';
+      netPanel.setSees(brain === 'wide' ? wideSees(game) : netSees(game)); netPanel.setNet(net, s, a, MOVES);
+      netPanel.seesText = `${spec.inputs} numbers`; netPanel.brainText = 'neural network';
     }
     const out = netEnv.step(MOVES[a]);
     if (r.source === 'live') {
-      r.agent.remember(s, a, out.reward, netEnv.features(new Float32Array(Snake.FEATURES)), out.done);
+      r.agent.remember(s, a, out.reward, netEnv.features(new Float32Array(spec.inputs)), out.done);
       if (r.agent.steps % 400 === 0) netPanel.netChanged();
       netPanel.setMemory({size: r.agent.size, capacity: r.agent.capacity, sinceSync: r.agent.steps % r.agent.syncEvery, syncEvery: r.agent.syncEvery, learning: r.agent.size >= r.agent.warmup});
     }
@@ -309,7 +342,7 @@
     }
   }
   function agentStep(render) {
-    if (brain === 'net') { netStep(render); return; }
+    if (isNet(brain)) { netStep(render); return; }
     const key = Snake.stateKey(Snake.signals(game)), row = agent.q[key];
     if (render) panel.setSees(seesFrom(game));
     const result = Snake.agentStep(agent, game);
@@ -333,9 +366,9 @@
     game = fresh(); updateAgentStats(); drawChart(); refreshPanel(); draw();
   });
   $('reset').addEventListener('click', () => {
-    if (brain === 'net') {
-      netRuns[edges] = {agent: new NN.DQNAgent(Snake.FEATURES, MOVES, NET_OPTIONS), scores: [], games: 0, source: 'live'};
-      scores = netRuns[edges].scores; startNetGame(); netPanel.netChanged();
+    if (isNet(brain)) {
+      netRuns[brain][edges] = {agent: new NN.DQNAgent(NETS[brain].inputs, MOVES, netOptions(brain)), scores: [], games: 0, source: 'live'};
+      scores = netRuns[brain][edges].scores; startNetGame(); netPanel.netChanged();
       updateAgentStats(); drawChart(); refreshPanel(); draw();
       return;
     }
@@ -344,7 +377,7 @@
     updateAgentStats(); drawChart(); refreshPanel(); draw();
   });
   $('pretrained').addEventListener('click', async () => {
-    if (brain === 'net') { useNetTrained(edges).catch(error => console.warn('Could not load the trained network', error)); return; }
+    if (isNet(brain)) { useNetTrained(edges).catch(error => console.warn('Could not load the trained network', error)); return; }
     try {
       const type = edges, brain = await loadTrained(type);
       const next = Snake.newAgent({exploration: 0.01});
@@ -422,7 +455,7 @@
       ? 'With wormholes, leaving one edge brings you back on the opposite side; only running into yourself ends the game.'
       : 'With deadly walls, touching the border ends the game, just like running into yourself.';
     best = store.get(bestKey(), 0); $('p-best').textContent = best;
-    agent = runs[next].agent; scores = brain === 'net' ? netRuns[next].scores : runs[next].scores;
+    agent = runs[next].agent; scores = isNet(brain) ? netRuns[brain][next].scores : runs[next].scores;
     loadTrained(next).then(t => {
       if (edges !== next) return;
       $('p-agent').textContent = t.best;
@@ -434,7 +467,7 @@
   function setBrain(next) {
     brain = next; store.set('snake-brain', next);
     document.querySelectorAll('[data-brain]').forEach(b => b.setAttribute('aria-pressed', b.dataset.brain === next));
-    scores = next === 'net' ? netRuns[edges].scores : runs[edges].scores;
+    scores = isNet(next) ? netRuns[next][edges].scores : runs[edges].scores;
     setMode(mode);
   }
   document.querySelectorAll('[data-brain]').forEach(b => b.addEventListener('click', () => setBrain(b.dataset.brain)));
@@ -449,9 +482,9 @@
     cc.strokeStyle = colors.line; cc.lineWidth = dpr;
     cc.beginPath(); cc.moveTo(0, h - .5); cc.lineTo(w, h - .5); cc.stroke();
     // tables (solid) over their 1,000 games; networks (dashed) over their offline training run
-    const nets = netCurves || {};
-    const maxGames = Math.max(curves.games, ...Object.values(nets).map(c => c[c.length - 1][0]));
-    const top = Math.ceil(Math.max(...curves.walls, ...curves.wrap, ...Object.values(nets).flatMap(c => c.map(p => p[1]))) / 10) * 10;
+    const nets = netCurves || {}, wides = wideCurves || {}, all = [...Object.values(nets), ...Object.values(wides)];
+    const maxGames = Math.max(curves.games, ...all.map(c => c[c.length - 1][0]));
+    const top = Math.ceil(Math.max(...curves.walls, ...curves.wrap, ...all.flatMap(c => c.map(p => p[1]))) / 10) * 10;
     const n = curves.walls.length, y = v => h - pad - (v / top) * (h - pad * 2 - 12 * dpr);
     for (const [type, color] of [['walls', colors.teal], ['wrap', colors.accent]]) {
       cc.strokeStyle = color; cc.lineWidth = 2 * dpr; cc.beginPath();
@@ -462,13 +495,23 @@
         nets[type].forEach(([g, v], i) => cc[i ? 'lineTo' : 'moveTo']((g / maxGames) * w, y(v)));
         cc.stroke(); cc.setLineDash([]);
       }
+      if (wides[type]) {
+        cc.setLineDash([1.5 * dpr, 3 * dpr]); cc.lineWidth = 2.5 * dpr; cc.lineCap = 'round'; cc.beginPath();
+        wides[type].forEach(([g, v], i) => cc[i ? 'lineTo' : 'moveTo']((g / maxGames) * w, y(v)));
+        cc.stroke(); cc.setLineDash([]); cc.lineCap = 'butt';
+      }
     }
     cc.fillStyle = colors.teal; cc.font = `${11 * dpr}px Code, monospace`;
     cc.fillText(`${top} APPLES`, 0, 11 * dpr);
     cc.textAlign = 'right'; cc.fillText(`${maxGames.toLocaleString('en-GB')} GAMES`, w, h - 4 * dpr); cc.textAlign = 'left';
   }
-  let netCurves = null;
-  Promise.all([loadNetwork('walls'), loadNetwork('wrap')]).then(([walls, wrap]) => {
+  let netCurves = null, wideCurves = null;
+  Promise.all([loadNetwork('walls', 'wide'), loadNetwork('wrap', 'wide')]).then(([walls, wrap]) => {
+    wideCurves = {walls: walls.curve, wrap: wrap.curve};
+    for (const [type, d] of [['walls', walls], ['wrap', wrap]]) { $('c-wide-' + type).textContent = d.test.toFixed(1); $('c-widebest-' + type).textContent = d.best; }
+    drawCompare(); refreshPanel();
+  }).catch(error => console.warn('Could not load the wide-view networks', error));
+  Promise.all([loadNetwork('walls', 'net'), loadNetwork('wrap', 'net')]).then(([walls, wrap]) => {
     netCurves = {walls: walls.curve, wrap: wrap.curve};
     for (const [type, d] of [['walls', walls], ['wrap', wrap]]) { $('c-net-' + type).textContent = d.test.toFixed(1); $('c-netbest-' + type).textContent = d.best; }
     drawCompare(); refreshPanel();
