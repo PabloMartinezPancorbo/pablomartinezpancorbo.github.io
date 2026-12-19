@@ -16,6 +16,7 @@
       this.gamma=options.gamma??0.99; this.lr=options.lr??0.001;
       this.net=new NN.MLP([inputs,...(options.hidden||[32,32]),actions.length],this.random);
       this.trajectory=[]; this.steps=0; this.episodes=0;
+      this.entropy=options.entropy??0; this.baseline=options.baseline?new NN.MLP([inputs,...(options.hidden||[32,32]),1],this.random):null;
     }
     probabilities(s){return softmax(this.net.forward(s));}
     choose(s,explore=true){
@@ -30,19 +31,23 @@
     learn(){
       if(!this.trajectory.length)return;
       const g=returns(this.trajectory.map(t=>t.r),this.gamma);
+      const critic=[];
       const batch=this.trajectory.map((t,i)=>{
         const p=this.probabilities(t.x);
         // Discounted start-state objective: gamma^t times reward-to-go.
-        const grad=Float32Array.from(p,(v,j)=>Math.pow(this.gamma,i)*g[i]*(v-(j===t.a?1:0)));
+        const value=this.baseline?this.baseline.forward(t.x)[0]:0;
+        if(this.baseline)critic.push({x:t.x,grad:Float32Array.of(value-g[i])});
+        const logMean=p.reduce((sum,v)=>sum+v*Math.log(Math.max(v,1e-30)),0);
+        const grad=Float32Array.from(p,(v,j)=>Math.pow(this.gamma,i)*((g[i]-value)*(v-(j===t.a?1:0))+this.entropy*v*(Math.log(Math.max(v,1e-30))-logMean)));
         return {x:t.x,grad};
       });
-      this.net.train(batch,this.lr);this.trajectory=[];this.episodes++;
+      this.net.train(batch,this.lr);if(this.baseline)this.baseline.train(critic,this.lr);this.trajectory=[];this.episodes++;
     }
     exportWeights(){return {algorithm:"reinforce",version:1,inputs:this.inputs,actions:this.actions.slice(),network:{sizes:this.net.sizes.slice(),W:this.net.W.map(a=>Array.from(a)),b:this.net.b.map(a=>Array.from(a))}};}
     importWeights(data){
       if(data.algorithm!=="reinforce"||data.version!==1||data.inputs!==this.inputs||JSON.stringify(data.actions)!==JSON.stringify(this.actions)||JSON.stringify(data.network.sizes)!==JSON.stringify(this.net.sizes))throw Error("Incompatible REINFORCE weights");
       for(const key of ["W","b"]){if(data.network[key].length!==this.net[key].length||data.network[key].some((a,i)=>a.length!==this.net[key][i].length||a.some(v=>!Number.isFinite(v)||Math.abs(v)>3.402823466e38)))throw Error("Invalid weights");}
-      this.net=NN.MLP.fromJSON(data.network);this.trajectory=[];this.steps=0;this.episodes=0;
+      this.net=NN.MLP.fromJSON(data.network);if(this.baseline)this.baseline=new NN.MLP(this.baseline.sizes,this.random);this.trajectory=[];this.steps=0;this.episodes=0;
     }
   }
   const registry=Object.freeze({ddqn:NN.DQNAgent,reinforce:ReinforceAgent});
