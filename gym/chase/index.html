@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lantern Maze: play it, or watch an agent learn it · Retro RL Gym</title>
+  <meta name="description" content="A maze-chase game: eat every seed while three wisps hunt you. Play it, or watch a reinforcement learning agent learn it from scratch.">
+  <link rel="icon" href="../../assets/mark.svg?v=2" type="image/svg+xml">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
+  </script>
+  <link rel="stylesheet" href="../../assets/portfolio.css?v=4">
+  <link rel="stylesheet" href="../gym.css?v=5">
+  <style>
+    .board { aspect-ratio:19/17 }
+    .hud { position:absolute; top:.35em; left:.5em; right:.5em; display:flex; justify-content:space-between; font:400 .75rem/1 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); pointer-events:none }
+    .legend .near i { background:var(--teal) }
+    .legend .simple i { background:var(--accent) }
+    .legend .netl i { background:var(--ink) }
+    .compare .chip.primary { margin-top:1em }
+    .compare .status { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-top:.8em; min-height:1.3em }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="../">← Retro RL Gym</a>
+      <button class="mode" id="mode-toggle" type="button">Dark mode</button>
+    </header>
+
+    <section class="head">
+      <p class="eyebrow">Retro RL Gym <span>/</span> Lantern Maze</p>
+      <h1>Eat every seed before the wisps catch you, or watch an agent <em>learn</em> to</h1>
+      <p>A maze-chase game. The hero eats seeds while three wisps hunt it: one comes straight for it, one aims ahead of it, and one keeps its distance. Light a lantern in a corner and the wisps turn pale for a while, and can be eaten.</p>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-play" aria-selected="false" type="button">Play</button>
+      <button role="tab" id="tab-agent" aria-selected="true" type="button">Watch the agent learn</button>
+    </div>
+
+    <main class="stage" id="stage" data-mode="agent">
+      <div>
+        <div class="board">
+          <canvas id="board" aria-label="Lantern Maze"></canvas>
+          <div class="hud play-only" aria-live="polite"><span id="h-score">0</span><span id="h-lives">♥♥♥</span></div>
+          <div class="overlay" id="overlay" hidden>
+            <h2 id="ov-title">Lantern Maze</h2>
+            <p id="ov-text">Arrow keys or WASD. On a phone, swipe or use the buttons. Three lives.</p>
+            <button class="btn" id="ov-btn" type="button">Start</button>
+          </div>
+        </div>
+        <div class="pad play-only" aria-label="Direction buttons">
+          <button class="up" data-dir="0" type="button" aria-label="Up">↑</button>
+          <button class="left" data-dir="2" type="button" aria-label="Left">←</button>
+          <button class="down" data-dir="1" type="button" aria-label="Down">↓</button>
+          <button class="right" data-dir="3" type="button" aria-label="Right">→</button>
+        </div>
+        <div class="agent-only" id="inside"></div>
+        <div class="agent-only" id="inside-net"></div>
+      </div>
+
+      <div>
+        <div class="stats play-only">
+          <div><span>Score</span><b id="p-score">0</b></div>
+          <div><span>Seeds left</span><b id="p-left">–</b></div>
+          <div><span>Best</span><b id="p-best">0</b></div>
+        </div>
+        <div class="note play-only">
+          <p>Seeds are worth 10, lanterns 50 and a pale wisp 200. The wisps retreat to their corners every so often, which is a good moment to clear a corridor.</p>
+          <p>The side passages wrap round: leave on the left and you come back on the right.</p>
+        </div>
+
+        <div class="options agent-only">
+          <div class="edges" role="group" aria-label="Which agent">
+            <span>Agent</span>
+            <button class="chip" data-kind="trained" type="button" aria-pressed="true">Trained network</button>
+            <button class="chip" data-kind="net" type="button" aria-pressed="false">Network, learning live</button>
+            <button class="chip" data-kind="near" type="button" aria-pressed="false">Table, sees the wisps</button>
+            <button class="chip" data-kind="simple" type="button" aria-pressed="false">Table, blind to the wisps</button>
+          </div>
+        </div>
+        <div class="stats agent-only">
+          <div><span>Attempts</span><b id="a-games">0</b></div>
+          <div><span>Maze eaten (last 100)</span><b id="a-eaten">–</b></div>
+          <div><span>Cleared (last 100)</span><b id="a-cleared">–</b></div>
+        </div>
+        <div class="controls agent-only" role="group" aria-label="Speed">
+          <button class="chip" data-speed="8" type="button" aria-pressed="false">Slow</button>
+          <button class="chip" data-speed="30" type="button" aria-pressed="true">Fast</button>
+          <button class="chip" data-speed="1500" type="button" aria-pressed="false">Very fast</button>
+        </div>
+        <div class="controls agent-only">
+          <button class="chip primary" id="train" type="button">Train 300 attempts instantly</button>
+          <button class="chip" id="reset" type="button">Start from scratch</button>
+        </div>
+        <p class="label agent-only">Share of the maze eaten, per 50 attempts</p>
+        <canvas class="chart agent-only" id="chart" aria-label="Share of the maze eaten over time"></canvas>
+        <div class="note agent-only">
+          <p id="kind-note"></p>
+          <p>Rewards: +1 for a seed, +3 for a lantern, +10 for a pale wisp, +50 for clearing the maze, −30 for being caught, and −0.05 for every move, so dawdling costs a little.</p>
+        </div>
+
+        <div class="compare agent-only">
+          <p class="eyebrow">Experiment</p>
+          <h2>Does the agent need to see the wisps?</h2>
+          <p class="note">Trains 3 fresh lookup tables with each view for 3,000 attempts on the same maze, and tracks how much of the maze they eat. Both tables know which way the nearest seed is; only one can see wisps within 5 steps. The neural network's curve is the first 3,000 attempts of its offline training run.</p>
+          <button class="chip primary" id="run-exp" type="button">Run the experiment</button>
+          <p class="status" id="exp-status"></p>
+          <canvas class="chart" id="exp-chart" aria-label="Share of the maze eaten while learning, for each agent"></canvas>
+          <div class="legend"><span class="near"><i></i>Table, sees the wisps</span><span class="simple"><i></i>Table, blind</span><span class="netl"><i></i>Neural network</span></div>
+          <table>
+            <thead><tr><th></th><th>Table, sees wisps</th><th>Table, blind</th><th>Network</th></tr></thead>
+            <tbody>
+              <tr><td>What it sees</td><td><b id="e-states-near">–</b></td><td><b id="e-states-simple">–</b></td><td><b>22 numbers</b></td></tr>
+              <tr><td>Maze eaten at the end</td><td><b id="e-final-near">–</b></td><td><b id="e-final-simple">–</b></td><td><b id="e-final-net">–</b></td></tr>
+              <tr><td>Mazes cleared at the end</td><td><b id="e-clear-near">–</b></td><td><b id="e-clear-simple">–</b></td><td><b id="e-clear-net">–</b></td></tr>
+            </tbody>
+          </table>
+          <p class="note" id="exp-note">The blind table learns to chase seeds and nothing else, so a wisp soon ends each attempt. Seeing which directions are dangerous lets the other table dodge. The network sees how far away everything is in each direction rather than a yes or no, and in a test of 200 attempts without exploring it ate <span id="e-test-net">–</span> of the maze on average. That is still short of a hand-written rule (head for the nearest seed, back away from any wisp within 4 steps), which eats 84% and clears half the mazes on the same test: the network has more to learn.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../core.js?v=1"></script>
+  <script src="../viz.js?v=4"></script>
+  <script src="../nn.js?v=3"></script>
+  <script src="chase.js?v=1"></script>
+  <script src="../display.js?v=3"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>

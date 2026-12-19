@@ -1,0 +1,247 @@
+'use strict';
+
+// Lantern Maze: a maze-chase environment for the Retro RL Gym.
+// The hero eats every seed in the maze while three wisps hunt it. Eating a
+// lantern turns the wisps pale for a while, and pale wisps can be eaten.
+// Same contract as every game in the gym: reset, observe, actions, step.
+(function (root) {
+  // # wall   . seed   o lantern   _ empty floor   P hero start   G wisp start
+  // Row 8 is a tunnel: walking off one side brings you back on the other.
+  const MAP = [
+    '###################',
+    '#o.......#.......o#',
+    '#.##.###.#.###.##.#',
+    '#.................#',
+    '#.##.#.#####.#.##.#',
+    '#....#...#...#....#',
+    '####.###_#_###.####',
+    '####.#_______#.####',
+    '____.__#GGG#__.____',
+    '####.#_#####_#.####',
+    '####.#_______#.####',
+    '#........#........#',
+    '#.##.###.#.###.##.#',
+    '#o.#.....P.....#.o#',
+    '#..#.#..###..#.#..#',
+    '#........#........#',
+    '###################',
+  ];
+  const W = MAP[0].length, H = MAP.length, TUNNEL = 8;
+  const ACTIONS = ['UP', 'DOWN', 'LEFT', 'RIGHT'];
+  const DIRS = [[0, -1], [0, 1], [-1, 0], [1, 0]];
+  const OPPOSITE = [1, 0, 3, 2];
+  const REWARD = {seed: 1, lantern: 3, wisp: 10, cleared: 50, caught: -30, step: -0.05};
+  const PALE = 30;                 // moves a lantern keeps the wisps pale
+  const FEATURES = 4 * 5 + 2;
+  const NEAR = 5;                  // the table "sees" wisps this many steps away
+
+  const wall = (x, y) => y < 0 || y >= H || (x >= 0 && x < W ? MAP[y][x] === '#' : y !== TUNNEL);
+  const idx = (x, y) => y * W + x;
+  function neighbour(x, y, d) {
+    let nx = x + DIRS[d][0], ny = y + DIRS[d][1];
+    if (nx < 0) nx = W - 1; else if (nx >= W) nx = 0;
+    return wall(nx, ny) ? null : {x: nx, y: ny};
+  }
+  // Each open cell's neighbours, worked out once.
+  const LINKS = Array.from({length: W * H}, (_, i) => {
+    const x = i % W, y = (i / W) | 0;
+    return wall(x, y) ? [] : DIRS.map((_, d) => neighbour(x, y, d)).map(n => (n ? idx(n.x, n.y) : -1));
+  });
+  // Distance from every cell to the nearest source cell, walking through the maze.
+  const queue = new Int16Array(W * H);
+  function distances(sources, out = new Int16Array(W * H)) {
+    out.fill(-1);
+    let head = 0, tail = 0;
+    for (const s of sources) if (out[s] < 0) { out[s] = 0; queue[tail++] = s; }
+    while (head < tail) {
+      const c = queue[head++];
+      for (const n of LINKS[c]) if (n >= 0 && out[n] < 0) { out[n] = out[c] + 1; queue[tail++] = n; }
+    }
+    return out;
+  }
+
+  const START = {hero: null, wisps: []};
+  MAP.forEach((row, y) => [...row].forEach((ch, x) => {
+    if (ch === 'P') START.hero = {x, y};
+    if (ch === 'G') START.wisps.push({x, y});
+  }));
+  const CORNERS = [{x: W - 2, y: 1}, {x: 1, y: 1}, {x: 1, y: H - 2}];
+  const WISP_NAMES = ['Ember', 'Bloom', 'Drift'];
+
+  class ChaseEnv {
+    constructor(options = {}) {
+      this.view = options.view || 'near';
+      this.random = options.random || Math.random;
+      this.lives = options.lives ?? 1;
+      this.limit = options.limit ?? 1500;
+      this.actions = ACTIONS;
+      this.maps = {seed: new Int16Array(W * H), lantern: new Int16Array(W * H), danger: new Int16Array(W * H), pale: new Int16Array(W * H)};
+      this.reset();
+    }
+    reset() {
+      this.food = new Uint8Array(W * H);              // 1 seed, 2 lantern
+      this.total = 0;
+      MAP.forEach((row, y) => [...row].forEach((ch, x) => {
+        if (ch === '.') { this.food[idx(x, y)] = 1; this.total++; }
+        if (ch === 'o') { this.food[idx(x, y)] = 2; this.total++; }
+      }));
+      this.left = this.total;
+      this.livesLeft = this.lives;
+      this.steps = 0; this.eaten = 0; this.wispsEaten = 0; this.score = 0;
+      this.pale = 0; this.result = null;
+      this.place();
+      this.mapsDirty = true;
+    }
+    // Hero and wisps back to their starting cells (after a reset or a lost life).
+    place() {
+      this.hero = {...START.hero, dir: 2};
+      this.wisps = START.wisps.map((p, i) => ({...p, dir: 0, home: true, wait: 4 + i * 12, pale: false, name: WISP_NAMES[i]}));
+    }
+
+    // ---- what the agent sees ------------------------------------------------------------
+    refreshMaps() {
+      if (!this.mapsDirty) return;
+      const seeds = [], lanterns = [], danger = [], pale = [];
+      for (let i = 0; i < this.food.length; i++) {
+        if (this.food[i] === 1) seeds.push(i); else if (this.food[i] === 2) lanterns.push(i);
+      }
+      for (const g of this.wisps) if (!g.home) (g.pale ? pale : danger).push(idx(g.x, g.y));
+      distances(seeds.length ? seeds : lanterns, this.maps.seed);
+      distances(lanterns, this.maps.lantern);
+      distances(danger, this.maps.danger);
+      distances(pale, this.maps.pale);
+      this.mapsDirty = false;
+    }
+    // For each direction: how far the nearest seed, lantern, wisp and pale wisp are if you go that way.
+    around() {
+      this.refreshMaps();
+      const h = idx(this.hero.x, this.hero.y);
+      return LINKS[h].map(n => n < 0 ? null : {seed: this.maps.seed[n], lantern: this.maps.lantern[n], danger: this.maps.danger[n], pale: this.maps.pale[n]});
+    }
+    // The direction that leads to the nearest seed (or lantern, once the seeds are gone).
+    seedDirection(around = this.around()) {
+      let best = -1;
+      around.forEach((a, d) => { if (a && a.seed >= 0 && (best < 0 || a.seed < around[best].seed)) best = d; });
+      return best;
+    }
+    // Lookup-table views, as short strings:
+    //   near:   for each direction a wall, a wisp close by, a pale wisp close by or nothing,
+    //           plus the direction of the nearest seed
+    //   simple: only the walls and the direction of the nearest seed (it cannot see the wisps)
+    observe() {
+      const around = this.around(), seed = this.seedDirection(around);
+      const cell = a => !a ? 'X' : this.view === 'simple' ? '-'
+        : a.danger >= 0 && a.danger < NEAR ? 'D' : a.pale >= 0 && a.pale < NEAR ? 'P' : '-';
+      return around.map(cell).join('') + '|' + (seed < 0 ? '?' : 'UDLR'[seed]);
+    }
+    // What the neural network sees: for each direction, a wall flag and closeness
+    // (1 next door, falling towards 0 far away) of seeds, lanterns, wisps and pale wisps.
+    features(out = new Float32Array(FEATURES)) {
+      const around = this.around(), near = v => (v < 0 ? 0 : 1 / (1 + v));
+      around.forEach((a, d) => {
+        const o = d * 5;
+        out[o] = a ? 0 : 1;
+        out[o + 1] = a ? near(a.seed) : 0;
+        out[o + 2] = a ? near(a.lantern) : 0;
+        out[o + 3] = a ? near(a.danger) : 0;
+        out[o + 4] = a ? near(a.pale) : 0;
+      });
+      out[20] = this.pale / PALE;
+      out[21] = this.left / this.total;
+      return out;
+    }
+
+    // ---- the wisps -------------------------------------------------------------------------
+    target(g, i) {
+      const h = this.hero;
+      if (this.steps % 90 < 18) return CORNERS[i];               // every so often they retreat to their corners
+      if (i === 0) return h;                                   // Ember: straight for the hero
+      if (i === 1) {                                           // Bloom: aims four cells ahead of it
+        const [dx, dy] = DIRS[h.dir];
+        return {x: h.x + 4 * dx, y: h.y + 4 * dy};
+      }
+      return Math.abs(g.x - h.x) + Math.abs(g.y - h.y) > 7 ? h : CORNERS[i];   // Drift: shy when close
+    }
+    moveWisp(g, i) {
+      if (g.home) {
+        if (--g.wait > 0) return;
+        g.home = false; g.y = 7; g.dir = 2 + (i % 2); this.mapsDirty = true; return;   // out through the top of the pen
+      }
+      const options = [];
+      for (let d = 0; d < 4; d++) {
+        if (d === OPPOSITE[g.dir]) continue;
+        const n = neighbour(g.x, g.y, d);
+        if (n && !(n.y === 8 && n.x >= 8 && n.x <= 10)) options.push({d, n});   // the pen is one-way
+      }
+      if (!options.length) { const n = neighbour(g.x, g.y, OPPOSITE[g.dir]); if (n) options.push({d: OPPOSITE[g.dir], n}); }
+      let pick;
+      if (g.pale || this.random() < 0.12) pick = options[Math.floor(this.random() * options.length)];
+      else {
+        const t = this.target(g, i);
+        pick = options.reduce((b, o) => ((o.n.x - t.x) ** 2 + (o.n.y - t.y) ** 2 < (b.n.x - t.x) ** 2 + (b.n.y - t.y) ** 2 ? o : b));
+      }
+      g.x = pick.n.x; g.y = pick.n.y; g.dir = pick.d;
+      this.mapsDirty = true;
+    }
+    // Hero and wisp in the same cell: someone gets eaten.
+    meet(reward) {
+      for (const g of this.wisps) {
+        if (g.home || g.x !== this.hero.x || g.y !== this.hero.y) continue;
+        if (g.pale) {
+          reward.value += REWARD.wisp; this.wispsEaten++; this.score += 200;
+          Object.assign(g, START.wisps[this.wisps.indexOf(g)], {home: true, wait: 10, pale: false, dir: 0});
+          this.mapsDirty = true; reward.event = 'ate a wisp';
+        } else return true;
+      }
+      return false;
+    }
+
+    // ---- one move ----------------------------------------------------------------------------
+    step(action) {
+      this.steps++;
+      const d = typeof action === 'number' ? action : ACTIONS.indexOf(action);
+      const reward = {value: REWARD.step, event: 'moved'};
+      const n = neighbour(this.hero.x, this.hero.y, d);
+      if (n) { this.hero.x = n.x; this.hero.y = n.y; this.hero.dir = d; this.mapsDirty = true; }
+      else reward.event = 'bumped';
+      const k = idx(this.hero.x, this.hero.y), food = this.food[k];
+      if (food) {
+        this.food[k] = 0; this.left--; this.eaten++; this.mapsDirty = true;
+        if (food === 1) { reward.value += REWARD.seed; this.score += 10; reward.event = 'ate a seed'; }
+        else {
+          reward.value += REWARD.lantern; this.score += 50; reward.event = 'lit a lantern';
+          this.pale = PALE;
+          for (const g of this.wisps) if (!g.home) { g.pale = true; g.dir = OPPOSITE[g.dir]; }
+        }
+      }
+      let caught = this.meet(reward);
+      if (!caught) {
+        // wisps are a little slower than the hero, and pale wisps slower still
+        for (const [i, g] of this.wisps.entries()) {
+          const moves = g.pale ? this.steps % 2 === 0 : this.steps % 5 !== 0;
+          if (moves) this.moveWisp(g, i);
+        }
+        caught = this.meet(reward);
+      }
+      if (this.pale > 0 && --this.pale === 0) for (const g of this.wisps) g.pale = false;
+      if (caught) {
+        reward.value += REWARD.caught; this.livesLeft--;
+        if (this.livesLeft > 0) { this.place(); this.pale = 0; this.mapsDirty = true; return {reward: reward.value, done: false, result: 'lost a life'}; }
+        this.result = 'caught';
+        return {reward: reward.value, done: true, result: 'caught'};
+      }
+      if (this.left === 0) {
+        reward.value += REWARD.cleared; this.result = 'cleared';
+        return {reward: reward.value, done: true, result: 'cleared'};
+      }
+      if (this.steps >= this.limit) { this.result = 'timeout'; return {reward: reward.value, done: true, result: 'timeout'}; }
+      return {reward: reward.value, done: false, result: reward.event};
+    }
+    // Share of the maze eaten: the score used to compare agents.
+    progress() { return this.eaten / this.total; }
+  }
+
+  const api = {MAP, W, H, TUNNEL, ACTIONS, DIRS, REWARD, PALE, FEATURES, NEAR, wall, ChaseEnv};
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.Chase = api;
+})(this);

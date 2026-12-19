@@ -8,7 +8,9 @@
     snake: {paper:'#e8f4c4', ink:'#183b36', teal:'#378b4b', accent:'#c63253', grid:'#b9d69d', line:'#92b16b', highlight:'#9be26c'},
     maze: {paper:'#f1eac0', ink:'#414d96', teal:'#16835f', accent:'#c55421', grid:'#d5cda5', line:'#a4a0b7', highlight:'#aab6eb'},
     pong: {paper:'#d8e7f2', ink:'#523d92', teal:'#126d91', accent:'#ba3a35', grid:'#c0d1de', line:'#829ab0', highlight:'#a5d9f0'},
-    invaders: {paper:'#182039', ink:'#a9d8ff', teal:'#9fdb66', accent:'#ff9569', grid:'#29354f', line:'#52627c', highlight:'#f8df81'}
+    invaders: {paper:'#182039', ink:'#a9d8ff', teal:'#9fdb66', accent:'#ff9569', grid:'#29354f', line:'#52627c', highlight:'#f8df81'},
+    chase: {paper:'#14182e', ink:'#f3e6b5', teal:'#4fa8d8', accent:'#ffb347', grid:'#26315a', line:'#52627c', highlight:'#f8df81'},
+    blocks: {paper:'#e9e2c4', ink:'#2c2a4a', teal:'#3f7d6e', accent:'#c4473a', grid:'#cfc6a3', line:'#9c946f', highlight:'#f1d36b'}
   };
   const style = `
     .gym-display-toggle { display:flex; justify-content:flex-end; align-items:center; gap:.6rem; margin:0 0 .65rem; flex-wrap:wrap; font:600 .76rem/1.35 var(--mono,monospace); color:var(--body,var(--ink)); }
