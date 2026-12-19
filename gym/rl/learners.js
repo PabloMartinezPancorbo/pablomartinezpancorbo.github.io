@@ -16,7 +16,7 @@
       this.gamma=options.gamma??0.99; this.lr=options.lr??0.001;
       this.net=new NN.MLP([inputs,...(options.hidden||[32,32]),actions.length],this.random);
       this.trajectory=[]; this.steps=0; this.episodes=0;
-      this.entropy=options.entropy??0; this.baseline=options.baseline?new NN.MLP([inputs,...(options.hidden||[32,32]),1],this.random):null;
+      this.normalizeAdvantages=options.normalizeAdvantages??false; this.entropy=options.entropy??0; this.baseline=options.baseline?new NN.MLP([inputs,...(options.hidden||[32,32]),1],this.random):null;
     }
     probabilities(s){return softmax(this.net.forward(s));}
     choose(s,explore=true){
@@ -32,13 +32,17 @@
       if(!this.trajectory.length)return;
       const g=returns(this.trajectory.map(t=>t.r),this.gamma);
       const critic=[];
+      const advantages=this.trajectory.map((t,i)=>g[i]-(this.baseline?this.baseline.forward(t.x)[0]:0));
+      const mean=advantages.reduce((s,v)=>s+v,0)/advantages.length;
+      const std=Math.sqrt(advantages.reduce((s,v)=>s+(v-mean)**2,0)/advantages.length);
+      const normalize=this.normalizeAdvantages&&advantages.length>1&&std>1e-8;
       const batch=this.trajectory.map((t,i)=>{
         const p=this.probabilities(t.x);
         // Discounted start-state objective: gamma^t times reward-to-go.
         const value=this.baseline?this.baseline.forward(t.x)[0]:0;
         if(this.baseline)critic.push({x:t.x,grad:Float32Array.of(value-g[i])});
         const logMean=p.reduce((sum,v)=>sum+v*Math.log(Math.max(v,1e-30)),0);
-        const grad=Float32Array.from(p,(v,j)=>Math.pow(this.gamma,i)*((g[i]-value)*(v-(j===t.a?1:0))+this.entropy*v*(Math.log(Math.max(v,1e-30))-logMean)));
+        const grad=Float32Array.from(p,(v,j)=>Math.pow(this.gamma,i)*((normalize?(advantages[i]-mean)/std:advantages[i])*(v-(j===t.a?1:0))+this.entropy*v*(Math.log(Math.max(v,1e-30))-logMean)));
         return {x:t.x,grad};
       });
       this.net.train(batch,this.lr);if(this.baseline)this.baseline.train(critic,this.lr);this.trajectory=[];this.episodes++;
