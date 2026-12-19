@@ -14,7 +14,7 @@ All unchecked items require implementation or verification, unit tests, reproduc
 - [ ] Common environment and agent contracts: reset(seed), step(action), observation/action specs, terminated vs truncated, act, observe, update, save/load, frozen evaluation.
 - [ ] Random and scripted controls; tabular Q-learning and SARSA educational baselines.
 - [ ] Audit existing DQN/Double DQN; implement faithful original DQN baseline independently of guard/imitation enhancements.
-- [ ] REINFORCE with discounted returns and optional baseline.
+- [ ] REINFORCE with discounted returns and optional baseline. Initial no-baseline implementation and learner registry committed in `888f7da`; integration, persistent tests, baseline variant and full delivery gates remain open.
 - [ ] A2C with policy/value heads and advantage estimation.
 - [ ] PPO with clipped objective, GAE, rollout buffer, entropy and value losses, minibatch epochs, KL diagnostics.
 - [ ] Common benchmark runner, seed management, checkpoint selection and browser/CLI parity.
@@ -88,6 +88,11 @@ For each algorithm: reference equations and paper; deterministic unit tests (inc
 - DreamerV3: https://arxiv.org/abs/2301.04104
 - Reliable evaluation: https://arxiv.org/abs/2108.13264
 - Reference implementations: https://github.com/vwxyzjn/cleanrl ; https://github.com/DLR-RM/stable-baselines3 ; https://github.com/Farama-Foundation/Gymnasium
+
+## Implementation log — 19 December 2026
+- `888f7da`: added `gym/rl/learners.js`, a shared discrete-action registry for existing Double DQN and new episodic REINFORCE, using the existing MLP/Adam implementation. Supports stochastic training, greedy evaluation and weight-only serialization. Not wired into game UI yet.
+- Executed isolated JavaScript smoke tests using repository nn.js: five seeded two-action bandit runs, 500 one-step episodes each, reward +1 for action 1 and -1 otherwise, one constant input, hidden layer 8, learning rate 0.01, default gamma 0.99. Initial optimal-action probabilities: 0.378346, 0.502965, 0.756598, 0.251313, 0.817092. Final: 0.999452, 0.999116, 0.999450, 0.998026, 0.999654. All exceeded 0.95; weight round trips preserved probability exactly; discounted return test [1,2,3], gamma 0.5 yielded [2.75,3.5,3]. This is a smoke test, not a game benchmark or independent replication. No browser/CLI integration tests or full optimizer checkpoint support yet.
+- Next: persist tests, implement A2C and PPO, add a bounded common rollout runner and integrate an algorithm selector into one existing environment before expanding to all games.
 
 ## Maintenance
 Update this roadmap as implementation progresses; record empirical outcomes in RESEARCH.md or linked experiment logs. First milestone: audit existing learners and establish shared contracts, then implement REINFORCE, A2C and PPO alongside faithful DQN controls.
