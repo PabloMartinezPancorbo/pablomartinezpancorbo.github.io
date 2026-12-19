@@ -95,7 +95,10 @@ function consider(){
   const passed=cert.every(row=>row.cleared===row.episodes);
   const exposed=adapter.trainingLevels.every(l=>trainMoves[l]>0);
   const improved=!protectedTransfer?ev>best:compareCourses(cert.flatMap(x=>x.runs),incumbentCertification.flatMap(x=>x.runs))>0;
-  if(passed&&exposed&&improved){best=ev;bestNet=data;bestCertification=cert;if(protectedTransfer)incumbentCertification=cert;}
+  if(passed&&exposed&&improved){
+    best=ev;bestNet=data;bestCertification=cert;if(protectedTransfer)incumbentCertification=cert;
+    if(out)fs.writeFileSync(out+'.partial',JSON.stringify({game,moves:agent.steps,episodes,test:+best.toFixed(3),curve,net:bestNet,certification:cert,partial:true}));
+  }
   return {ev,cert,passed:passed&&exposed};
 }
 const t0 = Date.now();
