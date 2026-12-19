@@ -51,6 +51,7 @@
   }
   function newAgent() {
     if (brain === 'net') { env = new Maze.NetMazeEnv(maze, walls); agent = {episodes: 0, q: new Map()}; }
+    else if (brain === 'reinforce') { env = new Maze.NetMazeEnv(maze, walls); agent = GymLearners.create('reinforce', Maze.FEATURES, Maze.ACTIONS); }
     else { env = new Maze.MazeEnv(maze, walls); agent = new Gym.QAgent(Maze.ACTIONS); }
     attempts = [];
     updateAgentStats(); drawChart(); refreshPanel(); draw();
@@ -227,7 +228,7 @@
   function finishAttempt(result) {
     attempts.push({steps: env.steps, result});
     if (attempts.length > 2000) attempts.splice(0, attempts.length - 2000);
-    if (brain === 'net') agent.episodes++; else agent.endEpisode();
+    if (brain === 'net') agent.episodes++; else if (brain === 'table') agent.endEpisode();
     env.reset();
     updateAgentStats(); drawChart(); refreshPanel();
   }
@@ -236,14 +237,17 @@
   const netPanel = new Viz.Panel($('inside-net'), {brain: 'net'});
   const notes = {
     table: 'Lookup table. Rewards: −1 per step, −5 for hitting a wall (or the end of the attempt when walls are deadly), +100 for the exit. On the maze, shading shows how close to the exit it thinks each tile is and arrows show its preferred move.',
+    reinforce: 'Experimental REINFORCE policy gradient. Learns from scratch on this maze using discounted episode rewards. The bars show actual action probabilities, not Q-values. Learning is not guaranteed to improve every attempt.',
     net: 'Neural network trained offline on thousands of random small and medium mazes. It sees the walls in a 7 × 7 window around it, breadcrumbs (how often it has stood on the tiles next to it), its last move and the direction of the exit. It does not learn here: every new maze is new to it.',
   };
   const fmt = n => Math.round(n).toLocaleString('en-GB');
   function refreshPanel() {
-    $('inside').hidden = brain === 'net'; $('inside-net').hidden = brain !== 'net';
-    $('train').hidden = $('reset').hidden = brain === 'net';
-    $('show-brain-row').hidden = brain === 'net';
+    $('inside').hidden = brain !== 'table'; $('inside-net').hidden = brain !== 'net';
+    $('inside-policy').hidden = brain !== 'reinforce';
+    $('train').hidden = brain !== 'table'; $('reset').hidden = brain === 'net';
+    $('show-brain-row').hidden = brain !== 'table';
     $('brain-note').textContent = notes[brain];
+    if (brain === 'reinforce') { renderPolicy(env.features()); return; }
     if (brain === 'net') {
       netPanel.setStatus({live: false, text: 'Pre-trained offline',
         train: network ? `${fmt(network.moves)} moves · ${fmt(network.episodes)} random mazes` : 'loading…',
@@ -280,7 +284,20 @@
     }
     if (out.done) finishAttempt(out.result);
   }
+  function renderPolicy(s) {
+    const p = agent.probabilities(s);
+    $('policy-values').textContent = Maze.ACTIONS.map((a,i) => `${a}: ${(100*p[i]).toFixed(1)}%`).join(' · ');
+    $('policy-status').textContent = `${agent.episodes} training episodes · ${agent.steps} decisions`;
+  }
   function agentStep(render) {
+    if (brain === 'reinforce') {
+      const s = env.features(new Float32Array(Maze.FEATURES));
+      const a = agent.choose(s), out = env.step(Maze.ACTIONS[a]);
+      agent.remember(s,a,out.reward,env.features(new Float32Array(Maze.FEATURES)),out.done);
+      if (render) renderPolicy(s);
+      if (out.done) finishAttempt(out.result);
+      return;
+    }
     if (brain === 'net') { netStep(render); return; }
     const state = env.observe();
     const row = agent.q.get(state);
@@ -466,6 +483,7 @@
 
   // ---- Brain switch ------------------------------------------------------------------------------
   function setBrain(next) {
+    if (next === 'reinforce' && !window.GymLearners) return;
     brain = next;
     document.querySelectorAll('[data-brain]').forEach(b => b.setAttribute('aria-pressed', b.dataset.brain === next));
     newAgent();
