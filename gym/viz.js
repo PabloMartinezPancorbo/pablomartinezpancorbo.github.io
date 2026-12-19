@@ -219,7 +219,7 @@
     drawSees() {
       this.seesBox.innerHTML = '<span class="in-k">What it sees</span><div class="chips">' + this.state.sees.map(it => it.grid
         // a small window of cells: 0 empty, 1 blocked, 2 the agent itself, 3 a target or enemy, 4 a coin,
-        // 5 an empty cell highlighted (e.g. inside a sharper view); an optional caption shows underneath
+        // 5 a highlighted cell (e.g. a tail), 6 an unseen cell (drawn blank); an optional caption shows underneath
         ? (g => it.caption ? `<span class="sfig">${g}<small>${it.caption}</small></span>` : g)(`<span class="sgrid" style="grid-template-columns:repeat(${it.size},1fr);width:${it.size * (it.cell || 12)}px${it.size > 13 ? ';gap:1px' : ''}" title="${it.label}">${it.grid.map(v => `<i class="c${v}"></i>`).join('')}</span>`)
         : `<span class="sig${it.on ? ' on' : ''}${it.value != null ? ' val' : ''}">${it.label}${it.value != null ? `<b>${it.value}</b>` : ''}</span>`).join('') + '</div>';
     }

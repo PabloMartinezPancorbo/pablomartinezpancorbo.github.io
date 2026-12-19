@@ -1,6 +1,6 @@
 'use strict';
 // Turn a dqn.js training run into the file the Snake page loads: plays 500 greedy test
-// games on fresh seeds (never used during training or checkpoint selection) and records
+// games from normal starts on fresh seeds (never used during training or checkpoint selection) and records
 // the average, median and best, with the training curve.
 //
 //   node gym/train/snake-finish.js <adapter> <run.json> <output.json>
@@ -13,7 +13,7 @@ const net = N.MLP.fromJSON(run.net);
 
 const random = G.seeded(20261219), env = adapter.make(random), f = new Float32Array(adapter.inputs), scores = [];
 for (let e = 0; e < 500; e++) {
-  adapter.reset(env);
+  (adapter.validationReset || adapter.reset)(env, random, e);
   let o;
   do {
     adapter.features(env, f);
