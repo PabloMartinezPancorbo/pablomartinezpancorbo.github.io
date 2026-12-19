@@ -117,7 +117,7 @@
   // the whole maze, so what it learns works on mazes it has never met.
   const VIEW = 3, FEATURES = (2 * VIEW + 1) ** 2 + 5 + 4 + 2;
   class NetMazeEnv {
-    constructor(maze, walls = 'bump') { this.actions = ACTIONS; this.setMaze(maze, walls); }
+    constructor(maze, walls = 'bump', options = {}) { this.actions = ACTIONS; this.novelty = options.novelty ?? 0; this.setMaze(maze, walls); }
     setMaze(maze, walls = this.walls) { this.inner = new MazeEnv(maze, walls); this.maze = maze; this.walls = walls; this.reset(); }
     reset() { this.inner.reset(); this.visits = new Map([[this.key(), 1]]); this.last = -1; }
     key() { return this.inner.pos.y * this.maze.w + this.inner.pos.x; }
@@ -132,7 +132,8 @@
       // the same rewards as the table, scaled down, plus a small cost for retracing steps
       let reward = o.reward / 100;
       if (o.result === 'moved' && seen) reward -= 0.02 * Math.min(seen, 3);
-      return {...o, reward};
+      const intrinsic = o.result === 'moved' ? this.novelty / Math.sqrt(seen + 1) : 0;
+      return {...o, reward: reward + intrinsic, extrinsicReward: reward, intrinsicReward: intrinsic};
     }
     features(out = new Float32Array(FEATURES)) {
       const {w, h, tiles, exit} = this.maze, {x, y} = this.inner.pos;
