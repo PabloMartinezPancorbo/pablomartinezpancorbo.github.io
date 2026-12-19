@@ -76,6 +76,61 @@
   }
   const MUTATORS = [(L, r) => gaps(L.g, r), (L, r) => features(L.g, r), (L, r) => creatures(L.g, r)];
 
+  // ---- Bolder structures (the kinds of obstacle the held-out levels are built from, made
+  // from scratch here: nothing is copied from levels 3–5) ----------------------------------
+  // a stretch of ground on flat, empty ground between x and x + w − 1?
+  // (nothing solid in the three rows above it; coins and enemies there are cleared away)
+  function flatRun(g, G, x, w) {
+    for (let xx = x - 1; xx <= x + w; xx++) {
+      if (at(g, xx, G) !== '#') return false;
+      for (let y = G - 3; y < G; y++) if (SOLID.has(at(g, xx, y))) return false;
+    }
+    for (let xx = x - 1; xx <= x + w; xx++) for (let y = G - 3; y < G; y++) g[y][xx] = '.';
+    return true;
+  }
+  function spot(g, r, G, w, end) {
+    for (let t = 0; t < 16; t++) { const x = randInt(r, 12, end - w); if (flatRun(g, G, x, w)) return x; }
+    return -1;
+  }
+  // 4 · a pit crossed on floating stone platforms
+  function islands(g, r) {
+    const G = groundRow(g), end = poleCol(g) - 10, n = randInt(r, 1, 3);
+    for (let i = 0; i < n; i++) {
+      const w = randInt(r, 7, 14), x0 = spot(g, r, G, w, end);
+      if (x0 < 0) continue;
+      for (let x = x0; x < x0 + w; x++) for (let y = G; y < g.length; y++) g[y][x] = '.';
+      // platforms across the pit: gaps of 2–3 tiles, heights 1–4 above the ground line
+      let x = x0 + randInt(r, 1, 2);
+      while (x < x0 + w - 2) {
+        const pw = randInt(r, 2, 4), y = G - randInt(r, 1, 4);
+        for (let k = 0; k < pw && x + k < x0 + w - 1; k++) g[y][x + k] = 'S';
+        if (r() < .5) g[y - 2][x + 1] = 'o';
+        x += pw + randInt(r, 2, 3);
+      }
+    }
+  }
+  // 5 · raised ground: a block of solid ground 1–3 tiles higher, maybe with an enemy on top
+  function terraces(g, r) {
+    const G = groundRow(g), end = poleCol(g) - 10, n = randInt(r, 1, 3);
+    for (let i = 0; i < n; i++) {
+      const w = randInt(r, 5, 12), x0 = spot(g, r, G, w, end), h = randInt(r, 1, 3);
+      if (x0 < 0) continue;
+      for (let x = x0; x < x0 + w; x++) for (let y = G - h; y < G; y++) g[y][x] = '#';
+      if (r() < .4) g[G - h - 1][x0 + randInt(r, 1, w - 2)] = r() < .5 ? 'E' : 'K';
+      if (r() < .5) for (let x = x0 + 1; x < x0 + w - 1; x += 2) g[G - h - 2][x] = 'o';
+    }
+  }
+  // 6 · brick walls to jump over, sometimes with a floating brick row above the ground
+  function walls(g, r) {
+    const G = groundRow(g), end = poleCol(g) - 10, n = randInt(r, 1, 3);
+    for (let i = 0; i < n; i++) {
+      const x0 = spot(g, r, G, 2, end), h = randInt(r, 2, 3);
+      if (x0 < 0) continue;
+      for (let x = x0; x < x0 + 2; x++) for (let y = G - h; y < G; y++) g[y][x] = 'B';
+    }
+  }
+  const BOLD_MUTATORS = [(L, r) => islands(L.g, r), (L, r) => terraces(L.g, r), (L, r) => walls(L.g, r)];
+
   // A temporary level slot: variations are played through an extra entry in STAGES.
   const SLOT = P.STAGES.length;
   function slot(rows, base = 0) {
@@ -105,11 +160,19 @@
       return false;
     };
   }
-  function make(base, seed) {
-    const v = Variants.make(() => ({g: grid(P.STAGES[base].rows)}), MUTATORS, {seed, check: beatable(base)});
+  // bold: also add floating-platform pits, raised ground and brick walls, and apply the
+  // ordinary mutators one to three times, so variations range from small changes to new courses
+  function make(base, seed, {bold = false} = {}) {
+    let mutators = MUTATORS;
+    if (bold) {
+      const passes = 1 + (seed % 3), extra = [];
+      for (let i = 0; i < passes; i++) extra.push(...MUTATORS);
+      mutators = [...BOLD_MUTATORS, ...extra];
+    }
+    const v = Variants.make(() => ({g: grid(P.STAGES[base].rows)}), mutators, {seed, check: beatable(base)});
     return v.level ? back(v.level.g) : null;
   }
-  const api = {make, slot, beatable, MUTATORS};
+  const api = {make, slot, beatable, MUTATORS, BOLD_MUTATORS};
   if (node) module.exports = api;
   else root.CoinVariants = api;
 })(this);
