@@ -23,6 +23,10 @@
     .legend .deadly i { background:var(--accent) }
     .legend .netl i { background:var(--ink) }
     .legend .best i { background:none; border-top:2px dashed var(--teal); height:0 }
+      #policy-values { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; font:500 clamp(9px,2.8vw,14px)/1.5 var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap; margin:.6rem 0; }
+    #policy-values span { text-align:center; min-width:0; }
+    #policy-status { font-variant-numeric:tabular-nums; white-space:nowrap; font-size:clamp(10px,3vw,14px); }
+    #inside-policy { min-width:0; }
   </style>
 </head>
 <body>
@@ -61,7 +65,7 @@
         </div>
         <div class="agent-only" id="inside"></div>
         <div class="agent-only" id="inside-net"></div>
-        <div class="agent-only" id="inside-policy" hidden><p class="label">REINFORCE · action probabilities</p><p id="policy-values"></p><p class="note" id="policy-status"></p></div>
+        <div class="agent-only" id="inside-policy" hidden><p class="label">REINFORCE · action probabilities</p><p id="policy-values"><span id="policy-up">UP: 000%</span><span id="policy-down">DOWN: 000%</span><span id="policy-left">LEFT: 000%</span><span id="policy-right">RIGHT: 000%</span></p><p class="note" id="policy-status"></p></div>
       </div>
 
       <div>
@@ -167,6 +171,6 @@
   <script src="maze.js?v=2"></script>
   <script src="../display.js?v=2"></script>
   <script src="../rl/learners.js?v=1"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
