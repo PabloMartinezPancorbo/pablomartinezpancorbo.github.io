@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-GB" data-game="chess">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess · Retro RL Gym</title>
+<meta name="description" content="Play orthodox chess against a baseline or a neural network, then train that network from scratch through games.">
+<link rel="icon" href="../../assets/mark.svg?v=2" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/portfolio.css?v=4"><link rel="stylesheet" href="../gym.css?v=5"><link rel="stylesheet" href="../boardgames/board.css?v=1">
+</head>
+<body><div class="wrap">
+<header class="top"><a href="../">← Retro RL Gym</a><button class="mode" id="mode-toggle" type="button">Dark mode</button></header>
+<section class="head"><p class="eyebrow">Retro RL Gym <span>/</span> Board games</p><h1>Chess <em>lab</em></h1><p>Play orthodox chess against a baseline or a neural network, then train that network from scratch through games.</p></section>
+<div class="tabs" role="tablist" aria-label="Game mode"><button role="tab" id="tab-play" aria-selected="true" type="button">Play</button><button role="tab" id="tab-watch" aria-selected="false" type="button">Watch agents</button></div>
+<main class="boardlab">
+<div>
+<div class="board-shell">
+<div class="board-top"><span id="top-side">Black</span><span id="top-count">0</span></div>
+<div class="squares" id="board" role="group" aria-label="Chess board"></div>
+<div class="board-bottom"><span id="bottom-side">White</span><span id="bottom-count">0</span></div>
+</div>
+<p id="status" class="board-status" role="status"></p>
+<div id="choices"></div>
+<div class="controls"><button class="chip primary" id="new-game">New game</button><button class="chip" id="watch-toggle" hidden>Start match</button><button class="chip" id="step" hidden>Step</button><button class="chip" id="flip">Flip board</button></div>
+<div class="board-config">
+<label id="human-label">Play as<select id="human"><option value="1">White</option><option value="-1">Black</option></select></label>
+<label id="white-label" hidden>White agent<select id="white-agent"><option value="neural">Neural policy</option><option value="random">Random</option><option value="minimax">Minimax · depth 2</option></select></label>
+<label id="black-label">Opponent<select id="black-agent"><option value="minimax">Minimax · depth 2</option><option value="random">Random</option><option value="neural">Neural policy</option></select></label>
+<label id="speed-label" hidden>Move delay<select id="speed"><option value="900">Slow</option><option value="300" selected>Normal</option><option value="70">Fast</option></select></label>
+</div>
+<div class="board-panel"><p class="eyebrow">Move history</p><div id="move-log" aria-label="Move history">No moves yet</div></div>
+</div>
+<div>
+<section class="board-panel"><h2>Train the neural agent</h2><p class="small-detail">Starts with random weights. Learns from wins (+1), losses (−1) and draws (0), using neural afterstate Monte Carlo control and experience replay. Training runs separately from the visible board.</p>
+<div class="board-config">
+<label>Training positions<select id="train-mode"><option value="openings">Random legal openings</option><option value="standard">Standard start</option><option value="endgame">Random endgames</option></select></label>
+<label>Training opponent<select id="train-opponent"><option value="random">Random</option><option value="self">Self-play</option><option value="minimax">Minimax · depth 2</option></select></label>
+</div>
+<div class="controls"><button class="chip primary" id="train">Start training</button><button class="chip" id="reset-model">Reset model</button></div>
+<div class="metrics"><div><span>Games</span><b id="games">0</b></div><div><span>Updates</span><b id="updates">0</b></div><div><span>Exploration</span><b id="explore">55%</b></div></div>
+<div class="wdl" aria-hidden="true"><span id="win-bar"></span><span id="draw-bar"></span><span id="loss-bar"></span></div><div class="wdl-label"><span id="wins">0 wins</span><span id="draws">0 draws</span><span id="losses">0 losses</span></div>
+<canvas id="history" aria-label="Recent training game results"></canvas><p class="small-detail" id="training-status" role="status">Not trained yet.</p>
+</section>
+<section class="board-panel">
+<h2>Inspect the policy</h2><p class="small-detail">Best legal moves for the side to move. Scores are predicted discounted returns, not win probabilities. A fresh policy is untrained.</p>
+<table class="scoretable"><thead><tr><th>Move</th><th>Value</th></tr></thead><tbody id="values"></tbody></table>
+<label class="small-detail"><input id="decimals" type="checkbox" checked> Show 3 decimals (off = 1 decimal)</label>
+</section>
+<section class="board-panel"><h2>Evaluate</h2><p class="small-detail">Frozen weights, alternating sides and a reproducible seed distinct from training. No learning during evaluation.</p>
+<div class="board-config"><label>Test positions<select id="eval-mode"><option value="openings">Random legal openings</option><option value="standard">Standard start</option><option value="endgame">Random endgames</option></select></label><label>Benchmark opponent<select id="eval-opponent"><option value="random">Random</option><option value="minimax">Minimax · depth 2</option></select></label></div>
+<button class="chip" id="evaluate">Run 10 test games</button><div class="eval-box" id="evaluation" role="status">No evaluation yet.</div>
+</section>
+<section class="board-panel"><h2>Rules</h2><p class="small-detail">Legal moves include castling, en passant and all four promotions. Checkmate, stalemate and material draws are recognised. Threefold repetition and 50-move draws are automatic in this Gym rather than requiring a claim. Training and evaluation use a separate move-limit draw (180 chess / 140 checkers plies).</p></section>
+</div>
+</main></div>
+<script src="../nn.js?v=1"></script><script src="../boardgames/rules.js?v=1"></script><script src="../boardgames/agent.js?v=1"></script><script src="../boardgames/app.js?v=1"></script>
+</body></html>
