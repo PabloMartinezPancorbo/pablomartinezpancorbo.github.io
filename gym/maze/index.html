@@ -113,6 +113,10 @@
             <button class="chip" data-brain="net" type="button" aria-pressed="false">Double DQN (pretrained)</button>
             <button class="chip" data-brain="reinforce" type="button" aria-pressed="false">REINFORCE (live)</button>
             <button class="chip" data-brain="ppo" type="button" aria-pressed="false">PPO (live)</button>
+            <button class="chip" data-brain="dqn" type="button" aria-pressed="false">DQN (live)</button>
+            <button class="chip" data-brain="ddqn" type="button" aria-pressed="false">Double DQN (live)</button>
+            <button class="chip" data-brain="dueling" type="button" aria-pressed="false">Dueling Double DQN (live)</button>
+            <button class="chip" data-brain="a2c" type="button" aria-pressed="false">A2C (live)</button>
           </div>
           <div class="edges" id="training-strategy" role="group" aria-label="Training strategy" hidden>
             <span>Training</span>
@@ -184,10 +188,11 @@
   </div>
   <script src="../core.js?v=1"></script>
   <script src="../viz.js?v=4"></script>
-  <script src="../nn.js?v=3"></script>
+  <script src="../nn.js?v=4"></script>
   <script src="maze.js?v=3"></script>
   <script src="../display.js?v=2"></script>
-  <script src="../rl/learners.js?v=3"></script>
-  <script src="app.js?v=13"></script>
+  <script src="../rl/dueling.js?v=1"></script>
+  <script src="../rl/learners.js?v=4"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
