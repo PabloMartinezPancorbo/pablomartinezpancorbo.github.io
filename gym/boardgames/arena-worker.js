@@ -18,8 +18,8 @@ function loop(token){
   if(historic&&stats[other].pool.length){const snapshot=A.choose(stats[other].pool,random);opponentModels={[other]:B.clone(other,snapshot)};}
   const white=side===1?id:opp,black=side===1?opp:id;
   const o=B.contest(game,models,{white,black,learn:pair?[id,other]:[id],mode:settings.mode,random,opponentModels});
-  tally(id,o.winner*side,o.plies);samples[id]=o.samples[id];archive(id);
-  if(pair){coRound++;tally(other,-o.winner*side,o.plies);samples[other]=o.samples[other];archive(other);}
+  tally(id,o.winner*side,o.plies);if(o.samples[id])samples[id]=o.samples[id];archive(id);
+  if(pair){coRound++;tally(other,-o.winner*side,o.plies);if(o.samples[other])samples[other]=o.samples[other];archive(other);}
   report({active:pair?'both':id,last:{winner:o.winner,reason:o.reason,plies:o.plies,white,black,opponent:settings.opponent}});setTimeout(()=>loop(token),0);
  }catch(err){running=false;send('error',{message:err.message});}
 }
