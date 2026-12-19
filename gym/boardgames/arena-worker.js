@@ -1,5 +1,5 @@
 'use strict';
-importScripts('../nn.js?v=1','rules.js?v=1','agent.js?v=1','arena.js?v=2');
+importScripts('../nn.js?v=1','rules.js?v=1','agent.js?v=1','arena.js?v=3');
 const A=BoardAgent,B=BoardArena;
 let models={},game,random,settings={},running=false,epoch=0,evaluating=false,coRound=0,queuedMatches=[];
 const empty=()=>({wins:0,draws:0,losses:0,plies:0,history:[],pool:[]});
