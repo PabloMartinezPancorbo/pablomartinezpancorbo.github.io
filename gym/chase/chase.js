@@ -34,6 +34,12 @@
   const PALE = 30;                 // moves a lantern keeps the wisps pale
   const FEATURES = 4 * 5 + 2;
   const NEAR = 5;                  // the table "sees" wisps this many steps away
+  // The other way to see: a square window of the maze around the hero, like Snake and Maze runner.
+  // Five layers (walls, seeds, lanterns, wisps, pale wisps) plus six numbers: pale timer, seeds left
+  // and which way the nearest seed is (for when no seed is inside the window).
+  const WIN = 9, R = (WIN - 1) / 2, LAYERS = ['wall', 'seed', 'lantern', 'wisp', 'pale'];
+  const CELLS = WIN * WIN, WINDOW_FEATURES = LAYERS.length * CELLS + 6;
+  const WISP_LAYER = {from: 3 * CELLS, to: 4 * CELLS};   // for GymMotion: the wisps' layer a move ago
 
   const wall = (x, y) => y < 0 || y >= H || (x >= 0 && x < W ? MAP[y][x] === '#' : y !== TUNNEL);
   const idx = (x, y) => y * W + x;
@@ -71,6 +77,8 @@
   class ChaseEnv {
     constructor(options = {}) {
       this.view = options.view || 'near';
+      this.sense = options.sense || 'routes';         // what the network sees: 'routes' or 'window'
+      this.F = this.sense === 'window' ? WINDOW_FEATURES : FEATURES;
       this.random = options.random || Math.random;
       this.lives = options.lives ?? 1;
       this.limit = options.limit ?? 1500;
@@ -157,7 +165,33 @@
     }
     // What the neural network sees: for each direction, a wall flag and closeness
     // (1 next door, falling towards 0 far away) of seeds, lanterns, wisps and pale wisps.
-    features(out = new Float32Array(FEATURES)) {
+    features(out) {
+      return this.sense === 'window' ? this.windowFeatures(out) : this.routeFeatures(out);
+    }
+    // The window: cell (i, j) of each layer is the maze cell i - R across and j - R down from the hero.
+    // Off the edge of the maze counts as wall, except along the tunnel, which wraps round.
+    windowFeatures(out = new Float32Array(WINDOW_FEATURES)) {
+      out.fill(0);
+      const hx = this.hero.x, hy = this.hero.y;
+      for (let j = 0; j < WIN; j++) for (let i = 0; i < WIN; i++) {
+        let x = hx + i - R; const y = hy + j - R, k = j * WIN + i;
+        if (y === TUNNEL) x = (x + W) % W;
+        if (wall(x, y) || x < 0 || x >= W) { out[k] = 1; continue; }
+        const f = this.food[idx(x, y)];
+        if (f === 1) out[CELLS + k] = 1; else if (f === 2) out[2 * CELLS + k] = 1;
+      }
+      for (const g of this.wisps) {
+        if (g.home) continue;
+        let dx = g.x - hx; const dy = g.y - hy;
+        if (g.y === TUNNEL && hy === TUNNEL && Math.abs(dx) > W / 2) dx -= Math.sign(dx) * W;
+        if (Math.abs(dx) <= R && Math.abs(dy) <= R) out[(g.pale ? 4 : 3) * CELLS + (dy + R) * WIN + dx + R] = 1;
+      }
+      const o = LAYERS.length * CELLS, seed = this.seedDirection();
+      out[o] = this.pale / PALE; out[o + 1] = this.left / this.total;
+      if (seed >= 0) out[o + 2 + seed] = 1;
+      return out;
+    }
+    routeFeatures(out = new Float32Array(FEATURES)) {
       const around = this.around(), near = v => (v < 0 ? 0 : 1 / (1 + v));
       around.forEach((a, d) => {
         const o = d * 5;
@@ -262,7 +296,7 @@
     progress() { return this.eaten / this.total; }
   }
 
-  const api = {MAP, W, H, TUNNEL, ACTIONS, DIRS, REWARD, PALE, FEATURES, NEAR, wall, ChaseEnv};
+  const api = {MAP, W, H, TUNNEL, ACTIONS, DIRS, REWARD, PALE, FEATURES, NEAR, WIN, LAYERS, WINDOW_FEATURES, WISP_LAYER, wall, ChaseEnv};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Chase = api;
 })(this);
