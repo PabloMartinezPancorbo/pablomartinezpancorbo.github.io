@@ -57,8 +57,8 @@ $('az-reset').onclick=()=>{if(!confirm('Reset Alpha champion, challenger and his
 function freeze(){return {'az-champion':Z.clone(league.champion),'az-challenger':Z.clone(league.challenger)};}
 function inspect(g,k,m,random){const d=Z.search(g,m,{simulations:Number($('az-play-sims').value),random});if(d)d.kind=k;return d;}
 function sendMatch(trace,winner,source){if(!ready||!trace.length)return false;worker.postMessage({type:'match',trace,winner,source});text('az-match-status','Sending actual search targets and game outcome to the challenger…');return true;}
-function drawTree(d,opt){
- const c=$('az-tree'),ctx=c.getContext('2d'),dark=document.documentElement.dataset.theme==='dark',ink=dark?'#dcebe2':'#244039',muted=dark?'#a2b5ad':'#64796c';
+function drawTree(d,opt,field=$){
+ const c=field('az-tree'),ctx=c.getContext('2d'),dark=document.documentElement.dataset.theme==='dark',ink=dark?'#dcebe2':'#244039',muted=dark?'#a2b5ad':'#64796c';
  ctx.clearRect(0,0,c.width,c.height);const list=d.options.slice(0,5);if(!list.includes(opt))list[list.length-1]=opt;const rootX=280,rootY=38,branchY=119;
  ctx.font='bold 13px sans-serif';ctx.textAlign='center';ctx.fillStyle=ink;ctx.fillText('Root · '+d.details.total+' visits',rootX,19);
  for(let i=0;i<list.length;i++){const o=list[i],x=(i+.5)*c.width/list.length,selected=o===opt;ctx.strokeStyle=selected?'#45a688':'#9baea29c';ctx.lineWidth=1+5*o.score;ctx.beginPath();ctx.moveTo(rootX,rootY+8);ctx.lineTo(x,branchY-10);ctx.stroke();ctx.fillStyle=selected?'#45a688':'#9baea2';ctx.beginPath();ctx.arc(x,branchY,5+13*Math.sqrt(o.score),0,Math.PI*2);ctx.fill();
@@ -67,8 +67,8 @@ function drawTree(d,opt){
  ctx.beginPath();ctx.arc(rootX,rootY,8,0,Math.PI*2);ctx.fillStyle='#45a688';ctx.fill();ctx.font='11px sans-serif';ctx.fillStyle=muted;ctx.fillText('Top root branches · selected candidate highlighted',rootX,c.height-8);
 }
 function forward(model,x){const out=Array.from(model.net.forward(x));return {acts:model.net.lastActs.map(a=>Array.from(a)),out};}
-function drawNetwork(d,opt,model){
- const c=$('az-network'),ctx=c.getContext('2d'),dark=document.documentElement.dataset.theme==='dark',ink=dark?'#dcebe2':'#244039',muted=dark?'#a2b5ad':'#64796c';ctx.clearRect(0,0,c.width,c.height);
+function drawNetwork(d,opt,model,field=$){
+ const c=field('az-network'),ctx=c.getContext('2d'),dark=document.documentElement.dataset.theme==='dark',ink=dark?'#dcebe2':'#244039',muted=dark?'#a2b5ad':'#64796c';ctx.clearRect(0,0,c.width,c.height);
  const all=[{title:'POSITION VALUE PASS',x:d.net.x,head:1},{title:'CANDIDATE POLICY PASS',x:d.net.actions[opt.index],head:0}];
  for(let k=0;k<2;k++){const a=all[k],f=forward(model,a.x),offset=k*163,act=f.acts;act[3]=[f.out[0],Math.tanh(f.out[1])];
   const layouts=[{x:10,y:49,c:14,dx:8,dy:8,r:2.8},{x:211,y:48,c:4,dx:15,dy:11,r:4.5},{x:373,y:61,c:2,dx:16,dy:12,r:4.5},{x:510,y:65,c:1,dx:0,dy:46,r:8}];
@@ -80,11 +80,12 @@ function drawNetwork(d,opt,model){
   if(k===0){ctx.strokeStyle='#8a95914d';ctx.beginPath();ctx.moveTo(0,162);ctx.lineTo(c.width,162);ctx.stroke();}
  }
 }
-function renderDecision(d,opt,model){
- text('az-search-summary',d.details.simulations+' simulations · '+d.details.nodes+' expanded nodes · depth '+d.details.depth);
- const digits=$('decimals').checked?3:1;text('az-root-value',fmt(d.details.rootValue,digits));text('az-search-value',fmt(d.details.searchValue,digits));text('az-selected-q',fmt(opt.q,digits));text('az-candidate-prior','Neural prior '+pct(opt.prior));text('az-candidate-visits',opt.visits+' / '+d.details.total+' visits');
- text('az-candidate-logit','Policy logit '+fmt(model.net.forward(d.net.actions[opt.index])[0]));
- const list=$('az-variation');list.replaceChildren();for(const v of opt.pv){const el=document.createElement('span');el.textContent=v;list.appendChild(el);}drawTree(d,opt);drawNetwork(d,opt,model);
+function renderDecision(d,opt,model,field=$){
+ const set=(id,v)=>{field(id).textContent=v;};
+ set('az-search-summary',d.details.simulations+' simulations · '+d.details.nodes+' expanded nodes · depth '+d.details.depth);
+ const digits=$('decimals').checked?3:1;set('az-root-value',fmt(d.details.rootValue,digits));set('az-search-value',fmt(d.details.searchValue,digits));set('az-selected-q',fmt(opt.q,digits));set('az-candidate-prior','Neural prior '+pct(opt.prior));set('az-candidate-visits',opt.visits+' / '+d.details.total+' visits');
+ set('az-candidate-logit','Policy logit '+fmt(model.net.forward(d.net.actions[opt.index])[0]));
+ const list=field('az-variation');list.replaceChildren();for(const v of opt.pv){const el=document.createElement('span');el.textContent=v;list.appendChild(el);}drawTree(d,opt,field);drawNetwork(d,opt,model,field);
 }
 window.AlphaLab={kind,freeze,inspect,renderDecision,sendMatch,registerLegacy:fn=>{legacy=fn;}};
 init();

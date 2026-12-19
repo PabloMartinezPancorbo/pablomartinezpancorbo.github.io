@@ -6,14 +6,15 @@
 <meta name="description" content="Train independent neural agents, inspect their decisions, and compete against a policy/value network with neural tree search.">
 <link rel="icon" href="../../assets/mark.svg?v=2" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme')||'light'}catch{}</script>
-<link rel="stylesheet" href="../../assets/portfolio.css?v=4"><link rel="stylesheet" href="../gym.css?v=5"><link rel="stylesheet" href="../boardgames/arena.css?v=2"><link rel="stylesheet" href="../boardgames/alpha.css?v=1">
+<link rel="stylesheet" href="../../assets/portfolio.css?v=4"><link rel="stylesheet" href="../gym.css?v=5"><link rel="stylesheet" href="../boardgames/arena.css?v=2"><link rel="stylesheet" href="../boardgames/alpha.css?v=2">
 </head>
 <body><div class="wrap">
 <header class="top"><a href="../">← Retro RL Gym</a><button class="mode" id="mode-toggle" type="button">Dark mode</button></header>
 <section class="head"><p class="eyebrow">Retro RL Gym <span>/</span> Board games</p><h1>Checkers <em>lab</em></h1><p>Train independent neural agents, inspect their decisions, and compete against a policy/value network with neural tree search.</p></section>
 <div class="tabs" role="tablist" aria-label="Game mode"><button role="tab" id="tab-play" aria-selected="true" type="button">Play</button><button role="tab" id="tab-watch" aria-selected="false" type="button">Watch agents</button></div>
-<main class="boardlab">
-<div>
+<div class="match-display-controls"><label><input id="decimals" type="checkbox" checked> Detailed decimals</label></div>
+<main class="boardlab" id="match-layout" data-mode="play">
+<div class="board-column">
 <div class="board-shell">
 <div class="board-top"><span id="top-side">Black</span><span id="top-count">0</span></div>
 <div class="squares" id="board" role="group" aria-label="Checkers board"></div>
@@ -32,35 +33,40 @@
 <div class="learn-match"><label><input id="learn-match" type="checkbox" checked> Learn from completed matches</label><p id="match-learning" class="small-detail">Neural agents learn from their own moves and the final result. New matches use the latest model weights; abandoning a game does not train.</p></div>
 <div class="board-panel"><p class="eyebrow">Move history</p><div id="move-log" aria-label="Move history">No moves yet</div></div>
 </div>
-<div>
-<section class="board-panel decision-panel">
-<div class="panel-heading"><h2>Inside the decision</h2><span id="decision-badge" class="status-tag">Waiting</span></div>
-<p id="decision-context" class="small-detail">Make a move or start an agent match to inspect the actual policy.</p>
-<div class="decision-main"><div><span class="tiny-label">Selected move</span><strong id="decision-move">—</strong></div><div><span class="tiny-label" id="decision-unit">Score</span><strong id="decision-score">—</strong></div></div>
-<div class="decision-detail" id="decision-detail"></div>
-<table class="scoretable"><thead><tr><th>Candidate move</th><th id="value-heading">Value</th></tr></thead><tbody id="values"></tbody></table>
-<div class="inspect-controls"><label class="small-detail">Inspect candidate<select id="candidate"></select></label><label class="small-detail"><input id="decimals" type="checkbox" checked> Decimals</label></div>
-<div id="neural-detail" hidden>
-<div class="network-caption"><strong>Actual neural activations</strong><span id="net-policy" class="small-detail"></span></div>
-<canvas id="network" width="560" height="292" aria-label="Neural network activations for the inspected legal afterstate"></canvas>
+<div class="decision-host" id="white-decision" data-side="white" hidden></div>
+<div class="decision-host" id="black-decision" data-side="black"></div>
+</main>
+<template id="decision-template">
+<section class="decision-card" aria-label="Player decision panel">
+ <div class="decision-head"><div class="decision-side"><span data-field="side-name">White</span><span class="turn-indicator" data-field="turn-state">Waiting</span></div><h2 data-field="model-name">Model</h2><p class="decision-context" data-field="decision-context">No decision yet</p></div>
+ <div class="decision-main"><div><span class="tiny-label">Last move</span><strong data-field="decision-move">—</strong></div><div><span class="tiny-label" data-field="decision-unit">Score</span><strong data-field="decision-score">—</strong></div></div>
+ <div class="decision-detail" data-field="decision-detail">Waiting for the first move.</div>
+ <div class="decision-visual" tabindex="0" aria-label="Decision visualisation, scroll for details">
+ <p class="decision-empty small-detail" data-field="decision-empty">The actual decision visualisation will appear here after this player moves.</p>
+ <div data-field="neural-detail" hidden>
+<div class="network-caption"><strong>Actual neural activations</strong><span data-field="net-policy" class="small-detail"></span></div>
+<canvas data-field="network" width="560" height="292" aria-label="Neural network activations for the inspected legal afterstate"></canvas>
 <div class="network-legend"><span><i class="positive"></i>Positive / active</span><span><i class="negative"></i>Negative</span><span><i class="inactive"></i>Zero / inactive</span></div>
-<p class="small-detail" id="net-summary"></p>
+<p class="small-detail" data-field="net-summary"></p>
 <p class="small-detail">Each cell is an actual activation. Lines show some of the strongest active weighted connections, not every weight. Output is a predicted discounted return, not a win probability.</p>
 </div>
-<div id="az-detail" hidden>
-<div class="az-tree-header"><strong>Monte Carlo Tree Search</strong><span id="az-search-summary" class="small-detail"></span></div>
-<div class="az-root-values"><div><span>Neural root value</span><b id="az-root-value">—</b></div><div><span>Search value</span><b id="az-search-value">—</b></div><div><span>Selected Q</span><b id="az-selected-q">—</b></div></div>
-<canvas id="az-tree" width="560" height="238" aria-label="Actual visited search branches from the root position"></canvas>
-<div id="az-variation" class="search-visual"></div>
-<div class="az-candidate-stats"><span id="az-candidate-prior"></span><span id="az-candidate-visits"></span><span id="az-candidate-logit"></span></div>
+<div data-field="az-detail" hidden>
 <div class="network-caption"><strong>Shared policy/value network</strong><span class="small-detail">158 → 32 → 16 → 2</span></div>
-<canvas id="az-network" width="560" height="332" aria-label="Actual activations for both the state value and candidate policy passes"></canvas>
+<canvas data-field="az-network" width="560" height="332" aria-label="Actual activations for both the state value and candidate policy passes"></canvas>
+
+<div class="az-tree-header"><strong>Monte Carlo Tree Search</strong><span data-field="az-search-summary" class="small-detail"></span></div>
+<div class="az-root-values"><div><span>Neural root value</span><b data-field="az-root-value">—</b></div><div><span>Search value</span><b data-field="az-search-value">—</b></div><div><span>Selected Q</span><b data-field="az-selected-q">—</b></div></div>
+<canvas data-field="az-tree" width="560" height="238" aria-label="Actual visited search branches from the root position"></canvas>
+<div data-field="az-variation" class="search-visual"></div>
+<div class="az-candidate-stats"><span data-field="az-candidate-prior"></span><span data-field="az-candidate-visits"></span><span data-field="az-candidate-logit"></span></div>
 <p class="small-detail">The policy head scores legal afterstates; the value head estimates the current position for the side to move. The selected move is based on search visits, not the raw prior. Lines depict the strongest active connections.</p>
 </div>
-<div id="other-detail" hidden><div id="search-visual" class="search-visual"></div><p class="small-detail" id="search-explain"></p></div>
+<div data-field="other-detail" hidden><div class="network-caption"><strong>Search / policy</strong></div><div data-field="search-visual" class="search-visual"></div><p class="small-detail" data-field="search-explain"></p></div>
+ </div>
+ <div class="decision-candidates"><table class="scoretable" aria-label="Top six candidate moves"><thead><tr><th>Candidate</th><th data-field="value-heading">Score</th></tr></thead><tbody data-field="values"></tbody></table></div>
+ <div class="inspect-controls"><label class="small-detail">Inspect candidate<select data-field="candidate" disabled></select></label></div>
 </section>
-</div>
-</main>
+</template>
 
 <section class="alpha-lab" id="alpha-lab">
 <div class="panel-heading"><h2>Model C · AlphaZero-inspired lab</h2><span class="status-tag" id="az-phase">Loading</span></div>
@@ -135,7 +141,7 @@
 </section>
 <section class="board-panel"><h2>Rules & limits</h2><p class="small-detail">American checkers: mandatory captures, complete multi-jumps, forward-moving men and kings. Crowning ends a capture turn. Draw at 3 repetitions or 80 quiet half-moves. Background training and evaluation treat the 140-ply limit as a draw. Tactical positions are legal boards generated with at least one immediate winning move; the agent is not given that move. Training from scratch starts weak; self-play can improve performance but does not guarantee convergence to optimal play. Models A and B have no built-in search; Model C performs neural MCTS. Minimax is a separate, non-learning baseline.</p></section>
 </section></div>
-<script src="../nn.js?v=1"></script><script src="../boardgames/rules.js?v=1"></script><script src="../boardgames/agent.js?v=1"></script><script src="../boardgames/arena.js?v=3"></script><script src="../boardgames/alpha.js?v=1"></script><script src="../boardgames/alpha-ui.js?v=1"></script><script src="../boardgames/alpha-arena-app.js?v=1"></script>
+<script src="../nn.js?v=1"></script><script src="../boardgames/rules.js?v=1"></script><script src="../boardgames/agent.js?v=1"></script><script src="../boardgames/arena.js?v=3"></script><script src="../boardgames/alpha.js?v=1"></script><script src="../boardgames/alpha-ui.js?v=2"></script><script src="../boardgames/duel-app.js?v=1"></script>
 </body></html>
 
 
