@@ -4,7 +4,8 @@
 //
 //   node gym/train/chase-experiment.js <output.json> <arm>:<run.json>...
 //
-// Arms: routes, window, both, window-clears (window view, checkpoints chosen on clears too).
+// Arms: routes, window, both, window-clears (window view, checkpoints chosen on clears too),
+// lastmove (routes + last move, one network), modes-heads and modes-experts (rl/modes.js).
 //
 // Each run file comes from gym/train/dqn.js (chase or chase-window adapter). Every run is
 // re-tested on the same 200 held-out attempts as gym/train/chase-eval.js; the curves are the
@@ -17,7 +18,7 @@ const result = {generated: new Date().toISOString().slice(0, 10)};
 for (const spec of runs) {
   const [arm, file] = spec.split(':');
   const tmp = file + '.eval.json';
-  const sense = arm.startsWith('window') ? 'window' : arm;
+  const sense = arm.startsWith('window') ? 'window' : arm.startsWith('modes') || arm === 'lastmove' ? 'routesMove' : arm;
   execFileSync('node', [path.join(__dirname, 'chase-eval.js'), file, sense, tmp], {stdio: 'ignore'});
   const d = JSON.parse(fs.readFileSync(tmp, 'utf8'));
   fs.unlinkSync(tmp);
