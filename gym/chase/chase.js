@@ -40,6 +40,15 @@
   const WIN = 9, R = (WIN - 1) / 2, LAYERS = ['wall', 'seed', 'lantern', 'wisp', 'pale'];
   const CELLS = WIN * WIN, WINDOW_FEATURES = LAYERS.length * CELLS + 6;
   const WISP_LAYER = {from: 3 * CELLS, to: 4 * CELLS};   // for GymMotion: the wisps' layer a move ago
+  // Routes, second version ('routes2'): per direction a wall flag, closeness of the nearest seed and
+  // lantern, how near the nearest dangerous and pale wisp are on a straight 8-step scale (so 3 steps
+  // and 5 steps look clearly different), and whether that wisp got closer since the last move;
+  // plus the pale timer, seeds left and the hero's last move.
+  const ROUTES2_FEATURES = 4 * 6 + 2 + 4;
+  // Shaping (Ng, Harada & Russell, 1999): an extra reward of discount × Φ(after) − Φ(before), which
+  // speeds up learning without changing which strategy is best. Φ rewards being close to food and,
+  // depending on the mode, close to pale wisps (hunter) or far from dangerous ones (prey).
+  const SHAPING = {discount: 0.97, seed: 0.15, wisp: 3};
 
   const wall = (x, y) => y < 0 || y >= H || (x >= 0 && x < W ? MAP[y][x] === '#' : y !== TUNNEL);
   const idx = (x, y) => y * W + x;
@@ -77,8 +86,10 @@
   class ChaseEnv {
     constructor(options = {}) {
       this.view = options.view || 'near';
-      this.sense = options.sense || 'routes';         // what the network sees: 'routes' or 'window'
-      this.F = this.sense === 'window' ? WINDOW_FEATURES : FEATURES;
+      this.sense = options.sense || 'routes';         // what the network sees: 'routes', 'window' or 'both'
+      this.F = {window: WINDOW_FEATURES, both: WINDOW_FEATURES + FEATURES, routes2: ROUTES2_FEATURES}[this.sense] || FEATURES;
+      // shaping: false, true (the default weights) or {seed, wisp} to set the weights
+      this.shaping = options.shaping ? {...SHAPING, ...(options.shaping === true ? {} : options.shaping)} : null;
       this.random = options.random || Math.random;
       this.lives = options.lives ?? 1;
       this.limit = options.limit ?? 1500;
@@ -97,6 +108,7 @@
       this.livesLeft = this.lives;
       this.steps = 0; this.eaten = 0; this.wispsEaten = 0; this.score = 0;
       this.pale = 0; this.result = null;
+      this.lastMove = -1; this.lastDanger = null;
       this.place();
       this.mapsDirty = true;
     }
@@ -165,8 +177,12 @@
     }
     // What the neural network sees: for each direction, a wall flag and closeness
     // (1 next door, falling towards 0 far away) of seeds, lanterns, wisps and pale wisps.
-    features(out) {
-      return this.sense === 'window' ? this.windowFeatures(out) : this.routeFeatures(out);
+    features(out = new Float32Array(this.F)) {
+      if (this.sense === 'routes') return this.routeFeatures(out);
+      if (this.sense === 'routes2') return this.routes2Features(out);
+      this.windowFeatures(out.subarray(0, WINDOW_FEATURES));
+      if (this.sense === 'both') this.routeFeatures(out.subarray(WINDOW_FEATURES));   // window first, then the 22 route numbers
+      return out;
     }
     // The window: cell (i, j) of each layer is the maze cell i - R across and j - R down from the hero.
     // Off the edge of the maze counts as wall, except along the tunnel, which wraps round.
@@ -190,6 +206,33 @@
       out[o] = this.pale / PALE; out[o + 1] = this.left / this.total;
       if (seed >= 0) out[o + 2 + seed] = 1;
       return out;
+    }
+    routes2Features(out = new Float32Array(ROUTES2_FEATURES)) {
+      const around = this.around(), near = v => (v < 0 ? 0 : 1 / (1 + v)), line = v => (v < 0 ? 0 : Math.max(0, 1 - v / 8));
+      around.forEach((a, d) => {
+        const o = d * 6;
+        out[o] = a ? 0 : 1;
+        out[o + 1] = a ? near(a.seed) : 0;
+        out[o + 2] = a ? near(a.lantern) : 0;
+        out[o + 3] = a ? line(a.danger) : 0;
+        out[o + 4] = a ? line(a.pale) : 0;
+        const was = this.lastDanger && this.lastDanger[d];
+        out[o + 5] = a && a.danger >= 0 && was != null && was >= 0 && a.danger < was ? 1 : 0;
+      });
+      out[24] = this.pale / PALE; out[25] = this.left / this.total;
+      for (let d = 0; d < 4; d++) out[26 + d] = d === this.lastMove ? 1 : 0;
+      return out;
+    }
+    // Φ for shaping: food close is good; in hunter mode a pale wisp close is good, in prey mode a
+    // dangerous wisp close is bad.
+    potential() {
+      this.refreshMaps();
+      const h = idx(this.hero.x, this.hero.y), seed = this.maps.seed[h], danger = this.maps.danger[h], pale = this.maps.pale[h];
+      const w = this.shaping || SHAPING;
+      let phi = seed >= 0 ? -w.seed * seed : 0;
+      if (this.pale > 0 && pale >= 0) phi += w.wisp / (1 + pale);
+      else if (danger >= 0) phi -= w.wisp / (1 + danger);
+      return phi;
     }
     routeFeatures(out = new Float32Array(FEATURES)) {
       const around = this.around(), near = v => (v < 0 ? 0 : 1 / (1 + v));
@@ -253,8 +296,16 @@
 
     // ---- one move ----------------------------------------------------------------------------
     step(action) {
-      this.steps++;
       const d = typeof action === 'number' ? action : ACTIONS.indexOf(action);
+      const before = this.shaping ? this.potential() : 0;
+      if (this.sense === 'routes2') this.lastDanger = this.around().map(a => (a ? a.danger : null));
+      const out = this.move(d);
+      this.lastMove = d;
+      if (this.shaping) out.reward += out.done ? -before : this.shaping.discount * this.potential() - before;
+      return out;
+    }
+    move(d) {
+      this.steps++;
       const reward = {value: REWARD.step, event: 'moved'};
       const n = neighbour(this.hero.x, this.hero.y, d);
       if (n) { this.hero.x = n.x; this.hero.y = n.y; this.hero.dir = d; this.mapsDirty = true; }
@@ -296,7 +347,7 @@
     progress() { return this.eaten / this.total; }
   }
 
-  const api = {MAP, W, H, TUNNEL, ACTIONS, DIRS, REWARD, PALE, FEATURES, NEAR, WIN, LAYERS, WINDOW_FEATURES, WISP_LAYER, wall, ChaseEnv};
+  const api = {MAP, W, H, TUNNEL, ACTIONS, DIRS, REWARD, PALE, FEATURES, NEAR, WIN, LAYERS, WINDOW_FEATURES, WISP_LAYER, ROUTES2_FEATURES, SHAPING, wall, ChaseEnv};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Chase = api;
 })(this);
