@@ -286,7 +286,7 @@
   }
   function renderPolicy(s) {
     const p = agent.probabilities(s);
-    $('policy-values').textContent = Maze.ACTIONS.map((a,i) => `${a}: ${(100*p[i]).toFixed(1)}%`).join(' · ');
+    Maze.ACTIONS.forEach((a,i) => { const cell = $('policy-' + a.toLowerCase()); const value = `${a}: ${Math.round(100*p[i])}%`; if (cell.textContent !== value) cell.textContent = value; });
     $('policy-status').textContent = `${agent.episodes} training episodes · ${agent.steps} decisions`;
   }
   function agentStep(render) {
