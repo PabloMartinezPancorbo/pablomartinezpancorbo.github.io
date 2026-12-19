@@ -64,8 +64,38 @@ function opponentMove(g,kind,models,random,explore=false){
  if(kind==='minimax3')return A.minimax(g,random,3);
  return A.moveFor(g,kind,null,random,false);
 }
+// Tactical curriculum generates positions (not action labels). The policy still chooses
+// among every legal move, and receives rewards only when a game ends.
+function tacticalStart(game,random){
+ const g=new R.Game(game);
+ const winning=(s,moves)=>moves.some(m=>{const n=R.apply(s,m);return R.outcome(n,R.legal(n))?.winner===s.turn;});
+ for(let attempt=0;attempt<160;attempt++){
+  let s;
+  if(game==='chess'){s=A.start(game,'endgame',random).s;}
+  else{
+   const b=new Int8Array(64),cells=Array.from({length:64},(_,i)=>i).filter(i=>(R.row(i)+R.col(i))%2),turn=random()<.5?1:-1;
+   for(const t of [turn,-turn])for(let j=0,n=t===turn?1+Math.floor(random()*3):1;j<n;j++){
+    const i=cells.splice(Math.floor(random()*cells.length),1)[0];b[i]=t*(R.row(i)===(t===1?0:7)||random()<.65?2:1);
+   }
+   s=R.state(game,b,turn);
+  }
+  const moves=R.legal(s);if(!R.outcome(s,moves)&&moves.length>=2&&winning(s,moves)){g.load(s);return g;}
+ }
+ // Verified fallback positions keep the distribution well-defined instead of silently
+ // returning a position without a winning move. Apply a symmetry and colour swap.
+ const b=new Int8Array(64),t=random()<.5?1:-1;
+ if(game==='chess'){
+  const flip=random()<.5,transform=i=>{let r=R.row(i),c=R.col(i);if(flip)c=7-c;if(t===-1)r=7-r;return 8*r+c;};
+  b[transform(7)]=-t*6;b[transform(13)]=t*5;b[transform(22)]=t*6;
+ }else{
+  // One capture branch wins immediately; another movable king is masked by mandatory capture.
+  // A fallback with a choice of two capture paths is not necessary for checkers; forced wins teach the terminal value.
+  const transform=i=>t===1?i:63-i;b[transform(42)]=t*2;b[transform(35)]=-t*1;
+ }
+ const s=R.state(game,b,t);if(R.outcome(s,R.legal(s))||!winning(s,R.legal(s)))throw Error('Invalid tactical fallback');g.load(s);return g;
+}
 function contest(game,models,{white='a',black='b',learn=[],random=Math.random,mode='openings',maxPly=game==='chess'?180:140,source='background',explore=learn.length>0,opponentModels=null,openingRandom=random}={}){
- const g=A.start(game,mode,openingRandom),traces={a:[],b:[]};let plies=0;
+ const g=mode==='tactics'?tacticalStart(game,openingRandom):A.start(game,mode,openingRandom),traces={a:[],b:[]};let plies=0;
  // Both networks remain fixed throughout an episode. Learning occurs after the outcome.
  while(!g.result&&plies<maxPly){
   const kind=g.s.turn===1?white:black,training=learn.includes(kind);
@@ -78,6 +108,6 @@ function contest(game,models,{white='a',black='b',learn=[],random=Math.random,mo
  for(const id of learn){traces[id].totalPly=plies;samples[id]=models[id].learn(traces[id],result.winner,source);}
  return {...result,plies,samples,white,black};
 }
-const api={Learner,clone,method,isModel,SLOTS,traceMove,inspect,contest,GAMMA};
+const api={Learner,clone,method,isModel,SLOTS,traceMove,inspect,contest,tacticalStart,GAMMA};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.BoardArena=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
