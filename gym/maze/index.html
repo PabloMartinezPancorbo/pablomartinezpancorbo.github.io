@@ -61,6 +61,7 @@
         </div>
         <div class="agent-only" id="inside"></div>
         <div class="agent-only" id="inside-net"></div>
+        <div class="agent-only" id="inside-policy" hidden><p class="label">REINFORCE · action probabilities</p><p id="policy-values"></p><p class="note" id="policy-status"></p></div>
       </div>
 
       <div>
@@ -95,7 +96,8 @@
           <div class="edges" role="group" aria-label="Brain">
             <span>Brain</span>
             <button class="chip" data-brain="table" type="button" aria-pressed="true">Lookup table</button>
-            <button class="chip" data-brain="net" type="button" aria-pressed="false">Neural network</button>
+            <button class="chip" data-brain="net" type="button" aria-pressed="false">Neural network (pretrained)</button>
+            <button class="chip" data-brain="reinforce" type="button" aria-pressed="false">REINFORCE (live)</button>
           </div>
         </div>
         <div class="stats agent-only">
@@ -164,6 +166,7 @@
   <script src="../nn.js?v=3"></script>
   <script src="maze.js?v=2"></script>
   <script src="../display.js?v=2"></script>
-  <script src="app.js?v=6"></script>
+  <script src="../rl/learners.js?v=1"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
