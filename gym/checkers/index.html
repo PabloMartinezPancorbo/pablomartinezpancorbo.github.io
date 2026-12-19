@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Checkers · Retro RL Gym</title>
-<meta name="description" content="Play American checkers (English draughts) or watch an agent learn through games against random moves or itself.">
+<meta name="description" content="Play, inspect and train two independent neural agents. Compete against them, or let them improve through head-to-head reinforcement learning.">
 <link rel="icon" href="../../assets/mark.svg?v=2" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme')||'light'}catch{}</script>
-<link rel="stylesheet" href="../../assets/portfolio.css?v=4"><link rel="stylesheet" href="../gym.css?v=5"><link rel="stylesheet" href="../boardgames/board.css?v=1">
+<link rel="stylesheet" href="../../assets/portfolio.css?v=4"><link rel="stylesheet" href="../gym.css?v=5"><link rel="stylesheet" href="../boardgames/arena.css?v=2">
 </head>
 <body><div class="wrap">
 <header class="top"><a href="../">← Retro RL Gym</a><button class="mode" id="mode-toggle" type="button">Dark mode</button></header>
-<section class="head"><p class="eyebrow">Retro RL Gym <span>/</span> Board games</p><h1>Checkers <em>lab</em></h1><p>Play American checkers (English draughts) or watch an agent learn through games against random moves or itself.</p></section>
+<section class="head"><p class="eyebrow">Retro RL Gym <span>/</span> Board games</p><h1>Checkers <em>lab</em></h1><p>Play, inspect and train two independent neural agents. Compete against them, or let them improve through head-to-head reinforcement learning.</p></section>
 <div class="tabs" role="tablist" aria-label="Game mode"><button role="tab" id="tab-play" aria-selected="true" type="button">Play</button><button role="tab" id="tab-watch" aria-selected="false" type="button">Watch agents</button></div>
 <main class="boardlab">
 <div>
@@ -21,37 +21,68 @@
 </div>
 <p id="status" class="board-status" role="status"></p>
 <div id="choices"></div>
-<div class="controls"><button class="chip primary" id="new-game">New game</button><button class="chip" id="watch-toggle" hidden>Start match</button><button class="chip" id="step" hidden>Step</button><button class="chip" id="flip">Flip board</button></div>
+<div class="controls"><button class="chip primary" id="new-game">New game</button><button class="chip" id="watch-toggle" hidden>Start match</button><button class="chip" id="step" hidden>Step</button><button class="chip" id="flip">Flip board</button><button class="chip" id="resign">Resign</button></div>
+
 <div class="board-config">
 <label id="human-label">Play as<select id="human"><option value="1">White</option><option value="-1">Black</option></select></label>
-<label id="white-label" hidden>White agent<select id="white-agent"><option value="neural">Neural policy</option><option value="random">Random</option><option value="minimax">Minimax · depth 2</option></select></label>
-<label id="black-label">Opponent<select id="black-agent"><option value="minimax">Minimax · depth 2</option><option value="random">Random</option><option value="neural">Neural policy</option></select></label>
-<label id="speed-label" hidden>Move delay<select id="speed"><option value="900">Slow</option><option value="300" selected>Normal</option><option value="70">Fast</option></select></label>
+<label id="white-label" hidden>White agent<select id="white-agent"><option value="a" selected>Model A · Monte Carlo</option><option value="b">Model B · TD(0)</option><option value="random">Random policy</option><option value="minimax">Minimax · depth 2</option><option value="minimax3">Minimax · depth 3</option></select></label>
+<label id="black-label">Opponent<select id="black-agent"><option value="a">Model A · Monte Carlo</option><option value="b" selected>Model B · TD(0)</option><option value="random">Random policy</option><option value="minimax">Minimax · depth 2</option><option value="minimax3">Minimax · depth 3</option></select></label>
+<label id="speed-label" hidden>Move delay<select id="speed"><option value="1000">Slow</option><option value="350" selected>Normal</option><option value="100">Fast</option></select></label>
 </div>
+<div class="learn-match"><label><input id="learn-match" type="checkbox" checked> Learn from completed matches</label><p id="match-learning" class="small-detail">Neural agents learn from their own moves and the final result. New matches use the latest model weights; abandoning a game does not train.</p></div>
 <div class="board-panel"><p class="eyebrow">Move history</p><div id="move-log" aria-label="Move history">No moves yet</div></div>
 </div>
 <div>
-<section class="board-panel"><h2>Train the neural agent</h2><p class="small-detail">Starts with random weights. Learns from wins (+1), losses (−1) and draws (0), using neural afterstate Monte Carlo control and experience replay. Training runs separately from the visible board.</p>
+<section class="board-panel decision-panel">
+<div class="panel-heading"><h2>Inside the decision</h2><span id="decision-badge" class="status-tag">Waiting</span></div>
+<p id="decision-context" class="small-detail">Make a move or start an agent match to inspect the actual policy.</p>
+<div class="decision-main"><div><span class="tiny-label">Selected move</span><strong id="decision-move">—</strong></div><div><span class="tiny-label" id="decision-unit">Score</span><strong id="decision-score">—</strong></div></div>
+<div class="decision-detail" id="decision-detail"></div>
+<table class="scoretable"><thead><tr><th>Candidate move</th><th id="value-heading">Value</th></tr></thead><tbody id="values"></tbody></table>
+<div class="inspect-controls"><label class="small-detail">Inspect candidate<select id="candidate"></select></label><label class="small-detail"><input id="decimals" type="checkbox" checked> Decimals</label></div>
+<div id="neural-detail" hidden>
+<div class="network-caption"><strong>Actual neural activations</strong><span id="net-policy" class="small-detail"></span></div>
+<canvas id="network" width="560" height="292" aria-label="Neural network activations for the inspected legal afterstate"></canvas>
+<div class="network-legend"><span><i class="positive"></i>Positive / active</span><span><i class="negative"></i>Negative</span><span><i class="inactive"></i>Zero / inactive</span></div>
+<p class="small-detail" id="net-summary"></p>
+<p class="small-detail">Each cell is an actual activation. Lines show some of the strongest active weighted connections, not every weight. Output is a predicted discounted return, not a win probability.</p>
+</div>
+<div id="other-detail" hidden><div id="search-visual" class="search-visual"></div><p class="small-detail" id="search-explain"></p></div>
+</section>
+</div>
+</main>
+<section class="arena-training">
+<div class="panel-heading"><h2>Train the agents</h2><span class="status-tag" id="training-badge">Idle</span></div>
+<p class="small-detail">Two separate networks, optimisers, replay buffers and training histories. Pick a model to train or let both learn together. Training runs in a worker without changing the weights of an in-progress visible match.</p>
+<div class="profile-grid">
+<button type="button" class="profile-card" id="profile-a" aria-pressed="true"><span class="eyebrow">Model A</span><strong>Monte Carlo</strong><span>Learn from the final result of the entire game.</span><div class="profile-metrics"><div><b id="a-games">0</b><small>Games</small></div><div><b id="a-updates">0</b><small>Updates</small></div><div><b id="a-human">0</b><small>Human games</small></div></div></button>
+<button type="button" class="profile-card" id="profile-b" aria-pressed="false"><span class="eyebrow">Model B</span><strong>TD(0)</strong><span>Learn by bootstrapping from the next afterstate.</span><div class="profile-metrics"><div><b id="b-games">0</b><small>Games</small></div><div><b id="b-updates">0</b><small>Updates</small></div><div><b id="b-human">0</b><small>Human games</small></div></div></button>
+</div>
+<div class="training-grid">
+<div>
 <div class="board-config">
 <label>Training positions<select id="train-mode"><option value="openings">Random legal openings</option><option value="standard">Standard start</option><option value="endgame">Random endgames</option></select></label>
-<label>Training opponent<select id="train-opponent"><option value="random">Random</option><option value="self">Self-play</option><option value="minimax">Minimax · depth 2</option></select></label>
+<label>Training strategy<select id="train-opponent"><option value="co">Competitive co-training · A vs B</option><option value="random">Solo vs random</option><option value="minimax">Solo vs minimax · depth 2</option><option value="self">Solo self-play</option><option value="rival">Solo vs frozen rival</option><option value="league">Solo vs historical rival league</option></select></label>
 </div>
-<div class="controls"><button class="chip primary" id="train">Start training</button><button class="chip" id="reset-model">Reset model</button></div>
-<div class="metrics"><div><span>Games</span><b id="games">0</b></div><div><span>Updates</span><b id="updates">0</b></div><div><span>Exploration</span><b id="explore">55%</b></div></div>
+<p id="strategy-explain" class="small-detail"></p>
+<div class="controls"><button class="chip primary" id="train">Start co-training</button><button class="chip" id="reset-model">Reset selected model</button></div>
+<div class="metrics"><div><span>Exploration</span><b id="explore">55%</b></div><div><span>Replay samples seen</span><b id="samples-count">0</b></div><div><span>Co-training games</span><b id="co-round">0</b></div></div>
 <div class="wdl" aria-hidden="true"><span id="win-bar"></span><span id="draw-bar"></span><span id="loss-bar"></span></div><div class="wdl-label"><span id="wins">0 wins</span><span id="draws">0 draws</span><span id="losses">0 losses</span></div>
-<canvas id="history" aria-label="Recent training game results"></canvas><p class="small-detail" id="training-status" role="status">Not trained yet.</p>
-</section>
-<section class="board-panel">
-<h2>Inspect the policy</h2><p class="small-detail">Best legal moves for the side to move. Scores are predicted discounted returns, not win probabilities. A fresh policy is untrained.</p>
-<table class="scoretable"><thead><tr><th>Move</th><th>Value</th></tr></thead><tbody id="values"></tbody></table>
-<label class="small-detail"><input id="decimals" type="checkbox" checked> Show 3 decimals (off = 1 decimal)</label>
-</section>
-<section class="board-panel"><h2>Evaluate</h2><p class="small-detail">Frozen weights, alternating sides and a reproducible seed distinct from training. No learning during evaluation.</p>
-<div class="board-config"><label>Test positions<select id="eval-mode"><option value="openings">Random legal openings</option><option value="standard">Standard start</option><option value="endgame">Random endgames</option></select></label><label>Benchmark opponent<select id="eval-opponent"><option value="random">Random</option><option value="minimax">Minimax · depth 2</option></select></label></div>
-<button class="chip" id="evaluate">Run 10 test games</button><div class="eval-box" id="evaluation" role="status">No evaluation yet.</div>
-</section>
-<section class="board-panel"><h2>Rules</h2><p class="small-detail">American checkers on an 8 × 8 board: captures are mandatory, men move and capture forwards, kings move both ways, and reaching the king row ends a capture turn. Threefold repetition and 80 quiet half-moves are Gym draw rules. Training and evaluation use a separate move-limit draw (180 chess / 140 checkers plies).</p></section>
+<canvas id="history" aria-label="Recent background training results for selected model"></canvas><p class="small-detail" id="training-status" role="status">Not trained yet.</p>
 </div>
-</main></div>
-<script src="../nn.js?v=1"></script><script src="../boardgames/rules.js?v=1"></script><script src="../boardgames/agent.js?v=1"></script><script src="../boardgames/app.js?v=1"></script>
+<div class="training-sample">
+<h3>Latest learning update</h3><p id="sample-context" class="small-detail">Complete a training game to see a real replay sample.</p>
+<div class="sample-content"><canvas id="sample-board" width="192" height="192" aria-label="Board after the sampled training move"></canvas><div class="sample-metrics"><span>Return / TD target<b id="sample-target">—</b></span><span>Value before update<b id="sample-before">—</b></span><span>Value after update<b id="sample-after">—</b></span><span>Terminal reward<b id="sample-reward">—</b></span></div></div>
+<p id="sample-note" class="small-detail"></p>
+</div>
+</div>
+<div class="learning-flow"><div><span>1 · Observe</span><b>Legal afterstates</b><p>Generate every legal next board.</p></div><div><span>2 · Act</span><b>Score & select</b><p>Network estimates return; ε-greedy explores during training.</p></div><div><span>3 · Compete</span><b>Game outcome</b><p>Win +1, draw 0, loss −1 from each side.</p></div><div><span>4 · Update</span><b>Replay & Adam</b><p>Monte Carlo uses terminal returns; TD uses a frozen target network.</p></div></div>
+<section class="board-panel evaluation-panel"><h2>Frozen evaluation</h2><p class="small-detail">Test the selected model against the other model or a fixed baseline. Paired starting positions, alternating sides, separate seed, no learning. Compare runs at different training checkpoints; neither a self-play win nor a low loss proves optimal play.</p>
+<div class="board-config"><label>Test positions<select id="eval-mode"><option value="openings">Random legal openings</option><option value="standard">Standard start</option><option value="endgame">Random endgames</option></select></label><label>Benchmark opponent<select id="eval-opponent"><option value="rival">Other neural model</option><option value="random">Random</option><option value="minimax">Minimax · depth 2</option></select></label></div>
+<button class="chip" id="evaluate">Run 10 test games</button><div class="eval-box" id="evaluation" role="status">No evaluation yet.</div><div class="evaluation-history"><h3>Recent evaluations</h3><table class="scoretable eval-table"><thead><tr><th>Model / updates</th><th>Benchmark</th><th>Score</th></tr></thead><tbody id="eval-history"></tbody></table></div>
+</section>
+<section class="board-panel"><h2>Rules & limits</h2><p class="small-detail">American checkers: mandatory captures, complete multi-jumps, forward-moving men and kings. Crowning ends a capture turn. Draw at 3 repetitions or 80 quiet half-moves. Background training and evaluation treat the 140-ply limit as a draw. Training from scratch starts weak; self-play can improve performance but does not guarantee convergence to optimal play. The neural policy has no built-in search; minimax is a separate, non-learning baseline.</p></section>
+</section></div>
+<script src="../nn.js?v=1"></script><script src="../boardgames/rules.js?v=1"></script><script src="../boardgames/agent.js?v=1"></script><script src="../boardgames/arena.js?v=2"></script><script src="../boardgames/arena-app.js?v=2"></script>
 </body></html>
+
