@@ -31,6 +31,8 @@
     #policy-decimal-row { margin:.5rem 0; }
     #policy-status { font-variant-numeric:tabular-nums; white-space:nowrap; font-size:clamp(10px,3vw,14px); }
     #inside-policy { min-width:0; }
+    #neural-algorithm[hidden] { display:none; }
+    #policy-curriculum { white-space:nowrap; font-size:clamp(10px,3vw,14px); font-variant-numeric:tabular-nums; }
   </style>
 </head>
 <body>
@@ -69,7 +71,7 @@
         </div>
         <div class="agent-only" id="inside"></div>
         <div class="agent-only" id="inside-net"></div>
-        <div class="agent-only" id="inside-policy" hidden><p class="label">REINFORCE · action probabilities</p><table id="policy-values" aria-label="Action probabilities"><thead><tr><th scope="col">UP</th><th scope="col">DOWN</th><th scope="col">LEFT</th><th scope="col">RIGHT</th></tr></thead><tbody><tr><td><output id="policy-up">—</output></td><td><output id="policy-down">—</output></td><td><output id="policy-left">—</output></td><td><output id="policy-right">—</output></td></tr></tbody></table><label class="toggle" id="policy-decimal-row"><input type="checkbox" id="policy-decimals"> Show decimals</label><p class="note" id="policy-status"></p></div>
+        <div class="agent-only" id="inside-policy" hidden><p class="label" id="policy-title">REINFORCE · action probabilities</p><table id="policy-values" aria-label="Action probabilities"><thead><tr><th scope="col">UP</th><th scope="col">DOWN</th><th scope="col">LEFT</th><th scope="col">RIGHT</th></tr></thead><tbody><tr><td><output id="policy-up">—</output></td><td><output id="policy-down">—</output></td><td><output id="policy-left">—</output></td><td><output id="policy-right">—</output></td></tr></tbody></table><label class="toggle" id="policy-decimal-row"><input type="checkbox" id="policy-decimals"> Show decimals</label><p class="note" id="policy-status"></p><p class="note" id="policy-curriculum"></p></div>
       </div>
 
       <div>
@@ -104,8 +106,13 @@
           <div class="edges" role="group" aria-label="Brain">
             <span>Brain</span>
             <button class="chip" data-brain="table" type="button" aria-pressed="true">Lookup table</button>
-            <button class="chip" data-brain="net" type="button" aria-pressed="false">Neural network (pretrained)</button>
+            <button class="chip" id="architecture-neural" type="button" aria-pressed="false">Neural network</button>
+          </div>
+          <div class="edges" id="neural-algorithm" role="group" aria-label="Neural learning algorithm" hidden>
+            <span>Algorithm</span>
+            <button class="chip" data-brain="net" type="button" aria-pressed="false">Double DQN (pretrained)</button>
             <button class="chip" data-brain="reinforce" type="button" aria-pressed="false">REINFORCE (live)</button>
+            <button class="chip" data-brain="ppo" type="button" aria-pressed="false">PPO (live)</button>
           </div>
         </div>
         <div class="stats agent-only">
@@ -172,9 +179,9 @@
   <script src="../core.js?v=1"></script>
   <script src="../viz.js?v=4"></script>
   <script src="../nn.js?v=3"></script>
-  <script src="maze.js?v=2"></script>
+  <script src="maze.js?v=3"></script>
   <script src="../display.js?v=2"></script>
-  <script src="../rl/learners.js?v=2"></script>
-  <script src="app.js?v=10"></script>
+  <script src="../rl/learners.js?v=3"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
