@@ -18,6 +18,8 @@ const options = Object.assign({random: rnd, hidden: [64, 64], epsSteps: MOVES * 
 const Learner = adapter.trainingLevels ? require('../platformer/learning.js').Learner : N.DQNAgent;
 const agent = new Learner(adapter.inputs, adapter.actions, options);
 if (adapter.setup) adapter.setup(agent);   // e.g. swap in a dueling network
+// Rainbow parts for any game: GYM_RAINBOW=nstep,per,noisy,dueling (any subset), see rl/rainbow.js
+if (process.env.GYM_RAINBOW) require('../rl/rainbow.js').wrap(agent, process.env.GYM_RAINBOW.split(','), {betaSteps: MOVES});
 const fs = require('fs');
 const initial = initialCheckpoint ? JSON.parse(fs.readFileSync(initialCheckpoint,'utf8')) : null;
 if(initial){
