@@ -9,7 +9,7 @@
 // or for choosing checkpoints, and scored by the adapter. The output keeps each run's training
 // curve, so pages can draw them on a shared axis of moves. Read by gym/algorithms.js.
 const fs = require('fs'), path = require('path');
-const G = require('../core.js'), N = require('../nn.js');
+const G = require('../core.js'), N = require('../nn.js'), D = require('../rl/dueling.js');
 
 const [game, out, episodesArg, ...runs] = process.argv.slice(2);
 const adapter = require(path.join(__dirname, game + '.js'));
@@ -37,7 +37,7 @@ for (const spec of runs) {
   const [arm, file] = spec.split(':');
   const d = JSON.parse(fs.readFileSync(file, 'utf8'));
   const seed = Number((/-(\d+)\.json$/.exec(file) || [])[1]) || null;
-  const score = test(N.MLP.fromJSON(d.net));
+  const score = test(D.load(d.net));   // plain or dueling networks
   (result[arm] = result[arm] || []).push({seed, moves: d.moves, episodes: d.episodes, validation: d.test, test: +score.toFixed(4),
     curve: d.curve.map(p => ({episodes: p.episodes, moves: p.moves, avg: p.avg}))});
   console.log(arm, file, 'validation', d.test, 'test', score.toFixed(3));
