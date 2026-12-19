@@ -6,7 +6,7 @@ Status: proposed roadmap, 19 December 2026. This complements [RESEARCH.md](RESEA
 Build a browser-accessible, scientifically reproducible laboratory for learning, training, visualising and comparing reinforcement learning families. Use real neural training, not scripted behaviour or synthetic results. Share environment and learner implementations between browser and Node training. Keep compute modest by default.
 
 ## Existing inventory
-The canonical gym currently lives in this repository under gym/. Existing directories include blocks, chase, invaders, lead, maze, platformer and pong. Shared components include nn.js, core.js, display.js, viz.js, rl/ and train/. RESEARCH.md documents Double DQN, online/target networks, Adam, Huber updates, prioritized replay, n-step returns, imitation and champion/guard mechanisms. rl/dueling.js, goexplore.js, snapshot.js, lookahead.js, imitation.js and stats.js exist; audit integration and fidelity before marking algorithms complete. Existing Coin Picker learner is Rainbow-inspired, not a faithful full Rainbow implementation. No new benchmark results are claimed here.
+The canonical gym currently lives in this repository under gym/. Existing directories include blocks, chase, invaders, lead, maze, platformer and pong. Snake is already integrated through the sibling snake/ directory, linked from the gym homepage, sharing gym/nn.js, viz.js, display.js and offline training adapters. Shared components include nn.js, core.js, display.js, viz.js, rl/ and train/. RESEARCH.md documents Double DQN, online/target networks, Adam, Huber updates, prioritized replay, n-step returns, imitation and champion/guard mechanisms. rl/dueling.js, goexplore.js, snapshot.js, lookahead.js, imitation.js and stats.js exist; audit integration and fidelity before marking algorithms complete. Existing Coin Picker learner is Rainbow-inspired, not a faithful full Rainbow implementation. No new benchmark results are claimed here.
 
 ## Algorithm backlog
 All unchecked items require implementation or verification, unit tests, reproducible training, documentation and integration.
@@ -40,7 +40,8 @@ Model-free value methods and policy gradients are distinct families; actor-criti
 - [ ] Add Lunar Lander (discrete/continuous variants), racing, robotic arm and simplified quadruped.
 - [ ] Procedural mazes and platformers with disjoint train/validation/test seeds.
 - [ ] Structured state, local partial observations, raw pixels/CNN; clearly distinguish tile-channel encodings from pixels.
-- [ ] Optional FPS and Snake adapters after source/licence/interface audit; no duplicate learner engines.
+- [x] Snake is already integrated; preserve its existing URL and shared training infrastructure. Do not duplicate the legacy Python project.
+- [ ] Optional FPS adapter after source/licence/interface audit; no duplicate learner engines.
 
 ## Interactive UI
 - [ ] Algorithm selector with compatible environment/action/observation combinations.
@@ -57,8 +58,17 @@ Preserve existing RESEARCH.md protocol. Coin Picker trains L1–2, holds L3–5 
 ## Compute strategy
 Start with small MLPs (32–128 units), vector observations and tiny reference environments. Run smoke tests and short pilots locally before larger training; use successive halving and one-factor ablations rather than exhaustive grids. Reuse shared modules and cached checkpoints. Browser workers and bounded batches should keep UI responsive. CNNs, recurrent agents and world models are opt-in research workloads. Do not rely on GitHub Actions as the only validation mechanism.
 
-## Repository strategy
-For now this gym/ directory is the canonical implementation. Noetarium is an educational consumer, not a second independent training engine. Separate snakeproject and fps-game repositories are candidates for adapters, not automatic migrations. A future dedicated deep-reinforcement-learning-lab repository may be justified by independent releases, Python interoperability and growing experiment assets; obtain owner approval before moving code, preserve history, maintain existing public URLs and use versioned integrations. Avoid duplicating checkpoints and implementations across sites.
+## Repository and product strategy — owner decision, 19 December 2026
+Deep Reinforcement Learning Lab is the umbrella research and experimentation platform. Retro RL Gym retains its name, retro visual identity and existing public URL as the dedicated gaming section. Both are distinct user-facing experiences backed by one canonical implementation in the portfolio repository. Do not create a separate repository or migrate existing code without a subsequent explicit decision.
+
+Planned lab sections:
+- Retro RL Gym: Snake, Maze Runner, Pong, Super Coin Picker, Lead for All, Invaders, Lantern Maze and Brick Fall.
+- Physics and control: CartPole, Mountain Car, Pendulum, Lunar Lander.
+- Robotics and autonomy: robotic arms, locomotion, navigation and racing.
+- Optimisation and decision-making: scheduling, resource allocation and simulated operations.
+- Research workbench: algorithm comparisons, ablations, training curves, checkpoint management and reproducible benchmarks.
+
+Keep a common learner registry, environment interface, training engine and experiment format across sections. Add a lab landing page and cross-navigation in a future implementation milestone; preserve /gym/ and /snake/ URLs. Noetarium remains an educational consumer. The legacy standalone snakeproject remains untouched; the portfolio Snake already uses shared gym infrastructure. FPS remains a possible future adapter. Avoid duplicating models, checkpoints or learners. Python interoperability can be added within the canonical repository if justified.
 
 ## Delivery gates
 For each algorithm: reference equations and paper; deterministic unit tests (including target/advantage/loss math); tiny environment learning smoke test; independent seed results with controls; frozen evaluation and serialization round trip; browser/CLI parity; UI and documentation. Record commit, config, seeds, environment version, hardware, budget, results and limitations in experiment logs. Mark done only after gates pass.
