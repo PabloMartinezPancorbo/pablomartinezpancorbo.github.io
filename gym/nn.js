@@ -103,6 +103,7 @@
   class DQNAgent {
     constructor(inputs, actions, options = {}) {
       this.actions = actions;
+      this.double = options.double !== false;
       this.random = options.random || Math.random;
       this.net = new MLP([inputs, ...(options.hidden || [64, 64]), actions.length], this.random);
       this.target = new MLP(this.net.sizes, this.random); this.target.copyFrom(this.net);
@@ -153,7 +154,7 @@
         // Double DQN: the online network picks the next move, the target network scores it
         let target = this.mem.r[k];
         if (!this.mem.d[k]) {
-          const qn = this.net.forward(s2);
+          const qn = (this.double ? this.net : this.target).forward(s2);
           let best = 0;
           for (let i = 1; i < qn.length; i++) if (qn[i] > qn[best]) best = i;
           target += this.gamma * this.target.forward(s2)[best];
