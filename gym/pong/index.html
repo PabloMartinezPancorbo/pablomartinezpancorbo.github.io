@@ -123,6 +123,7 @@
           <p class="note" id="exp-note">The simple table learns fastest because it has almost nothing to learn, but levels off. The full table ends a little higher. The network sees exact positions instead of buckets. It starts slower, then overtakes both while still exploring a little, and in a test of 300 points without exploring it won <span id="e-test-net">–</span>.</p>
         </div>
         <div class="agent-only" id="algorithms"></div>
+        <div class="agent-only" id="rainbow"></div>
       </div>
     </main>
   </div>
@@ -133,10 +134,24 @@
   <script src="../display.js?v=2"></script>
   <script src="../retro-art.js?v=1"></script>
   <script src="app.js?v=5"></script>
-  <script src="../algorithms.js?v=1"></script>
+  <script src="../algorithms.js?v=2"></script>
   <script>
     GymAlgorithms.mount(document.getElementById('algorithms'), 'algorithms.json?v=1', {
       intro: 'Every network above learns with DQN. Here the same Pong, with the same inputs, network size and budget of 300,000 moves, is learned four ways: DQN and three policy-gradient methods, which learn move probabilities directly instead of scoring each move. Each was trained twice with different seeds and tested on 1,000 points it never trained on.',
+      rows: [{label: 'Points won (test)', value: run => run.test, format: 'percent'}],
+      curveLabel: 'EVERY POINT WON', curveMax: 1, caption: 'Share of points won while training, averaged over the two seeds.',
+    });
+    GymAlgorithms.mount(document.getElementById('rainbow'), 'rainbow.json?v=1', {
+      title: 'Which DQN upgrades help?', blurbLabel: 'What it adds',
+      intro: "Rainbow (Hessel et al., 2018) combined six upgrades to DQN. The gym's DQN already uses Double DQN; here are four more, each added on its own and then all together, on the same Pong, inputs, network and 300,000 moves. Each was trained twice and tested on 1,000 points it never trained on. (The sixth, distributional values, isn't included.)",
+      arms: [
+        {key: 'base', name: 'DQN', blurb: 'Double DQN: the standard learner in this gym'},
+        {key: 'nstep', name: '+ n-step', blurb: 'learns from the next 3 rewards at once, so credit reaches earlier moves faster'},
+        {key: 'per', name: '+ priorities', blurb: 'replays the memories it got most wrong more often'},
+        {key: 'noisy', name: '+ noisy', blurb: 'explores through learned randomness in its weights, not random moves'},
+        {key: 'dueling', name: '+ dueling', blurb: 'learns how good a situation is separately from which move is best'},
+        {key: 'rainbow', name: 'All four', blurb: 'n-step, priorities, noisy and dueling together'},
+      ],
       rows: [{label: 'Points won (test)', value: run => run.test, format: 'percent'}],
       curveLabel: 'EVERY POINT WON', curveMax: 1, caption: 'Share of points won while training, averaged over the two seeds.',
     });

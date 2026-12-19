@@ -9,6 +9,9 @@
 //     curveLabel: 'POINTS WON', curveMax: 1,
 //   });
 //
+// config.arms replaces the default list of algorithms, e.g. for the Rainbow parts:
+//   arms: [{key: 'base', name: 'DQN', blurb: '…'}, {key: 'nstep', name: '+ n-step', blurb: '…'}]
+//
 // Each algorithm in the file is a list of runs (one per seed); a row shows the mean, with each
 // seed's value in brackets.
 (function (root) {
@@ -20,7 +23,7 @@
     'ppo-long': {name: 'PPO, 5× moves', blurb: 'the same PPO, given five times the practice'},
   };
   const ORDER = ['dqn', 'reinforce', 'a2c', 'ppo', 'ppo-long'];
-  const COLORS = ['--ink', '--teal', '--accent', '#8a64bd', '#b0892f'];
+  const COLORS = ['--ink', '--teal', '--accent', '#8a64bd', '#b0892f', '#4a79c4'];
   const fmt = {
     percent: v => Math.round(v * 100) + '%',
     number: v => Math.round(v).toLocaleString('en-GB'),
@@ -52,7 +55,9 @@
       const c = COLORS[i % COLORS.length];
       return c.startsWith('--') ? getComputedStyle(document.documentElement).getPropertyValue(c).trim() : c;
     }
-    function arms() { return ORDER.filter(k => data && data[prefix + k]).map(k => ({key: k, runs: data[prefix + k]})); }
+    const order = config.arms ? config.arms.map(a => a.key) : ORDER;
+    const info = config.arms ? Object.fromEntries(config.arms.map(a => [a.key, a])) : ALGORITHMS;
+    function arms() { return order.filter(k => data && data[prefix + k]).map(k => ({key: k, runs: data[prefix + k]})); }
 
     function draw() {
       if (!data) return;
@@ -71,7 +76,7 @@
           const vals = runs.map(r => { const p = r.curve.filter(c => c.moves <= m); return p.length ? p[p.length - 1].avg : null; }).filter(v => v != null);
           return vals.length ? [m, mean(vals)] : null;
         }).filter(Boolean);
-        g.strokeStyle = color(ORDER.indexOf(list[i].key)); g.lineWidth = 2 * dpr; g.beginPath();
+        g.strokeStyle = color(order.indexOf(list[i].key)); g.lineWidth = 2 * dpr; g.beginPath();
         pts.forEach(([m, v], k) => g[k ? 'lineTo' : 'moveTo']((m / budget) * w, y(v)));
         g.stroke();
       });
@@ -84,16 +89,16 @@
       const list = arms();
       legend.replaceChildren(...list.map(({key}) => {
         const s = el('span'), i = el('i');
-        i.style.background = color(ORDER.indexOf(key));
-        s.append(i, document.createTextNode(ALGORITHMS[key].name));
+        i.style.background = color(order.indexOf(key));
+        s.append(i, document.createTextNode(info[key].name));
         return s;
       }));
       caption.textContent = config.caption || 'Training curves, averaged over seeds.';
       const head = el('tr'); head.append(el('th'));
-      list.forEach(({key}) => head.append(el('th', {}, ALGORITHMS[key].name)));
+      list.forEach(({key}) => head.append(el('th', {}, info[key].name)));
       const body = el('tbody');
-      const how = el('tr'); how.append(el('td', {}, 'How it learns'));
-      list.forEach(({key}) => { const td = el('td'); td.append(el('b', {}, ALGORITHMS[key].blurb)); how.append(td); });
+      const how = el('tr'); how.append(el('td', {}, config.blurbLabel || 'How it learns'));
+      list.forEach(({key}) => { const td = el('td'); td.append(el('b', {}, info[key].blurb)); how.append(td); });
       body.append(how);
       for (const row of config.rows || []) {
         const tr = el('tr'); tr.append(el('td', {}, row.label));
