@@ -66,6 +66,84 @@
     mazeCache = {key, img};
     return img;
   }
+  // ---- What the agent sees, drawn on the maze -----------------------------------------------------
+  // Network: for each direction, the routes it measures to the nearest seed and the nearest wisp.
+  // Tables: the cells close enough for it to notice a wisp (seeing table only), the four cells next to
+  // the hero (wall, wisp or clear), and an arrow towards the nearest seed.
+  function path(cells, cx, cy) {
+    ctx.beginPath();
+    cells.forEach((c, i) => {
+      const p = cells[i - 1], x = (c.x + .5) * cx, y = (c.y + .5) * cy;
+      if (i && Math.abs(c.x - p.x) > 1) ctx.moveTo(x, y); else ctx[i ? 'lineTo' : 'moveTo'](x, y);   // the tunnel
+    });
+    ctx.stroke();
+  }
+  // Taken at the moment the agent decides, so the maze, the panel and its move all match.
+  let seen = null;
+  function captureSees() {
+    const v = {hero: {x: env.hero.x, y: env.hero.y}, routes: [], boxes: [], zone: null, arrow: -1};
+    if (isNet()) {
+      const around = env.around();
+      for (let d = 0; d < 4; d++) {
+        if (!around[d]) continue;
+        const seed = env.route(d, 'seed'), danger = env.route(d, 'danger'), pale = env.route(d, 'pale');
+        if (seed) v.routes.push({cells: seed, kind: 'seed'});
+        if (danger && danger.length <= 16) v.routes.push({cells: danger, kind: 'danger'});
+        if (pale && pale.length <= 16) v.routes.push({cells: pale, kind: 'pale'});
+      }
+    } else {
+      const [cells, seed] = env.observe().split('|');
+      if (kind === 'near') v.zone = env.within(Chase.NEAR);
+      DIRS.forEach(([dx, dy], d) => {
+        let x = env.hero.x + dx; const y = env.hero.y + dy;
+        if (x < 0) x = W - 1; else if (x >= W) x = 0;
+        v.boxes.push({x, y, c: cells[d]});
+      });
+      v.arrow = 'UDLR'.indexOf(seed);
+    }
+    seen = v;
+  }
+  function drawSees(pal, cx, cy, r, retro) {
+    if (!seen) captureSees();
+    const v = seen, lw = Math.max(1, r * (retro ? .12 : .09));
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const rt of v.routes) {
+      ctx.lineWidth = lw;
+      ctx.setLineDash(rt.kind === 'seed' ? [] : [lw * 2.5, lw * 2]);
+      ctx.strokeStyle = rt.kind === 'seed' ? pal.teal : rt.kind === 'danger' ? pal.accent : '#7f93b8';
+      ctx.globalAlpha = rt.kind === 'seed' ? .55 : .7;
+      path(rt.cells, cx, cy);
+    }
+    ctx.setLineDash([]);
+    if (v.zone) { ctx.fillStyle = pal.teal; ctx.globalAlpha = .1; for (const c of v.zone) ctx.fillRect(c.x * cx, c.y * cy, cx, cy); }
+    for (const b of v.boxes) {
+      ctx.globalAlpha = .9; ctx.lineWidth = lw * 1.4;
+      ctx.strokeStyle = b.c === 'X' ? pal.ink : b.c === 'D' ? pal.accent : b.c === 'P' ? '#7f93b8' : pal.teal;
+      ctx.strokeRect(b.x * cx + lw, b.y * cy + lw, cx - 2 * lw, cy - 2 * lw);
+    }
+    if (v.arrow >= 0) {
+      const [dx, dy] = DIRS[v.arrow], hx = (v.hero.x + .5) * cx, hy = (v.hero.y + .5) * cy, len = r * 1.6;
+      const tx = hx + dx * len, ty = hy + dy * len, hd = r * .32;
+      ctx.strokeStyle = pal.teal; ctx.globalAlpha = .85; ctx.lineWidth = lw * 1.4;
+      ctx.beginPath(); ctx.moveTo(hx + dx * r * .5, hy + dy * r * .5); ctx.lineTo(tx, ty);
+      ctx.moveTo(tx - dx * hd - dy * hd, ty - dy * hd - dx * hd); ctx.lineTo(tx, ty); ctx.lineTo(tx - dx * hd + dy * hd, ty - dy * hd + dx * hd);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // The same thing as a small picture for the panel: the hero in the middle and the four cells around it.
+  //   dark: wall · orange: a wisp is closest that way (within 5 steps) · yellow: the nearest seed is that way
+  function compass() {
+    const around = env.around(), seed = env.seedDirection(around), grid = [0, 0, 0, 0, 2, 0, 0, 0, 0];
+    const at = [1, 7, 3, 5];
+    let close = -1;
+    around.forEach((a, d) => { if (a && a.danger >= 0 && a.danger < Chase.NEAR && (close < 0 || a.danger < around[close].danger)) close = d; });
+    around.forEach((a, d) => {
+      const blind = kind === 'simple';
+      grid[at[d]] = !a ? 1 : !blind && d === close ? 3 : d === seed ? 4 : 0;
+    });
+    return {grid, size: 3, label: 'The four cells around the hero'};
+  }
   function draw(t) {
     const retro = display.fit(W * 8);
     if (!retro) fit(canvas);
@@ -83,6 +161,7 @@
       if (retro) ctx.fillRect(Math.round((x + .5) * cx - s / 2), Math.round((y + .5) * cy - s / 2), Math.round(s), Math.round(s));
       else { ctx.beginPath(); ctx.arc((x + .5) * cx, (y + .5) * cy, s / 2, 0, 7); ctx.fill(); }
     }
+    if (mode === 'agent' && !(kind === 'trained' && !network)) drawSees(pal, cx, cy, r, retro);
     const now = snapshot(env);
     const mix = (a, b) => (Math.abs(b - a) > 1.5 ? b : a + (b - a) * t);   // no sliding across the tunnel
     // wisps: a rounded body with a wavy hem and two eyes
@@ -123,21 +202,21 @@
   const panel = new Viz.Panel($('inside'), {brain: 'table'});
   const netPanel = new Viz.Panel($('inside-net'), {brain: 'net', memory: true});
   const notes = {
-    trained: 'A neural network trained offline with the code on this page, then loaded here. For each direction it sees how close the nearest seed, lantern, wisp and pale wisp are: 22 numbers.',
-    net: 'A fresh neural network learning in your browser. It usually needs around a thousand attempts before it eats most of the maze: a few minutes on Very fast.',
-    near: 'A lookup table that sees, for each direction, a wall, a wisp within 5 steps, a pale wisp within 5 steps or nothing, plus which way the nearest seed is.',
-    simple: 'A lookup table that sees only the walls around it and which way the nearest seed is. It cannot see the wisps at all.',
+    trained: 'A neural network trained offline with the code on this page, then loaded here. For each direction it sees how close the nearest seed, lantern, wisp and pale wisp are: 22 numbers. On the maze, solid teal lines are the routes it measures to the nearest seed in each direction, and dashed orange lines the routes to the nearest wisp.',
+    net: 'A fresh neural network learning in your browser. It usually needs around a thousand attempts before it eats most of the maze: a few minutes on Very fast. On the maze, solid teal lines are the routes it measures to the nearest seed in each direction, and dashed orange lines the routes to the nearest wisp.',
+    near: 'A lookup table that sees, for each direction, a wall, a wisp within 5 steps, a pale wisp within 5 steps or nothing, plus which way the nearest seed is. On the maze, the shaded area is how far it can notice a wisp, the boxes are the four cells it sees (orange: a wisp is near that way), and the arrow points to the nearest seed.',
+    simple: 'A lookup table that sees only the walls around it and which way the nearest seed is. It cannot see the wisps at all. On the maze, the boxes are the four cells it sees and the arrow points to the nearest seed.',
   };
   const ARROWS = {U: '↑', D: '↓', L: '←', R: '→', '?': '–'};
   function tableSees(e) {
     const [cells, seed] = e.observe().split('|');
     const word = {X: 'wall', D: 'wisp near', P: 'pale wisp', '-': 'clear'};
-    return ['Up', 'Down', 'Left', 'Right'].map((n, d) => ({label: n, value: word[cells[d]], on: cells[d] === 'D' || cells[d] === 'P'}))
+    return [compass()].concat(['Up', 'Down', 'Left', 'Right'].map((n, d) => ({label: n, value: word[cells[d]], on: cells[d] === 'D' || cells[d] === 'P'})))
       .concat([{label: 'Nearest seed', value: ARROWS[seed]}]);
   }
   function netSees(e) {
     const a = e.around(), say = v => (v < 0 ? '–' : v);
-    return ['↑', '↓', '←', '→'].map((n, d) => ({label: n, value: a[d] ? `seed ${say(a[d].seed)} · wisp ${say(a[d].danger)}` : 'wall'}))
+    return [compass()].concat(['↑', '↓', '←', '→'].map((n, d) => ({label: n, value: a[d] ? `seed ${say(a[d].seed)} · wisp ${say(a[d].danger)}` : 'wall'})))
       .concat([{label: 'Pale for', value: e.pale}]);
   }
   function curveOf(list) {
@@ -169,7 +248,7 @@
   function finishAttempt() {
     attempts.push({eaten: env.progress(), cleared: env.result === 'cleared'});
     if (attempts.length > 20000) attempts.splice(0, attempts.length - 20000);
-    env.reset(); prev = snapshot(env);
+    env.reset(); prev = snapshot(env); seen = null;
     updateAgentStats(); drawChart(); refreshPanel();
   }
   function netTick(render) {
@@ -178,7 +257,7 @@
     const net = kind === 'trained' ? network.net : agent.net;
     const greedy = argmax(net.forward(s));
     const a = kind === 'trained' ? greedy : agent.choose(s);
-    if (render) { netPanel.setSees(netSees(env)); netPanel.setNet(net, s, a, ACTIONS); netPanel.seesText = '22 numbers'; netPanel.brainText = 'neural network'; }
+    if (render) { captureSees(); netPanel.setSees(netSees(env)); netPanel.setNet(net, s, a, ACTIONS); netPanel.seesText = '22 numbers'; netPanel.brainText = 'neural network'; }
     const out = env.step(a);
     if (kind === 'net') {
       agent.remember(s, a, out.reward, env.features(new Float32Array(Chase.FEATURES)), out.done);
@@ -195,7 +274,7 @@
     if (isNet()) { if (kind === 'net' || network) netTick(render); return; }
     prev = snapshot(env);
     const state = env.observe();
-    if (render) panel.setSees(tableSees(env));
+    if (render) { captureSees(); panel.setSees(tableSees(env)); }
     const row = agent.q.get(state);
     const a = agent.choose(state);
     const explored = !!row && row[a] < Math.max(...row);
@@ -221,7 +300,7 @@
     agent = kind === 'net' ? new NN.DQNAgent(Chase.FEATURES, ACTIONS, NET_OPTIONS)
       : kind === 'trained' ? {episodes: 0} : new Gym.QAgent(ACTIONS, TABLE_OPTIONS);
     netPanel.netChanged();
-    attempts = []; prev = snapshot(env);
+    attempts = []; prev = snapshot(env); seen = null;
     updateAgentStats(); drawChart(); refreshPanel(); draw(0);
   }
   $('train').addEventListener('click', () => {
@@ -229,7 +308,7 @@
       const r = Gym.runEpisode(env, agent);
       attempts.push({eaten: env.progress(), cleared: r.result === 'cleared'});
     }
-    env.reset(); prev = snapshot(env); updateAgentStats(); drawChart(); refreshPanel(); draw(0);
+    env.reset(); prev = snapshot(env); seen = null; updateAgentStats(); drawChart(); refreshPanel(); draw(0);
   });
   $('reset').addEventListener('click', newAgent);
   document.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => {
@@ -350,7 +429,7 @@
     else {
       game.running = false; overlay.hidden = true;
       if (watchState) ({env, agent, attempts} = watchState);
-      prev = snapshot(env);
+      prev = snapshot(env); seen = null;
       updateAgentStats(); drawChart(); drawExperiment(); refreshPanel();
     }
     loop();
