@@ -22,6 +22,7 @@
     .legend .onel i { background:var(--ink) }
     .legend .headsl i { background:var(--teal) }
     .legend .expl i { background:var(--accent) }
+    .legend .beforel i { background:var(--line) }
     .compare .chip.primary { margin-top:1em }
     .compare .status { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-top:.8em; min-height:1.3em }
   </style>
@@ -72,7 +73,7 @@
           <div><span>Best</span><b id="p-best">0</b></div>
         </div>
         <div class="note play-only">
-          <p>Seeds are worth 10, lanterns 50 and a pale wisp 200. The wisps retreat to their corners every so often, which is a good moment to clear a corridor.</p>
+          <p>Seeds are worth 10 and lanterns 50. Pale wisps are worth 200, then 400, 800 and 1,600 for each one you eat before the lantern wears off, so hunting pays. The wisps retreat to their corners every so often, which is a good moment to clear a corridor.</p>
           <p>The side passages wrap round: leave on the left and you come back on the right.</p>
         </div>
 
@@ -170,6 +171,26 @@
           </table>
           <p class="note" id="exp3-note">Loading results…</p>
         </div>
+
+        <div class="compare agent-only">
+          <p class="eyebrow">Experiment</p>
+          <h2>Make hunting worth it</h2>
+          <p class="note">Under the original rules every pale wisp was worth the same, and chasing them cost more mazes than it gained, so no network learned to hunt. Now, as in the arcade original, each pale wisp eaten before the lantern wears off is worth double the last: 200, 400, 800, then 1,600 points (rewards of 10, 20, 40 and 80 for the agent). The same networks were retrained under the new rule, twice each, with their saved versions picked on game points, and tested on the same 200 attempts.</p>
+          <canvas class="chart" id="exp4-chart" aria-label="Game points while training under the new rule"></canvas>
+          <div class="legend"><span class="onel"><i></i>One network</span><span class="headsl"><i></i>Two heads</span></div>
+          <p class="note">Game points per attempt while training under the new rule (top of the chart: 5,000).</p>
+          <table>
+            <thead><tr><th></th><th>Before (old rule)</th><th>One network</th><th>Two heads</th></tr></thead>
+            <tbody>
+              <tr><td>Points per attempt</td><td><b id="e4-points-hunt-before">–</b></td><td><b id="e4-points-hunt-one">–</b></td><td><b id="e4-points-hunt-heads">–</b></td></tr>
+              <tr><td>Pale wisps eaten per attempt</td><td><b id="e4-wisps-hunt-before">–</b></td><td><b id="e4-wisps-hunt-one">–</b></td><td><b id="e4-wisps-hunt-heads">–</b></td></tr>
+              <tr><td>Steps to nearest wisp: pale (hunter) / dangerous (prey)</td><td><b id="e4-modes-hunt-before">–</b></td><td><b id="e4-modes-hunt-one">–</b></td><td><b id="e4-modes-hunt-heads">–</b></td></tr>
+              <tr><td>Maze eaten</td><td><b id="e4-eaten-hunt-before">–</b></td><td><b id="e4-eaten-hunt-one">–</b></td><td><b id="e4-eaten-hunt-heads">–</b></td></tr>
+              <tr><td>Mazes cleared</td><td><b id="e4-cleared-hunt-before">–</b></td><td><b id="e4-cleared-hunt-one">–</b></td><td><b id="e4-cleared-hunt-heads">–</b></td></tr>
+            </tbody>
+          </table>
+          <p class="note" id="exp4-note">Loading results…</p>
+        </div>
       </div>
     </main>
   </div>
@@ -178,8 +199,8 @@
   <script src="../nn.js?v=3"></script>
   <script src="../rl/motion.js?v=1"></script>
   <script src="../rl/modes.js?v=1"></script>
-  <script src="chase.js?v=5"></script>
+  <script src="chase.js?v=6"></script>
   <script src="../display.js?v=3"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
