@@ -284,9 +284,16 @@
     }
     if (out.done) finishAttempt(out.result);
   }
+  if ($('policy-decimals')) {
+    $('policy-decimals').checked = store.get('maze-policy-decimals', false);
+    $('policy-decimals').addEventListener('change', () => {
+      store.set('maze-policy-decimals', $('policy-decimals').checked);
+      if (brain === 'reinforce') renderPolicy(env.features());
+    });
+  }
   function renderPolicy(s) {
     const p = agent.probabilities(s);
-    Maze.ACTIONS.forEach((a,i) => { const cell = $('policy-' + a.toLowerCase()); const value = `${a}: ${Math.round(100*p[i])}%`; if (cell.textContent !== value) cell.textContent = value; });
+    Maze.ACTIONS.forEach((a,i) => { const cell = $('policy-' + a.toLowerCase()); const value = `${(100*p[i]).toFixed($('policy-decimals')?.checked ? 1 : 0)}%`; if (cell.textContent !== value) cell.textContent = value; });
     $('policy-status').textContent = `${agent.episodes} training episodes · ${agent.steps} decisions`;
   }
   function agentStep(render) {
