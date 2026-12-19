@@ -292,7 +292,7 @@
   }
   // What the wide-view network sees: the sharp window, the coarse whole board and the room left.
   function wideSees(g) {
-    const f = Snake.wideFeatures(g), L = Snake.WIDE_LAYOUT, n = L.nearSize, near = [], far = [];
+    const f = Snake.wideFeatures(g), L = Snake.WIDE_LAYOUT, n = L.nearSize, near = [];
     for (let i = 0; i < n * n; i++) near.push(i === (n * n - 1) / 2 ? 2 : f[i] ? 1 : 0);
     const head = g.snake[0], food = g.food;
     if (food) {
@@ -300,16 +300,24 @@
       if (g.wrap) { if (dx > 10) dx -= 20; else if (dx < -10) dx += 20; if (dy > 10) dy -= 20; else if (dy < -10) dy += 20; }
       if (Math.abs(dx) <= L.near && Math.abs(dy) <= L.near) near[(dy + L.near) * n + dx + L.near] = 3;
     }
-    const m = L.farSize;
-    for (let i = 0; i < m * m; i++) { const v = f[L.farStart + i]; far.push(i === (m * m - 1) / 2 ? 2 : v >= 0.5 ? 1 : v > 0 ? 4 : 0); }
+    // The whole board as it is on screen, with the sharp window highlighted. (The network gets
+    // the same board centred on its head, in 3 × 3 blocks; drawn this way it matches the game.)
+    const board = new Array(400).fill(0), inWindow = (x, y) => {
+      let dx = x - head.x, dy = y - head.y;
+      if (g.wrap) { if (dx > 10) dx -= 20; else if (dx < -10) dx += 20; if (dy > 10) dy -= 20; else if (dy < -10) dy += 20; }
+      return Math.abs(dx) <= L.near && Math.abs(dy) <= L.near;
+    };
+    for (let y = 0; y < 20; y++) for (let x = 0; x < 20; x++) if (inWindow(x, y)) board[y * 20 + x] = 5;
+    g.snake.forEach((p, i) => { board[p.y * 20 + p.x] = i ? 1 : 2; });
+    if (food) board[food.y * 20 + food.x] = 3;
     const arrows = ['↑', '↓', '←', '→'], room = [];
     for (let d = 0; d < 4; d++) {
       const space = f[L.spaceStart + 2 * d], tail = f[L.spaceStart + 2 * d + 1];
       if (space > 0) room.push(`${arrows[d]} ${Math.round(space * 100)}%${tail ? '' : ' ✗tail'}`);
     }
     const ax = f[L.appleStart], ay = f[L.appleStart + 1];
-    return [{grid: near, size: n, cell: 9, label: '11 × 11 window around the head'},
-      {grid: far, size: m, cell: 8, label: 'Whole board in 3 × 3 blocks (dark: mostly blocked, gold: partly)'},
+    return [{grid: near, size: n, cell: 9, label: '11 × 11 window around the head', caption: 'Sharp view, 11 × 11 around the head (dark: body or wall)'},
+      {grid: board, size: 20, cell: 6, label: 'The whole board', caption: 'Whole board, seen coarsely (shaded: the sharp view)'},
       {label: 'Room after each move', value: room.join(' · ') || 'none'},
       {label: 'Apple', value: `${ax < 0 ? '←' : ax > 0 ? '→' : ''}${ay < 0 ? '↑' : ay > 0 ? '↓' : ''} ${Math.round((Math.abs(ax) + Math.abs(ay)) * 20)} away`},
       {label: 'Length', value: g.snake.length}];
