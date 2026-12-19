@@ -176,7 +176,7 @@
             </tbody>
           </table>
           <p class="note">Wormholes are easier for both brains: one way to die is gone. The network starts slowly, because it has 56 numbers to make sense of instead of 11 yes/no signals, but it can see its body coming and ends far ahead of the table on both versions.</p>
-          <p class="note">The 7 × 7 network still traps itself once its body is longer than its window. The wide-view network sees the whole board and is told how much room each move would leave, and with the same training budget it roughly doubles the 7 × 7 network's score with deadly walls (76 against 39 apples) and adds about 60% with wormholes (87 against 55).</p>
+          <p class="note">The 7 × 7 network still traps itself once its body is longer than its window. The wide-view network sees the whole board in one window centred on its head, square for square, is told how much room each move would leave, and practised with long snakes from the start. With the same training budget it scores 67 apples with deadly walls (the 7 × 7 network: 39) and 95 with wormholes (55). An earlier version that saw the far part of the board in compressed 3 × 3 blocks scored 76 and 87: the 39 × 39 window has many more inputs to learn from, so with deadly walls it probably needs longer training.</p>
         </div>
         <div class="note agent-only">
           <p id="brain-note"></p>
@@ -187,9 +187,9 @@
   </div>
   <script src="../gym/viz.js?v=6"></script>
   <script src="../gym/nn.js?v=2"></script>
-  <script src="engine.js?v=5"></script>
+  <script src="engine.js?v=6"></script>
   <script src="../gym/display.js?v=2"></script>
   <script src="../gym/retro-art.js?v=1"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

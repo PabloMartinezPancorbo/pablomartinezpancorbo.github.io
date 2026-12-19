@@ -130,6 +130,7 @@
 .sgrid i.c3 { background:var(--accent) }
 .sgrid i.c4 { background:#f0b429 }
 .sgrid i.c5 { background:color-mix(in srgb, var(--teal) 28%, var(--tint)) }
+.sgrid i.c6 { background:transparent }
 .sfig { display:inline-flex; flex-direction:column; align-items:center; gap:4px; align-self:center }
 .sfig small { font-size:11px; line-height:1.3; color:var(--muted, #6b7280); text-align:center; max-width:150px }
 .in-sees .chips { align-items:center }
