@@ -1,0 +1,83 @@
+# Deep Reinforcement Learning Lab — living roadmap
+
+Status: proposed roadmap, 19 December 2026. This complements [RESEARCH.md](RESEARCH.md), which remains the source of experimental results and existing research backlog. Do not treat proposed algorithms or environments as delivered.
+
+## Mission
+Build a browser-accessible, scientifically reproducible laboratory for learning, training, visualising and comparing reinforcement learning families. Use real neural training, not scripted behaviour or synthetic results. Share environment and learner implementations between browser and Node training. Keep compute modest by default.
+
+## Existing inventory
+The canonical gym currently lives in this repository under gym/. Existing directories include blocks, chase, invaders, lead, maze, platformer and pong. Shared components include nn.js, core.js, display.js, viz.js, rl/ and train/. RESEARCH.md documents Double DQN, online/target networks, Adam, Huber updates, prioritized replay, n-step returns, imitation and champion/guard mechanisms. rl/dueling.js, goexplore.js, snapshot.js, lookahead.js, imitation.js and stats.js exist; audit integration and fidelity before marking algorithms complete. Existing Coin Picker learner is Rainbow-inspired, not a faithful full Rainbow implementation. No new benchmark results are claimed here.
+
+## Algorithm backlog
+All unchecked items require implementation or verification, unit tests, reproducible training, documentation and integration.
+### P0 — shared foundations and representative families
+- [ ] Common environment and agent contracts: reset(seed), step(action), observation/action specs, terminated vs truncated, act, observe, update, save/load, frozen evaluation.
+- [ ] Random and scripted controls; tabular Q-learning and SARSA educational baselines.
+- [ ] Audit existing DQN/Double DQN; implement faithful original DQN baseline independently of guard/imitation enhancements.
+- [ ] REINFORCE with discounted returns and optional baseline.
+- [ ] A2C with policy/value heads and advantage estimation.
+- [ ] PPO with clipped objective, GAE, rollout buffer, entropy and value losses, minibatch epochs, KL diagnostics.
+- [ ] Common benchmark runner, seed management, checkpoint selection and browser/CLI parity.
+### P1 — practical extensions and continuous control
+- [ ] Dueling DQN integration and ablation; prioritized replay, n-step, NoisyNet, C51 and full Rainbow composition.
+- [ ] SAC (continuous, twin critics, entropy temperature, replay and target updates).
+- [ ] TD3 (twin critics, delayed actor updates, target smoothing); DDPG as historical baseline.
+- [ ] Dyna-Q and learned dynamics with model predictive control; distinguish simulator lookahead from learned model.
+- [ ] A3C or parallel rollout variant; document differences from A2C.
+- [ ] CNN encoder and frame stacking; recurrent PPO for partial observation.
+### P2 — research extensions
+- [ ] QR-DQN and distributional value learning; recurrent DQN/R2D2.
+- [ ] Dreamer-style latent world models, MuZero-style learned dynamics and search, MBPO.
+- [ ] Offline RL (CQL, IQL), Decision Transformer.
+- [ ] Imitation (BC, DAgger, GAIL), hindsight replay, RND/ICM exploration, hierarchical skills.
+- [ ] Multi-agent RL (MAPPO, QMIX); preference learning and RLHF/RLAIF educational sandbox.
+- [ ] Continual learning and shared-policy retention (CLEAR-inspired replay/distillation).
+Model-free value methods and policy gradients are distinct families; actor-critic combines both. Model-based methods may also use actor-critic. PPO is not universally superior, and SAC is off-policy. DQN primarily handles discrete actions.
+
+## Environment roadmap
+- [ ] Preserve and regression-test all existing games, including Maze Runner and Super Coin Picker.
+- [ ] Add CartPole, Mountain Car and Pendulum as inexpensive reference tasks.
+- [ ] Add Lunar Lander (discrete/continuous variants), racing, robotic arm and simplified quadruped.
+- [ ] Procedural mazes and platformers with disjoint train/validation/test seeds.
+- [ ] Structured state, local partial observations, raw pixels/CNN; clearly distinguish tile-channel encodings from pixels.
+- [ ] Optional FPS and Snake adapters after source/licence/interface audit; no duplicate learner engines.
+
+## Interactive UI
+- [ ] Algorithm selector with compatible environment/action/observation combinations.
+- [ ] Network diagrams showing actual activations, weights, gradients, Q-values, action probabilities, critic estimates and world-model predictions as appropriate.
+- [ ] Frozen pretrained, scratch and warm-start modes; explicit clean training vs adaptation.
+- [ ] Algorithm-specific hyperparameters: learning rate, gamma, architecture, batch size, replay capacity, epsilon, target sync, PPO clip/GAE/rollout length, entropy, SAC temperature, TD3 noise/delay.
+- [ ] Model and tuning import/export with schema/version validation; full resumable checkpoints additionally include optimizer, RNG, replay/rollout and environment state where applicable.
+- [ ] Side-by-side evaluation, live reward/progress/clear rate/loss curves, resource use and held-out results. Label any demonstration data as synthetic.
+- [ ] Responsive mobile UI, optional retro visual and sound toggles, pause/cancel and compute limits.
+
+## Benchmark protocol
+Preserve existing RESEARCH.md protocol. Coin Picker trains L1–2, holds L3–5 out; Lead trains L1–4, holds L5 out. Select checkpoints and tune only on training/validation, never test. Frozen shared-policy evaluation must disable exploration, updates and specialist routing (for stochastic policies explicitly specify sampling vs deterministic mode). Report specialist performance separately. Use common observation/action/reward definitions, matched environment interactions and separately measured optimizer updates, wall time, memory and inference latency. Report reward, completion, distance, coins, deaths, sample efficiency, forgetting and robustness. Start with 3–5 independent training seeds; increase to 10+ for stronger claims, use IQM and bootstrap confidence intervals where appropriate. Repeated deterministic rollouts are not independent training seeds. Keep negative results and exact checkpoint lineage. No guarantee of monotonic learning; champion selection only protects measured performance on its selection suite.
+
+## Compute strategy
+Start with small MLPs (32–128 units), vector observations and tiny reference environments. Run smoke tests and short pilots locally before larger training; use successive halving and one-factor ablations rather than exhaustive grids. Reuse shared modules and cached checkpoints. Browser workers and bounded batches should keep UI responsive. CNNs, recurrent agents and world models are opt-in research workloads. Do not rely on GitHub Actions as the only validation mechanism.
+
+## Repository strategy
+For now this gym/ directory is the canonical implementation. Noetarium is an educational consumer, not a second independent training engine. Separate snakeproject and fps-game repositories are candidates for adapters, not automatic migrations. A future dedicated deep-reinforcement-learning-lab repository may be justified by independent releases, Python interoperability and growing experiment assets; obtain owner approval before moving code, preserve history, maintain existing public URLs and use versioned integrations. Avoid duplicating checkpoints and implementations across sites.
+
+## Delivery gates
+For each algorithm: reference equations and paper; deterministic unit tests (including target/advantage/loss math); tiny environment learning smoke test; independent seed results with controls; frozen evaluation and serialization round trip; browser/CLI parity; UI and documentation. Record commit, config, seeds, environment version, hardware, budget, results and limitations in experiment logs. Mark done only after gates pass.
+
+## Primary references
+- DQN: https://doi.org/10.1038/nature14236
+- Double DQN: https://arxiv.org/abs/1509.06461
+- Dueling: https://arxiv.org/abs/1511.06581
+- A3C: https://arxiv.org/abs/1602.01783
+- GAE: https://arxiv.org/abs/1506.02438
+- PPO: https://arxiv.org/abs/1707.06347
+- Rainbow: https://arxiv.org/abs/1710.02298
+- SAC: https://arxiv.org/abs/1801.01290
+- TD3: https://arxiv.org/abs/1802.09477
+- MuZero: https://arxiv.org/abs/1911.08265
+- Decision Transformer: https://arxiv.org/abs/2106.01345
+- DreamerV3: https://arxiv.org/abs/2301.04104
+- Reliable evaluation: https://arxiv.org/abs/2108.13264
+- Reference implementations: https://github.com/vwxyzjn/cleanrl ; https://github.com/DLR-RM/stable-baselines3 ; https://github.com/Farama-Foundation/Gymnasium
+
+## Maintenance
+Update this roadmap as implementation progresses; record empirical outcomes in RESEARCH.md or linked experiment logs. First milestone: audit existing learners and establish shared contracts, then implement REINFORCE, A2C and PPO alongside faithful DQN controls.
