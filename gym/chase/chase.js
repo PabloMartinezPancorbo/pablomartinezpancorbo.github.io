@@ -89,6 +89,8 @@
       this.sense = options.sense || 'routes';         // what the network sees: 'routes', 'window' or 'both'
       this.F = {window: WINDOW_FEATURES, both: WINDOW_FEATURES + FEATURES, routes2: ROUTES2_FEATURES, routesMove: FEATURES + 4}[this.sense] || FEATURES;
       // shaping: false, true (the default weights) or {seed, wisp} to set the weights
+      // escalate: pale wisps eaten during one lantern are worth 1×, 2×, 4×, 8× (as in the arcade original)
+      this.escalate = !!options.escalate;
       this.shaping = options.shaping ? {...SHAPING, ...(options.shaping === true ? {} : options.shaping)} : null;
       this.random = options.random || Math.random;
       this.lives = options.lives ?? 1;
@@ -107,7 +109,7 @@
       this.left = this.total;
       this.livesLeft = this.lives;
       this.steps = 0; this.eaten = 0; this.wispsEaten = 0; this.score = 0;
-      this.pale = 0; this.result = null;
+      this.pale = 0; this.result = null; this.streak = 0;
       this.lastMove = -1; this.lastDanger = null;
       this.place();
       this.mapsDirty = true;
@@ -291,7 +293,9 @@
       for (const g of this.wisps) {
         if (g.home || g.x !== this.hero.x || g.y !== this.hero.y) continue;
         if (g.pale) {
-          reward.value += REWARD.wisp; this.wispsEaten++; this.score += 200;
+          const times = this.escalate ? 2 ** Math.min(this.streak, 3) : 1;
+          this.streak++;
+          reward.value += REWARD.wisp * times; this.wispsEaten++; this.score += 200 * times;
           Object.assign(g, START.wisps[this.wisps.indexOf(g)], {home: true, wait: 10, pale: false, dir: 0});
           this.mapsDirty = true; reward.event = 'ate a wisp';
         } else return true;
@@ -321,7 +325,7 @@
         if (food === 1) { reward.value += REWARD.seed; this.score += 10; reward.event = 'ate a seed'; }
         else {
           reward.value += REWARD.lantern; this.score += 50; reward.event = 'lit a lantern';
-          this.pale = PALE;
+          this.pale = PALE; this.streak = 0;
           for (const g of this.wisps) if (!g.home) { g.pale = true; g.dir = OPPOSITE[g.dir]; }
         }
       }
