@@ -40,6 +40,7 @@
   // brain: 'table' (lookup table, learns this maze) or 'net' (network trained offline on thousands of mazes)
   let brain = 'table', network = null;
   const policyMode = () => brain === 'reinforce' || brain === 'ppo';
+  let trainingStrategy = 'direct';
   let curriculumSize = 3, stageAttempts = 0, stageWins = 0;
   const argmax = q => { let b = 0; for (let i = 1; i < q.length; i++) if (q[i] > q[b]) b = i; return b; };
 
@@ -57,7 +58,7 @@
   }
   function newAgent() {
     if (brain === 'net') { env = new Maze.NetMazeEnv(maze, walls); agent = {episodes: 0, q: new Map()}; }
-    else if (policyMode()) { curriculumSize=3; stageAttempts=stageWins=0; maze=checkedMaze(curriculumSize); best=Maze.shortest(maze); $('p-short').textContent=$('a-short').textContent=best; env = new Maze.NetMazeEnv(maze, walls); agent = GymLearners.create(brain, Maze.FEATURES, Maze.ACTIONS, {baseline:true, entropy:0.03, gamma:0.995, lr:0.001}); }
+    else if (policyMode()) { curriculumSize=trainingStrategy==='direct'?size:3; stageAttempts=stageWins=0; maze=checkedMaze(curriculumSize); best=Maze.shortest(maze); $('p-short').textContent=$('a-short').textContent=best; env = new Maze.NetMazeEnv(maze, walls); agent = GymLearners.create(brain, Maze.FEATURES, Maze.ACTIONS, {baseline:true, entropy:0.03, gamma:0.995, lr:0.001}); }
     else { env = new Maze.MazeEnv(maze, walls); agent = new Gym.QAgent(Maze.ACTIONS); }
     attempts = [];
     updateAgentStats(); drawChart(); refreshPanel(); draw();
@@ -238,7 +239,7 @@
     if (policyMode()) {
       stageAttempts++; stageWins += +(result === 'escaped');
       if(stageAttempts>=20){
-        if(stageWins>=18 && curriculumSize<size){
+        if(trainingStrategy==='curriculum' && stageWins>=18 && curriculumSize<size){
           let wins=0;
           for(let i=0;i<20;i++){
             const e=new Maze.NetMazeEnv(checkedMaze(curriculumSize),walls);
@@ -270,6 +271,7 @@
     $('inside-policy').hidden = !policyMode();
     $('policy-title').textContent = brain === 'ppo' ? 'PPO · action probabilities' : 'REINFORCE · action probabilities';
     $('neural-algorithm').hidden = brain === 'table';
+    $('training-strategy').hidden = !policyMode();
     $('architecture-neural').setAttribute('aria-pressed', brain !== 'table');
     $('train').hidden = brain !== 'table'; $('reset').hidden = brain === 'net';
     $('show-brain-row').hidden = brain !== 'table';
@@ -322,7 +324,7 @@
     const p = agent.probabilities(s);
     Maze.ACTIONS.forEach((a,i) => { const cell = $('policy-' + a.toLowerCase()); const value = `${(100*p[i]).toFixed($('policy-decimals')?.checked ? 1 : 0)}%`; if (cell.textContent !== value) cell.textContent = value; });
     $('policy-status').textContent = `${agent.episodes} episodes · ${agent.steps} decisions`;
-    $('policy-curriculum').textContent = `Curriculum: ${curriculumSize} × ${curriculumSize} rooms · ${stageWins}/${stageAttempts} escapes`;
+    $('policy-curriculum').textContent = `${trainingStrategy==='direct'?'Direct':'Curriculum'}: ${curriculumSize} × ${curriculumSize} rooms · ${stageWins}/${stageAttempts} escapes`;
   }
   function agentStep(render) {
     if (policyMode()) {
@@ -443,6 +445,12 @@
     newMaze();
   }));
 
+  document.querySelectorAll('[data-strategy]').forEach(b => b.addEventListener('click', () => {
+    if(!policyMode() || trainingStrategy===b.dataset.strategy)return;
+    trainingStrategy=b.dataset.strategy;
+    document.querySelectorAll('[data-strategy]').forEach(o=>o.setAttribute('aria-pressed',o===b));
+    newMaze();
+  }));
   function setMode(next) {
     mode = next; stage.dataset.mode = next;
     $('tab-play').setAttribute('aria-selected', next === 'play');
