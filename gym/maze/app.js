@@ -237,7 +237,7 @@
   const netPanel = new Viz.Panel($('inside-net'), {brain: 'net'});
   const notes = {
     table: 'Lookup table. Rewards: −1 per step, −5 for hitting a wall (or the end of the attempt when walls are deadly), +100 for the exit. On the maze, shading shows how close to the exit it thinks each tile is and arrows show its preferred move.',
-    reinforce: 'Experimental REINFORCE policy gradient. Learns from scratch on this maze using discounted episode rewards. The bars show actual action probabilities, not Q-values. Learning is not guaranteed to improve every attempt.',
+    reinforce: 'Experimental REINFORCE policy gradient. Learns from scratch on this maze using discounted episode rewards. The displayed percentages show actual action probabilities, not Q-values. Learning is not guaranteed to improve every attempt.',
     net: 'Neural network trained offline on thousands of random small and medium mazes. It sees the walls in a 7 × 7 window around it, breadcrumbs (how often it has stood on the tiles next to it), its last move and the direction of the exit. It does not learn here: every new maze is new to it.',
   };
   const fmt = n => Math.round(n).toLocaleString('en-GB');
