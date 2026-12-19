@@ -12,16 +12,16 @@
 //                  in when it can eat and keeps away when it cannot: two distinct modes)
 //   seeds behind   seeds left within 2 steps of where the hero has walked, per 100 moves
 const fs = require('fs');
-const G = require('../core.js'), N = require('../nn.js'), C = require('../chase/chase.js'), Motion = require('../rl/motion.js');
+const G = require('../core.js'), N = require('../nn.js'), C = require('../chase/chase.js'), Motion = require('../rl/motion.js'), Modes = require('../rl/modes.js');
 const SEEDS = Array.from({length: 200}, (_, i) => 20000 + i);
 const OPP = [1, 0, 3, 2];
 
 function measure(file, sense) {
-  const net = N.MLP.fromJSON(JSON.parse(fs.readFileSync(file, 'utf8')).net);
+  const net = Modes.load(JSON.parse(fs.readFileSync(file, 'utf8')).net);
   let moves = 0, reversals = 0, near = 0, paleSum = 0, paleN = 0, dangerSum = 0, dangerN = 0, behind = 0, eaten = 0, cleared = 0;
   for (const seed of SEEDS) {
     const base = new C.ChaseEnv({random: G.seeded(seed), sense});
-    const env = sense === 'routes' || sense === 'routes2' ? base : Motion.wrap(base, C.WISP_LAYER);
+    const env = sense.startsWith('routes') ? base : Motion.wrap(base, C.WISP_LAYER);
     let last = -1, o;
     const walked = new Set();
     do {

@@ -24,7 +24,7 @@
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem('portfolio-theme', next); } catch {}
-    readColors(); draw(1); drawChart(); drawExperiment(); drawExperiment2();
+    readColors(); draw(1); drawChart(); drawExperiment(); drawExperiment2(); drawExperiment3();
   });
   function fit(c) {
     const dpr = Math.min(devicePixelRatio || 1, 2), box = c.getBoundingClientRect();
@@ -36,12 +36,12 @@
   // ---- State ---------------------------------------------------------------------------------
   // kind: 'trained' or 'net' (neural networks), 'near' or 'simple' (lookup tables)
   let mode = 'agent', kind = 'trained', speed = 30;
-  let network = null, windowNet = null, bothNet = null, experiment2 = null;   // pre-trained route and window networks, routes-vs-window results
-  const isNet = () => kind === 'trained' || kind === 'net' || kind === 'window' || kind === 'both';
-  const preTrained = () => kind === 'trained' || kind === 'window' || kind === 'both';
+  let network = null, windowNet = null, bothNet = null, modesNet = null, experiment2 = null, experiment3 = null;   // pre-trained route and window networks, routes-vs-window results
+  const isNet = () => ['trained', 'net', 'window', 'both', 'modes'].includes(kind);
+  const preTrained = () => ['trained', 'window', 'both', 'modes'].includes(kind);
   const seesWindow = () => kind === 'window' || kind === 'both';
   // the network to play with, or null while a pre-trained one is still loading
-  const loadedNet = () => (preTrained() ? {window: windowNet, both: bothNet, trained: network}[kind] : agent);
+  const loadedNet = () => (preTrained() ? {window: windowNet, both: bothNet, trained: network, modes: modesNet}[kind] : agent);
   const WIN = Chase.WIN, HALF = (WIN - 1) / 2, CELLS = WIN * WIN;
   let env = new Chase.ChaseEnv({view: 'near'});
   let agent = {episodes: 0};
@@ -223,9 +223,10 @@
   const panel = new Viz.Panel($('inside'), {brain: 'table'});
   const netPanel = new Viz.Panel($('inside-net'), {brain: 'net', memory: true});
   const notes = {
+    modes: 'A neural network with one behaviour for each mood, switched by the pale timer: one for while the wisps are pale and can be eaten (hunter), one for the rest of the time (prey). It sees the 22 route numbers plus its last move. The panel shows which mode is choosing. On the maze, solid teal lines are its routes to the nearest seed in each direction and dashed lines its routes to the nearest wisp.',
     both: 'A neural network trained offline that sees both: the 9 × 9 window with where the wisps were a move ago, and the 22 route numbers that say how far the nearest seed, lantern, wisp and pale wisp are along the corridors in each direction: 514 numbers. Its saved version was picked on mazes cleared as well as share eaten. On the maze you see both: its window, the dashed rings, and the routes it measures.',
     window: 'A neural network trained offline that sees a 9 × 9 window of the maze around the hero, like Snake and Maze runner: walls, seeds, lanterns, wisps and pale wisps, plus where each wisp was a move ago so it can tell which way they are heading, and which way the nearest seed is: 492 numbers. On the maze, the shaded square is its window, the dashed rings mark where the wisps were a move ago, and the arrow points to the nearest seed.',
-    trained: 'A neural network trained offline with the code on this page, then loaded here. For each direction it sees how close the nearest seed, lantern, wisp and pale wisp are: 22 numbers. On the maze, solid teal lines are the routes it measures to the nearest seed in each direction, and dashed orange lines the routes to the nearest wisp.',
+    trained: 'A neural network trained offline with the code on this page, then loaded here. For each direction it sees how close the nearest seed, lantern, wisp and pale wisp are, plus the move it just made, which roughly halves how often it dithers back and forth: 26 numbers. On the maze, solid teal lines are the routes it measures to the nearest seed in each direction, and dashed orange lines the routes to the nearest wisp.',
     net: 'A fresh neural network learning in your browser. It usually needs around a thousand attempts before it eats most of the maze: a few minutes on Very fast. On the maze, solid teal lines are the routes it measures to the nearest seed in each direction, and dashed orange lines the routes to the nearest wisp.',
     near: 'A lookup table that sees, for each direction, a wall, a wisp within 5 steps, a pale wisp within 5 steps or nothing, plus which way the nearest seed is. On the maze, the shaded area is how far it can notice a wisp, the boxes are the four cells it sees (orange: a wisp is near that way), and the arrow points to the nearest seed.',
     simple: 'A lookup table that sees only the walls around it and which way the nearest seed is. It cannot see the wisps at all. On the maze, the boxes are the four cells it sees and the arrow points to the nearest seed.',
@@ -249,6 +250,10 @@
       {label: 'Pale wisps', value: pale}, {label: 'Wisps that moved', value: moved}, {label: 'Nearest seed', value: '↑↓←→'[e.seedDirection()] || '–'}]
       .concat(kind === 'both' ? ['↑', '↓', '←', '→'].map((n, d) => ({label: n, value: a[d] ? `seed ${a[d].seed < 0 ? '–' : a[d].seed} · wisp ${a[d].danger < 0 ? '–' : a[d].danger}` : 'wall'})) : []);
   }
+  function modeSees(e) {
+    const hunter = e.pale > 0;
+    return [{label: 'Mode', value: hunter ? 'hunter (wisps pale)' : 'prey', on: hunter}].concat(netSees(e));
+  }
   function netSees(e) {
     const a = e.around(), say = v => (v < 0 ? '–' : v);
     return [compass()].concat(['↑', '↓', '←', '→'].map((n, d) => ({label: n, value: a[d] ? `seed ${say(a[d].seed)} · wisp ${say(a[d].danger)}` : 'wall'})))
@@ -263,7 +268,13 @@
     $('inside').hidden = isNet(); $('inside-net').hidden = !isNet();
     const curve = curveOf(attempts);
     const eating = curve.length ? ` · eating ${pct(curve[curve.length - 1])}` : '';
-    if (seesWindow()) {
+    if (kind === 'modes') {
+      const n = modesNet;
+      netPanel.setStatus({live: false, text: 'Pre-trained offline',
+        train: n ? `${fmt(n.moves)} moves · ${fmt(n.episodes)} attempts · test: ${pct(n.evaluation.eaten)} eaten, ${pct(n.evaluation.cleared)} cleared` : 'loading…',
+        curve: n ? n.curve.map(p => p.avg) : []});
+      netPanel.setBrainLabel(n ? (n.net.experts ? 'two experts, 26 → 64 → 64 → 4 each' : '26 → 64 → 64 → 4 prey + 4 hunter') : '');
+    } else if (seesWindow()) {
       const n = loadedNet();
       netPanel.setStatus({live: false, text: 'Pre-trained offline',
         train: n ? `${fmt(n.moves)} moves · ${fmt(n.episodes)} attempts · test: ${pct(n.evaluation.eaten)} eaten, ${pct(n.evaluation.cleared)} cleared` : 'loading…',
@@ -273,7 +284,7 @@
       netPanel.setStatus({live: false, text: 'Pre-trained offline',
         train: network ? `${fmt(network.moves)} moves · ${fmt(network.episodes)} attempts · test: ${pct(network.evaluation.eaten)} eaten, ${pct(network.evaluation.cleared)} cleared` : 'loading…',
         curve: network ? network.curve.map(p => p.avg) : []});
-      netPanel.setBrainLabel('22 → 64 → 64 → 4');
+      netPanel.setBrainLabel('26 → 64 → 64 → 4');
     } else if (kind === 'net') {
       netPanel.setStatus({live: true, text: 'Learning live', train: `${fmt(agent.steps)} moves · ${fmt(attempts.length)} attempts${eating}`, curve});
       netPanel.setBrainLabel('22 → 64 → 64 → 4 · fresh weights');
@@ -299,8 +310,12 @@
     const greedy = argmax(net.forward(s));
     const a = preTrained() ? greedy : agent.choose(s);
     if (render) {
-      captureSees(); netPanel.setSees(seesWindow() ? windowSees(env) : netSees(env)); netPanel.setNet(net, s, a, ACTIONS);
-      netPanel.seesText = kind === 'both' ? 'window + routes' : kind === 'window' ? '9 × 9 window' : '22 numbers'; netPanel.brainText = 'neural network';
+      captureSees(); netPanel.setSees(seesWindow() ? windowSees(env) : kind === 'modes' ? modeSees(env) : netSees(env));
+      if (net.moves && net.gate && !net.experts) {   // two heads: show both heads' outputs, the chosen one in its mode's half
+        const m = GymModes.modeOf(net.gate, s);
+        netPanel.setNet(net, s, m * 4 + a, ACTIONS.map(x => x + ' · prey').concat(ACTIONS.map(x => x + ' · hunter')));
+      } else netPanel.setNet(net, s, a, ACTIONS);
+      netPanel.seesText = kind === 'both' ? 'window + routes' : kind === 'window' ? '9 × 9 window' : kind === 'modes' ? (env.pale > 0 ? 'hunter mode' : 'prey mode') : kind === 'trained' ? '26 numbers' : '22 numbers'; netPanel.brainText = 'neural network';
     }
     const out = env.step(a);
     if (kind === 'net') {
@@ -341,6 +356,7 @@
   }
   function newAgent() {
     env = seesWindow() ? GymMotion.wrap(new Chase.ChaseEnv({sense: kind}), Chase.WISP_LAYER)
+      : kind === 'modes' || kind === 'trained' ? new Chase.ChaseEnv({sense: 'routesMove'})
       : new Chase.ChaseEnv({view: kind === 'simple' ? 'simple' : 'near'});
     agent = kind === 'net' ? new NN.DQNAgent(Chase.FEATURES, ACTIONS, NET_OPTIONS)
       : preTrained() ? {episodes: 0} : new Gym.QAgent(ACTIONS, TABLE_OPTIONS);
@@ -365,7 +381,7 @@
     speed = Number(b.dataset.speed);
     document.querySelectorAll('[data-speed]').forEach(o => o.setAttribute('aria-pressed', o === b));
   }));
-  fetch('network.json?v=1').then(r => r.json()).then(data => {
+  fetch('network.json?v=2').then(r => r.json()).then(data => {
     network = {...data, net: NN.MLP.fromJSON(data.net)};
     netPanel.netChanged(); refreshPanel(); showNetworkResults();
   }).catch(error => console.warn('Could not load the trained network', error));
@@ -377,6 +393,12 @@
     bothNet = {...data, net: NN.MLP.fromJSON(data.net)};
     netPanel.netChanged(); refreshPanel();
   }).catch(error => console.warn('Could not load the routes + window network', error));
+  fetch('network-modes.json?v=1').then(r => r.json()).then(data => {
+    modesNet = {...data, net: GymModes.load(data.net)};
+    netPanel.netChanged(); refreshPanel();
+  }).catch(error => console.warn('Could not load the two-mode network', error));
+  fetch('experiment-modes.json?v=1').then(r => r.json()).then(data => { experiment3 = data; showExperiment3(); })
+    .catch(error => console.warn('Could not load the one-brain-or-two results', error));
   fetch('experiment.json?v=3').then(r => r.json()).then(data => { experiment2 = data; showExperiment2(); })
     .catch(error => console.warn('Could not load the routes-vs-window results', error));
 
@@ -485,7 +507,7 @@
       game.running = false; overlay.hidden = true;
       if (watchState) ({env, agent, attempts} = watchState);
       prev = snapshot(env); seen = null;
-      updateAgentStats(); drawChart(); drawExperiment(); drawExperiment2(); refreshPanel();
+      updateAgentStats(); drawChart(); drawExperiment(); drawExperiment2(); drawExperiment3(); refreshPanel();
     }
     loop();
   }
@@ -551,6 +573,33 @@
     $('exp2-note').textContent = experiment2.conclusion;
     drawExperiment2();
   }
+  // ---- Experiment: one brain or two? ---------------------------------------------------------------------
+  const ex3 = $('exp3-chart'), ec3 = ex3.getContext('2d');
+  const ARMS3 = [['lastmove', () => colors.ink], ['modes-heads', () => colors.teal], ['modes-experts', () => colors.accent]];
+  function drawExperiment3() {
+    if (mode !== 'agent' || !ex3) return;
+    if (!experiment3) { lineChart(ex3, ec3, [], 'LOADING', ''); return; }
+    const arms = ARMS3.filter(([arm]) => experiment3[arm]);
+    const curves = Object.fromEntries(arms.map(([arm]) => [arm, averageCurve(experiment3[arm])]));
+    const maxX = Math.max(...Object.values(curves).map(c => c[c.length - 1][0]));
+    lineChart(ex3, ec3, arms.map(([arm, color]) => ({color: color(), points: curves[arm].map(([x, v]) => [x / maxX, v])})), 'LOADING', 'TOP SCORE');
+  }
+  function showExperiment3() {
+    if (!experiment3) return;
+    for (const [arm] of ARMS3) {
+      const runs = experiment3[arm];
+      if (!runs) continue;
+      const b = key => mean(runs.map(r => r.behaviour[key]));
+      const both = key => pct(mean(runs.map(r => r.evaluation[key]))) + ` (${runs.map(r => pct(r.evaluation[key])).join(', ')})`;
+      $('e3-eaten-' + arm).textContent = both('eaten');
+      $('e3-cleared-' + arm).textContent = both('cleared');
+      $('e3-rev-' + arm).textContent = pct(b('reversals'));
+      $('e3-near-' + arm).textContent = pct(b('nearDanger'));
+      $('e3-modes-' + arm).textContent = `${b('paleDistance').toFixed(1)} / ${b('dangerDistance').toFixed(1)}`;
+    }
+    $('exp3-note').textContent = experiment3.conclusion;
+    drawExperiment3();
+  }
   function runExperiment() {
     const button = $('run-exp'); button.disabled = true;
     const bins = ATTEMPTS / BIN, result = {};
@@ -613,7 +662,7 @@
     }
     if (!document.hidden) loop();
   });
-  new ResizeObserver(() => { mazeCache = null; draw(1); drawChart(); drawExperiment(); drawExperiment2(); }).observe(canvas);
+  new ResizeObserver(() => { mazeCache = null; draw(1); drawChart(); drawExperiment(); drawExperiment2(); drawExperiment3(); }).observe(canvas);
 
   readColors();
   setMode('agent');

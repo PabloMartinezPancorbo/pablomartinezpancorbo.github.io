@@ -2,19 +2,19 @@
 
 // Held-out evaluation for Lantern Maze (Node.js).
 //
-//   node gym/train/chase-eval.js <network.json> [routes|window|both] [output.json]
+//   node gym/train/chase-eval.js <network.json> [routes|routesMove|window|both] [output.json]
 //   node gym/train/chase-eval.js baselines
 //
 // Plays 200 attempts greedily (no exploring) with wisp seeds 20000–20199, which are never
 // used for training or for choosing checkpoints (validation uses seed 999). With an output
 // file, writes the network file back with an `evaluation` field added, for the page.
 const fs = require('fs');
-const G = require('../core.js'), N = require('../nn.js'), C = require('../chase/chase.js'), Motion = require('../rl/motion.js');
+const G = require('../core.js'), N = require('../nn.js'), C = require('../chase/chase.js'), Motion = require('../rl/motion.js'), Modes = require('../rl/modes.js');
 const SEEDS = Array.from({length: 200}, (_, i) => 20000 + i);
 
 function makeEnv(seed, sense) {
   const env = new C.ChaseEnv({random: G.seeded(seed), sense});
-  return sense === 'routes' ? env : Motion.wrap(env, C.WISP_LAYER);
+  return sense.startsWith('routes') ? env : Motion.wrap(env, C.WISP_LAYER);
 }
 function evaluate(policy, sense = 'routes') {
   let eaten = 0, cleared = 0;
@@ -51,7 +51,7 @@ if (file === 'baselines') {
   }));
 } else {
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const evaluation = {...evaluate(greedy(N.MLP.fromJSON(data.net)), sense), sense,
+  const evaluation = {...evaluate(greedy(Modes.load(data.net)), sense), sense,
     note: 'greedy, wisp seeds 20000-20199, never used for training or checkpoint selection'};
   console.log(file, sense, 'validation', data.test, evaluation);
   if (out) fs.writeFileSync(out, JSON.stringify({...data, evaluation}));
