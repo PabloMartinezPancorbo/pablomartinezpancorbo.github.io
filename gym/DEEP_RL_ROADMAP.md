@@ -103,5 +103,9 @@ For each algorithm: reference equations and paper; deterministic unit tests (inc
 - References: https://proceedings.neurips.cc/paper/2017/file/3a20f62a0af1aa152670bab3c602feed-Paper.pdf ; https://arxiv.org/abs/2101.08152 ; https://arxiv.org/abs/1911.01417 ; https://arxiv.org/abs/2012.08621
 - UI: architecture/algorithm/training mode separate; fixed layout for all live metrics, optional decimal precision.
 
+## PPO implementation pilot
+- Commit 17dd013: experimental PPO with separate actor/critic, clipped surrogate, normalized GAE, shuffled minibatches, entropy and termination-aware bootstrapping. GAE arithmetic test passed; three bandit seeds after 512 decisions reached optimal-action probabilities .988805, .994113, .996794.
+- Maze pilot: [{"seed":42,"train":33,"test":14,"steps":2049},{"seed":43,"train":28,"test":13,"steps":2168},{"seed":44,"train":22,"test":15,"steps":2535}]. 40 training mazes (seeds 1–40), 20 frozen stochastic evaluation mazes (1001–1020), 3x3 rooms, hidden [16], lr .001, gamma .99, default PPO settings. Evaluation sampling uses agent RNG after training. No claim of superiority or large-maze readiness. Curriculum, persistent tests, gradient clipping, KL diagnostics and UI remain pending.
+
 ## Maintenance
 Update this roadmap as implementation progresses; record empirical outcomes in RESEARCH.md or linked experiment logs. First milestone: audit existing learners and establish shared contracts, then implement REINFORCE, A2C and PPO alongside faithful DQN controls.
