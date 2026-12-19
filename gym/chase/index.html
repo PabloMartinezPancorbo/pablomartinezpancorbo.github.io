@@ -19,6 +19,9 @@
     .legend .netl i { background:var(--ink) }
     .legend .winl i { background:var(--accent) }
     .legend .bothl i { background:var(--teal) }
+    .legend .onel i { background:var(--ink) }
+    .legend .headsl i { background:var(--teal) }
+    .legend .expl i { background:var(--accent) }
     .compare .chip.primary { margin-top:1em }
     .compare .status { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-top:.8em; min-height:1.3em }
   </style>
@@ -79,6 +82,7 @@
             <button class="chip" data-kind="trained" type="button" aria-pressed="true">Network, measures routes</button>
             <button class="chip" data-kind="window" type="button" aria-pressed="false">Network, sees a 9 × 9 window</button>
             <button class="chip" data-kind="both" type="button" aria-pressed="false">Network, sees both</button>
+            <button class="chip" data-kind="modes" type="button" aria-pressed="false">Network, two modes</button>
             <button class="chip" data-kind="net" type="button" aria-pressed="false">Network, learning live</button>
             <button class="chip" data-kind="near" type="button" aria-pressed="false">Table, sees the wisps</button>
             <button class="chip" data-kind="simple" type="button" aria-pressed="false">Table, blind to the wisps</button>
@@ -116,12 +120,12 @@
           <table>
             <thead><tr><th></th><th>Table, sees wisps</th><th>Table, blind</th><th>Network</th></tr></thead>
             <tbody>
-              <tr><td>What it sees</td><td><b id="e-states-near">–</b></td><td><b id="e-states-simple">–</b></td><td><b>22 numbers</b></td></tr>
+              <tr><td>What it sees</td><td><b id="e-states-near">–</b></td><td><b id="e-states-simple">–</b></td><td><b>26 numbers</b></td></tr>
               <tr><td>Maze eaten at the end</td><td><b id="e-final-near">–</b></td><td><b id="e-final-simple">–</b></td><td><b id="e-final-net">–</b></td></tr>
               <tr><td>Mazes cleared at the end</td><td><b id="e-clear-near">–</b></td><td><b id="e-clear-simple">–</b></td><td><b id="e-clear-net">–</b></td></tr>
             </tbody>
           </table>
-          <p class="note" id="exp-note">The blind table learns to chase seeds and nothing else, so a wisp soon ends each attempt. Seeing which directions are dangerous lets the other table dodge. The network sees how far away everything is in each direction rather than a yes or no, and in a test of 200 attempts without exploring it ate <span id="e-test-net">–</span> of the maze on average. That is still short of a hand-written rule (head for the nearest seed, back away from any wisp within 4 steps), which eats 84% and clears half the mazes on the same test: the network has more to learn.</p>
+          <p class="note" id="exp-note">The blind table learns to chase seeds and nothing else, so a wisp soon ends each attempt. Seeing which directions are dangerous lets the other table dodge. The network sees how far away everything is in each direction rather than a yes or no, plus its last move, and in a test of 200 attempts without exploring it ate <span id="e-test-net">–</span> of the maze on average. That is close to a hand-written rule (head for the nearest seed, back away from any wisp within 4 steps), which eats 84%, but the rule still clears half the mazes on the same test: the network has more to learn.</p>
         </div>
 
         <div class="compare agent-only">
@@ -146,6 +150,26 @@
           <p class="note" id="exp2-note">Loading results…</p>
           <p class="note">The last three rows measure how each network plays. A human would rarely undo a move, would keep away from wisps that can eat them, and would close in on pale ones: a smaller first number than second in the last row. None of these networks does that yet.</p>
         </div>
+
+        <div class="compare agent-only">
+          <p class="eyebrow">Experiment</p>
+          <h2>One brain or two?</h2>
+          <p class="note">A person plays this game in two moods: while the wisps are pale you hunt them, otherwise you keep away. One network has to learn both from the same inputs, with only the pale timer to tell them apart. Here the network gets one behaviour per mood, switched by the pale timer. <b>Two heads</b>: one shared body that learns about the maze from every move, with a separate final layer for hunting and for escaping. <b>Two experts</b>: two whole networks, one per mood. All three see the 22 route numbers plus their last move, train for 600,000 moves, twice each, and are tested on the same 200 attempts.</p>
+          <canvas class="chart" id="exp3-chart" aria-label="Training score for one network, two heads and two experts"></canvas>
+          <div class="legend"><span class="onel"><i></i>One network</span><span class="headsl"><i></i>Two heads</span><span class="expl"><i></i>Two experts</span></div>
+          <p class="note">Training score: half the share of the maze eaten, half whether it was cleared.</p>
+          <table>
+            <thead><tr><th></th><th>One network</th><th>Two heads</th><th>Two experts</th></tr></thead>
+            <tbody>
+              <tr><td>Maze eaten (test)</td><td><b id="e3-eaten-lastmove">–</b></td><td><b id="e3-eaten-modes-heads">–</b></td><td><b id="e3-eaten-modes-experts">–</b></td></tr>
+              <tr><td>Mazes cleared (test)</td><td><b id="e3-cleared-lastmove">–</b></td><td><b id="e3-cleared-modes-heads">–</b></td><td><b id="e3-cleared-modes-experts">–</b></td></tr>
+              <tr><td>Moves that undo the last one</td><td><b id="e3-rev-lastmove">–</b></td><td><b id="e3-rev-modes-heads">–</b></td><td><b id="e3-rev-modes-experts">–</b></td></tr>
+              <tr><td>Moves within 3 steps of a dangerous wisp</td><td><b id="e3-near-lastmove">–</b></td><td><b id="e3-near-modes-heads">–</b></td><td><b id="e3-near-modes-experts">–</b></td></tr>
+              <tr><td>Steps to nearest wisp: pale (hunter) / dangerous (prey)</td><td><b id="e3-modes-lastmove">–</b></td><td><b id="e3-modes-modes-heads">–</b></td><td><b id="e3-modes-modes-experts">–</b></td></tr>
+            </tbody>
+          </table>
+          <p class="note" id="exp3-note">Loading results…</p>
+        </div>
       </div>
     </main>
   </div>
@@ -153,8 +177,9 @@
   <script src="../viz.js?v=4"></script>
   <script src="../nn.js?v=3"></script>
   <script src="../rl/motion.js?v=1"></script>
-  <script src="chase.js?v=4"></script>
+  <script src="../rl/modes.js?v=1"></script>
+  <script src="chase.js?v=5"></script>
   <script src="../display.js?v=3"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

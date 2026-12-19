@@ -87,7 +87,7 @@
     constructor(options = {}) {
       this.view = options.view || 'near';
       this.sense = options.sense || 'routes';         // what the network sees: 'routes', 'window' or 'both'
-      this.F = {window: WINDOW_FEATURES, both: WINDOW_FEATURES + FEATURES, routes2: ROUTES2_FEATURES}[this.sense] || FEATURES;
+      this.F = {window: WINDOW_FEATURES, both: WINDOW_FEATURES + FEATURES, routes2: ROUTES2_FEATURES, routesMove: FEATURES + 4}[this.sense] || FEATURES;
       // shaping: false, true (the default weights) or {seed, wisp} to set the weights
       this.shaping = options.shaping ? {...SHAPING, ...(options.shaping === true ? {} : options.shaping)} : null;
       this.random = options.random || Math.random;
@@ -180,6 +180,11 @@
     features(out = new Float32Array(this.F)) {
       if (this.sense === 'routes') return this.routeFeatures(out);
       if (this.sense === 'routes2') return this.routes2Features(out);
+      if (this.sense === 'routesMove') {           // the 22 route numbers plus the last move
+        this.routeFeatures(out.subarray(0, FEATURES));
+        for (let d = 0; d < 4; d++) out[FEATURES + d] = d === this.lastMove ? 1 : 0;
+        return out;
+      }
       this.windowFeatures(out.subarray(0, WINDOW_FEATURES));
       if (this.sense === 'both') this.routeFeatures(out.subarray(WINDOW_FEATURES));   // window first, then the 22 route numbers
       return out;
