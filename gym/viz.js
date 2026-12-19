@@ -219,7 +219,7 @@
     drawSees() {
       this.seesBox.innerHTML = '<span class="in-k">What it sees</span><div class="chips">' + this.state.sees.map(it => it.grid
         // a small window of cells: 0 empty, 1 blocked, 2 the agent itself, 3 a target or enemy, 4 a coin
-        ? `<span class="sgrid" style="grid-template-columns:repeat(${it.size},1fr);width:${it.size * 12}px" title="${it.label}">${it.grid.map(v => `<i class="c${v}"></i>`).join('')}</span>`
+        ? `<span class="sgrid" style="grid-template-columns:repeat(${it.size},1fr);width:${it.size * (it.cell || 12)}px" title="${it.label}">${it.grid.map(v => `<i class="c${v}"></i>`).join('')}</span>`
         : `<span class="sig${it.on ? ' on' : ''}${it.value != null ? ' val' : ''}">${it.label}${it.value != null ? `<b>${it.value}</b>` : ''}</span>`).join('') + '</div>';
     }
     drawMeters() {

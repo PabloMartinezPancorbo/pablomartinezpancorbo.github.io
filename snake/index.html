@@ -47,6 +47,7 @@
     .legend span { white-space:nowrap }
     .legend i { display:inline-block; width:14px; height:3px; vertical-align:middle; margin-right:.4em; background:var(--line) }
     .legend .dash i { background:none; border-top:2px dashed var(--ink); height:0 }
+    .legend .dot i { background:none; border-top:3px dotted var(--ink); height:0 }
     .legend .avg i { background:var(--accent) }
     .note { font-size:.95rem; margin-top:1.2em }
     .note ul { margin:.5em 0 0; padding-left:1.1em }
@@ -133,6 +134,7 @@
             <span>Brain</span>
             <button class="chip" data-brain="table" type="button" aria-pressed="true">Lookup table</button>
             <button class="chip" data-brain="net" type="button" aria-pressed="false">Neural network</button>
+            <button class="chip" data-brain="wide" type="button" aria-pressed="false">Wide-view network</button>
           </div>
         </div>
         <div class="stats agent-only">
@@ -157,9 +159,9 @@
         <div class="compare agent-only">
           <p class="eyebrow">Experiment</p>
           <h2>Which game type, and which brain, learns better?</h2>
-          <p class="note">Average apples per game while learning from scratch. Solid: lookup tables, averaged over <span id="cmp-runs">10</span> runs of <span id="cmp-games">1,000</span> games. Dashed: one neural-network training run each, made offline with the code on this page.</p>
+          <p class="note">Average apples per game while learning from scratch. Solid: lookup tables, averaged over <span id="cmp-runs">10</span> runs of <span id="cmp-games">1,000</span> games. Dashed: the 7 × 7 network; dotted: the wide-view network. One offline training run each, made with the code on this page.</p>
           <canvas class="chart" id="cmp-chart" aria-label="Learning curves for deadly walls and wormholes"></canvas>
-          <div class="legend"><span class="l-walls"><i></i>Deadly walls</span><span class="l-wrap"><i></i>Wormholes</span><span class="dash"><i></i>Neural network</span></div>
+          <div class="legend"><span class="l-walls"><i></i>Deadly walls</span><span class="l-wrap"><i></i>Wormholes</span><span class="dash"><i></i>Network, 7 × 7 view</span><span class="dot"><i></i>Network, wide view</span></div>
           <table>
             <thead><tr><th></th><th>Deadly walls</th><th>Wormholes</th></tr></thead>
             <tbody>
@@ -168,10 +170,13 @@
               <tr><td>Trained table, best game</td><td><b id="c-best-walls">–</b></td><td><b id="c-best-wrap">–</b></td></tr>
               <tr><td>Trained network, average over 500 games</td><td><b id="c-net-walls">–</b></td><td><b id="c-net-wrap">–</b></td></tr>
               <tr><td>Trained network, best game</td><td><b id="c-netbest-walls">–</b></td><td><b id="c-netbest-wrap">–</b></td></tr>
+              <tr><td>Wide-view network, average over 500 games</td><td><b id="c-wide-walls">–</b></td><td><b id="c-wide-wrap">–</b></td></tr>
+              <tr><td>Wide-view network, best game</td><td><b id="c-widebest-walls">–</b></td><td><b id="c-widebest-wrap">–</b></td></tr>
               <tr><td>Your runs here: games, last-50 average</td><td><b id="c-you-walls">–</b></td><td><b id="c-you-wrap">–</b></td></tr>
             </tbody>
           </table>
           <p class="note">Wormholes are easier for both brains: one way to die is gone. The network starts slowly, because it has 56 numbers to make sense of instead of 11 yes/no signals, but it can see its body coming and ends far ahead of the table on both versions.</p>
+          <p class="note">The 7 × 7 network still traps itself once its body is longer than its window. The wide-view network sees the whole board and is told how much room each move would leave, and with the same training budget it roughly doubles the 7 × 7 network's score with deadly walls (76 against 39 apples) and adds about 60% with wormholes (87 against 55).</p>
         </div>
         <div class="note agent-only">
           <p id="brain-note"></p>
@@ -180,11 +185,11 @@
       </div>
     </main>
   </div>
-  <script src="../gym/viz.js?v=4"></script>
+  <script src="../gym/viz.js?v=5"></script>
   <script src="../gym/nn.js?v=2"></script>
-  <script src="engine.js?v=4"></script>
+  <script src="engine.js?v=5"></script>
   <script src="../gym/display.js?v=2"></script>
   <script src="../gym/retro-art.js?v=1"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
