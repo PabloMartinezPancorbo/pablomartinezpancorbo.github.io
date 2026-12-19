@@ -95,7 +95,29 @@
     exportWeights(){return {...super.exportWeights(),algorithm:"ppo"};}
     importWeights(data){if(data.algorithm!=="ppo")throw Error("Incompatible PPO weights");super.importWeights({...data,algorithm:"reinforce"});this.updates=0;}
   }
-  const registry=Object.freeze({ddqn:NN.DQNAgent,reinforce:ReinforceAgent,ppo:PPOAgent});
+  class A2CAgent extends PPOAgent {
+    constructor(inputs,actions,o={}){super(inputs,actions,{...o,epochs:1,lambda:o.lambda??1});}
+    learn(){
+      const t=this.trajectory;if(!t.length)return;
+      const adv=gae(t.map(x=>x.r),t.map(x=>x.v),t.map(x=>x.nv),t.map(x=>x.terminated),t.map(x=>x.done),this.gamma,this.lambda);
+      const actor=[],critic=[];
+      for(let i=0;i<t.length;i++){
+        const x=t[i],p=this.probabilities(x.x),h=p.reduce((a,v)=>a+v*Math.log(Math.max(v,1e-30)),0);
+        actor.push({x:x.x,grad:Float32Array.from(p,(v,j)=>adv[i]*(v-(j===x.a?1:0))+this.entropy*v*(Math.log(Math.max(v,1e-30))-h))});
+        critic.push({x:x.x,grad:Float32Array.of(this.baseline.forward(x.x)[0]-x.v-adv[i])});
+      }
+      this.net.train(actor,this.lr);this.baseline.train(critic,this.lr);this.trajectory=[];this.updates++;
+    }
+    exportWeights(){return {...super.exportWeights(),algorithm:"a2c"};}
+    importWeights(d){if(d.algorithm!=="a2c")throw Error("Incompatible A2C weights");super.importWeights({...d,algorithm:"ppo"});}
+  }
+  class LiveDQN extends NN.DQNAgent {
+    constructor(i,a,o={}){super(i,a,{capacity:10000,warmup:128,...o});}
+    remember(s,a,r,s2,done,terminated=done){super.remember(s,a,r,s2,terminated);if(done)this.episodes++;}
+  }
+  class StandardDQN extends LiveDQN {constructor(i,a,o={}){super(i,a,{...o,double:false});}}
+  class DuelingDQN extends LiveDQN {constructor(i,a,o={}){super(i,a,{...o,double:true});const d=typeof module==='object'&&module.exports?require('./dueling.js'):globalThis.GymDueling;d.wrap(this);}}
+  const registry=Object.freeze({dqn:StandardDQN,ddqn:LiveDQN,dueling:DuelingDQN,reinforce:ReinforceAgent,a2c:A2CAgent,ppo:PPOAgent});
   function create(id,inputs,actions,options){if(!Object.prototype.hasOwnProperty.call(registry,id))throw Error("Unknown learner: "+id);return new registry[id](inputs,actions,options);}
   return {softmax,returns,gae,ReinforceAgent,PPOAgent,registry,create};
 });
