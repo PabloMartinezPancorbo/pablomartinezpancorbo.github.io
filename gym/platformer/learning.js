@@ -2,7 +2,7 @@
 // Platformer-only learning improvements; other Gym agents keep their original DQN.
 (function(root){
   const N=typeof module==='object'&&module.exports?require('../nn.js'):root.NN;
-  const clone=net=>{const c=new N.MLP(net.sizes,()=>.5);c.copyFrom(net);return c;};
+  const clone=net=>{const c=net.blank?net.blank():new N.MLP(net.sizes,()=>.5);c.copyFrom(net);return c;};
   const argmax=q=>{let a=0;for(let i=1;i<q.length;i++)if(q[i]>q[a])a=i;return a;};
   const DEFAULTS={lr:.0002,gamma:.99,epsStart:.25,epsEnd:.02,epsSteps:60000,successEps:.01,batch:24,trainEvery:4,syncEvery:1000,nStep:3,alpha:.6,beta:.4,eliteFraction:.25,imitationWeight:.5,burst:4,verifyEvery:5,masteredFraction:.8,jumpPenalty:.15};
   const BOUNDS={lr:[.000001,.005],gamma:[.8,.999],epsStart:[0,1],epsEnd:[0,1],epsSteps:[100,500000],successEps:[0,1],batch:[8,64],trainEvery:[1,32],syncEvery:[100,10000],nStep:[1,10],alpha:[0,1],beta:[0,1],eliteFraction:[0,.8],imitationWeight:[0,2],burst:[1,12],verifyEvery:[1,20],masteredFraction:[0,1],jumpPenalty:[0,1]};
