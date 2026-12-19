@@ -2,7 +2,7 @@
 
 // Behaviour measures for Lantern Maze networks (Node.js): how an agent plays, not just how well.
 //
-//   node gym/train/chase-behaviour.js <network.json> [routes|window|both|routes2] ...
+//   node gym/train/chase-behaviour.js [--escalate] <network.json> [routes|routesMove|window|both|routes2] ...
 //
 // Same 200 held-out attempts as chase-eval.js. For each network:
 //   reversals      share of moves that undo the previous move (back-and-forth jitter)
@@ -16,11 +16,11 @@ const G = require('../core.js'), N = require('../nn.js'), C = require('../chase/
 const SEEDS = Array.from({length: 200}, (_, i) => 20000 + i);
 const OPP = [1, 0, 3, 2];
 
-function measure(file, sense) {
+function measure(file, sense, escalate = false) {
   const net = Modes.load(JSON.parse(fs.readFileSync(file, 'utf8')).net);
-  let moves = 0, reversals = 0, near = 0, paleSum = 0, paleN = 0, dangerSum = 0, dangerN = 0, behind = 0, eaten = 0, cleared = 0;
+  let wisps = 0, points = 0, moves = 0, reversals = 0, near = 0, paleSum = 0, paleN = 0, dangerSum = 0, dangerN = 0, behind = 0, eaten = 0, cleared = 0;
   for (const seed of SEEDS) {
-    const base = new C.ChaseEnv({random: G.seeded(seed), sense});
+    const base = new C.ChaseEnv({random: G.seeded(seed), sense, escalate});
     const env = sense.startsWith('routes') ? base : Motion.wrap(base, C.WISP_LAYER);
     let last = -1, o;
     const walked = new Set();
@@ -46,15 +46,17 @@ function measure(file, sense) {
       if (close) behind++;
     }
     eaten += base.progress(); if (base.result === 'cleared') cleared++;
+    wisps += base.wispsEaten; points += base.score;
   }
   const r = v => +v.toFixed(3);
-  return {eaten: r(eaten / SEEDS.length), cleared: r(cleared / SEEDS.length), reversals: r(reversals / moves), nearDanger: r(near / moves),
+  return {eaten: r(eaten / SEEDS.length), cleared: r(cleared / SEEDS.length), wispsEaten: r(wisps / SEEDS.length), points: Math.round(points / SEEDS.length), reversals: r(reversals / moves), nearDanger: r(near / moves),
     paleDistance: r(paleSum / Math.max(1, paleN)), dangerDistance: r(dangerSum / Math.max(1, dangerN)),
     hunterGap: r(paleSum / Math.max(1, paleN) - dangerSum / Math.max(1, dangerN)), seedsBehindPer100: r(100 * behind / moves)};
 }
 
 if (require.main === module) {
   const args = process.argv.slice(2);
-  for (let i = 0; i < args.length; i += 2) console.log(args[i], args[i + 1], measure(args[i], args[i + 1] || 'routes'));
+  const escalate = args.includes('--escalate'), rest = args.filter(a => a !== '--escalate');
+  for (let i = 0; i < rest.length; i += 2) console.log(rest[i], rest[i + 1], measure(rest[i], rest[i + 1] || 'routes', escalate));
 }
 module.exports = {measure};
