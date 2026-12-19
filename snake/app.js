@@ -173,14 +173,14 @@
   const runs = {walls: {agent: Snake.newAgent(), scores: []}, wrap: {agent: Snake.newAgent(), scores: []}};
   let agent = runs[edges].agent, scores = runs[edges].scores, speed = 30;
   // The neural-network brains: one per game type, pre-trained (loaded) or learning live.
-  // 'net' sees a 7 × 7 window around its head; 'wide' sees the whole board (sharp near the
-  // head, coarse further out) plus how much room each move leaves.
+  // 'net' sees a 7 × 7 window around its head; 'wide' sees one window centred on its head that
+  // always shows the whole board, square for square, plus how much room each move leaves.
   let brain = store.get('snake-brain', 'table');
   if (!['table', 'net', 'wide'].includes(brain)) brain = 'table';
   const isNet = b => b === 'net' || b === 'wide';
   const NETS = {
-    net: {inputs: Snake.FEATURES, view: 'near', hidden: [64, 64], file: type => `network-${type}.json?v=1`},
-    wide: {inputs: Snake.WIDE_FEATURES, view: 'wide', hidden: [128, 64], file: type => `network-wide-${type}.json?v=1`},
+    net: {inputs: () => Snake.FEATURES, view: 'near', hidden: [64, 64], file: type => `network-${type}.json?v=1`},
+    wide: {inputs: () => Snake.wideInputs(edges === 'wrap'), view: 'wide', hidden: [128, 64], file: type => `network-wide-${type}.json?v=2`},
   };
   const netOptions = b => ({hidden: NETS[b].hidden, gamma: 0.95, lr: 3e-4, epsSteps: 180000, epsEnd: 0.02, capacity: 100000, syncEvery: 2000});
   const emptyRun = () => ({agent: null, scores: [], games: 0, source: 'trained'});
@@ -227,7 +227,7 @@
   const notes = {
     table: 'A lookup table: for each combination of its 11 yes/no signals it keeps a score for every move. Rewards: +10 for an apple, −100 for crashing, ±1 for moving closer to or away from the apple, −5 for circling. It only sees one step around its head, so it eventually traps itself in its own body.',
     net: 'A neural network that sees a 7 × 7 window around its head, where the apple is and which way it is going: 56 numbers. Rewards: +1 for an apple, −1 for dying, ±0.02 for moving closer or away. Seeing further lets it steer around its own body.',
-    wide: 'A neural network that sees the whole board: an 11 × 11 window around its head, the rest of the board in coarser 3 × 3 blocks, where its tail is, and for each move how much room would be left and whether it could still reach its tail: 307 numbers. Same rewards as the 7 × 7 network. A long body no longer hides outside its view, so it can tell when it is about to wall itself in.',
+    wide: 'A neural network that sees one window centred on its head, one square for every board square, big enough to always show the whole board (39 × 39 with deadly walls, 21 × 21 with wormholes): its body, its tail, the apple and the walls. It is also told, for each move, how much room would be left and whether it could still reach its tail. Half its training games started with an already-long snake, so it practised the hard part. Same rewards as the 7 × 7 network.',
   };
   function refreshPanel() {
     $('inside').hidden = isNet(brain); $('inside-net').hidden = !isNet(brain);
@@ -244,7 +244,7 @@
       } else {
         netPanel.setStatus({live: true, text: 'Learning live', train: `${fmt(r.agent ? r.agent.steps || 0 : 0)} moves · ${fmt(r.games)} games${scores.length ? ` · last 50 average ${average().toFixed(1)}` : ''}`, curve: smooth(scores.slice(-400))});
       }
-      netPanel.setBrainLabel(`${[NETS[brain].inputs, ...NETS[brain].hidden, 4].join(' → ')}${r.source === 'live' ? ' · fresh weights' : ''}`);
+      netPanel.setBrainLabel(`${[NETS[brain].inputs(), ...NETS[brain].hidden, 4].join(' → ')}${r.source === 'live' ? ' · fresh weights' : ''}`);
       return;
     }
     const n = Object.keys(agent.q).length;
@@ -290,43 +290,38 @@
       {label: 'Apple', value: `${ax < 0 ? '←' : ax > 0 ? '→' : ''}${ay < 0 ? '↑' : ay > 0 ? '↓' : ''} ${Math.round((Math.abs(ax) + Math.abs(ay)) * 20)} away`},
       {label: 'Heading', value: dir}, {label: 'Length', value: g.snake.length}];
   }
-  // What the wide-view network sees: the sharp window, the coarse whole board and the room left.
+  // What the wide-view network sees: its one window, square for square, and the room left.
   function wideSees(g) {
-    const f = Snake.wideFeatures(g), L = Snake.WIDE_LAYOUT, n = L.nearSize, near = [], far = [];
-    for (let i = 0; i < n * n; i++) near.push(i === (n * n - 1) / 2 ? 2 : f[i] ? 1 : 0);
-    const head = g.snake[0], food = g.food;
-    if (food) {
-      let dx = food.x - head.x, dy = food.y - head.y;
-      if (g.wrap) { if (dx > 10) dx -= 20; else if (dx < -10) dx += 20; if (dy > 10) dy -= 20; else if (dy < -10) dy += 20; }
-      if (Math.abs(dx) <= L.near && Math.abs(dy) <= L.near) near[(dy + L.near) * n + dx + L.near] = 3;
+    const f = Snake.wideFeatures(g), n = Snake.wideSize(g.wrap), grid = [];
+    // 1 body or wall, 5 the tail, 3 the apple, 2 the head (centre), 6 beyond the walls
+    const inside = (i) => { if (g.wrap) return true; const r = (n - 1) / 2, x = g.snake[0].x + i % n - r, y = g.snake[0].y + Math.floor(i / n) - r; return x >= -1 && y >= -1 && x <= 20 && y <= 20; };
+    for (let i = 0; i < n * n; i++) {
+      const v = f[i];
+      grid.push(i === (n * n - 1) / 2 ? 2 : v === 1 ? 1 : v === 0.5 ? 5 : v === -1 ? 3 : inside(i) ? 0 : 6);
     }
-    const m = L.farSize;
-    for (let i = 0; i < m * m; i++) { const v = f[L.farStart + i]; far.push(i === (m * m - 1) / 2 ? 2 : v >= 0.5 ? 1 : v > 0 ? 4 : 0); }
-    const arrows = ['↑', '↓', '←', '→'], room = [];
+    const arrows = ['↑', '↓', '←', '→'], room = [], k = n * n;
     for (let d = 0; d < 4; d++) {
-      const space = f[L.spaceStart + 2 * d], tail = f[L.spaceStart + 2 * d + 1];
+      const space = f[k + 2 * d], tail = f[k + 2 * d + 1];
       if (space > 0) room.push(`${arrows[d]} ${Math.round(space * 100)}%${tail ? '' : ' ✗tail'}`);
     }
-    const ax = f[L.appleStart], ay = f[L.appleStart + 1];
-    return [{grid: near, size: n, cell: 9, label: '11 × 11 window around the head'},
-      {grid: far, size: m, cell: 8, label: 'Whole board in 3 × 3 blocks (dark: mostly blocked, gold: partly)'},
+    return [{grid, size: n, cell: g.wrap ? 7 : 5, label: `${n} × ${n} window centred on the head`,
+        caption: `${n} × ${n} window centred on its head, one square per board square (pale: its tail${g.wrap ? "" : "; blank: beyond the walls"})`},
       {label: 'Room after each move', value: room.join(' · ') || 'none'},
-      {label: 'Apple', value: `${ax < 0 ? '←' : ax > 0 ? '→' : ''}${ay < 0 ? '↑' : ay > 0 ? '↓' : ''} ${Math.round((Math.abs(ax) + Math.abs(ay)) * 20)} away`},
       {label: 'Length', value: g.snake.length}];
   }
   function netStep(render) {
     const r = netRuns[brain][edges], spec = NETS[brain];
     if (!r.agent || !netEnv) return;
-    const s = netEnv.features(new Float32Array(spec.inputs));
+    const s = netEnv.features(new Float32Array(spec.inputs()));
     const net = r.agent.net, greedy = argmax(net.forward(s));
     const a = r.source === 'trained' ? greedy : r.agent.choose(s);
     if (render) {
       netPanel.setSees(brain === 'wide' ? wideSees(game) : netSees(game)); netPanel.setNet(net, s, a, MOVES);
-      netPanel.seesText = `${spec.inputs} numbers`; netPanel.brainText = 'neural network';
+      netPanel.seesText = `${spec.inputs()} numbers`; netPanel.brainText = 'neural network';
     }
     const out = netEnv.step(MOVES[a]);
     if (r.source === 'live') {
-      r.agent.remember(s, a, out.reward, netEnv.features(new Float32Array(spec.inputs)), out.done);
+      r.agent.remember(s, a, out.reward, netEnv.features(new Float32Array(spec.inputs())), out.done);
       if (r.agent.steps % 400 === 0) netPanel.netChanged();
       netPanel.setMemory({size: r.agent.size, capacity: r.agent.capacity, sinceSync: r.agent.steps % r.agent.syncEvery, syncEvery: r.agent.syncEvery, learning: r.agent.size >= r.agent.warmup});
     }
@@ -367,7 +362,7 @@
   });
   $('reset').addEventListener('click', () => {
     if (isNet(brain)) {
-      netRuns[brain][edges] = {agent: new NN.DQNAgent(NETS[brain].inputs, MOVES, netOptions(brain)), scores: [], games: 0, source: 'live'};
+      netRuns[brain][edges] = {agent: new NN.DQNAgent(NETS[brain].inputs(), MOVES, netOptions(brain)), scores: [], games: 0, source: 'live'};
       scores = netRuns[brain][edges].scores; startNetGame(); netPanel.netChanged();
       updateAgentStats(); drawChart(); refreshPanel(); draw();
       return;
