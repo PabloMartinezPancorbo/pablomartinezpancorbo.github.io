@@ -82,7 +82,14 @@ const compareCourses=protectedTransfer?require('../platformer/learning.js').comp
 let incumbentCertification=protectedTransfer?certify(agent.net):null;
 function consider(){
   const ev=evaluate(agent.net);
-  if(!adapter.trainingLevels){if(ev>best){best=ev;bestNet=agent.net.toJSON();}return {ev};}
+  if(!adapter.trainingLevels){
+    if(ev>best){
+      best=ev;bestNet=agent.net.toJSON();
+      // keep the best checkpoint on disk as training goes, so a crash or restart loses nothing
+      if(out)fs.writeFileSync(out+'.partial',JSON.stringify({game,moves:agent.steps,episodes,test:+best.toFixed(3),curve,net:bestNet,partial:true}));
+    }
+    return {ev};
+  }
   // Evaluate exactly the serialized weights that would be shipped.
   const data=agent.net.toJSON(),cert=certify(N.MLP.fromJSON(data));
   const passed=cert.every(row=>row.cleared===row.episodes);
