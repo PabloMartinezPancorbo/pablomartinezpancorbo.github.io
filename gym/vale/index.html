@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Ember Vale: a top-down action adventure · Retro RL Gym</title>
+  <meta name="description" content="An original handheld-style action adventure: eight-direction movement, a sword with a charged spin, a directional shield, bow, bombs and boomerang, a shrine with a key, a locked door and a boss, and an agent that chooses its own weapons.">
+  <link rel="icon" href="../../assets/mark.svg?v=2" type="image/svg+xml">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
+  </script>
+  <link rel="stylesheet" href="../../assets/portfolio.css?v=4">
+  <link rel="stylesheet" href="../gym.css?v=5">
+  <style>
+    .game { max-width:760px; margin:0 auto }
+    .modes { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 .7em }
+    .modes button { font:600 .74rem/1 var(--mono); letter-spacing:.05em; text-transform:uppercase; border:1.5px solid var(--line); background:var(--paper); color:var(--body); border-radius:999px; padding:.65em 1em; cursor:pointer }
+    .modes button.on { background:var(--ink); color:var(--paper); border-color:var(--ink) }
+    .screen-wrap { border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#1c1424; line-height:0 }
+    #screen { width:100%; height:auto; image-rendering:pixelated; image-rendering:crisp-edges; touch-action:none }
+    .vbar { display:flex; gap:.6em; flex-wrap:wrap; align-items:center; margin:.7em 0; font:400 .76rem/1.4 var(--mono); color:var(--body) }
+    .vbar[hidden] { display:none }
+    .vbar .hint { flex:1 1 260px }
+    .rbtn { font:600 .74rem/1 var(--mono); letter-spacing:.05em; text-transform:uppercase; border:2px solid var(--ink); background:#ffd34d; color:#1c1424; border-radius:8px; padding:.55em .9em; cursor:pointer }
+    .agsel { font:500 .76rem/1.2 var(--mono); border:1.5px solid var(--line); border-radius:8px; padding:.45em .5em; background:var(--paper); color:var(--ink) }
+    .pad { display:none; justify-content:space-between; align-items:center; margin-top:.8em; user-select:none; -webkit-user-select:none; touch-action:none }
+    @media (hover:none), (pointer:coarse) { .pad { display:flex } .keys { display:none } }
+    .stick { width:128px; height:128px; border-radius:50%; background:var(--tint); border:2px solid var(--line); position:relative; touch-action:none }
+    .stick i { position:absolute; left:50%; top:50%; width:52px; height:52px; margin:-26px 0 0 -26px; border-radius:50%; background:var(--ink); opacity:.75; transition:transform .05s }
+    .btns { display:grid; grid-template-columns:repeat(2, 64px); grid-template-rows:repeat(2, 64px); gap:10px; touch-action:none }
+    .pad-btn { border-radius:50%; border:2px solid var(--ink); font:700 .9rem var(--mono); color:#1c1424; touch-action:none }
+    .pad-btn small { display:block; font-size:.5rem; font-weight:500 }
+    .pad-btn[data-k=attack] { background:#ffd34d; grid-column:2; grid-row:2 }
+    .pad-btn[data-k=use] { background:#8cc8ff; grid-column:1; grid-row:2 }
+    .pad-btn[data-k=shield] { background:#c8d8f0; grid-column:2; grid-row:1 }
+    .pad-btn[data-k=next] { background:#f8f8e8; grid-column:1; grid-row:1 }
+    .pad-btn.down { filter:brightness(.8); transform:scale(.95) }
+    .panel { border:1px solid var(--line); border-radius:12px; padding:.8em 1em; margin-top:.8em; font:400 .78rem/1.5 var(--mono); color:var(--body) }
+    .panel[hidden] { display:none }
+    .panel .row { display:flex; gap:1.4em; flex-wrap:wrap }
+    .panel b { color:var(--ink) }
+    .panel .big { font:600 1.05rem/1.2 var(--title); color:var(--ink) }
+    .keys { font:400 .76rem/1.6 var(--mono); color:var(--body) }
+    .keys kbd { font:600 .7rem var(--mono); border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 .35em; color:var(--ink) }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="../">← Retro RL Gym</a>
+      <button class="mode" id="mode-toggle" type="button">Dark mode</button>
+    </header>
+
+    <section class="head">
+      <p class="eyebrow">Retro RL Gym <span>/</span> Ember Vale</p>
+      <h1>A handheld-style <em>action adventure</em>, and an agent that picks its own weapons</h1>
+
+    </section>
+
+    <div class="game">
+      <nav class="modes" id="modes" aria-label="Mode">
+        <button type="button" data-mode="quest" class="on">Play the quest</button>
+        <button type="button" data-mode="agent">Agent in the arena</button>
+        <button type="button" data-mode="arena">You in the arena</button>
+      </nav>
+      <div class="screen-wrap"><canvas id="screen" width="240" height="160" aria-label="Ember Vale"></canvas></div>
+      <div class="pad" aria-label="Touch controls">
+        <div class="stick" id="stick"><i id="knob"></i></div>
+        <div class="btns">
+          <button class="pad-btn" data-k="next" type="button">SEL<small>item</small></button>
+          <button class="pad-btn" data-k="shield" type="button">R<small>shield</small></button>
+          <button class="pad-btn" data-k="use" type="button">B<small>use</small></button>
+          <button class="pad-btn" data-k="attack" type="button">A<small>sword</small></button>
+        </div>
+      </div>
+      <div class="vbar" id="quest-bar"><span class="hint">Progress saves at every room. Walk into people and signs and press A to talk; chests open the same way.</span><button class="rbtn" id="new-quest" type="button">New quest</button></div>
+      <div class="panel" id="agent-panel" hidden>
+        <div class="row"><span>State <span class="big" id="ag-state">–</span></span><span>Weapon <span class="big" id="ag-weapon">–</span></span><span>Target <b id="ag-target">–</b></span></div>
+        <div>Why: <b id="ag-why">–</b></div>
+        <div id="ag-stats"></div>
+        <div>Foes and their states: <span id="ag-foes"></span></div>
+        <div class="vbar"><button class="rbtn" id="agent-restart" type="button">Restart</button><label>Speed <select id="agent-speed" class="agsel"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
+      </div>
+      <p class="keys">Keyboard: move <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>WASD</kbd> (diagonals too) · sword <kbd>J</kbd> or <kbd>Z</kbd>, hold to charge the spin · item <kbd>K</kbd> or <kbd>X</kbd> · shield <kbd>L</kbd>, <kbd>C</kbd> or <kbd>Shift</kbd> (hold) · switch item <kbd>Q</kbd></p>
+    </div>
+
+    <section class="note">
+      <p class="eyebrow">The story</p>
+      <p>Princess Lyra has been carried off by the Warden of the old shrine. Cross the meadow, the forest and the cliffs, find the bow, open the shrine with an arrow, then find the key, the bombs and the boomerang inside, and break the Warden's curse. Move in eight directions; slash, or hold the sword to charge a spin that breaks arrows in mid-air; raise your shield toward what's coming.</p>
+      <p class="eyebrow">How it plays</p>
+      <ul>
+        <li><b>Combat in the world.</b> Every swing has a wind-up, an active sweep and a recovery. Hold the sword after a swing to charge; release for a spin that hits all round you for double damage and breaks arrows and rocks that touch it. The shield blocks only what comes at your face, so turn it toward the shot. Getting hit knocks you back and makes you briefly invulnerable.</li>
+        <li><b>Tools that open the world.</b> The bow opens the shrine (an arrow in the eye above its door) and handles bats and archers. Bombs break cracked walls, including a cave on the cliffs you will pass before you can open it. The boomerang flies in any of eight directions, stuns foes and strikes switches out of reach. A key opens the locked door.</li>
+        <li><b>Enemies with behaviour states.</b> Slimes idle and hop. Bats flutter, then swoop. Archers keep their distance, line up, show a tell, then fire. Knights patrol, then pursue with a shield that blocks frontal blows: flank them, stun them or bomb them. The Warden walks, winds up, charges, is stunned when it hits a wall (its core shows), then slams the ground.</li>
+        <li><b>The agent</b> plays the arena with the same buttons you have and picks its weapon for each threat: shield toward incoming shots, a spin when surrounded, arrows for bats and archers, the boomerang to stun knights before striking. On 30 random runs it cleared all four waves 29 times.</li>
+      </ul>
+    </section>
+  </div>
+  <script src="world.js?v=1"></script>
+  <script src="engine.js?v=1"></script>
+  <script src="art.js?v=1"></script>
+  <script src="agent.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
