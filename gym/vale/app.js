@@ -18,7 +18,7 @@
 
   // ---- modes ----
   let mode = 'quest', g = null, agent = null, speed = 1;
-  let policy='balanced',shopSignature='';
+  let policy='balanced',shopSignature='',itemSignature='';
   try{const saved=localStorage.getItem('vale-policy');if(ValeAgent.PROFILES[saved])policy=saved;}catch{}
   const makeAgent=m=>m==='agent'?ValeAgent.create(policy):m==='journey'?ValeQuestAgent.create(policy):null;
   function showPolicy(){
@@ -35,8 +35,8 @@
     mode = m;
     for (const b of document.querySelectorAll('#modes button')) b.classList.toggle('on', b.dataset.mode === m);
     const agentMode = m === 'agent' || m === 'journey';
-    $('agent-panel').hidden = !agentMode; $('agent-select-bar').hidden=!agentMode; shopSignature=''; $('quest-bar').hidden = m !== 'quest';
-    g = V.create({mode: m === 'quest' || m === 'journey' ? 'quest' : 'arena', seed: (Date.now() & 0xffff) || 1});
+    $('agent-panel').hidden = !agentMode; $('agent-select-bar').hidden=!agentMode; shopSignature=''; itemSignature=''; $('quest-bar').hidden = m !== 'quest';
+    g = V.create({mode: m === 'quest' || m === 'journey' ? 'quest' : 'arena', seed: (Date.now() & 0xffff) || 1, manualItems: !agentMode});
     if (m === 'quest' && !fresh) { try { const d = JSON.parse(localStorage.getItem(SAVE)); if (d) g.load(d); } catch {} }
     agent = makeAgent(m);
     sparks = []; motes = []; trans = null; banner = {text: g.def().name, t: 130}; bgKey = ''; if (typeof FX !== 'undefined') FX.clear(); box.show(false); lastMsg = null; popupT = 0;
@@ -52,7 +52,7 @@
     j: 'attack', J: 'attack', z: 'attack', Z: 'attack', Enter: 'attack', k: 'use', K: 'use', x: 'use', X: 'use', l: 'shield', L: 'shield', c: 'shield', C: 'shield', Shift: 'shield', q: 'next', Q: 'next', Tab: 'next'};
   // a tap shorter than one frame still counts: presses are latched until the game has read them
 const tapped = new Set();
-  addEventListener('keydown', e => { const k = MAP[e.key]; if (!k) return; if (document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return; keys.add(k); tapped.add(k); e.preventDefault(); });
+  addEventListener('keydown', e => { if(e.key==='Escape'&&g?.state.itemMenu){e.preventDefault();g.closeItemMenu();renderItemMenu();return;} const k = MAP[e.key]; if (!k) return; if (document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return; keys.add(k); tapped.add(k); e.preventDefault(); });
   addEventListener('keyup', e => { const k = MAP[e.key]; if (k) keys.delete(k); });
   // ---- input: touch (a stick for eight directions, and four buttons) ----
   const touch = {dx: 0, dy: 0, attack: false, use: false, shield: false, next: false};
@@ -116,7 +116,7 @@ const tapped = new Set();
       case 'gate': case 'crystal': case 'unlock': FX.focus(W2D(e.x, e.y)); FX.impact('frost', W2D(e.x, e.y), false); break;
       case 'chest': FX.focus(W2D(e.x, e.y)); break;
       case 'pickup': spark(e.x, e.y, ['#ffffff', '#fff1a0'], 6, 2, 12, 3); break;
-      case 'select': itemPopup(); break;
+      case 'select': if(agent)itemPopup(); break;
       case 'room':
         if (e.from) {
           const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; c.getContext('2d').drawImage(cv, 0, 0);
@@ -127,7 +127,7 @@ const tapped = new Set();
         break;
       case 'boss': case 'win': if (mode === 'quest') { try { localStorage.setItem(SAVE, JSON.stringify(g.save())); } catch {} } break;
     }
-    if (['chest','purchase','pickup'].includes(e.type) && mode === 'quest') { try { localStorage.setItem(SAVE, JSON.stringify(g.save())); } catch {} }
+    if (['chest','purchase','pickup','select'].includes(e.type) && mode === 'quest') { try { localStorage.setItem(SAVE, JSON.stringify(g.save())); } catch {} }
   }
 
   // ---- the baked room, rebuilt when anything in it opens or breaks ----
@@ -318,13 +318,33 @@ const tapped = new Set();
   // dialogue goes in the shared Game Boy box
   let lastMsg = null;
   function dialogue(t) {
-    if(g.state.shop){box.show(false);lastMsg=null;popupT=0;return;}
+    if(g.state.shop||g.state.itemMenu){box.show(false);lastMsg=null;popupT=0;return;}
     const m = g.state.msg;
     if (m) { const key = m.lines[m.i]; if (key !== lastMsg) { box.show(true); box.menu([]); box.text(key + ' <span class="cb-more">▼</span>'); lastMsg = key; } popupT = 0; return; }
     if (lastMsg !== null) { lastMsg = null; box.show(false); }
     if (popupT > 0 && --popupT === 0) box.show(false);
   }
 
+  function renderItemMenu(){
+    const panel=$('item-panel'),menu=g.state.itemMenu,P=g.state.player;
+    panel.hidden=!menu;
+    if(!menu){itemSignature='';return;}
+    const own=g.ownedItems(),signature=JSON.stringify([own,menu.cursor,P.sel,P.arrows,P.bombs]);
+    if(signature===itemSignature)return;
+    itemSignature=signature;
+    const grid=$('item-options');grid.replaceChildren();
+    const names={bow:'Bow',bombs:'Bombs',boomerang:'Boomerang'};
+    const detail={bow:P.arrows+' arrows',bombs:P.bombs+' remaining',boomerang:'Reusable'};
+    $('item-empty').hidden=!!own.length;
+    own.forEach((id,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='item-option'+(i===menu.cursor?' selected':'');
+      b.setAttribute('aria-pressed',String(P.sel===id));
+      b.textContent=names[id]+(P.sel===id?' · Equipped':'');
+      const sub=document.createElement('small');sub.textContent=detail[id];b.append(sub);
+      b.addEventListener('click',()=>{g.chooseItem(id);renderItemMenu();});grid.append(b);
+    });
+  }
+  $('item-close').addEventListener('click',()=>{if(g?.state.itemMenu){g.closeItemMenu();renderItemMenu();}});
   function renderShop(){
     const panel=$('shop-panel'),sh=g.state.shop;
     panel.hidden=!sh;
@@ -424,7 +444,7 @@ const tapped = new Set();
       }
       frame++;
     }
-    render(); renderShop(); agentPanel();
+    render(); renderShop(); renderItemMenu(); agentPanel();
   }
   start('quest');
   requestAnimationFrame(loop);
