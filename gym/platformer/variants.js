@@ -151,14 +151,55 @@
     for (let i = 0; i < n; i++) {
       const w = randInt(r, 8, 14), x0 = spot(g, r, G, w, end);
       if (x0 < 0) continue;
-      const roof = r() < .5 ? 'B' : 'S';
-      for (let x = x0; x < x0 + w; x++) { g[G - 4][x] = roof; if (at(g, x, G - 5) === '.' && r() < .3) g[G - 5][x] = 'o'; }
+      // headroom of three squares, or two (just enough to hop over an enemy), sometimes
+      // entered under a column hanging down from above
+      const roof = r() < .5 ? 'B' : 'S', top = G - (r() < .4 ? 3 : 4);
+      for (let x = x0; x < x0 + w; x++) { g[top][x] = roof; if (at(g, x, top - 1) === '.' && r() < .3) g[top - 1][x] = 'o'; }
+      if (r() < .5) for (let y = top - 3; y < top; y++) { g[y][x0] = 'S'; g[y][x0 + 1] = 'S'; }
       const k = randInt(r, 1, 2);
       for (let j = 0; j < k; j++) g[G - 1][x0 + randInt(r, 2, w - 2)] = r() < .6 ? 'K' : 'E';
     }
   }
+  // 9 · a stone walkway one square high laid across a pit (step up, cross, step down)
+  function bridges(g, r) {
+    const G = groundRow(g), end = poleCol(g) - 10, n = randInt(r, 1, 2);
+    for (let i = 0; i < n; i++) {
+      const w = randInt(r, 6, 11), x0 = spot(g, r, G, w, end);
+      if (x0 < 0) continue;
+      for (let x = x0 + 2; x < x0 + w - 2; x++) for (let y = G; y < g.length; y++) g[y][x] = '.';
+      for (let x = x0; x < x0 + w; x++) g[G - 1][x] = 'S';
+      if (r() < .3) g[G - 2][x0 + randInt(r, 1, w - 2)] = 'E';
+    }
+  }
+  // 10 · platform hops that need a full-speed jump steered all the way: gaps of 3–5
+  //      squares, platforms 0–2 squares higher or lower, short run-ups
+  function hops(g, r) {
+    const G = groundRow(g), end = poleCol(g) - 12, n = randInt(r, 1, 2);
+    for (let i = 0; i < n; i++) {
+      const w = randInt(r, 14, 22), x0 = spot(g, r, G, w, end);
+      if (x0 < 0) continue;
+      for (let x = x0; x < x0 + w; x++) for (let y = G; y < g.length; y++) g[y][x] = '.';
+      let x = x0 + randInt(r, 3, 5), y = G - randInt(r, 0, 2);
+      while (x < x0 + w - 4) {
+        const pw = randInt(r, 2, 5);
+        for (let k = 0; k < pw && x + k < x0 + w - 1; k++) g[y][x + k] = 'S';
+        if (r() < .4) g[y - 2][x + 1] = 'o';
+        x += pw + randInt(r, 3, 5);
+        y = Math.max(G - 5, Math.min(G - 1, y + randInt(r, -2, 2)));
+      }
+    }
+  }
+  // 11 · a ceiling high overhead (five or six squares up) over a stretch, whatever is below
+  function ceilings(g, r) {
+    const G = groundRow(g), end = poleCol(g) - 8, n = randInt(r, 1, 3);
+    for (let i = 0; i < n; i++) {
+      const w = randInt(r, 6, 16), x0 = randInt(r, 12, end - w), y = G - randInt(r, 5, 6);
+      for (let x = x0; x < x0 + w; x++) if (at(g, x, y) === '.' && at(g, x, y + 1) === '.') g[y][x] = r() < .5 ? 'S' : 'B';
+    }
+  }
   const BOLD_MUTATORS = [(L, r) => islands(L.g, r), (L, r) => terraces(L.g, r), (L, r) => walls(L.g, r),
-    (L, r) => chambers(L.g, r), (L, r) => ambush(L.g, r)];
+    (L, r) => chambers(L.g, r), (L, r) => bridges(L.g, r), (L, r) => hops(L.g, r), (L, r) => ceilings(L.g, r),
+    (L, r) => ambush(L.g, r)];
 
   // A temporary level slot: variations are played through an extra entry in STAGES.
   const SLOT = P.STAGES.length;
@@ -190,7 +231,9 @@
     };
   }
   // bold: also add floating-platform pits, raised ground, brick walls, low chambers with
-  // enemies and enemy ambushes (some right at the start), and apply the
+  // enemies (two or three squares of headroom), stone walkways over pits, platform hops that
+  // need a steered full-speed jump, high ceilings, and enemy ambushes (some right at the
+  // start), and apply the
   // ordinary mutators one to three times, so variations range from small changes to new courses
   function make(base, seed, {bold = false} = {}) {
     let mutators = MUTATORS;
