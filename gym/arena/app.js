@@ -1341,7 +1341,9 @@
   const esc = t => String(t).replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
   let anLabels = ['You', 'Enemy'];
   function resetAnalysis(labels) {
-    anLabels = labels; $('moves').innerHTML = ''; setEval(0, '');
+    anLabels = labels;
+    const history = $('moves'); history.replaceChildren(); history.scrollTop = 0;
+    setEval(0, '');
     for (const side of [0, 1]) $('an-' + side).innerHTML = `<div class="who"><b>${esc(labels[side])}</b><span>${side ? 'right' : 'left'}</span></div><div class="note3">Waiting for the first round.</div>`;
   }
   function thinking(side) { const el = $('an-' + side); el.classList.add('thinking'); const n = el.querySelector('.note3'); if (n) n.textContent = 'Thinking…'; }
@@ -1370,7 +1372,13 @@
   function addMoves(round, ours, theirs) {
     const li = document.createElement('li');
     li.innerHTML = `<em>${esc(AG.planText(battle, ours))}</em><br>${esc(AG.planText(battle, theirs))}`;
-    li.value = round; $('moves').appendChild(li); li.scrollIntoView({block: 'nearest'});
+    const history = $('moves');
+    // Follow the latest move inside the history's own scroll container, never
+    // scroll the document (especially important for stacked mobile layouts).
+    const follow = history.scrollHeight - history.clientHeight - history.scrollTop <= 4;
+    li.value = round; history.appendChild(li);
+    if (follow) history.scrollTop = history.scrollHeight;
+    // A viewer who intentionally scrolled back to read older moves stays there.
   }
 
   // ---- modes ----

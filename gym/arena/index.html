@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="../gym.css?v=5">
   <link rel="stylesheet" href="../ui/gbbox.css?v=1">
   <style>
+    /* Round-by-round DOM updates must not move the page's viewing position. */
+    html { overflow-anchor:none }
     .game { max-width:1180px; margin:0 auto; position:relative }
     #s-pick, #s-map, #s-lineup, #s-intro { max-width:900px; margin:0 auto }
     .modes { display:flex; gap:6px; flex-wrap:wrap; margin:0 auto .6em; max-width:900px }
@@ -39,7 +41,7 @@
     .an .line span:last-child { white-space:nowrap; color:var(--accent) }
     .an .note3 { margin-top:.35em; font-size:.66rem; color:var(--body); opacity:.85 }
     .an.thinking { border-color:var(--accent) }
-    .moves ol { margin:.3em 0 0; padding-left:1.6em; max-height:220px; overflow:auto }
+    .moves ol { margin:.3em 0 0; padding-left:1.6em; max-height:220px; overflow:auto; overflow-anchor:none }
     .moves li { margin:.25em 0 }
     .moves li em { font-style:normal; color:var(--ink) }
     @media (max-width: 980px) {
@@ -276,6 +278,6 @@
   <script src="sprites.js?v=2"></script>
   <script src="../ui/gbbox.js?v=2"></script>
   <script src="fx.js?v=1"></script>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
