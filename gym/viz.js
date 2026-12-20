@@ -310,7 +310,7 @@
       const st = this.netState;
       ctx.clearRect(0, 0, w, h);
       if (!st) return;
-      const {net, input, chosen, actions} = st, sizes = net.sizes;
+      const {net, input, chosen, actions} = st, view = net.display ? net.display() : net, sizes = view.sizes;
       const outW = 96 * dpr, left = 10 * dpr, right = w - outW;
       const xs = sizes.map((_, l) => left + (l / (sizes.length - 1)) * (right - left));
       const ys = sizes.map(n => Array.from({length: n}, (_, i) => (h * .06) + ((i + .5) / n) * h * .88));
@@ -320,7 +320,7 @@
         const oc = off.getContext('2d');
         oc.lineWidth = Math.max(.6 * dpr, .6);
         for (let l = 0; l < sizes.length - 1; l++) {
-          const W = net.W[l], n = sizes[l], m = sizes[l + 1];
+          const W = view.W[l], n = sizes[l], m = sizes[l + 1];
           let mx = 0; for (let i = 0; i < W.length; i++) mx = Math.max(mx, Math.abs(W[i]));
           for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) {
             const v = W[i * m + j] / mx, a = Math.abs(v);
@@ -356,7 +356,7 @@
       // layer captions
       ctx.fillStyle = col.teal; ctx.font = `${9.5 * dpr}px Code, monospace`; ctx.textBaseline = 'top';
       const narrow = w / dpr < 480;
-      const caps = [narrow ? `${sizes[0]} IN` : `${sizes[0]} INPUTS`, ...sizes.slice(1, -1).map(n => narrow ? String(n) : `${n} NEURONS`), 'MOVES'];
+      const caps = [view.firstLabel ? `${sizes[0]} ${narrow ? 'PAT' : 'PATTERNS'}` : narrow ? `${sizes[0]} IN` : `${sizes[0]} INPUTS`, ...sizes.slice(1, -1).map(n => narrow ? String(n) : `${n} NEURONS`), 'MOVES'];
       caps.forEach((t, l) => { ctx.textAlign = l === 0 ? 'left' : l === caps.length - 1 ? 'right' : 'center'; ctx.fillText(t, l === caps.length - 1 ? xs[l] + 6 * dpr : xs[l], 0); });
       ctx.textAlign = 'left';
     }
