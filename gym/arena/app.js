@@ -6,6 +6,42 @@
   const SAVE = 'rune-arena-v1';
   const EL_COLOUR = {flame: '#ffb36b', frost: '#bfe8fb', storm: '#fff1a0', tide: '#8cc8ff', stone: '#d8c4a4', leaf: '#a6dc7a'};
 
+  // ---- agents: built in, trained (loaded on first use) and LLMs (the user's own key, kept in this browser) ----
+  const AG = ArenaAgents;
+  const AGENT_LIST = [
+    ['tactics', 'Tactics (built-in opponent)'], ['random', 'Random'], ['uct', 'MCTS, decoupled UCT'], ['rm', 'MCTS, regret matching'],
+    ['ddqn', 'DDQN'], ['ppo', 'PPO'], ['bc', 'Behaviour cloning of tactics'], ['bcppo', 'PPO from cloned tactics'], ['jepa', 'JEPA world model'], ['dt', 'Return-conditioned (decision-transformer style)'],
+    ['llm', 'LLM (your key)'], ['llm-search', 'LLM + search (your key)'],
+  ];
+  const agentCache = {};
+  const LLM_KEY = 'rune-arena-llm';
+  function llmSettings() { try { return JSON.parse(localStorage.getItem(LLM_KEY)) || {}; } catch { return {}; } }
+  async function askLLM(prompt) {
+    const c = llmSettings();
+    if (!c.key) throw new Error('No API key set: add one under LLM settings.');
+    if ((c.provider || 'anthropic') === 'anthropic') {
+      const r = await fetch('https://api.anthropic.com/v1/messages', {method: 'POST', headers: {'content-type': 'application/json', 'x-api-key': c.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true'},
+        body: JSON.stringify({model: c.model || 'claude-haiku-5-5', max_tokens: 400, messages: [{role: 'user', content: prompt}]})});
+      const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || 'HTTP ' + r.status);
+      return j.content.map(x => x.text || '').join('');
+    }
+    const r = await fetch((c.base || 'https://api.openai.com/v1').replace(/\/$/, '') + '/chat/completions', {method: 'POST', headers: {'content-type': 'application/json', authorization: 'Bearer ' + c.key},
+      body: JSON.stringify({model: c.model || 'gpt-4o-mini', messages: [{role: 'user', content: prompt}]})});
+    const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || 'HTTP ' + r.status);
+    return j.choices[0].message.content;
+  }
+  async function getAgent(id) {
+    if (agentCache[id]) return agentCache[id];
+    let a;
+    if (id === 'tactics') a = AG.tactics;
+    else if (id === 'random') a = AG.random;
+    else if (id === 'uct' || id === 'rm') a = AG.makeSearch(id, {iterations: 200});
+    else if (id === 'llm' || id === 'llm-search') a = AG.llmAgent(askLLM, {mode: id});
+    else { const r = await fetch(`${id}.json?v=1`); a = AG.load(id, await r.json()); }
+    return (agentCache[id] = a);
+  }
+  const agentName = id => (AGENT_LIST.find(x => x[0] === id) || [id, id])[1];
+
   // ---- theme ----------------------------------------------------------------------------------------
   const setThemeLabel = () => { $('mode-toggle').textContent = document.documentElement.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode'; };
   $('mode-toggle').addEventListener('click', () => {
@@ -478,19 +514,41 @@
     {sky: ['#3a2a5a', '#8a5a9a'], hill: '#5a4a7a', ground: '#cfc6b0', pad: '#a89e86'},
   ];
 
+  let spectate = null;     // {ids: [a, b], agents: [a, b], back} when watching two agents
+  let opponentAgent = AG.tactics;
   function startBattle(i, picks) {
     const o = A.OPPONENTS[i];
-    scene = i; fought = picks.map(k => save.party[k]);
+    scene = i; fought = picks.map(k => save.party[k]); spectate = null; opponentAgent = AG.tactics;
     battle = new A.Battle({format: o.format, teams: [fought.map(m => ({id: m.id, level: m.level})), o.team.map(id => ({id, level: o.level}))]});
+    setupBattleView();
+    $('log').innerHTML = `<p>${o.name} wants to battle!</p>`;
+    newRound();
+  }
+  async function startSpectate(ids, format) {
+    const agents = await Promise.all(ids.map(getAgent));
+    const pool = A.randomTeam(4 * format);
+    const back = [...document.querySelectorAll('.screen')].find(x => !x.hidden)?.id || 's-pick';
+    spectate = {ids, agents, back: spectate ? spectate.back : back, format, token: Math.random()};
+    scene = Math.floor(Math.random() * 5); fought = [];
+    battle = new A.Battle({format, teams: [pool.slice(0, 2 * format), pool.slice(2 * format)].map(t => t.map(id => ({id, level: 3})))});
+    setupBattleView();
+    $('plan').hidden = true;
+    $('log').innerHTML = `<p>${agentName(ids[0])} (left) against ${agentName(ids[1])} (right).</p>`;
+    $('s-battle').scrollIntoView({behavior: 'smooth', block: 'start'});
+    spectateLoop();
+  }
+  async function spectateLoop() {
+    const token = spectate.token;
+    while (battle && spectate && spectate.token === token && battle.winner == null && battle.round < 60) { await playRound(); await sleep(500); }
+  }
+  function setupBattleView() {
     view = {};
     for (const side of battle.sides) for (const f of side.fighters) view[f.key] = {hp: f.hp, alpha: 1, dx: 0, flash: 0, guard: false};
     floats = []; bursts = []; playing = false;
     show('s-battle'); $('result').hidden = true; $('plan').hidden = false;
-    $('log').innerHTML = `<p>${o.name} wants to battle!</p>`;
-    newRound();
   }
   function slotPositions(n, side) {
-    const sets = {1: [[260, 360]], 2: [[230, 300], [330, 420]], 3: [[190, 270], [320, 350], [190, 440]]};
+    const sets = {1: [[260, 320]], 2: [[230, 270], [340, 350]], 3: [[190, 235], [330, 300], [190, 368]]};
     return sets[n].map(([x, y]) => side === 0 ? [x, y] : [960 - x, y - 40]);
   }
   function placeOf(f) {
@@ -554,7 +612,7 @@
       g.globalAlpha = 1;
     }
     floats = floats.filter(f => f.t < 1.2);
-    g.fillStyle = 'rgba(28,20,36,.7)'; g.fillRect(0, 0, 130, 30); g.fillStyle = '#fbf6e6'; g.font = '600 14px monospace'; g.textAlign = 'left'; g.fillText('Round ' + (battle.round + (playing ? 0 : 1)), 10, 20);
+    g.fillStyle = 'rgba(28,20,36,.7)'; g.fillRect(0, 0, 130, 30); g.fillStyle = '#fbf6e6'; g.font = '600 14px monospace'; g.textAlign = 'left'; g.fillText('Round ' + (battle.round + (resolved ? 0 : 1)), 10, 20);
   }
   requestAnimationFrame(battleLoop);
 
@@ -565,6 +623,7 @@
     orders = battle.activeFighters(0).map(f => ({key: f.key, action: null}));
     openKey = orders[0]?.key || null; targetFor = null;
     renderOrders();
+    if (orders[0]) chooseFor(orders[0]);
   }
   function describe(action) {
     if (!action) return 'Choose an action';
@@ -588,7 +647,7 @@
       const mid = document.createElement('div');
       mid.innerHTML = `<div class="who">${f.name} <span class="slot">acts ${ordinal(slots[k]?.place ?? k + 1)} of ${total}</span></div><div class="what">${elChip(f.element)} HP ${Math.max(0, f.hp)}/${f.max} · ${describe(o.action)}</div>`;
       mid.style.cursor = 'pointer';
-      mid.addEventListener('click', () => { openKey = openKey === o.key ? null : o.key; targetFor = null; renderOrders(); });
+      mid.addEventListener('click', () => { if (!playing && !spectate) chooseFor(o); });
       row.appendChild(mid);
       const mv = document.createElement('div'); mv.className = 'move';
       if (orders.length > 1) {
@@ -600,7 +659,6 @@
         }
       }
       row.appendChild(mv);
-      if (openKey === o.key && !playing) row.appendChild(choicesFor(f, o));
       box.appendChild(row);
     });
     $('slots').textContent = orders.length > 1
@@ -609,65 +667,150 @@
     $('fight').disabled = playing || orders.some(o => !o.action);
     $('auto').disabled = playing;
   }
-  function multTag(mult) { return mult >= 2 ? ' <em>strong</em>' : mult <= 0.5 ? ' <em>weak</em>' : ''; }
-  function choicesFor(f, o) {
-    const box = document.createElement('div'); box.className = 'choices';
-    const foes = battle.activeFighters(1), friends = battle.activeFighters(0);
-    const set = action => { o.action = action; const next = orders.find(q => !q.action); openKey = next ? next.key : null; targetFor = null; renderOrders(); };
-    for (const id of f.moves) {
-      const m = A.MOVES[id];
-      if (m.kind === 'hit' || m.kind === 'drain') {
-        const sub = document.createElement('span'); sub.className = 'sub'; sub.textContent = m.name + (m.element ? ` (${A.ELEMENT_NAMES[m.element]})` : '') + (m.kind === 'drain' ? ', heals by half the damage' : ''); box.appendChild(sub);
-        for (const t of foes) {
-          const b = document.createElement('button'); b.type = 'button';
-          const est = Math.round(battle.estimate(f, id, t));
-          b.innerHTML = `→ ${t.name}${multTag(A.multiplier(m.element, t.element))}<i>about ${est} damage${est >= t.hp ? ', knocks out' : ''}</i>`;
-          b.addEventListener('click', () => set({type: 'move', move: id, target: t.key}));
-          box.appendChild(b);
-        }
-      } else if (m.kind === 'heal') {
-        const sub = document.createElement('span'); sub.className = 'sub'; sub.textContent = `${m.name}: restores 35% health`; box.appendChild(sub);
-        for (const t of friends) {
-          const b = document.createElement('button'); b.type = 'button';
-          b.innerHTML = `→ ${t.key === f.key ? 'itself' : t.name}<i>HP ${t.hp}/${t.max}</i>`;
-          b.addEventListener('click', () => set({type: 'move', move: id, target: t.key}));
-          box.appendChild(b);
-        }
-      } else {
-        const b = document.createElement('button'); b.type = 'button';
-        b.innerHTML = m.kind === 'sweep' ? `${m.name} (${A.ELEMENT_NAMES[m.element]})<i>hits every foe, weaker</i>` : `${m.name}<i>next hit does 60% more</i>`;
-        b.addEventListener('click', () => set({type: 'move', move: id, target: null}));
-        box.appendChild(b);
-      }
-    }
-    const sub = document.createElement('span'); sub.className = 'sub'; sub.textContent = 'Other'; box.appendChild(sub);
-    const gb = document.createElement('button'); gb.type = 'button'; gb.innerHTML = 'Guard<i>takes half damage this round</i>';
-    gb.addEventListener('click', () => set({type: 'guard'})); box.appendChild(gb);
-    for (const r of battle.bench(0)) {
-      if (orders.some(q => q !== o && q.action && q.action.type === 'swap' && q.action.with === r.key)) continue;
-      const b = document.createElement('button'); b.type = 'button';
-      b.innerHTML = `Swap for ${r.name}${multTag(Math.max(...foes.map(e => A.multiplier(r.element, e.element))))}<i>${A.ELEMENT_NAMES[r.element]} · HP ${r.hp}/${r.max} · uses this turn</i>`;
-      b.addEventListener('click', () => set({type: 'swap', with: r.key}));
-      box.appendChild(b);
-    }
-    return box;
+  const multWord = mult => (mult >= 2 ? ' · strong' : mult <= 0.5 ? ' · weak' : '');
+
+  // ---- the command box, Game Boy style: a text panel and a 2 × 2 menu with a ▶ cursor ----
+  const SPEED = 130;
+  const cmd = {cells: [], cursor: 0, onPick: null, interactive: false};
+  function boxText(html) { $('cb-text').innerHTML = html; }
+  function boxMenu(cells, {cursor = 0, onPick = null, interactive = false} = {}) {
+    Object.assign(cmd, {cells, cursor, onPick, interactive});
+    const m = $('cb-menu'); m.innerHTML = ''; m.hidden = !cells.length;
+    cells.forEach((c, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'cb-cell' + (c.disabled ? ' off' : '');
+      b.innerHTML = `<span class="cur">▶</span><span class="lab">${c.label}</span>${c.sub ? `<small>${c.sub}</small>` : ''}`;
+      b.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && cmd.interactive && !c.disabled && cmd.cursor !== i) setCursor(i); });
+      b.addEventListener('click', () => { if (cmd.interactive && !c.disabled) { setCursor(i); press(i); } });
+      m.appendChild(b);
+    });
+    $('cb-info').innerHTML = '';
+    if (cells.length) setCursor(Math.min(cursor, cells.length - 1));
   }
-  $('auto').addEventListener('click', () => {
-    const mine = A.plan(battle, 0, 1);
-    orders = mine.map(q => ({key: q.key, action: q.action}));
-    openKey = null; renderOrders();
+  function setCursor(i) {
+    cmd.cursor = i;
+    [...$('cb-menu').children].forEach((b, k) => b.classList.toggle('on', k === i));
+    const c = cmd.cells[i]; $('cb-info').innerHTML = c && c.info ? c.info : '';
+  }
+  function press(i) {
+    const b = $('cb-menu').children[i]; if (!b) return;
+    b.classList.add('press'); setTimeout(() => b.classList.remove('press'), 170);
+    if (cmd.onPick) { const fn = cmd.onPick; fn(cmd.cells[i], i); }
+  }
+  addEventListener('keydown', e => {
+    if ($('s-battle').hidden || !cmd.interactive || playing) return;
+    const n = cmd.cells.length; let c = cmd.cursor;
+    if (e.key === 'ArrowLeft' && c % 2) c--; else if (e.key === 'ArrowRight' && c % 2 === 0 && c + 1 < n) c++;
+    else if (e.key === 'ArrowUp' && c >= 2) c -= 2; else if (e.key === 'ArrowDown' && c + 2 < n) c += 2;
+    else if (e.key === 'Enter' || e.key === ' ') { if (!cmd.cells[c].disabled) press(c); e.preventDefault(); return; }
+    else if (e.key === 'Escape' || e.key === 'Backspace') { const k = cmd.cells.findIndex(x => x.back); if (k >= 0) press(k); return; }
+    else return;
+    e.preventDefault(); setCursor(c);
   });
+
+  // what each menu holds for fighter f
+  const moveInfo = m => `TYPE/${m.element ? A.ELEMENT_NAMES[m.element].toUpperCase() : 'PLAIN'}${m.power ? ' · POWER ' + m.power : ''} · ${{hit: 'one foe', drain: 'one foe, heals half', sweep: 'all foes', heal: 'heals 35%', focus: 'next hit +60%'}[m.kind]}`;
+  function mainCells(f, human) {
+    return [
+      {label: 'FIGHT', go: 'fight', info: 'Use one of its moves.'},
+      {label: 'SWAP', go: 'swap', disabled: !battle.bench(f.side).length, info: 'Bring in a fighter from reserve. Uses this turn.'},
+      {label: 'GUARD', go: 'guard', info: 'Take half damage this round.'},
+      {label: 'AUTO', go: 'auto', disabled: !human, info: human ? `Let ${agentName($('helper').value)} choose for everyone.` : ''},
+    ];
+  }
+  const moveCells = f => [...f.moves.map(id => { const m = A.MOVES[id]; return {label: m.name, sub: m.element ? A.ELEMENT_NAMES[m.element] : 'Plain', move: id, info: moveInfo(m)}; }), {label: 'BACK', back: true}];
+  function targetCells(f, id) {
+    const m = A.MOVES[id], list = m.kind === 'heal' ? battle.activeFighters(f.side) : battle.activeFighters(1 - f.side);
+    return [...list.map(t => ({label: t.key === f.key ? 'ITSELF' : t.name, target: t.key,
+      sub: m.kind === 'heal' ? `HP ${t.hp}/${t.max}` : `~${Math.round(battle.estimate(f, id, t))} dmg${multWord(A.multiplier(m.element, t.element))}`})), {label: 'BACK', back: true}];
+  }
+  const swapCells = (f, taken) => [...battle.bench(f.side).filter(r => !taken.includes(r.key)).map(r => ({label: r.name, with: r.key, sub: `${A.ELEMENT_NAMES[r.element]} · HP ${r.hp}/${r.max}`})), {label: 'BACK', back: true}];
+
+  // you choose with the box
+  function chooseFor(o) {
+    if (playing || spectate) return;
+    const f = battle.find(o.key);
+    openKey = o.key; renderOrders();
+    boxText(`What will <b>${f.name}</b> do?`);
+    const taken = () => orders.filter(q => q !== o && q.action && q.action.type === 'swap').map(q => q.action.with);
+    const done = action => { o.action = action; const next = orders.find(q => !q.action); if (next) chooseFor(next); else ready(); };
+    const main = () => boxMenu(mainCells(f, true), {interactive: true, onPick: c => {
+      if (c.go === 'fight') fight(); else if (c.go === 'swap') swap(); else if (c.go === 'guard') done({type: 'guard'}); else autoChoose();
+    }});
+    const fight = () => boxMenu(moveCells(f), {interactive: true, onPick: c => {
+      if (c.back) return main();
+      const m = A.MOVES[c.move];
+      if (m.kind === 'sweep' || m.kind === 'focus') return done({type: 'move', move: c.move, target: null});
+      boxMenu(targetCells(f, c.move), {interactive: true, onPick: t => (t.back ? fight() : done({type: 'move', move: c.move, target: t.target}))});
+    }});
+    const swap = () => boxMenu(swapCells(f, taken()), {interactive: true, onPick: c => (c.back ? main() : done({type: 'swap', with: c.with}))});
+    main();
+  }
+  function ready() {
+    openKey = null; renderOrders();
+    boxText('Everyone is ready.');
+    boxMenu([{label: 'GO', go: 'go', info: 'Play the round.'}, {label: 'REDO', go: 'redo', info: 'Choose again from the first fighter.'}],
+      {interactive: true, onPick: c => { if (c.go === 'go') playRound(); else { orders.forEach(q => { q.action = null; }); chooseFor(orders[0]); } }});
+  }
+
+  // an agent chooses: the cursor walks to each option and presses it, so you see what it picked
+  async function walkCursor(to) {
+    let c = cmd.cursor;
+    while (c !== to) {
+      if (c % 2 !== to % 2) c += to % 2 > c % 2 ? 1 : -1; else c += to > c ? 2 : -2;
+      setCursor(c); await sleep(SPEED);
+    }
+  }
+  async function showChoices(side, list, who) {
+    const taken = [];
+    for (const o of list) {
+      const f = battle.find(o.key), a = o.action;
+      if (!f || !a) continue;
+      boxText(`${who}<br>What will <b>${f.name}</b> do?`);
+      const steps = [], main = mainCells(f, false);
+      if (a.type === 'guard') steps.push([main, 2]);
+      else if (a.type === 'swap') { steps.push([main, 1]); const sc = swapCells(f, taken); steps.push([sc, Math.max(0, sc.findIndex(c => c.with === a.with))]); taken.push(a.with); }
+      else {
+        steps.push([main, 0]);
+        const mc = moveCells(f); steps.push([mc, Math.max(0, mc.findIndex(c => c.move === a.move))]);
+        const m = A.MOVES[a.move];
+        if (a.target && m.kind !== 'sweep' && m.kind !== 'focus') { const tc = targetCells(f, a.move); steps.push([tc, Math.max(0, tc.findIndex(c => c.target === a.target))]); }
+      }
+      for (const [cells, idx] of steps) { boxMenu(cells); await sleep(SPEED * 1.5); await walkCursor(idx); await sleep(SPEED); press(idx); await sleep(SPEED * 2); }
+    }
+  }
+  async function autoChoose() {
+    const id = $('helper').value;
+    cmd.interactive = false; boxText(`${agentName(id)} is thinking…`); boxMenu([]);
+    try {
+      const mine = await (await getAgent(id)).plan(battle, 0);
+      await showChoices(0, mine, agentName(id));
+      const byKey = Object.fromEntries(mine.map(q => [q.key, q.action]));
+      orders = mine.map(q => ({key: q.key, action: q.action})).concat(orders.filter(o => !byKey[o.key]).map(o => ({key: o.key, action: {type: 'guard'}})));
+      ready();
+    } catch (e) { log('The helper failed: ' + e.message); chooseFor(orders[0]); }
+  }
+  $('auto').addEventListener('click', () => { if (!playing && !spectate) autoChoose(); });
   $('fight').addEventListener('click', playRound);
 
   // ---- playing a round ----
-  function log(text) { const p = document.createElement('p'); p.innerHTML = text; $('log').prepend(p); while ($('log').children.length > 5) $('log').lastChild.remove(); }
-  const nameOf = key => { const f = battle.find(key); return `${f.side ? 'Their' : 'Your'} ${f.name}`; };
+  function log(text) {
+    const p = document.createElement('p'); p.innerHTML = text; $('log').prepend(p); while ($('log').children.length > 5) $('log').lastChild.remove();
+    if (playing || (battle && battle.winner != null)) { boxText(text); boxMenu([]); }
+  }
+  const nameOf = key => { const f = battle.find(key); return spectate ? `${f.name} (${f.side ? 'right' : 'left'})` : `${f.side ? 'Their' : 'Your'} ${f.name}`; };
+  let resolved = false;   // the engine has played this round and the page is replaying it
   async function playRound() {
-    playing = true; openKey = null; renderOrders();
+    playing = true; openKey = null; resolved = false;
+    if (!spectate) renderOrders();
+    const ours = spectate ? await spectate.agents[0].plan(battle, 0) : orders.map(o => ({key: o.key, action: o.action}));
+    const theirs = spectate ? await spectate.agents[1].plan(battle, 1) : await opponentAgent.plan(battle, 1);
+    if (!battle) return;
+    if (spectate) { cmd.interactive = false; await showChoices(0, ours, `Left · ${agentName(spectate.ids[0])}`); await showChoices(1, theirs, `Right · ${agentName(spectate.ids[1])}`); if (!battle || !spectate) return; }
+    cmd.interactive = false; boxMenu([]);
     const before = {}, activeBefore = battle.sides.map(x => x.active.slice());
     for (const side of battle.sides) for (const f of side.fighters) before[f.key] = f.hp;
     // the engine resolves the whole round at once; we rewind health and the field, then replay its events
-    const events = battle.playRound([orders.map(o => ({key: o.key, action: o.action})), A.plan(battle, 1, 1)]);
+    const events = battle.playRound([ours, theirs]); resolved = true;
     const after = {}, activeAfter = battle.sides.map(x => x.active.slice());
     for (const side of battle.sides) for (const f of side.fighters) { after[f.key] = f.hp; f.hp = before[f.key]; }
     battle.sides.forEach((x, k) => { x.active = activeBefore[k].slice(); });
@@ -718,9 +861,20 @@
     // settle on the engine's final state
     for (const side of battle.sides) for (const f of side.fighters) { f.hp = after[f.key]; view[f.key].guard = false; if (f.hp > 0) view[f.key].alpha = 1; }
     battle.sides.forEach((s, k) => { s.active = activeAfter[k]; });
-    playing = false;
+    playing = false; resolved = false;
+    if (spectate) { if (battle.winner != null || battle.round >= 60) finishSpectate(); return; }
     if (battle.winner != null) return finish(battle.winner === 0);
     newRound();
+  }
+
+  function finishSpectate() {
+    const w = battle.winner, r = $('result'); r.hidden = false;
+    const label = w === 0 ? `${agentName(spectate.ids[0])} wins` : w === 1 ? `${agentName(spectate.ids[1])} wins` : 'A draw';
+    const llmNote = spectate.agents.filter(a => a.stats).map(a => `${a.name}: ${a.stats.calls} calls${a.stats.repaired ? `, ${a.stats.repaired} unusable answers replaced by Guard` : ''}${a.stats.error ? ` (last error: ${a.stats.error})` : ''}`).join('; ');
+    r.innerHTML = `<h2 class="sc">${label}</h2><p class="note2">${battle.round} rounds.${llmNote ? ' ' + llmNote + '.' : ''}</p><div class="bactions"><button class="rbtn" id="sp-again" type="button">Watch again, new teams</button><button class="rbtn alt" id="sp-back" type="button">Back</button></div>`;
+    const {ids, format, back} = spectate;
+    $('sp-again').addEventListener('click', () => startSpectate(ids, format));
+    $('sp-back').addEventListener('click', () => { spectate = null; battle = null; show(back); if (back === 's-map') openMap(false); });
   }
 
   // ---- after a battle: experience and levels ----
@@ -750,6 +904,29 @@
     const row = document.createElement('div'); row.className = 'bactions'; row.appendChild(b); r.appendChild(row);
     log(won ? `You beat ${o.name}!` : `${o.name} wins this time.`);
   }
+
+  // ---- agents section ----
+  for (const sel of ['helper', 'ag-a', 'ag-b']) {
+    const el = $(sel);
+    for (const [id, label] of AGENT_LIST) { const o = document.createElement('option'); o.value = id; o.textContent = label; el.appendChild(o); }
+  }
+  $('helper').value = 'tactics'; $('ag-a').value = 'uct'; $('ag-b').value = 'tactics';
+  $('ag-watch').addEventListener('click', () => startSpectate([$('ag-a').value, $('ag-b').value], +$('ag-format').value).catch(e => alert(e.message)));
+  (function llmForm() {
+    const c = llmSettings();
+    $('llm-provider').value = c.provider || 'anthropic'; $('llm-key').value = c.key || ''; $('llm-model').value = c.model || ''; $('llm-base').value = c.base || '';
+    const saveIt = () => { try { localStorage.setItem(LLM_KEY, JSON.stringify({provider: $('llm-provider').value, key: $('llm-key').value.trim(), model: $('llm-model').value.trim(), base: $('llm-base').value.trim()})); } catch {} $('llm-status').textContent = 'Saved in this browser only.'; };
+    for (const id of ['llm-provider', 'llm-key', 'llm-model', 'llm-base']) $(id).addEventListener('change', saveIt);
+    $('llm-forget').addEventListener('click', () => { try { localStorage.removeItem(LLM_KEY); } catch {} $('llm-key').value = ''; $('llm-status').textContent = 'Key removed.'; });
+  })();
+  fetch('results.json?v=1').then(r => (r.ok ? r.json() : null)).then(res => {
+    if (!res) return;
+    const order = res.names.map((n, i) => i).sort((x, y) => res.elo[y] - res.elo[x]);
+    const head = `<tr><th>Agent</th><th>Elo</th><th>vs Tactics</th></tr>`;
+    const t = res.names.indexOf('tactics');
+    $('tourney').innerHTML = head + order.map(i => `<tr><td>${agentName(res.names[i])}</td><td><b>${res.elo[i]}</b></td><td>${i === t ? '–' : Math.round(100 * res.table[i][t]) + '%'}</td></tr>`).join('');
+    $('tourney-note').textContent = res.note || '';
+  }).catch(() => {});
 
   // ---- start ----
   load();

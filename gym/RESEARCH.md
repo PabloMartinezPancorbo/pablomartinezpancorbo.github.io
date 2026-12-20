@@ -283,6 +283,29 @@ Balance of the journey with the tactics policy playing the player's side and cou
 
 Why it's interesting for RL: simultaneous moves, partial matchups (elements), a combinatorial action per round (action and order for up to three fighters), and long-horizon credit for swapping. Next: a learned opponent and player (self-play policy gradient over per-fighter action heads, with the tactics policy as baseline), measured as win rate against tactics on held-out team draws.
 
+### Rune Arena agents: search, deep RL, JEPA, return-conditioned and LLM (20 December 2026)
+
+Harness in `gym/arena/agents.js`: 13 actions per fighter (3 moves × 3 targets, Guard, Swap with reserve 0–2) with legality masks; a 226-number view per fighter's choice (team layout, which fighter, what each action is worth now, teammates' choices this round); a battle clone for search. Each fighter's choice is one decision, so a round is a short chain of decisions with the round's reward at the end. Evaluation (`train/arena-eval.js`): 60 held-out draws (seeds 20000+) per pairing, each played from both sides, formats cycling 1v1/2v2/3v3, all level 3; Elo by Bradley–Terry, Tactics = 1000.
+
+| Agent | Elo | vs Tactics | Notes |
+|---|---|---|---|
+| MCTS, decoupled UCT (240 iterations, 4 options per fighter, tactics rollouts) | 1063 | 59% | best overall; beats every learned agent 63–78% |
+| Behaviour cloning of tactics | 1001 | 50% | 3 epochs on 66k decisions |
+| Tactics (built-in) | 1000 | – | |
+| PPO from cloned tactics (30k battles, lr 1e-4) | 992 | 49% | RL fine-tuning held the cloned level but did not improve it |
+| Return-conditioned policy (DT-style, one step of context) | 982 | 48% | 4 epochs on 367k logged decisions, asked for a win |
+| PPO from scratch (40k battles) | 915 | 37% | plateaued at 35–43% from 7.5k battles on |
+| JEPA world model (E 184→128→32, P, V; EMA target encoder) | 882 | 35% | next-embedding error 0.71 vs 4.30 for predicting the mean; plans one round ahead against 4 likely replies |
+| MCTS, regret matching (RM+, importance-weighted, purified average strategy) | 868 | 28% | mixed play costs it against exploitable opponents |
+| Double DQN (30k battles) | 819 | 28% | slowest learner here |
+| Random | 391 | 5% | |
+
+What it means: the hand-written tactics encode the key facts (take knockouts, use the element wheel) and are hard to beat by learning from scratch with a few tens of thousands of battles; cloning them and searching on top of them work. Search wins because it looks ahead through simultaneous choices. JEPA learns a good predictive embedding but plans only one round ahead with a value head trained on mixed-quality play; its value estimate, not its prediction, is the weak part.
+
+LLM agents (`llmAgent`, page with the user's key, `train/arena-llm.js` with an env key): "LLM" picks every order from a text description with numbered options; "LLM + search" asks for 3 plans and lets UCT choose among them (PokéChamp-style). Plumbing tested with a stand-in model (tactics answers: 53% vs tactics, no unparseable answers); not yet scored with a real model.
+
+Next, highest yield first: (1) PPO/DDQN with search targets (expert iteration: train the network on UCT's choices, then search with the network as prior and value, AlphaZero-style); (2) JEPA with multi-round latent rollouts and a value trained on UCT-quality play; (3) a real decision transformer over the round history; (4) score Claude and other LLMs with `train/arena-llm.js`, direct vs + search; (5) more evaluation battles (240+ per pairing) to separate the middle of the table.
+
 ## References
 
 - Mnih et al. (2015). Human-level control through deep reinforcement learning. *Nature* 518.
