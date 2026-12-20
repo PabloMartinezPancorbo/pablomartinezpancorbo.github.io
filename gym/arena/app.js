@@ -110,6 +110,14 @@
   const GATES = [{x: 12, y: 4}, {x: 21, y: 7}, {x: 27, y: 7}, {x: 36, y: 5}, {x: 43, y: 6}];
   const ALTAR = {x: 47, y: 6};
   const COATS = [['#6b9a3a', '#c4842e'], ['#3a7a5a', '#2a2a2a'], ['#8a3a9a', '#e8d070'], ['#c4402e', '#1c1424'], ['#e8e0c8', '#9a9a9a']];
+  // buildings span several tiles: x, y is the top-left tile
+  const BUILDINGS = [
+    {x: 1, y: 1, w: 3, h: 3, kind: 'house', roof: '#c4402e'},
+    {x: 5, y: 1, w: 3, h: 3, kind: 'house', roof: '#3b6fb6'},
+    {x: 1, y: 8, w: 3, h: 3, kind: 'house', roof: '#5fae4e'},
+    {x: 5, y: 8, w: 4, h: 3, kind: 'house', roof: '#8a5a32'},
+    {x: 46, y: 3, w: 3, h: 3, kind: 'shrine'},
+  ];
   const grid = buildMap();
 
   function buildMap() {
@@ -131,7 +139,7 @@
     wall(36, 'R', GATES[3]); wall(43, 'P', GATES[4]);
     for (let y = 1; y < H - 1; y++) for (let x = 44; x < W - 1; x++) g[y][x] = '#';
     g[ALTAR.y][ALTAR.x] = 'A';
-    for (const [x, y] of [[2, 2], [5, 2], [2, 9], [6, 10]]) g[y][x] = 'H';
+    for (const b of BUILDINGS) for (let y = b.y; y < b.y + b.h; y++) for (let x = b.x; x < b.x + b.w; x++) g[y][x] = b.kind === 'shrine' ? 'Q' : 'H';
     // scatter trees, rocks and flowers on grass, never on or beside the road
     const nearRoad = (x, y) => [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => g[y + dy] && g[y + dy][x + dx] === '=');
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
@@ -168,13 +176,54 @@
     else if (kind === 'P') { px('#cfc6b0', 0, 0, T, T); px('#1c1424', 4, 0, 12, T); px('#e8e0c8', 5, 0, 10, T); px('#b8ae96', 12, 0, 3, T); px('#8a3a9a', 4, 2, 12, 2); }
     else if (kind === '#') { px('#cfc6b0', 0, 0, T, T); px('#b8ae96', 0, 9, T, 1); px('#b8ae96', 9, 0, 1, 9); px('#b8ae96', 3, 10, 1, 10); px('#b8ae96', 15, 10, 1, 10); }
     else if (kind === 'A') { px('#cfc6b0', 0, 0, T, T); px('#1c1424', 3, 6, 14, 12); px('#8a3a9a', 4, 7, 12, 10); px('#ffd34d', 8, 2 + frame, 4, 4); px('#fff1a0', 9, 3 + frame, 2, 2); }
-    else if (kind === 'H') { grass(); px('#1c1424', 2, 8, 16, 11); px('#e8d8b8', 3, 9, 14, 9); px('#8a5a32', 8, 12, 4, 6); g.fillStyle = '#1c1424'; g.beginPath(); g.moveTo(0, 9); g.lineTo(10, 1); g.lineTo(20, 9); g.fill(); g.fillStyle = '#c4402e'; g.beginPath(); g.moveTo(2, 8); g.lineTo(10, 2.5); g.lineTo(18, 8); g.fill(); }
+    else if (kind === 'Q') { px('#cfc6b0', 0, 0, T, T); }
+    else if (kind === 'H') { grass(); }
+    else if (kind === 'H_old') { grass(); px('#1c1424', 2, 8, 16, 11); px('#e8d8b8', 3, 9, 14, 9); px('#8a5a32', 8, 12, 4, 6); g.fillStyle = '#1c1424'; g.beginPath(); g.moveTo(0, 9); g.lineTo(10, 1); g.lineTo(20, 9); g.fill(); g.fillStyle = '#c4402e'; g.beginPath(); g.moveTo(2, 8); g.lineTo(10, 2.5); g.lineTo(18, 8); g.fill(); }
     tiles[key] = c; return c;
+  }
+  // a whole building drawn once, at 20 px per tile
+  const buildingArt = {};
+  function building(b) {
+    const key = b.kind + b.w + (b.roof || '');
+    if (buildingArt[key]) return buildingArt[key];
+    const c = document.createElement('canvas'); c.width = b.w * T; c.height = b.h * T;
+    const g = c.getContext('2d'), px = (col, x, y, w = 1, h = 1) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+    const W2 = c.width, H2 = c.height, O = '#1c1424';
+    if (b.kind === 'house') {
+      const roofH = 26, wallTop = roofH - 2;
+      // chimney
+      px(O, W2 - 18, 2, 8, 14); px('#8a6a5a', W2 - 17, 3, 6, 12);
+      // walls
+      px(O, 3, wallTop, W2 - 6, H2 - wallTop - 2); px('#efe2c4', 4, wallTop + 1, W2 - 8, H2 - wallTop - 4);
+      px('#d8c8a4', 4, H2 - 10, W2 - 8, 7);
+      for (let x = 4; x < W2 - 4; x += 8) px('#d8c8a4', x, wallTop + 1, 1, H2 - wallTop - 11);
+      // roof: a wide gable with tile rows
+      g.fillStyle = O; g.beginPath(); g.moveTo(0, roofH + 1); g.lineTo(W2 / 2, 0); g.lineTo(W2, roofH + 1); g.fill();
+      g.fillStyle = b.roof; g.beginPath(); g.moveTo(3, roofH - 1); g.lineTo(W2 / 2, 3); g.lineTo(W2 - 3, roofH - 1); g.fill();
+      g.save(); g.beginPath(); g.moveTo(3, roofH - 1); g.lineTo(W2 / 2, 3); g.lineTo(W2 - 3, roofH - 1); g.clip();
+      g.fillStyle = 'rgba(0,0,0,.18)'; for (let y = 8; y < roofH; y += 5) g.fillRect(0, y, W2, 1);
+      g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(0, 0, W2 / 2, roofH); g.restore();
+      // door and windows
+      const dx = Math.round(W2 / 2 - 5);
+      px(O, dx - 1, H2 - 20, 12, 18); px('#8a5a32', dx, H2 - 19, 10, 17); px('#ffd34d', dx + 7, H2 - 11, 2, 2);
+      for (const wx of [8, W2 - 20]) { px(O, wx - 1, wallTop + 7, 14, 12); px('#8cc8ff', wx, wallTop + 8, 12, 10); px('#d2f1ff', wx + 1, wallTop + 9, 4, 3); px(O, wx + 5, wallTop + 8, 1, 10); px(O, wx, wallTop + 12, 12, 1); px('#5fae4e', wx - 1, wallTop + 19, 14, 3); }
+      px('#a08a6e', dx - 2, H2 - 3, 14, 3);
+    } else {
+      // shrine: stone steps, four columns, a purple roof with a gold rune
+      px(O, 1, H2 - 10, W2 - 2, 10); px('#e8e0c8', 2, H2 - 9, W2 - 4, 3); px('#cfc6b0', 2, H2 - 6, W2 - 4, 3); px('#b8ae96', 2, H2 - 3, W2 - 4, 2);
+      px(O, 4, 18, W2 - 8, H2 - 28); px('#5a4a7a', 5, 19, W2 - 10, H2 - 30);
+      for (let k = 0; k < 4; k++) { const cx = 6 + k * Math.round((W2 - 18) / 3); px(O, cx - 1, 18, 8, H2 - 28); px('#f4efe0', cx, 18, 6, H2 - 28); px('#cfc6b0', cx + 4, 18, 2, H2 - 28); }
+      g.fillStyle = O; g.beginPath(); g.moveTo(0, 20); g.lineTo(W2 / 2, 1); g.lineTo(W2, 20); g.fill();
+      g.fillStyle = '#8a3a9a'; g.beginPath(); g.moveTo(3, 18); g.lineTo(W2 / 2, 4); g.lineTo(W2 - 3, 18); g.fill();
+      px(O, 0, 18, W2, 4); px('#ffd34d', 1, 19, W2 - 2, 2);
+      px('#ffd34d', W2 / 2 - 3, 9, 6, 6); px('#fff1a0', W2 / 2 - 1, 11, 2, 2);
+    }
+    buildingArt[key] = c; return c;
   }
   const blocked = (x, y) => {
     if (x < 0 || y < 0 || x >= W || y >= H) return true;
     const k = grid[y][x];
-    return 'tTR~PH'.includes(k);
+    return 'tTR~PHQ'.includes(k);
   };
 
   const mapCanvas = $('map'), mg = mapCanvas.getContext('2d');
@@ -319,6 +368,8 @@
       const k = grid[y][x], frame = k === '~' || k === 'B' ? waterFrame : k === 'A' ? waterFrame : 0;
       mg.drawImage(tile(k, frame), Math.round((x - cx) * P), Math.round((y - cy) * P), P, P);
     }
+    for (const b of BUILDINGS) if (b.x < cx + VW + 1 && b.x + b.w > cx && b.y < cy + VH + 1 && b.y + b.h > cy)
+      mg.drawImage(building(b), Math.round((b.x - cx) * P), Math.round((b.y - cy) * P), b.w * P, b.h * P);
     // people and fighters, back to front
     const things = [];
     const party = save.party;
