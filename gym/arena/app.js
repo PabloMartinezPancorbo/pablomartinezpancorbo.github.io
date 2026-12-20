@@ -2,7 +2,9 @@
 (function () {
   'use strict';
   const A = Arena, SP = ArenaSprites, $ = id => document.getElementById(id);
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let agentRun = null;    // an agent playing the journey: {id, agent, userSave, stats, t0}
+  const speedF = () => (agentRun ? +document.getElementById('run-speed').value || 1 : 1);
+  const sleep = ms => new Promise(r => setTimeout(r, ms / speedF()));
   const SAVE = 'rune-arena-v1';
   const EL_COLOUR = {flame: '#ffb36b', frost: '#bfe8fb', storm: '#fff1a0', tide: '#8cc8ff', stone: '#d8c4a4', leaf: '#a6dc7a'};
 
@@ -93,7 +95,7 @@
   // ---- saved journey ------------------------------------------------------------------------------------
   let save = null;
   function load() { try { save = JSON.parse(localStorage.getItem(SAVE)); } catch { save = null; } if (save && (!save.party || save.party.length !== 6)) save = null; }
-  function store() { try { localStorage.setItem(SAVE, JSON.stringify(save)); } catch {} }
+  function store() { if (agentRun) return; try { localStorage.setItem(SAVE, JSON.stringify(save)); } catch {} }
 
   function show(id) { for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id; }
 
@@ -256,11 +258,25 @@
     }
     buildingArt[key] = c; return c;
   }
+  // the tile above each gap is where the opponent steps aside once beaten; until then a barricade shuts it
+  const barricaded = (x, y) => !!save && GATES.some((gq, i) => i >= save.beaten && gq.x === x && gq.y - 1 === y);
   const blocked = (x, y) => {
     if (x < 0 || y < 0 || x >= W || y >= H) return true;
     const k = grid[y][x];
-    return 'tTR~PHQ'.includes(k);
+    return 'tTR~PHQ'.includes(k) || barricaded(x, y);
   };
+  let fenceArt = null;
+  function fence() {
+    if (fenceArt) return fenceArt;
+    const c = document.createElement('canvas'); c.width = c.height = T;
+    const g = c.getContext('2d'), px = (col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+    for (const x of [1, 15]) { px('#1c1424', x, 3, 4, 16); px('#8a5a32', x + 1, 4, 2, 14); }
+    for (const y of [6, 12]) { px('#1c1424', 0, y, 20, 4); px('#c4945a', 1, y + 1, 18, 2); }
+    g.strokeStyle = '#1c1424'; g.lineWidth = 3; g.beginPath(); g.moveTo(4, 8); g.lineTo(16, 14); g.moveTo(16, 8); g.lineTo(4, 14); g.stroke();
+    g.strokeStyle = '#e8b878'; g.lineWidth = 1; g.beginPath(); g.moveTo(4, 8); g.lineTo(16, 14); g.moveTo(16, 8); g.lineTo(4, 14); g.stroke();
+    px('#c4402e', 8, 1, 4, 4); px('#1c1424', 9, 5, 2, 2);
+    return (fenceArt = c);
+  }
 
   const mapCanvas = $('map'), mg = mapCanvas.getContext('2d');
   mg.imageSmoothingEnabled = false;
@@ -338,6 +354,7 @@
     const row = $('talk-row'); row.innerHTML = '';
     buttons.forEach(([label, fn], k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'rbtn' + (k ? ' alt' : ''); b.textContent = label; b.addEventListener('click', fn); row.appendChild(b); });
     row.querySelector('button')?.focus({preventScroll: true});
+    if (agentRun && buttons.length) { const first = row.querySelector('button'); setTimeout(() => { if (first.isConnected && agentRun) first.click(); }, 900 / speedF()); }
   }
   function closeTalk() { $('talk').hidden = true; busy = false; }
 
@@ -374,6 +391,7 @@
       [['Battle!', () => { closeTalk(); rally = null; openLineup(i); }], ['Not now', () => { closeTalk(); dismissRally(); formUp(true); }]]));
   }
   function reachAltar() {
+    if (agentRun && save.beaten >= 5) { save.done = true; refreshHud(); return finishRun(); }
     if (save.beaten < 5) return say('The shrine', 'The altar is sealed. Five opponents still guard the road.', [['OK', closeTalk]]);
     save.done = true; store(); refreshHud();
     say('The shrine', 'The runes glow. Your team made it all the way: journey complete! Start a new journey to try another team.', [['New journey', restart], ['Stay a while', closeTalk]]);
@@ -387,11 +405,14 @@
   let lastTime = 0, waterFrame = 0;
   function mapLoop(now) {
     requestAnimationFrame(mapLoop);
-    if ($('s-map').hidden || !walker) return;
+    if ($('s-map').hidden || !walker || !save) return;
     const dt = Math.min(50, now - lastTime); lastTime = now;
     waterFrame = Math.floor(now / 500) % 2;
-    if (walker.t < 1) walker.t = Math.min(1, walker.t + dt / 150);
-    if (walker.t >= 1 && !busy) { const d = ['up', 'down', 'left', 'right'].find(k => held.has(k)); if (d) tryStep(d); }
+    if (walker.t < 1) walker.t = Math.min(1, walker.t + dt * speedF() / 150);
+    if (walker.t >= 1 && !busy) {
+      if (agentRun) agentStep();
+      else { const d = ['up', 'down', 'left', 'right'].find(k => held.has(k)); if (d) tryStep(d); }
+    }
     drawMap();
   }
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -404,6 +425,7 @@
       const k = grid[y][x], frame = k === '~' || k === 'B' ? waterFrame : k === 'A' ? waterFrame : 0;
       mg.drawImage(tile(k, frame), Math.round((x - cx) * P), Math.round((y - cy) * P), P, P);
     }
+    GATES.forEach((gq, i) => { if (i >= save.beaten) mg.drawImage(fence(), Math.round((gq.x - cx) * P), Math.round((gq.y - 1 - cy) * P), P, P); });
     for (const b of BUILDINGS) if (b.x < cx + VW + 1 && b.x + b.w > cx && b.y < cy + VH + 1 && b.y + b.h > cy)
       mg.drawImage(building(b), Math.round((b.x - cx) * P), Math.round((b.y - cy) * P), b.w * P, b.h * P);
     // people and fighters, back to front
@@ -461,6 +483,7 @@
   // ---- 3. choose who fights ----------------------------------------------------------------------------------
   let lineupFor = 0, lineup = [];
   function openLineup(i) {
+    if (agentRun) setTimeout(() => { if (!agentRun) return; $('lu-suggest').click(); setTimeout(() => agentRun && $('lu-go').click(), 600 / speedF()); }, 500 / speedF());
     lineupFor = i; lineup = [];
     const o = A.OPPONENTS[i], n = 2 * o.format;
     show('s-lineup');
@@ -505,6 +528,8 @@
 
   // ---- 4. the battle ----------------------------------------------------------------------------------------
   const bc = $('battle'), bg = bc.getContext('2d');
+  const FX = ArenaFX.create();
+  let lastFrame = performance.now();
   let battle = null, fought = [], orders = [], openKey = null, view = {}, floats = [], bursts = [], playing = false, scene = 0;
   const SCENES = [
     {sky: ['#bfe6ff', '#eef8ff'], hill: '#9ccf7a', ground: '#7cc86a', pad: '#5fae4e'},
@@ -516,22 +541,27 @@
 
   let spectate = null;     // {ids: [a, b], agents: [a, b], back} when watching two agents
   let opponentAgent = AG.tactics;
-  function startBattle(i, picks) {
+  const enemyBrainId = () => (agentRun ? $('run-enemy').value : $('enemy-brain').value);
+  async function startBattle(i, picks) {
     const o = A.OPPONENTS[i];
-    scene = i; fought = picks.map(k => save.party[k]); spectate = null; opponentAgent = AG.tactics;
+    opponentAgent = await getAgent(enemyBrainId());
+    scene = i; fought = picks.map(k => save.party[k]); spectate = null;
     battle = new A.Battle({format: o.format, teams: [fought.map(m => ({id: m.id, level: m.level})), o.team.map(id => ({id, level: o.level}))]});
     setupBattleView();
+    resetAnalysis([agentRun ? agentName(agentRun.id) : 'You', `${o.name} · ${agentName(enemyBrainId())}`]);
+    if (agentRun) $('plan').hidden = true;
     $('log').innerHTML = `<p>${o.name} wants to battle!</p>`;
     newRound();
   }
   async function startSpectate(ids, format) {
     const agents = await Promise.all(ids.map(getAgent));
     const pool = A.randomTeam(4 * format);
-    const back = [...document.querySelectorAll('.screen')].find(x => !x.hidden)?.id || 's-pick';
+    const back = 's-intro';
     spectate = {ids, agents, back: spectate ? spectate.back : back, format, token: Math.random()};
     scene = Math.floor(Math.random() * 5); fought = [];
     battle = new A.Battle({format, teams: [pool.slice(0, 2 * format), pool.slice(2 * format)].map(t => t.map(id => ({id, level: 3})))});
     setupBattleView();
+    resetAnalysis([`Left · ${agentName(ids[0])}`, `Right · ${agentName(ids[1])}`]);
     $('plan').hidden = true;
     $('log').innerHTML = `<p>${agentName(ids[0])} (left) against ${agentName(ids[1])} (right).</p>`;
     $('s-battle').scrollIntoView({behavior: 'smooth', block: 'start'});
@@ -544,7 +574,7 @@
   function setupBattleView() {
     view = {};
     for (const side of battle.sides) for (const f of side.fighters) view[f.key] = {hp: f.hp, alpha: 1, dx: 0, flash: 0, guard: false};
-    floats = []; bursts = []; playing = false;
+    floats = []; bursts = []; playing = false; FX.clear();
     show('s-battle'); $('result').hidden = true; $('plan').hidden = false;
   }
   function slotPositions(n, side) {
@@ -562,8 +592,10 @@
     drawBattle();
   }
   function drawBattle() {
-    const sc = SCENES[scene], g = bg;
+    const sc = SCENES[scene], g = bg, now = performance.now(), dt = now - lastFrame; lastFrame = now;
     g.imageSmoothingEnabled = false;
+    const [sx, sy] = FX.offset();
+    g.save(); g.translate(sx, sy);
     const sky = g.createLinearGradient(0, 0, 0, 260); sky.addColorStop(0, sc.sky[0]); sky.addColorStop(1, sc.sky[1]);
     g.fillStyle = sky; g.fillRect(0, 0, 960, 540);
     g.fillStyle = sc.hill; g.beginPath(); g.moveTo(0, 230);
@@ -596,14 +628,7 @@
       // ease the health bar towards the real value
       v.hp += (Math.max(0, f.hp) - v.hp) * 0.15;
     }
-    for (const b of bursts) {
-      b.t += 0.05; const r = 20 + b.t * 70;
-      g.globalAlpha = Math.max(0, 1 - b.t); g.strokeStyle = b.colour; g.lineWidth = 8;
-      g.beginPath(); g.arc(b.x, b.y, r, 0, 7); g.stroke();
-      for (let k = 0; k < 6; k++) { const a = k / 6 * 6.283 + b.t * 2; g.fillStyle = b.colour; g.fillRect(b.x + Math.cos(a) * r - 5, b.y + Math.sin(a) * r - 5, 10, 10); }
-      g.globalAlpha = 1;
-    }
-    bursts = bursts.filter(b => b.t < 1);
+    FX.draw(g, dt);
     for (const fl of floats) {
       fl.t += 0.02;
       g.globalAlpha = Math.max(0, 1 - fl.t * 0.8); g.textAlign = 'center';
@@ -612,6 +637,7 @@
       g.globalAlpha = 1;
     }
     floats = floats.filter(f => f.t < 1.2);
+    g.restore();
     g.fillStyle = 'rgba(28,20,36,.7)'; g.fillRect(0, 0, 130, 30); g.fillStyle = '#fbf6e6'; g.font = '600 14px monospace'; g.textAlign = 'left'; g.fillText('Round ' + (battle.round + (resolved ? 0 : 1)), 10, 20);
   }
   requestAnimationFrame(battleLoop);
@@ -623,7 +649,7 @@
     orders = battle.activeFighters(0).map(f => ({key: f.key, action: null}));
     openKey = orders[0]?.key || null; targetFor = null;
     renderOrders();
-    if (orders[0]) chooseFor(orders[0]);
+    if (agentRun) agentChooses(); else if (orders[0]) chooseFor(orders[0]);
   }
   function describe(action) {
     if (!action) return 'Choose an action';
@@ -778,11 +804,24 @@
       for (const [cells, idx] of steps) { boxMenu(cells); await sleep(SPEED * 1.5); await walkCursor(idx); await sleep(SPEED); press(idx); await sleep(SPEED * 2); }
     }
   }
+  async function agentChooses() {
+    const run = agentRun; if (!run) return;
+    cmd.interactive = false; boxText(`${agentName(run.id)} is thinking…`); boxMenu([]); thinking(0);
+    await sleep(200);
+    const mine = await run.agent.plan(battle, 0);
+    if (agentRun !== run || !battle) return;
+    showAnalysis(0, run.agent, mine);
+    await showChoices(0, mine, agentName(run.id));
+    if (agentRun !== run || !battle) return;
+    orders = mine.map(q => ({key: q.key, action: q.action}));
+    playRound();
+  }
   async function autoChoose() {
     const id = $('helper').value;
     cmd.interactive = false; boxText(`${agentName(id)} is thinking…`); boxMenu([]);
     try {
-      const mine = await (await getAgent(id)).plan(battle, 0);
+      const helper = await getAgent(id), mine = await helper.plan(battle, 0);
+      showAnalysis(0, helper, mine, `You · helper ${agentName(id)}`);
       await showChoices(0, mine, agentName(id));
       const byKey = Object.fromEntries(mine.map(q => [q.key, q.action]));
       orders = mine.map(q => ({key: q.key, action: q.action})).concat(orders.filter(o => !byKey[o.key]).map(o => ({key: o.key, action: {type: 'guard'}})));
@@ -802,10 +841,19 @@
   async function playRound() {
     playing = true; openKey = null; resolved = false;
     if (!spectate) renderOrders();
+    if (spectate) thinking(0);
     const ours = spectate ? await spectate.agents[0].plan(battle, 0) : orders.map(o => ({key: o.key, action: o.action}));
-    const theirs = spectate ? await spectate.agents[1].plan(battle, 1) : await opponentAgent.plan(battle, 1);
     if (!battle) return;
-    if (spectate) { cmd.interactive = false; await showChoices(0, ours, `Left · ${agentName(spectate.ids[0])}`); await showChoices(1, theirs, `Right · ${agentName(spectate.ids[1])}`); if (!battle || !spectate) return; }
+    if (spectate) showAnalysis(0, spectate.agents[0], ours);
+    else if (!agentRun && !analysisFromHelper) showAnalysis(0, null, ours);
+    analysisFromHelper = false;
+    thinking(1);
+    const enemy = spectate ? spectate.agents[1] : opponentAgent;
+    const theirs = await enemy.plan(battle, 1);
+    if (!battle) return;
+    showAnalysis(1, enemy, theirs);
+    addMoves(battle.round + 1, ours, theirs);
+    if (spectate) { const sp = spectate; cmd.interactive = false; await showChoices(0, ours, `Left · ${agentName(sp.ids[0])}`); if (spectate !== sp || !battle) return; await showChoices(1, theirs, `Right · ${agentName(sp.ids[1])}`); if (spectate !== sp || !battle) return; }
     cmd.interactive = false; boxMenu([]);
     const before = {}, activeBefore = battle.sides.map(x => x.active.slice());
     for (const side of battle.sides) for (const f of side.fighters) before[f.key] = f.hp;
@@ -814,12 +862,14 @@
     const after = {}, activeAfter = battle.sides.map(x => x.active.slice());
     for (const side of battle.sides) for (const f of side.fighters) { after[f.key] = f.hp; f.hp = before[f.key]; }
     battle.sides.forEach((x, k) => { x.active = activeBefore[k].slice(); });
-    for (const e of events) {
+    const mid = f => { const p = placeOf(f) || view[f.key].last || [480, 300]; return [p[0], p[1] - 60]; };
+    for (const [idx, e] of events.entries()) {
+      if (!battle) return;   // the battle was closed (mode switch) while replaying
       if (e.type === 'guard') { view[e.actor].guard = true; log(`${nameOf(e.actor)} guards.`); await sleep(350); continue; }
-      if (e.type === 'focus') { const f = battle.find(e.actor), p = placeOf(f); floats.push({text: 'Focus', x: p[0], y: p[1] - 140, colour: '#ffd34d', t: 0}); log(`${nameOf(e.actor)} focuses.`); await sleep(650); continue; }
+      if (e.type === 'focus') { const f = battle.find(e.actor), p = placeOf(f); FX.focus(mid(f)); floats.push({text: 'Focus', x: p[0], y: p[1] - 140, colour: '#ffd34d', t: 0}); log(`${nameOf(e.actor)} focuses.`); await sleep(650); continue; }
       if (e.type === 'swap') {
         const f = battle.find(e.actor), into = battle.find(e.into), s = battle.sides[f.side];
-        view[f.key].alpha = 1;
+        view[f.key].alpha = 1; FX.puff(mid(f));
         for (let a = 1; a >= 0; a -= 0.1) { view[f.key].alpha = a; await sleep(25); }
         const at = s.active.indexOf(s.fighters.indexOf(f)); s.active[at] = s.fighters.indexOf(into);
         view[into.key].alpha = 0; for (let a = 0; a <= 1; a += 0.1) { view[into.key].alpha = a; await sleep(25); } view[into.key].alpha = 1; view[f.key].alpha = 1;
@@ -828,24 +878,27 @@
       if (e.type === 'enter') {
         const f = battle.find(e.actor), gone = battle.find(e.replacing), s = battle.sides[f.side];
         const at = s.active.indexOf(s.fighters.indexOf(gone)); if (at >= 0) s.active[at] = s.fighters.indexOf(f);
-        view[f.key].alpha = 0; for (let a = 0; a <= 1; a += 0.1) { view[f.key].alpha = a; await sleep(25); } view[f.key].alpha = 1;
+        FX.puff(mid(f)); view[f.key].alpha = 0; for (let a = 0; a <= 1; a += 0.1) { view[f.key].alpha = a; await sleep(25); } view[f.key].alpha = 1;
         log(`${nameOf(f.key)} steps in.`); await sleep(300); continue;
       }
       const actor = battle.find(e.actor), m = A.MOVES[e.move], dir = actor.side === 0 ? 1 : -1;
-      for (let k = 0; k <= 6; k++) { view[actor.key].dx = dir * 40 * Math.sin(k / 6 * Math.PI); await sleep(22); }
+      // a sweep makes one hit event per foe: the wind-up only plays once
+      const prev = events[idx - 1], sweepCont = m.kind === 'sweep' && prev && prev.actor === e.actor && prev.move === e.move;
+      if (!sweepCont) for (let k = 0; k <= 6; k++) { view[actor.key].dx = dir * 40 * Math.sin(k / 6 * Math.PI); await sleep(22); }
       if (e.type === 'heal') {
         const t = battle.find(e.target), p = placeOf(t);
         t.hp = Math.min(t.max, t.hp + e.amount);
-        bursts.push({x: p[0], y: p[1] - 60, colour: '#8cf0a0', t: 0});
+        FX.heal(mid(t));
         floats.push({text: '+' + e.amount, x: p[0], y: p[1] - 70, colour: '#8cf0a0', t: 0});
         log(`${nameOf(actor.key)} uses ${m.name} on ${t.key === actor.key ? 'itself' : t.name}: +${e.amount} HP.`);
         await sleep(650); continue;
       }
       // a hit
-      const t = battle.find(e.target), p = placeOf(t);
+      const t = battle.find(e.target), p = placeOf(t), kind = m.element || 'plain';
+      await FX.cast(kind, mid(actor), mid(t), sweepCont ? 160 : 300);
+      FX.impact(kind, mid(t), e.mult >= 2);
       t.hp = Math.max(0, t.hp - e.damage);
-      if (e.drained) actor.hp = Math.min(actor.max, actor.hp + e.drained);
-      bursts.push({x: p[0], y: p[1] - 60, colour: m.element ? SP.PALETTES[m.element].a === '#ffffff' ? '#bfe8fb' : SP.PALETTES[m.element].l : '#ffffff', t: 0});
+      if (e.drained) { actor.hp = Math.min(actor.max, actor.hp + e.drained); FX.drain(mid(t), mid(actor)); }
       view[t.key].flash = 1;
       floats.push({text: String(e.damage), x: p[0], y: p[1] - 70, colour: '#ffffff', t: 0, big: e.mult >= 2});
       if (e.mult !== 1) floats.push({text: e.mult >= 2 ? 'Strong!' : 'Weak', x: p[0], y: p[1] - 105, colour: e.mult >= 2 ? '#ffd34d' : '#bfbfbf', t: 0});
@@ -854,10 +907,11 @@
       if (e.guarded) line += ' (guarded)';
       if (e.drained) line += `, drains ${e.drained}`;
       log(line + '.');
-      await sleep(600);
-      if (e.ko) { for (let a = 1; a >= 0; a -= 0.1) { view[t.key].alpha = a; await sleep(30); } log(`${nameOf(t.key)} is knocked out!`); await sleep(250); }
+      await sleep(sweepCont || (events[idx + 1] && events[idx + 1].actor === e.actor && events[idx + 1].move === e.move && m.kind === 'sweep') ? 260 : 600);
+      if (e.ko) { FX.ko(mid(t)); for (let a = 1; a >= 0; a -= 0.1) { view[t.key].alpha = a; await sleep(30); } log(`${nameOf(t.key)} is knocked out!`); await sleep(250); }
       if (e.target && events.indexOf(e) === events.length - 1) await sleep(100);
     }
+    if (!battle) return;
     // settle on the engine's final state
     for (const side of battle.sides) for (const f of side.fighters) { f.hp = after[f.key]; view[f.key].guard = false; if (f.hp > 0) view[f.key].alpha = 1; }
     battle.sides.forEach((s, k) => { s.active = activeAfter[k]; });
@@ -874,7 +928,7 @@
     r.innerHTML = `<h2 class="sc">${label}</h2><p class="note2">${battle.round} rounds.${llmNote ? ' ' + llmNote + '.' : ''}</p><div class="bactions"><button class="rbtn" id="sp-again" type="button">Watch again, new teams</button><button class="rbtn alt" id="sp-back" type="button">Back</button></div>`;
     const {ids, format, back} = spectate;
     $('sp-again').addEventListener('click', () => startSpectate(ids, format));
-    $('sp-back').addEventListener('click', () => { spectate = null; battle = null; show(back); if (back === 's-map') openMap(false); });
+    $('sp-back').addEventListener('click', () => { spectate = null; battle = null; intro(versusIntro); });
   }
 
   // ---- after a battle: experience and levels ----
@@ -903,14 +957,128 @@
     b.addEventListener('click', () => { battle = null; openMap(false); });
     const row = document.createElement('div'); row.className = 'bactions'; row.appendChild(b); r.appendChild(row);
     log(won ? `You beat ${o.name}!` : `${o.name} wins this time.`);
+    if (agentRun) {
+      agentRun.stats.battles++; if (!won) agentRun.stats.losses++;
+      runStatus();
+      if (agentRun.stats.losses >= 30) return finishRun(true);
+      setTimeout(() => { if (agentRun && b.isConnected) b.click(); }, 1800 / speedF());
+    }
   }
 
+  // ---- an agent plays the whole journey ----
+  async function startRun() {
+    if (agentRun) return;
+    const id = $('run-agent').value, agent = await getAgent(id);
+    agentRun = {id, agent, userSave: save, stats: {battles: 0, losses: 0}, t0: Date.now()};
+    save = {party: A.randomTeam(6).map(x => ({id: x, level: 1, xp: 0})), beaten: 0, pos: {...START}, done: false};
+    $('run-start').hidden = true; $('run-stop').hidden = false;
+    for (const id2 of ['run-agent', 'run-enemy']) $(id2).disabled = true;
+    runStatus(); openMap(false);
+  }
+  function runStatus() {
+    if (!agentRun) return;
+    const st = agentRun.stats;
+    $('run-status').textContent = `${agentName(agentRun.id)} vs ${agentName($('run-enemy').value)} enemies · ${save.beaten} of 5 won · ${st.battles} battles fought, ${st.losses} lost`;
+  }
+  // walk one step along the shortest path to the next opponent (or the altar)
+  function agentStep() {
+    const goal = save.beaten < 5 ? GATES[save.beaten] : ALTAR, start = walker.pos;
+    const key = (x, y) => x + ',' + y, prev = new Map([[key(start.x, start.y), null]]), q = [start];
+    while (q.length) {
+      const p = q.shift();
+      if (p.x === goal.x && p.y === goal.y) break;
+      for (const [dx, dy] of [[1, 0], [0, -1], [0, 1], [-1, 0]]) {
+        const x = p.x + dx, y = p.y + dy, k = key(x, y);
+        if (prev.has(k)) continue;
+        const isGoal = x === goal.x && y === goal.y;
+        if (!isGoal && (blocked(x, y) || trainerAt(x, y) || grid[y][x] === 'A')) continue;
+        prev.set(k, p); q.push({x, y});
+      }
+    }
+    let node = goal, before = prev.get(key(goal.x, goal.y));
+    if (before === undefined) return finishRun(true);
+    while (before && !(before.x === start.x && before.y === start.y)) { node = before; before = prev.get(key(node.x, node.y)); }
+    const dir = node.x > start.x ? 'right' : node.x < start.x ? 'left' : node.y > start.y ? 'down' : 'up';
+    tryStep(dir);
+  }
+  function finishRun(gaveUp = false) {
+    if (!agentRun) return;
+    const r = agentRun, st = r.stats, levels = save.party.map(m => `${A.BY_ID[m.id].name} Lv ${m.level}`).join(', ');
+    const msg = gaveUp
+      ? `<b>${agentName(r.id)}</b> stopped after ${st.battles} battles (${st.losses} lost), having beaten ${save.beaten} of 5 opponents.`
+      : `<b>${agentName(r.id)}</b> finished the journey against ${agentName($('run-enemy').value)} enemies: ${st.battles} battles, ${st.losses} lost, in ${Math.round((Date.now() - r.t0) / 1000)} s.<br>Team: ${levels}.`;
+    stopRun(msg);
+  }
+  function stopRun(msg) {
+    if (!agentRun) return;
+    save = agentRun.userSave; agentRun = null; battle = null; busy = false; rally = null;
+    $('run-start').hidden = false; $('run-stop').hidden = true;
+    for (const id2 of ['run-agent', 'run-enemy']) $(id2).disabled = false;
+    $('run-status').textContent = 'The agent picks a random team, walks the road and fights all five battles. Your own journey is kept safe.';
+    intro(msg || 'Stopped. Pick an agent and press Start to run it again.');
+  }
+
+  // ---- the analysis panel: what each side is thinking, and the moves so far (like a chess engine view) ----
+  let analysisFromHelper = false;
+  const esc = t => String(t).replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+  let anLabels = ['You', 'Enemy'];
+  function resetAnalysis(labels) {
+    anLabels = labels; $('moves').innerHTML = ''; setEval(0, '');
+    for (const side of [0, 1]) $('an-' + side).innerHTML = `<div class="who"><b>${esc(labels[side])}</b><span>${side ? 'right' : 'left'}</span></div><div class="note3">Waiting for the first round.</div>`;
+  }
+  function thinking(side) { const el = $('an-' + side); el.classList.add('thinking'); const n = el.querySelector('.note3'); if (n) n.textContent = 'Thinking…'; }
+  function setEval(v, label) {
+    // the bar shows the left side's share: an even battle is half and half
+    const pct = Math.round(50 + 50 * Math.max(-1, Math.min(1, v)));
+    const fill = $('eval-fill'), narrow = matchMedia('(max-width: 980px)').matches;
+    fill.style.height = narrow ? '100%' : pct + '%'; fill.style.width = narrow ? pct + '%' : '';
+    $('eval-num').textContent = v ? (v > 0 ? '+' : '') + v.toFixed(1) : '';
+    $('evalbar').title = label ? `Left side ${pct}% by ${label}` : 'Even';
+  }
+  function showAnalysis(side, agent, orders, label) {
+    const el = $('an-' + side); el.classList.remove('thinking');
+    if (label) analysisFromHelper = true;
+    const L = agent && agent.last;
+    let html = `<div class="who"><b>${esc(label || anLabels[side])}</b><span>${side ? 'right' : 'left'}</span></div>`;
+    if (!L) html += orders.map(o => `<div class="line best"><span>${esc(AG.actionText(battle, o))}</span><span>chosen</span></div>`).join('');
+    else {
+      html += L.lines.slice(0, 9).map(l => `<div class="line${l.best ? ' best' : ''}"><span>${esc(l.text)}</span><span>${esc(l.score)}</span></div>`).join('');
+      if (L.eval != null) html += `<div class="note3">Thinks it stands ${L.eval >= 0 ? '+' : ''}${L.eval.toFixed(2)} (${esc(L.evalLabel)})</div>`;
+      if (L.note) html += `<div class="note3">${esc(L.note)}</div>`;
+      if (L.eval != null) setEval(side === 0 ? L.eval : -L.eval, `${agent.name}, ${L.evalLabel}`);
+    }
+    el.innerHTML = html;
+  }
+  function addMoves(round, ours, theirs) {
+    const li = document.createElement('li');
+    li.innerHTML = `<em>${esc(AG.planText(battle, ours))}</em><br>${esc(AG.planText(battle, theirs))}`;
+    li.value = round; $('moves').appendChild(li); li.scrollIntoView({block: 'nearest'});
+  }
+
+  // ---- modes ----
+  const versusIntro = 'Choose two agents and a format above, then press <b>Watch</b>. The panel beside the battle shows what each one is thinking.';
+  function intro(html) { $('intro').innerHTML = html; show('s-intro'); }
+  let mode = 'play';
+  function setMode(m) {
+    if (agentRun && m !== 'agent') stopRun();
+    if (spectate && m !== 'versus') { spectate = null; battle = null; }
+    mode = m;
+    for (const b of document.querySelectorAll('#modes button')) b.classList.toggle('on', b.dataset.mode === m);
+    for (const k of ['play', 'agent', 'versus']) $('bar-' + k).hidden = k !== m;
+    if (m === 'play') { battle = null; if (save) openMap(false); else openPicker(); }
+    if (m === 'agent' && !agentRun) intro('Pick an agent and the brain of the enemies above, then press <b>Start</b>. It plays the whole journey: walking, choosing who fights, and every order in every battle.');
+    if (m === 'versus') intro(versusIntro);
+  }
+  for (const b of document.querySelectorAll('#modes button')) b.addEventListener('click', () => setMode(b.dataset.mode));
+  $('run-start').addEventListener('click', () => startRun().catch(e => alert(e.message)));
+  $('run-stop').addEventListener('click', () => stopRun());
+
   // ---- agents section ----
-  for (const sel of ['helper', 'ag-a', 'ag-b']) {
+  for (const sel of ['helper', 'ag-a', 'ag-b', 'enemy-brain', 'run-agent', 'run-enemy']) {
     const el = $(sel);
     for (const [id, label] of AGENT_LIST) { const o = document.createElement('option'); o.value = id; o.textContent = label; el.appendChild(o); }
   }
-  $('helper').value = 'tactics'; $('ag-a').value = 'uct'; $('ag-b').value = 'tactics';
+  $('helper').value = 'tactics'; $('ag-a').value = 'uct'; $('ag-b').value = 'tactics'; $('enemy-brain').value = 'tactics'; $('run-agent').value = 'uct'; $('run-enemy').value = 'tactics';
   $('ag-watch').addEventListener('click', () => startSpectate([$('ag-a').value, $('ag-b').value], +$('ag-format').value).catch(e => alert(e.message)));
   (function llmForm() {
     const c = llmSettings();

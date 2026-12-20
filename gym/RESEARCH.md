@@ -306,6 +306,12 @@ LLM agents (`llmAgent`, page with the user's key, `train/arena-llm.js` with an e
 
 Next, highest yield first: (1) PPO/DDQN with search targets (expert iteration: train the network on UCT's choices, then search with the network as prior and value, AlphaZero-style); (2) JEPA with multi-round latent rollouts and a value trained on UCT-quality play; (3) a real decision transformer over the round history; (4) score Claude and other LLMs with `train/arena-llm.js`, direct vs + search; (5) more evaluation battles (240+ per pairing) to separate the middle of the table.
 
+### Rune Arena: watching agents think, agents playing the whole journey (20 December 2026)
+
+Every agent now reports its reasoning after each decision (`agent.last`: an evaluation for its side, its top options with scores, a note): UCT and regret matching show their top joint plans with visit counts or mixture weights and win chances; DDQN shows Q-values; PPO, behaviour cloning and the return-conditioned policy show probabilities; JEPA shows the value it imagines after each plan; Tactics shows its rule scores; LLMs show the model's raw answer. The page has three modes: play the journey yourself (choose the enemies' brain), an agent plays the journey (team, walking by shortest path, lineup by counter-pick, every order), and agent vs agent, all with a chess-style analysis panel (evaluation bar, both sides' top lines, numbered move list).
+
+First full agent journey: behaviour cloning vs Tactics enemies cleared all five opponents in 9 battles (4 lost) at 4× speed. Next: run each agent through the journey many times headless and report battles-to-clear as a second benchmark beside Elo, since it rewards levelling and lineup choice as well as battle play.
+
 ## References
 
 - Mnih et al. (2015). Human-level control through deep reinforcement learning. *Nature* 518.

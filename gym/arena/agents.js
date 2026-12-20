@@ -112,9 +112,38 @@
   // fighters act fastest first, so each keeps its own speed slot
   const bySpeed = (b, side) => b.activeFighters(side).slice().sort((x, y) => y.spd - x.spd);
 
+  // ---- what an agent was thinking, for the analysis panel ----
+  // last = {eval: -1..1 for this side (or null), evalLabel, lines: [{text, score}], note}
+  function actionText(b, o) {
+    const f = b.find(o.key), a = o.action;
+    if (a.type === 'guard') return `${f.name}: Guard`;
+    if (a.type === 'swap') return `${f.name}: Swap → ${b.find(a.with).name}`;
+    const m = M[a.move], t = a.target && b.find(a.target);
+    return `${f.name}: ${m.name}${t ? ' → ' + (t.key === f.key ? 'itself' : t.name) : m.kind === 'sweep' ? ' → all' : ''}`;
+  }
+  const planText = (b, orders) => orders.map(o => actionText(b, o)).join(' · ');
+  const hpBalance = (b, side) => { const hp = s => b.sides[s].fighters.reduce((t, f) => t + Math.max(0, f.hp) / f.max, 0); return Math.tanh(hp(side) - hp(1 - side)); };
+  // per fighter: its top options under some scoring, best first
+  function perFighterLines(b, side, scoreOf, fmt) {
+    const lines = [];
+    for (const f of bySpeed(b, side)) {
+      const opts = b.options(f).map(o => ({o, s: scoreOf(f, o)})).sort((x, y) => y.s - x.s).slice(0, 3);
+      opts.forEach((x, k) => lines.push({text: (k ? '   ' : '') + actionText(b, {key: f.key, action: x.o}), score: fmt(x.s), best: k === 0}));
+    }
+    return lines;
+  }
+
   // ---- baselines ----
-  const random = {name: 'Random', plan: (b, side) => A.plan(b, side, 0)};
-  const tactics = {name: 'Tactics', plan: (b, side) => A.plan(b, side, 1)};
+  const random = {name: 'Random', plan(b, side) {
+    const orders = A.plan(b, side, 0);
+    this.last = {eval: hpBalance(b, side), evalLabel: 'health balance', lines: orders.map(o => ({text: actionText(b, o), score: 'random', best: true})), note: 'Picks any legal option.'};
+    return orders;
+  }};
+  const tactics = {name: 'Tactics', plan(b, side) {
+    const orders = A.plan(b, side, 1);
+    this.last = {eval: hpBalance(b, side), evalLabel: 'health balance', lines: perFighterLines(b, side, (f, o) => score(b, f, o), v => Math.round(v) + ' pts'), note: 'Rule scores: knock-outs, damage, heals, safe swaps.'};
+    return orders;
+  }};
 
   // ---- search ----
   // candidate joint orders for a side: each fighter's best few options by the tactics score, combined
@@ -180,6 +209,10 @@
           });
         }
         const st = stats[0];
+        const ranked = mine.map((m, i) => ({i, n: st.n[i], v: st.n[i] ? st.w[i] / st.n[i] : -1, p: kind === 'rm' ? st.avg[i] : st.n[i]})).sort((x, y) => y.p - x.p);
+        const totalP = ranked.reduce((t, r) => t + r.p, 0) || 1;
+        this.last = {eval: ranked[0].v, evalLabel: 'expected result', note: `${iterations} simulated rounds over ${mine.length} of its plans × ${theirs.length} replies.`,
+          lines: ranked.slice(0, 4).map((r, k) => ({text: planText(b, mine[r.i]), score: kind === 'rm' ? `${Math.round(100 * r.p / totalP)}% mix · win ${Math.round(50 + 50 * r.v)}%` : `${r.n} visits · win ${Math.round(50 + 50 * r.v)}%`, best: k === 0}))};
         let best = 0;
         if (kind === 'uct') { for (let i = 1; i < st.n.length; i++) if (st.n[i] > st.n[best]) best = i; }
         else {
@@ -198,13 +231,21 @@
     return {
       name, net,
       plan(b, side) {
-        const chosen = [];
+        const chosen = [], lines = [], isQ = /dqn/i.test(name);
+        let firstVal = null;
         for (const f of bySpeed(b, side)) {
           let x = features(b, f, chosen);
           if (extra) x = extra(x);
-          const a = argmaxMasked(net.forward(x), mask(b, f, chosen));
+          const q = net.forward(x), mk = mask(b, f, chosen), a = argmaxMasked(q, mk);
+          // show its top three: Q-values for DQN, probabilities for the policy networks
+          let mx = -Infinity; for (let i = 0; i < NA; i++) if (mk[i] && q[i] > mx) mx = q[i];
+          let sum = 0; const pr = new Float32Array(NA); for (let i = 0; i < NA; i++) if (mk[i]) { pr[i] = Math.exp(q[i] - mx); sum += pr[i]; }
+          const top = [...q.keys()].filter(i => mk[i]).sort((i, j) => q[j] - q[i]).slice(0, 3);
+          top.forEach((i, k) => lines.push({text: (k ? '   ' : '') + actionText(b, {key: f.key, action: decode(b, f, i)}), score: isQ ? 'Q ' + q[i].toFixed(2) : Math.round(100 * pr[i] / sum) + '%', best: k === 0}));
+          if (firstVal == null) firstVal = isQ ? Math.tanh(mx) : null;
           chosen.push({key: f.key, action: decode(b, f, a)});
         }
+        this.last = {eval: firstVal ?? hpBalance(b, side), evalLabel: firstVal != null ? 'its Q estimate' : 'health balance', lines, note: isQ ? 'Q: the return it expects from each option.' : 'Probability it gives each option.'};
         return chosen;
       },
     };
@@ -233,13 +274,14 @@
         // likely replies: the tactics plan plus a few of the opponent's strongest candidates
         const theirsAll = candidates(b, 1 - side, 3), theirs = [A.plan(b, 1 - side, 1)];
         for (let k = 0; k < replies - 1 && k < theirsAll.length; k++) theirs.push(theirsAll[Math.floor(random() * theirsAll.length)]);
-        let best = 0, bv = -Infinity;
-        mine.forEach((m, i) => {
+        const scored = mine.map((m, i) => {
           let v = 0;
           for (const t of theirs) v += model.V.forward(model.P.forward(jepaInput(z, b, side, m, t)))[0];
-          if (v > bv) { bv = v; best = i; }
-        });
-        return mine[best];
+          return {i, v: v / theirs.length};
+        }).sort((x, y) => y.v - x.v);
+        this.last = {eval: Math.max(-1, Math.min(1, model.V.forward(z)[0])), evalLabel: 'its value of the position', note: `Imagined the next round for ${mine.length} plans × ${theirs.length} replies in its embedding space.`,
+          lines: scored.slice(0, 4).map((x, k) => ({text: planText(b, mine[x.i]), score: 'value ' + x.v.toFixed(2), best: k === 0}))};
+        return mine[scored[0].i];
       },
     };
   }
@@ -308,9 +350,12 @@
         let text = '';
         try { text = await ask(prompt); } catch (e) { text = ''; stats.error = String(e.message || e); }
         stats.calls++;
-        if (mode === 'llm') { const r = parseAnswer(b, side, text); stats.repaired += r.repaired; return r.orders; }
+        const note = text ? 'Model said: ' + text.replace(/\s+/g, ' ').slice(0, 280) : `No answer${stats.error ? ': ' + stats.error : ''}.`;
+        if (mode === 'llm') { const r = parseAnswer(b, side, text); stats.repaired += r.repaired; this.last = {eval: null, lines: r.orders.map(o => ({text: actionText(b, o), score: '', best: true})), note}; return r.orders; }
         const plans = parsePlans(b, side, text); stats.repaired += plans.reduce((t, p) => t + p.repaired, 0);
-        return searchAmong(b, side, plans.map(p => p.orders), iterations, random);
+        const pick = searchAmong(b, side, plans.map(p => p.orders), iterations, random);
+        this.last = {eval: null, lines: plans.map(p => ({text: planText(b, p.orders), score: p.orders === pick ? 'search picked' : '', best: p.orders === pick})), note};
+        return pick;
       },
     };
   }
@@ -341,6 +386,6 @@
   }
 
   const api = {NA, GUARD, D, G, ADIM, decode, mask, features, teamFeatures, encodeAction, clone, bySpeed, candidates, rollout,
-    random, tactics, makeSearch, netAgent, argmaxMasked, jepaAgent, jepaInput, actionCode, describe, parseAnswer, parsePlans, llmAgent, searchAmong, load};
+    actionText, planText, random, tactics, makeSearch, netAgent, argmaxMasked, jepaAgent, jepaInput, actionCode, describe, parseAnswer, parsePlans, llmAgent, searchAmong, load};
   if (isNode) module.exports = api; else root.ArenaAgents = api;
 })(typeof self !== 'undefined' ? self : this);
