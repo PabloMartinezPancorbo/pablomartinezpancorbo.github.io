@@ -42,6 +42,18 @@
     }
     observe() { return VIEWS[this.view](this); }
 
+    // The screen as pixels: a W × H image with paddles and ball lit (1) and the rest dark (0),
+    // for networks that learn from the picture instead of prepared numbers.
+    screen(out = new Float32Array(W * H)) {
+      out.fill(0);
+      for (let k = 0; k < PADDLE; k++) {
+        if (this.right + k >= 0 && this.right + k < H) out[(this.right + k) * W + W - 1] = 1;
+        if (this.left + k >= 0 && this.left + k < H) out[(this.left + k) * W] = 1;
+      }
+      const bx = Math.round(this.ball.x), by = Math.round(this.ball.y);
+      if (bx >= 0 && bx < W && by >= 0 && by < H) out[by * W + bx] = 1;
+      return out;
+    }
     // What the neural network sees: exact positions and directions as numbers.
     features(out = new Float32Array(FEATURES)) {
       const mid = this.right + PADDLE / 2 - .5;

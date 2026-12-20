@@ -32,7 +32,9 @@
   // kind: 'trained' or 'net' (neural networks), 'full' or 'simple' (lookup tables)
   let mode = 'agent', kind = 'trained', view = 'full', speed = 30;
   let network = null;                    // the pre-trained network, loaded from network.json
-  const isNet = () => kind === 'trained' || kind === 'net';
+  let pixelsNet = null, pixPrev = null;  // the network that learned from the screen, and the frame before
+  const isNet = () => kind === 'trained' || kind === 'net' || kind === 'pixels';
+  const preTrained = () => kind === 'trained' || kind === 'pixels';
   const NET_OPTIONS = {hidden: [64, 64], gamma: 0.97, lr: 3e-4, epsSteps: 45000, epsEnd: 0.02, capacity: 100000, syncEvery: 2000};
   let env = new Pong.PongEnv({view});
   let agent = {episodes: 0};
@@ -70,6 +72,7 @@
   const feats = new Float32Array(Pong.FEATURES);
   const argmax = q => { let b = 0; for (let i = 1; i < q.length; i++) if (q[i] > q[b]) b = i; return b; };
   const notes = {
+    pixels: 'A neural network that learned from the screen itself, as the original Atari agents did: it never gets told where the ball is, only a 24 × 16 picture of the court and the picture before it. Two convolutional layers find the ball and paddles anywhere on the screen; the panel shows exactly the pixels it sees (dark: now, faint: one move ago).',
     trained: 'A neural network trained offline with the code on this page, then loaded here. It sees exact positions and directions as 7 numbers.',
     net: 'A fresh neural network learning in your browser. On Very fast it needs about a minute (around 1,000 points) before it starts winning.',
     full: 'A lookup table that sees the ball\'s column, its height relative to the paddle and its direction: about 1,400 situations.',
@@ -97,6 +100,12 @@
         curve: network ? network.curve.map(p => p[1]) : []});
       netPanel.setBrainLabel('7 → 64 → 64 → 3');
       netPanel.mem = null;
+    } else if (kind === 'pixels') {
+      netPanel.setStatus({live: false, text: 'Pre-trained offline',
+        train: pixelsNet ? `${fmt(pixelsNet.moves)} moves · ${fmt(pixelsNet.episodes)} points · test win rate ${Math.round(pixelsNet.testScore * 100)}%` : 'loading…',
+        curve: pixelsNet ? pixelsNet.curve.map(p => p.avg) : []});
+      netPanel.setBrainLabel('768 pixels → 8 filters → 16 filters → 64 → 3');
+      netPanel.mem = null;
     } else if (kind === 'net') {
       netPanel.setStatus({live: true, text: 'Learning live', train: `${fmt(agent.steps)} moves · ${fmt(points.length)} points${winning}`, curve});
       netPanel.setBrainLabel('7 → 64 → 64 → 3 · fresh weights');
@@ -105,11 +114,48 @@
       panel.setBrainLabel(`${fmt(agent.q.size)} situations × 3 moves`);
     }
     $('kind-note').textContent = notes[kind];
-    $('train').hidden = isNet(); $('reset').hidden = kind === 'trained';
+    $('train').hidden = isNet(); $('reset').hidden = preTrained();
+    // the brain drawing shows plain layers of neurons; the pixel network's filters don't fit it
+    const brain = $('inside-net').querySelector('.in-brain');
+    if (brain) {
+      brain.querySelector('canvas').hidden = kind === 'pixels';
+      brain.querySelector('.in-cap').textContent = kind === 'pixels'
+        ? 'Its first layer slides 8 small filters over the screen, each looking for a pattern of 4 × 4 pixels (part of a paddle, the ball, an edge); the second combines what they found with 16 filters of 3 × 3; 64 neurons then turn that into a score for each move.'
+        : 'Dots light up as the network reacts to the current screen. Lines are its learned connections: teal pushes up, orange pushes down. On the right, its score for each move.';
+    }
   }
   function netSees(e) {
     return [{label: 'Ball x', value: e.ball.x}, {label: 'Ball y', value: e.ball.y}, {label: 'Heading', value: `${e.vx > 0 ? '→' : '←'}${e.vy > 0 ? '↓' : e.vy < 0 ? '↑' : ''}`},
       {label: 'My paddle', value: e.right}, {label: 'Their paddle', value: e.left}];
+  }
+
+  // the screen as the pixel network sees it: two frames, now and one move ago
+  function pixelInput(e) {
+    const now = e.screen(), x = new Float32Array(2 * now.length);
+    x.set(now, 0); x.set(pixPrev || now, now.length); pixPrev = now;
+    return x;
+  }
+  function pixelSees(x) {
+    const n = Pong.W * Pong.H, grid = [];
+    for (let i = 0; i < n; i++) grid.push(x[i] ? 1 : x[n + i] ? 5 : 0);
+    return [{grid, size: Pong.W, cell: 9, label: 'The screen, as pixels', caption: 'dark: now · faint: one move ago'}];
+  }
+  function pixelTick(render) {
+    prev = snapshot(env);
+    const x = pixelInput(env), a = argmax(pixelsNet.net.forward(x));
+    if (render) { netPanel.setSees(pixelSees(x)); netPanel.seesText = '768 pixels'; netPanel.brainText = 'convolutional network'; }
+    const out = env.step(Pong.ACTIONS[a]);
+    if (render) {
+      netPanel.gameText = `${env.hits} return${env.hits === 1 ? '' : 's'}`;
+      netPanel.step({move: Pong.ACTIONS[a], reward: out.reward, exploration: 0, explored: false});
+    }
+    if (out.done) {
+      points.push({won: out.result === 'scored', hits: env.hits});
+      if (points.length > 20000) points.splice(0, points.length - 20000);
+      agent.episodes = (agent.episodes || 0) + 1;
+      env.reset(); pixPrev = null; prev = snapshot(env);
+      updateAgentStats(); drawChart(); refreshPanel();
+    }
   }
 
   // ---- Watching the agent learn --------------------------------------------------------------
@@ -142,6 +188,7 @@
     }
   }
   function agentTick(render) {
+    if (kind === 'pixels') { if (pixelsNet) pixelTick(render); return; }
     if (isNet()) { if (kind === 'net' || network) netTick(render); return; }
     prev = snapshot(env);
     const state = env.observe();
@@ -177,7 +224,8 @@
     view = kind === 'simple' ? 'simple' : 'full';
     env = new Pong.PongEnv({view});
     agent = kind === 'net' ? new NN.DQNAgent(Pong.FEATURES, Pong.ACTIONS, NET_OPTIONS)
-      : kind === 'trained' ? {episodes: 0} : new Gym.QAgent(Pong.ACTIONS, AGENT_OPTIONS);
+      : preTrained() ? {episodes: 0} : new Gym.QAgent(Pong.ACTIONS, AGENT_OPTIONS);
+    pixPrev = null;
     netPanel.netChanged();
     points = []; prev = snapshot(env);
     updateAgentStats(); drawChart(); refreshPanel(); draw(0);
@@ -195,6 +243,10 @@
     document.querySelectorAll('[data-kind]').forEach(o => o.setAttribute('aria-pressed', o === b));
     newAgent();
   }));
+  fetch('network-pixels.json?v=1').then(r => r.json()).then(data => {
+    pixelsNet = {...data, net: GymConv.load(data.net)};
+    refreshPanel();
+  }).catch(error => console.warn('Could not load the pixel network', error));
   fetch('network.json?v=1').then(r => r.json()).then(data => {
     network = {...data, net: NN.MLP.fromJSON(data.net)};
     netPanel.netChanged(); refreshPanel(); showNetworkResults();
