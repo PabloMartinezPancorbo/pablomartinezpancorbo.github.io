@@ -87,7 +87,7 @@
     constructor(options = {}) {
       this.view = options.view || 'near';
       this.sense = options.sense || 'routes';         // what the network sees: 'routes', 'window' or 'both'
-      this.F = {window: WINDOW_FEATURES, both: WINDOW_FEATURES + FEATURES, routes2: ROUTES2_FEATURES, routesMove: FEATURES + 4}[this.sense] || FEATURES;
+      this.F = {window: WINDOW_FEATURES, both: WINDOW_FEATURES + FEATURES, routes2: ROUTES2_FEATURES, routesMove: FEATURES + 4, routesHunt: FEATURES + 9}[this.sense] || FEATURES;
       // shaping: false, true (the default weights) or {seed, wisp} to set the weights
       // escalate: pale wisps eaten during one lantern are worth 1×, 2×, 4×, 8× (as in the arcade original)
       this.escalate = !!options.escalate;
@@ -182,6 +182,7 @@
     features(out = new Float32Array(this.F)) {
       if (this.sense === 'routes') return this.routeFeatures(out);
       if (this.sense === 'routes2') return this.routes2Features(out);
+      if (this.sense === 'routesHunt') return this.huntFeatures(out);
       if (this.sense === 'routesMove') {           // the 22 route numbers plus the last move
         this.routeFeatures(out.subarray(0, FEATURES));
         for (let d = 0; d < 4; d++) out[FEATURES + d] = d === this.lastMove ? 1 : 0;
@@ -228,6 +229,28 @@
       });
       out[24] = this.pale / PALE; out[25] = this.left / this.total;
       for (let d = 0; d < 4; d++) out[26 + d] = d === this.lastMove ? 1 : 0;
+      return out;
+    }
+    // 'routesHunt': the 22 route numbers, the last move, what the next pale wisp is worth (its streak:
+    // 1, 2, 4 or 8 times, scaled to 0–1), and for each direction whether the nearest dangerous wisp
+    // that way is heading towards the hero. 31 numbers.
+    huntFeatures(out = new Float32Array(FEATURES + 9)) {
+      this.routeFeatures(out.subarray(0, FEATURES));
+      for (let d = 0; d < 4; d++) out[FEATURES + d] = d === this.lastMove ? 1 : 0;
+      out[FEATURES + 4] = this.escalate ? 2 ** Math.min(this.streak, 3) / 8 : 1 / 8;
+      const toHero = distances([idx(this.hero.x, this.hero.y)]);
+      for (let d = 0; d < 4; d++) {
+        const r = this.route(d, 'danger');
+        let toward = 0;
+        if (r && r.length <= 16) {
+          const end = r[r.length - 1], g = this.wisps.find(w => !w.home && !w.pale && w.x === end.x && w.y === end.y);
+          if (g) {
+            const ahead = neighbour(g.x, g.y, g.dir);
+            if (ahead && toHero[idx(ahead.x, ahead.y)] < toHero[idx(g.x, g.y)]) toward = 1;
+          }
+        }
+        out[FEATURES + 5 + d] = toward;
+      }
       return out;
     }
     // Φ for shaping: food close is good; in hunter mode a pale wisp close is good, in prey mode a
