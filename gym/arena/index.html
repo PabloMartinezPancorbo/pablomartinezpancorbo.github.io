@@ -11,7 +11,7 @@
   </script>
   <link rel="stylesheet" href="../../assets/portfolio.css?v=4">
   <link rel="stylesheet" href="../gym.css?v=5">
-  <link rel="stylesheet" href="../ui/gbbox.css?v=1">
+  <link rel="stylesheet" href="../ui/gbbox.css?v=2">
   <style>
     /* Round-by-round DOM updates must not move the page's viewing position. */
     html { overflow-anchor:none }
@@ -222,7 +222,8 @@
         <div class="bwrap">
         <div class="battle-main handheld">
         <div class="view"><canvas id="battle" width="960" height="540" aria-label="Battle"></canvas>
-          <div id="cbox"></div>
+          <!-- Keep these IDs present for cached Rune Arena clients as well as the shared box initializer. -->
+          <div class="cbox" id="cbox"><div class="cb-left"><div class="cb-text" id="cb-text"></div><div class="cb-info" id="cb-info"></div></div><div class="cb-menu" id="cb-menu"></div></div>
         </div>
         <div id="battle-actions"></div>
         <div id="controls-battle"></div>
@@ -276,8 +277,8 @@
   <script src="arena.js?v=2"></script>
   <script src="agents.js?v=2"></script>
   <script src="sprites.js?v=2"></script>
-  <script src="../ui/gbbox.js?v=2"></script>
+  <script src="../ui/gbbox.js?v=3"></script>
   <script src="fx.js?v=1"></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
