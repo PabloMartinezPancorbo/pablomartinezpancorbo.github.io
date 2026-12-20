@@ -18,14 +18,27 @@
 
   // ---- modes ----
   let mode = 'quest', g = null, agent = null, speed = 1;
+  let policy='balanced',shopSignature='';
+  try{const saved=localStorage.getItem('vale-policy');if(ValeAgent.PROFILES[saved])policy=saved;}catch{}
+  const makeAgent=m=>m==='agent'?ValeAgent.create(policy):m==='journey'?ValeQuestAgent.create(policy):null;
+  function showPolicy(){
+    $('agent-policy').value=policy;
+    $('agent-desc').textContent='Rule-based policy · '+ValeAgent.PROFILES[policy].description;
+  }
+  $('agent-policy').addEventListener('change',e=>{
+    policy=e.target.value;try{localStorage.setItem('vale-policy',policy);}catch{}
+    agent=makeAgent(mode);showPolicy();shopSignature='';
+    // Keep the current room, inventory and health when switching policy.
+  });
+  showPolicy();
   function start(m, fresh = false) {
     mode = m;
     for (const b of document.querySelectorAll('#modes button')) b.classList.toggle('on', b.dataset.mode === m);
     const agentMode = m === 'agent' || m === 'journey';
-    $('agent-panel').hidden = !agentMode; $('quest-bar').hidden = m !== 'quest';
+    $('agent-panel').hidden = !agentMode; $('agent-select-bar').hidden=!agentMode; shopSignature=''; $('quest-bar').hidden = m !== 'quest';
     g = V.create({mode: m === 'quest' || m === 'journey' ? 'quest' : 'arena', seed: (Date.now() & 0xffff) || 1});
     if (m === 'quest' && !fresh) { try { const d = JSON.parse(localStorage.getItem(SAVE)); if (d) g.load(d); } catch {} }
-    agent = m === 'agent' ? ValeAgent.create() : m === 'journey' ? ValeQuestAgent.create() : null;
+    agent = makeAgent(m);
     sparks = []; motes = []; trans = null; banner = {text: g.def().name, t: 130}; bgKey = ''; if (typeof FX !== 'undefined') FX.clear(); box.show(false); lastMsg = null; popupT = 0;
   }
   for (const b of document.querySelectorAll('#modes button')) b.addEventListener('click', () => start(b.dataset.mode));
@@ -83,7 +96,7 @@ const tapped = new Set();
     box.show(true); box.text(agent ? `${agentName()} switches item` : 'Item'); box.menu(own.map(i => ({label: name[i], sub: sub(i)})), {cursor: from});
     box.choose(to, 90); popupT = 70;
   }
-  const agentName = () => 'The agent';
+  const agentName = () => ValeAgent.PROFILES[policy].name;
   function handle(e) {
     switch (e.type) {
       case 'hit': if (e.kind === 'sword' || e.kind === 'spin') hitStop = 4; FX.impact(e.kind === 'arrow' ? 'plain' : e.kind === 'bomb' ? 'flame' : 'plain', W2D(e.x, e.y), e.kind === 'spin'); break;
@@ -114,7 +127,7 @@ const tapped = new Set();
         break;
       case 'boss': case 'win': if (mode === 'quest') { try { localStorage.setItem(SAVE, JSON.stringify(g.save())); } catch {} } break;
     }
-    if (e.type === 'chest' && mode === 'quest') { try { localStorage.setItem(SAVE, JSON.stringify(g.save())); } catch {} }
+    if (['chest','purchase','pickup'].includes(e.type) && mode === 'quest') { try { localStorage.setItem(SAVE, JSON.stringify(g.save())); } catch {} }
   }
 
   // ---- the baked room, rebuilt when anything in it opens or breaks ----
@@ -144,7 +157,8 @@ const tapped = new Set();
         break;
       }
       case 'warden': flashSprite(e, ART.warden(e.st, t), bx - 40 + (e.st === 'windup' ? (t % 2 ? 2 : -2) : 0), by - 70); break;
-      case 'npc': sprite(ValeChars.sprite(e.who === 'elder' ? 'elder' : 'girl', 'down', Math.floor(t / 40) % 2 ? 1 : 0), e.x * AR + 4, e.y * AR - 1); break;
+      case 'npc': sprite(ValeChars.sprite(e.who === 'elder'||e.shop ? 'elder' : 'girl', 'down', Math.floor(t / 40) % 2 ? 1 : 0), e.x * AR + 4, e.y * AR - 1); 
+        if(e.shop){ac.fillStyle='#31243d';ac.fillRect(e.x*AR-1,e.y*AR-9,34,11);ac.fillStyle='#ffe098';ac.font='bold 9px monospace';ac.textAlign='center';ac.fillText('SHOP',e.x*AR+16,e.y*AR-1);ac.textAlign='left';}break;
       case 'heir': sprite(ValeChars.sprite('heir', 'down', Math.floor(t / 40) % 2 ? 1 : 0), e.x * AR + 4, e.y * AR - 1); break;
       case 'sign': sprite(ART.sign(), e.x * AR + 1, e.y * AR + 2); break;
       case 'chest': sprite(ART.chest(e.open), e.x * AR + 1, e.y * AR + 2); break;
@@ -301,12 +315,33 @@ const tapped = new Set();
   // dialogue goes in the shared Game Boy box
   let lastMsg = null;
   function dialogue(t) {
+    if(g.state.shop){box.show(false);lastMsg=null;popupT=0;return;}
     const m = g.state.msg;
     if (m) { const key = m.lines[m.i]; if (key !== lastMsg) { box.show(true); box.menu([]); box.text(key + ' <span class="cb-more">▼</span>'); lastMsg = key; } popupT = 0; return; }
     if (lastMsg !== null) { lastMsg = null; box.show(false); }
     if (popupT > 0 && --popupT === 0) box.show(false);
   }
 
+  function renderShop(){
+    const panel=$('shop-panel'),sh=g.state.shop;
+    panel.hidden=!sh;
+    if(!sh){shopSignature='';return;}
+    const offers=g.shopOffers(),P=g.state.player;
+    const signature=JSON.stringify([sh.name,sh.cursor,sh.note,P.rupees,offers,!!agent]);
+    if(signature===shopSignature)return;
+    shopSignature=signature;
+    $('shop-title').textContent=sh.name;
+    $('shop-money').textContent='◆ '+P.rupees;
+    $('shop-note').textContent=sh.note;
+    const grid=$('shop-offers');grid.replaceChildren();
+    offers.forEach((o,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='shop-item'+(i===sh.cursor?' selected':'');
+      b.disabled=!!agent||!o.enabled;
+      b.textContent=o.label+(o.id==='leave'?'': ' · ◆ '+o.price);
+      if(!o.enabled){const sub=document.createElement('small');sub.textContent=o.why||'Not enough diamonds';b.append(sub);}
+      b.addEventListener('click',()=>{if(!agent){g.shopBuy(o.id);renderShop();}});grid.append(b);
+    });
+  }
   let frame = 0;
   function render() {
     const t = frame, st = g.state;
@@ -363,7 +398,7 @@ const tapped = new Set();
     if (!agent || frame % 6) return;
     const th = agent.thought, st = g.state, P = st.player;
     $('ag-state').textContent = th.state; $('ag-weapon').textContent = th.weapon; $('ag-target').textContent = th.target || '–'; $('ag-why').textContent = th.why;
-    $('ag-stats').textContent = (mode === 'journey' ? `Goal: ${th.goal || '–'} · ${st.room === 'arena:0,0' ? `wave ${st.wave}/4` : g.def().name}` : `Wave ${st.wave}/4`) + ` · health ${P.hp}/${P.maxHp} · defeated ${st.stats.kills} · blocked ${st.stats.blocked} · spin-deflected ${st.stats.deflected} · arrows ${P.arrows} · bombs ${P.bombs}`;
+    $('ag-stats').textContent = (mode === 'journey' ? `Goal: ${th.goal || '–'} · ${st.room === 'arena:0,0' ? `wave ${st.wave}/4` : g.def().name}` : `Wave ${st.wave}/4`) + ` · health ${P.hp}/${P.maxHp} · defeated ${st.stats.kills} · blocked ${st.stats.blocked} · spin-deflected ${st.stats.deflected} · diamonds ${P.rupees} · blade Lv ${P.swordLevel} · arrows ${P.arrows} · bombs ${P.bombs}`;
     const foes = st.ents.filter(e => e.enemy).map(e => `${e.k}: ${e.stun ? 'stunned' : e.st}`).join(' · ');
     $('ag-foes').textContent = foes || 'none';
   }
@@ -386,7 +421,7 @@ const tapped = new Set();
       }
       frame++;
     }
-    render(); agentPanel();
+    render(); renderShop(); agentPanel();
   }
   start('quest');
   requestAnimationFrame(loop);

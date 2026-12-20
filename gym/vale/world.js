@@ -23,7 +23,9 @@
       spawns: [
         {k: 'npc', x: 6, y: 3, who: 'elder', say: ['Elder Maren: The Warden of the old shrine has woken and carried off Princess Lyra!', 'Take my sword and shield. Hold the sword button to charge a spin: while you spin, arrows break against your blade.', 'Hold the shield button to block whatever comes at your face. The shrine lies north-east, past the forest.']},
         {k: 'npc', x: 11, y: 6, who: 'girl', say: ['Tessa: Someone hid a bow in the forest, north of the meadow. Bats hate arrows!']},
-        {k: 'sign', x: 4, y: 8, say: ['The well of Emberford: drink to heal. East: the meadow.']},
+        {k: 'npc', x: 3, y: 6, who: 'merchant', shop: 'Emberford trader'},
+        {k: 'pickup', x: 5, y: 5, item: 'rupee5'},
+        {k: 'sign', x: 4, y: 8, say: ['The well of Emberford: drink to heal. East: the meadow. The trader sells supplies.']},
       ]},
     'over:1,0': {name: 'Sunlit meadow', theme: 'over', rows: R([
       'TTTTTT...TTTTTT',
@@ -102,7 +104,7 @@
       'Xi.....u.....iX',
       'XXXXXXXXXXXXXXX']),
       warps: {'7,8': {room: 'over:2,-1', x: 7, y: 4}},
-      spawns: [{k: 'slime', x: 3, y: 2}, {k: 'slime', x: 11, y: 2}]},
+      spawns: [{k: 'slime', x: 3, y: 2}, {k: 'slime', x: 11, y: 2}, {k: 'npc', x: 12, y: 7, who: 'merchant', shop: 'Shrine quartermaster'}, {k:'pickup',x:11,y:7,item:'rupee5'}]},
     'dun:0,-1': {name: 'Hall of doors', theme: 'dun', rows: R([
       'XXXXXXXBXXXXXXX',
       'X.............X',
@@ -176,6 +178,7 @@
     [{k: 'knight', x: 11, y: 7}, {k: 'knight', x: 3, y: 2}, {k: 'bat', x: 7, y: 2}, {k: 'slime', x: 7, y: 7}, {k: 'archer', x: 12, y: 5}],
   ];
   const START = {room: 'over:0,0', x: 7, y: 5};
-  const api = {ROOMS, WAVES, START};
+  const MERCHANTS = [{room:'over:0,0',x:3,y:6,name:'Emberford trader'},{room:'dun:0,0',x:12,y:7,name:'Shrine quartermaster'}];
+  const api = {ROOMS, WAVES, START, MERCHANTS};
   if (typeof module !== 'undefined') module.exports = api; else root.ValeWorld = api;
 })(typeof self !== 'undefined' ? self : this);

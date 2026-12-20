@@ -15,8 +15,9 @@
   const BLOCKERS = ['chest', 'npc', 'sign', 'heir', 'eye', 'crystal'];
   const MUST_CLEAR = (g, r) => r === 'arena:0,0' || r === 'dun:0,-2' || (!!World.ROOMS[r].onClear && !g.state.flags['clear:' + r]);
 
-  function create() {
-    const fight = Fight.create();
+  function create(profileId='balanced') {
+    const profile=Fight.PROFILES[profileId]||Fight.PROFILES.balanced;
+    const fight = Fight.create(profileId);
     const a = {thought: {state: 'plan', weapon: 'none', target: null, why: ''}, goal: null, held: {}, stuck: 0, last: null, bombWait: 0, cut: 0};
     const press = (k, inp) => { if (!a.held[k]) inp[k] = true; a.held[k] = !!inp[k]; };
     const think = (state, why, weapon = 'none', target = null) => { a.thought = {state, weapon, target, why, goal: a.goal && a.goal.label}; };
@@ -101,8 +102,25 @@
     const tilesOf = (room, ch) => { const out = []; World.ROOMS[room].rows.forEach((row, y) => [...row].forEach((c, x) => { if (c === ch) out.push([x, y]); })); return out; };
     // stand next to (x, y) and face it
     const beside = (room, x, y, act, label) => ({label, act, target: [x, y], room, stand: DIRS.map(([dx, dy]) => [room, x - dx, y - dy, FACE_OF[`${dx},${dy}`]])});
+    function purchase(g, urgent=false){
+      const P=g.state.player, offers=g.shopOffers(), has=id=>offers.some(o=>o.id===id&&o.enabled);
+      if(has('emergency-arrow'))return 'emergency-arrow';
+      if(has('emergency-bomb'))return 'emergency-bomb';
+      if(has('arrows')&&P.arrows<=(urgent?0:5))return 'arrows';
+      if(has('bombs')&&P.bombs<=(urgent?0:2))return 'bombs';
+      if(!urgent&&has('heal')&&P.hp/P.maxHp<=profile.healAt)return 'heal';
+      if(!urgent&&has('blade'))return 'blade';
+      return null;
+    }
     function plan(g) {
       const st = g.state, P = st.player, stage = g.stage(), here = st.room;
+      const urgent=(stage==='eye'&&P.arrows===0)||(stage==='wall'&&P.bombs===0);
+      for(const m of World.MERCHANTS){
+        if((m.room===here&&purchase(g))||(urgent&&purchase(g,true)&&m.room===(stage==='eye'?'over:0,0':'dun:0,0'))){
+          const goal=beside(m.room,m.x,m.y,'talk','visit '+m.name+' for supplies');
+          if(route(g,goal.stand))return goal;
+        }
+      }
       const openChest = (room, id, x, y, label) => beside(room, x, y, 'talk', label);
       switch (stage) {
         case 'bow': return openChest('over:1,-1', 'bow', 8, 5, 'open the chest in Whisperwood: the bow');
@@ -171,6 +189,13 @@
 
     a.act = function (g) {
       const st = g.state, P = st.player, inp = {dx: 0, dy: 0, attack: false, shield: false, use: false, next: false};
+      if(st.shop){
+        const id=purchase(g);
+        if(!id){press('use',inp);think('shop','supplies ready; leave the shop');return inp;}
+        const offers=g.shopOffers(),i=offers.findIndex(o=>o.id===id);
+        if(st.shop.cursor!==i){press('next',inp);think('shop','select '+offers[i].label);return inp;}
+        press('attack',inp);think('shop','buy '+offers[i].label);return inp;
+      }
       if (st.msg) { press('attack', inp); think('read', 'reading what they say'); return inp; }
       if (st.won) { think('done', 'quest complete'); return inp; }
       // fights first: foes close by, shots in the air, or a room that only opens when cleared
@@ -195,6 +220,10 @@
       }
       // in the boss's doorway: step all the way in first (the door shuts behind you)
       if (st.room === 'dun:0,-2' && foes.length && py > (ROWS - 2) * T - 4) { inp.dy = -1; inp.dx = Math.sign(7 * T + 8 - px) * 0.5; think('travel', 'into the Warden\'s chamber'); return inp; }
+      if(sword==='idle'&&!shot&&!st.ents.some(e=>e.k==='bomb'&&Math.hypot(cx(e)-px,cy(e)-py)<45)){
+        const loot=Fight.pickup(g,profile);
+        if(loot){inp.dx=loot.dx;inp.dy=loot.dy;think('collect',loot.why,'none',loot.entity.item);return inp;}
+      }
       if (near.length || (shots && must) || (foes.length && must) || sword === 'charge' || sword === 'spin') {
         const out = fight.act(g); a.thought = {...fight.thought, goal: 'fight', why: fight.thought.why}; a.held = {};
         // the fighter steers in straight lines; when walls stand between us, follow the room's paths instead
@@ -204,7 +233,7 @@
         const [ox, oy] = a.trail[0], wanting = a.trail.filter(p => p[2]).length > 40;
         if (a.trail.length === 60 && wanting && Math.hypot(P.x - ox, P.y - oy) < 6) a.unstick = 90;
         if (a.unstick > 0) a.unstick--;
-        const moving = (out.dx || out.dy) && !out.attack && !out.use && (['strike', 'flank', 'collect'].includes(fight.thought.state) || a.unstick > 0);
+        const moving = (out.dx || out.dy) && !out.attack && !out.use && (fight.thought.state!=='collect'&&(['strike', 'flank'].includes(fight.thought.state) || a.unstick > 0));
         if (tgt && moving && !tgt.fly && tgt.k !== 'warden' && fight.thought.state !== 'flank' && Math.hypot(cx(tgt) - px, cy(tgt) - py) > 22) {
           // keep one waypoint until I reach it, so the route can't flicker between two equal paths
           const w = a.wp;
