@@ -359,3 +359,8 @@ Next: learning agents on the same buttons (`ValeAgent.observe` gives a 22-number
 [DQN](https://www.nature.com/articles/nature14236) · [Rainbow](https://arxiv.org/abs/1710.02298) · [Procgen](https://proceedings.mlr.press/v119/cobbe20a.html) · [RAD](https://arxiv.org/abs/2004.14990) · [DrAC](https://arxiv.org/abs/2006.12862) · [Go-Explore](https://www.nature.com/articles/s41586-020-03157-9) · [Statistical Precipice / rliable](https://agarwl.github.io/rliable/).
 
 Research record: literature and source-code inspection on 2026-12-13, based on repository main at `bdf8384f5e2146040e765b8efdcd0dee25a22871`. This is a living engineering review, not a systematic literature review or a new benchmark run.
+
+### Ember Vale: progression check (2026-12-20)
+- Bug found in play: Redstone cliffs' north exit was walled by three trees, so after the bow the shrine road was unreachable. The old reachability test only checked each room on its own.
+- New end-to-end test (`/tmp/vale-progress.js`): a flood fill from the start with each stage's tools and opened doors (bow → eye → hall key → locked door → bombs → hollow wall → boomerang → crystal → Warden) must reach the next goal. All 8 stages now pass, plus the optional grotto.
+- Objective line ("NEXT: …") shown when the goal changes and on entering a room; Elder Maren and Tessa now speak to the current stage instead of repeating their first lines.

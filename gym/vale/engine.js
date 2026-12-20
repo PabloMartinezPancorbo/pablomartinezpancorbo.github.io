@@ -198,11 +198,62 @@
       const [fx, fy] = FACE[P.face];
       return {x: cx(P) + fx * range - 6, y: cy(P) + fy * range - 6, w: 12, h: 12};
     }
+    // ---- what to do next: every accomplishment points at the next step ----
+    function stage() {
+      if (st.mode !== 'quest') return 'arena';
+      if (!P.items.bow) return 'bow';
+      if (!st.flags.gate) return 'eye';
+      if (!st.chests['hall-key'] && !P.keys && !P.items.bombs) return 'hall';
+      if (!P.items.bombs) return 'lock';
+      if (!P.items.boomerang) return 'wall';
+      if (!st.flags.crystal) return 'crystal';
+      if (!st.flags.bossDead) return 'warden';
+      return 'lyra';
+    }
+    const OBJECTIVE = {
+      arena: 'Survive all four waves.',
+      bow: 'Find the bow in Whisperwood, north of the meadow.',
+      eye: 'Go to the shrine road (north of the cliffs) and shoot an arrow into the eye above the door.',
+      hall: 'Inside the shrine, defeat every enemy in the Hall of doors to win a small key.',
+      lock: 'Open the locked east door in the Hall of doors and find the bombs.',
+      wall: 'Bomb the hollow west wall of the Hall of doors.',
+      crystal: 'Throw the boomerang across the pit to strike the crystal.',
+      warden: 'Face the Warden through the north door. Bombs always hurt it; when it slumps, strike its core.',
+      lyra: 'Talk to Princess Lyra.',
+    };
+    const TALK = {
+      elder: {
+        bow: P => P.talked ? ['Elder Maren: Tessa saw a bow hidden in Whisperwood, north of the meadow. Start there.'] : null,
+        eye: () => ['Elder Maren: A bow! Good. The shrine road is north of the cliffs, east of the meadow.', 'An arrow into the stone eye above the door will open the shrine.'],
+        hall: () => ['Elder Maren: The shrine is open! Its hall guards a small key. Clear the room and the key will appear.'],
+        lock: () => ['Elder Maren: Use your key on the locked east door in the hall. Bombs were stored behind it.'],
+        wall: () => ['Elder Maren: Bombs! The hall\'s west wall sounds hollow. Blast it. Cracked rocks by the cliffs hide a cave too.'],
+        crystal: () => ['Elder Maren: That boomerang flies out and comes back. Throw it over the pit at the crystal.'],
+        warden: () => ['Elder Maren: The Warden\'s door is open. Its stone shrugs off swords, but bombs crack it.', 'When it crashes into a wall and slumps, its core shows. Strike then!'],
+        lyra: () => ['Elder Maren: The Warden has fallen! Go to Lyra in its chamber.'],
+      },
+      girl: {
+        bow: () => ['Tessa: Someone hid a bow in the forest, north of the meadow. Bats hate arrows!'],
+        eye: () => ['Tessa: You found the bow! Now shoot the stone eye above the shrine door. The shrine road is north of the cliffs.'],
+        hall: () => ['Tessa: Knights block arrows with their shields. Hit them from the side or behind!'],
+        lock: () => ['Tessa: A key! Locked doors open when you walk up and press A.'],
+        wall: () => ['Tessa: Bombs! Press the item button to set one down, then step back.'],
+        crystal: () => ['Tessa: Throw the boomerang diagonally by holding two directions!'],
+        warden: () => ['Tessa: Dodge the Warden\'s charge and let it hit a wall. That\'s your chance.'],
+        lyra: () => ['Tessa: You did it! Bring the princess home!'],
+      },
+    };
+    function talkTo(e) {
+      const by = e.who && TALK[e.who], f = by && by[stage()], lines = f && f(P);
+      say(lines || e.say);
+      if (e.who === 'elder') P.talked = true;
+    }
     function interact() {
       const box = facingBox(11);
       for (const e of st.ents) {
         if (!overlap(box, e)) continue;
-        if (e.k === 'npc' || e.k === 'sign') { say(e.say); return true; }
+        if (e.k === 'npc') { talkTo(e); return true; }
+        if (e.k === 'sign') { say(e.say); return true; }
         if (e.k === 'heir') { say(e.say); st.won = true; emit({type: 'win'}); return true; }
         if (e.k === 'chest' && !e.open) { openChest(e); return true; }
       }
@@ -448,12 +499,13 @@
     };
     // saving: what you found and opened survives; you come back at your last checkpoint
     g.save = () => JSON.parse(JSON.stringify({flags: st.flags, opened: st.opened, chests: st.chests, checkpoint: st.checkpoint, won: st.won,
-      player: {hp: P.hp, maxHp: P.maxHp, items: P.items, arrows: P.arrows, bombs: P.bombs, keys: P.keys, rupees: P.rupees, sel: P.sel, deaths: P.deaths}}));
+      player: {hp: P.hp, maxHp: P.maxHp, items: P.items, arrows: P.arrows, bombs: P.bombs, keys: P.keys, rupees: P.rupees, sel: P.sel, deaths: P.deaths, talked: !!P.talked}}));
     g.load = d => {
       Object.assign(st, {flags: d.flags || {}, opened: d.opened || {}, chests: d.chests || {}, checkpoint: d.checkpoint || {...WORLD.START}, won: !!d.won});
       Object.assign(P, d.player || {}); P.hp = P.maxHp;
       const c = st.checkpoint; enterRoom(c.room, c.x * T + 3, c.y * T + 3, 'warp');
     };
+    g.objective = () => OBJECTIVE[stage()]; g.stage = stage;
     g.tile = tile; g.def = def; g.swordBox = swordBox; g.FACE = FACE; g.T = T; g.lineClear = lineClear;
 
     if (mode === 'arena') {
