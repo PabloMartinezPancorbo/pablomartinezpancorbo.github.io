@@ -79,6 +79,7 @@
             <span>Agent</span>
             <button class="chip" data-kind="trained" type="button" aria-pressed="true">Trained network</button>
             <button class="chip" data-kind="net" type="button" aria-pressed="false">Network, learning live</button>
+            <button class="chip" data-kind="pixels" type="button" aria-pressed="false">Network, learns from pixels</button>
             <button class="chip" data-kind="full" type="button" aria-pressed="false">Table, sees everything</button>
             <button class="chip" data-kind="simple" type="button" aria-pressed="false">Table, above or below</button>
           </div>
@@ -124,16 +125,18 @@
         </div>
         <div class="agent-only" id="algorithms"></div>
         <div class="agent-only" id="rainbow"></div>
+        <div class="agent-only" id="pixels"></div>
       </div>
     </main>
   </div>
   <script src="../core.js?v=1"></script>
   <script src="../viz.js?v=4"></script>
   <script src="../nn.js?v=3"></script>
-  <script src="pong.js?v=2"></script>
+  <script src="../conv.js?v=1"></script>
+  <script src="pong.js?v=3"></script>
   <script src="../display.js?v=2"></script>
   <script src="../retro-art.js?v=1"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
   <script src="../algorithms.js?v=2"></script>
   <script>
     GymAlgorithms.mount(document.getElementById('algorithms'), 'algorithms.json?v=1', {
@@ -151,6 +154,16 @@
         {key: 'noisy', name: '+ noisy', blurb: 'explores through learned randomness in its weights, not random moves'},
         {key: 'dueling', name: '+ dueling', blurb: 'learns how good a situation is separately from which move is best'},
         {key: 'rainbow', name: 'All four', blurb: 'n-step, priorities, noisy and dueling together'},
+      ],
+      rows: [{label: 'Points won (test)', value: run => run.test, format: 'percent'}],
+      curveLabel: 'EVERY POINT WON', curveMax: 1, caption: 'Share of points won while training, averaged over the two seeds.',
+    });
+    GymAlgorithms.mount(document.getElementById('pixels'), 'pixels.json?v=1', {
+      title: 'Numbers or pixels?', blurbLabel: 'What it sees',
+      intro: 'Every network above is told exactly where the ball and paddles are: 7 numbers. The original Atari agents (Mnih et al., 2015) learned from the screen instead. Here the same DQN learns from a picture of the court: 24 × 16 pixels, plus the picture one move earlier so it can tell which way the ball is moving. A small convolutional network (two layers of filters that slide over the image, then 64 neurons) replaces the usual one. 300,000 moves, two seeds each, 1,000 test points.',
+      arms: [
+        {key: 'base', name: 'Exact numbers', blurb: '7 numbers: ball, paddles, directions'},
+        {key: 'pixels', name: 'Pixels', blurb: '768 pixels: two pictures of the court'},
       ],
       rows: [{label: 'Points won (test)', value: run => run.test, format: 'percent'}],
       curveLabel: 'EVERY POINT WON', curveMax: 1, caption: 'Share of points won while training, averaged over the two seeds.',

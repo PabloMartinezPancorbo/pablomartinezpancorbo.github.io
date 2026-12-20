@@ -19,7 +19,7 @@ const result = {generated: new Date().toISOString().slice(0, 10)};
 for (const spec of runs) {
   const [arm, file] = spec.split(':');
   const tmp = file + '.eval.json';
-  const sense = arm.startsWith('window') ? 'window' : arm.startsWith('modes') || arm.startsWith('hunt') || arm === 'lastmove' ? 'routesMove' : arm;
+  const sense = arm.startsWith('window') ? 'window' : arm.includes('inputs') ? 'routesHunt' : arm.startsWith('modes') || arm.startsWith('hunt') || arm === 'lastmove' ? 'routesMove' : arm;
   execFileSync('node', [path.join(__dirname, 'chase-eval.js'), file, sense, tmp], {stdio: 'ignore'});
   const d = JSON.parse(fs.readFileSync(tmp, 'utf8'));
   fs.unlinkSync(tmp);
