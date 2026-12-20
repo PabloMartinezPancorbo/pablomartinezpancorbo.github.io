@@ -72,18 +72,23 @@
       g.fillStyle = '#1a3a1a'; g.beginPath(); g.ellipse(15, 21.5, 2.2, 1, 0, 0, Math.PI); g.fill();
     }, {levels: 20}));
   }
-  function bat(up) {
-    return memo(`bat${up}`, () => make(36, 24, (g) => {
-      const wy = up ? -6 : 5;
+  function bat(frame) {
+    return memo(`bat${frame}`, () => make(40, 28, (g) => {
+      const wy = [-8, 0, 7][frame], fold = [0, 2, 5][frame];
       for (const sgn of [-1, 1]) {
-        g.fillStyle = lin(g, 18, 6, 18 + sgn * 17, 12, ['#8a5ac8', '#4a2a78']);
-        g.beginPath(); g.moveTo(18, 11); g.lineTo(18 + sgn * 8, 6 + wy * 0.5); g.lineTo(18 + sgn * 17, 8 + wy); g.lineTo(18 + sgn * 14, 13 + wy * 0.4); g.lineTo(18 + sgn * 11, 12); g.lineTo(18 + sgn * 8, 15); g.lineTo(18 + sgn * 5, 13); g.closePath(); g.fill();
-        g.strokeStyle = 'rgba(200,160,255,.6)'; g.lineWidth = 0.6; g.beginPath(); g.moveTo(18, 11); g.lineTo(18 + sgn * 17, 8 + wy); g.moveTo(18 + sgn * 8, 6 + wy * 0.5); g.lineTo(18 + sgn * 8, 15); g.stroke();
+        // a membrane wing with finger bones and a claw at the wrist
+        g.fillStyle = lin(g, 20, 8, 20 + sgn * 19, 14, ['#9a6ad8', '#5a2e98', '#2e1258']);
+        g.beginPath(); g.moveTo(20, 13); g.lineTo(20 + sgn * 9, 6 + wy * 0.6); g.lineTo(20 + sgn * (19 - fold), 9 + wy); g.lineTo(20 + sgn * (16 - fold), 15 + wy * 0.4); g.lineTo(20 + sgn * 13, 13 + wy * 0.2); g.lineTo(20 + sgn * 10, 18); g.lineTo(20 + sgn * 6, 15); g.closePath(); g.fill();
+        g.strokeStyle = 'rgba(220,190,255,.7)'; g.lineWidth = 0.7; g.beginPath(); g.moveTo(20, 13); g.lineTo(20 + sgn * 9, 6 + wy * 0.6); g.lineTo(20 + sgn * (19 - fold), 9 + wy); g.moveTo(20 + sgn * 9, 6 + wy * 0.6); g.lineTo(20 + sgn * (16 - fold), 15 + wy * 0.4); g.moveTo(20 + sgn * 9, 6 + wy * 0.6); g.lineTo(20 + sgn * 10, 18); g.stroke();
+        g.fillStyle = '#e8d8ff'; g.fillRect(20 + sgn * 9 - 0.6, 4.6 + wy * 0.6, 1.4, 1.6);
       }
-      blob(g, 18, 12, 6, '#b88ae8', '#7a4aa8', '#3a1a5a');
-      g.fillStyle = '#5a2a8a'; g.beginPath(); g.moveTo(13.5, 8); g.lineTo(14, 3); g.lineTo(16.5, 7); g.moveTo(22.5, 8); g.lineTo(22, 3); g.lineTo(19.5, 7); g.fill();
-      g.fillStyle = '#ffe060'; g.fillRect(15, 10.5, 2, 2); g.fillRect(19, 10.5, 2, 2); g.fillStyle = '#ffffff'; g.fillRect(16, 15, 1, 2); g.fillRect(19, 15, 1, 2);
-    }, {levels: 20}));
+      blob(g, 20, 14, 6.5, '#c8a0f0', '#7a4ab0', '#3a1a62', 7);
+      g.fillStyle = '#e8d0ff'; g.beginPath(); g.ellipse(20, 17, 3.2, 2.4, 0, 0, 7); g.fill();
+      for (const sgn of [-1, 1]) { g.fillStyle = '#5a2a8a'; g.beginPath(); g.moveTo(20 + sgn * 2, 9); g.lineTo(20 + sgn * 5, 2); g.lineTo(20 + sgn * 6, 9); g.fill(); g.fillStyle = '#ff9ac8'; g.beginPath(); g.moveTo(20 + sgn * 3.4, 8.5); g.lineTo(20 + sgn * 5, 4.5); g.lineTo(20 + sgn * 5.4, 8.5); g.fill(); }
+      const eg = g.createRadialGradient(20, 12, 0, 20, 12, 6); eg.addColorStop(0, 'rgba(255,240,120,.55)'); eg.addColorStop(1, 'rgba(255,240,120,0)'); g.fillStyle = eg; g.fillRect(13, 6, 14, 12);
+      g.fillStyle = '#fff070'; g.fillRect(16.5, 11, 2.4, 2.2); g.fillRect(21.1, 11, 2.4, 2.2); g.fillStyle = '#c83a1a'; g.fillRect(17.4, 11.6, 0.9, 1.2); g.fillRect(22, 11.6, 0.9, 1.2);
+      g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(18, 15); g.lineTo(18.8, 17.6); g.lineTo(19.4, 15); g.moveTo(20.6, 15); g.lineTo(21.2, 17.6); g.lineTo(22, 15); g.fill();
+    }, {levels: 22}));
   }
   function archer(face, aim) {
     return memo(`archer${face}${aim}`, () => make(30, 38, (g) => {
@@ -121,21 +126,32 @@
   }
   function warden(state, t) {
     const eye = state === 'windup' ? (Math.floor(t / 4) % 2 ? '#ff3030' : '#ffd34d') : '#ff9a3a';
-    const core = state === 'stunned' ? (Math.floor(t / 6) % 2 ? '#fff4a0' : '#ff7a3a') : '#5a5448';
-    return memo(`warden${eye}${core}`, () => make(64, 60, (g) => {
-      const stone = ['#c8c2b4', '#9a9486', '#6a6458', '#3e3a34'];
-      for (const [x, y, r] of [[13, 44, 8], [51, 44, 8]]) blob(g, x, y, r, stone[0], stone[1], stone[3], r * 1.1);
-      for (const [x, y, rx, ry] of [[32, 36, 21, 17], [10, 28, 9, 10], [54, 28, 9, 10]]) blob(g, x, y, rx, stone[0], stone[1], stone[3], ry);
-      blob(g, 32, 16, 13, stone[0], stone[1], stone[3], 11);
+    const core = state === 'stunned' ? (Math.floor(t / 6) % 2 ? '#fff4a0' : '#ff7a3a') : '#6a4a3a';
+    const pulse = state === 'stunned' ? 0 : Math.floor(t / 20) % 2;
+    return memo(`warden${eye}${core}${pulse}`, () => make(72, 66, (g) => {
+      const st = ['#d8d2c4', '#a49e90', '#726c60', '#443f38'];
+      const rune = pulse ? '#ffb060' : '#ff8a3a';
+      // legs, shoulders, a boulder body and a carved head
+      for (const [x, y, r] of [[16, 54, 9], [56, 54, 9]]) { blob(g, x, y, r, st[0], st[1], st[3], r * 1.05); g.fillStyle = st[3]; g.fillRect(x - 7, y + 6, 14, 3); }
+      for (const [x, y, rx, ry] of [[36, 40, 24, 19], [11, 31, 10, 11], [61, 31, 10, 11]]) blob(g, x, y, rx, st[0], st[1], st[3], ry);
+      for (const [x, y, r] of [[8, 42, 6], [64, 42, 6]]) blob(g, x, y, r, st[0], st[1], st[3]);
+      blob(g, 36, 17, 14, st[0], st[1], st[3], 12);
+      // moss on the shoulders and head, pebbles, carved plates
+      g.fillStyle = '#5a8a44'; for (const [x, y, rx] of [[11, 22, 8], [61, 22, 8], [31, 7, 9]]) { g.beginPath(); g.ellipse(x, y, rx, 3, 0, 0, 7); g.fill(); }
+      g.fillStyle = '#8ac060'; for (const [x, y] of [[8, 21], [59, 21], [28, 6]]) g.fillRect(x, y, 3, 1.4);
+      g.strokeStyle = st[3]; g.lineWidth = 1; for (const [x0, y0, x1, y1] of [[20, 30, 52, 30], [16, 46, 56, 46], [36, 24, 36, 58]]) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }
       // glowing rune cracks
-      g.strokeStyle = '#ff8a3a'; g.lineWidth = 1.1;
-      for (const path of [[[20, 30], [24, 34], [22, 40]], [[44, 30], [40, 35], [43, 41]], [[8, 24], [11, 30]], [[56, 24], [53, 30]], [[26, 10], [30, 13]]]) { g.beginPath(); g.moveTo(...path[0]); for (const p of path.slice(1)) g.lineTo(...p); g.stroke(); }
-      g.fillStyle = '#2a2420'; g.beginPath(); g.ellipse(32, 36, 7, 7, 0, 0, 7); g.fill();
-      const cg = g.createRadialGradient(32, 36, 1, 32, 36, 6); cg.addColorStop(0, '#ffffff'); cg.addColorStop(0.4, core); cg.addColorStop(1, '#3a2a20'); g.fillStyle = cg; g.beginPath(); g.arc(32, 36, 5.5, 0, 7); g.fill();
-      g.fillStyle = '#2a2420'; g.fillRect(23, 14, 6, 4); g.fillRect(35, 14, 6, 4);
-      g.fillStyle = eye; g.fillRect(24.5, 15, 3, 2); g.fillRect(36.5, 15, 3, 2);
-      g.fillStyle = '#2a2420'; g.fillRect(27, 21, 10, 2);
-    }, {levels: 18}));
+      g.strokeStyle = rune; g.lineWidth = 1.3; g.shadowColor = rune; g.shadowBlur = 3;
+      for (const path of [[[22, 34], [26, 38], [23, 44], [27, 50]], [[50, 34], [46, 39], [49, 45]], [[8, 26], [12, 32], [10, 36]], [[64, 26], [60, 32]], [[30, 11], [34, 14], [32, 18]], [[44, 12], [41, 16]]]) { g.beginPath(); g.moveTo(...path[0]); for (const p of path.slice(1)) g.lineTo(...p); g.stroke(); }
+      g.shadowBlur = 0;
+      // the core: shut while it is armoured, blazing when it is stunned
+      g.fillStyle = '#2a2420'; g.beginPath(); g.ellipse(36, 40, 8, 8, 0, 0, 7); g.fill();
+      const cg = g.createRadialGradient(36, 40, 1, 36, 40, 7); cg.addColorStop(0, state === 'stunned' ? '#ffffff' : '#8a6a5a'); cg.addColorStop(0.45, core); cg.addColorStop(1, '#2a1a14'); g.fillStyle = cg; g.beginPath(); g.arc(36, 40, 6.5, 0, 7); g.fill();
+      if (state !== 'stunned') { g.fillStyle = st[2]; g.fillRect(29, 38, 14, 4); g.fillStyle = st[1]; g.fillRect(29, 38, 14, 1.4); }
+      g.fillStyle = '#1e1a16'; g.fillRect(26, 14, 7, 5); g.fillRect(39, 14, 7, 5);
+      g.fillStyle = eye; g.fillRect(27.5, 15.2, 4, 2.4); g.fillRect(40.5, 15.2, 4, 2.4); g.fillStyle = '#fff4c0'; g.fillRect(28.5, 15.2, 1.4, 1);
+      g.fillStyle = '#1e1a16'; g.fillRect(30, 23, 12, 2); for (let x = 31; x < 42; x += 3) g.fillRect(x, 21.5, 1.4, 1.5);
+    }, {levels: 20}));
   }
   function person(who) {
     return memo(`person${who}`, () => make(30, 38, (g) => {
