@@ -61,23 +61,25 @@ const projects = Array.from(document.querySelectorAll('[data-category]'));
 const filters = document.querySelectorAll('[data-show]');
 const expand = document.getElementById('more-projects');
 const count = document.getElementById('result-count');
+const SHOWN = 6;   // projects shown before "View more"
 function showProjects(category, all) {
   filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.show === category)));
   const matching = projects.filter(project => category === 'all' || project.dataset.category.split(' ').includes(category));
-  const visible = all ? matching : matching.slice(0, 4);
+  const visible = all ? matching : matching.slice(0, SHOWN);
   projects.forEach(project => { project.hidden = !visible.includes(project); });
   count.textContent = visible.length + ' of ' + matching.length + ' projects shown';
-  expand.hidden = category !== 'all';
+  expand.hidden = category !== 'all' || matching.length <= SHOWN;
   expand.setAttribute('aria-expanded', String(all));
-  expand.textContent = all ? 'Show fewer projects' : 'Show all ' + projects.length + ' projects';
+  expand.textContent = all ? 'View fewer projects' : 'View more projects';
 }
+// "All projects" goes back to the first six; the other filters show every match (each has only a few)
 filters.forEach(filter => filter.addEventListener('click', () => {
-  showProjects(filter.dataset.show, true);
+  showProjects(filter.dataset.show, filter.dataset.show !== 'all');
 }));
 expand.addEventListener('click', () => {
   const opening = expand.getAttribute('aria-expanded') !== 'true';
   showProjects('all', opening);
-  if (opening) projects[4].focus({preventScroll: true});
+  if (opening) projects[SHOWN].focus({preventScroll: true});
   else document.querySelector('.filters').scrollIntoView({block: 'start'});
 });
 showProjects('all', false);
