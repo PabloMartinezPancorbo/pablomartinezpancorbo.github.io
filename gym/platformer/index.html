@@ -210,7 +210,7 @@
         </div>
         <div class="note agent-only">
           <p id="agent-note"></p>
-          <p>Levels 1–2 form the training curriculum; Levels 3–5 are held-out test courses. The bundled full-screen checkpoint has been further optimised on Levels 1 and 2 and passed 10/10 frozen runs on each. The bundled partial-view checkpoint is still the original Level 1 model. Train on both courses using the curriculum, then freeze your weights to test on Levels 3–5 without learning. Learning progress and replay persist when changing worlds within the same training/adaptation group. Continual learning across all five worlds uses a separate adaptation model; held-out test data never updates the clean curriculum learner. Frozen curriculum snapshots remain available for this browser session; successful demonstrations and verified per-level skills are also saved locally in IndexedDB and survive reloads where storage is available. Resetting a learner clears its saved skill memory. Exploratory attempts can be worse; the best validated policy is retained separately.</p>
+          <p>Levels 1–2 form the training curriculum; Levels 3–5 are held-out test courses. The bundled full-screen checkpoint is a convolutional network: the same small pattern detectors slide over the whole screen, so a pit, a ledge or an enemy looks the same wherever it appears. It learned from scratch on Levels 1 and 2 plus 1,200 random variations of them (moved and added enemies, gaps, platforms, raised ground and low chambers), passes 10/10 frozen runs on Levels 1 and 2, and is the first checkpoint to clear a held-out level: Level 3 on every run (Levels 4 and 5: about 30% of the way). The bundled partial-view checkpoint is still the original Level 1 model. Train on both courses using the curriculum, then freeze your weights to test on Levels 3–5 without learning. Learning progress and replay persist when changing worlds within the same training/adaptation group. Continual learning across all five worlds uses a separate adaptation model; held-out test data never updates the clean curriculum learner. Frozen curriculum snapshots remain available for this browser session; successful demonstrations and verified per-level skills are also saved locally in IndexedDB and survive reloads where storage is available. Resetting a learner clears its saved skill memory. Exploratory attempts can be worse; the best validated policy is retained separately.</p>
           <p>The original benchmark used 800,000 moves per model. The bundled full-screen checkpoint has additional reward-guided evolutionary optimisation on both training courses; the original benchmark below is unchanged. Every 4 frames they pick one of 7 button combinations. Rewards: +1 for each new tile covered, +1 per coin, +0.5 per enemy squashed, +30 for the goal, −10 for losing the life.</p>
         </div>
 
@@ -237,11 +237,11 @@
     </main>
   </div>
   <script src="../core.js?v=1"></script>
-  <script src="../nn.js?v=3"></script>
-  <script src="../viz.js?v=4"></script>
+  <script src="../nn.js?v=4"></script>
+  <script src="../viz.js?v=7"></script>
   <script src="game.js?v=8"></script>
   <script src="sprites.js?v=3"></script>
-  <script src="learning.js?v=8"></script>
-  <script src="app.js?v=19"></script>
+  <script src="learning.js?v=9"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>
