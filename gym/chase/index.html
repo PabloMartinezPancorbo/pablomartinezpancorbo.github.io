@@ -193,6 +193,7 @@
         </div>
         <div class="agent-only" id="algorithms"></div>
         <div class="agent-only" id="rainbow"></div>
+        <div class="agent-only" id="hunt-inputs"></div>
       </div>
     </main>
   </div>
@@ -240,6 +241,23 @@
         {label: 'Moves that undo the last one', value: run => run.behaviour.reversals, format: 'percent'},
       ],
       curveLabel: '5,000 POINTS', curveMax: 1, caption: 'Game points per attempt while training (top of the chart: 5,000), averaged over the two seeds.',
+    });
+    GymAlgorithms.mount(document.getElementById('hunt-inputs'), 'experiment-hunt-inputs.json?v=1', {
+      prefix: 'hunt-', title: 'Does it hunt if it knows more?', blurbLabel: 'What it sees',
+      intro: 'Maybe the networks don\u2019t hunt because they can\u2019t see what makes hunting pay. These get two more inputs: their streak (what the next pale wisp is worth) and, for each direction, whether the nearest dangerous wisp is heading towards them. Same hunting rule, 600,000 moves, two seeds each, the same 200 test attempts.',
+      arms: [
+        {key: 'base', name: 'DQN', blurb: 'the 22 route numbers and its last move (26)'},
+        {key: 'inputs', name: 'DQN + hunting inputs', blurb: 'the same plus its streak and which wisps are heading its way (31)'},
+        {key: 'inputsdp', name: '+ dueling + priorities', blurb: 'the 31 inputs, with the two upgrades that helped most here'},
+      ],
+      rows: [
+        {label: 'Points per attempt', value: run => run.behaviour.points, format: 'number'},
+        {label: 'Pale wisps eaten per attempt', value: run => run.behaviour.wispsEaten, format: 'decimal'},
+        {label: 'Maze eaten', value: run => run.behaviour.eaten, format: 'percent'},
+        {label: 'Mazes cleared', value: run => run.behaviour.cleared, format: 'percent'},
+        {label: 'Moves within 3 steps of a dangerous wisp', value: run => run.behaviour.nearDanger, format: 'percent'},
+      ],
+      curveLabel: '5,000 POINTS', curveMax: 1, caption: 'Game points per attempt while training (top of the chart: 5,000), averaged over the two seeds. For scale: a hand-written player that ignores pale wisps scores 1,880 and eats 2.6 an attempt; one that hunts them scores 3,078 and eats 5.7.',
     });
   </script>
 </body>
