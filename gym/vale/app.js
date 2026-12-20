@@ -69,7 +69,7 @@ const tapped = new Set();
   }
 
   // ---- effects from game events (the shared Rune Arena effects, plus small sparks) ----
-  let sparks = [], trans = null, banner = null, motes = [];
+  let sparks = [], trans = null, banner = null, motes = [], hitStop = 0;
   const D = 4, AR = 2;                       // display and art pixels per world pixel
   const W2D = (x, y) => [x * D, y * D];
   function spark(x, y, cols, n = 8, spd = 3, life = 18, size = 4) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, s = spd * (0.5 + Math.random()); sparks.push({x: x * D, y: y * D, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life, max: life, col: cols[i % cols.length], size}); } }
@@ -85,7 +85,7 @@ const tapped = new Set();
   const agentName = () => 'The agent';
   function handle(e) {
     switch (e.type) {
-      case 'hit': FX.impact(e.kind === 'arrow' ? 'plain' : e.kind === 'bomb' ? 'flame' : 'plain', W2D(e.x, e.y), e.kind === 'spin'); break;
+      case 'hit': if (e.kind === 'sword' || e.kind === 'spin') hitStop = 4; FX.impact(e.kind === 'arrow' ? 'plain' : e.kind === 'bomb' ? 'flame' : 'plain', W2D(e.x, e.y), e.kind === 'spin'); break;
       case 'clank': spark(e.x, e.y, ['#ffd34d', '#ffffff'], 7, 4, 10); ring(e.x, e.y, '#ffd34d', 10, 2.5); break;
       case 'block': spark(e.x, e.y, ['#8cc8ff', '#ffffff'], 8, 3.5, 12); ring(e.x, e.y, '#8cc8ff', 12, 2.5); break;
       case 'deflect': spark(e.x, e.y, ['#ffffff', '#c8e8ff'], 10, 5, 12); ring(e.x, e.y, '#ffffff', 10, 3); break;
@@ -126,16 +126,25 @@ const tapped = new Set();
   const shieldSprite = (face) => ART_SHIELD[face] || (ART_SHIELD[face] = Pix.make(face === 'left' || face === 'right' ? 10 : 16, face === 'left' || face === 'right' ? 18 : 12, (c, w, h) => { c.fillStyle = Pix.lin(c, 0, 0, 0, h, ['#a8c8ff', '#4a6ad8', '#1e2e88']); c.beginPath(); c.moveTo(1, 1); c.lineTo(w - 1, 1); c.lineTo(w - 1, h * 0.55); c.quadraticCurveTo(w / 2, h + 1, 1, h * 0.55); c.fill(); c.fillStyle = '#ffd34d'; c.fillRect(w / 2 - 1, 2.5, 2, h - 6); c.fillRect(2.5, h * 0.35, w - 5, 1.6); }));
   const ART_SHIELD = {};
   function sprite(img, x, y) { ac.drawImage(img, Math.round(x), Math.round(y)); }
+  // when hit: flash white for a few frames instead of blinking out
+  function flashSprite(e, img, x, y) { sprite(e.ifr > 10 && Math.floor(e.ifr / 2) % 2 ? ValeChars.white(img) : img, x, y); }
   function drawEntity(e, t) {
     const bx = cx(e) * AR, by = (e.y + e.h) * AR;
     switch (e.k) {
-      case 'slime': if (!blink(e)) sprite(ART.slime(e.st === 'hop', e.ifr > 0), bx - 15, by - 24); break;
-      case 'bat': if (!blink(e)) sprite(ART.bat(Math.floor(t / 6) % 2 === 0), bx - 18, by - 30 + Math.sin(t / 5) * 2); break;
-      case 'archer': if (!blink(e)) sprite(ART.archer(e.face, e.st === 'aim'), bx - 15, by - 36); break;
-      case 'knight': if (!blink(e)) sprite(ART.knight(e.face, e.stun > 0), bx - 16, by - 36); break;
-      case 'warden': if (!blink(e) || e.st === 'stunned') sprite(ART.warden(e.st, t), bx - 32 + (e.st === 'windup' ? (t % 2 ? 2 : -2) : 0), by - 58); break;
-      case 'npc': sprite(ART.person(e.who === 'elder' ? 'elder' : 'girl'), e.x * AR + 1, e.y * AR - 6); break;
-      case 'heir': sprite(ART.person('heir'), e.x * AR + 1, e.y * AR - 6); break;
+      case 'slime': { const fr = e.st === 'hop' ? (e.t < 8 ? 2 : 1) : (Math.floor(t / 20) % 2 ? 0 : 1); flashSprite(e, ValeChars.slime(fr, false), bx - 13, by - 21); break; }
+      case 'bat': flashSprite(e, ART.bat([0, 1, 2, 1][Math.floor(t / 5) % 4]), bx - 20, by - 34 + Math.sin(t / 5) * 2); break;
+      case 'archer': { const moving = e.st === 'keep'; flashSprite(e, ValeChars.sprite('archer', e.face, moving ? Math.floor(t / 8) % 4 : 0, e.st === 'aim' ? 1 : 0, {bow: true, aim: e.st === 'aim'}), bx - 12, by - 31); break; }
+      case 'knight': {
+        const fr = e.st === 'pursue' || e.st === 'patrol' ? Math.floor(t / 9) % 4 : 0, [fx, fy] = V.FACE[e.face];
+        const sh = ValeChars.shield('knight', e.face, e.stun > 0), sx = bx + fx * 10 - sh.width / 2 + (fy ? -2 : 0), sy = by - 16 + fy * 4 - sh.height / 2;
+        if (e.face === 'up') sprite(sh, sx, sy - 4);
+        flashSprite(e, ValeChars.sprite('knight', e.face, fr), bx - 12, by - 31);
+        if (e.face !== 'up') sprite(sh, sx, sy);
+        break;
+      }
+      case 'warden': flashSprite(e, ART.warden(e.st, t), bx - 40 + (e.st === 'windup' ? (t % 2 ? 2 : -2) : 0), by - 70); break;
+      case 'npc': sprite(ValeChars.sprite(e.who === 'elder' ? 'elder' : 'girl', 'down', Math.floor(t / 40) % 2 ? 1 : 0), e.x * AR + 4, e.y * AR - 1); break;
+      case 'heir': sprite(ValeChars.sprite('heir', 'down', Math.floor(t / 40) % 2 ? 1 : 0), e.x * AR + 4, e.y * AR - 1); break;
       case 'sign': sprite(ART.sign(), e.x * AR + 1, e.y * AR + 2); break;
       case 'chest': sprite(ART.chest(e.open), e.x * AR + 1, e.y * AR + 2); break;
       case 'eye': sprite(ART.eye(!g.state.flags.gate), e.x * AR + 1, e.y * AR + 1); break;
@@ -152,19 +161,29 @@ const tapped = new Set();
         break;
       }
     }
-    if (e.stun > 0 && e.enemy) for (let i = 0; i < 3; i++) { const a = t / 8 + i * 2.1; ac.fillStyle = '#ffd34d'; ac.fillRect(bx + Math.cos(a) * 12 - 1.5, by - (e.k === 'warden' ? 62 : 38) + Math.sin(a) * 3, 3, 3); }
+    if (e.stun > 0 && e.enemy) for (let i = 0; i < 3; i++) { const a = t / 8 + i * 2.1; ac.fillStyle = '#ffd34d'; ac.fillRect(bx + Math.cos(a) * 12 - 1.5, by - (e.k === 'warden' ? 72 : 38) + Math.sin(a) * 3, 3, 3); }
   }
   let ROCK = null;
   function drawPlayer(t) {
-    const P = g.state.player;
+    const P = g.state.player, s = P.sword;
     if (P.ifr > 0 && Math.floor(P.ifr / 3) % 2 && P.hp > 0) return;
-    const bx = cx(P) * AR, by = (P.y + P.h) * AR, step = Math.floor(P.walk / 8) % 2, [fx, fy] = V.FACE[P.face];
-    const sh = shieldSprite(P.face), up = P.shieldUp;
-    const sx = up ? bx + fx * 13 - sh.width / 2 : bx - (fx || (P.face === 'up' ? 0 : 1)) * 11 - sh.width / 2, sy = up ? by - 18 + fy * 10 - sh.height / 2 : by - 18 - sh.height / 2;
-    if (P.face === 'up' && !up) sprite(sh, sx, sy);
-    sprite(ART.hero(P.face, step), bx - 15, by - 36);
-    if (P.face !== 'up' || up) sprite(sh, sx, sy);
+    const bx = cx(P) * AR, by = (P.y + P.h) * AR, [fx, fy] = V.FACE[P.face];
+    const moving = Math.hypot(g.input.dx || 0, g.input.dy || 0) > 0.2 && (s.st === 'idle' || s.st === 'charge');
+    // walk cycle while moving; the action pose while swinging; during the spin the body turns through all four sides
+    const face = s.st === 'spin' ? ['down', 'left', 'up', 'right'][Math.floor(s.t / 3) % 4] : P.face;
+    const frame = moving ? Math.floor(P.walk / 7) % 4 : 0, act = s.st === 'windup' || s.st === 'swing' || s.st === 'charge' ? 1 : 0;
+    const [sfx, sfy] = V.FACE[face], up = P.shieldUp;
+    const sh = ValeChars.shield('hero', face);
+    const sx = up ? bx + sfx * 11 - sh.width / 2 : bx - (sfx || (face === 'up' ? 0 : 1)) * 9 - sh.width / 2 + (face === 'down' ? -1 : 0);
+    const sy = up ? by - 15 + sfy * 6 - sh.height / 2 : by - 15 - sh.height / 2;
+    const back = face === 'up' ? !up : (face === 'left' || face === 'right') ? !up : false;
+    if (back) sprite(sh, sx, sy);
+    sprite(ValeChars.sprite('hero', face, frame, act), bx - 12, by - 31);
+    if (!back) sprite(sh, sx, sy);
+    // dust at the heels every few steps
+    if (moving && P.walk % 14 === 0 && P.walk !== lastDust) { lastDust = P.walk; const out = g.def().theme === 'over' || g.def().theme === 'forest'; spark(cx(P) - fx * 4, P.y + P.h, out ? ['#e8d8b0', '#c8b088', '#a6dc7a'] : ['#c8c0d8', '#9a90b0'], 5, 1.4, 16, 4); }
   }
+  let lastDust = -1;
 
   // ---- the modern layer on top ----
   function drawSword(t) {
@@ -339,6 +358,7 @@ const tapped = new Set();
       acc -= 1000 / 60;
       for (let k = 0; k < (mode === 'agent' ? speed : 1); k++) {
         if (trans) { trans.t++; if (trans.t > 18) trans = null; break; }
+        if (hitStop > 0) { hitStop--; break; }   // a brief freeze sells the impact
         g.input = agent ? agent.act(g) : humanInput();
         g.step();
         for (const e of g.events) handle(e);
