@@ -575,6 +575,7 @@
     view = {};
     for (const side of battle.sides) for (const f of side.fighters) view[f.key] = {hp: f.hp, alpha: 1, dx: 0, flash: 0, guard: false};
     floats = []; bursts = []; playing = false; FX.clear();
+    $('battle-actions').replaceChildren();
     show('s-battle'); $('result').hidden = true; $('plan').hidden = false;
   }
   function slotPositions(n, side) {
@@ -925,7 +926,8 @@
     const w = battle.winner, r = $('result'); r.hidden = false;
     const label = w === 0 ? `${agentName(spectate.ids[0])} wins` : w === 1 ? `${agentName(spectate.ids[1])} wins` : 'A draw';
     const llmNote = spectate.agents.filter(a => a.stats).map(a => `${a.name}: ${a.stats.calls} calls${a.stats.repaired ? `, ${a.stats.repaired} unusable answers replaced by Guard` : ''}${a.stats.error ? ` (last error: ${a.stats.error})` : ''}`).join('; ');
-    r.innerHTML = `<h2 class="sc">${label}</h2><p class="note2">${battle.round} rounds.${llmNote ? ' ' + llmNote + '.' : ''}</p><div class="bactions"><button class="rbtn" id="sp-again" type="button">Watch again, new teams</button><button class="rbtn alt" id="sp-back" type="button">Back</button></div>`;
+    r.innerHTML = `<h2 class="sc">${label}</h2><p class="note2">${battle.round} rounds.${llmNote ? ' ' + llmNote + '.' : ''}</p>`;
+    $('battle-actions').innerHTML = `<div class="bactions"><button class="rbtn" id="sp-again" type="button">Watch again, new teams</button><button class="rbtn alt" id="sp-back" type="button">Back</button></div>`;
     const {ids, format, back} = spectate;
     $('sp-again').addEventListener('click', () => startSpectate(ids, format));
     $('sp-back').addEventListener('click', () => { spectate = null; battle = null; intro(versusIntro); });
@@ -955,7 +957,7 @@
     }
     const b = document.createElement('button'); b.type = 'button'; b.className = 'rbtn'; b.textContent = 'Back to the road';
     b.addEventListener('click', () => { battle = null; openMap(false); });
-    const row = document.createElement('div'); row.className = 'bactions'; row.appendChild(b); r.appendChild(row);
+    const row = document.createElement('div'); row.className = 'bactions'; row.appendChild(b); $('battle-actions').appendChild(row);
     log(won ? `You beat ${o.name}!` : `${o.name} wins this time.`);
     if (agentRun) {
       agentRun.stats.battles++; if (!won) agentRun.stats.losses++;
