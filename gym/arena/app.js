@@ -256,11 +256,25 @@
     }
     buildingArt[key] = c; return c;
   }
+  // the tile above each gap is where the opponent steps aside once beaten; until then a barricade shuts it
+  const barricaded = (x, y) => !!save && GATES.some((gq, i) => i >= save.beaten && gq.x === x && gq.y - 1 === y);
   const blocked = (x, y) => {
     if (x < 0 || y < 0 || x >= W || y >= H) return true;
     const k = grid[y][x];
-    return 'tTR~PHQ'.includes(k);
+    return 'tTR~PHQ'.includes(k) || barricaded(x, y);
   };
+  let fenceArt = null;
+  function fence() {
+    if (fenceArt) return fenceArt;
+    const c = document.createElement('canvas'); c.width = c.height = T;
+    const g = c.getContext('2d'), px = (col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+    for (const x of [1, 15]) { px('#1c1424', x, 3, 4, 16); px('#8a5a32', x + 1, 4, 2, 14); }
+    for (const y of [6, 12]) { px('#1c1424', 0, y, 20, 4); px('#c4945a', 1, y + 1, 18, 2); }
+    g.strokeStyle = '#1c1424'; g.lineWidth = 3; g.beginPath(); g.moveTo(4, 8); g.lineTo(16, 14); g.moveTo(16, 8); g.lineTo(4, 14); g.stroke();
+    g.strokeStyle = '#e8b878'; g.lineWidth = 1; g.beginPath(); g.moveTo(4, 8); g.lineTo(16, 14); g.moveTo(16, 8); g.lineTo(4, 14); g.stroke();
+    px('#c4402e', 8, 1, 4, 4); px('#1c1424', 9, 5, 2, 2);
+    return (fenceArt = c);
+  }
 
   const mapCanvas = $('map'), mg = mapCanvas.getContext('2d');
   mg.imageSmoothingEnabled = false;
@@ -404,6 +418,7 @@
       const k = grid[y][x], frame = k === '~' || k === 'B' ? waterFrame : k === 'A' ? waterFrame : 0;
       mg.drawImage(tile(k, frame), Math.round((x - cx) * P), Math.round((y - cy) * P), P, P);
     }
+    GATES.forEach((gq, i) => { if (i >= save.beaten) mg.drawImage(fence(), Math.round((gq.x - cx) * P), Math.round((gq.y - 1 - cy) * P), P, P); });
     for (const b of BUILDINGS) if (b.x < cx + VW + 1 && b.x + b.w > cx && b.y < cy + VH + 1 && b.y + b.h > cy)
       mg.drawImage(building(b), Math.round((b.x - cx) * P), Math.round((b.y - cy) * P), b.w * P, b.h * P);
     // people and fighters, back to front
@@ -505,6 +520,8 @@
 
   // ---- 4. the battle ----------------------------------------------------------------------------------------
   const bc = $('battle'), bg = bc.getContext('2d');
+  const FX = ArenaFX.create();
+  let lastFrame = performance.now();
   let battle = null, fought = [], orders = [], openKey = null, view = {}, floats = [], bursts = [], playing = false, scene = 0;
   const SCENES = [
     {sky: ['#bfe6ff', '#eef8ff'], hill: '#9ccf7a', ground: '#7cc86a', pad: '#5fae4e'},
@@ -544,7 +561,7 @@
   function setupBattleView() {
     view = {};
     for (const side of battle.sides) for (const f of side.fighters) view[f.key] = {hp: f.hp, alpha: 1, dx: 0, flash: 0, guard: false};
-    floats = []; bursts = []; playing = false;
+    floats = []; bursts = []; playing = false; FX.clear();
     show('s-battle'); $('result').hidden = true; $('plan').hidden = false;
   }
   function slotPositions(n, side) {
@@ -562,8 +579,10 @@
     drawBattle();
   }
   function drawBattle() {
-    const sc = SCENES[scene], g = bg;
+    const sc = SCENES[scene], g = bg, now = performance.now(), dt = now - lastFrame; lastFrame = now;
     g.imageSmoothingEnabled = false;
+    const [sx, sy] = FX.offset();
+    g.save(); g.translate(sx, sy);
     const sky = g.createLinearGradient(0, 0, 0, 260); sky.addColorStop(0, sc.sky[0]); sky.addColorStop(1, sc.sky[1]);
     g.fillStyle = sky; g.fillRect(0, 0, 960, 540);
     g.fillStyle = sc.hill; g.beginPath(); g.moveTo(0, 230);
@@ -596,14 +615,7 @@
       // ease the health bar towards the real value
       v.hp += (Math.max(0, f.hp) - v.hp) * 0.15;
     }
-    for (const b of bursts) {
-      b.t += 0.05; const r = 20 + b.t * 70;
-      g.globalAlpha = Math.max(0, 1 - b.t); g.strokeStyle = b.colour; g.lineWidth = 8;
-      g.beginPath(); g.arc(b.x, b.y, r, 0, 7); g.stroke();
-      for (let k = 0; k < 6; k++) { const a = k / 6 * 6.283 + b.t * 2; g.fillStyle = b.colour; g.fillRect(b.x + Math.cos(a) * r - 5, b.y + Math.sin(a) * r - 5, 10, 10); }
-      g.globalAlpha = 1;
-    }
-    bursts = bursts.filter(b => b.t < 1);
+    FX.draw(g, dt);
     for (const fl of floats) {
       fl.t += 0.02;
       g.globalAlpha = Math.max(0, 1 - fl.t * 0.8); g.textAlign = 'center';
@@ -612,6 +624,7 @@
       g.globalAlpha = 1;
     }
     floats = floats.filter(f => f.t < 1.2);
+    g.restore();
     g.fillStyle = 'rgba(28,20,36,.7)'; g.fillRect(0, 0, 130, 30); g.fillStyle = '#fbf6e6'; g.font = '600 14px monospace'; g.textAlign = 'left'; g.fillText('Round ' + (battle.round + (resolved ? 0 : 1)), 10, 20);
   }
   requestAnimationFrame(battleLoop);
@@ -814,12 +827,13 @@
     const after = {}, activeAfter = battle.sides.map(x => x.active.slice());
     for (const side of battle.sides) for (const f of side.fighters) { after[f.key] = f.hp; f.hp = before[f.key]; }
     battle.sides.forEach((x, k) => { x.active = activeBefore[k].slice(); });
-    for (const e of events) {
+    const mid = f => { const p = placeOf(f) || view[f.key].last || [480, 300]; return [p[0], p[1] - 60]; };
+    for (const [idx, e] of events.entries()) {
       if (e.type === 'guard') { view[e.actor].guard = true; log(`${nameOf(e.actor)} guards.`); await sleep(350); continue; }
-      if (e.type === 'focus') { const f = battle.find(e.actor), p = placeOf(f); floats.push({text: 'Focus', x: p[0], y: p[1] - 140, colour: '#ffd34d', t: 0}); log(`${nameOf(e.actor)} focuses.`); await sleep(650); continue; }
+      if (e.type === 'focus') { const f = battle.find(e.actor), p = placeOf(f); FX.focus(mid(f)); floats.push({text: 'Focus', x: p[0], y: p[1] - 140, colour: '#ffd34d', t: 0}); log(`${nameOf(e.actor)} focuses.`); await sleep(650); continue; }
       if (e.type === 'swap') {
         const f = battle.find(e.actor), into = battle.find(e.into), s = battle.sides[f.side];
-        view[f.key].alpha = 1;
+        view[f.key].alpha = 1; FX.puff(mid(f));
         for (let a = 1; a >= 0; a -= 0.1) { view[f.key].alpha = a; await sleep(25); }
         const at = s.active.indexOf(s.fighters.indexOf(f)); s.active[at] = s.fighters.indexOf(into);
         view[into.key].alpha = 0; for (let a = 0; a <= 1; a += 0.1) { view[into.key].alpha = a; await sleep(25); } view[into.key].alpha = 1; view[f.key].alpha = 1;
@@ -828,24 +842,27 @@
       if (e.type === 'enter') {
         const f = battle.find(e.actor), gone = battle.find(e.replacing), s = battle.sides[f.side];
         const at = s.active.indexOf(s.fighters.indexOf(gone)); if (at >= 0) s.active[at] = s.fighters.indexOf(f);
-        view[f.key].alpha = 0; for (let a = 0; a <= 1; a += 0.1) { view[f.key].alpha = a; await sleep(25); } view[f.key].alpha = 1;
+        FX.puff(mid(f)); view[f.key].alpha = 0; for (let a = 0; a <= 1; a += 0.1) { view[f.key].alpha = a; await sleep(25); } view[f.key].alpha = 1;
         log(`${nameOf(f.key)} steps in.`); await sleep(300); continue;
       }
       const actor = battle.find(e.actor), m = A.MOVES[e.move], dir = actor.side === 0 ? 1 : -1;
-      for (let k = 0; k <= 6; k++) { view[actor.key].dx = dir * 40 * Math.sin(k / 6 * Math.PI); await sleep(22); }
+      // a sweep makes one hit event per foe: the wind-up only plays once
+      const prev = events[idx - 1], sweepCont = m.kind === 'sweep' && prev && prev.actor === e.actor && prev.move === e.move;
+      if (!sweepCont) for (let k = 0; k <= 6; k++) { view[actor.key].dx = dir * 40 * Math.sin(k / 6 * Math.PI); await sleep(22); }
       if (e.type === 'heal') {
         const t = battle.find(e.target), p = placeOf(t);
         t.hp = Math.min(t.max, t.hp + e.amount);
-        bursts.push({x: p[0], y: p[1] - 60, colour: '#8cf0a0', t: 0});
+        FX.heal(mid(t));
         floats.push({text: '+' + e.amount, x: p[0], y: p[1] - 70, colour: '#8cf0a0', t: 0});
         log(`${nameOf(actor.key)} uses ${m.name} on ${t.key === actor.key ? 'itself' : t.name}: +${e.amount} HP.`);
         await sleep(650); continue;
       }
       // a hit
-      const t = battle.find(e.target), p = placeOf(t);
+      const t = battle.find(e.target), p = placeOf(t), kind = m.element || 'plain';
+      await FX.cast(kind, mid(actor), mid(t), sweepCont ? 160 : 300);
+      FX.impact(kind, mid(t), e.mult >= 2);
       t.hp = Math.max(0, t.hp - e.damage);
-      if (e.drained) actor.hp = Math.min(actor.max, actor.hp + e.drained);
-      bursts.push({x: p[0], y: p[1] - 60, colour: m.element ? SP.PALETTES[m.element].a === '#ffffff' ? '#bfe8fb' : SP.PALETTES[m.element].l : '#ffffff', t: 0});
+      if (e.drained) { actor.hp = Math.min(actor.max, actor.hp + e.drained); FX.drain(mid(t), mid(actor)); }
       view[t.key].flash = 1;
       floats.push({text: String(e.damage), x: p[0], y: p[1] - 70, colour: '#ffffff', t: 0, big: e.mult >= 2});
       if (e.mult !== 1) floats.push({text: e.mult >= 2 ? 'Strong!' : 'Weak', x: p[0], y: p[1] - 105, colour: e.mult >= 2 ? '#ffd34d' : '#bfbfbf', t: 0});
@@ -854,8 +871,8 @@
       if (e.guarded) line += ' (guarded)';
       if (e.drained) line += `, drains ${e.drained}`;
       log(line + '.');
-      await sleep(600);
-      if (e.ko) { for (let a = 1; a >= 0; a -= 0.1) { view[t.key].alpha = a; await sleep(30); } log(`${nameOf(t.key)} is knocked out!`); await sleep(250); }
+      await sleep(sweepCont || (events[idx + 1] && events[idx + 1].actor === e.actor && events[idx + 1].move === e.move && m.kind === 'sweep') ? 260 : 600);
+      if (e.ko) { FX.ko(mid(t)); for (let a = 1; a >= 0; a -= 0.1) { view[t.key].alpha = a; await sleep(30); } log(`${nameOf(t.key)} is knocked out!`); await sleep(250); }
       if (e.target && events.indexOf(e) === events.length - 1) await sleep(100);
     }
     // settle on the engine's final state
