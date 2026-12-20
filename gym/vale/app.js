@@ -21,15 +21,16 @@
   function start(m, fresh = false) {
     mode = m;
     for (const b of document.querySelectorAll('#modes button')) b.classList.toggle('on', b.dataset.mode === m);
-    $('agent-panel').hidden = m !== 'agent'; $('quest-bar').hidden = m !== 'quest';
-    g = V.create({mode: m === 'quest' ? 'quest' : 'arena', seed: (Date.now() & 0xffff) || 1});
+    const agentMode = m === 'agent' || m === 'journey';
+    $('agent-panel').hidden = !agentMode; $('quest-bar').hidden = m !== 'quest';
+    g = V.create({mode: m === 'quest' || m === 'journey' ? 'quest' : 'arena', seed: (Date.now() & 0xffff) || 1});
     if (m === 'quest' && !fresh) { try { const d = JSON.parse(localStorage.getItem(SAVE)); if (d) g.load(d); } catch {} }
-    agent = m === 'agent' ? ValeAgent.create() : null;
+    agent = m === 'agent' ? ValeAgent.create() : m === 'journey' ? ValeQuestAgent.create() : null;
     sparks = []; motes = []; trans = null; banner = {text: g.def().name, t: 130}; bgKey = ''; if (typeof FX !== 'undefined') FX.clear(); box.show(false); lastMsg = null; popupT = 0;
   }
   for (const b of document.querySelectorAll('#modes button')) b.addEventListener('click', () => start(b.dataset.mode));
   $('new-quest').addEventListener('click', () => { if (confirm('Start the quest over? Your progress will be lost.')) { try { localStorage.removeItem(SAVE); } catch {} start('quest', true); } });
-  $('agent-restart').addEventListener('click', () => start('agent'));
+  $('agent-restart').addEventListener('click', () => start(mode));
   $('agent-speed').addEventListener('change', e => { speed = +e.target.value; });
 
   // ---- input: keyboard ----
@@ -275,9 +276,9 @@ const tapped = new Set();
     if (count !== '') ctx.fillText('×' + count, 896, 50);
     ctx.font = '700 18px ui-monospace, monospace'; ctx.fillStyle = '#2a8a44'; ctx.fillText('◆' + P.rupees, 896, 76);
     if (P.keys) { ctx.fillStyle = '#a07a10'; ctx.fillText('⚷' + P.keys, 14, 72); }
-    if (mode !== 'quest') { gbPanel(330, 8, 300, 56); ctx.fillStyle = '#1c1424'; ctx.font = '700 22px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.fillText(g.state.won ? 'ALL WAVES CLEARED' : `WAVE ${g.state.wave} / 4`, 480, 44); }
+    if ((mode !== 'quest' && mode !== 'journey') || g.state.room === 'arena:0,0') { gbPanel(330, 8, 300, 56); ctx.fillStyle = '#1c1424'; ctx.font = '700 22px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.fillText(g.state.won ? 'ALL WAVES CLEARED' : `WAVE ${g.state.wave} / 4`, 480, 44); }
     // the current objective: shown when it changes and on entering a room
-    if (mode === 'quest' && g.objective) {
+    if ((mode === 'quest' || mode === 'journey') && g.objective) {
       const o = g.objective();
       if (o !== goal.text) { goal.fresh = goal.text !== ''; goal.text = o; goal.t = 600; }
       if (goal.t > 0 && !g.state.msg) {
@@ -362,7 +363,7 @@ const tapped = new Set();
     if (!agent || frame % 6) return;
     const th = agent.thought, st = g.state, P = st.player;
     $('ag-state').textContent = th.state; $('ag-weapon').textContent = th.weapon; $('ag-target').textContent = th.target || '–'; $('ag-why').textContent = th.why;
-    $('ag-stats').textContent = `Wave ${st.wave}/4 · health ${P.hp}/${P.maxHp} · defeated ${st.stats.kills} · blocked ${st.stats.blocked} · spin-deflected ${st.stats.deflected} · arrows ${P.arrows} · bombs ${P.bombs}`;
+    $('ag-stats').textContent = (mode === 'journey' ? `Goal: ${th.goal || '–'} · ${st.room === 'arena:0,0' ? `wave ${st.wave}/4` : g.def().name}` : `Wave ${st.wave}/4`) + ` · health ${P.hp}/${P.maxHp} · defeated ${st.stats.kills} · blocked ${st.stats.blocked} · spin-deflected ${st.stats.deflected} · arrows ${P.arrows} · bombs ${P.bombs}`;
     const foes = st.ents.filter(e => e.enemy).map(e => `${e.k}: ${e.stun ? 'stunned' : e.st}`).join(' · ');
     $('ag-foes').textContent = foes || 'none';
   }
@@ -374,7 +375,7 @@ const tapped = new Set();
     acc += Math.min(100, now - last); last = now;
     while (acc >= 1000 / 60) {
       acc -= 1000 / 60;
-      for (let k = 0; k < (mode === 'agent' ? speed : 1); k++) {
+      for (let k = 0; k < (agent ? speed : 1); k++) {
         if (trans) { trans.t++; if (trans.t > 18) trans = null; break; }
         if (hitStop > 0) { hitStop--; break; }   // a brief freeze sells the impact
         g.input = agent ? agent.act(g) : humanInput();

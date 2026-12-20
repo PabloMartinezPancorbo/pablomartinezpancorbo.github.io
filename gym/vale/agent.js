@@ -67,6 +67,12 @@
       if (heart && P.hp <= P.maxHp / 2 && Math.hypot(cx(heart) - px, cy(heart) - py) < 90 && !foes.some(e => dist(e) < 24)) {
         inp.dx = Math.sign(cx(heart) - px); inp.dy = Math.sign(cy(heart) - py); think('collect', 'none', heart, 'low health: grabbing a heart'); return inp;
       }
+      // my own lit bomb nearby: get out of the blast first
+      const lit = st.ents.find(e => e.k === 'bomb' && e.fuse < 70 && Math.hypot(cx(e) - px, cy(e) - py) < 40);
+      if (lit) { inp.dx = -Math.sign(cx(lit) - px) || 1; inp.dy = -Math.sign(cy(lit) - py); think('bomb', 'bombs', null, 'clear of my own bomb'); return inp; }
+      // the Warden is about to wake from its stun and slam: back off before the rocks fly
+      const wd = foes.find(e => e.k === 'warden');
+      if (wd && wd.st === 'stunned' && wd.t > (wd.hp <= 8 ? 100 : 130) - 22 && dist(wd) < 50) { inp.dx = -Math.sign(cx(wd) - px); inp.dy = -Math.sign(cy(wd) - py); think('dodge', 'none', wd, 'it is waking up: backing off before the slam'); return inp; }
       const t = foes[0];
       if (!t) { think('wait', 'none', null, 'no foes: waiting for the next wave'); a.charging = false; return inp; }
       const d = dist(t), dx = cx(t) - px, dy = cy(t) - py, aligned = Math.min(Math.abs(dx), Math.abs(dy)) < 7, toward = faceOf(dx, dy);

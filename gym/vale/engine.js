@@ -7,6 +7,7 @@
   const isNode = typeof module === 'object' && module.exports;
   const WORLD = isNode ? require('./world.js') : root.ValeWorld;
   const T = 16, COLS = 15, ROWS = 10, W = COLS * T, H = ROWS * T;
+  const TRIAL = 'arena:0,0';
   const WALK_SOLID = 'ThoXiCLBDGwb^';          // blocks walking
   const SHOT_SOLID = 'ThoXCLBDGb';             // blocks arrows (they fly over water, pits and ledges)
   const FACE = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]};
@@ -46,11 +47,14 @@
 
     // ---- tiles ----
     const def = () => WORLD.ROOMS[st.room];
-    function tile(tx, ty) {
+    const tile = (tx, ty) => tileIn(st.room, tx, ty);
+    function tileIn(room, tx, ty) {
       if (tx < 0 || ty < 0 || tx >= COLS || ty >= ROWS) return 'X';
-      const o = st.opened[st.room]; const k = tx + ',' + ty;
+      const o = st.opened[room]; const k = tx + ',' + ty;
       if (o && o[k]) return o[k];
-      const ch = def().rows[ty][tx];
+      const ch = WORLD.ROOMS[room].rows[ty][tx];
+      if (ch === 'u' && WORLD.ROOMS[room].trial && !st.flags.bossDead) return '.';
+      if (ch === 'u' && room === TRIAL && st.mode !== 'quest') return '.';
       if (ch === 'G' && st.flags.gate) return 'g';
       if (ch === 'B' && st.flags.crystal) return '.';
       if (ch === 'h' || ch === 'o') return ch;
@@ -77,7 +81,8 @@
     function boxFree(e, x, y, kind) {
       for (const [px, py] of [[x, y], [x + e.w - 0.01, y], [x, y + e.h - 0.01], [x + e.w - 0.01, y + e.h - 0.01], [x + e.w / 2, y], [x + e.w / 2, y + e.h - 0.01]]) if (solidAt(px, py, kind)) return false;
       // chests, signs, NPCs and the like are solid too
-      if (kind === 'player' || kind === 'ground') for (const o of st.ents) if (o.block && o !== e && overlap({x, y, w: e.w, h: e.h}, o)) return false;
+      // (anything I already overlap, like someone who just appeared on top of me, doesn't trap me)
+      if (kind === 'player' || kind === 'ground') for (const o of st.ents) if (o.block && o !== e && overlap({x, y, w: e.w, h: e.h}, o) && !overlap(e, o)) return false;
       return true;
     }
     // move with sliding along walls and a small nudge around corners, like the handheld classics
@@ -117,7 +122,10 @@
       }
       if (d.onClear && st.flags['clear:' + key]) spawn({k: 'chest', ...d.onClear.chest});
       if (d.boss && st.flags.bossDead) afterBoss(false);
-      if (st.mode === 'arena') { st.wave = 0; st.waveT = 60; }
+      if (key === TRIAL) {
+        st.wave = st.flags.trial ? WORLD.WAVES.length : 0; st.waveT = 90;
+        if (st.mode === 'quest') { st.checkpoint = {room: 'dun:0,-2', x: 11, y: 4}; if (st.flags.trial) spawnLyra(); }
+      }
       P.x = px; P.y = py; st.entry = {x: px, y: py};
       P.sword = {st: 'idle', t: 0, charge: 0, hit: null};
       emit({type: 'room', from, to: key, how});
@@ -164,8 +172,12 @@
     }
     function afterBoss(fresh) {
       if (!st.chests.relic) spawn({k: 'chest', x: 7, y: 4, item: 'relic', id: 'relic'});
-      spawn({k: 'heir', x: 7, y: 1, say: ['Princess Lyra: You broke the Warden\'s curse! Emberford is safe again.', 'Thank you, hero. Let\'s go home.'], win: true});
-      if (fresh) emit({type: 'boss'});
+      if (!st.flags.trial) spawn({k: 'heir', x: 7, y: 1, say: ['Princess Lyra: You beat the Warden! But it was only the guard.', 'The curse still burns below, in the Ember Trial. Take the stairs and put out its flames. I\'ll wait here.']});
+      if (fresh) { emit({type: 'boss'}); emit({type: 'stairs', x: 11 * T + 8, y: 5 * T + 8}); }
+    }
+    function spawnLyra() {
+      const ly = Math.abs(cx(P) - 7.5 * T) < 20 && cy(P) < 4 * T ? 5 : 2;
+      spawn({k: 'heir', x: 7, y: ly, say: ['Princess Lyra: The curse is broken, and Emberford is safe again!', 'Thank you, hero. Let\'s go home.'], win: true});
     }
     function hurtPlayer(dmg, src, kind) {
       if (P.ifr > 0 || st.over) return 'none';
@@ -208,6 +220,7 @@
       if (!P.items.boomerang) return 'wall';
       if (!st.flags.crystal) return 'crystal';
       if (!st.flags.bossDead) return 'warden';
+      if (!st.flags.trial) return 'trial';
       return 'lyra';
     }
     const OBJECTIVE = {
@@ -219,6 +232,7 @@
       wall: 'Bomb the hollow west wall of the Hall of doors.',
       crystal: 'Throw the boomerang across the pit to strike the crystal.',
       warden: 'Face the Warden through the north door. Bombs always hurt it; when it slumps, strike its core.',
+      trial: 'Take the stairs in the Warden\'s chamber down to the Ember Trial and survive its four waves.',
       lyra: 'Talk to Princess Lyra.',
     };
     const TALK = {
@@ -230,7 +244,8 @@
         wall: () => ['Elder Maren: Bombs! The hall\'s west wall sounds hollow. Blast it. Cracked rocks by the cliffs hide a cave too.'],
         crystal: () => ['Elder Maren: That boomerang flies out and comes back. Throw it over the pit at the crystal.'],
         warden: () => ['Elder Maren: The Warden\'s door is open. Its stone shrugs off swords, but bombs crack it.', 'When it crashes into a wall and slumps, its core shows. Strike then!'],
-        lyra: () => ['Elder Maren: The Warden has fallen! Go to Lyra in its chamber.'],
+        trial: () => ['Elder Maren: The Warden fell, yet the sky still glows red. The curse must burn on below the shrine.', 'Look for the stairs in the Warden\'s chamber.'],
+        lyra: () => ['Elder Maren: The Ember Trial is won! Lyra is waiting for you.'],
       },
       girl: {
         bow: () => ['Tessa: Someone hid a bow in the forest, north of the meadow. Bats hate arrows!'],
@@ -240,6 +255,7 @@
         wall: () => ['Tessa: Bombs! Press the item button to set one down, then step back.'],
         crystal: () => ['Tessa: Throw the boomerang diagonally by holding two directions!'],
         warden: () => ['Tessa: Dodge the Warden\'s charge and let it hit a wall. That\'s your chance.'],
+        trial: () => ['Tessa: Four waves in the Ember Trial? Spin when they crowd you, and save bombs for the knights!'],
         lyra: () => ['Tessa: You did it! Bring the princess home!'],
       },
     };
@@ -254,7 +270,7 @@
         if (!overlap(box, e)) continue;
         if (e.k === 'npc') { talkTo(e); return true; }
         if (e.k === 'sign') { say(e.say); return true; }
-        if (e.k === 'heir') { say(e.say); st.won = true; emit({type: 'win'}); return true; }
+        if (e.k === 'heir') { say(e.say); if (e.win && !st.won) { st.won = true; emit({type: 'win'}); } return true; }
         if (e.k === 'chest' && !e.open) { openChest(e); return true; }
       }
       const tx = Math.floor((box.x + 6) / T), ty = Math.floor((box.y + 6) / T), ch = tile(tx, ty);
@@ -351,7 +367,7 @@
       if (here === 'p' && !P.kx && !P.ky) { emit({type: 'fall'}); P.x = st.entry.x; P.y = st.entry.y; if (hurtPlayer(2, {x: cx(P), y: cy(P) - 1}, 'blast') === 'none') {} P.ifr = Math.max(P.ifr, 40); }
       const warp = def().warps && def().warps[ptx + ',' + pty];
       const key = ptx + ',' + pty;
-      if (warp && (here === 'u' || here === 'K' || here === 'g') && P.lastTile !== key) { P.lastTile = null; enterRoom(warp.room, warp.x * T + 3, warp.y * T + 3, 'warp'); return; }
+      if (warp && st.mode === 'quest' && (here === 'u' || here === 'K' || here === 'g') && P.lastTile !== key) { P.lastTile = null; enterRoom(warp.room, warp.x * T + 3, warp.y * T + 3, 'warp'); return; }
       P.lastTile = key;
       checkExit();
     }
@@ -409,7 +425,7 @@
       }
       if (e.k === 'warden') updateWarden(e, d, px, py);
       // touching you hurts (stunned enemies are harmless)
-      if (overlap(e, P) && !e.stun) { const r = hurtPlayer(e.dmg, {x: cx(e), y: cy(e)}, 'contact'); if (r === 'block') { const a = Math.atan2(cy(e) - py, cx(e) - px); e.kx = Math.cos(a) * 3.5; e.ky = Math.sin(a) * 3.5; } }
+      if (overlap(e, P) && !e.stun && e.st !== 'stunned') { const r = hurtPlayer(e.dmg, {x: cx(e), y: cy(e)}, 'contact'); if (r === 'block') { const a = Math.atan2(cy(e) - py, cx(e) - px); e.kx = Math.cos(a) * 3.5; e.ky = Math.sin(a) * 3.5; } }
     }
     function updateWarden(e, d, px, py) {
       const angry = e.hp <= 8;
@@ -490,10 +506,11 @@
       // a cleared room may reveal something
       const d = def(), alive = st.ents.some(e => e.enemy);
       if (d.onClear && !alive && !st.flags['clear:' + st.room]) { st.flags['clear:' + st.room] = true; spawn({k: 'chest', ...d.onClear.chest}); emit({type: 'secret', x: d.onClear.chest.x * T + 8, y: d.onClear.chest.y * T + 8}); }
-      if (st.mode === 'arena' && !alive) {
+      if (st.room === TRIAL && !alive) {
         if (st.waveT > 0) st.waveT--;
         else if (st.wave < WORLD.WAVES.length) { for (const s of WORLD.WAVES[st.wave]) spawn(s); st.wave++; st.waveT = 90; emit({type: 'wave', n: st.wave}); }
-        else if (!st.won) { st.won = true; emit({type: 'win'}); }
+        else if (st.mode === 'arena' && !st.won) { st.won = true; emit({type: 'win'}); }
+        else if (st.mode === 'quest' && !st.flags.trial) { st.flags.trial = true; spawnLyra(); emit({type: 'trial'}); say(['The last flame gutters out. The Ember Trial is won!', 'Princess Lyra hurries down the stairs.']); }
       }
       g.prev = {...g.input};
     };
@@ -506,7 +523,7 @@
       const c = st.checkpoint; enterRoom(c.room, c.x * T + 3, c.y * T + 3, 'warp');
     };
     g.objective = () => OBJECTIVE[stage()]; g.stage = stage;
-    g.tile = tile; g.def = def; g.swordBox = swordBox; g.FACE = FACE; g.T = T; g.lineClear = lineClear;
+    g.tile = tile; g.tileIn = tileIn; g.WALK_SOLID = WALK_SOLID; g.def = def; g.swordBox = swordBox; g.FACE = FACE; g.T = T; g.lineClear = lineClear;
 
     if (mode === 'arena') {
       Object.assign(P, {hp: 12, maxHp: 12, arrows: 30, bombs: 10, sel: 'bow'});

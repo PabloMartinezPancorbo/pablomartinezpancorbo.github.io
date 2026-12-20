@@ -115,7 +115,7 @@
       'X.............X',
       'XXXXXX...XXXXXX']),
       onClear: {chest: {x: 7, y: 4, item: 'key', id: 'hall-key'}},
-      spawns: [{k: 'knight', x: 4, y: 3}, {k: 'slime', x: 10, y: 6}, {k: 'bat', x: 7, y: 2}, {k: 'sign', x: 7, y: 8, say: ['North: the Warden. East: a locked door. West: the wall sounds hollow.']}]},
+      spawns: [{k: 'slime', x: 4, y: 3}, {k: 'slime', x: 10, y: 6}, {k: 'archer', x: 12, y: 1}, {k: 'bat', x: 7, y: 2}, {k: 'sign', x: 7, y: 8, say: ['North: the Warden. East: a locked door. West: the wall sounds hollow.']}]},
     'dun:1,-1': {name: 'Powder store', theme: 'dun', rows: R([
       'XXXXXXXXXXXXXXX',
       'X.............X',
@@ -141,21 +141,21 @@
       'XXXXXXXXXXXXXXX']),
       spawns: [{k: 'chest', x: 7, y: 2, item: 'boomerang', id: 'boomerang'}, {k: 'crystal', x: 3, y: 7}, {k: 'bat', x: 10, y: 4}, {k: 'knight', x: 6, y: 5},
         {k: 'sign', x: 12, y: 2, say: ['The crystal across the pit opens the Warden\'s door. Something that flies out and comes back could reach it.']}]},
-    'dun:0,-2': {name: 'The Warden\'s chamber', theme: 'dun', boss: true, rows: R([
+    'dun:0,-2': {name: 'The Warden\'s chamber', theme: 'dun', boss: true, trial: true, rows: R([
       'XXXXXXXXXXXXXXX',
       'Xi...........iX',
       'X.............X',
       'X.............X',
       'X.............X',
-      'X.............X',
+      'X..........u..X',
       'X.............X',
       'X.............X',
       'Xi...........iX',
       'XXXXXXX.XXXXXXX']),
-      spawns: [{k: 'warden', x: 6, y: 2}]},
+      spawns: [{k: 'warden', x: 6, y: 2}], warps: {'11,5': {room: 'arena:0,0', x: 7, y: 6}}},
 
     // ---------------- training arena (the agent's room) ----------------
-    'arena:0,0': {name: 'Training arena', theme: 'arena', rows: R([
+    'arena:0,0': {name: 'The Ember Trial', theme: 'arena', rows: R([
       'XXXXXXXXXXXXXXX',
       'X.............X',
       'X.............X',
@@ -164,9 +164,9 @@
       'X.............X',
       'X...i.....i...X',
       'X.............X',
-      'X.............X',
+      'X......u......X',
       'XXXXXXXXXXXXXXX']),
-      spawns: []},
+      spawns: [], warps: {'7,8': {room: 'dun:0,-2', x: 11, y: 4}}},
   };
   // the arena's waves: each a list of spawns, harder as they go
   const WAVES = [
