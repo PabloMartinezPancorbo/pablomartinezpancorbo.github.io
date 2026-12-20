@@ -269,6 +269,51 @@
       g.fillStyle = 'rgba(255,255,255,.22)'; g.beginPath(); g.moveTo(10, 44); g.lineTo(48, 7); g.lineTo(48, 14); g.lineTo(17, 44); g.fill();
     }, {levels: 22, inkMix: 0.65}));
   }
+  // A compact workshop on a single collision tile, with the taller chimney and canopy
+  // projecting above it like the other scenery. Three ember/smoke frames keep it alive.
+  function forge(frame=0, indoor=false) {
+    const f=frame%3;
+    return memo('forge'+f+indoor,()=>make(44,60,g=>{
+      const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
+      const poly=(p,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(...p[0]);for(const v of p.slice(1))g.lineTo(...v);g.closePath();g.fill();};
+      const dark=indoor?'#333044':'#342627', mortar=indoor?'#625a71':'#706051';
+      const stone=indoor?'#9d94af':'#a69a83', light=indoor?'#c4bad3':'#c8bba0';
+      // Chimney, cap, drifting smoke.
+      rect(9,5,12,22,dark);rect(10,6,9,19,stone);
+      rect(10,11,9,1,mortar);rect(10,17,9,1,mortar);rect(14,6,1,5,mortar);
+      rect(7,5,15,4,dark);rect(8,5,13,2,light);
+      for(let i=0;i<3;i++){const x=14+i*4+(f===1?1:0),y=3-i*2;rect(x,y,4-i,2,'rgba(174,166,171,'+(.5-i*.1)+')');}
+      // Recessed working area, slate canopy and heavy timbers.
+      rect(7,23,30,28,dark);rect(8,25,28,26,'#52372f');
+      poly([[2,25],[12,14],[33,14],[42,25],[42,29],[2,29]],dark);
+      poly([[4,24],[13,15],[32,15],[40,24]],indoor?'#756a89':'#a34f3d');
+      poly([[5,23],[13,15],[20,15],[12,23]],indoor?'#a59bb5':'#d17955');
+      for(let y=18;y<25;y+=3)rect(12-(y-15)*.5,y,21+(y-15),1,'rgba(35,20,30,.35)');
+      rect(3,25,38,3,indoor?'#8e86a0':'#d3a06a');rect(4,28,36,2,'#342429');
+      rect(7,28,3,24,'#392927');rect(8,29,1,22,'#bb8554');
+      rect(34,28,3,24,'#392927');rect(34,29,1,20,'#bb8554');
+      // Hanging golden hammer emblem on the lintel.
+      rect(23,15,10,9,'#483128');rect(24,16,8,7,'#b88750');
+      rect(25,17,6,2,'#ffdda0');rect(27,19,2,3,'#fff0ba');
+      // Stone furnace: dark arched mouth, hot coals and animated flame.
+      rect(10,34,15,18,mortar);rect(11,33,13,5,stone);rect(10,38,15,12,stone);
+      rect(11,38,3,11,light);rect(23,38,2,12,dark);
+      poly([[13,47],[13,40],[15,37],[20,37],[22,40],[22,47]],'#281a23');
+      rect(14,45,7,2,'#f45b29');
+      poly([[14,46],[15,42],[17,43-f],[18,39+(f%2)],[20,43],[21,46]],'#ff9e38');
+      rect(16+f%2,44,3,2,'#fff09a');rect(10,50,15,2,light);
+      // Anvil on a stump, with a tiny sword blank and tongs laid across it.
+      rect(27,47,7,5,'#6a412d');rect(28,46,1,5,'#be8050');
+      poly([[25,39],[35,39],[39,41],[35,43],[33,43],[33,46],[28,46],[28,43],[25,42]],'#242332');
+      rect(26,39,9,2,'#c3c4cf');rect(28,43,4,2,'#747886');
+      rect(26,38,10,1,'#f3e3c0');rect(30,37,1,3,'#b4854f');
+      // Cobblestone plinth restricted to the collision tile; front is the interaction side.
+      rect(7,52,30,5,dark);rect(8,52,28,3,stone);rect(8,52,28,1,light);
+      for(const x of [14,22,30])rect(x,53,1,2,mortar);
+      // One or two sparks over the hearth.
+      rect(17+f,35-f,1,1,'#ffdc7b');if(f===1)rect(21,32,1,1,'#ffa347');
+    },{levels:24,inkMix:.5}));
+  }
   const well = () => memo('well', () => make(32, 32, (g) => { blob(g, 16, 18, 13, '#d8d4e0', '#9a96a8', '#5a566a', 11); const w = g.createRadialGradient(14, 16, 1, 16, 18, 9); w.addColorStop(0, '#a8e0ff'); w.addColorStop(1, '#2a6ab8'); g.fillStyle = w; g.beginPath(); g.ellipse(16, 18, 8.5, 6.5, 0, 0, 7); g.fill(); }));
   const flame = k => memo(`flame${k}`, () => make(16, 20, (g) => { const sx = [0, 1, -1][k]; const fg = g.createRadialGradient(8, 14, 1, 8, 11, 9); fg.addColorStop(0, '#ffffff'); fg.addColorStop(0.3, '#fff070'); fg.addColorStop(0.65, '#ff9a2a'); fg.addColorStop(1, '#d83a1a'); g.fillStyle = fg; g.beginPath(); g.moveTo(8 + sx, 1 + k); g.quadraticCurveTo(14, 10, 12, 15); g.quadraticCurveTo(8, 19, 4, 15); g.quadraticCurveTo(2, 10, 8 + sx, 1 + k); g.fill(); }, {outline: false}));
   function heartIcon(v) { return memo(`hud${v}`, () => make(16, 15, (g) => { g.fillStyle = '#4a1a2a'; const path = () => { g.beginPath(); g.moveTo(8, 14); g.bezierCurveTo(0, 9, 0.5, 2, 5, 2.5); g.quadraticCurveTo(7, 3, 8, 5); g.quadraticCurveTo(9, 3, 11, 2.5); g.bezierCurveTo(15.5, 2, 16, 9, 8, 14); }; path(); g.fill(); if (v) { g.save(); path(); g.clip(); g.fillStyle = lin(g, 0, 2, 0, 14, ['#ffa0b0', '#f0304a', '#a01830']); g.fillRect(0, 0, v === 2 ? 16 : 8, 16); g.restore(); g.fillStyle = '#fff'; g.fillRect(4, 4.5, 2, 1.6); } })); }
@@ -383,6 +428,6 @@
     return {canvas: c, trees: sprites};
   }
 
-  const api = {A, TS, hero, slime, bat, archer, knight, warden, person, chest, sign, item, eye, crystal, tree, bush, boulder, house, well, flame, heartIcon, room, PAL};
+  const api = {A, TS, hero, slime, bat, archer, knight, warden, person, chest, sign, item, eye, crystal, tree, bush, boulder, house, forge, well, flame, heartIcon, room, PAL};
   root.ValeArt = api;
 })(typeof self !== 'undefined' ? self : this);
