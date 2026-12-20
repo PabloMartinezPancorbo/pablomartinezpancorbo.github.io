@@ -44,7 +44,8 @@
           mb: this.b.map(b => new Float32Array(b.length)), vb: this.b.map(b => new Float32Array(b.length))};
       }
       const gW = this.W.map(w => new Float32Array(w.length)), gb = this.b.map(b => new Float32Array(b.length));
-      for (const {x, grad} of batch) {
+      for (const sample of batch) {
+        const {x, grad} = sample;
         const acts = (this.forward(x), this.lastActs);
         let delta = grad;
         for (let l = L - 1; l >= 0; l--) {
@@ -55,7 +56,11 @@
             if (!ai) continue;
             for (let j = 0, o = i * m, g = gW[l]; j < m; j++) g[o + j] += ai * delta[j];
           }
-          if (l === 0) break;
+          if (l === 0) {
+            // optional: the gradient with respect to the input, for chaining networks (an encoder feeding this one)
+            if (sample.wantDx) { const dx = new Float32Array(n); for (let i = 0; i < n; i++) { let v = 0; for (let j = 0; j < m; j++) v += w[i * m + j] * delta[j]; dx[i] = v; } sample.dx = dx; }
+            break;
+          }
           const prev = new Float32Array(n);
           for (let i = 0; i < n; i++) {
             if (a[i] <= 0) continue;                  // ReLU gradient
