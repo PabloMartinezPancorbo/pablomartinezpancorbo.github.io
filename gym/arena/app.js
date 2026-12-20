@@ -55,12 +55,13 @@
   setThemeLabel();
 
   // ---- sprites ----------------------------------------------------------------------------------------
-  const spriteCache = {};
+  const spriteCache = {}, walkCache = {};
   // Original art atlases. Fixed grid cells keep the assets compact and pixel-sharp.
   const fighterAtlas = new Image(), sceneryAtlas = new Image();
   fighterAtlas.onload = () => {
     // Upgrade existing icons in place, preserving the current selections and journey.
     for(const id of rosterArt){delete spriteCache[id+'>'];delete spriteCache[id+'<'];}
+    for(const key of Object.keys(walkCache))delete walkCache[key];
     for(const c of document.querySelectorAll('canvas[data-fighter]')){
       const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;
       g.drawImage(fighterSprite(c.dataset.fighter,c.dataset.flipped==='true'),0,0,c.width,c.height);
@@ -113,23 +114,78 @@
     }
     return spriteCache[key];
   }
+  // Three overworld poses: standing, right stride, left stride. The body
+  // stays anchored while articulated paws, feet, hems or wings move.
+  const stridePose = (distance, moving) => moving ? [1,0,2,0][Math.floor(Math.max(0,distance)*2)%4] : 0;
+  function walkingFighter(id, flipped, pose) {
+    if(!pose)return fighterSprite(id,flipped);
+    const key=id+':'+pose+(flipped?'<':'>');
+    if(walkCache[key])return walkCache[key];
+    const base=fighterSprite(id,false), c=document.createElement('canvas');c.width=c.height=96;
+    const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=false;
+    g.drawImage(base,0,0,96,96);
+    const src=g.getImageData(0,0,96,96),dst=g.createImageData(96,96);
+    const body=A.BY_ID[id].body,phase=pose===1?1:-1;
+    const clamp01=v=>Math.max(0,Math.min(1,v));
+    const smooth=v=>{v=clamp01(v);return v*v*(3-2*v);};
+    // Inverse pixel deformation creates discrete sprite frames once, not per render.
+    // Each body type uses its own gait: four paws, two feet, robe, wings, or tendrils.
+    for(let y=0;y<96;y++)for(let x=0;x<96;x++){
+      let dx=0,dy=0;
+      const lower=smooth((y-53)/42),pair=Math.tanh((x-48)/8)*phase;
+      if(body==='beast'||body==='shell'){
+        const paw=Math.sin((x-8)*Math.PI/22)*phase,foot=smooth((y-(body==='shell'?66:58))/(body==='shell'?29:37));
+        dx=paw*foot*(body==='shell'?4:7);dy=-Math.max(0,paw)*foot*(body==='shell'?7:10);
+      }else if(body==='knight'){
+        dx=pair*lower*8;dy=-Math.max(0,pair)*lower*10;
+        const arms=smooth((Math.abs(x-48)-16)/26)*Math.max(0,1-Math.abs(y-49)/24);
+        dx-=pair*arms*3;dy+=pair*arms*3;
+      }else if(body==='mage'){
+        dx=pair*lower*5;dy=-Math.max(0,pair)*lower*7;
+        dx+=Math.sin(y*.09)*phase*smooth((Math.abs(x-48)-18)/29)*2;
+      }else if(body==='bird'){
+        const wing=smooth((Math.abs(x-50)-9)/37)*smooth((76-y)/60);
+        dy=phase*wing*13;dx=-phase*wing*3;
+        dx+=pair*lower*3;dy-=Math.max(0,pair)*lower*4;
+      }else{
+        const tendril=Math.sin((x-4)*Math.PI/24)*phase;
+        dx=tendril*lower*7;dy=-Math.max(0,tendril)*lower*10;
+      }
+      const sx=Math.round(x-dx),sy=Math.round(y-dy);
+      if(sx<0||sx>=96||sy<0||sy>=96)continue;
+      const from=(sy*96+sx)*4,to=(y*96+x)*4;
+      for(let k=0;k<4;k++)dst.data[to+k]=src.data[from+k];
+    }
+    g.putImageData(dst,0,0);
+    walkCache[id+':'+pose+'>']=c;walkCache[id+':'+pose+'<']=flip(c);
+    return walkCache[key];
+  }
   function shade(hex, f) {
     const n = parseInt(hex.slice(1),16);
     return '#' + [n>>16,n>>8&255,n&255].map(v => Math.round(f>=1 ? v+(255-v)*(f-1) : v*f).toString(16).padStart(2,'0')).join('');
   }
   // Original 32px adventurer: asymmetric silver clasp, layered cloak, leather boots,
   // shoulder scarf, swept hair and separate front/side/back poses.
-  function heroSprite(dir, coat = '#3b6fb6', hair = '#5a3a2a') {
-    const key = `hero-${dir}-${coat}-${hair}`;
+  function heroSprite(dir, coat = '#3b6fb6', hair = '#5a3a2a', pose = 0) {
+    const key = `hero-${dir}-${coat}-${hair}-${pose}`;
     if (!spriteCache[key]) {
       const c = document.createElement('canvas'); c.width=c.height=32;
       const g=c.getContext('2d'), px=(col,x,y,w=1,h=1)=>{g.fillStyle=col;g.fillRect(x,y,w,h);};
       const poly=(col,points)=>{g.fillStyle=col;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();};
       const o='#292232', skin='#efba87', skinShadow='#b97a58', light=shade(coat,1.35), dark=shade(coat,.57), gold='#e9be74';
       const side=dir==='left'||dir==='right', back=dir==='up';
-      // shoes and legs
-      poly(o,[[8,24],[24,24],[25,29],[23,31],[17,31],[16,28],[15,31],[7,31],[6,29]]);
-      px('#534052',9,23,6,5);px('#3a3046',17,23,6,5);px('#a47a60',8,28,6,2);px('#73503c',18,28,6,2);px('#dec098',8,28,3,1);
+      // Two separate articulated legs. Alternating stride/raised foot frames
+      // work for front, back and side views without shifting the whole character.
+      const sign=pose===1?1:pose===2?-1:0;
+      const leg=(hip,step,near)=>{
+        const lift=step>0?3:0, swing=side?step*4:step;
+        const x=hip+swing, y=28-lift, trouser=near?'#534052':'#3a3046';
+        poly(o,[[hip-3,22],[hip+3,22],[x+4,y],[x+5,y+2],[x+4,y+3],[x-4,y+3],[x-5,y+2],[x-4,y]]);
+        poly(trouser,[[hip-2,23],[hip+2,23],[x+3,y],[x-3,y]]);
+        px(near?'#a47a60':'#73503c',x-3,y,7,2);
+        px(near?'#dec098':'#ad8060',x-3,y,3,1);
+      };
+      leg(side?16:21,-sign,false);leg(side?14:11,sign,true);
       // cloak and structured tunic
       poly(o,[[10,13],[22,13],[27,17],[28,24],[23,28],[9,28],[4,24],[5,17]]);
       poly(dark,[[10,14],[22,14],[26,18],[26,24],[21,26],[10,26],[6,23],[7,17]]);
@@ -138,7 +194,8 @@
       px('#332a3a',10,23,13,2);px(gold,15,23,3,2);
       if (back) {poly(light,[[10,15],[17,16],[22,15],[21,24],[17,26],[13,25]]);px(dark,16,17,1,7);}
       else {poly('#ead9ba',[[12,14],[20,14],[17,18],[15,20]]);px(gold,19,16,2,3);px('#fff5d3',19,16,1,1);}
-      if(side){px(skinShadow,24,20,3,4);px(skin,25,20,2,3);}else{px(skinShadow,5,21,3,4);px(skin,6,21,2,3);px(skinShadow,24,21,3,4);px(skin,24,21,2,3);}
+      if(side){const ax=24-sign*3,ay=20+(sign===-1?1:0);px(skinShadow,ax,ay,3,4);px(skin,ax+1,ay,2,3);}
+      else{const l=21+(sign>0?-2:0),r=21+(sign<0?-2:0);px(skinShadow,5,l,3,4);px(skin,6,l,2,3);px(skinShadow,24,r,3,4);px(skin,24,r,2,3);}
       // hair outline, faceted fringe, ears and face
       poly(o,[[10,2],[18,1],[23,4],[26,8],[25,13],[21,16],[10,16],[6,12],[6,7]]);
       poly(shade(hair,.65),[[10,3],[18,2],[22,5],[24,8],[23,13],[20,15],[11,15],[8,12],[7,8]]);
@@ -303,7 +360,31 @@
     }
     else if (kind === '~') { px('#367f9e',0,0,T,T);const o=frame?3:0;for(let i=0;i<15;i++){const x=(Math.floor(rand()*20)+o)%20,y=Math.floor(rand()*39)/2;px(i%3===0?'#6ebac0':i%3===1?'#2e6b91':'#4e9eaf',x,y,2+Math.floor(rand()*4),.5);}for(let i=0;i<3;i++){const x=(2+6*i+o)%16,y=4+5*i;px('#8dd3ce',x,y,3,.5);px('#569faf',x+1,y+.5,5,.5);} }
     else if (kind === 'B') { px('#3f8fd8', 0, 0, T, T); px('#8a5a32', 0, 2, T, 16); for (let x = 0; x < T; x += 5) px('#6b4426', x, 2, 1, 16); px('#1c1424', 0, 2, T, 1); px('#1c1424', 0, 17, T, 1); }
-    else if (kind === 'R') { grass(); g.fillStyle = '#1c1424'; g.beginPath(); g.ellipse(10, 12, 9, 7, 0, 0, 7); g.fill(); g.fillStyle = '#a08a6e'; g.beginPath(); g.ellipse(10, 12, 8, 6, 0, 0, 7); g.fill(); px('#d0bc9c', 6, 8, 4, 2); px('#6f5d46', 12, 14, 4, 2); }
+    else if (kind === 'R') {
+      grass();
+      const poly=(col,points)=>{g.fillStyle=col;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();};
+      // Four irregular angular silhouettes, with a cool slate shadow, warm
+      // mineral highlights, tiny cracks and moss. Same 20px collision tile.
+      const forms=[
+        [[2,13],[3,7],[7,3],[13,4],[17,7],[19,13],[16,17],[8,18],[3,16]],
+        [[1,12],[4,6],[9,4],[14,3],[18,8],[19,14],[15,18],[6,17]],
+        [[2,14],[4,8],[6,5],[12,3],[17,6],[18,11],[16,16],[10,18],[5,17]],
+        [[1,13],[4,8],[8,6],[12,3],[16,5],[18,9],[19,14],[14,17],[7,18],[3,16]]
+      ];
+      const rock=forms[variant], tint=variant%2===0;
+      g.fillStyle='rgba(37,54,40,.35)';g.beginPath();g.ellipse(10.5,16.3,9.1,2.9,0,0,7);g.fill();
+      poly('#4b514d',rock);
+      g.save();g.beginPath();rock.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.clip();
+      poly(tint?'#a59b84':'#a4a79a',[[1,11],[4,6],[9,3],[15,4],[17,7],[12,9],[7,12]]);
+      poly(tint?'#c4b9a0':'#c5c9b8',[[4,6],[9,3],[14,4],[12,7],[7,9],[3,10]]);
+      poly(tint?'#8e8b7e':'#87948b',[[1,10],[7,12],[12,9],[14,14],[8,18],[3,16]]);
+      poly(tint?'#686c64':'#687971',[[12,9],[17,6],[19,13],[15,17],[8,18],[14,14]]);
+      poly(tint?'#d5c9ae':'#d6d9c8',[[5,6],[9,4],[12,4],[10,5.5],[7,7]]);
+      poly('#515f58',[[12,8],[13,10],[12,12],[13,14],[12,14],[11,12],[12,10]]);
+      for(let j=0;j<12;j++){const x=Math.floor(rand()*38)/2,y=Math.floor(rand()*35)/2;px(j%3===0?'#c4bda7':j%3===1?'#7a8274':'#95a691',x,y,1,.5);}
+      if(variant!==1){poly('#58784a',[[2,12],[4,11],[6,13],[5,15],[9,16],[8,18],[3,16]]);poly('#88a766',[[3,11],[5,12],[4,13],[6,14],[5,15],[3,14]]);px('#b5c68b',4,12.5,1,.5);}
+      g.restore();
+    }
     else if (kind === 'P') { px('#cfc6b0', 0, 0, T, T); px('#1c1424', 4, 0, 12, T); px('#e8e0c8', 5, 0, 10, T); px('#b8ae96', 12, 0, 3, T); px('#8a3a9a', 4, 2, 12, 2); }
     else if (kind === '#') { px('#cfc6b0', 0, 0, T, T); px('#b8ae96', 0, 9, T, 1); px('#b8ae96', 9, 0, 1, 9); px('#b8ae96', 3, 10, 1, 10); px('#b8ae96', 15, 10, 1, 10); }
     else if (kind === 'A') { px('#cfc6b0', 0, 0, T, T); px('#1c1424', 3, 6, 14, 12); px('#8a3a9a', 4, 7, 12, 10); px('#ffd34d', 8, 2 + frame, 4, 4); px('#fff1a0', 9, 3 + frame, 2, 2); }
@@ -409,11 +490,11 @@
     }
     return null;
   }
-  function openMap(fresh) {
+  function openMap(fresh, steppingGate = null) {
     show('s-map'); busy = false; rally = null; $('talk').hidden = true;
     const p = save.pos || START;
     const saved = save.trail && save.trail.length === 7 && save.trail.every(q => !(q.x === p.x && q.y === p.y)) ? save.trail : layoutTrail(p);
-    walker = {pos: {...p}, from: {...p}, t: 1, dir: 'right', trail: saved.map(q => ({...q})), step: 0, formation: null};
+    walker = {pos: {...p}, from: {...p}, t: 1, dir: 'right', trail: saved.map(q => ({...q})), step: 0, formation: null, followFacing: Array(6).fill(false), gateStep: steppingGate===null?null:{i:steppingGate,start:performance.now()}};
     walker.prevTrail = walker.trail.map(q => ({...q}));
     refreshHud();
     if (fresh) say('Your team', `Six fighters at your side. Five opponents stand between you and the shrine to the east. Walk into someone to talk.`, [['Off we go', closeTalk]]);
@@ -612,6 +693,9 @@
     drawMap();
   }
   const lerp = (a, b, t) => a + (b - a) * t;
+  function mapShadow(x,y,r){
+    mg.fillStyle='rgba(32,39,35,.19)';mg.beginPath();mg.ellipse(x,y,r,3,0,0,7);mg.fill();
+  }
   function drawMap() {
     const t = walker.t, hx = lerp(walker.from.x, walker.pos.x, t), hy = lerp(walker.from.y, walker.pos.y, t);
     const cx = Math.max(0, Math.min(W - VW, hx - (VW - 1) / 2)), cy = Math.max(0, Math.min(H - VH, hy - (VH - 1) / 2));
@@ -640,23 +724,42 @@
     const party = save.party;
     for (let k = party.length - 1; k >= 0; k--) {
       const a = walker.prevTrail[k], b = walker.trail[k];
-      let x = lerp(a.x, b.x, t), y = lerp(a.y, b.y, t), facesLeft = b.x < a.x;
+      let x = lerp(a.x, b.x, t), y = lerp(a.y, b.y, t);
+      if(b.x!==a.x)walker.followFacing[k]=b.x<a.x;
+      let facesLeft=walker.followFacing[k],moving=t<1&&(a.x!==b.x||a.y!==b.y),distance=walker.step-1+t+k*.5+2;
       const fm = walker.formation;
       if (fm) {
         let u = Math.max(0, Math.min(1, (performance.now() - fm.start - k * 60) / 400));
         if (fm.leaving) u = 1 - u;
         const e = 1 - (1 - u) * (1 - u), spot = fm.spots[k];
         x = lerp(b.x, spot.x, e); y = lerp(b.y, spot.y, e);
-        facesLeft = walker.dir === 'left';
+        const dx=spot.x-b.x,dy=spot.y-b.y;
+        if(dx!==0)facesLeft=fm.leaving?dx>0:dx<0;
+        else if(dy!==0)facesLeft=walker.followFacing[k];
+        moving=u>0&&u<1&&(dx!==0||dy!==0);
+        distance=Math.max(0,(performance.now()-fm.start-k*60))/150+k*.5;
         if (fm.leaving && u === 0 && k === party.length - 1) walker.formation = null;
       }
-      things.push({y, draw: () => { const img = fighterSprite(party[k].id, facesLeft); const bob = walker.t < 1 && (walker.step + k) % 2 ? -S : 0; mg.drawImage(img, Math.round((x - cx) * P), Math.round((y - cy) * P) + bob, P, P); }});
+      const pose=stridePose(distance,moving);
+      things.push({y, draw: () => {
+        const sx=Math.round((x-cx)*P),sy=Math.round((y-cy)*P);
+        mapShadow(sx+P/2,sy+P-3,P*.28);
+        mg.drawImage(walkingFighter(party[k].id,facesLeft,pose),sx,sy,P,P);
+      }});
     }
     GATES.forEach((gq, i) => {
-      const beaten = i < save.beaten, p = beaten ? {x: gq.x, y: gq.y - 1} : gq;
+      const beaten = i < save.beaten;let p=beaten?{x:gq.x,y:gq.y-1}:gq,dir=beaten?'down':'left',pose=0;
+      const move=walker.gateStep;
+      if(move?.i===i&&beaten){
+        const u=Math.min(1,(performance.now()-move.start)/320);
+        if(u<1){p={x:gq.x,y:gq.y-u};dir='up';pose=stridePose(u*2,true);}
+        else walker.gateStep=null;
+      }
       things.push({y: p.y, draw: () => {
-        const img = heroSprite(beaten ? 'down' : 'left', COATS[i][0], COATS[i][1]);
-        mg.drawImage(img, Math.round((p.x - cx) * P + 2 * S), Math.round((p.y - cy) * P + 3 * S), 16 * S, 16 * S);
+        const img = heroSprite(dir, COATS[i][0], COATS[i][1],pose);
+        const xx=Math.round((p.x-cx)*P+2*S),yy=Math.round((p.y-cy)*P+3*S);
+        mapShadow(xx+8*S,yy+16*S,7*S);
+        mg.drawImage(img,xx,yy,16*S,16*S);
         if (!beaten && i === save.beaten) { mg.fillStyle = '#ffd34d'; mg.font = `bold ${8 * S}px monospace`; mg.textAlign = 'center'; mg.fillText('!', (p.x - cx + 0.5) * P, (p.y - cy) * P + 2 * S); }
       }});
     });
@@ -671,17 +774,21 @@
         const e = 1 - (1 - u) * (1 - u), x = lerp(m.from.x, m.to.x, e), y = lerp(m.from.y, m.to.y, e);
         const running = u > 0 && u < 1, faceLeft = running ? (rally.leaving ? m.from.x < m.to.x : m.to.x < m.from.x) || m.to.x === m.from.x : true;
         things.push({y, draw: () => {
-          const hop = running ? -Math.abs(Math.sin(u * Math.PI * 4)) * 4 * S : 0;
+          const pose=stridePose(Math.max(0,now-rally.start-delay)/105+k*.5,running);
           mg.globalAlpha = rally.leaving ? Math.min(1, u * 3) : Math.min(1, u * 4);
-          mg.drawImage(fighterSprite(m.id, faceLeft), Math.round((x - cx) * P), Math.round((y - cy) * P + hop), P, P);
+          const xx=Math.round((x-cx)*P),yy=Math.round((y-cy)*P);
+          mapShadow(xx+P/2,yy+P-3,P*.28);
+          mg.drawImage(walkingFighter(m.id,faceLeft,pose),xx,yy,P,P);
           mg.globalAlpha = 1;
           if (running) { mg.fillStyle = 'rgba(255,255,255,.55)'; mg.fillRect(Math.round((x - cx) * P + P * 0.3), Math.round((y - cy + 0.95) * P), 3 * S, 2 * S); }
         }});
       });
     }
     things.push({y: hy + 0.01, draw: () => {
-      const bob = walker.t < 1 && walker.step % 2 ? -S : 0;
-      mg.drawImage(heroSprite(walker.dir), Math.round((hx - cx) * P + 2 * S), Math.round((hy - cy) * P + 3 * S) + bob, 16 * S, 16 * S);
+      const pose=stridePose(walker.step-1+t,t<1);
+      const xx=Math.round((hx-cx)*P+2*S),yy=Math.round((hy-cy)*P+3*S);
+      mapShadow(xx+8*S,yy+16*S,7*S);
+      mg.drawImage(heroSprite(walker.dir,'#3b6fb6','#5a3a2a',pose),xx,yy,16*S,16*S);
     }});
     things.sort((a, b) => a.y - b.y).forEach(o => o.draw());
   }
@@ -1189,7 +1296,7 @@
       r.appendChild(d);
     }
     const b = document.createElement('button'); b.type = 'button'; b.className = 'rbtn'; b.textContent = 'Back to the road';
-    b.addEventListener('click', () => { row.remove(); battle = null; openMap(false); });
+    b.addEventListener('click', () => { row.remove(); battle = null; openMap(false,won?scene:null); });
     const row = document.createElement('div'); row.className = 'bactions'; row.appendChild(b); $('battle-actions').appendChild(row);
     log(won ? `You beat ${o.name}!` : `${o.name} wins this time.`);
     if (agentRun) {
