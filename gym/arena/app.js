@@ -211,10 +211,35 @@
   function openMap(fresh) {
     show('s-map'); busy = false; rally = null; $('talk').hidden = true;
     const p = save.pos || START;
-    walker = {pos: {...p}, from: {...p}, t: 1, dir: 'right', trail: Array(7).fill(0).map(() => ({...p})), step: 0};
+    const saved = save.trail && save.trail.length === 7 && save.trail.every(q => !(q.x === p.x && q.y === p.y)) ? save.trail : layoutTrail(p);
+    walker = {pos: {...p}, from: {...p}, t: 1, dir: 'right', trail: saved.map(q => ({...q})), step: 0, formation: null};
     walker.prevTrail = walker.trail.map(q => ({...q}));
     refreshHud();
     if (fresh) say('Your team', `Six fighters at your side. Five opponents stand between you and the shrine to the east. Walk into someone to talk.`, [['Off we go', closeTalk]]);
+  }
+  // a chain of seven free tiles behind the hero, each next to the one before, preferring the road and the west
+  function layoutTrail(p) {
+    const used = new Set([p.x + ',' + p.y]), out = [];
+    const free = (x, y) => !blocked(x, y) && !trainerAt(x, y) && grid[y][x] !== 'A' && !used.has(x + ',' + y);
+    let cur = p;
+    while (out.length < 7) {
+      const opts = [[-1, 0], [0, -1], [0, 1], [1, 0]].map(([dx, dy]) => ({x: cur.x + dx, y: cur.y + dy, w: (dx < 0 ? 2 : 0) + (dx > 0 ? -2 : 0)}))
+        .filter(q => free(q.x, q.y)).map(q => ({...q, w: q.w + (grid[q.y][q.x] === '=' ? 3 : 0)})).sort((a, b) => b.w - a.w);
+      let next = opts[0];
+      if (!next) {   // dead end: take the nearest free tile anywhere
+        let best = null;
+        for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) if (free(x, y)) { const d = Math.abs(x - p.x) + Math.abs(y - p.y); if (!best || d < best.d) best = {x, y, d}; }
+        next = best || {...p};
+      }
+      used.add(next.x + ',' + next.y); out.push({x: next.x, y: next.y}); cur = next;
+    }
+    return out;
+  }
+  // when challenging someone, the party steps into a formation behind the hero, like the opponent's
+  function formUp(leaving = false) {
+    const [dx, dy] = DIRS[walker.dir], px = -dy, py = dx;
+    const spots = [[1, 0], [1, -1], [1, 1], [2, 0], [2, -1], [2, 1]].map(([a, b]) => ({x: walker.pos.x - dx * a + px * b, y: walker.pos.y - dy * a + py * b}));
+    walker.formation = {start: performance.now(), spots, leaving};
   }
   function refreshHud() {
     const box = $('party'); box.innerHTML = '';
@@ -250,18 +275,18 @@
     if (grid[ny][nx] === 'A') { held.clear(); return reachAltar(); }
     if (blocked(nx, ny)) return;
     walker.prevTrail = walker.trail.map(q => ({...q}));
-    walker.trail.unshift({...walker.pos}); walker.trail.length = 7;
+    walker.trail.unshift({...walker.pos}); walker.trail.length = 7; walker.formation = null;
     walker.from = {...walker.pos}; walker.pos = {x: nx, y: ny}; walker.t = 0; walker.step++;
-    save.pos = {...walker.pos}; store();
+    save.pos = {...walker.pos}; save.trail = walker.trail; store();
   }
   function talkTo({i, beaten}) {
     const o = A.OPPONENTS[i];
     if (beaten) return say(o.name, i === 4 ? 'The shrine is yours. Go on.' : 'Good battle. The road is open.', [['Thanks', closeTalk]]);
     if (i > save.beaten) return say(o.name, 'Not yet. Beat the others first.', [['OK', closeTalk]]);
     busy = true;
-    say(o.name, 'Hey! You there!', []);
+    say(o.name, 'Hey! You there!', []); formUp();
     callRally(i, () => say(o.name, `${o.line} (${o.format} on ${o.format}, level ${o.level})`,
-      [['Battle!', () => { closeTalk(); rally = null; openLineup(i); }], ['Not now', () => { closeTalk(); dismissRally(); }]]));
+      [['Battle!', () => { closeTalk(); rally = null; openLineup(i); }], ['Not now', () => { closeTalk(); dismissRally(); formUp(true); }]]));
   }
   function reachAltar() {
     if (save.beaten < 5) return say('The shrine', 'The altar is sealed. Five opponents still guard the road.', [['OK', closeTalk]]);
@@ -299,7 +324,16 @@
     const party = save.party;
     for (let k = party.length - 1; k >= 0; k--) {
       const a = walker.prevTrail[k], b = walker.trail[k];
-      const x = lerp(a.x, b.x, t), y = lerp(a.y, b.y, t), facesLeft = b.x < a.x;
+      let x = lerp(a.x, b.x, t), y = lerp(a.y, b.y, t), facesLeft = b.x < a.x;
+      const fm = walker.formation;
+      if (fm) {
+        let u = Math.max(0, Math.min(1, (performance.now() - fm.start - k * 60) / 400));
+        if (fm.leaving) u = 1 - u;
+        const e = 1 - (1 - u) * (1 - u), spot = fm.spots[k];
+        x = lerp(b.x, spot.x, e); y = lerp(b.y, spot.y, e);
+        facesLeft = walker.dir === 'left';
+        if (fm.leaving && u === 0 && k === party.length - 1) walker.formation = null;
+      }
       things.push({y, draw: () => { const img = fighterSprite(party[k].id, facesLeft); const bob = walker.t < 1 && (walker.step + k) % 2 ? -S : 0; mg.drawImage(img, Math.round((x - cx) * P), Math.round((y - cy) * P) + bob, P, P); }});
     }
     GATES.forEach((gq, i) => {
