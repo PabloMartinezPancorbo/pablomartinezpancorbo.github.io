@@ -468,6 +468,16 @@
       this.startX = g.player.x; this.maxX = g.player.x; this.steps = 0; this.stuck = 0; this.result = null; this.jumpStats={total:0,avoidable:0};
     }
     get distance() { return this.maxX - this.startX; }
+    // Save and restore the whole situation exactly (for planners and search). Uses the gym's
+    // shared snapshot module; the game's random generator only drives cosmetic effects.
+    snapshot() {
+      const Snap = typeof module === 'object' && module.exports ? require('../rl/snapshot.js') : root.GymSnapshot;
+      return Snap.clone({game: this.game, startX: this.startX, maxX: this.maxX, steps: this.steps, stuck: this.stuck, result: this.result, jumpStats: this.jumpStats});
+    }
+    restore(s) {
+      const Snap = typeof module === 'object' && module.exports ? require('../rl/snapshot.js') : root.GymSnapshot;
+      Object.assign(this, Snap.clone(s)); return this;
+    }
     step(action, soundEvents = null) {
       const g = this.game, press = PRESS[action];
       const input = {left: !!press.left, right: !!press.right, run: !!press.run, jump: !!press.jump};
