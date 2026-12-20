@@ -37,8 +37,8 @@
     const rnd = seeded(seed);
     const g = {input: {dx: 0, dy: 0, attack: false, shield: false, use: false, next: false}, prev: {}, events: [], mode};
     const st = g.state = {
-      mode, time: 0, room: null, entry: null, ents: [], flags: {}, opened: {}, chests: {}, msg: null, checkpoint: {...WORLD.START}, wave: 0, waveT: 0, won: false, over: false,
-      player: {x: 0, y: 0, w: 10, h: 10, face: 'down', kx: 0, ky: 0, hp: 6, maxHp: 6, items: {sword: true, shield: true}, arrows: 0, bombs: 0, keys: 0, rupees: 0, sel: null,
+      mode, time: 0, room: null, entry: null, ents: [], flags: {}, opened: {}, chests: {}, msg: null, shop: null, checkpoint: {...WORLD.START}, wave: 0, waveT: 0, won: false, over: false,
+      player: {x: 0, y: 0, w: 10, h: 10, face: 'down', kx: 0, ky: 0, hp: 6, maxHp: 6, items: {sword: true, shield: true}, arrows: 0, bombs: 0, keys: 0, rupees: 0, swordLevel: 1, sel: null,
         sword: {st: 'idle', t: 0, charge: 0, hit: null}, ifr: 0, shieldUp: false, cool: 0, deaths: 0, walk: 0},
       stats: {kills: 0, hurt: 0, blocked: 0, deflected: 0},
     };
@@ -112,13 +112,15 @@
     }
     function enterRoom(key, px, py, how = 'warp') {
       const from = st.room;
-      st.room = key; st.ents = [];
+      st.room = key; st.ents = []; st.shop = null;
       const d = def();
       if (d.checkpoint) st.checkpoint = {room: key, ...d.checkpoint};
       for (const s of d.spawns) {
         if (s.k === 'warden' && st.flags.bossDead) continue;
         if (s.k === 'chest' && s.item === 'key') continue;
-        spawn(s);
+        const lootId=s.k==='pickup'?key+':'+s.x+','+s.y+':'+s.item:null;
+        if(lootId&&st.flags['loot:'+lootId])continue;
+        spawn(lootId?{...s,lootId}:s);
       }
       if (d.onClear && st.flags['clear:' + key]) spawn({k: 'chest', ...d.onClear.chest});
       if (d.boss && st.flags.bossDead) afterBoss(false);
@@ -167,7 +169,9 @@
       emit({type: 'die', x: cx(e), y: cy(e), k: e.k});
       if (e.k === 'warden') { st.flags.bossDead = true; afterBoss(true); return; }
       const r = rnd();
-      const item = r < 0.18 ? 'heart' : r < 0.36 ? 'rupee' : r < 0.44 && P.items.bow ? 'arrows' : r < 0.5 && P.items.bombs ? 'bombsP' : null;
+      // Reliable economy, with extra heart drops when injured.
+      const heartChance = P.hp <= P.maxHp/2 ? .37 : .24;
+      const item = r < heartChance ? 'heart' : r < heartChance+.37 ? (rnd()<.14?'rupee5':'rupee') : r < heartChance+.49 && P.items.bow ? 'arrows' : r < heartChance+.58 && P.items.bombs ? 'bombsP' : null;
       if (item) st.ents.push({k: 'pickup', item, x: cx(e) - 5, y: cy(e) - 5, w: 10, h: 10, life: 540, t: 0});
     }
     function afterBoss(fresh) {
@@ -259,7 +263,45 @@
         lyra: () => ['Tessa: You did it! Bring the princess home!'],
       },
     };
+    // Merchant transactions are enforced in the engine, not just the UI.
+    function shopOffers() {
+      const offers=[
+        {id:'arrows',label:'Arrows × 10',price:2,available:!!P.items.bow && P.arrows<40,why:!P.items.bow?'Find the bow first':P.arrows>=40?'Quiver stocked':''},
+        {id:'bombs',label:'Bombs × 4',price:3,available:!!P.items.bombs && P.bombs<14,why:!P.items.bombs?'Find the bomb satchel first':P.bombs>=14?'Satchel stocked':''},
+        {id:'heal',label:'Restore hearts',price:2,available:P.hp<P.maxHp,why:P.hp===P.maxHp?'Full health':''},
+        {id:'blade',label:'Tempered blade',price:8,available:P.swordLevel<2,why:P.swordLevel>=2?'Already upgraded':''},
+      ];
+      if(P.items.bow&&P.arrows===0&&!st.flags.gate&&P.rupees<2)offers.push({id:'emergency-arrow',label:'Emergency arrow × 1',price:0,available:true,why:''});
+      if(P.items.bombs&&P.bombs===0&&stage()==='wall'&&P.rupees<3)offers.push({id:'emergency-bomb',label:'Emergency bomb × 1',price:0,available:true,why:''});
+      return offers.map(o=>({...o,enabled:o.available&&P.rupees>=o.price})).concat({id:'leave',label:'Leave shop',price:0,enabled:true,available:true});
+    }
+    function closeShop(){st.shop=null;emit({type:'shop-close'});}
+    function buy(id) {
+      if(!st.shop)return false;
+      const o=shopOffers().find(x=>x.id===id);
+      if(!o)return false;
+      if(id==='leave'){closeShop();return true;}
+      if(!o.enabled){st.shop.note=o.why||'Not enough diamonds';return false;}
+      P.rupees-=o.price;
+      if(id==='arrows')P.arrows=Math.min(40,P.arrows+10);
+      else if(id==='bombs')P.bombs=Math.min(14,P.bombs+4);
+      else if(id==='heal')P.hp=P.maxHp;
+      else if(id==='blade')P.swordLevel=2;
+      else if(id==='emergency-arrow')P.arrows=1;
+      else if(id==='emergency-bomb')P.bombs=1;
+      st.shop.note='Purchased: '+o.label;emit({type:'purchase',item:id,price:o.price});return true;
+    }
+    function shopInput() {
+      const sh=st.shop, offers=shopOffers(), inp=g.input;
+      sh.cursor=Math.min(sh.cursor,offers.length-1);
+      if(edge('use')){closeShop();return;}
+      const dx=Math.sign(inp.dx||0),dy=Math.sign(inp.dy||0),oldx=Math.sign(g.prev.dx||0),oldy=Math.sign(g.prev.dy||0);
+      if(edge('next')||((dx>0&&oldx<=0)||(dy>0&&oldy<=0)))sh.cursor=(sh.cursor+1)%offers.length;
+      else if((dx<0&&oldx>=0)||(dy<0&&oldy>=0))sh.cursor=(sh.cursor+offers.length-1)%offers.length;
+      if(edge('attack'))buy(offers[sh.cursor].id);
+    }
     function talkTo(e) {
+      if(e.shop){st.shop={name:e.shop,cursor:0,note:'Choose supplies or upgrade your sword.'};emit({type:'shop'});return;}
       const by = e.who && TALK[e.who], f = by && by[stage()], lines = f && f(P);
       say(lines || e.say);
       if (e.who === 'elder') P.talked = true;
@@ -354,7 +396,7 @@
       const box = swordBox();
       if (box) {
         for (const e of st.ents) {
-          if (e.enemy && !e.dead && !s.hit.has(e) && overlap(box, e)) { s.hit.add(e); hurtEnemy(e, box.spin ? 2 : 1, {x: cx(P), y: cy(P)}, box.spin ? 'spin' : 'sword'); }
+          if (e.enemy && !e.dead && !s.hit.has(e) && overlap(box, e)) { s.hit.add(e); hurtEnemy(e, (box.spin ? 2 : 1) + Math.max(0,P.swordLevel-1), {x: cx(P), y: cy(P)}, box.spin ? 'spin' : 'sword'); }
           if (box.spin && e.k === 'arrow' && !e.mine && overlap(box, e)) { e.dead = true; st.stats.deflected++; emit({type: 'deflect', x: cx(e), y: cy(e)}); }
           if (box.spin && e.k === 'rock' && overlap(box, e)) { e.dead = true; emit({type: 'deflect', x: cx(e), y: cy(e)}); }
         }
@@ -484,6 +526,7 @@
       if (e.k === 'pickup') { if (overlap(e, P)) { e.dead = true; collect(e); } else if (e.life !== undefined && --e.life <= 0) e.dead = true; }
     }
     function collect(it) {
+      if(it.lootId)st.flags['loot:'+it.lootId]=true;
       if (it.item === 'heart') P.hp = Math.min(P.maxHp, P.hp + 2);
       if (it.item === 'rupee') P.rupees += 1;
       if (it.item === 'rupee5') P.rupees += 5;
@@ -499,8 +542,10 @@
         if (edge('attack') || edge('use')) { st.msg.i++; if (st.msg.i >= st.msg.lines.length) st.msg = null; }
         g.prev = {...g.input}; return;
       }
+      if (st.shop) { shopInput(); g.prev={...g.input}; return; }
       if (st.over) { g.prev = {...g.input}; return; }
       updatePlayer();
+      if(st.shop){g.prev={...g.input};return;}
       for (const e of st.ents.slice()) { if (e.dead) continue; if (e.enemy) updateEnemy(e); else updateThing(e); }
       st.ents = st.ents.filter(e => !e.dead);
       // a cleared room may reveal something
@@ -516,13 +561,14 @@
     };
     // saving: what you found and opened survives; you come back at your last checkpoint
     g.save = () => JSON.parse(JSON.stringify({flags: st.flags, opened: st.opened, chests: st.chests, checkpoint: st.checkpoint, won: st.won,
-      player: {hp: P.hp, maxHp: P.maxHp, items: P.items, arrows: P.arrows, bombs: P.bombs, keys: P.keys, rupees: P.rupees, sel: P.sel, deaths: P.deaths, talked: !!P.talked}}));
+      player: {hp: P.hp, maxHp: P.maxHp, items: P.items, arrows: P.arrows, bombs: P.bombs, keys: P.keys, rupees: P.rupees, swordLevel:P.swordLevel, sel: P.sel, deaths: P.deaths, talked: !!P.talked}}));
     g.load = d => {
       Object.assign(st, {flags: d.flags || {}, opened: d.opened || {}, chests: d.chests || {}, checkpoint: d.checkpoint || {...WORLD.START}, won: !!d.won});
       Object.assign(P, d.player || {}); P.hp = P.maxHp;
       const c = st.checkpoint; enterRoom(c.room, c.x * T + 3, c.y * T + 3, 'warp');
     };
     g.objective = () => OBJECTIVE[stage()]; g.stage = stage;
+    g.shopOffers=shopOffers;g.shopBuy=buy;g.closeShop=closeShop;
     g.tile = tile; g.tileIn = tileIn; g.WALK_SOLID = WALK_SOLID; g.def = def; g.swordBox = swordBox; g.FACE = FACE; g.T = T; g.lineClear = lineClear;
 
     if (mode === 'arena') {

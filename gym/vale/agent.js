@@ -9,7 +9,54 @@
   const cx = e => e.x + e.w / 2, cy = e => e.y + e.h / 2;
   const faceOf = (dx, dy) => (Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
 
-  function create() {
+  // Distinct deterministic policies, sharing the same combat controls.
+  const PROFILES = {
+    balanced:{name:'Balanced tactics',description:'Balances combat, healing, supplies and treasure.',heart:76,gem:38,ammo:46,radius:100,healAt:.55},
+    survival:{name:'Survival-first tactics',description:'Prioritises recovery, safer routes and spare ammunition.',heart:115,gem:24,ammo:65,radius:88,healAt:.8},
+    treasure:{name:'Treasure-seeker tactics',description:'Makes longer detours for diamonds and equipment while protecting critical health.',heart:85,gem:75,ammo:48,radius:144,healAt:.5}
+  };
+  function pickup(g, profile=PROFILES.balanced) {
+    const st=g.state,P=st.player,px=cx(P),py=cy(P),T=g.T;
+    const items=st.ents.filter(e=>e.k==='pickup'&&!e.dead && (e.item!=='heart'||P.hp<P.maxHp));
+    if(!items.length)return null;
+    const foes=st.ents.filter(e=>e.enemy&&!e.dead);
+    const danger=(x,y)=>foes.reduce((d,e)=>Math.min(d,Math.hypot(cx(e)-x,cy(e)-y)),Infinity);
+    const dangerHere=danger(px,py), sx=Math.floor(px/T),sy=Math.floor(py/T), key=(x,y)=>x+','+y;
+    const q=[[sx,sy]],visited=new Map([[key(sx,sy),{len:0,first:null}]]);
+    for(let i=0;i<q.length;i++){
+      const [x,y]=q[i],v=visited.get(key(x,y));
+      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+        const nx=x+dx,ny=y+dy,k=key(nx,ny);
+        if(nx<0||nx>=15||ny<0||ny>=10||visited.has(k))continue;
+        const ch=g.tile(nx,ny);
+        if(g.WALK_SOLID.includes(ch)||'pugK'.includes(ch)||st.ents.some(e=>e.block&&Math.floor(cx(e)/T)===nx&&Math.floor(cy(e)/T)===ny))continue;
+        visited.set(k,{len:v.len+1,first:v.first||[nx,ny]});q.push([nx,ny]);
+      }
+    }
+    let best=null;
+    for(const e of items){
+      const ex=cx(e),ey=cy(e),v=visited.get(key(Math.floor(ex/T),Math.floor(ey/T)));
+      if(!v)continue;
+      const d=v.len*T+Math.hypot(ex-px,ey-py)*.2,critical=e.item==='heart'&&P.hp<=P.maxHp/2;
+      if(foes.length&&d>profile.radius)continue;
+      if(e.life!==undefined&&e.life!==Infinity&&e.life<d*.7)continue;
+      let value=0,why='';
+      if(e.item==='heart'&&P.hp<P.maxHp){value=profile.heart+(critical?75:0);why='recover missing health';}
+      if(e.item==='rupee'||e.item==='rupee5'){value=profile.gem+(e.item==='rupee5'?24:0);why='collect diamonds for supplies and upgrades';}
+      if(e.item==='arrows'&&P.items.bow&&P.arrows<35){value=profile.ammo+(P.arrows<6?24:0);why='replenish arrows';}
+      if(e.item==='bombsP'&&P.items.bombs&&P.bombs<12){value=profile.ammo+(P.bombs<3?30:0);why='replenish bombs';}
+      if(!value)continue;
+      const [tx,ty]=v.first?[v.first[0]*T+T/2,v.first[1]*T+T/2]:[ex,ey];
+      const nextDanger=danger(tx,ty),goalDanger=danger(ex,ey);
+      if(dangerHere<22&&(!critical||nextDanger<dangerHere-3))continue;
+      if(goalDanger<18&&(!critical||d>38))continue;
+      const score=value-d*.48-(Math.max(0,35-goalDanger)*1.5);
+      if((!best||score>best.score)&&(score>0||!foes.length)){best={entity:e,score,why,dx:Math.abs(tx-px)>1?Math.sign(tx-px):0,dy:Math.abs(ty-py)>1?Math.sign(ty-py):0};}
+    }
+    return best;
+  }
+  function create(profileId='balanced') {
+    const profile=PROFILES[profileId]||PROFILES.balanced;
     const a = {thought: {state: 'wait', weapon: 'sword', target: null, why: ''}, held: {}, bombT: 0, stuck: 0, last: null};
     // a button press is a change from released to pressed, so presses alternate
     function press(k, inp) { if (!a.held[k]) { inp[k] = true; } a.held[k] = !!inp[k]; }
@@ -22,6 +69,7 @@
       const P = g.state.player, inp = decide(g);
       const moved = a.lastPos ? Math.hypot(P.x - a.lastPos.x, P.y - a.lastPos.y) : 1;
       a.lastPos = {x: P.x, y: P.y};
+      if(a.thought.state==='collect')a.detour=null;
       if (a.detour && a.detour.t > 0) { a.detour.t--; inp.dx = a.detour.dx; inp.dy = a.detour.dy; inp.shield = false; a.thought.why += ' (going round an obstacle)'; return inp; }
       const wants = Math.hypot(inp.dx, inp.dy) > 0.5 && P.sword.st === 'idle' && !inp.shield;
       a.stuck = wants && moved < 0.1 ? a.stuck + 1 : 0;
@@ -30,7 +78,7 @@
     };
     function decide(g) {
       const st = g.state, P = st.player, s = P.sword, inp = {dx: 0, dy: 0, attack: false, shield: false, use: false, next: false};
-      const think = (state, weapon, target, why) => { a.thought = {state, weapon, target: target ? target.k : null, why}; };
+      const think = (state, weapon, target, why) => { a.thought = {state, weapon, target: target ? (target.item || target.k) : null, why}; };
       if (st.msg) { press('attack', inp); return inp; }
       const px = cx(P), py = cy(P);
       const foes = st.ents.filter(e => e.enemy && !e.dead), dist = e => Math.hypot(cx(e) - px, cy(e) - py);
@@ -62,17 +110,14 @@
         if (P.face !== want) { turn(inp, want); think('block', 'shield', o.e, 'turning the shield toward the shot'); return inp; }
         inp.shield = true; think('block', 'shield', o.e, 'shield up: the shot is coming at my face'); return inp;
       }
-      // 2. low health and a heart nearby
-      const heart = st.ents.find(e => e.k === 'pickup' && e.item === 'heart');
-      if (heart && P.hp <= P.maxHp / 2 && Math.hypot(cx(heart) - px, cy(heart) - py) < 90 && !foes.some(e => dist(e) < 24)) {
-        inp.dx = Math.sign(cx(heart) - px); inp.dy = Math.sign(cy(heart) - py); think('collect', 'none', heart, 'low health: grabbing a heart'); return inp;
-      }
       // my own lit bomb nearby: get out of the blast first
       const lit = st.ents.find(e => e.k === 'bomb' && e.fuse < 70 && Math.hypot(cx(e) - px, cy(e) - py) < 40);
       if (lit) { inp.dx = -Math.sign(cx(lit) - px) || 1; inp.dy = -Math.sign(cy(lit) - py); think('bomb', 'bombs', null, 'clear of my own bomb'); return inp; }
       // the Warden is about to wake from its stun and slam: back off before the rocks fly
       const wd = foes.find(e => e.k === 'warden');
       if (wd && wd.st === 'stunned' && wd.t > (wd.hp <= 8 ? 100 : 130) - 22 && dist(wd) < 50) { inp.dx = -Math.sign(cx(wd) - px); inp.dy = -Math.sign(cy(wd) - py); think('dodge', 'none', wd, 'it is waking up: backing off before the slam'); return inp; }
+      const loot=pickup(g,profile);
+      if(loot){inp.dx=loot.dx;inp.dy=loot.dy;think('collect','none',loot.entity,loot.why);return inp;}
       const t = foes[0];
       if (!t) { think('wait', 'none', null, 'no foes: waiting for the next wave'); a.charging = false; return inp; }
       const d = dist(t), dx = cx(t) - px, dy = cy(t) - py, aligned = Math.min(Math.abs(dx), Math.abs(dy)) < 7, toward = faceOf(dx, dy);
@@ -145,6 +190,6 @@
     out.push(shot ? 1 : 0, shot ? (cx(shot) - px) / 240 : 0, shot ? (cy(shot) - py) / 160 : 0);
     return out;
   }
-  const api = {create, ACTIONS, observe};
+  const api = {create, ACTIONS, observe, PROFILES, pickup};
   if (isNode) module.exports = api; else root.ValeAgent = api;
 })(typeof self !== 'undefined' ? self : this);
