@@ -364,3 +364,9 @@ Research record: literature and source-code inspection on 2026-12-13, based on r
 - Bug found in play: Redstone cliffs' north exit was walled by three trees, so after the bow the shrine road was unreachable. The old reachability test only checked each room on its own.
 - New end-to-end test (`/tmp/vale-progress.js`): a flood fill from the start with each stage's tools and opened doors (bow → eye → hall key → locked door → bombs → hollow wall → boomerang → crystal → Warden) must reach the next goal. All 8 stages now pass, plus the optional grotto.
 - Objective line ("NEXT: …") shown when the goal changes and on entering a room; Elder Maren and Tessa now speak to the current stage instead of repeating their first lines.
+
+### Ember Vale: journey agent and the Ember Trial (2026-12-20)
+- The arena is now the quest's finale: beating the Warden reveals stairs to the Ember Trial; its four waves must be cleared before Lyra can be taken home. The arena can still be played directly.
+- `gym/vale/questagent.js`: planner (quest stage → goal and action) + breadth-first route search over all rooms (screen edges, stairs, doorways, opened doors) + hand-off to the arena fighter. Walks past shielded knights and out-of-reach archers on the road, shields their arrows, steps fully into the boss room, follows room paths when the fighter gets stuck.
+- Result: 30/30 seeds finish the quest, mean 247 s of game time, mean 4 deaths. Arena agent unchanged at 29/30.
+- Bugs found by the agent: a stunned Warden still hurt on contact (its core is meant to be safe to strike); the Hall's knight before the boomerang made the hall a wall for 3-heart players (swapped for an archer); a new blocker spawning on the hero trapped them; my own swap had put the archer on a pillar (added a spawn-on-solid check).
