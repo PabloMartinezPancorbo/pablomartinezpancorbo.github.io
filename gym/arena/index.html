@@ -62,11 +62,25 @@
     .hud .party { display:flex; gap:4px; flex-wrap:wrap }
     .hud .party span { display:inline-flex; align-items:center; gap:3px; border:1px solid var(--line); border-radius:8px; padding:2px 6px 2px 2px; color:var(--ink) }
     .hud canvas { width:24px; height:24px; image-rendering:pixelated }
-    .dpad { display:grid; grid-template-columns:repeat(3,56px); grid-template-rows:repeat(2,50px); gap:6px; justify-content:center; margin-top:.8em; touch-action:none; user-select:none }
-    .dpad button { border:1px solid var(--line); border-radius:12px; font-size:1.2rem; color:var(--teal); background:var(--paper) }
-    .dpad button:active { background:var(--tint) }
-    .dpad .up { grid-column:2 } .dpad .left { grid-column:1; grid-row:2 } .dpad .down { grid-column:2; grid-row:2 } .dpad .right { grid-column:3; grid-row:2 }
-    @media (hover:hover) and (pointer:fine) { .dpad { display:none } }
+    .handheld { background:linear-gradient(155deg,#dbd8e4,#b8b4c9); border:1px solid #8f8a9f; border-radius:20px; padding:clamp(7px,1.3vw,14px); box-shadow:0 4px 0 #817c91, inset 0 1px 0 #f2eff7; min-width:0 }
+    .handheld .view { border:5px solid #3b3748; border-radius:12px; box-shadow:0 2px 0 #efedf4 }
+    .controller { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px clamp(4px,3vw,32px) 5px; max-width:500px; margin:0 auto; user-select:none; touch-action:manipulation; color:#353142 }
+    .controller[hidden] { display:none }
+    .dpad { display:grid; grid-template-columns:repeat(3,44px); grid-template-rows:repeat(3,44px); gap:0; touch-action:none }
+    .dpad button,.dpad-center { border:0; background:#353142; color:#f2eff8; font:700 16px/1 var(--mono); display:grid; place-items:center; cursor:pointer; padding:0; box-shadow:inset 0 1px 0 #696477, inset 0 -3px 0 #211e2c }
+    .dpad .up { grid-column:2; grid-row:1; border-radius:9px 9px 0 0 }
+    .dpad .left { grid-column:1; grid-row:2; border-radius:9px 0 0 9px }
+    .dpad .right { grid-column:3; grid-row:2; border-radius:0 9px 9px 0 }
+    .dpad .down { grid-column:2; grid-row:3; border-radius:0 0 9px 9px }
+    .dpad-center { grid-column:2; grid-row:2; box-shadow:none; cursor:default }
+    .dpad-center::after { content:''; width:18px; height:18px; border-radius:50%; border:2px solid #272332 }
+    .controller .action-keys { display:flex; align-items:center; gap:10px; transform:rotate(-12deg) }
+    .controller .action-keys button { display:grid; place-items:center; width:49px; height:49px; border-radius:50%; border:1px solid #542c4b; background:#89476c; box-shadow:0 3px 0 #542c4b,inset 0 1px 0 #b86d94; color:#fff; font:700 18px/1 var(--mono); cursor:pointer; transform:rotate(12deg) }
+    .controller button:active,.controller button.pressed { filter:brightness(1.4); transform:translateY(2px) }
+    .controller button:focus-visible { outline:3px solid #f9d34e; outline-offset:2px; z-index:1 }
+    .controller-choice { outline:3px solid #d89429; outline-offset:2px }
+    .dialog .controller-choice { outline-color:#8a3a1a }
+    .handheld #battle-actions .bactions { margin-top:8px }
     .picker { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; margin:1em 0 }
     .card { border:1.5px solid var(--line); border-radius:12px; padding:.55em .6em; cursor:pointer; background:var(--paper); color:var(--ink); text-align:left; font:inherit; position:relative }
     .card.on { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent) inset }
@@ -128,6 +142,16 @@
     .tourney th, .tourney td { text-align:left; padding:.35em .5em; border-bottom:1px solid var(--line); color:var(--body) }
     .tourney td b { color:var(--ink) }
     .llm summary { cursor:pointer; font:600 .78rem var(--mono); color:var(--teal); margin-top:1em }
+    @media (max-width:600px) {
+      .handheld { border-radius:14px; padding:6px }
+      .handheld .view { border-width:3px }
+      .controller { padding:9px 4px 4px; gap:8px }
+      .cbox { position:relative; inset:auto; margin:-15% 3px 3px; height:auto; min-height:76px; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); font:600 11px/1.25 var(--mono); gap:3px }
+      .cb-left,.cb-menu { padding:4px; border-width:2px; border-radius:5px; box-shadow:none }
+      .cb-cell { min-height:44px; padding:2px; overflow-wrap:anywhere; grid-template-columns:.85em minmax(0,1fr) }
+      .cb-menu { gap:2px }
+      .dialog { font-size:.77rem; padding:.5em .65em; bottom:2% }
+    }
   </style>
 </head>
 <body>
@@ -157,29 +181,38 @@
         <label>Format <select id="ag-format" class="agsel"><option value="1">1 on 1</option><option value="2" selected>2 on 2</option><option value="3">3 on 3</option></select></label>
         <button class="rbtn" id="ag-watch" type="button">Watch</button></div>
 
+      <div class="controller" id="controller" role="group" aria-label="Game controls" hidden>
+        <div class="dpad" role="group" aria-label="Directional pad">
+          <button class="up" data-control="up" type="button" aria-label="Up">▲</button>
+          <button class="left" data-control="left" type="button" aria-label="Left">◀</button>
+          <span class="dpad-center" aria-hidden="true"></span>
+          <button class="right" data-control="right" type="button" aria-label="Right">▶</button>
+          <button class="down" data-control="down" type="button" aria-label="Down">▼</button>
+        </div>
+        <div class="action-keys" role="group" aria-label="Action buttons">
+          <button data-control="b" type="button" aria-label="B: back or cancel" title="B · Back (X / Esc)">B</button>
+          <button data-control="a" type="button" aria-label="A: interact or confirm" title="A · Confirm (Z / Enter)">A</button>
+        </div>
+      </div>
       <section class="screen" id="s-intro" hidden><div class="intro" id="intro"></div></section>
       <!-- 1. choose the team -->
       <section class="screen" id="s-pick" hidden>
         <h2 class="sc">Choose your six</h2>
         <p class="note2">Mix elements so you always have an answer. Healers keep a team going; walls soak up hits; fast strikers act first.</p>
         <div class="wheel" id="wheel"></div>
+        <div id="controls-pick"></div>
         <div class="picker" id="picker"></div>
         <div class="bactions"><button class="rbtn" id="pick-go" type="button" disabled>Set off</button><button class="rbtn alt" id="pick-random" type="button">Pick for me</button><span class="hint" id="pick-hint">0 of 6 chosen</span></div>
       </section>
 
       <!-- 2. the road -->
       <section class="screen" id="s-map" hidden>
-        <div class="view"><canvas id="map" width="900" height="540" aria-label="The road to the shrine"></canvas>
+        <div class="handheld"><div class="view"><canvas id="map" width="900" height="540" aria-label="The road to the shrine"></canvas>
           <div class="dialog" id="talk" hidden><b id="talk-name"></b><span id="talk-text"></span><div class="row" id="talk-row"></div></div>
         </div>
-        <div class="dpad" aria-label="Walk">
-          <button class="up" data-dir="up" type="button" aria-label="Up">▲</button>
-          <button class="left" data-dir="left" type="button" aria-label="Left">◀</button>
-          <button class="down" data-dir="down" type="button" aria-label="Down">▼</button>
-          <button class="right" data-dir="right" type="button" aria-label="Right">▶</button>
-        </div>
+        <div id="controls-map"></div></div>
         <div class="hud"><div class="party" id="party"></div><span id="progress"></span><button class="chip" id="restart" type="button">New journey</button></div>
-        <p class="note2">Arrow keys or WASD to walk (or the pad on a phone). Walk into someone to talk to them.</p>
+        <p class="note2">Use the D-pad or arrow keys/WASD to walk. Face someone and press A (Z/Enter), or walk into them. B (X/Esc) backs out.</p>
       </section>
 
       <!-- 3. choose who fights -->
@@ -188,6 +221,7 @@
         <p class="note2" id="lu-text"></p>
         <div class="enemy-row" id="lu-enemy"></div>
         <div class="wheel" id="wheel2"></div>
+        <div id="controls-lineup"></div>
         <div class="picker" id="lu-pick"></div>
         <div class="bactions"><button class="rbtn" id="lu-go" type="button" disabled>Fight</button><button class="rbtn alt" id="lu-suggest" type="button">Suggest a lineup</button><button class="rbtn alt" id="lu-back" type="button">Not yet</button><span class="hint" id="lu-hint"></span></div>
       </section>
@@ -195,11 +229,12 @@
       <!-- 4. the battle -->
       <section class="screen" id="s-battle" hidden>
         <div class="bwrap">
-        <div class="battle-main">
+        <div class="battle-main handheld">
         <div class="view"><canvas id="battle" width="960" height="540" aria-label="Battle"></canvas>
           <div class="cbox" id="cbox"><div class="cb-left"><div id="cb-text"></div><div class="cb-info" id="cb-info"></div></div><div class="cb-menu" id="cb-menu"></div></div>
         </div>
         <div id="battle-actions"></div>
+        <div id="controls-battle"></div>
         </div>
         <div class="evalbar" id="evalbar" title="Who is ahead, by the deciding agent's own estimate"><i id="eval-fill"></i><span id="eval-num"></span></div>
         <aside class="analysis" id="analysis" aria-label="What each side is thinking">
@@ -251,6 +286,6 @@
   <script src="agents.js?v=2"></script>
   <script src="sprites.js?v=2"></script>
   <script src="fx.js?v=1"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
