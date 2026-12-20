@@ -356,7 +356,9 @@
   function newLive(k,reset=false,config=null) {
     const v=VIEWS[k], transfer=isTransfer(k), source=transfer?networks[sourceKey(k)]?.net:null;
     if(transfer&&!source)return null;
-    const agent=new CoinLearning.Learner(v.F,ACTIONS,{...LIVE_OPTIONS,hidden:v.hidden,
+    // fine-tuning a convolutional checkpoint keeps its architecture
+    const arch=source?.spec?{conv:source.spec,hidden:source.spec.hidden}:{hidden:v.hidden};
+    const agent=new CoinLearning.Learner(v.F,ACTIONS,{...LIVE_OPTIONS,...arch,
       capacity:v.screen?6000:10000,compact:true,batch:24,warmup:64,Env:v.Env,
       ...(transfer?{lr:1e-4,epsStart:.10,epsSteps:30000}:{}),...(config||{})});
     if(source){
@@ -610,9 +612,9 @@
       box.innerHTML = a.values.map((v, k) => `<i style="opacity:${(0.04 + 0.96 * Math.min(1, (v - mn) / (mx - mn)) ** 1.3).toFixed(3)}"${k === a.pia ? ' class="pia"' : ''}></i>`).join('');
     }
   }
-  Promise.all(['network.json?v=1', 'network-curriculum-screen.json?v=1', 'experiment.json?v=1'].map(f => fetch(f).then(r => {if(!r.ok)throw Error('Could not load '+f);return r.json();}))).then(([n, sn, e]) => {
+  Promise.all(['network.json?v=1', 'network-conv-screen.json?v=1', 'experiment.json?v=1'].map(f => fetch(f).then(r => {if(!r.ok)throw Error('Could not load '+f);return r.json();}))).then(([n, sn, e]) => {
     networks.trained = {...n, net: NN.MLP.fromJSON(n.net)};
-    networks.screen = {...sn, net: NN.MLP.fromJSON(sn.net)};
+    networks.screen = {...sn, net: NN.netFromJSON(sn.net)};
     drawAttention(e);
     experiment = e;
     const bar = (p, v, text) => `<span>${p.name}</span><div class="bar2${p.net ? ' net' : ''}${p.view === 'screen' ? ' screen' : ''}"><i style="width:${Math.min(100, v)}%"></i></div><b>${text}</b>`;
@@ -742,7 +744,7 @@
   $('import-tuning').addEventListener('click',()=>importSelected(false));
   $('export-weights').addEventListener('click',()=>{
     const live=isLive(kind)?lives[kind]:null,source=frozenNetwork(kind);if(!live&&!source)return;
-    const serialize=n=>({sizes:[...n.sizes],W:n.W.map(w=>Array.from(w)),b:n.b.map(b=>Array.from(b))});
+    const serialize=n=>({...(n.spec?{type:'conv',spec:n.spec}:{}),sizes:[...n.sizes],W:n.W.map(w=>Array.from(w)),b:n.b.map(b=>Array.from(b))});
     const payload=live?live.exportWeights():{format:'coin-picker-weights-v1',algorithm:'Frozen neural policy',net:serialize(source.net),actions:[...ACTIONS],inputs:VIEWS[kind].F,trainingLevels:source.trainingLevels||[1],moves:source.moves,certification:source.certification||null};
     if(live?.protectedMode){const incumbent=live.guard.best?.net||live.initialPolicy;payload.experimentalCandidate={net:payload.net,target:payload.target};payload.net=serialize(incumbent);payload.target=serialize(incumbent);payload.primaryPolicy='protected-incumbent';}
     Object.assign(payload,{game:'super-coin-picker',observation:VIEWS[kind].screen?'full-screen':'partial',environmentVersion:'course-v6',mode:kind,scope:live?scope():'frozen',objective:live?.protectedMode?'completion-progress-time-coins-v1':'legacy',selectedLevel:agentLevel,exportedAt:new Date().toISOString()});

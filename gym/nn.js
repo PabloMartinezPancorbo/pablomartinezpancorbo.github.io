@@ -145,6 +145,8 @@
     }
     copyFrom(other) { for (let l = 0; l < this.W.length; l++) { this.W[l].set(other.W[l]); this.b[l].set(other.b[l]); } }
     blank() { return new ConvNet(this.spec, () => 0.5); }
+    // for drawing: the layers after the pattern detectors (the detectors' outputs are the inputs)
+    display() { return {sizes: this.headSizes, W: this.W.slice(1), firstLabel: 'patterns'}; }
     train(batch, lr = 1e-3) {
       if (!this.adam) this.adam = {t: 0, mW: this.W.map(w => new Float32Array(w.length)), vW: this.W.map(w => new Float32Array(w.length)),
         mb: this.b.map(b => new Float32Array(b.length)), vb: this.b.map(b => new Float32Array(b.length))};
