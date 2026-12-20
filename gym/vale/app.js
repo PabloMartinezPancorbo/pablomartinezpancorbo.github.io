@@ -142,7 +142,7 @@ const tapped = new Set();
         if (e.face !== 'up') sprite(sh, sx, sy);
         break;
       }
-      case 'warden': flashSprite(e, ART.warden(e.st, t), bx - 36 + (e.st === 'windup' ? (t % 2 ? 2 : -2) : 0), by - 64); break;
+      case 'warden': flashSprite(e, ART.warden(e.st, t), bx - 40 + (e.st === 'windup' ? (t % 2 ? 2 : -2) : 0), by - 70); break;
       case 'npc': sprite(ValeChars.sprite(e.who === 'elder' ? 'elder' : 'girl', 'down', Math.floor(t / 40) % 2 ? 1 : 0), e.x * AR + 4, e.y * AR - 1); break;
       case 'heir': sprite(ValeChars.sprite('heir', 'down', Math.floor(t / 40) % 2 ? 1 : 0), e.x * AR + 4, e.y * AR - 1); break;
       case 'sign': sprite(ART.sign(), e.x * AR + 1, e.y * AR + 2); break;
@@ -161,7 +161,7 @@ const tapped = new Set();
         break;
       }
     }
-    if (e.stun > 0 && e.enemy) for (let i = 0; i < 3; i++) { const a = t / 8 + i * 2.1; ac.fillStyle = '#ffd34d'; ac.fillRect(bx + Math.cos(a) * 12 - 1.5, by - (e.k === 'warden' ? 62 : 38) + Math.sin(a) * 3, 3, 3); }
+    if (e.stun > 0 && e.enemy) for (let i = 0; i < 3; i++) { const a = t / 8 + i * 2.1; ac.fillStyle = '#ffd34d'; ac.fillRect(bx + Math.cos(a) * 12 - 1.5, by - (e.k === 'warden' ? 72 : 38) + Math.sin(a) * 3, 3, 3); }
   }
   let ROCK = null;
   function drawPlayer(t) {
