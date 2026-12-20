@@ -129,7 +129,36 @@
       for (let x = x0; x < x0 + 2; x++) for (let y = G - h; y < G; y++) g[y][x] = 'B';
     }
   }
-  const BOLD_MUTATORS = [(L, r) => islands(L.g, r), (L, r) => terraces(L.g, r), (L, r) => walls(L.g, r)];
+  // enemies stand on the first free square above something solid
+  function standAt(g, x, fromY = 2) {
+    for (let y = fromY; y < g.length - 1; y++) if (at(g, x, y) === '.' && SOLID.has(at(g, x, y + 1))) return y;
+    return -1;
+  }
+  // 7 · an ambush: enemies close to the start (they walk towards the player straight away)
+  //     and extra ones along the course, on the ground, raised ground or platforms
+  function ambush(g, r) {
+    const end = poleCol(g) - 6, n = randInt(r, 2, 6);
+    if (r() < .6) { const x = randInt(r, 6, 10), y = standAt(g, x); if (y > 0) g[y][x] = r() < .6 ? 'E' : 'K'; }
+    for (let i = 0; i < n; i++) {
+      const x = randInt(r, 12, end), y = standAt(g, x);
+      if (y > 0) { g[y][x] = r() < .5 ? 'E' : 'K'; if (r() < .3 && at(g, x + 2, y) === '.' && SOLID.has(at(g, x + 2, y + 1))) g[y][x + 2] = 'E'; }
+    }
+  }
+  // 8 · a low chamber: a ceiling three squares above the ground with enemies inside, so
+  //     the jump has to be timed (there is room to hop over or stomp an enemy, not to jump high)
+  function chambers(g, r) {
+    const G = groundRow(g), end = poleCol(g) - 10, n = randInt(r, 1, 2);
+    for (let i = 0; i < n; i++) {
+      const w = randInt(r, 8, 14), x0 = spot(g, r, G, w, end);
+      if (x0 < 0) continue;
+      const roof = r() < .5 ? 'B' : 'S';
+      for (let x = x0; x < x0 + w; x++) { g[G - 4][x] = roof; if (at(g, x, G - 5) === '.' && r() < .3) g[G - 5][x] = 'o'; }
+      const k = randInt(r, 1, 2);
+      for (let j = 0; j < k; j++) g[G - 1][x0 + randInt(r, 2, w - 2)] = r() < .6 ? 'K' : 'E';
+    }
+  }
+  const BOLD_MUTATORS = [(L, r) => islands(L.g, r), (L, r) => terraces(L.g, r), (L, r) => walls(L.g, r),
+    (L, r) => chambers(L.g, r), (L, r) => ambush(L.g, r)];
 
   // A temporary level slot: variations are played through an extra entry in STAGES.
   const SLOT = P.STAGES.length;
@@ -160,7 +189,8 @@
       return false;
     };
   }
-  // bold: also add floating-platform pits, raised ground and brick walls, and apply the
+  // bold: also add floating-platform pits, raised ground, brick walls, low chambers with
+  // enemies and enemy ambushes (some right at the start), and apply the
   // ordinary mutators one to three times, so variations range from small changes to new courses
   function make(base, seed, {bold = false} = {}) {
     let mutators = MUTATORS;
