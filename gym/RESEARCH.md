@@ -322,6 +322,10 @@ Rule-based hero agent (states: block, helicopter, shoot, flank, bomb, strike, co
 
 Next: learning agents on the same buttons (`ValeAgent.observe` gives a 22-number view, `ACTIONS` 13 discrete actions): PPO on the arena against the rule-based agent's score, then imitation of the rule-based agent as a warm start; a boss-specific state for the hero (bombs only while it walks, never at its own feet).
 
+### Shared pieces for the gym's games (20 December 2026)
+
+`gym/ui/gbbox.js` + `gbbox.css`: the Game Boy command box (text panel, 2 × 2 menu, ▶ cursor, keys/tap, and `choose()` so an agent's pick is shown as the cursor walking and pressing). Rune Arena and Ember Vale both use it. `gym/ui/pix.js`: a pixel-art renderer — draw with canvas shapes and gradients at 4×, reduce to crisp pixels with colour bands, ordered dithering and selective outlines. Ember Vale's art now uses it at double density (32 px tiles), with the world baked per room (value-noise grass, organic path edges, Worley flagstones with moss, brick walls with ambient occlusion) and a display layer at 960 × 640 for lighting (darkness cut by torches, crystals and the hero indoors; sun shafts and vignette outdoors), ambient particles, the smooth sword trail, and Rune Arena's `fx.js` effects.
+
 ## References
 
 - Mnih et al. (2015). Human-level control through deep reinforcement learning. *Nature* 518.

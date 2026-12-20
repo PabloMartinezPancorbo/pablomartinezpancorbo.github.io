@@ -11,12 +11,14 @@
   </script>
   <link rel="stylesheet" href="../../assets/portfolio.css?v=4">
   <link rel="stylesheet" href="../gym.css?v=5">
+  <link rel="stylesheet" href="../ui/gbbox.css?v=1">
   <style>
     .game { max-width:760px; margin:0 auto }
     .modes { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 .7em }
     .modes button { font:600 .74rem/1 var(--mono); letter-spacing:.05em; text-transform:uppercase; border:1.5px solid var(--line); background:var(--paper); color:var(--body); border-radius:999px; padding:.65em 1em; cursor:pointer }
     .modes button.on { background:var(--ink); color:var(--paper); border-color:var(--ink) }
-    .screen-wrap { border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#1c1424; line-height:0 }
+    .screen-wrap { position:relative; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#1c1424; line-height:0 }
+    .screen-wrap .cbox { line-height:1.35; height:24% }
     #screen { width:100%; height:auto; image-rendering:pixelated; image-rendering:crisp-edges; touch-action:none }
     .vbar { display:flex; gap:.6em; flex-wrap:wrap; align-items:center; margin:.7em 0; font:400 .76rem/1.4 var(--mono); color:var(--body) }
     .vbar[hidden] { display:none }
@@ -63,7 +65,7 @@
         <button type="button" data-mode="agent">Agent in the arena</button>
         <button type="button" data-mode="arena">You in the arena</button>
       </nav>
-      <div class="screen-wrap"><canvas id="screen" width="240" height="160" aria-label="Ember Vale"></canvas></div>
+      <div class="screen-wrap"><canvas id="screen" width="960" height="640" aria-label="Ember Vale"></canvas><div id="vbox"></div></div>
       <div class="pad" aria-label="Touch controls">
         <div class="stick" id="stick"><i id="knob"></i></div>
         <div class="btns">
@@ -97,9 +99,12 @@
     </section>
   </div>
   <script src="world.js?v=1"></script>
-  <script src="engine.js?v=1"></script>
-  <script src="art.js?v=1"></script>
-  <script src="agent.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="engine.js?v=2"></script>
+  <script src="../ui/pix.js?v=1"></script>
+  <script src="../ui/gbbox.js?v=1"></script>
+  <script src="../arena/fx.js?v=1"></script>
+  <script src="art.js?v=2"></script>
+  <script src="agent.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
