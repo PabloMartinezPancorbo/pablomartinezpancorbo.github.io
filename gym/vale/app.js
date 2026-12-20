@@ -157,8 +157,11 @@ const tapped = new Set();
         break;
       }
       case 'warden': flashSprite(e, ART.warden(e.st, t), bx - 40 + (e.st === 'windup' ? (t % 2 ? 2 : -2) : 0), by - 70); break;
-      case 'npc': sprite(ValeChars.sprite(e.who === 'elder'||e.shop ? 'elder' : 'girl', 'down', Math.floor(t / 40) % 2 ? 1 : 0), e.x * AR + 4, e.y * AR - 1); 
-        if(e.shop){ac.fillStyle='#31243d';ac.fillRect(e.x*AR-1,e.y*AR-9,34,11);ac.fillStyle='#ffe098';ac.font='bold 9px monospace';ac.textAlign='center';ac.fillText('SHOP',e.x*AR+16,e.y*AR-1);ac.textAlign='left';}break;
+      case 'npc':
+        if(e.shop){
+          sprite(ART.forge(Math.floor(t/9)%3,g.def().theme==='dun'),bx-22,by-57);
+        }else sprite(ValeChars.sprite(e.who==='elder'?'elder':'girl','down',Math.floor(t/40)%2?1:0),e.x*AR+4,e.y*AR-1);
+        break;
       case 'heir': sprite(ValeChars.sprite('heir', 'down', Math.floor(t / 40) % 2 ? 1 : 0), e.x * AR + 4, e.y * AR - 1); break;
       case 'sign': sprite(ART.sign(), e.x * AR + 1, e.y * AR + 2); break;
       case 'chest': sprite(ART.chest(e.open), e.x * AR + 1, e.y * AR + 2); break;
@@ -357,7 +360,7 @@ const tapped = new Set();
     // shadows, then everything that stands, sorted by its feet
     ac.fillStyle = 'rgba(10,10,30,.32)';
     const shadow = (x, y, r) => { ac.beginPath(); ac.ellipse(x, y, r, r * 0.38, 0, 0, 7); ac.fill(); };
-    for (const e of st.ents) if (e.enemy || e.k === 'npc' || e.k === 'heir') shadow(cx(e) * AR, (e.y + e.h) * AR, e.k === 'warden' ? 28 : 10);
+    for (const e of st.ents) if (e.enemy || e.k === 'npc' || e.k === 'heir') shadow(cx(e) * AR, (e.y + e.h) * AR, e.k === 'warden' ? 28 : e.shop ? 16 : 10);
     shadow(cx(st.player) * AR, (st.player.y + st.player.h) * AR, 10);
     const items = bg.trees.map(tr => ({y: tr.foot, draw: () => ac.drawImage(tr.img, tr.x, tr.y)}));
     for (const e of st.ents) items.push({y: (e.y + e.h) * AR + (e.k === 'bat' ? 30 : 0), draw: () => drawEntity(e, t)});

@@ -18,13 +18,13 @@
     #agent-select-bar { margin:0 0 .7em; padding:.65em .8em; border:1px solid var(--line); border-radius:10px; font: .84rem/1.4 var(--mono) }
     #agent-policy { width:100%; max-width:100%; font:inherit; padding:.5em; margin:.3em 0; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:7px }
     #agent-desc { display:block; min-height:2.8em }
-    #shop-panel { position:absolute; inset:4%; z-index:5; padding:clamp(5px,1.5vw,16px); border:2px solid #dfba7c; border-radius:8px; background:#221e37f5;color:#f9edce; font:clamp(10px,2.5vw,17px)/1.2 var(--mono); overflow:auto; overscroll-behavior:contain }
+    #shop-panel { position:absolute; inset:4%; z-index:5; padding:clamp(5px,1.5vw,16px); border:2px solid #c49a69; border-radius:8px; background:#30251ff5;color:#f9edce; font:clamp(10px,2.5vw,17px)/1.2 var(--mono); overflow:auto; overscroll-behavior:contain }
     #shop-panel[hidden],#agent-select-bar[hidden] { display:none }
     #shop-heading { display:flex; justify-content:space-between; gap:6px; align-items:center; margin-bottom:.4em }
     #shop-money { color:#ffe18d; white-space:nowrap }
     #shop-offers { display:grid; grid-template-columns:1fr 1fr; gap:4px }
-    .shop-item { min-height:36px; text-align:left; padding:5px; border:1px solid #786e83; background:#393249; border-radius:5px; color:#fff3d2; font:inherit; cursor:pointer }
-    .shop-item.selected { border:2px solid #ffe18d; background:#655237 }
+    .shop-item { min-height:36px; text-align:left; padding:5px; border:1px solid #786e83; background:#49362c; border-radius:5px; color:#fff3d2; font:inherit; cursor:pointer }
+    .shop-item.selected { border:2px solid #ffe18d; background:#70482f }
     .shop-item:disabled { opacity:.65; cursor:default }
     .shop-item small { display:block; font-size:.75em; color:#e0caab }
     #shop-note { margin:.4em 0; min-height:1.2em }
@@ -85,8 +85,8 @@
         <select id="agent-policy"><option value="balanced">Balanced tactics</option><option value="survival">Survival-first tactics</option><option value="treasure">Treasure-seeker tactics</option></select>
         <span id="agent-desc"></span>
       </div>
-      <div class="screen-wrap"><canvas id="screen" width="960" height="640" aria-label="Ember Vale"></canvas><div id="vbox"></div><section id="shop-panel" hidden aria-label="Merchant shop">
-        <div id="shop-heading"><b id="shop-title">Merchant</b><b id="shop-money"></b></div>
+      <div class="screen-wrap"><canvas id="screen" width="960" height="640" aria-label="Ember Vale"></canvas><div id="vbox"></div><section id="shop-panel" hidden aria-label="Blacksmith forge">
+        <div id="shop-heading"><b id="shop-title">Forge</b><b id="shop-money"></b></div>
         <div id="shop-offers"></div><div id="shop-note"></div><span class="shop-help">Tap an item, or use directions / SEL, A to buy, B to leave.</span>
       </section></div>
       <div class="pad" aria-label="Touch controls">
@@ -98,7 +98,7 @@
           <button class="pad-btn" data-k="attack" type="button">A<small>sword</small></button>
         </div>
       </div>
-      <div class="vbar" id="quest-bar"><span class="hint">Progress saves at every room. Walk into people and signs and press A to talk; chests open the same way.</span><button class="rbtn" id="new-quest" type="button">New quest</button></div>
+      <div class="vbar" id="quest-bar"><span class="hint">Progress saves at every room. Face people, signs, chests or a forge and press A to interact.</span><button class="rbtn" id="new-quest" type="button">New quest</button></div>
       <div class="panel" id="agent-panel" hidden>
         <div class="row"><span>State <span class="big" id="ag-state">–</span></span><span>Weapon <span class="big" id="ag-weapon">–</span></span><span>Target <b id="ag-target">–</b></span></div>
         <div>Why: <b id="ag-why">–</b></div>
@@ -118,19 +118,19 @@
         <li><b>Tools that open the world.</b> The bow opens the shrine (an arrow in the eye above its door) and handles bats and archers. Bombs break cracked walls, including a cave on the cliffs you will pass before you can open it. The boomerang flies in any of eight directions, stuns foes and strikes switches out of reach. A key opens the locked door.</li>
         <li><b>Enemies with behaviour states.</b> Slimes idle and hop. Bats flutter, then swoop. Archers keep their distance, line up, show a tell, then fire. Knights patrol, then pursue with a shield that blocks frontal blows: flank them, stun them or bomb them. The Warden walks, winds up, charges, is stunned when it hits a wall (its core shows), then slams the ground.</li>
         <li><b>The journey agent (rule-based)</b> plays the whole quest: a planner reads the current goal, a route search crosses rooms, doors and stairs to reach it, and fights are handed to the arena agent below. It cuts bushes, shoots the eye, bombs walls, throws the boomerang at the crystal, picks up the optional heart, beats the Warden and clears the Ember Trial.</li>
-        <li><b>The arena agent (rule-based)</b> plays the arena with the same buttons you have and picks its weapon for each threat. Select a balanced, survival-first or treasure-seeking policy. It collects reachable hearts, diamonds and ammunition, then uses quest merchants to restock. Combat includes: shield toward incoming shots, a spin when surrounded, arrows for bats and archers, the boomerang to stun knights before striking.</li>
+        <li><b>The arena agent (rule-based)</b> plays the arena with the same buttons you have and picks its weapon for each threat. Select a balanced, survival-first or treasure-seeking policy. It collects reachable hearts, diamonds and ammunition, then uses blacksmith forges to restock. Combat includes: shield toward incoming shots, a spin when surrounded, arrows for bats and archers, the boomerang to stun knights before striking.</li>
       </ul>
     </section>
   </div>
-  <script src="world.js?v=4"></script>
+  <script src="world.js?v=5"></script>
   <script src="engine.js?v=5"></script>
   <script src="../ui/pix.js?v=1"></script>
   <script src="../ui/gbbox.js?v=2"></script>
   <script src="../arena/fx.js?v=1"></script>
-  <script src="art.js?v=4"></script>
+  <script src="art.js?v=5"></script>
   <script src="chars.js?v=1"></script>
   <script src="agent.js?v=4"></script>
   <script src="questagent.js?v=4"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
