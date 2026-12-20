@@ -23,6 +23,9 @@
     .intro { border:1px dashed var(--line); border-radius:14px; padding:2em 1.5em; text-align:center; font:400 .9rem/1.6 var(--mono); color:var(--body) }
     .intro b { color:var(--ink) }
     .bwrap { display:grid; grid-template-columns:minmax(0,1fr) 16px 300px; gap:10px; align-items:start }
+    .battle-main { min-width:0 }
+    #battle-actions .bactions { margin-top:8px }
+    #battle-actions .rbtn { min-height:44px }
     .evalbar { position:relative; height:100%; min-height:200px; border-radius:6px; overflow:hidden; background:#2a2140; border:1px solid var(--line) }
     .evalbar i { position:absolute; left:0; right:0; bottom:0; height:50%; background:#f8f8e8; transition:height .5s }
     .evalbar span { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; font:700 .55rem var(--mono); color:#e8603b; mix-blend-mode:difference }
@@ -192,8 +195,11 @@
       <!-- 4. the battle -->
       <section class="screen" id="s-battle" hidden>
         <div class="bwrap">
+        <div class="battle-main">
         <div class="view"><canvas id="battle" width="960" height="540" aria-label="Battle"></canvas>
           <div class="cbox" id="cbox"><div class="cb-left"><div id="cb-text"></div><div class="cb-info" id="cb-info"></div></div><div class="cb-menu" id="cb-menu"></div></div>
+        </div>
+        <div id="battle-actions"></div>
         </div>
         <div class="evalbar" id="evalbar" title="Who is ahead, by the deciding agent's own estimate"><i id="eval-fill"></i><span id="eval-num"></span></div>
         <aside class="analysis" id="analysis" aria-label="What each side is thinking">
@@ -245,6 +251,6 @@
   <script src="agents.js?v=2"></script>
   <script src="sprites.js?v=2"></script>
   <script src="fx.js?v=1"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
