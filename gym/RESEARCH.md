@@ -273,6 +273,15 @@ The pre-trained browser fine-tuning modes now show a protected shared incumbent,
 - **Behavioural cloning from raw Go-Explore demos failed** (action accuracy 0.57, 0/20 clears): the demos are noisy. Next: use the hybrid agent as the DAgger expert on the network's own states (`gym/train/lead-imitate.js`), so the pure network learns from clean, consistent labels.
 - Level 5 (unseen) with the hybrid agent: evaluation still running at the time of writing; the plain planner reached the Core boss but died there.
 
+### Rune Arena: a turn-based team battle environment (20 December 2026)
+
+New game in `gym/arena/` (engine `arena.js`, page `app.js`, sprites `sprites.js`). Six elements on a wheel (each beats two, loses to two), 12 fighters, 1v1 to 3v3 with a reserve, simultaneous orders resolved by speed, Guard, Focus, and Swap that costs the fighter's turn. Levels 1 to 5 add 12% to each stat per level. A five-battle journey; opponent levels 1 to 5.
+
+Engine checks (tactics opponent vs random): 1v1 347–53, 2v2 388–12, 3v3 398–2 of 400; tactics vs tactics about even; per-fighter 2v2 win rates 46–55%. One level of difference moves an even 53% to about 36%.
+Balance of the journey with the tactics policy playing the player's side and counter-picking (300 random teams, at most 10 tries per opponent): first-try win rates 90/70/57/54/28% for opponents 1 to 5; 200 of 300 runs finished. The final keeper is meant to be the hard one.
+
+Why it's interesting for RL: simultaneous moves, partial matchups (elements), a combinatorial action per round (action and order for up to three fighters), and long-horizon credit for swapping. Next: a learned opponent and player (self-play policy gradient over per-fighter action heads, with the tactics policy as baseline), measured as win rate against tactics on held-out team draws.
+
 ## References
 
 - Mnih et al. (2015). Human-level control through deep reinforcement learning. *Nature* 518.
