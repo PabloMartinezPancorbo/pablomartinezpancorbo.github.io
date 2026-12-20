@@ -56,6 +56,45 @@
 
   // ---- sprites ----------------------------------------------------------------------------------------
   const spriteCache = {};
+  // Original art atlases. Fixed grid cells keep the assets compact and pixel-sharp.
+  const fighterAtlas = new Image(), sceneryAtlas = new Image();
+  fighterAtlas.onload = () => {
+    // Upgrade existing icons in place, preserving the current selections and journey.
+    for(const id of rosterArt){delete spriteCache[id+'>'];delete spriteCache[id+'<'];}
+    for(const c of document.querySelectorAll('canvas[data-fighter]')){
+      const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;
+      g.drawImage(fighterSprite(c.dataset.fighter,c.dataset.flipped==='true'),0,0,c.width,c.height);
+    }
+  };
+  fighterAtlas.src='fighters.webp?v=1'; sceneryAtlas.src='battle-scenes.webp?v=1';
+  const rosterArt = ['emberkit','brazen','glaciara','rimeback','voltwing','thundra','marelle','krakling','boulderon','quarra','thornling','sylvaine'];
+  function atlasFighter(id) {
+    const i=rosterArt.indexOf(id);
+    if(i<0||!fighterAtlas.complete||!fighterAtlas.naturalWidth) return null;
+    const cw=fighterAtlas.naturalWidth/4,ch=fighterAtlas.naturalHeight/3;
+    const crop=document.createElement('canvas');crop.width=Math.floor(cw)-4;crop.height=Math.floor(ch)-4;
+    const cg=crop.getContext('2d',{willReadFrequently:true});cg.drawImage(fighterAtlas,(i%4)*cw+2,Math.floor(i/4)*ch+2,crop.width,crop.height,0,0,crop.width,crop.height);
+    const pix=cg.getImageData(0,0,crop.width,crop.height).data;
+    let x0=crop.width,y0=crop.height,x1=-1,y1=-1;
+    for(let y=0;y<crop.height;y++)for(let x=0;x<crop.width;x++) if(pix[(y*crop.width+x)*4+3]>96){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
+    if(x1<x0||y1<y0)return null;
+    const sw=x1-x0+1,sh=y1-y0+1, s=Math.min(94/sw,94/sh);
+    const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
+    const w=Math.round(sw*s),h=Math.round(sh*s);g.drawImage(crop,x0,y0,sw,sh,Math.round((96-w)/2),95-h,w,h);
+    return c;
+  }
+  const sceneArt={};
+  function backdrop(n) {
+    if(sceneArt[n])return sceneArt[n];
+    if(!sceneryAtlas.complete||!sceneryAtlas.naturalWidth)return null;
+    const c=document.createElement('canvas');c.width=480;c.height=270;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
+    const sw=sceneryAtlas.naturalWidth/2,sh=sceneryAtlas.naturalHeight/3, sx=(n%2)*sw+2, sy=Math.floor(n/2)*sh+2;
+    const w=sw-4,h=sh-4, visible=Math.min(w,h*16/9), left=sx+(w-visible)/2, split=Math.round(h*.55);
+    // Compress the distant horizon slightly to create a larger battle floor.
+    g.drawImage(sceneryAtlas,left,sy,visible,split,0,0,480,113);
+    g.drawImage(sceneryAtlas,left,sy+split,visible,h-split,0,113,480,157);
+    sceneArt[n]=c;return c;
+  }
   function paint(rows, colours) {
     const c = document.createElement('canvas'); c.width = rows[0].length; c.height = rows.length;
     const g = c.getContext('2d');
@@ -69,23 +108,57 @@
   function fighterSprite(id, flipped = false) {
     const key = id + (flipped ? '<' : '>');
     if (!spriteCache[key]) {
-      const f = A.BY_ID[id], base = paint(SP.BODIES[f.body], {...SP.COMMON, ...SP.PALETTES[f.element]});
+      const f = A.BY_ID[id], base = atlasFighter(id) || paint(SP.BODIES[f.body], {...SP.COMMON, ...SP.PALETTES[f.element]});
       spriteCache[id + '>'] = base; spriteCache[id + '<'] = flip(base);
     }
     return spriteCache[key];
   }
+  function shade(hex, f) {
+    const n = parseInt(hex.slice(1),16);
+    return '#' + [n>>16,n>>8&255,n&255].map(v => Math.round(f>=1 ? v+(255-v)*(f-1) : v*f).toString(16).padStart(2,'0')).join('');
+  }
+  // Original 32px adventurer: asymmetric silver clasp, layered cloak, leather boots,
+  // shoulder scarf, swept hair and separate front/side/back poses.
   function heroSprite(dir, coat = '#3b6fb6', hair = '#5a3a2a') {
     const key = `hero-${dir}-${coat}-${hair}`;
     if (!spriteCache[key]) {
-      const rows = SP.HERO[dir === 'left' || dir === 'right' ? 'side' : dir];
-      const s = paint(rows, {...SP.HERO_COLOURS, c: coat, h: hair});
-      spriteCache[key] = dir === 'left' ? flip(s) : s;
+      const c = document.createElement('canvas'); c.width=c.height=32;
+      const g=c.getContext('2d'), px=(col,x,y,w=1,h=1)=>{g.fillStyle=col;g.fillRect(x,y,w,h);};
+      const poly=(col,points)=>{g.fillStyle=col;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();};
+      const o='#292232', skin='#efba87', skinShadow='#b97a58', light=shade(coat,1.35), dark=shade(coat,.57), gold='#e9be74';
+      const side=dir==='left'||dir==='right', back=dir==='up';
+      // shoes and legs
+      poly(o,[[8,24],[24,24],[25,29],[23,31],[17,31],[16,28],[15,31],[7,31],[6,29]]);
+      px('#534052',9,23,6,5);px('#3a3046',17,23,6,5);px('#a47a60',8,28,6,2);px('#73503c',18,28,6,2);px('#dec098',8,28,3,1);
+      // cloak and structured tunic
+      poly(o,[[10,13],[22,13],[27,17],[28,24],[23,28],[9,28],[4,24],[5,17]]);
+      poly(dark,[[10,14],[22,14],[26,18],[26,24],[21,26],[10,26],[6,23],[7,17]]);
+      poly(coat,[[11,14],[21,14],[24,17],[23,24],[18,26],[10,24],[9,17]]);
+      poly(light,[[9,15],[13,14],[11,19],[10,23],[7,23],[7,18]]);
+      px('#332a3a',10,23,13,2);px(gold,15,23,3,2);
+      if (back) {poly(light,[[10,15],[17,16],[22,15],[21,24],[17,26],[13,25]]);px(dark,16,17,1,7);}
+      else {poly('#ead9ba',[[12,14],[20,14],[17,18],[15,20]]);px(gold,19,16,2,3);px('#fff5d3',19,16,1,1);}
+      if(side){px(skinShadow,24,20,3,4);px(skin,25,20,2,3);}else{px(skinShadow,5,21,3,4);px(skin,6,21,2,3);px(skinShadow,24,21,3,4);px(skin,24,21,2,3);}
+      // hair outline, faceted fringe, ears and face
+      poly(o,[[10,2],[18,1],[23,4],[26,8],[25,13],[21,16],[10,16],[6,12],[6,7]]);
+      poly(shade(hair,.65),[[10,3],[18,2],[22,5],[24,8],[23,13],[20,15],[11,15],[8,12],[7,8]]);
+      poly(hair,[[10,3],[17,3],[21,5],[22,8],[18,11],[10,10],[8,8]]);
+      poly(shade(hair,1.3),[[11,3],[16,3],[19,5],[15,5],[12,8],[9,7]]);
+      if(!back) {
+        poly(skinShadow,side?[[15,8],[23,8],[24,12],[20,15],[14,13]]:[[10,8],[22,8],[23,12],[20,15],[12,15],[9,12]]);
+        poly(skin,side?[[16,9],[23,9],[23,12],[20,14],[16,12]]:[[11,9],[21,9],[21,13],[19,14],[12,13]]);
+        px('#fff3d1',side?20:12,10,2,1);px(o,side?21:13,11,1,2);if(!side){px('#fff3d1',19,10,2,1);px(o,19,11,1,2);}
+        px('#bb755a',side?22:15,13,2,1);
+        poly(shade(hair,.8),[[8,6],[13,5],[19,6],[22,8],[18,9],[15,7],[12,11],[9,11]]);
+      } else {px(shade(hair,1.25),10,10,8,1);px(shade(hair,.65),20,6,2,7);}
+      spriteCache[key] = dir === 'left' ? flip(c) : c;
     }
     return spriteCache[key];
   }
   function iconCanvas(id, size, flipped) {
-    const c = document.createElement('canvas'); c.width = 20; c.height = 20;
-    c.getContext('2d').drawImage(fighterSprite(id, flipped), 0, 0);
+    const c = document.createElement('canvas'); c.width = c.height = 96;
+    c.dataset.fighter=id;c.dataset.flipped=String(!!flipped);
+    const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(fighterSprite(id, flipped),0,0,96,96);
     c.style.width = c.style.height = size + 'px';
     return c;
   }
@@ -199,23 +272,36 @@
 
   // draw each kind of tile once at 20 × 20, then scale it up
   const tiles = {};
-  function tile(kind, frame = 0) {
-    const key = kind + frame;
+  function tile(kind, frame = 0, variant = 0) {
+    const key = kind + frame + ':' + variant;
     if (tiles[key]) return tiles[key];
     const c = document.createElement('canvas'); c.width = c.height = T;
-    const g = c.getContext('2d'), px = (col, x, y, w = 1, h = 1) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
-    const grass = () => { px('#7cc86a', 0, 0, T, T); for (const [x, y] of [[3, 4], [13, 2], [8, 12], [16, 15], [4, 16]]) { px('#5fae4e', x, y, 1, 2); px('#5fae4e', x + 2, y + 1, 1, 1); } };
+    c.width=c.height=T*2;
+    const g = c.getContext('2d'); g.scale(2,2);
+    const px = (col, x, y, w = 1, h = 1) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+    let seed=(variant+1)*1021+kind.charCodeAt(0)*431;
+    const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+    const grass = () => {
+      px(['#7aa85a','#81ae60','#79a45a','#83ad5d'][variant],0,0,T,T);
+      for(let i=0;i<30;i++){const x=Math.floor(rand()*38)/2,y=Math.floor(rand()*38)/2;px(i%3===0?'#a7c77a':i%3===1?'#63934b':'#91b96d',x,y,1+rand()*1.5,.5);}
+      for(let i=0;i<5;i++){const x=1+Math.floor(rand()*16),y=2+Math.floor(rand()*15);px('#4b8045',x,y,0.5,2);px('#c5d891',x+.5,y-.5,.5,1.2);px('#5e944e',x-1,y+.5,1,1);}
+    };
     if (kind === '.') grass();
     else if (kind === 'f') { grass(); for (const [x, y, col] of [[5, 6, '#f07aa8'], [13, 12, '#ffd34d'], [8, 15, '#ffffff']]) { px(col, x, y, 2, 2); px('#3b7a33', x, y + 2, 1, 2); } }
-    else if (kind === '=') { px('#d9bf8a', 0, 0, T, T); for (const [x, y] of [[4, 5], [14, 9], [8, 15], [17, 3]]) px('#c4a46e', x, y, 2, 1); }
+    else if (kind === '=') { px('#cbb080',0,0,T,T); for(let i=0;i<35;i++){const x=Math.floor(rand()*38)/2,y=Math.floor(rand()*38)/2;px(i%3===0?'#e3cda0':i%3===1?'#b7976c':'#d8bc8c',x,y,.5+Math.floor(rand()*4)/2,.5);} for(let i=0;i<3;i++){const x=2+Math.floor(rand()*15),y=2+Math.floor(rand()*15);px('#a38a64',x,y,2,1.5);px('#e4d0a5',x,y,1.5,.5);} }
     else if (kind === 't' || kind === 'T') {
       grass(); px('#1c1424', 8, 13, 4, 6); px('#7a4e2e', 9, 13, 2, 6);
       g.fillStyle = '#1c1424'; g.beginPath(); g.arc(10, 8, 8, 0, 7); g.fill();
       g.fillStyle = '#3b7a33'; g.beginPath(); g.arc(10, 8, 7, 0, 7); g.fill();
       g.fillStyle = '#5fae4e'; g.beginPath(); g.arc(8, 6, 4, 0, 7); g.fill();
-      px('#a6dc7a', 6, 4, 2, 1);
+      // layered leaf clusters, reflected light and shadow under the crown.
+      g.fillStyle='#406e46';g.beginPath();g.ellipse(11,17,8,2,0,0,7);g.fill();
+      px('#594536',8.5,12,3,6);px('#9d7950',9,13,.5,4.5);
+      for(const [x,y,r,col] of [[5,9,3.8,'#407849'],[13,10,4.8,'#397149'],[7,5,4,'#72a95a'],[12,5,4.2,'#60994d'],[9,9,4.5,'#538c47'],[5,5,2.2,'#9ec56b'],[11,3,2.2,'#90ba64'],[15,7,2.5,'#77a852']]){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+      for(let i=0;i<12;i++){const x=4+rand()*11,y=3+rand()*9;px(i%2?'#a9cc78':'#629849',Math.floor(x*2)/2,Math.floor(y*2)/2,1.5,.5);}
+      px('#c2d68b',6,3,1.5,.5);
     }
-    else if (kind === '~') { px('#3f8fd8', 0, 0, T, T); const o = frame ? 4 : 0; for (const [x, y] of [[2, 5], [11, 11], [5, 16]]) px('#8cc8ff', (x + o) % 16, y, 4, 1); }
+    else if (kind === '~') { px('#367f9e',0,0,T,T);const o=frame?3:0;for(let i=0;i<15;i++){const x=(Math.floor(rand()*20)+o)%20,y=Math.floor(rand()*39)/2;px(i%3===0?'#6ebac0':i%3===1?'#2e6b91':'#4e9eaf',x,y,2+Math.floor(rand()*4),.5);}for(let i=0;i<3;i++){const x=(2+6*i+o)%16,y=4+5*i;px('#8dd3ce',x,y,3,.5);px('#569faf',x+1,y+.5,5,.5);} }
     else if (kind === 'B') { px('#3f8fd8', 0, 0, T, T); px('#8a5a32', 0, 2, T, 16); for (let x = 0; x < T; x += 5) px('#6b4426', x, 2, 1, 16); px('#1c1424', 0, 2, T, 1); px('#1c1424', 0, 17, T, 1); }
     else if (kind === 'R') { grass(); g.fillStyle = '#1c1424'; g.beginPath(); g.ellipse(10, 12, 9, 7, 0, 0, 7); g.fill(); g.fillStyle = '#a08a6e'; g.beginPath(); g.ellipse(10, 12, 8, 6, 0, 0, 7); g.fill(); px('#d0bc9c', 6, 8, 4, 2); px('#6f5d46', 12, 14, 4, 2); }
     else if (kind === 'P') { px('#cfc6b0', 0, 0, T, T); px('#1c1424', 4, 0, 12, T); px('#e8e0c8', 5, 0, 10, T); px('#b8ae96', 12, 0, 3, T); px('#8a3a9a', 4, 2, 12, 2); }
@@ -231,9 +317,11 @@
   function building(b) {
     const key = b.kind + b.w + (b.roof || '');
     if (buildingArt[key]) return buildingArt[key];
-    const c = document.createElement('canvas'); c.width = b.w * T; c.height = b.h * T;
-    const g = c.getContext('2d'), px = (col, x, y, w = 1, h = 1) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
-    const W2 = c.width, H2 = c.height, O = '#1c1424';
+    const c = document.createElement('canvas'); c.width = b.w * T*2; c.height = b.h * T*2;
+    const g = c.getContext('2d');g.scale(2,2);
+    const px = (col, x, y, w = 1, h = 1) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+    const W2 = b.w*T, H2 = b.h*T, O = '#332a37';
+    g.fillStyle='rgba(38,52,42,.27)';g.beginPath();g.ellipse(W2/2,H2-3,W2/2,H2*.12,0,0,7);g.fill();
     if (b.kind === 'house') {
       const roofH = 26, wallTop = roofH - 2;
       // chimney
@@ -246,13 +334,18 @@
       g.fillStyle = O; g.beginPath(); g.moveTo(0, roofH + 1); g.lineTo(W2 / 2, 0); g.lineTo(W2, roofH + 1); g.fill();
       g.fillStyle = b.roof; g.beginPath(); g.moveTo(3, roofH - 1); g.lineTo(W2 / 2, 3); g.lineTo(W2 - 3, roofH - 1); g.fill();
       g.save(); g.beginPath(); g.moveTo(3, roofH - 1); g.lineTo(W2 / 2, 3); g.lineTo(W2 - 3, roofH - 1); g.clip();
-      g.fillStyle = 'rgba(0,0,0,.18)'; for (let y = 8; y < roofH; y += 5) g.fillRect(0, y, W2, 1);
-      g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(0, 0, W2 / 2, roofH); g.restore();
+      g.fillStyle = 'rgba(0,0,0,.24)'; for(let y=6;y<roofH;y+=4){g.fillRect(0,y,W2,.8);for(let x=(y%8===2?2:5);x<W2;x+=6)g.fillRect(x,y-3,.5,3);}
+      g.fillStyle='rgba(255,238,207,.28)';for(let y=5;y<roofH;y+=4)for(let x=(y%8===1?2:5);x<W2;x+=6)g.fillRect(x,y,3,.5);
+      g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(0, 0, W2 / 2, roofH); g.restore();
+      px('#6a4b43',4,roofH-1,W2-8,1.5);px('#d2b080',5,roofH+1,W2-10,.5);
       // door and windows
       const dx = Math.round(W2 / 2 - 5);
       px(O, dx - 1, H2 - 20, 12, 18); px('#8a5a32', dx, H2 - 19, 10, 17); px('#ffd34d', dx + 7, H2 - 11, 2, 2);
       for (const wx of [8, W2 - 20]) { px(O, wx - 1, wallTop + 7, 14, 12); px('#8cc8ff', wx, wallTop + 8, 12, 10); px('#d2f1ff', wx + 1, wallTop + 9, 4, 3); px(O, wx + 5, wallTop + 8, 1, 10); px(O, wx, wallTop + 12, 12, 1); px('#5fae4e', wx - 1, wallTop + 19, 14, 3); }
       px('#a08a6e', dx - 2, H2 - 3, 14, 3);
+      px('#624c41',5,H2-6,W2-10,1);for(let x=6;x<W2-6;x+=7){px('#b49b81',x,H2-5,4.5,.5);px('#91816e',x+4,H2-4,.5,2);}
+      for(const x of [5,W2-7]){px('#775842',x,wallTop+3,2,H2-wallTop-9);px('#b99063',x,wallTop+3,.5,H2-wallTop-9);}
+      for(const wx of [8,W2-20]){px('#efcf98',wx+1,wallTop+9,3,1);px('#e3c79d',wx-1,wallTop+21,14,.5);}
     } else {
       // shrine: stone steps, four columns, a purple roof with a gold rune
       px(O, 1, H2 - 10, W2 - 2, 10); px('#e8e0c8', 2, H2 - 9, W2 - 4, 3); px('#cfc6b0', 2, H2 - 6, W2 - 4, 3); px('#b8ae96', 2, H2 - 3, W2 - 4, 2);
@@ -526,7 +619,18 @@
     mg.fillStyle = '#1c1424'; mg.fillRect(0, 0, mapCanvas.width, mapCanvas.height);
     for (let y = Math.floor(cy); y < Math.min(H, cy + VH + 1); y++) for (let x = Math.floor(cx); x < Math.min(W, cx + VW + 1); x++) {
       const k = grid[y][x], frame = k === '~' || k === 'B' ? waterFrame : k === 'A' ? waterFrame : 0;
-      mg.drawImage(tile(k, frame), Math.round((x - cx) * P), Math.round((y - cy) * P), P, P);
+      const xx=Math.round((x-cx)*P), yy=Math.round((y-cy)*P);
+      mg.drawImage(tile(k,frame,(x*13+y*7)%4),xx,yy,P,P);
+      // Irregular road shoulders and pale water edges without changing collision geometry.
+      if(k==='='||k==='~'){
+        const dirt=k==='=', edge=dirt?'#a48e64':'#83c6c1', accent=dirt?'#9bb473':'#b0d6bc';
+        for(const [dx,dy] of [[0,-1],[0,1],[-1,0],[1,0]]){
+          const other=grid[y+dy]?.[x+dx]; if(!other||other===k||other==='B')continue;
+          mg.fillStyle=edge; const s=3;
+          if(dx){const ex=xx+(dx<0?0:P-s);mg.fillRect(ex,yy,s,P);mg.fillStyle=accent;for(let q=0;q<5;q++)mg.fillRect(ex+(dx<0?s:-s),yy+q*12+((x+y+q)%3)*2,s,5);}
+          else{const ey=yy+(dy<0?0:P-s);mg.fillRect(xx,ey,P,s);mg.fillStyle=accent;for(let q=0;q<5;q++)mg.fillRect(xx+q*12+((x+y+q)%3)*2,ey+(dy<0?s:-s),5,s);}
+        }
+      }
     }
     GATES.forEach((gq, i) => { if (i >= save.beaten) mg.drawImage(fence(), Math.round((gq.x - cx) * P), Math.round((gq.y - 1 - cy) * P), P, P); });
     for (const b of BUILDINGS) if (b.x < cx + VW + 1 && b.x + b.w > cx && b.y < cy + VH + 1 && b.y + b.h > cy)
@@ -640,6 +744,7 @@
     {sky: ['#a8d8ff', '#e8f6ff'], hill: '#3f8fd8', ground: '#8a5a32', pad: '#6b4426'},
     {sky: ['#c8c0e8', '#efeaff'], hill: '#8a7a6a', ground: '#b8a888', pad: '#a08a6e'},
     {sky: ['#3a2a5a', '#8a5a9a'], hill: '#5a4a7a', ground: '#cfc6b0', pad: '#a89e86'},
+    {sky: ['#132443','#395e8c'], hill:'#29465d', ground:'#477f82', pad:'#315f73'},
   ];
 
   let spectate = null;     // {ids: [a, b], agents: [a, b], back} when watching two agents
@@ -661,7 +766,7 @@
     const pool = A.randomTeam(4 * format);
     const back = 's-intro';
     spectate = {ids, agents, back: spectate ? spectate.back : back, format, token: Math.random()};
-    scene = Math.floor(Math.random() * 5); fought = [];
+    scene = Math.floor(Math.random() * SCENES.length); fought = [];
     battle = new A.Battle({format, teams: [pool.slice(0, 2 * format), pool.slice(2 * format)].map(t => t.map(id => ({id, level: 3})))});
     setupBattleView();
     resetAnalysis([`Left · ${agentName(ids[0])}`, `Right · ${agentName(ids[1])}`]);
@@ -681,6 +786,7 @@
     $('battle-actions').replaceChildren();
     show('s-battle'); $('result').hidden = true; $('plan').hidden = false;
   }
+  const battleSpriteSize = () => battle.format === 1 ? 168 : battle.format === 2 ? 140 : 120;
   function slotPositions(n, side) {
     const sets = {1: [[260, 320]], 2: [[230, 270], [340, 350]], 3: [[190, 235], [330, 300], [190, 368]]};
     return sets[n].map(([x, y]) => side === 0 ? [x, y] : [960 - x, y - 40]);
@@ -700,24 +806,32 @@
     g.imageSmoothingEnabled = false;
     const [sx, sy] = FX.offset();
     g.save(); g.translate(sx, sy);
-    const sky = g.createLinearGradient(0, 0, 0, 260); sky.addColorStop(0, sc.sky[0]); sky.addColorStop(1, sc.sky[1]);
-    g.fillStyle = sky; g.fillRect(0, 0, 960, 540);
-    g.fillStyle = sc.hill; g.beginPath(); g.moveTo(0, 230);
-    for (let x = 0; x <= 960; x += 60) g.lineTo(x, 200 + Math.sin(x / 110 + scene) * 26);
-    g.lineTo(960, 270); g.lineTo(0, 270); g.fill();
-    g.fillStyle = sc.ground; g.fillRect(0, 250, 960, 290);
-    for (const side of [0, 1]) for (const [x, y] of slotPositions(battle.format, side)) { g.fillStyle = sc.pad; g.beginPath(); g.ellipse(x, y + 4, 70, 18, 0, 0, 7); g.fill(); }
+    const bgArt=backdrop(scene);
+    if(bgArt)g.drawImage(bgArt,0,0,960,540);
+    else{
+      const sky = g.createLinearGradient(0, 0, 0, 260); sky.addColorStop(0, sc.sky[0]); sky.addColorStop(1, sc.sky[1]);
+      g.fillStyle=sky;g.fillRect(0,0,960,540);g.fillStyle=sc.hill;g.beginPath();g.moveTo(0,230);
+      for(let x=0;x<=960;x+=60)g.lineTo(x,200+Math.sin(x/110+scene)*26);g.lineTo(960,270);g.lineTo(0,270);g.fill();
+      g.fillStyle=sc.ground;g.fillRect(0,250,960,290);
+    }
+    // Subtle drifting fireflies/dust add motion without distracting from decisions.
+    for(let i=0;i<15;i++){const x=((i*173+now*.014)%960)|0,y=(40+(i*41)%175+Math.sin(now*.001+i)*11)|0;g.globalAlpha=.12+.13*(1+Math.sin(now*.003+i));g.fillStyle=scene===4?'#92e9ef':'#fff4c4';g.fillRect(x,y,2+(i%2)*2,2+(i%2)*2);}
+    g.globalAlpha=1;
+    for(const side of [0,1])for(const [x,y] of slotPositions(battle.format,side)){
+      g.fillStyle='rgba(16,18,29,.17)';g.beginPath();g.ellipse(x,y+4,65,15,0,0,7);g.fill();
+      g.fillStyle='rgba(16,18,29,.23)';g.beginPath();g.ellipse(x,y+3,48,9,0,0,7);g.fill();
+    }
     // fighters: on the field, and any that just left (fading)
     for (const side of [1, 0]) for (const f of battle.sides[side].fighters) {
       const v = view[f.key], pos = placeOf(f) || v.last;
       if (!pos || v.alpha <= 0.01) continue;
       if (placeOf(f)) v.last = pos;
-      const [x, y] = pos, img = fighterSprite(f.id, side === 1), size = 120;
+      const [x, y] = pos, img = fighterSprite(f.id, side === 1), size = battleSpriteSize();
       g.globalAlpha = v.alpha;
       g.drawImage(img, Math.round(x - size / 2 + v.dx), Math.round(y - size + 6 + (1 - v.alpha) * 20), size, size);
       if (v.flash > 0) { g.globalCompositeOperation = 'source-atop'; g.globalAlpha = v.flash * 0.7; g.globalCompositeOperation = 'source-over'; v.flash = Math.max(0, v.flash - 0.08); if (Math.floor(v.flash * 10) % 2) { g.globalAlpha = 0.5; g.fillStyle = '#ffffff'; g.fillRect(x - size / 2 + v.dx, y - size + 6, size, size); } }
       g.globalAlpha = 1;
-      if (v.guard) { g.strokeStyle = '#8cc8ff'; g.lineWidth = 5; g.beginPath(); g.ellipse(x, y - 55, 72, 70, 0, 0, 7); g.stroke(); }
+      if (v.guard) { g.strokeStyle = '#8cc8ff'; g.lineWidth = 5; g.beginPath(); g.ellipse(x, y - size/2 + 5, size*.6, size*.58, 0, 0, 7); g.stroke(); }
       // name plate
       if (placeOf(f)) {
         const pw = 150, px0 = x - pw / 2, py0 = y - size - 34;
@@ -844,7 +958,7 @@
     if (activeScreen !== 's-battle' || !battle || agentRun || spectate || playing || !cmd.interactive) return;
     const r = bc.getBoundingClientRect(), x = (e.clientX-r.left)*bc.width/r.width, y = (e.clientY-r.top)*bc.height/r.height;
     const targets = cmd.cells.map((c,i) => ({c,i})).filter(({c}) => c.target && !c.disabled);
-    const hit = (f) => { const pos = placeOf(f); if (!pos) return false; const [px,py] = pos; return Math.abs(x-px)<=75 && y>=py-154 && y<=py+6; };
+    const hit = (f) => { const pos = placeOf(f); if (!pos) return false; const [px,py] = pos; return Math.abs(x-px)<=Math.max(75,battleSpriteSize()/2) && y>=py-battleSpriteSize()-34 && y<=py+6; };
     // Prefer the lower (frontmost) fighter where two target rectangles overlap.
     const available = targets.map(t => ({...t,f:battle.find(t.c.target)})).filter(t => t.f && hit(t.f)).sort((a,b) => placeOf(b.f)[1]-placeOf(a.f)[1]);
     if (available.length) { setCursor(available[0].i); press(available[0].i); return; }
@@ -982,7 +1096,7 @@
     const after = {}, activeAfter = battle.sides.map(x => x.active.slice());
     for (const side of battle.sides) for (const f of side.fighters) { after[f.key] = f.hp; f.hp = before[f.key]; }
     battle.sides.forEach((x, k) => { x.active = activeBefore[k].slice(); });
-    const mid = f => { const p = placeOf(f) || view[f.key].last || [480, 300]; return [p[0], p[1] - 60]; };
+    const mid = f => { const p = placeOf(f) || view[f.key].last || [480, 300]; return [p[0], p[1] - battleSpriteSize()/2]; };
     for (const [idx, e] of events.entries()) {
       if (!battle) return;   // the battle was closed (mode switch) while replaying
       if (e.type === 'guard') { view[e.actor].guard = true; log(`${nameOf(e.actor)} guards.`); await sleep(350); continue; }
