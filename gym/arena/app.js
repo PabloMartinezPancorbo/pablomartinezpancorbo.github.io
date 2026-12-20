@@ -181,6 +181,25 @@
   mg.imageSmoothingEnabled = false;
   let walker = null;     // {pos, from, t, dir, trail, prevTrail, step}
   let busy = false;      // a dialogue or battle is open
+  // when an opponent is challenged, his fighters run in from all sides and line up beside him
+  let rally = null;      // {i, start, leaving, members: [{id, from, to, delay}]}
+  const RALLY_SPOTS = [[1, 0], [1, -1], [1, 1], [2, 0], [2, -1], [2, 1]];
+  const RALLY_FROM = [[0, -6], [0, 6], [8, 0], [7, -5], [7, 5], [3, -7]];
+  const RUN_MS = 650, GAP_MS = 140;
+  function callRally(i, then) {
+    const gq = GATES[i];
+    rally = {i, start: performance.now(), leaving: false, members: A.OPPONENTS[i].team.map((id, k) => ({
+      id, delay: k * GAP_MS,
+      to: {x: gq.x + RALLY_SPOTS[k][0], y: gq.y + RALLY_SPOTS[k][1]},
+      from: {x: gq.x + RALLY_FROM[k][0], y: gq.y + RALLY_FROM[k][1]},
+    }))};
+    setTimeout(then, RUN_MS + GAP_MS * (rally.members.length - 1) + 250);
+  }
+  function dismissRally() {
+    if (!rally) return;
+    rally.leaving = true; rally.start = performance.now();
+    const r = rally; setTimeout(() => { if (rally === r) rally = null; }, RUN_MS + GAP_MS * r.members.length);
+  }
 
   function trainerAt(x, y) {
     for (let i = 0; i < GATES.length; i++) {
@@ -190,7 +209,7 @@
     return null;
   }
   function openMap(fresh) {
-    show('s-map'); busy = false; $('talk').hidden = true;
+    show('s-map'); busy = false; rally = null; $('talk').hidden = true;
     const p = save.pos || START;
     walker = {pos: {...p}, from: {...p}, t: 1, dir: 'right', trail: Array(7).fill(0).map(() => ({...p})), step: 0};
     walker.prevTrail = walker.trail.map(q => ({...q}));
@@ -239,7 +258,10 @@
     const o = A.OPPONENTS[i];
     if (beaten) return say(o.name, i === 4 ? 'The shrine is yours. Go on.' : 'Good battle. The road is open.', [['Thanks', closeTalk]]);
     if (i > save.beaten) return say(o.name, 'Not yet. Beat the others first.', [['OK', closeTalk]]);
-    say(o.name, `${o.line} (${o.format} on ${o.format}, level ${o.level})`, [['Battle!', () => { closeTalk(); openLineup(i); }], ['Not now', closeTalk]]);
+    busy = true;
+    say(o.name, 'Hey! You there!', []);
+    callRally(i, () => say(o.name, `${o.line} (${o.format} on ${o.format}, level ${o.level})`,
+      [['Battle!', () => { closeTalk(); rally = null; openLineup(i); }], ['Not now', () => { closeTalk(); dismissRally(); }]]));
   }
   function reachAltar() {
     if (save.beaten < 5) return say('The shrine', 'The altar is sealed. Five opponents still guard the road.', [['OK', closeTalk]]);
@@ -288,6 +310,25 @@
         if (!beaten && i === save.beaten) { mg.fillStyle = '#ffd34d'; mg.font = `bold ${8 * S}px monospace`; mg.textAlign = 'center'; mg.fillText('!', (p.x - cx + 0.5) * P, (p.y - cy) * P + 2 * S); }
       }});
     });
+    if (rally) {
+      const now = performance.now(), n = rally.members.length;
+      rally.members.forEach((m, k) => {
+        // arriving: run from off to the side to the spot; leaving: the same path backwards, last in first out
+        const delay = rally.leaving ? (n - 1 - k) * GAP_MS : m.delay;
+        let u = Math.max(0, Math.min(1, (now - rally.start - delay) / RUN_MS));
+        if (rally.leaving) u = 1 - u;
+        if (!rally.leaving && u <= 0) return;
+        const e = 1 - (1 - u) * (1 - u), x = lerp(m.from.x, m.to.x, e), y = lerp(m.from.y, m.to.y, e);
+        const running = u > 0 && u < 1, faceLeft = running ? (rally.leaving ? m.from.x < m.to.x : m.to.x < m.from.x) || m.to.x === m.from.x : true;
+        things.push({y, draw: () => {
+          const hop = running ? -Math.abs(Math.sin(u * Math.PI * 4)) * 4 * S : 0;
+          mg.globalAlpha = rally.leaving ? Math.min(1, u * 3) : Math.min(1, u * 4);
+          mg.drawImage(fighterSprite(m.id, faceLeft), Math.round((x - cx) * P), Math.round((y - cy) * P + hop), P, P);
+          mg.globalAlpha = 1;
+          if (running) { mg.fillStyle = 'rgba(255,255,255,.55)'; mg.fillRect(Math.round((x - cx) * P + P * 0.3), Math.round((y - cy + 0.95) * P), 3 * S, 2 * S); }
+        }});
+      });
+    }
     things.push({y: hy + 0.01, draw: () => {
       const bob = walker.t < 1 && walker.step % 2 ? -S : 0;
       mg.drawImage(heroSprite(walker.dir), Math.round((hx - cx) * P + 2 * S), Math.round((hy - cy) * P + 3 * S) + bob, 16 * S, 16 * S);
