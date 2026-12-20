@@ -1,0 +1,144 @@
+// Ember Vale hero agent: reads the game state and presses buttons like a player would, choosing its weapon
+// for each threat. Explicit behaviour states, so you can watch what it decides and why.
+//   const a = ValeAgent.create();  g.input = a.act(g);  a.thought → {state, weapon, target, why}
+// States: block (shield toward an incoming shot) · helicopter (charge and release a spin) · shoot (bow)
+//         flank (get behind a shielded knight) · bomb (place and back off) · strike (sword) · collect · wait
+(function (root) {
+  const isNode = typeof module === 'object' && module.exports;
+  const FACE = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]};
+  const cx = e => e.x + e.w / 2, cy = e => e.y + e.h / 2;
+  const faceOf = (dx, dy) => (Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+
+  function create() {
+    const a = {thought: {state: 'wait', weapon: 'sword', target: null, why: ''}, held: {}, bombT: 0, stuck: 0, last: null};
+    // a button press is a change from released to pressed, so presses alternate
+    function press(k, inp) { if (!a.held[k]) { inp[k] = true; } a.held[k] = !!inp[k]; }
+    function release(k) { a.held[k] = false; }
+    // turn to face a direction: one small step that way (facing follows movement unless locked)
+    const turn = (inp, face) => { const [fx, fy] = FACE[face]; inp.dx = fx * 0.3; inp.dy = fy * 0.3; };
+
+    // wrap the decision with a detour: if I push but don't move, sidestep round whatever is in the way
+    a.act = function (g) {
+      const P = g.state.player, inp = decide(g);
+      const moved = a.lastPos ? Math.hypot(P.x - a.lastPos.x, P.y - a.lastPos.y) : 1;
+      a.lastPos = {x: P.x, y: P.y};
+      if (a.detour && a.detour.t > 0) { a.detour.t--; inp.dx = a.detour.dx; inp.dy = a.detour.dy; inp.shield = false; a.thought.why += ' (going round an obstacle)'; return inp; }
+      const wants = Math.hypot(inp.dx, inp.dy) > 0.5 && P.sword.st === 'idle' && !inp.shield;
+      a.stuck = wants && moved < 0.1 ? a.stuck + 1 : 0;
+      if (a.stuck > 6) { a.side = -(a.side || 1); a.detour = {dx: -Math.sign(inp.dy) * a.side || a.side, dy: Math.sign(inp.dx) * a.side || 0, t: 22}; a.stuck = 0; }
+      return inp;
+    };
+    function decide(g) {
+      const st = g.state, P = st.player, s = P.sword, inp = {dx: 0, dy: 0, attack: false, shield: false, use: false, next: false};
+      const think = (state, weapon, target, why) => { a.thought = {state, weapon, target: target ? target.k : null, why}; };
+      if (st.msg) { press('attack', inp); return inp; }
+      const px = cx(P), py = cy(P);
+      const foes = st.ents.filter(e => e.enemy && !e.dead), dist = e => Math.hypot(cx(e) - px, cy(e) - py);
+      foes.sort((x, y) => dist(x) - dist(y));
+      // incoming shots: close, heading my way, and on course to hit
+      const shots = st.ents.filter(e => (e.k === 'arrow' && !e.mine) || e.k === 'rock').map(e => {
+        const rx = px - cx(e), ry = py - cy(e), sp = Math.hypot(e.vx, e.vy) || 1, along = (rx * e.vx + ry * e.vy) / sp, side = Math.abs(rx * e.vy - ry * e.vx) / sp;
+        return {e, along, side};
+      }).filter(o => o.along > -4 && o.along < 70 && o.side < 11).sort((x, y) => x.along - y.along);
+
+      // keep a spin going once started; release a full charge when foes or shots are close
+      if (s.st === 'spin' || s.st === 'windup' || s.st === 'swing' || s.st === 'recover') {
+        if (s.st === 'swing' && a.charging) inp.attack = true, a.held.attack = true;
+        const t = foes[0]; if (t && s.st === 'spin') { inp.dx = Math.sign(cx(t) - px) * 0.6; inp.dy = Math.sign(cy(t) - py) * 0.6; }
+        return inp;
+      }
+      if (s.st === 'charge') {
+        const near = foes.filter(e => dist(e) < 30).length, shotNear = shots.length && shots[0].along < 30;
+        if (s.charge >= 36 && (near || shotNear)) { release('attack'); a.charging = false; think('helicopter', 'spin', foes[0], shotNear ? 'release the spin: it breaks the incoming shot' : `release the spin on ${near} foe${near > 1 ? 's' : ''}`); return inp; }
+        if (s.charge > 160) { release('attack'); a.charging = false; return inp; }
+        inp.attack = true; a.held.attack = true;
+        const t = foes[0]; if (t) { inp.dx = Math.sign(cx(t) - px); inp.dy = Math.sign(cy(t) - py); }
+        think('helicopter', 'spin', t, s.charge >= 36 ? 'charged: closing in to spin' : 'charging the spin');
+        return inp;
+      }
+      // 1. a shot is coming: if a spin would be quicker than turning the shield, still block (spin needs a charge)
+      if (shots.length && shots[0].along < 46) {
+        const o = shots[0], want = faceOf(cx(o.e) - px, cy(o.e) - py);
+        if (P.face !== want) { turn(inp, want); think('block', 'shield', o.e, 'turning the shield toward the shot'); return inp; }
+        inp.shield = true; think('block', 'shield', o.e, 'shield up: the shot is coming at my face'); return inp;
+      }
+      // 2. low health and a heart nearby
+      const heart = st.ents.find(e => e.k === 'pickup' && e.item === 'heart');
+      if (heart && P.hp <= P.maxHp / 2 && Math.hypot(cx(heart) - px, cy(heart) - py) < 90 && !foes.some(e => dist(e) < 24)) {
+        inp.dx = Math.sign(cx(heart) - px); inp.dy = Math.sign(cy(heart) - py); think('collect', 'none', heart, 'low health: grabbing a heart'); return inp;
+      }
+      const t = foes[0];
+      if (!t) { think('wait', 'none', null, 'no foes: waiting for the next wave'); a.charging = false; return inp; }
+      const d = dist(t), dx = cx(t) - px, dy = cy(t) - py, aligned = Math.min(Math.abs(dx), Math.abs(dy)) < 7, toward = faceOf(dx, dy);
+      // 3. surrounded: start a spin (press, then keep holding)
+      if (foes.filter(e => dist(e) < 44).length >= 2 && !foes.some(e => (e.k === 'knight' && !e.stun || e.k === 'warden') && dist(e) < 44)) {
+        if (a.held.attack) { release('attack'); return inp; }
+        a.charging = true; inp.attack = true; a.held.attack = true; think('helicopter', 'spin', t, 'two or more foes close: charging a spin'); return inp;
+      }
+      // choose the weapon for this foe
+      let weapon = 'sword', why = '';
+      if ((t.k === 'bat' || t.k === 'archer') && P.items.bow && P.arrows > 0 && d > 34 && g.lineClear(P, t)) { weapon = 'bow'; why = t.k === 'bat' ? 'bats are hard to reach: arrows' : 'archer at range: shoot back'; }
+      else if (t.k === 'knight' && !t.stun && P.items.boomerang && !st.ents.some(e => e.k === 'boomerang')) { weapon = 'boomerang'; why = 'stun the knight: its guard drops'; }
+      else if (t.k === 'warden') { weapon = t.st === 'stunned' ? 'sword' : (P.bombs > 0 ? 'bombs' : 'sword'); why = t.st === 'stunned' ? 'its core is open: sword!' : 'stone hide: only bombs hurt it'; }
+      else if (t.k === 'slime' && foes.filter(e => e.k === 'slime').length >= 3 && P.items.boomerang && d > 30 && aligned) { weapon = 'boomerang'; why = 'a crowd of slimes: stun them'; }
+      if (a.bombT > 0) a.bombT--;
+      // switch items with the item-select button when needed
+      if (weapon !== 'sword' && P.sel !== weapon) { press('next', inp); think('switch', weapon, t, `switching to the ${weapon}`); return inp; }
+      release('next');
+
+      if (weapon === 'boomerang' && t.k === 'knight' && d < 30) { inp.dx = -Math.sign(dx); inp.dy = -Math.sign(dy); think('shoot', weapon, t, 'too close to its shield: backing off to throw'); return inp; }
+      if (weapon === 'boomerang') {
+        // it flies the way I steer: aim straight at the foe, no lining up needed
+        const n = Math.hypot(dx, dy) || 1; inp.dx = dx / n; inp.dy = dy / n;
+        press('use', inp); think('shoot', weapon, t, why); return inp;
+      }
+      if (weapon === 'bow') {
+        if (!aligned) { if (Math.abs(dx) < Math.abs(dy)) inp.dx = Math.sign(dx); else inp.dy = Math.sign(dy); think('shoot', weapon, t, `${why}; lining up`); return inp; }
+        if (P.face !== toward) { turn(inp, toward); think('shoot', weapon, t, `${why}; turning`); return inp; }
+        press('use', inp); think('shoot', weapon, t, why); return inp;
+      }
+      if (weapon === 'bombs') {
+        if (t.k === 'warden' && d > 34) { if (t.st === 'walk' && d < 60) { press('use', inp); a.bombT = 60; } inp.dx = -Math.sign(dx) * 0.5; think('bomb', 'bombs', t, `${why}; bombs in its path`); return inp; }
+        if (P.face !== toward) { turn(inp, toward); return inp; }
+        press('use', inp); a.bombT = 90; think('bomb', 'bombs', t, why); a.retreat = 50; return inp;
+      }
+      if (a.retreat > 0) { a.retreat--; inp.dx = -Math.sign(dx); inp.dy = -Math.sign(dy); think('bomb', 'bombs', t, 'backing away from the fuse'); return inp; }
+      // the Warden while armoured: keep distance until it charges into a wall
+      if (t.k === 'warden' && t.st !== 'stunned') { inp.dx = -Math.sign(dx); inp.dy = -Math.sign(dy) * 0.5; if (t.st === 'windup') inp.dy = Math.abs(dx) > Math.abs(dy) ? 1 : 0, inp.dx = Math.abs(dx) > Math.abs(dy) ? 0 : 1; think('dodge', 'none', t, t.st === 'windup' ? 'it is about to charge: sidestep' : 'armoured: keep away'); return inp; }
+      // knights: orbit at a safe distance round to their back, then step in and strike
+      if (t.k === 'knight' && !t.stun && st.ents.some(e => e.k === 'boomerang')) { inp.dx = -Math.sign(dx) * (d < 40 ? 1 : 0); inp.dy = -Math.sign(dy) * (d < 40 ? 1 : 0); think('wait', 'boomerang', t, 'boomerang in flight: keeping clear'); return inp; }
+      if (t.k === 'knight' && !t.stun) {
+        const [fx, fy] = FACE[t.face], ang = Math.atan2(py - cy(t), px - cx(t)), behind = Math.atan2(-fy, -fx);
+        let diff = behind - ang; while (diff > Math.PI) diff -= 2 * Math.PI; while (diff < -Math.PI) diff += 2 * Math.PI;
+        if (Math.abs(diff) > 0.6) {
+          const R = 34, na = ang + Math.sign(diff) * 0.7, tx = cx(t) + Math.cos(na) * R, ty = cy(t) + Math.sin(na) * R;
+          inp.dx = (tx - px) / 4; inp.dy = (ty - py) / 4;
+          if (d < 24) { inp.dx -= Math.cos(ang - Math.PI) * 1.2; inp.dy -= Math.sin(ang - Math.PI) * 1.2; }
+          think('flank', 'sword', t, 'shield faces me: circling round to its back'); return inp;
+        }
+        if (d > 19) { inp.dx = Math.sign(dx); inp.dy = Math.sign(dy); think('flank', 'sword', t, 'behind it: stepping in'); return inp; }
+      }
+      // strike: get in reach, face the foe, swing
+      if (d > 19) { inp.dx = Math.sign(dx) * (Math.abs(dx) > 3 ? 1 : 0); inp.dy = Math.sign(dy) * (Math.abs(dy) > 3 ? 1 : 0); if (t.k === 'archer') inp.shield = d < 70; think('strike', 'sword', t, t.k === 'archer' ? 'rushing the archer behind my shield' : `closing on the ${t.k}`); return inp; }
+      if (P.face !== toward) { turn(inp, toward); think('strike', 'sword', t, 'facing it'); return inp; }
+      press('attack', inp); think('strike', 'sword', t, `slash the ${t.k}`);
+      return inp;
+    }
+    return a;
+  }
+
+  // a compact observation and a discrete action set, for training learning agents on the same game later
+  const ACTIONS = [];
+  for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) ACTIONS.push({dx, dy});
+  ACTIONS.push({attack: true}, {shield: true}, {use: true}, {next: true});
+  function observe(g) {
+    const st = g.state, P = st.player, px = cx(P), py = cy(P), out = [P.hp / P.maxHp, P.sword.st === 'charge' ? Math.min(1, P.sword.charge / 36) : 0, P.shieldUp ? 1 : 0];
+    const near = st.ents.filter(e => e.enemy).sort((a, b) => Math.hypot(cx(a) - px, cy(a) - py) - Math.hypot(cx(b) - px, cy(b) - py)).slice(0, 4);
+    for (let i = 0; i < 4; i++) { const e = near[i]; out.push(e ? 1 : 0, e ? (cx(e) - px) / 240 : 0, e ? (cy(e) - py) / 160 : 0, e ? e.hp / e.maxHp : 0); }
+    const shot = st.ents.find(e => (e.k === 'arrow' && !e.mine) || e.k === 'rock');
+    out.push(shot ? 1 : 0, shot ? (cx(shot) - px) / 240 : 0, shot ? (cy(shot) - py) / 160 : 0);
+    return out;
+  }
+  const api = {create, ACTIONS, observe};
+  if (isNode) module.exports = api; else root.ValeAgent = api;
+})(typeof self !== 'undefined' ? self : this);

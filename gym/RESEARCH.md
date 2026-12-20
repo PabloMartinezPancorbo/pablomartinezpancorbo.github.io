@@ -312,6 +312,20 @@ Every agent now reports its reasoning after each decision (`agent.last`: an eval
 
 First full agent journey: behaviour cloning vs Tactics enemies cleared all five opponents in 9 battles (4 lost) at 4× speed. Next: run each agent through the journey many times headless and report battles-to-clear as a second benchmark beside Elo, since it rewards levelling and lineup choice as well as battle play.
 
+### Ember Vale: a real-time action-adventure environment (20 December 2026)
+
+New game in `gym/vale/`: `world.js` (12 rooms of 15 × 10 tiles, 240 × 160 like a handheld screen), `engine.js` (headless, fixed 60 Hz step), `art.js` (original pixel art), `agent.js`, `app.js`. Real-time combat in the world: sword with wind-up, active and recovery phases; hold to charge a spin (double damage, destroys projectiles it touches); directional shield (blocks only what comes at your face); bow, bombs (cracked walls, the boss), boomerang (eight directions, stuns, trips switches). Knockback and invulnerability frames. Enemies with explicit states: slime (idle/hop), bat (flutter/swoop), archer (keep distance, align, aim tell, shoot, recover), knight (patrol/pursue with a frontal shield that turns only every 22 frames), Warden boss (walk, wind-up, charge, stunned with core exposed, slam). Tool-gated quest: bow → eye opens the shrine; key → locked door; bombs → hollow wall and a cave seen earlier on the cliffs; boomerang → crystal across a pit → boss door; checkpoints keep items.
+
+Checks: 19 headless mechanic tests pass (sword, spin deflection, frontal shield, each gate, knight guard, Warden armour, checkpoint respawn), 20,000 random steps in quest and arena without errors, every chest, sign, person and doorway reachable once its gate is open.
+
+Rule-based hero agent (states: block, helicopter, shoot, flank, bomb, strike, collect, wait; chooses its weapon per threat): clears all four arena waves in 29 of 30 seeds (about 42 s, 8.9 of 12 health left). What it took: frontal flanking of knights failed (it walked into them); stunning them with the boomerang first, then striking, worked; making the boomerang fly the way you steer removed risky lining-up; a stuck-detector with sidesteps fixed every stall (a torch between it and a slime). The same agent, untuned for the boss, beats the Warden in 5 of 10 tries, mostly hurt by its own bombs.
+
+Next: learning agents on the same buttons (`ValeAgent.observe` gives a 22-number view, `ACTIONS` 13 discrete actions): PPO on the arena against the rule-based agent's score, then imitation of the rule-based agent as a warm start; a boss-specific state for the hero (bombs only while it walks, never at its own feet).
+
+### Shared pieces for the gym's games (20 December 2026)
+
+`gym/ui/gbbox.js` + `gbbox.css`: the Game Boy command box (text panel, 2 × 2 menu, ▶ cursor, keys/tap, and `choose()` so an agent's pick is shown as the cursor walking and pressing). Rune Arena and Ember Vale both use it. `gym/ui/pix.js`: a pixel-art renderer — draw with canvas shapes and gradients at 4×, reduce to crisp pixels with colour bands, ordered dithering and selective outlines. Ember Vale's art now uses it at double density (32 px tiles), with the world baked per room (value-noise grass, organic path edges, Worley flagstones with moss, brick walls with ambient occlusion) and a display layer at 960 × 640 for lighting (darkness cut by torches, crystals and the hero indoors; sun shafts and vignette outdoors), ambient particles, the smooth sword trail, and Rune Arena's `fx.js` effects.
+
 ## References
 
 - Mnih et al. (2015). Human-level control through deep reinforcement learning. *Nature* 518.

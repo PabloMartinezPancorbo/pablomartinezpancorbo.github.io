@@ -1,0 +1,19 @@
+/* Game Boy style command box, shared by the gym's games (Rune Arena, Ember Vale): a text panel and a
+   2 × 2 menu with a ▶ cursor. Sits over the bottom of a game screen; the parent needs position:relative. */
+.cbox { position:absolute; left:1%; right:1%; bottom:1.5%; height:29%; display:grid; grid-template-columns:1.15fr 1fr; gap:1%; font:600 clamp(9px,1.55vw,15px)/1.35 var(--mono, monospace); color:#1c1424; z-index:2 }
+.cbox[hidden] { display:none }
+.cbox.text-only { grid-template-columns:1fr }
+.cb-left, .cb-menu { background:#f8f8e8; border:4px solid #1c1424; border-radius:8px; box-shadow:inset 0 0 0 3px #d8d0b0, 0 3px 0 rgba(28,20,36,.35); padding:.55em .8em; overflow:hidden }
+.cb-left { display:flex; flex-direction:column; justify-content:space-between }
+.cb-info { font-weight:500; font-size:.82em; color:#5a4a3a; letter-spacing:.02em }
+.cb-menu { display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:1fr; gap:.1em .4em; align-content:center }
+.cb-menu[hidden] { display:none }
+.cb-cell { background:none; border:0; text-align:left; font:inherit; color:inherit; text-transform:uppercase; padding:.1em .2em; cursor:pointer; display:grid; grid-template-columns:1em 1fr; align-items:center; border-radius:4px; line-height:1.15 }
+.cb-cell small { grid-column:2; font-weight:500; font-size:.74em; text-transform:none; color:#5a4a3a }
+.cb-cell .cur { visibility:hidden; grid-row:1 / span 2 }
+.cb-cell.on .cur { visibility:visible }
+.cb-cell.off { color:#a8a090 }
+.cb-cell.press { background:#1c1424; color:#f8f8e8 }
+.cb-cell.press small { color:#d8d0b0 }
+.cb-more { align-self:flex-end; animation:cb-blink 1s steps(2) infinite }
+@keyframes cb-blink { 50% { opacity:0 } }
