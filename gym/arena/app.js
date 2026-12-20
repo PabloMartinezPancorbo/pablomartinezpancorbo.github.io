@@ -889,7 +889,8 @@
   function setupBattleView() {
     view = {};
     for (const side of battle.sides) for (const f of side.fighters) view[f.key] = {hp: f.hp, alpha: 1, dx: 0, flash: 0, guard: false};
-    floats = []; bursts = []; playing = false; FX.clear();
+    floats = []; bursts = []; playing = false; helperPending = null; openKey = null; orders = []; FX.clear();
+    cbox.show(true); boxText('Preparing battle…'); boxMenu([]);
     $('battle-actions').replaceChildren();
     show('s-battle'); $('result').hidden = true; $('plan').hidden = false;
   }
@@ -1028,8 +1029,30 @@
   const boxMenu = (cells, opts) => cbox.menu(cells, opts);
   const setCursor = i => cbox.setCursor(i);
   const press = i => cbox.press(i);
+  let helperPending = null;
+  function manualBattleWaiting() {
+    return activeScreen === 's-battle' && battle && !spectate && !agentRun && !playing && !helperPending && battle.winner == null && $('result').hidden;
+  }
+  function hasCommandMenu() {
+    const menu = $('cb-menu');
+    return cmd.interactive && cmd.cells.length > 0 && !$('cbox').hidden && menu && !menu.hidden && menu.children.length === cmd.cells.length;
+  }
+  // Restore the current player's orders if a stale menu or interrupted UI update
+  // left the screen without commands. Never interrupt a resolving round or AI.
+  function restoreManualMenu() {
+    if (!manualBattleWaiting()) return false;
+    cbox.show(true);
+    const active = battle.activeFighters(0);
+    if (!active.length) return false;
+    const keys = new Set(active.map(f => f.key)), previous = new Set(orders.map(o => o.key));
+    orders = orders.filter(o => keys.has(o.key)).concat(active.filter(f => !previous.has(f.key)).map(f => ({key:f.key,action:null})));
+    const next = orders.find(o => o.key === openKey && !o.action) || orders.find(o => !o.action);
+    if (next) chooseFor(next); else ready();
+    return hasCommandMenu();
+  }
   function battleControl(key) {
-    if (!battle || spectate || agentRun || !cmd.interactive || playing || !cmd.cells.length) return false;
+    if (!manualBattleWaiting()) return false;
+    if (!hasCommandMenu()) return restoreManualMenu();
     const n = cmd.cells.length; let c = cmd.cursor;
     if (key === 'left' && c % 2) c--; else if (key === 'right' && c % 2 === 0 && c + 1 < n) c++;
     else if (key === 'up' && c >= 2) c -= 2; else if (key === 'down' && c + 2 < n) c += 2;
@@ -1044,7 +1067,8 @@
 
   // Tap a highlighted fighter or its HP plate directly to choose the target.
   bc.addEventListener('click', e => {
-    if (activeScreen !== 's-battle' || !battle || agentRun || spectate || playing || !cmd.interactive) return;
+    if (!manualBattleWaiting()) return;
+    if (!hasCommandMenu()) { restoreManualMenu(); return; }
     const r = bc.getBoundingClientRect(), x = (e.clientX-r.left)*bc.width/r.width, y = (e.clientY-r.top)*bc.height/r.height;
     const targets = cmd.cells.map((c,i) => ({c,i})).filter(({c}) => c.target && !c.disabled);
     const hit = (f) => { const pos = placeOf(f); if (!pos) return false; const [px,py] = pos; return Math.abs(x-px)<=Math.max(75,battleSpriteSize()/2) && y>=py-battleSpriteSize()-34 && y<=py+6; };
@@ -1076,8 +1100,9 @@
 
   // you choose with the box
   function chooseFor(o) {
-    if (playing || spectate) return;
+    if (playing || spectate || agentRun || helperPending || !battle || !o) return;
     const f = battle.find(o.key);
+    cbox.show(true);
     openKey = o.key; renderOrders();
     boxText(`What will <b>${f.name}</b> do?`);
     const taken = () => orders.filter(q => q !== o && q.action && q.action.type === 'swap').map(q => q.action.with);
@@ -1095,6 +1120,7 @@
     main();
   }
   function ready() {
+    cbox.show(true);
     openKey = null; renderOrders();
     boxText('Everyone is ready.');
     boxMenu([{label: 'GO', go: 'go', info: 'Play the round.'}, {label: 'REDO', go: 'redo', info: 'Choose again from the first fighter.'}],
@@ -1102,11 +1128,20 @@
   }
 
   // an agent chooses: the cursor walks to each option and presses it, so you see what it picked
-  const walkCursor = to => cbox.walk(to, SPEED, sleep);
+  async function walkCursor(to, valid) {
+    let c=cmd.cursor;
+    while(c!==to && valid()){
+      if(c%2!==to%2)c+=to%2>c%2?1:-1;else c+=to>c?2:-2;
+      setCursor(c);await sleep(SPEED);
+    }
+  }
   async function showChoices(side, list, who) {
+    const current=battle, run=agentRun, watching=spectate, helper=helperPending;
+    const valid=()=>battle===current&&activeScreen==='s-battle'&&agentRun===run&&spectate===watching&&helperPending===helper;
     const taken = [];
     for (const o of list) {
-      const f = battle.find(o.key), a = o.action;
+      if(!valid())return;
+      const f = current.find(o.key), a = o.action;
       if (!f || !a) continue;
       boxText(`${who}<br>What will <b>${f.name}</b> do?`);
       const steps = [], main = mainCells(f, false);
@@ -1118,7 +1153,11 @@
         const m = A.MOVES[a.move];
         if (a.target && m.kind !== 'sweep' && m.kind !== 'focus') { const tc = targetCells(f, a.move); steps.push([tc, Math.max(0, tc.findIndex(c => c.target === a.target))]); }
       }
-      for (const [cells, idx] of steps) { boxMenu(cells); await sleep(SPEED * 1.5); await walkCursor(idx); await sleep(SPEED); press(idx); await sleep(SPEED * 2); }
+      for (const [cells, idx] of steps) {
+        if(!valid())return;boxMenu(cells);await sleep(SPEED*1.5);
+        if(!valid())return;await walkCursor(idx,valid);await sleep(SPEED);
+        if(!valid())return;press(idx);await sleep(SPEED*2);
+      }
     }
   }
   async function agentChooses() {
@@ -1134,16 +1173,22 @@
     playRound();
   }
   async function autoChoose() {
-    const id = $('helper').value;
+    if (!manualBattleWaiting()) return;
+    const id = $('helper').value, current = battle, ticket = {};
+    helperPending = ticket;
+    const valid = () => battle === current && helperPending === ticket && activeScreen === 's-battle';
     cmd.interactive = false; boxText(`${agentName(id)} is thinking…`); boxMenu([]);
     try {
-      const helper = await getAgent(id), mine = await helper.plan(battle, 0);
+      const helper = await getAgent(id); if (!valid()) return;
+      const mine = await helper.plan(current, 0); if (!valid()) return;
       showAnalysis(0, helper, mine, `You · helper ${agentName(id)}`);
-      await showChoices(0, mine, agentName(id));
+      await showChoices(0, mine, agentName(id)); if (!valid()) return;
       const byKey = Object.fromEntries(mine.map(q => [q.key, q.action]));
       orders = mine.map(q => ({key: q.key, action: q.action})).concat(orders.filter(o => !byKey[o.key]).map(o => ({key: o.key, action: {type: 'guard'}})));
-      ready();
-    } catch (e) { log('The helper failed: ' + e.message); chooseFor(orders[0]); }
+      helperPending = null; ready();
+    } catch (e) {
+      if (valid()) { helperPending = null; log('The helper failed: ' + e.message); restoreManualMenu(); }
+    } finally { if (helperPending === ticket) helperPending = null; }
   }
   $('auto').addEventListener('click', () => { if (!playing && !spectate) autoChoose(); });
   $('fight').addEventListener('click', playRound);
