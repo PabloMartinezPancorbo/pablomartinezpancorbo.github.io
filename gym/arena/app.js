@@ -97,7 +97,14 @@
   function load() { try { save = JSON.parse(localStorage.getItem(SAVE)); } catch { save = null; } if (save && (!save.party || save.party.length !== 6)) save = null; }
   function store() { if (agentRun) return; try { localStorage.setItem(SAVE, JSON.stringify(save)); } catch {} }
 
-  function show(id) { for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id; }
+  let activeScreen = null;
+  function show(id) {
+    for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id;
+    activeScreen = id; held.clear(); clearControlChoice();
+    const mount = $('controls-' + id.slice(2)), pad = $('controller');
+    pad.hidden = !mount;
+    if (mount) mount.appendChild(pad);
+  }
 
   // ---- 1. choose the team ---------------------------------------------------------------------------------
   let chosen = [];
@@ -353,28 +360,124 @@
     busy = true; $('talk').hidden = false; $('talk-name').textContent = name; $('talk-text').textContent = text;
     const row = $('talk-row'); row.innerHTML = '';
     buttons.forEach(([label, fn], k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'rbtn' + (k ? ' alt' : ''); b.textContent = label; b.addEventListener('click', fn); row.appendChild(b); });
+    clearControlChoice();
+    if (row.firstElementChild) markControlChoice(row.firstElementChild);
     row.querySelector('button')?.focus({preventScroll: true});
     if (agentRun && buttons.length) { const first = row.querySelector('button'); setTimeout(() => { if (first.isConnected && agentRun) first.click(); }, 900 / speedF()); }
   }
-  function closeTalk() { $('talk').hidden = true; busy = false; }
+  function closeTalk() { $('talk').hidden = true; busy = false; held.clear(); clearControlChoice(); }
 
   const held = new Set();
   const KEYS = {ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right', W: 'up', S: 'down', A: 'left', D: 'right'};
-  addEventListener('keydown', e => { if ($('s-map').hidden || !KEYS[e.key]) return; held.add(KEYS[e.key]); e.preventDefault(); });
-  addEventListener('keyup', e => { if (KEYS[e.key]) held.delete(KEYS[e.key]); });
-  for (const b of document.querySelectorAll('.dpad button')) {
-    const d = b.dataset.dir;
-    b.addEventListener('pointerdown', e => { e.preventDefault(); held.clear(); held.add(d); });
-    for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => held.delete(d));
-  }
   const DIRS = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]};
+  let controlChoice = null;
+  function clearControlChoice() {
+    controlChoice?.classList.remove('controller-choice'); controlChoice = null;
+  }
+  function markControlChoice(el) {
+    clearControlChoice(); controlChoice = el; el?.classList.add('controller-choice');
+  }
+  function menuControls(buttons, key, cancel) {
+    const list = [...buttons].filter(b => !b.disabled && !b.hidden && b.getClientRects().length);
+    if (!list.length) return false;
+    const cur = list.includes(controlChoice) ? controlChoice : null;
+    if (key === 'b') { if (cancel) cancel(); return true; }
+    if (key === 'a') { (cur || list[0]).click(); return true; }
+    if (!DIRS[key]) return false;
+    if (!cur) { markControlChoice(list[0]); return true; }
+    const [dx,dy] = DIRS[key], r = cur.getBoundingClientRect(), x = r.x+r.width/2, y = r.y+r.height/2;
+    const candidates = list.filter(b => b !== cur).map(b => {
+      const p = b.getBoundingClientRect(), vx = p.x+p.width/2-x, vy = p.y+p.height/2-y;
+      return {b, along: vx*dx+vy*dy, across: Math.abs(vx*dy-vy*dx)};
+    }).filter(p => p.along > 2).sort((a,b) => (a.along+2*a.across)-(b.along+2*b.across));
+    if (candidates.length) markControlChoice(candidates[0].b);
+    return true;
+  }
+  function interactAhead() {
+    if (!walker || walker.t < 1 || busy) return;
+    const [dx,dy] = DIRS[walker.dir], x = walker.pos.x+dx, y = walker.pos.y+dy;
+    const tr = trainerAt(x,y);
+    if (tr) { held.clear(); talkTo(tr); }
+    else if (grid[y]?.[x] === 'A') { held.clear(); reachAltar(); }
+  }
+  function controlInput(key, hold = false) {
+    if (activeScreen === 's-map') {
+      if (agentRun) return false;
+      if (busy) {
+        const buttons = [...$('talk-row').querySelectorAll('button')];
+        return menuControls(buttons,key,() => buttons.at(-1)?.click());
+      }
+      if (key === 'a') { interactAhead(); return true; }
+      if (DIRS[key]) {
+        if (hold) { held.clear(); held.add(key); }
+        if (walker && walker.t >= 1) tryStep(key);
+        return true;
+      }
+      return false;
+    }
+    if (activeScreen === 's-battle') {
+      if (!$('result').hidden) {
+        const buttons = $('battle-actions').querySelectorAll('button');
+        return menuControls(buttons,key,() => buttons[buttons.length-1]?.click());
+      }
+      return battleControl(key);
+    }
+    if (activeScreen === 's-pick' || activeScreen === 's-lineup') {
+      if (agentRun) return false;
+      const picker = activeScreen === 's-pick' ? $('picker') : $('lu-pick');
+      const section = $(activeScreen);
+      return menuControls(section.querySelectorAll('.picker button,.bactions button'),key,() => {
+        if (activeScreen === 's-lineup') $('lu-back').click();
+        else [...picker.children].filter(b => b.classList.contains('on')).at(-1)?.click();
+      });
+    }
+    return false;
+  }
+  const gameKey = e => KEYS[e.key] || (['z','Z','Enter',' '].includes(e.key) ? 'a' : ['x','X','Escape','Backspace'].includes(e.key) ? 'b' : null);
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,select,textarea,[contenteditable]')) return;
+    if (['Enter',' '].includes(e.key) && e.target.closest?.('button') &&
+      (e.target.closest('#controller') || !e.target.closest('#'+activeScreen))) return;
+    const key = gameKey(e); if (!key) return;
+    if (e.repeat && (!DIRS[key] || activeScreen === 's-map' && busy)) { if (activeScreen !== 's-intro') e.preventDefault(); return; }
+    if (controlInput(key,!!DIRS[key])) e.preventDefault();
+  });
+  addEventListener('keyup', e => { const key = KEYS[e.key]; if (key) held.delete(key); });
+  addEventListener('blur', () => held.clear());
+  document.addEventListener('click', e => {
+    const b = e.target.closest?.('.picker button,.dialog .row button,#battle-actions button,#s-pick .bactions button,#s-lineup .bactions button');
+    if (b && !b.disabled) markControlChoice(b);
+  }, true);
+  for (const b of $('controller').querySelectorAll('button')) {
+    const key = b.dataset.control;
+    if (DIRS[key]) {
+      b.addEventListener('pointerdown', e => {
+        if (e.button !== 0) return;
+        e.preventDefault(); b.setPointerCapture(e.pointerId); b.classList.add('pressed');
+        controlInput(key,true);
+      });
+      const release = () => { held.delete(key); b.classList.remove('pressed'); };
+      for (const ev of ['pointerup','pointercancel','lostpointercapture']) b.addEventListener(ev,release);
+      b.addEventListener('click', e => { if (e.detail === 0) controlInput(key); });
+    } else b.addEventListener('click', () => controlInput(key));
+  }
+  // Touch the adjacent tile (including a person) as an alternative to the D-pad.
+  mapCanvas.addEventListener('click', e => {
+    if (activeScreen !== 's-map' || agentRun || busy || !walker || walker.t < 1) return;
+    const r = mapCanvas.getBoundingClientRect(), p = T*S;
+    const cx = Math.max(0,Math.min(W-VW,walker.pos.x-(VW-1)/2)), cy = Math.max(0,Math.min(H-VH,walker.pos.y-(VH-1)/2));
+    const x = Math.floor(cx+(e.clientX-r.left)*mapCanvas.width/r.width/p);
+    const y = Math.floor(cy+(e.clientY-r.top)*mapCanvas.height/r.height/p);
+    const dir = Object.keys(DIRS).find(k => walker.pos.x+DIRS[k][0] === x && walker.pos.y+DIRS[k][1] === y);
+    if (dir) tryStep(dir);
+  });
 
   function tryStep(dir) {
     const [dx, dy] = DIRS[dir], nx = walker.pos.x + dx, ny = walker.pos.y + dy;
     walker.dir = dir;
     const tr = trainerAt(nx, ny);
     if (tr) { held.clear(); return talkTo(tr); }
-    if (grid[ny][nx] === 'A') { held.clear(); return reachAltar(); }
+    if (grid[ny]?.[nx] === 'A') { held.clear(); return reachAltar(); }
     if (blocked(nx, ny)) return;
     walker.prevTrail = walker.trail.map(q => ({...q}));
     walker.trail.unshift({...walker.pos}); walker.trail.length = 7; walker.formation = null;
@@ -644,11 +747,10 @@
   requestAnimationFrame(battleLoop);
 
   // ---- planning a round ----
-  let targetFor = null;   // {key, move} waiting for a target click
-  const pendingTarget = f => targetFor && f.side === 1 && battle.isActive(f) && f.hp > 0;
+  const pendingTarget = f => cmd.interactive && !playing && cmd.cells.some(c => c.target === f.key && !c.disabled);
   function newRound() {
     orders = battle.activeFighters(0).map(f => ({key: f.key, action: null}));
-    openKey = orders[0]?.key || null; targetFor = null;
+    openKey = orders[0]?.key || null;
     renderOrders();
     if (agentRun) agentChooses(); else if (orders[0]) chooseFor(orders[0]);
   }
@@ -698,10 +800,10 @@
 
   // ---- the command box, Game Boy style: a text panel and a 2 × 2 menu with a ▶ cursor ----
   const SPEED = 130;
-  const cmd = {cells: [], cursor: 0, onPick: null, interactive: false};
+  const cmd = {cells: [], cursor: 0, onPick: null, onBack: null, interactive: false};
   function boxText(html) { $('cb-text').innerHTML = html; }
-  function boxMenu(cells, {cursor = 0, onPick = null, interactive = false} = {}) {
-    Object.assign(cmd, {cells, cursor, onPick, interactive});
+  function boxMenu(cells, {cursor = 0, onPick = null, onBack = null, interactive = false} = {}) {
+    Object.assign(cmd, {cells, cursor, onPick, onBack, interactive});
     const m = $('cb-menu'); m.innerHTML = ''; m.hidden = !cells.length;
     cells.forEach((c, i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'cb-cell' + (c.disabled ? ' off' : '');
@@ -723,15 +825,32 @@
     b.classList.add('press'); setTimeout(() => b.classList.remove('press'), 170);
     if (cmd.onPick) { const fn = cmd.onPick; fn(cmd.cells[i], i); }
   }
-  addEventListener('keydown', e => {
-    if ($('s-battle').hidden || !cmd.interactive || playing) return;
+  function battleControl(key) {
+    if (!battle || spectate || agentRun || !cmd.interactive || playing || !cmd.cells.length) return false;
     const n = cmd.cells.length; let c = cmd.cursor;
-    if (e.key === 'ArrowLeft' && c % 2) c--; else if (e.key === 'ArrowRight' && c % 2 === 0 && c + 1 < n) c++;
-    else if (e.key === 'ArrowUp' && c >= 2) c -= 2; else if (e.key === 'ArrowDown' && c + 2 < n) c += 2;
-    else if (e.key === 'Enter' || e.key === ' ') { if (!cmd.cells[c].disabled) press(c); e.preventDefault(); return; }
-    else if (e.key === 'Escape' || e.key === 'Backspace') { const k = cmd.cells.findIndex(x => x.back); if (k >= 0) press(k); return; }
-    else return;
-    e.preventDefault(); setCursor(c);
+    if (key === 'left' && c % 2) c--; else if (key === 'right' && c % 2 === 0 && c + 1 < n) c++;
+    else if (key === 'up' && c >= 2) c -= 2; else if (key === 'down' && c + 2 < n) c += 2;
+    else if (key === 'a') { if (!cmd.cells[c].disabled) press(c); return true; }
+    else if (key === 'b') {
+      const k = cmd.cells.findIndex(x => x.back);
+      if (k >= 0) press(k); else cmd.onBack?.();
+      return true;
+    } else if (!DIRS[key]) return false;
+    setCursor(c); return true;
+  }
+
+  // Tap a highlighted fighter or its HP plate directly to choose the target.
+  bc.addEventListener('click', e => {
+    if (activeScreen !== 's-battle' || !battle || agentRun || spectate || playing || !cmd.interactive) return;
+    const r = bc.getBoundingClientRect(), x = (e.clientX-r.left)*bc.width/r.width, y = (e.clientY-r.top)*bc.height/r.height;
+    const targets = cmd.cells.map((c,i) => ({c,i})).filter(({c}) => c.target && !c.disabled);
+    const hit = (f) => { const pos = placeOf(f); if (!pos) return false; const [px,py] = pos; return Math.abs(x-px)<=75 && y>=py-154 && y<=py+6; };
+    // Prefer the lower (frontmost) fighter where two target rectangles overlap.
+    const available = targets.map(t => ({...t,f:battle.find(t.c.target)})).filter(t => t.f && hit(t.f)).sort((a,b) => placeOf(b.f)[1]-placeOf(a.f)[1]);
+    if (available.length) { setCursor(available[0].i); press(available[0].i); return; }
+    if (targets.length || !cmd.cells.some(c => c.go === 'fight')) return;
+    const own = orders.map(o => ({o,f:battle.find(o.key)})).filter(t => t.f && hit(t.f)).sort((a,b) => placeOf(b.f)[1]-placeOf(a.f)[1]);
+    if (own.length) chooseFor(own[0].o);
   });
 
   // what each menu holds for fighter f
@@ -760,7 +879,7 @@
     boxText(`What will <b>${f.name}</b> do?`);
     const taken = () => orders.filter(q => q !== o && q.action && q.action.type === 'swap').map(q => q.action.with);
     const done = action => { o.action = action; const next = orders.find(q => !q.action); if (next) chooseFor(next); else ready(); };
-    const main = () => boxMenu(mainCells(f, true), {interactive: true, onPick: c => {
+    const main = () => boxMenu(mainCells(f, true), {interactive: true, onBack: () => { const i = orders.indexOf(o); if (i > 0) chooseFor(orders[i-1]); }, onPick: c => {
       if (c.go === 'fight') fight(); else if (c.go === 'swap') swap(); else if (c.go === 'guard') done({type: 'guard'}); else autoChoose();
     }});
     const fight = () => boxMenu(moveCells(f), {interactive: true, onPick: c => {
@@ -776,7 +895,7 @@
     openKey = null; renderOrders();
     boxText('Everyone is ready.');
     boxMenu([{label: 'GO', go: 'go', info: 'Play the round.'}, {label: 'REDO', go: 'redo', info: 'Choose again from the first fighter.'}],
-      {interactive: true, onPick: c => { if (c.go === 'go') playRound(); else { orders.forEach(q => { q.action = null; }); chooseFor(orders[0]); } }});
+      {interactive: true, onBack: () => chooseFor(orders[orders.length-1]), onPick: c => { if (c.go === 'go') playRound(); else { orders.forEach(q => { q.action = null; }); chooseFor(orders[0]); } }});
   }
 
   // an agent chooses: the cursor walks to each option and presses it, so you see what it picked
@@ -956,7 +1075,7 @@
       r.appendChild(d);
     }
     const b = document.createElement('button'); b.type = 'button'; b.className = 'rbtn'; b.textContent = 'Back to the road';
-    b.addEventListener('click', () => { battle = null; openMap(false); });
+    b.addEventListener('click', () => { row.remove(); battle = null; openMap(false); });
     const row = document.createElement('div'); row.className = 'bactions'; row.appendChild(b); $('battle-actions').appendChild(row);
     log(won ? `You beat ${o.name}!` : `${o.name} wins this time.`);
     if (agentRun) {
