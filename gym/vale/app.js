@@ -69,7 +69,7 @@ const tapped = new Set();
   }
 
   // ---- effects from game events (the shared Rune Arena effects, plus small sparks) ----
-  let sparks = [], trans = null, banner = null, motes = [], hitStop = 0;
+  let sparks = [], trans = null, banner = null, motes = [], hitStop = 0, goal = {text: '', t: 0};
   const D = 4, AR = 2;                       // display and art pixels per world pixel
   const W2D = (x, y) => [x * D, y * D];
   function spark(x, y, cols, n = 8, spd = 3, life = 18, size = 4) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, s = spd * (0.5 + Math.random()); sparks.push({x: x * D, y: y * D, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life, max: life, col: cols[i % cols.length], size}); } }
@@ -107,7 +107,7 @@ const tapped = new Set();
         if (e.from) {
           const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; c.getContext('2d').drawImage(cv, 0, 0);
           trans = {img: c, dir: e.how, t: 0}; FX.clear(); sparks = [];
-          banner = {text: g.def().name, t: 130};
+          banner = {text: g.def().name, t: 130}; goal.t = Math.max(goal.t, 420);
           if (mode === 'quest') { try { localStorage.setItem(SAVE, JSON.stringify(g.save())); } catch {} }
         }
         break;
@@ -276,6 +276,24 @@ const tapped = new Set();
     ctx.font = '700 18px ui-monospace, monospace'; ctx.fillStyle = '#2a8a44'; ctx.fillText('◆' + P.rupees, 896, 76);
     if (P.keys) { ctx.fillStyle = '#a07a10'; ctx.fillText('⚷' + P.keys, 14, 72); }
     if (mode !== 'quest') { gbPanel(330, 8, 300, 56); ctx.fillStyle = '#1c1424'; ctx.font = '700 22px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.fillText(g.state.won ? 'ALL WAVES CLEARED' : `WAVE ${g.state.wave} / 4`, 480, 44); }
+    // the current objective: shown when it changes and on entering a room
+    if (mode === 'quest' && g.objective) {
+      const o = g.objective();
+      if (o !== goal.text) { goal.fresh = goal.text !== ''; goal.text = o; goal.t = 600; }
+      if (goal.t > 0 && !g.state.msg) {
+        goal.t--;
+        ctx.globalAlpha = Math.min(1, goal.t / 30);
+        ctx.font = '700 15px ui-monospace, monospace';
+        const words = ('NEXT: ' + o).split(' '), lines = [''];
+        for (const w of words) { const tryL = (lines[lines.length - 1] + ' ' + w).trim(); if (ctx.measureText(tryL).width > 560 && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = tryL; }
+        const h = 16 + lines.length * 20, y = 640 - h - 12;
+        gbPanel(180, y, 600, h);
+        if (goal.fresh && goal.t > 540 && Math.floor(t / 8) % 2) { ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 3; ctx.strokeRect(178, y - 2, 604, h + 4); }
+        ctx.textAlign = 'left';
+        lines.forEach((l, i) => { if (i === 0) { ctx.fillStyle = '#b8402a'; ctx.fillText('NEXT:', 196, y + 24); ctx.fillStyle = '#1c1424'; ctx.fillText(l.slice(5), 196 + ctx.measureText('NEXT:').width, y + 24); } else { ctx.fillStyle = '#1c1424'; ctx.fillText(l, 196, y + 24 + i * 20); } });
+        ctx.globalAlpha = 1;
+      }
+    }
     if (banner && banner.t > 0) { banner.t--; ctx.globalAlpha = Math.min(1, banner.t / 25); gbPanel(270, 70, 420, 60); ctx.fillStyle = '#1c1424'; ctx.font = '700 22px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.fillText(banner.text, 480, 108); ctx.globalAlpha = 1; }
     if (g.state.over) { gbPanel(220, 250, 520, 120); ctx.fillStyle = '#1c1424'; ctx.font = '700 24px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.fillText(`Defeated on wave ${g.state.wave}`, 480, 300); ctx.font = '500 18px ui-monospace, monospace'; ctx.fillText(mode === 'agent' ? 'Press Restart to run it again' : 'Choose a mode above to try again', 480, 334); }
   }

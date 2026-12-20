@@ -51,7 +51,7 @@
       spawns: [{k: 'chest', x: 8, y: 5, item: 'bow', id: 'bow'}, {k: 'bat', x: 4, y: 2}, {k: 'bat', x: 11, y: 7}, {k: 'bat', x: 9, y: 2}, {k: 'slime', x: 3, y: 6}]},
     'over:2,0': {name: 'Redstone cliffs', theme: 'over', rows: R([
       'TTTTTT...TTTTTT',
-      'T.....TTT...CTT',
+      'T..T.......TCTT',
       'T..........,.TT',
       'T^^^^^...^^^^^T',
       '..............T',
