@@ -62,6 +62,7 @@
     <div class="game">
       <nav class="modes" id="modes" aria-label="Mode">
         <button type="button" data-mode="quest" class="on">Play the quest</button>
+        <button type="button" data-mode="journey">Agent plays the quest</button>
         <button type="button" data-mode="agent">Agent in the arena</button>
         <button type="button" data-mode="arena">You in the arena</button>
       </nav>
@@ -88,24 +89,26 @@
 
     <section class="note">
       <p class="eyebrow">The story</p>
-      <p>Princess Lyra has been carried off by the Warden of the old shrine. Cross the meadow, the forest and the cliffs, find the bow, open the shrine with an arrow, then find the key, the bombs and the boomerang inside, and break the Warden's curse. Move in eight directions; slash, or hold the sword to charge a spin that breaks arrows in mid-air; raise your shield toward what's coming.</p>
+      <p>Princess Lyra has been carried off by the Warden of the old shrine. Cross the meadow, the forest and the cliffs, find the bow, open the shrine with an arrow, then find the key, the bombs and the boomerang inside, and defeat the Warden. Then take the stairs it was guarding down to the Ember Trial, the arena, and survive its four waves to break the curse. Move in eight directions; slash, or hold the sword to charge a spin that breaks arrows in mid-air; raise your shield toward what's coming.</p>
       <p class="eyebrow">How it plays</p>
       <ul>
         <li><b>Combat in the world.</b> Every swing has a wind-up, an active sweep and a recovery. Hold the sword after a swing to charge; release for a spin that hits all round you for double damage and breaks arrows and rocks that touch it. The shield blocks only what comes at your face, so turn it toward the shot. Getting hit knocks you back and makes you briefly invulnerable.</li>
         <li><b>Tools that open the world.</b> The bow opens the shrine (an arrow in the eye above its door) and handles bats and archers. Bombs break cracked walls, including a cave on the cliffs you will pass before you can open it. The boomerang flies in any of eight directions, stuns foes and strikes switches out of reach. A key opens the locked door.</li>
         <li><b>Enemies with behaviour states.</b> Slimes idle and hop. Bats flutter, then swoop. Archers keep their distance, line up, show a tell, then fire. Knights patrol, then pursue with a shield that blocks frontal blows: flank them, stun them or bomb them. The Warden walks, winds up, charges, is stunned when it hits a wall (its core shows), then slams the ground.</li>
+        <li><b>The journey agent</b> plays the whole quest: a planner reads the current goal, a route search crosses rooms, doors and stairs to reach it, and fights are handed to the arena agent below. It cuts bushes, shoots the eye, bombs walls, throws the boomerang at the crystal, picks up the optional heart, beats the Warden and clears the Ember Trial. On 30 random runs it finished the quest 30 times, in about 4 minutes of game time with about 4 deaths.</li>
         <li><b>The agent</b> plays the arena with the same buttons you have and picks its weapon for each threat: shield toward incoming shots, a spin when surrounded, arrows for bats and archers, the boomerang to stun knights before striking. On 30 random runs it cleared all four waves 29 times.</li>
       </ul>
     </section>
   </div>
-  <script src="world.js?v=2"></script>
-  <script src="engine.js?v=3"></script>
+  <script src="world.js?v=3"></script>
+  <script src="engine.js?v=4"></script>
   <script src="../ui/pix.js?v=1"></script>
   <script src="../ui/gbbox.js?v=2"></script>
   <script src="../arena/fx.js?v=1"></script>
   <script src="art.js?v=4"></script>
   <script src="chars.js?v=1"></script>
-  <script src="agent.js?v=2"></script>
-  <script src="app.js?v=5"></script>
+  <script src="agent.js?v=3"></script>
+  <script src="questagent.js?v=3"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

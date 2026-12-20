@@ -1,0 +1,255 @@
+// Ember Vale journey agent: plays the whole adventure, from the village to the Ember Trial.
+// Two layers, so each can be reused or replaced on its own:
+//   - a planner: reads the quest stage (g.stage()) and picks the next goal (open the bow chest, shoot the eye, bomb the wall...)
+//   - a navigator: breadth-first search over every room's tiles, through doors, stairs and screen edges
+// Fights are handed to the arena agent (ValeAgent), which chooses weapons. a.thought says what it is doing and why.
+//   const a = ValeQuestAgent.create();  g.input = a.act(g);
+(function (root) {
+  const isNode = typeof module === 'object' && module.exports;
+  const Fight = isNode ? require('./agent.js') : root.ValeAgent;
+  const World = isNode ? require('./world.js') : root.ValeWorld;
+  const T = 16, COLS = 15, ROWS = 10;
+  const cx = e => e.x + e.w / 2, cy = e => e.y + e.h / 2;
+  const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  const FACE_OF = {'1,0': 'right', '-1,0': 'left', '0,1': 'down', '0,-1': 'up'};
+  const BLOCKERS = ['chest', 'npc', 'sign', 'heir', 'eye', 'crystal'];
+  const MUST_CLEAR = (g, r) => r === 'arena:0,0' || r === 'dun:0,-2' || (!!World.ROOMS[r].onClear && !g.state.flags['clear:' + r]);
+
+  function create() {
+    const fight = Fight.create();
+    const a = {thought: {state: 'plan', weapon: 'none', target: null, why: ''}, goal: null, held: {}, stuck: 0, last: null, bombWait: 0, cut: 0};
+    const press = (k, inp) => { if (!a.held[k]) inp[k] = true; a.held[k] = !!inp[k]; };
+    const think = (state, why, weapon = 'none', target = null) => { a.thought = {state, weapon, target, why, goal: a.goal && a.goal.label}; };
+
+    // ---- the map, as the agent knows it: room layouts plus doors opened so far ----
+    function blocked(g, room, x, y) {
+      const st = g.state;
+      if (room === st.room) return st.ents.some(e => BLOCKERS.includes(e.k) && Math.floor((e.x + 1) / T) === x && Math.floor((e.y + 1) / T) === y);
+      return (World.ROOMS[room].spawns || []).some(s => BLOCKERS.includes(s.k) && s.x === x && s.y === y);
+    }
+    function walkable(g, room, x, y) {
+      const ch = g.tileIn(room, x, y);
+      if (ch === 'b') return true;                    // bushes: cut through them
+      if (g.WALK_SOLID.includes(ch) || ch === 'p') return false;
+      return !blocked(g, room, x, y);
+    }
+    // neighbours of a tile: walk, cross a screen edge, or get carried by stairs and doorways
+    function* next(g, room, x, y) {
+      for (const [dx, dy] of DIRS) {
+        let nx = x + dx, ny = y + dy, nr = room;
+        if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS) {
+          const [ar, xy] = room.split(':'), [rx, ry] = xy.split(',').map(Number);
+          const k = `${ar}:${rx + (nx < 0 ? -1 : nx >= COLS ? 1 : 0)},${ry + (ny < 0 ? -1 : ny >= ROWS ? 1 : 0)}`;
+          if (!World.ROOMS[k]) continue;
+          nr = k; nx = (nx + COLS) % COLS; ny = (ny + ROWS) % ROWS;
+        }
+        if (!walkable(g, nr, nx, ny)) continue;
+        const ch = g.tileIn(nr, nx, ny), w = World.ROOMS[nr].warps && World.ROOMS[nr].warps[nx + ',' + ny];
+        if (w && 'uKg'.includes(ch)) yield {room: nr, x: nx, y: ny, to: [w.room, w.x, w.y]};
+        else yield {room: nr, x: nx, y: ny};
+      }
+    }
+    // shortest route from where I stand to any goal tile; returns the first step
+    function route(g, goals) {
+      const st = g.state, P = st.player, sx = Math.floor(cx(P) / T), sy = Math.floor(cy(P) / T);
+      const want = new Set(goals.map(([r, x, y]) => `${r}|${x}|${y}`)), start = `${st.room}|${sx}|${sy}`;
+      if (want.has(start)) return {here: true};
+      const prev = new Map([[start, null]]), q = [[st.room, sx, sy]];
+      while (q.length) {
+        const [r, x, y] = q.shift();
+        for (const n of next(g, r, x, y)) {
+          const land = n.to ? n.to : [n.room, n.x, n.y], k = `${land[0]}|${land[1]}|${land[2]}`;
+          if (prev.has(k)) continue;
+          prev.set(k, {from: `${r}|${x}|${y}`, step: n});
+          if (want.has(k) || (n.to && want.has(`${n.room}|${n.x}|${n.y}`))) {
+            let cur = k; while (prev.get(cur).from !== start) cur = prev.get(cur).from;
+            return {step: prev.get(cur).step, length: [...prev.keys()].length};
+          }
+          q.push(land);
+        }
+      }
+      return null;
+    }
+
+    // can I walk up to this foe within the room?
+    function reachable(g, e) {
+      const st = g.state, P = st.player, room = st.room, sx = Math.floor(cx(P) / T), sy = Math.floor(cy(P) / T);
+      const ex = Math.floor(cx(e) / T), ey = Math.floor(cy(e) / T), seen = new Set([sx + ',' + sy]), q = [[sx, sy]];
+      while (q.length) {
+        const [x, y] = q.shift();
+        if (Math.abs(x - ex) + Math.abs(y - ey) <= 1) return true;
+        for (const [dx, dy] of DIRS) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS || seen.has(k) || !walkable(g, room, nx, ny)) continue; seen.add(k); q.push([nx, ny]); }
+      }
+      return false;
+    }
+    // first step of the shortest path inside this room to a tile next to (ex, ey)
+    function localStep(g, ex, ey) {
+      const st = g.state, P = st.player, room = st.room, sx = Math.floor(cx(P) / T), sy = Math.floor(cy(P) / T);
+      const prev = new Map([[sx + ',' + sy, null]]), q = [[sx, sy]];
+      while (q.length) {
+        const [x, y] = q.shift();
+        if (Math.abs(x - ex) + Math.abs(y - ey) <= 1 && (x !== sx || y !== sy)) {
+          let k = x + ',' + y; while (prev.get(k) !== sx + ',' + sy && prev.get(k) !== null) k = prev.get(k);
+          return k.split(',').map(Number);
+        }
+        for (const [dx, dy] of DIRS) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS || prev.has(k) || !walkable(g, room, nx, ny)) continue; prev.set(k, x + ',' + y); q.push([nx, ny]); }
+      }
+      return null;
+    }
+    // ---- the planner: the next goal for each quest stage ----
+    const ent = (g, k, f = () => true) => g.state.ents.find(e => e.k === k && f(e));
+    const tilesOf = (room, ch) => { const out = []; World.ROOMS[room].rows.forEach((row, y) => [...row].forEach((c, x) => { if (c === ch) out.push([x, y]); })); return out; };
+    // stand next to (x, y) and face it
+    const beside = (room, x, y, act, label) => ({label, act, target: [x, y], room, stand: DIRS.map(([dx, dy]) => [room, x - dx, y - dy, FACE_OF[`${dx},${dy}`]])});
+    function plan(g) {
+      const st = g.state, P = st.player, stage = g.stage(), here = st.room;
+      const openChest = (room, id, x, y, label) => beside(room, x, y, 'talk', label);
+      switch (stage) {
+        case 'bow': return openChest('over:1,-1', 'bow', 8, 5, 'open the chest in Whisperwood: the bow');
+        case 'eye': {
+          const stand = [3, 4, 5, 6].map(y => ['over:2,-1', 8, y, 'up']);
+          return {label: 'shoot an arrow into the eye above the shrine door', act: 'shoot', item: 'bow', room: 'over:2,-1', stand};
+        }
+        case 'hall': {
+          const chest = here === 'dun:0,-1' && ent(g, 'chest', e => e.item === 'key' && !e.open);
+          if (chest) return openChest('dun:0,-1', 'hall-key', 7, 4, 'open the chest that appeared: a small key');
+          return {label: 'clear the Hall of doors to win the key', act: 'arrive', room: 'dun:0,-1', stand: [['dun:0,-1', 7, 6]]};
+        }
+        case 'lock': {
+          const locks = tilesOf('dun:0,-1', 'L').filter(([x, y]) => g.tileIn('dun:0,-1', x, y) === 'L');
+          if (locks.length && P.keys) { const [x, y] = locks[Math.floor(locks.length / 2)]; return beside('dun:0,-1', x, y, 'talk', 'unlock the east door with the key'); }
+          return openChest('dun:1,-1', 'bombs', 12, 4, 'open the chest in the powder store: bombs');
+        }
+        case 'wall': {
+          const cracks = tilesOf('dun:0,-1', 'C').filter(([x, y]) => g.tileIn('dun:0,-1', x, y) === 'C');
+          if (cracks.length) { const [x, y] = cracks[Math.floor(cracks.length / 2)]; return {...beside('dun:0,-1', x, y, 'bomb', 'bomb the hollow west wall'), item: 'bombs'}; }
+          return openChest('dun:-1,-1', 'boomerang', 7, 2, 'open the chest in the crystal gallery: the boomerang');
+        }
+        case 'crystal': {
+          // any floor tile in a straight or diagonal line with the crystal, with nothing solid but pits between
+          const room = 'dun:-1,-1', [kx, ky] = [3, 7], stand = [];
+          for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+            const dx = kx - x, dy = ky - y, n = Math.max(Math.abs(dx), Math.abs(dy));
+            if (!n || n > 7 || !(dx === 0 || dy === 0 || Math.abs(dx) === Math.abs(dy))) continue;
+            if (!walkable(g, room, x, y)) continue;
+            let clear = true; for (let i = 1; i < n; i++) { const c = g.tileIn(room, x + Math.sign(dx) * i, y + Math.sign(dy) * i); if ('TXhCLBDG'.includes(c)) clear = false; }
+            if (clear) stand.push([room, x, y, [Math.sign(dx), Math.sign(dy)]]);
+          }
+          return {label: 'throw the boomerang across the pit at the crystal', act: 'throw', item: 'boomerang', room, stand};
+        }
+        case 'warden': {
+          // first, the optional heart in the cliffs' cave: one more heart makes the Warden much safer
+          if (!st.chests['grotto-heart'] && P.bombs > 2) {
+            if (g.tileIn('over:2,0', 12, 1) === 'C') return {...beside('over:2,0', 12, 1, 'bomb', 'bomb the cracked rock on the cliffs: a hidden cave'), item: 'bombs'};
+            return beside('cave:0,0', 7, 3, 'talk', 'open the chest in the grotto: a heart container');
+          }
+          return {label: 'face the Warden', act: 'arrive', room: 'dun:0,-2', stand: [['dun:0,-2', 7, 6]]};
+        }
+        case 'trial': return {label: 'take the stairs down to the Ember Trial', act: 'arrive', room: 'arena:0,0', stand: [['arena:0,0', 7, 6], ['arena:0,0', 7, 5]]};
+        case 'lyra': {
+          const ly = ent(g, 'heir');
+          if (ly) return beside(here, Math.floor(ly.x / T), Math.floor(ly.y / T), 'talk', 'talk to Princess Lyra');
+          return {label: 'find Princess Lyra', act: 'arrive', room: 'arena:0,0', stand: [['arena:0,0', 7, 5]]};
+        }
+      }
+      return null;
+    }
+
+    // ---- acting ----
+    function steer(g, inp, tx, ty) {
+      const P = g.state.player, ddx = tx - cx(P), ddy = ty - cy(P);
+      inp.dx = Math.abs(ddx) > 1.2 ? Math.sign(ddx) : 0; inp.dy = Math.abs(ddy) > 1.2 ? Math.sign(ddy) : 0;
+    }
+    function face(g, inp, dir) {
+      const P = g.state.player; if (P.face === dir) return true;
+      const v = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]}[dir]; inp.dx = v[0] * 0.3; inp.dy = v[1] * 0.3; return false;
+    }
+    function select(g, inp, item) {
+      const P = g.state.player; if (P.sel === item) { a.held.next = false; return true; }
+      press('next', inp); return false;
+    }
+
+    a.act = function (g) {
+      const st = g.state, P = st.player, inp = {dx: 0, dy: 0, attack: false, shield: false, use: false, next: false};
+      if (st.msg) { press('attack', inp); think('read', 'reading what they say'); return inp; }
+      if (st.won) { think('done', 'quest complete'); return inp; }
+      // fights first: foes close by, shots in the air, or a room that only opens when cleared
+      const foes = st.ents.filter(e => e.enemy && !e.dead), px = cx(P), py = cy(P);
+      // only fight what I can reach on foot (or what flies to me): archers on a ledge are passed by behind the shield
+      // out on the road, don't get bogged down: shielded knights and far archers are walked past, not fought
+      const must = MUST_CLEAR(g, st.room);
+      const worth = e => must || !((e.k === 'knight' && !e.stun && !P.items.boomerang) || (e.k === 'archer' && Math.hypot(cx(e) - px, cy(e) - py) > 34));
+      const near = foes.filter(e => Math.hypot(cx(e) - px, cy(e) - py) < 62 && (e.fly || reachable(g, e)) && worth(e));
+      const shot = st.ents.find(e => ((e.k === 'arrow' && !e.mine) || e.k === 'rock') && Math.hypot(cx(e) - px, cy(e) - py) < 50);
+      if (shot && !near.length && !MUST_CLEAR(g, st.room) && P.sword.st === 'idle') {
+        const ddx = cx(shot) - px, ddy = cy(shot) - py, dir = Math.abs(ddx) > Math.abs(ddy) ? (ddx > 0 ? 'right' : 'left') : (ddy > 0 ? 'down' : 'up');
+        if (face(g, inp, dir)) inp.shield = true;
+        think('block', 'an arrow from out of reach: shield up and keep going', 'shield'); return inp;
+      }
+      const shots = !!shot;
+      const sword = P.sword.st;
+      if (a.bombWait > 0) {   // a bomb is lit: back away from it
+        a.bombWait--; const b = ent(g, 'bomb');
+        if (b) { inp.dx = -Math.sign(cx(b) - px) || 1; inp.dy = 0; }
+        think('bomb', 'backing off from the fuse', 'bombs'); return inp;
+      }
+      // in the boss's doorway: step all the way in first (the door shuts behind you)
+      if (st.room === 'dun:0,-2' && foes.length && py > (ROWS - 2) * T - 4) { inp.dy = -1; inp.dx = Math.sign(7 * T + 8 - px) * 0.5; think('travel', 'into the Warden\'s chamber'); return inp; }
+      if (near.length || (shots && must) || (foes.length && must) || sword === 'charge' || sword === 'spin') {
+        const out = fight.act(g); a.thought = {...fight.thought, goal: 'fight', why: fight.thought.why}; a.held = {};
+        // the fighter steers in straight lines; when walls stand between us, follow the room's paths instead
+        const tgt = (near.length ? near : foes).slice().sort((x, y) => Math.hypot(cx(x) - px, cy(x) - py) - Math.hypot(cx(y) - px, cy(y) - py))[0];
+        // stuck in a fight: wanting to move for a second but staying within a few pixels
+        a.trail = (a.trail || []).concat([[P.x, P.y, !!(out.dx || out.dy)]]).slice(-60);
+        const [ox, oy] = a.trail[0], wanting = a.trail.filter(p => p[2]).length > 40;
+        if (a.trail.length === 60 && wanting && Math.hypot(P.x - ox, P.y - oy) < 6) a.unstick = 90;
+        if (a.unstick > 0) a.unstick--;
+        const moving = (out.dx || out.dy) && !out.attack && !out.use && (['strike', 'flank', 'collect'].includes(fight.thought.state) || a.unstick > 0);
+        if (tgt && moving && !tgt.fly && tgt.k !== 'warden' && fight.thought.state !== 'flank' && Math.hypot(cx(tgt) - px, cy(tgt) - py) > 22) {
+          // keep one waypoint until I reach it, so the route can't flicker between two equal paths
+          const w = a.wp;
+          if (!w || w.room !== st.room || w.age++ > 50 || (Math.abs(w.x * T + 8 - px) < 2.5 && Math.abs(w.y * T + 8 - py) < 2.5)) {
+            const stp = localStep(g, Math.floor(cx(tgt) / T), Math.floor(cy(tgt) / T));
+            a.wp = stp ? {room: st.room, x: stp[0], y: stp[1], age: 0} : null;
+          }
+          if (a.wp) { steer(g, out, a.wp.x * T + 8, a.wp.y * T + 8); a.thought.why += ' (taking the path round)'; }
+        }
+        return out;
+      }
+      a.goal = plan(g);
+      if (!a.goal) { think('plan', 'nothing left to do'); return inp; }
+      const G = a.goal, goals = G.stand.map(s => [s[0], s[1], s[2]]), r = route(g, goals);
+      if (!r) { think('stuck', `no path to: ${G.label}`); return inp; }
+      if (!r.here) {
+        const s = r.step, landNow = s.room === st.room;
+        // aim at the next tile's centre (or straight off the screen edge into the next room)
+        let tx = s.x * T + 8, ty = s.y * T + 8;
+        if (!landNow) { const [, xy] = st.room.split(':'), [, nxy] = s.room.split(':'); const [ax, ay] = xy.split(',').map(Number), [bx, by] = nxy.split(',').map(Number); tx = px + (bx - ax) * 40; ty = py + (by - ay) * 40; }
+        steer(g, inp, tx, ty);
+        // a bush in the way: cut it
+        if (landNow && g.tileIn(st.room, s.x, s.y) === 'b') {
+          const dir = FACE_OF[`${Math.sign(s.x * T + 8 - px)},${0}`] && Math.abs(s.x * T + 8 - px) > Math.abs(s.y * T + 8 - py) ? FACE_OF[`${Math.sign(s.x * T + 8 - px)},0`] : FACE_OF[`0,${Math.sign(s.y * T + 8 - py)}`];
+          if (Math.hypot(s.x * T + 8 - px, s.y * T + 8 - py) < 17) { if (face(g, inp, dir)) press('attack', inp); think('cut', 'a bush is in the way: cutting it', 'sword'); return inp; }
+        }
+        // stuck against a corner: nudge sideways
+        const moved = a.last ? Math.hypot(P.x - a.last.x, P.y - a.last.y) : 1; a.last = {x: P.x, y: P.y};
+        a.stuck = moved < 0.05 ? a.stuck + 1 : 0;
+        if (a.stuck > 8) { if (inp.dx) inp.dy = (a.stuck >> 3) % 2 ? 1 : -1; else inp.dx = (a.stuck >> 3) % 2 ? 1 : -1; }
+        think('travel', `heading off to ${G.label}`); return inp;
+      }
+      // at the goal: line up on the tile, then act
+      const stand = G.stand.find(s => s[0] === st.room && s[1] === Math.floor(px / T) && s[2] === Math.floor(py / T)) || G.stand[0];
+      const ccx = stand[1] * T + 8, ccy = stand[2] * T + 8;
+      if (Math.abs(ccx - px) > 2.5 || Math.abs(ccy - py) > 2.5) { steer(g, inp, ccx, ccy); think('travel', `lining up to ${G.label}`); return inp; }
+      if (G.item && !select(g, inp, G.item)) { think('switch', `switching to the ${G.item}`, G.item); return inp; }
+      if (G.act === 'talk') { if (face(g, inp, stand[3])) press('attack', inp); think('act', G.label); return inp; }
+      if (G.act === 'shoot') { if (face(g, inp, stand[3])) press('use', inp); think('act', G.label, 'bow'); return inp; }
+      if (G.act === 'bomb') { if (face(g, inp, stand[3]) && P.cool === 0 && !ent(g, 'bomb')) { press('use', inp); a.bombWait = 70; } think('act', G.label, 'bombs'); return inp; }
+      if (G.act === 'throw') { const [ddx, ddy] = stand[3]; if (!ent(g, 'boomerang')) { inp.dx = ddx; inp.dy = ddy; press('use', inp); } think('act', G.label, 'boomerang'); return inp; }
+      think('wait', `here: ${G.label}`); return inp;
+    };
+    return a;
+  }
+  const api = {create};
+  if (isNode) module.exports = api; else root.ValeQuestAgent = api;
+})(typeof self !== 'undefined' ? self : this);
