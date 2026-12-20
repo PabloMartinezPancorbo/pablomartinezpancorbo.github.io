@@ -1,0 +1,469 @@
+// Ember Vale engine: everything that happens in the game, with no drawing, so it runs in a page, in Node
+// for tests, and as a reinforcement-learning environment. Fixed step of 1/60 s; units are pixels.
+//   const g = Vale.create({mode: 'quest' | 'arena', seed});
+//   g.input = {dx, dy, attack, shield, use, next};   // attack: hold to charge a spin
+//   g.step();  g.state  g.events (drained by the renderer)
+(function (root) {
+  const isNode = typeof module === 'object' && module.exports;
+  const WORLD = isNode ? require('./world.js') : root.ValeWorld;
+  const T = 16, COLS = 15, ROWS = 10, W = COLS * T, H = ROWS * T;
+  const WALK_SOLID = 'ThoXiCLBDGwb^';          // blocks walking
+  const SHOT_SOLID = 'ThoXCLBDGb';             // blocks arrows (they fly over water, pits and ledges)
+  const FACE = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]};
+  const ENEMY = {
+    slime: {w: 12, h: 10, hp: 2, dmg: 1},
+    bat: {w: 12, h: 8, hp: 1, dmg: 1, fly: true},
+    archer: {w: 10, h: 12, hp: 2, dmg: 1},
+    knight: {w: 12, h: 12, hp: 4, dmg: 2},
+    warden: {w: 28, h: 26, hp: 16, dmg: 2},
+  };
+  const ITEMS = ['bow', 'bombs', 'boomerang'];
+  const ITEM_TEXT = {
+    bow: 'You found the BOW and 15 arrows! Choose it with the item button, then fire in the direction you face.',
+    bombs: 'You found BOMBS! Place one, step back: the blast breaks cracked walls and armour alike.',
+    boomerang: 'You found the BOOMERANG! It flies out and returns, stunning foes and striking far-off switches.',
+    key: 'You found a small KEY. It opens one locked door.',
+    heart: 'A HEART CONTAINER! Your health grows by one heart.',
+    relic: 'The EMBER RELIC! The Warden\'s curse breaks, and your health grows by one heart.',
+  };
+
+  function seeded(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296; }; }
+  const overlap = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  const cx = e => e.x + e.w / 2, cy = e => e.y + e.h / 2;
+  const dist = (a, b) => Math.hypot(cx(a) - cx(b), cy(a) - cy(b));
+
+  function create({mode = 'quest', seed = 1} = {}) {
+    const rnd = seeded(seed);
+    const g = {input: {dx: 0, dy: 0, attack: false, shield: false, use: false, next: false}, prev: {}, events: [], mode};
+    const st = g.state = {
+      mode, time: 0, room: null, entry: null, ents: [], flags: {}, opened: {}, chests: {}, msg: null, checkpoint: {...WORLD.START}, wave: 0, waveT: 0, won: false, over: false,
+      player: {x: 0, y: 0, w: 10, h: 10, face: 'down', kx: 0, ky: 0, hp: 6, maxHp: 6, items: {sword: true, shield: true}, arrows: 0, bombs: 0, keys: 0, rupees: 0, sel: null,
+        sword: {st: 'idle', t: 0, charge: 0, hit: null}, ifr: 0, shieldUp: false, cool: 0, deaths: 0, walk: 0},
+      stats: {kills: 0, hurt: 0, blocked: 0, deflected: 0},
+    };
+    const P = st.player;
+    const emit = e => g.events.push(e);
+
+    // ---- tiles ----
+    const def = () => WORLD.ROOMS[st.room];
+    function tile(tx, ty) {
+      if (tx < 0 || ty < 0 || tx >= COLS || ty >= ROWS) return 'X';
+      const o = st.opened[st.room]; const k = tx + ',' + ty;
+      if (o && o[k]) return o[k];
+      const ch = def().rows[ty][tx];
+      if (ch === 'G' && st.flags.gate) return 'g';
+      if (ch === 'B' && st.flags.crystal) return '.';
+      if (ch === 'h' || ch === 'o') return ch;
+      return ch;
+    }
+    const setTile = (tx, ty, ch) => { (st.opened[st.room] = st.opened[st.room] || {})[tx + ',' + ty] = ch; };
+    // the boss door slams shut behind you until the Warden falls
+    const bossShut = (tx, ty) => def().boss && !st.flags.bossDead && ty === ROWS - 1 && P.y < (ROWS - 2) * T;
+    function solidAt(px, py, kind) {
+      const tx = Math.floor(px / T), ty = Math.floor(py / T);
+      if (px < 0 || py < 0 || px >= W || py >= H) return kind === 'player' ? neighbourMissing(px, py) : true;
+      const ch = tile(tx, ty);
+      if (bossShut(tx, ty)) return true;
+      if (kind === 'shot') return SHOT_SOLID.includes(ch);
+      if (kind === 'fly') return 'TXhCLBDG'.includes(ch);
+      if (kind === 'ground') return WALK_SOLID.includes(ch) || ch === 'p';
+      return WALK_SOLID.includes(ch);
+    }
+    function neighbourMissing(px, py) {
+      const [a, xy] = st.room.split(':'), [rx, ry] = xy.split(',').map(Number);
+      const nx = rx + (px < 0 ? -1 : px >= W ? 1 : 0), ny = ry + (py < 0 ? -1 : py >= H ? 1 : 0);
+      return !WORLD.ROOMS[`${a}:${nx},${ny}`];
+    }
+    function boxFree(e, x, y, kind) {
+      for (const [px, py] of [[x, y], [x + e.w - 0.01, y], [x, y + e.h - 0.01], [x + e.w - 0.01, y + e.h - 0.01], [x + e.w / 2, y], [x + e.w / 2, y + e.h - 0.01]]) if (solidAt(px, py, kind)) return false;
+      // chests, signs, NPCs and the like are solid too
+      if (kind === 'player' || kind === 'ground') for (const o of st.ents) if (o.block && o !== e && overlap({x, y, w: e.w, h: e.h}, o)) return false;
+      return true;
+    }
+    // move with sliding along walls and a small nudge around corners, like the handheld classics
+    function move(e, dx, dy, kind) {
+      let hitX = false, hitY = false;
+      if (dx) { if (boxFree(e, e.x + dx, e.y, kind)) e.x += dx; else { hitX = true; if (!dy) for (const n of [1, -1, 2, -2, 3, -3]) if (boxFree(e, e.x + dx, e.y + n, kind)) { e.y += Math.sign(n) * 0.75; break; } } }
+      if (dy) { if (boxFree(e, e.x, e.y + dy, kind)) e.y += dy; else { hitY = true; if (!dx) for (const n of [1, -1, 2, -2, 3, -3]) if (boxFree(e, e.x + n, e.y + dy, kind)) { e.x += Math.sign(n) * 0.75; break; } } }
+      return hitX || hitY;
+    }
+    function lineClear(a, b) {
+      const x0 = cx(a), y0 = cy(a), x1 = cx(b), y1 = cy(b), n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 6);
+      for (let i = 1; i < n; i++) if (solidAt(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, 'shot')) return false;
+      return true;
+    }
+
+    // ---- rooms ----
+    function spawn(s) {
+      const e = {k: s.k, x: s.x * T + 2, y: s.y * T + 2, w: 12, h: 12, vx: 0, vy: 0, kx: 0, ky: 0, t: 0, st: 'idle', face: 'down', ifr: 0, stun: 0, cd: 0, ...s};
+      e.x = s.x * T + 2; e.y = s.y * T + 2;
+      const en = ENEMY[s.k];
+      if (en) { Object.assign(e, {enemy: true, hp: en.hp, maxHp: en.hp, dmg: en.dmg, w: en.w, h: en.h, fly: !!en.fly}); e.x = s.x * T + (16 - en.w) / 2; e.y = s.y * T + (16 - en.h) / 2; e.t = Math.floor(rnd() * 40); e.st = s.k === 'warden' ? 'wake' : s.k === 'archer' ? 'keep' : s.k === 'bat' ? 'flutter' : s.k === 'knight' ? 'patrol' : 'idle'; }
+      if (['chest', 'npc', 'sign', 'heir'].includes(s.k)) { e.block = true; e.x = s.x * T; e.y = s.y * T; e.w = 16; e.h = 16; }
+      if (s.k === 'chest') { e.open = !!st.chests[s.id]; if (s.item === 'key' && st.chests[s.id]) e.open = true; }
+      if (s.k === 'eye' || s.k === 'crystal') { e.x = s.x * T; e.y = s.y * T; e.w = 16; e.h = 16; }
+      if (s.k === 'pickup') { e.w = 10; e.h = 10; e.x = s.x * T + 3; e.y = s.y * T + 3; e.life = Infinity; }
+      st.ents.push(e); return e;
+    }
+    function enterRoom(key, px, py, how = 'warp') {
+      const from = st.room;
+      st.room = key; st.ents = [];
+      const d = def();
+      if (d.checkpoint) st.checkpoint = {room: key, ...d.checkpoint};
+      for (const s of d.spawns) {
+        if (s.k === 'warden' && st.flags.bossDead) continue;
+        if (s.k === 'chest' && s.item === 'key') continue;
+        spawn(s);
+      }
+      if (d.onClear && st.flags['clear:' + key]) spawn({k: 'chest', ...d.onClear.chest});
+      if (d.boss && st.flags.bossDead) afterBoss(false);
+      if (st.mode === 'arena') { st.wave = 0; st.waveT = 60; }
+      P.x = px; P.y = py; st.entry = {x: px, y: py};
+      P.sword = {st: 'idle', t: 0, charge: 0, hit: null};
+      emit({type: 'room', from, to: key, how});
+    }
+    function checkExit() {
+      const [a, xy] = st.room.split(':'), [rx, ry] = xy.split(',').map(Number);
+      let nx = rx, ny = ry, px = P.x, py = P.y;
+      if (cx(P) < 0) { nx--; px = W - P.w - 2; } else if (cx(P) > W) { nx++; px = 2; }
+      else if (cy(P) < 0) { ny--; py = H - P.h - 2; } else if (cy(P) > H) { ny++; py = 2; }
+      else return;
+      const key = `${a}:${nx},${ny}`;
+      if (WORLD.ROOMS[key]) enterRoom(key, px, py, nx > rx ? 'right' : nx < rx ? 'left' : ny > ry ? 'down' : 'up');
+      else { P.x = Math.max(0, Math.min(W - P.w, P.x)); P.y = Math.max(0, Math.min(H - P.h, P.y)); }
+    }
+
+    // ---- damage ----
+    function hurtEnemy(e, dmg, src, kind) {
+      if (e.dead || e.ifr > 0) return false;
+      const ang = Math.atan2(cy(e) - src.y, cx(e) - src.x);
+      if (kind === 'boomerang') {
+        if (e.k === 'warden') { emit({type: 'clank', x: cx(e), y: cy(e)}); return false; }
+        if (e.k !== 'bat') { e.stun = 150; emit({type: 'stun', x: cx(e), y: cy(e)}); return true; }
+      }
+      // the knight's shield faces where it walks: hit it from the side or behind, or with bombs
+      if (e.k === 'knight' && (kind === 'sword' || kind === 'arrow') && !e.stun) {
+        const [fx, fy] = FACE[e.face]; const tx = src.x - cx(e), ty = src.y - cy(e), n = Math.hypot(tx, ty) || 1;
+        if ((fx * tx + fy * ty) / n > 0.45) { emit({type: 'clank', x: cx(e) + fx * 6, y: cy(e) + fy * 6}); if (kind === 'sword') { P.kx = -fx * 2.5; P.ky = -fy * 2.5; } e.kx = Math.cos(ang) * 1.5; e.ky = Math.sin(ang) * 1.5; return false; }
+      }
+      // the Warden is stone: only bombs hurt it, unless it is stunned and its core shows
+      if (e.k === 'warden' && kind !== 'bomb' && e.st !== 'stunned') { emit({type: 'clank', x: cx(e), y: cy(e)}); return false; }
+      e.hp -= dmg; e.ifr = 18; e.kx = Math.cos(ang) * 3; e.ky = Math.sin(ang) * 3;
+      if (e.k === 'warden') { e.kx = e.ky = 0; }
+      emit({type: 'hit', x: cx(e), y: cy(e), kind});
+      if (e.hp <= 0) killEnemy(e);
+      return true;
+    }
+    function killEnemy(e) {
+      e.dead = true; st.stats.kills++;
+      emit({type: 'die', x: cx(e), y: cy(e), k: e.k});
+      if (e.k === 'warden') { st.flags.bossDead = true; afterBoss(true); return; }
+      const r = rnd();
+      const item = r < 0.18 ? 'heart' : r < 0.36 ? 'rupee' : r < 0.44 && P.items.bow ? 'arrows' : r < 0.5 && P.items.bombs ? 'bombsP' : null;
+      if (item) st.ents.push({k: 'pickup', item, x: cx(e) - 5, y: cy(e) - 5, w: 10, h: 10, life: 540, t: 0});
+    }
+    function afterBoss(fresh) {
+      if (!st.chests.relic) spawn({k: 'chest', x: 7, y: 4, item: 'relic', id: 'relic'});
+      spawn({k: 'heir', x: 7, y: 1, say: ['Princess Lyra: You broke the Warden\'s curse! Emberford is safe again.', 'Thank you, hero. Let\'s go home.'], win: true});
+      if (fresh) emit({type: 'boss'});
+    }
+    function hurtPlayer(dmg, src, kind) {
+      if (P.ifr > 0 || st.over) return 'none';
+      if (kind === 'shot' && P.sword.st === 'spin') { st.stats.deflected++; emit({type: 'deflect', x: src.x, y: src.y}); return 'deflect'; }
+      if (P.shieldUp && kind !== 'blast') {
+        const [fx, fy] = FACE[P.face], tx = src.x - cx(P), ty = src.y - cy(P), n = Math.hypot(tx, ty) || 1;
+        if ((fx * tx + fy * ty) / n > 0.35) { st.stats.blocked++; emit({type: 'block', x: cx(P) + fx * 8, y: cy(P) + fy * 8}); P.kx = -fx * 1.2; P.ky = -fy * 1.2; return 'block'; }
+      }
+      P.hp -= dmg; P.ifr = 60; st.stats.hurt += dmg;
+      const ang = Math.atan2(cy(P) - src.y, cx(P) - src.x); P.kx = Math.cos(ang) * 3; P.ky = Math.sin(ang) * 3;
+      P.sword = {st: 'idle', t: 0, charge: 0, hit: null};
+      emit({type: 'hurt', x: cx(P), y: cy(P)});
+      if (P.hp <= 0) die();
+      return 'hurt';
+    }
+    function die() {
+      P.deaths++;
+      emit({type: 'dead'});
+      if (st.mode === 'arena') { st.over = true; P.hp = 0; return; }
+      // back to the last checkpoint with full health; items, keys and opened doors are kept
+      P.hp = P.maxHp; P.ifr = 90;
+      const c = st.checkpoint; enterRoom(c.room, c.x * T + 3, c.y * T + 3, 'warp');
+      say(['You wake up at ' + def().name + '. You keep everything you found.']);
+    }
+    const say = lines => { st.msg = {lines, i: 0}; emit({type: 'msg'}); };
+
+    // ---- the player ----
+    const edge = k => g.input[k] && !g.prev[k];
+    function facingBox(range = 12) {
+      const [fx, fy] = FACE[P.face];
+      return {x: cx(P) + fx * range - 6, y: cy(P) + fy * range - 6, w: 12, h: 12};
+    }
+    function interact() {
+      const box = facingBox(11);
+      for (const e of st.ents) {
+        if (!overlap(box, e)) continue;
+        if (e.k === 'npc' || e.k === 'sign') { say(e.say); return true; }
+        if (e.k === 'heir') { say(e.say); st.won = true; emit({type: 'win'}); return true; }
+        if (e.k === 'chest' && !e.open) { openChest(e); return true; }
+      }
+      const tx = Math.floor((box.x + 6) / T), ty = Math.floor((box.y + 6) / T), ch = tile(tx, ty);
+      if (ch === 'o') { P.hp = P.maxHp; say(['You drink from the well. Health restored!']); emit({type: 'heal'}); return true; }
+      if (ch === 'L') {
+        if (P.keys > 0) { P.keys--; for (let y = 0; y < ROWS; y++) if (tile(tx, y) === 'L') setTile(tx, y, '.'); emit({type: 'unlock', x: tx * T + 8, y: ty * T + 8}); say(['The lock clicks open.']); }
+        else say(['Locked. You need a small key.']);
+        return true;
+      }
+      return false;
+    }
+    function openChest(e) {
+      e.open = true; st.chests[e.id] = true;
+      const it = e.item;
+      if (it === 'bow') { P.items.bow = true; P.arrows += 15; P.sel = 'bow'; }
+      if (it === 'bombs') { P.items.bombs = true; P.bombs += 8; P.sel = 'bombs'; }
+      if (it === 'boomerang') { P.items.boomerang = true; P.sel = 'boomerang'; }
+      if (it === 'key') P.keys++;
+      if (it === 'heart' || it === 'relic') { P.maxHp += 2; P.hp = P.maxHp; }
+      emit({type: 'chest', item: it, x: cx(e), y: e.y});
+      say([ITEM_TEXT[it]]);
+    }
+    function useItem() {
+      if (!P.sel || P.cool > 0) return;
+      const [fx, fy] = FACE[P.face];
+      if (P.sel === 'bow') {
+        if (P.arrows <= 0) { emit({type: 'empty'}); return; }
+        P.arrows--; P.cool = 16;
+        st.ents.push({k: 'arrow', mine: true, x: cx(P) - 3 + fx * 6, y: cy(P) - 3 + fy * 6, w: 6, h: 6, vx: fx * 3.4, vy: fy * 3.4, face: P.face, t: 0});
+        emit({type: 'shoot'});
+      }
+      if (P.sel === 'bombs') {
+        if (P.bombs <= 0 || st.ents.filter(e => e.k === 'bomb').length >= 2) { emit({type: 'empty'}); return; }
+        P.bombs--; P.cool = 20;
+        st.ents.push({k: 'bomb', x: cx(P) - 5 + fx * 12, y: cy(P) - 5 + fy * 12, w: 10, h: 10, fuse: 100, t: 0});
+      }
+      if (P.sel === 'boomerang') {
+        if (st.ents.some(e => e.k === 'boomerang')) return;
+        P.cool = 10;
+        // the boomerang flies the way you steer (eight directions), or the way you face if you stand still
+        let bx = g.input.dx || 0, by = g.input.dy || 0; const bl = Math.hypot(bx, by);
+        if (bl > 0.2) { bx /= bl; by /= bl; } else { bx = fx; by = fy; }
+        st.ents.push({k: 'boomerang', x: cx(P) - 4, y: cy(P) - 4, w: 8, h: 8, vx: bx * 3.2, vy: by * 3.2, t: 0, back: false, hits: new Set(), got: []});
+      }
+    }
+    function swordBox() {
+      const s = P.sword;
+      if (s.st === 'spin') return {x: cx(P) - 21, y: cy(P) - 21, w: 42, h: 42, spin: true};
+      if (s.st !== 'swing') return null;
+      const [fx, fy] = FACE[P.face];
+      return fx ? {x: fx > 0 ? cx(P) + 2 : cx(P) - 18, y: cy(P) - 11, w: 16, h: 22} : {x: cx(P) - 11, y: fy > 0 ? cy(P) + 2 : cy(P) - 18, w: 22, h: 16};
+    }
+    function updatePlayer() {
+      const inp = g.input, s = P.sword;
+      if (P.ifr > 0) P.ifr--; if (P.cool > 0) P.cool--;
+      // pick the next item you own
+      if (edge('next')) { const own = ITEMS.filter(i => P.items[i]); if (own.length) { P.sel = own[(own.indexOf(P.sel) + 1) % own.length]; emit({type: 'select'}); } }
+      P.shieldUp = !!inp.shield && P.items.shield && (s.st === 'idle' || s.st === 'charge');
+      // the sword: wind-up, a swing with a hitbox, then recovery; keep holding to charge the spin
+      if (edge('attack') && s.st === 'idle' && !interact()) { s.st = 'windup'; s.t = 0; s.hit = new Set(); emit({type: 'swing'}); }
+      s.t++;
+      if (s.st === 'windup' && s.t >= 4) { s.st = 'swing'; s.t = 0; }
+      else if (s.st === 'swing' && s.t >= 9) { if (inp.attack) { s.st = 'charge'; s.charge = 0; } else { s.st = 'recover'; s.t = 0; } }
+      else if (s.st === 'charge') { if (!inp.attack) { if (s.charge >= 36) { s.st = 'spin'; s.t = 0; s.hit = new Set(); emit({type: 'spin'}); } else { s.st = 'idle'; } } else { s.charge++; if (s.charge === 36) emit({type: 'charged'}); } }
+      else if (s.st === 'spin' && s.t >= 30) { s.st = 'recover'; s.t = 0; }
+      else if (s.st === 'recover' && s.t >= 6) s.st = 'idle';
+      if (edge('use') && (s.st === 'idle' || s.st === 'charge')) useItem();
+      // movement: eight directions; facing follows the stick unless the shield, a charge or a swing locks it
+      let dx = inp.dx || 0, dy = inp.dy || 0; const len = Math.hypot(dx, dy);
+      if (len > 1) { dx /= len; dy /= len; }
+      const locked = P.shieldUp || s.st !== 'idle';
+      if (!locked && (dx || dy)) {
+        const want = Math.abs(dx) > Math.abs(dy) + 0.01 ? (dx > 0 ? 'right' : 'left') : Math.abs(dy) > Math.abs(dx) + 0.01 ? (dy > 0 ? 'down' : 'up') : null;
+        if (want) P.face = want; else { const [fx, fy] = FACE[P.face]; if (!(fx && Math.sign(fx) === Math.sign(dx)) && !(fy && Math.sign(fy) === Math.sign(dy))) P.face = dy > 0 ? 'down' : 'up'; }
+      }
+      const speed = s.st === 'windup' || s.st === 'swing' ? 0 : s.st === 'spin' ? 0.6 : s.st === 'charge' ? 0.7 : P.shieldUp ? 0.65 : 1.15;
+      if (dx || dy) P.walk++;
+      move(P, dx * speed + P.kx, 0, 'player'); move(P, 0, dy * speed + P.ky, 'player');
+      P.kx *= 0.78; P.ky *= 0.78; if (Math.abs(P.kx) < 0.05) P.kx = 0; if (Math.abs(P.ky) < 0.05) P.ky = 0;
+      // sword hits: enemies, bushes, enemy shots during the spin
+      const box = swordBox();
+      if (box) {
+        for (const e of st.ents) {
+          if (e.enemy && !e.dead && !s.hit.has(e) && overlap(box, e)) { s.hit.add(e); hurtEnemy(e, box.spin ? 2 : 1, {x: cx(P), y: cy(P)}, box.spin ? 'spin' : 'sword'); }
+          if (box.spin && e.k === 'arrow' && !e.mine && overlap(box, e)) { e.dead = true; st.stats.deflected++; emit({type: 'deflect', x: cx(e), y: cy(e)}); }
+          if (box.spin && e.k === 'rock' && overlap(box, e)) { e.dead = true; emit({type: 'deflect', x: cx(e), y: cy(e)}); }
+        }
+        for (let ty = Math.floor(box.y / T); ty <= Math.floor((box.y + box.h) / T); ty++) for (let tx = Math.floor(box.x / T); tx <= Math.floor((box.x + box.w) / T); tx++) {
+          if (tile(tx, ty) === 'b') { setTile(tx, ty, '.'); emit({type: 'cut', x: tx * T + 8, y: ty * T + 8}); if (rnd() < 0.3) st.ents.push({k: 'pickup', item: rnd() < 0.5 ? 'heart' : 'rupee', x: tx * T + 3, y: ty * T + 3, w: 10, h: 10, life: 540, t: 0}); }
+        }
+      }
+      // pits and warps
+      const ptx = Math.floor(cx(P) / T), pty = Math.floor(cy(P) / T), here = tile(ptx, pty);
+      if (here === 'p' && !P.kx && !P.ky) { emit({type: 'fall'}); P.x = st.entry.x; P.y = st.entry.y; if (hurtPlayer(2, {x: cx(P), y: cy(P) - 1}, 'blast') === 'none') {} P.ifr = Math.max(P.ifr, 40); }
+      const warp = def().warps && def().warps[ptx + ',' + pty];
+      const key = ptx + ',' + pty;
+      if (warp && (here === 'u' || here === 'K' || here === 'g') && P.lastTile !== key) { P.lastTile = null; enterRoom(warp.room, warp.x * T + 3, warp.y * T + 3, 'warp'); return; }
+      P.lastTile = key;
+      checkExit();
+    }
+
+    // ---- enemies: each with explicit behaviour states ----
+    function towards(e, tx, ty, speed) { const d = Math.hypot(tx - cx(e), ty - cy(e)) || 1; return [(tx - cx(e)) / d * speed, (ty - cy(e)) / d * speed]; }
+    function faceTo(e, dx, dy) { e.face = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'); }
+    function updateEnemy(e) {
+      e.t++; if (e.ifr > 0) e.ifr--; if (e.cd > 0) e.cd--;
+      const kind = e.fly ? 'fly' : 'ground';
+      if (e.kx || e.ky) { move(e, e.kx, e.ky, kind); e.kx *= 0.75; e.ky *= 0.75; if (Math.abs(e.kx) + Math.abs(e.ky) < 0.1) e.kx = e.ky = 0; }
+      if (e.stun > 0) { e.stun--; return; }
+      const d = dist(e, P), px = cx(P), py = cy(P);
+      if (e.k === 'slime') {
+        // idle → hop (towards you when near) → idle
+        if (e.st === 'idle' && e.t > (e.wait || 40)) { e.st = 'hop'; e.t = 0; [e.vx, e.vy] = d < 110 ? towards(e, px, py, 1.1) : towards(e, cx(e) + rnd() * 40 - 20, cy(e) + rnd() * 40 - 20, 0.8); }
+        else if (e.st === 'hop') { move(e, e.vx, e.vy, kind); if (e.t > 22) { e.st = 'idle'; e.t = 0; e.wait = 30 + rnd() * 40; } }
+      }
+      if (e.k === 'bat') {
+        // flutter at random → swoop at you → flutter
+        if (e.st === 'flutter') {
+          if (e.t % 24 === 0) { const a = rnd() * 6.283; e.vx = Math.cos(a) * 0.8; e.vy = Math.sin(a) * 0.8; }
+          if (move(e, e.vx, e.vy, kind)) { e.vx = -e.vx; e.vy = -e.vy; }
+          if (d < 75 && e.cd <= 0) { e.st = 'swoop'; e.t = 0; [e.vx, e.vy] = towards(e, px, py, 1.9); }
+        } else if (e.st === 'swoop') { move(e, e.vx, e.vy, kind); if (e.t > 34) { e.st = 'flutter'; e.t = 0; e.cd = 90; } }
+      }
+      if (e.k === 'archer') {
+        // keep a distance and line up with you → aim (a visible tell) → shoot → recover
+        if (e.st === 'keep') {
+          const dx = px - cx(e), dy = py - cy(e);
+          let mx = 0, my = 0;
+          if (d < 50) [mx, my] = towards(e, px, py, -0.6);
+          else if (d > 115) [mx, my] = towards(e, px, py, 0.5);
+          else if (Math.abs(dx) < Math.abs(dy)) mx = Math.sign(dx) * Math.min(0.6, Math.abs(dx)); else my = Math.sign(dy) * Math.min(0.6, Math.abs(dy));
+          move(e, mx, my, kind); faceTo(e, dx, dy);
+          const aligned = Math.min(Math.abs(dx), Math.abs(dy)) < 7;
+          if (aligned && e.cd <= 0 && d < 150 && lineClear(e, P)) { e.st = 'aim'; e.t = 0; faceTo(e, dx, dy); }
+        } else if (e.st === 'aim' && e.t >= 26) {
+          const [fx, fy] = FACE[e.face];
+          st.ents.push({k: 'arrow', mine: false, x: cx(e) - 3 + fx * 6, y: cy(e) - 3 + fy * 6, w: 6, h: 6, vx: fx * 2.1, vy: fy * 2.1, face: e.face, t: 0});
+          e.st = 'recover'; e.t = 0; e.cd = 75; emit({type: 'enemyShot'});
+        } else if (e.st === 'recover' && e.t >= 30) { e.st = 'keep'; e.t = 0; }
+      }
+      if (e.k === 'knight') {
+        // patrol → pursue when it sees you; it turns its shield to face you only every so often (flank it!)
+        if (e.st === 'patrol') {
+          if (e.t % 60 === 0) { const a = Math.floor(rnd() * 4); e.face = ['up', 'down', 'left', 'right'][a]; }
+          const [fx, fy] = FACE[e.face]; if (move(e, fx * 0.35, fy * 0.35, kind)) e.face = {up: 'down', down: 'up', left: 'right', right: 'left'}[e.face];
+          if (d < 100 && lineClear(e, P)) { e.st = 'pursue'; e.t = 0; }
+        } else if (e.st === 'pursue') {
+          if (e.t % 22 === 0) faceTo(e, px - cx(e), py - cy(e));
+          const [vx, vy] = towards(e, px, py, 0.55); move(e, vx, vy, kind);
+          if (d > 150) { e.st = 'patrol'; e.t = 0; }
+        }
+      }
+      if (e.k === 'warden') updateWarden(e, d, px, py);
+      // touching you hurts (stunned enemies are harmless)
+      if (overlap(e, P) && !e.stun) { const r = hurtPlayer(e.dmg, {x: cx(e), y: cy(e)}, 'contact'); if (r === 'block') { const a = Math.atan2(cy(e) - py, cx(e) - px); e.kx = Math.cos(a) * 3.5; e.ky = Math.sin(a) * 3.5; } }
+    }
+    function updateWarden(e, d, px, py) {
+      const angry = e.hp <= 8;
+      if (e.st === 'wake' && e.t > 50) { e.st = 'walk'; e.t = 0; emit({type: 'roar'}); }
+      else if (e.st === 'walk') { const [vx, vy] = towards(e, px, py, angry ? 0.55 : 0.4); move(e, vx, vy, 'ground'); faceTo(e, vx, vy); if (e.t > (angry ? 70 : 110)) { e.st = 'windup'; e.t = 0; } }
+      else if (e.st === 'windup') { if (e.t === 1) [e.vx, e.vy] = towards(e, px, py, angry ? 3.6 : 3); if (e.t > 34) { e.st = 'charge'; e.t = 0; } }
+      // charging into a wall stuns it and exposes its core: that is the moment for the sword
+      else if (e.st === 'charge') { if (move(e, e.vx, e.vy, 'ground') || e.t > 90) { e.st = 'stunned'; e.t = 0; emit({type: 'quake', x: cx(e), y: cy(e)}); } }
+      else if (e.st === 'stunned' && e.t > (angry ? 100 : 130)) { e.st = 'slam'; e.t = 0; }
+      else if (e.st === 'slam' && e.t === 12) {
+        const n = angry ? 12 : 8;
+        for (let i = 0; i < n; i++) { const a = i / n * 6.283; st.ents.push({k: 'rock', x: cx(e) - 4, y: cy(e) - 4, w: 8, h: 8, vx: Math.cos(a) * 1.6, vy: Math.sin(a) * 1.6, t: 0}); }
+        emit({type: 'quake', x: cx(e), y: cy(e)});
+      } else if (e.st === 'slam' && e.t > 40) { e.st = 'walk'; e.t = 0; }
+    }
+
+    // ---- everything else that moves ----
+    function updateThing(e) {
+      e.t = (e.t || 0) + 1;
+      if (e.k === 'arrow' || e.k === 'rock') {
+        e.x += e.vx; e.y += e.vy;
+        if (e.mine) {
+          for (const o of st.ents) {
+            if (o.enemy && !o.dead && overlap(e, o)) { hurtEnemy(o, 1, {x: cx(e) - e.vx * 4, y: cy(e) - e.vy * 4}, 'arrow'); e.dead = true; return; }
+            if (o.k === 'eye' && !st.flags.gate && overlap(e, o)) { st.flags.gate = true; e.dead = true; emit({type: 'gate', x: cx(o), y: cy(o)}); say(['The eye blinks shut... the shrine door grinds open!']); return; }
+            if (o.k === 'crystal' && overlap(e, o)) { e.dead = true; emit({type: 'clank', x: cx(o), y: cy(o)}); if (!st.flags.crystalHint) { st.flags.crystalHint = true; say(['The arrow glances off the crystal. It needs a blow that flies out and comes back.']); } return; }
+          }
+        } else if (overlap(e, P)) { hurtPlayer(e.k === 'rock' ? 2 : 1, {x: cx(e) - e.vx * 6, y: cy(e) - e.vy * 6}, 'shot'); e.dead = true; return; }
+        if (solidAt(cx(e), cy(e), 'shot') || e.t > 160) { e.dead = true; emit({type: 'thud', x: cx(e), y: cy(e)}); }
+      }
+      if (e.k === 'boomerang') {
+        if (!e.back) { e.x += e.vx; e.y += e.vy; if (e.t > 26 || solidAt(cx(e), cy(e), 'shot')) e.back = true; }
+        else { const [vx, vy] = towards(e, cx(P), cy(P), 3.4); e.x += vx; e.y += vy; if (overlap(e, P)) { e.dead = true; for (const it of e.got) collect(it); return; } }
+        for (const o of st.ents) {
+          if (o.enemy && !o.dead && !e.hits.has(o) && overlap(e, o)) { e.hits.add(o); hurtEnemy(o, 1, {x: cx(e), y: cy(e)}, 'boomerang'); e.back = true; }
+          if (o.k === 'crystal' && !st.flags.crystal && overlap(e, o)) { st.flags.crystal = true; e.back = true; emit({type: 'crystal', x: cx(o), y: cy(o)}); say(['The crystal rings out! Somewhere, a great door opens.']); }
+          if (o.k === 'pickup' && !o.dead && overlap(e, o)) { o.dead = true; e.got.push(o); }
+        }
+      }
+      if (e.k === 'bomb' && --e.fuse <= 0) {
+        e.dead = true;
+        const bx = cx(e), by = cy(e), R = 28;
+        st.ents.push({k: 'blast', x: bx - R, y: by - R, w: 2 * R, h: 2 * R, t: 0});
+        emit({type: 'blast', x: bx, y: by});
+        for (const o of st.ents) if (o.enemy && !o.dead && Math.hypot(cx(o) - bx, cy(o) - by) < R + o.w / 2) hurtEnemy(o, o.k === 'warden' ? 3 : 2, {x: bx, y: by}, 'bomb');
+        if (Math.hypot(cx(P) - bx, cy(P) - by) < R) hurtPlayer(2, {x: bx, y: by}, 'blast');
+        for (let ty = Math.floor((by - R) / T); ty <= Math.floor((by + R) / T); ty++) for (let tx = Math.floor((bx - R) / T); tx <= Math.floor((bx + R) / T); tx++) {
+          if (tile(tx, ty) !== 'C' || Math.hypot(tx * T + 8 - bx, ty * T + 8 - by) > R + 10) continue;
+          const isCave = def().warps && def().warps[tx + ',' + ty];
+          // a cracked wall opens along its whole length
+          if (isCave) setTile(tx, ty, 'K'); else for (let y = 0; y < ROWS; y++) if (def().rows[y][tx] === 'C') setTile(tx, y, '.');
+          emit({type: 'secret', x: tx * T + 8, y: ty * T + 8});
+        }
+      }
+      if (e.k === 'blast' && e.t > 18) e.dead = true;
+      if (e.k === 'pickup') { if (overlap(e, P)) { e.dead = true; collect(e); } else if (e.life !== undefined && --e.life <= 0) e.dead = true; }
+    }
+    function collect(it) {
+      if (it.item === 'heart') P.hp = Math.min(P.maxHp, P.hp + 2);
+      if (it.item === 'rupee') P.rupees += 1;
+      if (it.item === 'rupee5') P.rupees += 5;
+      if (it.item === 'arrows') P.arrows += 5;
+      if (it.item === 'bombsP') P.bombs += 3;
+      emit({type: 'pickup', item: it.item, x: cx(it), y: cy(it)});
+    }
+
+    // ---- one step of the world ----
+    g.step = function () {
+      st.time++;
+      if (st.msg) {
+        if (edge('attack') || edge('use')) { st.msg.i++; if (st.msg.i >= st.msg.lines.length) st.msg = null; }
+        g.prev = {...g.input}; return;
+      }
+      if (st.over) { g.prev = {...g.input}; return; }
+      updatePlayer();
+      for (const e of st.ents.slice()) { if (e.dead) continue; if (e.enemy) updateEnemy(e); else updateThing(e); }
+      st.ents = st.ents.filter(e => !e.dead);
+      // a cleared room may reveal something
+      const d = def(), alive = st.ents.some(e => e.enemy);
+      if (d.onClear && !alive && !st.flags['clear:' + st.room]) { st.flags['clear:' + st.room] = true; spawn({k: 'chest', ...d.onClear.chest}); emit({type: 'secret', x: d.onClear.chest.x * T + 8, y: d.onClear.chest.y * T + 8}); }
+      if (st.mode === 'arena' && !alive) {
+        if (st.waveT > 0) st.waveT--;
+        else if (st.wave < WORLD.WAVES.length) { for (const s of WORLD.WAVES[st.wave]) spawn(s); st.wave++; st.waveT = 90; emit({type: 'wave', n: st.wave}); }
+        else if (!st.won) { st.won = true; emit({type: 'win'}); }
+      }
+      g.prev = {...g.input};
+    };
+    // saving: what you found and opened survives; you come back at your last checkpoint
+    g.save = () => JSON.parse(JSON.stringify({flags: st.flags, opened: st.opened, chests: st.chests, checkpoint: st.checkpoint, won: st.won,
+      player: {hp: P.hp, maxHp: P.maxHp, items: P.items, arrows: P.arrows, bombs: P.bombs, keys: P.keys, rupees: P.rupees, sel: P.sel, deaths: P.deaths}}));
+    g.load = d => {
+      Object.assign(st, {flags: d.flags || {}, opened: d.opened || {}, chests: d.chests || {}, checkpoint: d.checkpoint || {...WORLD.START}, won: !!d.won});
+      Object.assign(P, d.player || {}); P.hp = P.maxHp;
+      const c = st.checkpoint; enterRoom(c.room, c.x * T + 3, c.y * T + 3, 'warp');
+    };
+    g.tile = tile; g.def = def; g.swordBox = swordBox; g.FACE = FACE; g.T = T; g.lineClear = lineClear;
+
+    if (mode === 'arena') {
+      Object.assign(P, {hp: 12, maxHp: 12, arrows: 30, bombs: 10, sel: 'bow'});
+      Object.assign(P.items, {bow: true, bombs: true, boomerang: true});
+      enterRoom('arena:0,0', 7 * T + 3, 5 * T + 3, 'warp');
+    } else enterRoom(WORLD.START.room, WORLD.START.x * T + 3, WORLD.START.y * T + 3, 'warp');
+    return g;
+  }
+
+  const api = {create, T, COLS, ROWS, W, H, ENEMY, ITEMS, FACE};
+  if (isNode) module.exports = api; else root.Vale = api;
+})(typeof self !== 'undefined' ? self : this);

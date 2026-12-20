@@ -1,0 +1,181 @@
+// Ember Vale world: rooms of 15 × 10 tiles (16 px each = 240 × 160, a handheld screen).
+// Tiles: T tree · . ground · , flowers · = path · b bush (cut with the sword) · w water · h house (3 × 3 blocks)
+//        o well (heals) · ^ cliff ledge (blocks walking, not arrows) · C cracked rock or wall (bombs)
+//        X dungeon wall · p pit · i torch · u stairs (warp) · K cave mouth (warp) · G shrine door (opened by the eye)
+//        L locked door (a key) · B boss door (opened by the crystal) · D shutter (closed while the boss lives)
+// Spawns use tile coordinates. Room keys are "area:x,y"; walking off an edge enters the neighbouring room.
+(function (root) {
+  const R = rows => { rows.forEach((r, i) => { if (r.length !== 15) throw new Error(`row ${i} has ${r.length} tiles: ${r}`); }); if (rows.length !== 10) throw new Error('need 10 rows'); return rows; };
+
+  const ROOMS = {
+    // ---------------- overworld ----------------
+    'over:0,0': {name: 'Emberford village', theme: 'over', music: 'village', checkpoint: {x: 7, y: 5}, rows: R([
+      'TTTTTTTTTTTTTTT',
+      'T,...TTTTT..,.T',
+      'T.hhh.....hhh.T',
+      'T.hhh.....hhh.T',
+      'T.hhh=====hhh..',
+      'T....=.,.=.....',
+      'T.,..=.o.=.....',
+      'T....=====..,.T',
+      'T.,.......b...T',
+      'TTTTTTTTTTTTTTT']),
+      spawns: [
+        {k: 'npc', x: 6, y: 3, who: 'elder', say: ['Elder Maren: The Warden of the old shrine has woken and carried off Princess Lyra!', 'Take my sword and shield. Hold the sword button to charge a spin: while you spin, arrows break against your blade.', 'Hold the shield button to block whatever comes at your face. The shrine lies north-east, past the forest.']},
+        {k: 'npc', x: 11, y: 6, who: 'girl', say: ['Tessa: Someone hid a bow in the forest, north of the meadow. Bats hate arrows!']},
+        {k: 'sign', x: 4, y: 8, say: ['The well of Emberford: drink to heal. East: the meadow.']},
+      ]},
+    'over:1,0': {name: 'Sunlit meadow', theme: 'over', rows: R([
+      'TTTTTT...TTTTTT',
+      'T....,....,...T',
+      'T.bb.......bb.T',
+      'T......,......T',
+      '...............',
+      '....=========..',
+      '...............',
+      'T..,....bb....T',
+      'T.....,.....,.T',
+      'TTTTTTTTTTTTTTT']),
+      spawns: [{k: 'slime', x: 4, y: 3}, {k: 'slime', x: 10, y: 6}, {k: 'slime', x: 7, y: 2}, {k: 'sign', x: 6, y: 1, say: ['North: Whisperwood. East: the cliffs and the shrine road.']}]},
+    'over:1,-1': {name: 'Whisperwood', theme: 'forest', rows: R([
+      'TTTTTTTTTTTTTTT',
+      'TT..T....T..TTT',
+      'T..,..T.....,.T',
+      'T.T....bb..T..T',
+      'T....T.....T..T',
+      'T.b...........T',
+      'T...T.....T...T',
+      'TT.....,....T.T',
+      'T..T..b....T..T',
+      'TTTTTT...TTTTTT']),
+      spawns: [{k: 'chest', x: 8, y: 5, item: 'bow', id: 'bow'}, {k: 'bat', x: 4, y: 2}, {k: 'bat', x: 11, y: 7}, {k: 'bat', x: 9, y: 2}, {k: 'slime', x: 3, y: 6}]},
+    'over:2,0': {name: 'Redstone cliffs', theme: 'over', rows: R([
+      'TTTTTT...TTTTTT',
+      'T.....TTT...CTT',
+      'T..........,.TT',
+      'T^^^^^...^^^^^T',
+      '..............T',
+      '....=====.....T',
+      '......,..b....T',
+      'T.....,.......T',
+      'T..b.......,..T',
+      'TTTTTTTTTTTTTTT']),
+      warps: {'12,1': {room: 'cave:0,0', x: 7, y: 6}},
+      spawns: [{k: 'archer', x: 3, y: 2}, {k: 'archer', x: 11, y: 2}, {k: 'slime', x: 9, y: 7}, {k: 'sign', x: 2, y: 6, say: ['Cracked rocks hide caves. Bombs would open them.']}]},
+    'over:2,-1': {name: 'Shrine road', theme: 'over', rows: R([
+      'TTTTTXXXXXTTTTT',
+      'T....XXXXX....T',
+      'T,...XXGXX..,.T',
+      'T......=......T',
+      '.......=......T',
+      '.......=.....,T',
+      '......===.....T',
+      'T.,....=......T',
+      'T......=....,.T',
+      'TTTTTT...TTTTTT']),
+      warps: {'7,2': {room: 'dun:0,0', x: 7, y: 7}},
+      spawns: [{k: 'eye', x: 8, y: 2}, {k: 'knight', x: 4, y: 5}, {k: 'archer', x: 11, y: 4}, {k: 'sign', x: 5, y: 3, say: ['The shrine door answers only to an arrow in the eye above it.']}]},
+    'cave:0,0': {name: 'Hidden grotto', theme: 'cave', rows: R([
+      'XXXXXXXXXXXXXXX',
+      'XXXXXXXXXXXXXXX',
+      'XXXX.......XXXX',
+      'XXX..i...i..XXX',
+      'XXX.........XXX',
+      'XXX.........XXX',
+      'XXX.........XXX',
+      'XXXX...u...XXXX',
+      'XXXXXXXXXXXXXXX',
+      'XXXXXXXXXXXXXXX']),
+      warps: {'7,7': {room: 'over:2,0', x: 12, y: 2}},
+      spawns: [{k: 'chest', x: 7, y: 3, item: 'heart', id: 'grotto-heart'}, {k: 'pickup', x: 5, y: 5, item: 'rupee5'}, {k: 'pickup', x: 9, y: 5, item: 'rupee5'}]},
+
+    // ---------------- the Warden's shrine ----------------
+    'dun:0,0': {name: 'Shrine entrance', theme: 'dun', checkpoint: {x: 7, y: 7}, rows: R([
+      'XXXXXX...XXXXXX',
+      'Xi...........iX',
+      'X.............X',
+      'X...p.....p...X',
+      'X.............X',
+      'X.............X',
+      'X...p.....p...X',
+      'X.............X',
+      'Xi.....u.....iX',
+      'XXXXXXXXXXXXXXX']),
+      warps: {'7,8': {room: 'over:2,-1', x: 7, y: 4}},
+      spawns: [{k: 'slime', x: 3, y: 2}, {k: 'slime', x: 11, y: 2}]},
+    'dun:0,-1': {name: 'Hall of doors', theme: 'dun', rows: R([
+      'XXXXXXXBXXXXXXX',
+      'X.............X',
+      'X..i.......i..X',
+      'X.............X',
+      'C.............L',
+      'C.............L',
+      'X.............X',
+      'X..i.......i..X',
+      'X.............X',
+      'XXXXXX...XXXXXX']),
+      onClear: {chest: {x: 7, y: 4, item: 'key', id: 'hall-key'}},
+      spawns: [{k: 'knight', x: 4, y: 3}, {k: 'slime', x: 10, y: 6}, {k: 'bat', x: 7, y: 2}, {k: 'sign', x: 7, y: 8, say: ['North: the Warden. East: a locked door. West: the wall sounds hollow.']}]},
+    'dun:1,-1': {name: 'Powder store', theme: 'dun', rows: R([
+      'XXXXXXXXXXXXXXX',
+      'X.............X',
+      'X.ppp.....ppp.X',
+      'X.............X',
+      '..............X',
+      '..............X',
+      'X.............X',
+      'X.ppp.....ppp.X',
+      'X.............X',
+      'XXXXXXXXXXXXXXX']),
+      spawns: [{k: 'chest', x: 12, y: 4, item: 'bombs', id: 'bombs'}, {k: 'archer', x: 7, y: 1}, {k: 'archer', x: 7, y: 8}, {k: 'slime', x: 10, y: 5}]},
+    'dun:-1,-1': {name: 'Crystal gallery', theme: 'dun', rows: R([
+      'XXXXXXXXXXXXXXX',
+      'X.............X',
+      'X..i......i...X',
+      'X.............X',
+      'X..............',
+      'X..............',
+      'Xppppp........X',
+      'Xpp.pp...i....X',
+      'Xppppp........X',
+      'XXXXXXXXXXXXXXX']),
+      spawns: [{k: 'chest', x: 7, y: 2, item: 'boomerang', id: 'boomerang'}, {k: 'crystal', x: 3, y: 7}, {k: 'bat', x: 10, y: 4}, {k: 'knight', x: 6, y: 5},
+        {k: 'sign', x: 12, y: 2, say: ['The crystal across the pit opens the Warden\'s door. Something that flies out and comes back could reach it.']}]},
+    'dun:0,-2': {name: 'The Warden\'s chamber', theme: 'dun', boss: true, rows: R([
+      'XXXXXXXXXXXXXXX',
+      'Xi...........iX',
+      'X.............X',
+      'X.............X',
+      'X.............X',
+      'X.............X',
+      'X.............X',
+      'X.............X',
+      'Xi...........iX',
+      'XXXXXXX.XXXXXXX']),
+      spawns: [{k: 'warden', x: 6, y: 2}]},
+
+    // ---------------- training arena (the agent's room) ----------------
+    'arena:0,0': {name: 'Training arena', theme: 'arena', rows: R([
+      'XXXXXXXXXXXXXXX',
+      'X.............X',
+      'X.............X',
+      'X...i.....i...X',
+      'X.............X',
+      'X.............X',
+      'X...i.....i...X',
+      'X.............X',
+      'X.............X',
+      'XXXXXXXXXXXXXXX']),
+      spawns: []},
+  };
+  // the arena's waves: each a list of spawns, harder as they go
+  const WAVES = [
+    [{k: 'slime', x: 3, y: 2}, {k: 'slime', x: 11, y: 2}, {k: 'slime', x: 7, y: 7}],
+    [{k: 'bat', x: 3, y: 2}, {k: 'bat', x: 11, y: 7}, {k: 'archer', x: 12, y: 2}],
+    [{k: 'knight', x: 3, y: 7}, {k: 'archer', x: 2, y: 2}, {k: 'archer', x: 12, y: 2}],
+    [{k: 'knight', x: 11, y: 7}, {k: 'knight', x: 3, y: 2}, {k: 'bat', x: 7, y: 2}, {k: 'slime', x: 7, y: 7}, {k: 'archer', x: 12, y: 5}],
+  ];
+  const START = {room: 'over:0,0', x: 7, y: 5};
+  const api = {ROOMS, WAVES, START};
+  if (typeof module !== 'undefined') module.exports = api; else root.ValeWorld = api;
+})(typeof self !== 'undefined' ? self : this);
