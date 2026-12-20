@@ -15,6 +15,9 @@
     .games { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 4%; padding-bottom:4rem }
     .games > * { display:block; padding:1.5em 0 1.7em; border-top:1px solid var(--line) }
     .games h2 { font-size:clamp(1.6rem,2.6vw,2.2rem); margin:.2em 0 .3em }
+    .games h2 { display:flex; align-items:center; justify-content:space-between }
+    .games h2 span { flex:none; max-width:100% }
+    .games h2 svg { width:3em; height:1.08em; min-width:0; border-radius:.15em; margin-left:.2em }
     .games a:hover h2 { color:var(--teal) }
     .games .soon { opacity:.62 }
     .games .soon .eyebrow { color:var(--body) }
@@ -40,52 +43,72 @@
     <main class="games">
       <a href="../snake/">
         <span class="eyebrow out">Lookup table <span>/</span> Neural network</span>
-        <h2>Snake</h2>
+        <h2><span>Snake</span>
+          <svg viewBox="0 0 100 36" aria-hidden="true"><rect width="100" height="36" fill="#102837"/><rect x="6" y="23" width="6.5" height="6.5" rx="1" fill="#3bb99e"/><rect x="13" y="23" width="6.5" height="6.5" rx="1" fill="#3bb99e"/><rect x="20" y="23" width="6.5" height="6.5" rx="1" fill="#3bb99e"/><rect x="27" y="23" width="6.5" height="6.5" rx="1" fill="#3bb99e"/><rect x="27" y="16" width="6.5" height="6.5" rx="1" fill="#3bb99e"/><rect x="27" y="9" width="6.5" height="6.5" rx="1" fill="#75efc6"/><rect x="34" y="9" width="6.5" height="6.5" rx="1" fill="#75efc6"/><rect x="41" y="9" width="6.5" height="6.5" rx="1" fill="#75efc6"/><rect x="48" y="9" width="6.5" height="6.5" rx="1" fill="#75efc6"/><rect x="55" y="9" width="6.5" height="6.5" rx="1" fill="#75efc6"/><rect x="62" y="9" width="6.5" height="6.5" rx="1" fill="#75efc6"/><rect x="69" y="9" width="6.5" height="6.5" rx="1" fill="#75efc6"/><rect x="68" y="8" width="9" height="9" rx="2" fill="#75efc6"/><rect x="74" y="10" width="2" height="2" rx="0" fill="#102837"/><circle cx="88" cy="12" r="4.6" fill="#ff7968"/><path fill="none" stroke="#75efc6" stroke-width="2" stroke-dasharray="none" d="M88 8l3-4"/></svg>
+        </h2>
         <p>Deadly walls or wormholes. A lookup table seeing 11 signals, a network seeing a 7 × 7 window and a network seeing the whole board: which learns better, and on which version?</p>
       </a>
       <a href="maze/">
         <span class="eyebrow out">Lookup table <span>/</span> Neural network</span>
-        <h2>Maze runner</h2>
+        <h2><span>Maze runner</span>
+          <svg viewBox="0 0 100 36" aria-hidden="true"><rect width="100" height="36" fill="#102837"/><path fill="none" stroke="#7fa6ca" stroke-width="3" stroke-dasharray="none" d="M0 18H20V0M10 30H32V10H45M45 36V20H58V0M58 30H77V10H88M88 21V36"/><path fill="none" stroke="#75efc6" stroke-width="2" stroke-dasharray="3 3" d="M7 24H26V5H51V15H38V25H38"/><rect x="4" y="21" width="6" height="6" rx="0" fill="#75efc6"/><path fill="#ffd65a" d="M38 25L43 30L38 35L33 30Z"/></svg>
+        </h2>
         <p>A lookup table memorises one maze; a network trained on thousands finds its way out of mazes it has never seen. Test both.</p>
       </a>
       <a href="pong/">
         <span class="eyebrow out">Lookup table <span>/</span> Neural network</span>
-        <h2>Pong</h2>
+        <h2><span>Pong</span>
+          <svg viewBox="0 0 100 36" aria-hidden="true"><rect width="100" height="36" fill="#102837"/><path fill="none" stroke="#608092" stroke-width="2" stroke-dasharray="4 4" d="M50 0V36"/><rect x="7" y="5" width="4" height="16" rx="0" fill="#75efc6"/><rect x="89" y="16" width="4" height="16" rx="0" fill="#ff7968"/><path fill="none" stroke="#fff5db" stroke-width="2" stroke-dasharray="2 4" d="M25 28L44 19"/><rect x="44" y="15" width="6" height="6" rx="0" fill="#fff5db"/></svg>
+        </h2>
         <p>Play against a trained agent, or compare two lookup tables and a network learning to return the ball.</p>
       </a>
       <a href="platformer/">
         <span class="eyebrow out">Partial view <span>/</span> Full screen</span>
-        <h2>Super Coin Picker</h2>
+        <h2><span>Super Coin Picker</span>
+          <svg viewBox="0 0 100 36" aria-hidden="true"><rect width="100" height="36" fill="#102837"/><rect x="0" y="0" width="100" height="36" rx="0" fill="#518cce"/><path fill="#386999" d="M0 26L16 12L35 28L62 12L83 27L100 11V36H0Z"/><circle cx="40" cy="13" r="3.6" fill="#ffd65a"/><circle cx="54" cy="7" r="3.6" fill="#ffd65a"/><circle cx="68" cy="10" r="3.6" fill="#ffd65a"/><path fill="#ad5942" d="M0 27H32V36H0ZM63 21H100V36H63Z"/><path fill="none" stroke="#75efc6" stroke-width="4" stroke-dasharray="none" d="M0 27H32M63 21H100"/><path fill="#ff7968" d="M18 13H26V16H29V18H16V15H18Z"/><rect x="19" y="18" width="7" height="4" rx="0" fill="#fff5db"/><rect x="18" y="22" width="8" height="4" rx="0" fill="#102837"/><rect x="24" y="19" width="2" height="2" rx="0" fill="#102837"/></svg>
+        </h2>
         <p>A colourful 16-bit style platformer: run, jump, smash bricks, squash slimes, kick beetle shells and pick up coins on the way to the lantern pole. Then compare a network that sees a window around the hero with one that sees the whole screen.</p>
       </a>
       <a href="lead/">
         <span class="eyebrow out">Run and gun <span>/</span> Neural network</span>
-        <h2>Lead for All</h2>
+        <h2><span>Lead for All</span>
+          <svg viewBox="0 0 100 36" aria-hidden="true"><rect width="100" height="36" fill="#102837"/><path fill="#71405a" d="M0 26L12 15L22 22L37 9L61 25L76 13L99 25V36H0Z"/><circle cx="62" cy="10" r="6" fill="#ff9d5f"/><rect x="0" y="30" width="100" height="6" rx="0" fill="#aa5e47"/><path fill="#75efc6" d="M10 29L15 21V13H25V22L30 29H24L19 24L16 29ZM13 12V7H16V5H24V8H27V12Z"/><rect x="20" y="10" width="6" height="4" rx="0" fill="#fff5db"/><rect x="22" y="15" width="15" height="4" rx="0" fill="#fff5db"/><path fill="none" stroke="#ffd65a" stroke-width="3" stroke-dasharray="none" d="M40 17H46M53 17H59"/><path fill="#ff7968" d="M73 27V12H78V6H82V12H87V6H91V14H94V26H90V30H86V26H80V30H76V27Z"/><rect x="76" y="16" width="12" height="4" rx="0" fill="#102837"/><rect x="77" y="17" width="5" height="2" rx="0" fill="#ffd65a"/></svg>
+        </h2>
         <p>A handheld-style run-and-gun in five stages: fight a robot invasion of rabbits, wolves, mechs and dragons with lead, from the desert to the Foundry, and take down five bosses.</p>
       </a>
       <a href="invaders/">
         <span class="eyebrow out">Lookup table <span>/</span> Neural network</span>
-        <h2>Invaders</h2>
+        <h2><span>Invaders</span>
+          <svg viewBox="0 0 100 36" aria-hidden="true"><rect width="100" height="36" fill="#102837"/><g transform="translate(9 4)"><path fill="#ff7968" d="M0 3H3V1H10V3H13V8H10V6H3V8H0Z"/><rect x="4" y="3" width="5" height="2" rx="0" fill="#102837"/></g><g transform="translate(32 4)"><path fill="#ff7968" d="M0 3H3V1H10V3H13V8H10V6H3V8H0Z"/><rect x="4" y="3" width="5" height="2" rx="0" fill="#102837"/></g><g transform="translate(55 4)"><path fill="#ff7968" d="M0 3H3V1H10V3H13V8H10V6H3V8H0Z"/><rect x="4" y="3" width="5" height="2" rx="0" fill="#102837"/></g><g transform="translate(78 4)"><path fill="#ff7968" d="M0 3H3V1H10V3H13V8H10V6H3V8H0Z"/><rect x="4" y="3" width="5" height="2" rx="0" fill="#102837"/></g><g transform="translate(9 14)"><path fill="#7fbaff" d="M0 3H3V1H10V3H13V8H10V6H3V8H0Z"/><rect x="4" y="3" width="5" height="2" rx="0" fill="#102837"/></g><g transform="translate(32 14)"><path fill="#7fbaff" d="M0 3H3V1H10V3H13V8H10V6H3V8H0Z"/><rect x="4" y="3" width="5" height="2" rx="0" fill="#102837"/></g><g transform="translate(55 14)"><path fill="#7fbaff" d="M0 3H3V1H10V3H13V8H10V6H3V8H0Z"/><rect x="4" y="3" width="5" height="2" rx="0" fill="#102837"/></g><g transform="translate(78 14)"><path fill="#7fbaff" d="M0 3H3V1H10V3H13V8H10V6H3V8H0Z"/><rect x="4" y="3" width="5" height="2" rx="0" fill="#102837"/></g><path fill="#75efc6" d="M40 33V29H46V25H50V29H56V33Z"/><rect x="47" y="15" width="2" height="7" rx="0" fill="#ffd65a"/></svg>
+        </h2>
         <p>Too many situations for a lookup table, so a small neural network takes over. Watch it play, watch it learn live, and see how it compares.</p>
       </a>
       <a href="chase/">
         <span class="eyebrow out">Lookup table <span>/</span> Neural network</span>
-        <h2>Lantern Maze</h2>
+        <h2><span>Lantern Maze</span>
+          <svg viewBox="0 0 100 36" aria-hidden="true"><rect width="100" height="36" fill="#102837"/><path fill="none" stroke="#9c94ff" stroke-width="3" stroke-dasharray="none" d="M0 7H29V0M40 0V8H63V0M73 0V8H100M0 29H21V36M34 36V29H60V36M72 36V29H100"/><circle cx="34" cy="18" r="1.6" fill="#fff5db"/><circle cx="44" cy="18" r="1.6" fill="#fff5db"/><circle cx="54" cy="18" r="1.6" fill="#fff5db"/><circle cx="64" cy="18" r="1.6" fill="#fff5db"/><circle cx="74" cy="18" r="1.6" fill="#fff5db"/><path fill="#ff7968" d="M9 25V16L12 12H19L23 16V25L19 22L16 25L13 22Z"/><rect x="14" y="16" width="3" height="4" rx="0" fill="#fff5db"/><rect x="19" y="16" width="3" height="4" rx="0" fill="#fff5db"/><circle cx="83" cy="18" r="8" fill="#945a31"/><rect x="78" y="12" width="10" height="12" rx="3" fill="#ffd65a"/><rect x="80" y="14" width="3" height="8" rx="0" fill="#fff5db"/></svg>
+        </h2>
         <p>A maze chase: eat every seed while three wisps hunt you, and light a lantern to turn the tables. Does the agent need to see the wisps? Compare a table that can with one that can't.</p>
       </a>
       <a href="blocks/">
         <span class="eyebrow out">Afterstates <span>/</span> Neural network</span>
-        <h2>Brick Fall</h2>
+        <h2><span>Brick Fall</span>
+          <svg viewBox="0 0 100 36" aria-hidden="true"><rect width="100" height="36" fill="#102837"/><rect x="8" y="29" width="6.5" height="6.5" rx="1" fill="#7fbaff"/><rect x="8" y="22" width="6.5" height="6.5" rx="1" fill="#7fbaff"/><rect x="15" y="29" width="6.5" height="6.5" rx="1" fill="#7fbaff"/><rect x="15" y="22" width="6.5" height="6.5" rx="1" fill="#7fbaff"/><rect x="22" y="29" width="6.5" height="6.5" rx="1" fill="#7fbaff"/><rect x="29" y="29" width="6.5" height="6.5" rx="1" fill="#ff7968"/><rect x="36" y="29" width="6.5" height="6.5" rx="1" fill="#ff7968"/><rect x="36" y="22" width="6.5" height="6.5" rx="1" fill="#ff7968"/><rect x="43" y="29" width="6.5" height="6.5" rx="1" fill="#ff7968"/><rect x="57" y="29" width="6.5" height="6.5" rx="1" fill="#ffd65a"/><rect x="64" y="29" width="6.5" height="6.5" rx="1" fill="#ffd65a"/><rect x="64" y="22" width="6.5" height="6.5" rx="1" fill="#75efc6"/><rect x="71" y="29" width="6.5" height="6.5" rx="1" fill="#75efc6"/><rect x="71" y="22" width="6.5" height="6.5" rx="1" fill="#75efc6"/><rect x="78" y="29" width="6.5" height="6.5" rx="1" fill="#75efc6"/><rect x="78" y="22" width="6.5" height="6.5" rx="1" fill="#75efc6"/><rect x="78" y="15" width="6.5" height="6.5" rx="1" fill="#b696ff"/><rect x="85" y="29" width="6.5" height="6.5" rx="1" fill="#75efc6"/><rect x="43" y="4" width="6.5" height="6.5" rx="1" fill="#c69aff"/><rect x="50" y="4" width="6.5" height="6.5" rx="1" fill="#c69aff"/><rect x="57" y="4" width="6.5" height="6.5" rx="1" fill="#c69aff"/><rect x="50" y="11" width="6.5" height="6.5" rx="1" fill="#c69aff"/></svg>
+        </h2>
         <p>A falling-block puzzle. The agent judges every place a brick could land by the well it would leave behind, and a small network learns to clear rows for as long as the game allows.</p>
       </a>
       <a href="checkers/">
         <span class="eyebrow out">Self-play <span>/</span> Neural afterstates</span>
-        <h2>Checkers</h2>
+        <h2><span>Checkers</span>
+          <svg viewBox="0 0 100 36" aria-hidden="true"><rect width="100" height="36" fill="#102837"/><rect x="-1" y="-8" width="17" height="17" rx="0" fill="#eedbb6"/><rect x="16" y="-8" width="17" height="17" rx="0" fill="#456776"/><rect x="33" y="-8" width="17" height="17" rx="0" fill="#eedbb6"/><rect x="50" y="-8" width="17" height="17" rx="0" fill="#456776"/><rect x="67" y="-8" width="17" height="17" rx="0" fill="#eedbb6"/><rect x="84" y="-8" width="17" height="17" rx="0" fill="#456776"/><rect x="-1" y="9" width="17" height="17" rx="0" fill="#456776"/><rect x="16" y="9" width="17" height="17" rx="0" fill="#eedbb6"/><rect x="33" y="9" width="17" height="17" rx="0" fill="#456776"/><rect x="50" y="9" width="17" height="17" rx="0" fill="#eedbb6"/><rect x="67" y="9" width="17" height="17" rx="0" fill="#456776"/><rect x="84" y="9" width="17" height="17" rx="0" fill="#eedbb6"/><rect x="-1" y="26" width="17" height="17" rx="0" fill="#eedbb6"/><rect x="16" y="26" width="17" height="17" rx="0" fill="#456776"/><rect x="33" y="26" width="17" height="17" rx="0" fill="#eedbb6"/><rect x="50" y="26" width="17" height="17" rx="0" fill="#456776"/><rect x="67" y="26" width="17" height="17" rx="0" fill="#eedbb6"/><rect x="84" y="26" width="17" height="17" rx="0" fill="#456776"/><circle cx="7" cy="17" r="8" fill="#102837"/><circle cx="7" cy="16" r="6.7" fill="#ff7968"/><circle cx="25" cy="1" r="8" fill="#102837"/><circle cx="25" cy="0" r="6.7" fill="#ff7968"/><circle cx="42" cy="17" r="8" fill="#102837"/><circle cx="42" cy="16" r="6.7" fill="#ff7968"/><circle cx="75" cy="17" r="8" fill="#102837"/><circle cx="75" cy="16" r="6.7" fill="#fff5db"/><circle cx="92" cy="34" r="8" fill="#102837"/><circle cx="92" cy="33" r="6.7" fill="#fff5db"/><path fill="#ffd65a" d="M37 14L40 17L42 13L44 17L47 14L46 20H38Z"/></svg>
+        </h2>
         <p>Play American checkers with mandatory captures and kings, train a neural policy against random moves or itself, and compare it against a minimax opponent.</p>
       </a>
       <a href="chess/">
         <span class="eyebrow out">Self-play <span>/</span> Neural afterstates</span>
-        <h2>Chess</h2>
+        <h2><span>Chess</span>
+          <svg viewBox="0 0 100 36" aria-hidden="true"><rect width="100" height="36" fill="#102837"/><rect x="-1" y="-8" width="17" height="17" rx="0" fill="#eedbb6"/><rect x="16" y="-8" width="17" height="17" rx="0" fill="#456776"/><rect x="33" y="-8" width="17" height="17" rx="0" fill="#eedbb6"/><rect x="50" y="-8" width="17" height="17" rx="0" fill="#456776"/><rect x="67" y="-8" width="17" height="17" rx="0" fill="#eedbb6"/><rect x="84" y="-8" width="17" height="17" rx="0" fill="#456776"/><rect x="-1" y="9" width="17" height="17" rx="0" fill="#456776"/><rect x="16" y="9" width="17" height="17" rx="0" fill="#eedbb6"/><rect x="33" y="9" width="17" height="17" rx="0" fill="#456776"/><rect x="50" y="9" width="17" height="17" rx="0" fill="#eedbb6"/><rect x="67" y="9" width="17" height="17" rx="0" fill="#456776"/><rect x="84" y="9" width="17" height="17" rx="0" fill="#eedbb6"/><rect x="-1" y="26" width="17" height="17" rx="0" fill="#eedbb6"/><rect x="16" y="26" width="17" height="17" rx="0" fill="#456776"/><rect x="33" y="26" width="17" height="17" rx="0" fill="#eedbb6"/><rect x="50" y="26" width="17" height="17" rx="0" fill="#456776"/><rect x="67" y="26" width="17" height="17" rx="0" fill="#eedbb6"/><rect x="84" y="26" width="17" height="17" rx="0" fill="#456776"/><g transform="translate(14 2)"><path fill="#102837" d="M0 30V26H3L8 17L2 20L0 16L9 6V1L14 5L18 2L22 12L23 26H26V30Z"/><circle cx="11" cy="10" r="1.6" fill="#fff5db"/></g><path fill="none" stroke="#ff7968" stroke-width="3" stroke-dasharray="none" d="M41 26H55V10M50 15L55 10L60 15"/><g stroke="#102837" stroke-width="1.6"><path fill="#fff5db" d="M69 31V26H72V13H68V4H74V8H78V4H83V8H87V4H92V13H88V26H91V31Z"/></g></svg>
+        </h2>
         <p>Play a legal game of chess, then learn from randomized openings and endgames. Compare a neural policy with random and minimax baselines on reproducible test games.</p>
       </a>
     </main>
