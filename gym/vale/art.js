@@ -124,34 +124,64 @@
       }
     }, {levels: 20}));
   }
+  // the Warden: a golem of angular stones held together by rune fire in the gaps
   function warden(state, t) {
     const eye = state === 'windup' ? (Math.floor(t / 4) % 2 ? '#ff3030' : '#ffd34d') : '#ff9a3a';
-    const core = state === 'stunned' ? (Math.floor(t / 6) % 2 ? '#fff4a0' : '#ff7a3a') : '#6a4a3a';
-    const pulse = state === 'stunned' ? 0 : Math.floor(t / 20) % 2;
-    return memo(`warden${eye}${core}${pulse}`, () => make(72, 66, (g) => {
-      const st = ['#d8d2c4', '#a49e90', '#726c60', '#443f38'];
-      const rune = pulse ? '#ffb060' : '#ff8a3a';
-      // legs, shoulders, a boulder body and a carved head
-      for (const [x, y, r] of [[16, 54, 9], [56, 54, 9]]) { blob(g, x, y, r, st[0], st[1], st[3], r * 1.05); g.fillStyle = st[3]; g.fillRect(x - 7, y + 6, 14, 3); }
-      for (const [x, y, rx, ry] of [[36, 40, 24, 19], [11, 31, 10, 11], [61, 31, 10, 11]]) blob(g, x, y, rx, st[0], st[1], st[3], ry);
-      for (const [x, y, r] of [[8, 42, 6], [64, 42, 6]]) blob(g, x, y, r, st[0], st[1], st[3]);
-      blob(g, 36, 17, 14, st[0], st[1], st[3], 12);
-      // moss on the shoulders and head, pebbles, carved plates
-      g.fillStyle = '#5a8a44'; for (const [x, y, rx] of [[11, 22, 8], [61, 22, 8], [31, 7, 9]]) { g.beginPath(); g.ellipse(x, y, rx, 3, 0, 0, 7); g.fill(); }
-      g.fillStyle = '#8ac060'; for (const [x, y] of [[8, 21], [59, 21], [28, 6]]) g.fillRect(x, y, 3, 1.4);
-      g.strokeStyle = st[3]; g.lineWidth = 1; for (const [x0, y0, x1, y1] of [[20, 30, 52, 30], [16, 46, 56, 46], [36, 24, 36, 58]]) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }
-      // glowing rune cracks
-      g.strokeStyle = rune; g.lineWidth = 1.3; g.shadowColor = rune; g.shadowBlur = 3;
-      for (const path of [[[22, 34], [26, 38], [23, 44], [27, 50]], [[50, 34], [46, 39], [49, 45]], [[8, 26], [12, 32], [10, 36]], [[64, 26], [60, 32]], [[30, 11], [34, 14], [32, 18]], [[44, 12], [41, 16]]]) { g.beginPath(); g.moveTo(...path[0]); for (const p of path.slice(1)) g.lineTo(...p); g.stroke(); }
+    const core = state === 'stunned' ? (Math.floor(t / 6) % 2 ? '#fff4a0' : '#ff7a3a') : '#5a3a2a';
+    const pulse = state === 'stunned' ? 2 : Math.floor(t / 20) % 2, slump = state === 'stunned' ? 3 : 0, raise = state === 'windup' ? -4 : 0;
+    return memo(`warden${eye}${core}${pulse}${slump}${raise}`, () => make(80, 72, (g) => {
+      const TONES = ['#e2dccc', '#b8b0a0', '#8e8676', '#655e52', '#3e3932'];
+      const glow = pulse === 2 ? '#ffe070' : pulse ? '#ffb050' : '#ff8a3a';
+      // a rock: a polygon split into facets from an inner point, each lit by which way it faces
+      function rock(pts, moss = false) {
+        const c = pts.reduce((a, p) => [a[0] + p[0] / pts.length, a[1] + p[1] / pts.length], [0, 0]), ic = [c[0] - 1.5, c[1] - 1.5];
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i], q = pts[(i + 1) % pts.length], nx = q[1] - p[1], ny = -(q[0] - p[0]), n = Math.hypot(nx, ny) || 1;
+          const lit = (-nx * 0.6 - ny * 0.8) / n;        // light from the top left
+          g.fillStyle = TONES[Math.max(0, Math.min(4, Math.round(2 - lit * 1.8)))];
+          g.beginPath(); g.moveTo(ic[0], ic[1]); g.lineTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.closePath(); g.fill();
+        }
+        g.fillStyle = TONES[1]; g.beginPath(); pts.forEach(([x, y], i) => { const px = ic[0] + (x - ic[0]) * 0.45, py = ic[1] + (y - ic[1]) * 0.45; i ? g.lineTo(px, py) : g.moveTo(px, py); }); g.closePath(); g.fill();
+        g.strokeStyle = 'rgba(255,255,240,.35)'; g.lineWidth = 0.7; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); g.lineTo(pts[1][0], pts[1][1]); g.stroke();
+        if (moss) { g.fillStyle = '#5a8a44'; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); g.lineTo(pts[1][0], pts[1][1]); g.lineTo(pts[1][0] - 1, pts[1][1] + 2.5); g.lineTo(pts[0][0] + 2, pts[0][1] + 2.5); g.fill(); g.fillStyle = '#8ac060'; g.fillRect(pts[0][0] + 2, pts[0][1] - 0.5, 3, 1.2); }
+      }
+      // rune fire showing in a gap between stones
+      function seam(x0, y0, x1, y1, w = 2.2) { g.strokeStyle = glow; g.lineWidth = w; g.shadowColor = glow; g.shadowBlur = 4; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.shadowBlur = 0; }
+      const y = slump;
+      seam(30, 58, 26, 46 + y); seam(50, 58, 54, 46 + y);                                    // hips
+      seam(22, 28 + y, 15, 34 + y + raise); seam(58, 28 + y, 65, 34 + y + raise);              // shoulders to arms
+      seam(12, 44 + y + raise, 11, 50 + y + raise); seam(68, 44 + y + raise, 69, 50 + y + raise); // elbows
+      seam(34, 18 + y, 46, 18 + y, 2.6);                                                       // neck
+      // legs: two slabs and blocky feet
+      rock([[23, 50], [36, 49], [37, 63], [21, 64]]); rock([[44, 49], [57, 50], [59, 64], [43, 63]]);
+      rock([[17, 63], [38, 62], [39, 70], [15, 70]]); rock([[42, 62], [63, 63], [65, 70], [41, 70]]);
+      // the torso: a broad, uneven slab with a cracked chest plate
+      rock([[22, 22 + y], [58, 22 + y], [62, 38 + y], [54, 52 + y], [26, 52 + y], [18, 38 + y]]);
+      rock([[28, 30 + y], [52, 30 + y], [54, 44 + y], [26, 44 + y]]);
+      // shoulders: big angular stones with moss
+      rock([[10, 22 + y], [26, 18 + y], [30, 30 + y], [18, 36 + y], [7, 31 + y]], true);
+      rock([[54, 18 + y], [70, 22 + y], [73, 31 + y], [62, 36 + y], [50, 30 + y]], true);
+      // arms: stacked blocks ending in heavy fists
+      rock([[8, 34 + y + raise], [19, 35 + y + raise], [17, 45 + y + raise], [7, 44 + y + raise]]);
+      rock([[61, 35 + y + raise], [72, 34 + y + raise], [73, 44 + y + raise], [63, 45 + y + raise]]);
+      rock([[3, 49 + y + raise], [19, 48 + y + raise], [21, 60 + y + raise], [12, 63 + y + raise], [2, 58 + y + raise]]);
+      rock([[61, 48 + y + raise], [77, 49 + y + raise], [78, 58 + y + raise], [68, 63 + y + raise], [59, 60 + y + raise]]);
+      for (const [x, yy] of [[6, 58], [11, 59], [16, 58], [64, 58], [69, 59], [74, 58]]) { g.fillStyle = TONES[4]; g.fillRect(x, yy + y + raise, 1.2, 3); }
+      // the head: a blocky stone sunk between the shoulders, with a heavy brow
+      rock([[30, 4 + y], [50, 4 + y], [53, 13 + y], [48, 21 + y], [32, 21 + y], [27, 13 + y]], true);
+      g.fillStyle = TONES[0]; g.beginPath(); g.moveTo(28, 10 + y); g.lineTo(52, 10 + y); g.lineTo(50, 12.5 + y); g.lineTo(30, 12.5 + y); g.fill();
+      g.fillStyle = '#1c1814'; g.fillRect(32, 13 + y, 6, 3); g.fillRect(42, 13 + y, 6, 3);
+      g.fillStyle = eye; g.shadowColor = eye; g.shadowBlur = 4; g.fillRect(33, 13.6 + y, 4, 1.8); g.fillRect(43, 13.6 + y, 4, 1.8); g.shadowBlur = 0;
+      g.fillStyle = '#1c1814'; g.fillRect(35, 18 + y, 10, 1.6);
+      // rune lines carved into the chest, and the core
+      g.strokeStyle = glow; g.lineWidth = 1; g.shadowColor = glow; g.shadowBlur = 3;
+      for (const pth of [[[30, 33], [33, 36], [31, 40]], [[50, 33], [47, 36], [49, 40]], [[13, 25], [17, 29]], [[67, 25], [63, 29]]]) { g.beginPath(); g.moveTo(pth[0][0], pth[0][1] + y); for (const q of pth.slice(1)) g.lineTo(q[0], q[1] + y); g.stroke(); }
       g.shadowBlur = 0;
-      // the core: shut while it is armoured, blazing when it is stunned
-      g.fillStyle = '#2a2420'; g.beginPath(); g.ellipse(36, 40, 8, 8, 0, 0, 7); g.fill();
-      const cg = g.createRadialGradient(36, 40, 1, 36, 40, 7); cg.addColorStop(0, state === 'stunned' ? '#ffffff' : '#8a6a5a'); cg.addColorStop(0.45, core); cg.addColorStop(1, '#2a1a14'); g.fillStyle = cg; g.beginPath(); g.arc(36, 40, 6.5, 0, 7); g.fill();
-      if (state !== 'stunned') { g.fillStyle = st[2]; g.fillRect(29, 38, 14, 4); g.fillStyle = st[1]; g.fillRect(29, 38, 14, 1.4); }
-      g.fillStyle = '#1e1a16'; g.fillRect(26, 14, 7, 5); g.fillRect(39, 14, 7, 5);
-      g.fillStyle = eye; g.fillRect(27.5, 15.2, 4, 2.4); g.fillRect(40.5, 15.2, 4, 2.4); g.fillStyle = '#fff4c0'; g.fillRect(28.5, 15.2, 1.4, 1);
-      g.fillStyle = '#1e1a16'; g.fillRect(30, 23, 12, 2); for (let x = 31; x < 42; x += 3) g.fillRect(x, 21.5, 1.4, 1.5);
-    }, {levels: 20}));
+      g.fillStyle = '#1c1814'; g.beginPath(); g.moveTo(35, 33 + y); g.lineTo(45, 33 + y); g.lineTo(47, 38 + y); g.lineTo(40, 43 + y); g.lineTo(33, 38 + y); g.fill();
+      const cg = g.createRadialGradient(40, 37.5 + y, 0.5, 40, 37.5 + y, 6); cg.addColorStop(0, state === 'stunned' ? '#ffffff' : '#7a5a4a'); cg.addColorStop(0.5, core); cg.addColorStop(1, '#2a1a12');
+      g.fillStyle = cg; g.beginPath(); g.moveTo(36, 34 + y); g.lineTo(44, 34 + y); g.lineTo(45.5, 38 + y); g.lineTo(40, 42 + y); g.lineTo(34.5, 38 + y); g.fill();
+      if (state !== 'stunned') { rock([[34, 34.5 + y], [46, 34.5 + y], [45, 39 + y], [35, 39 + y]]); }
+    }, {levels: 22, dither: 0.5}));
   }
   function person(who) {
     return memo(`person${who}`, () => make(30, 38, (g) => {
