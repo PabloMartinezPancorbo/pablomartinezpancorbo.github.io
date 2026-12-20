@@ -914,31 +914,13 @@
 
   // ---- the command box, Game Boy style: a text panel and a 2 × 2 menu with a ▶ cursor ----
   const SPEED = 130;
-  const cmd = {cells: [], cursor: 0, onPick: null, onBack: null, interactive: false};
-  function boxText(html) { $('cb-text').innerHTML = html; }
-  function boxMenu(cells, {cursor = 0, onPick = null, onBack = null, interactive = false} = {}) {
-    Object.assign(cmd, {cells, cursor, onPick, onBack, interactive});
-    const m = $('cb-menu'); m.innerHTML = ''; m.hidden = !cells.length;
-    cells.forEach((c, i) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'cb-cell' + (c.disabled ? ' off' : '');
-      b.innerHTML = `<span class="cur">▶</span><span class="lab">${c.label}</span>${c.sub ? `<small>${c.sub}</small>` : ''}`;
-      b.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && cmd.interactive && !c.disabled && cmd.cursor !== i) setCursor(i); });
-      b.addEventListener('click', () => { if (cmd.interactive && !c.disabled) { setCursor(i); press(i); } });
-      m.appendChild(b);
-    });
-    $('cb-info').innerHTML = '';
-    if (cells.length) setCursor(Math.min(cursor, cells.length - 1));
-  }
-  function setCursor(i) {
-    cmd.cursor = i;
-    [...$('cb-menu').children].forEach((b, k) => b.classList.toggle('on', k === i));
-    const c = cmd.cells[i]; $('cb-info').innerHTML = c && c.info ? c.info : '';
-  }
-  function press(i) {
-    const b = $('cb-menu').children[i]; if (!b) return;
-    b.classList.add('press'); setTimeout(() => b.classList.remove('press'), 170);
-    if (cmd.onPick) { const fn = cmd.onPick; fn(cmd.cells[i], i); }
-  }
+  // the command box is the gym's shared Game Boy box (../ui/gbbox.js)
+  const cbox = GBBox.create($('cbox'));
+  const cmd = cbox.state;
+  const boxText = html => cbox.text(html);
+  const boxMenu = (cells, opts) => cbox.menu(cells, opts);
+  const setCursor = i => cbox.setCursor(i);
+  const press = i => cbox.press(i);
   function battleControl(key) {
     if (!battle || spectate || agentRun || !cmd.interactive || playing || !cmd.cells.length) return false;
     const n = cmd.cells.length; let c = cmd.cursor;
@@ -1013,13 +995,7 @@
   }
 
   // an agent chooses: the cursor walks to each option and presses it, so you see what it picked
-  async function walkCursor(to) {
-    let c = cmd.cursor;
-    while (c !== to) {
-      if (c % 2 !== to % 2) c += to % 2 > c % 2 ? 1 : -1; else c += to > c ? 2 : -2;
-      setCursor(c); await sleep(SPEED);
-    }
-  }
+  const walkCursor = to => cbox.walk(to, SPEED, sleep);
   async function showChoices(side, list, who) {
     const taken = [];
     for (const o of list) {
