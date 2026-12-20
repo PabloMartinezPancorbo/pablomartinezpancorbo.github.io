@@ -412,28 +412,6 @@
     <section class="wrap block" id="projects">
       <p class="eyebrow">03 <span>/</span> Independent work</p>
       <h2>Projects</h2>
-      <article class="feature" style="margin-bottom:1.25rem">
-        <div>
-          <p class="eyebrow">Reinforcement learning <span>/</span> Interactive lab</p>
-          <h3>Retro RL Gym</h3>
-          <p>Play ten games in your browser, from Snake to chess, and watch agents learn to play. In the maze, compare a lookup table that memorises one layout with a neural network trained to navigate unfamiliar ones.</p>
-          <a class="btn out" style="margin-top:1.35rem;background:#8cdece;color:#0b2931" href="gym/">Open the gym</a>
-        </div>
-        <a href="gym/maze/" aria-label="Try the maze in Retro RL Gym" style="display:block;padding-top:1rem;color:#8cdece">
-          <svg viewBox="0 0 360 192" aria-hidden="true" style="display:block;width:100%">
-            <defs><pattern id="gym-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.6" fill="#527579"/></pattern></defs>
-            <rect width="360" height="192" fill="url(#gym-dots)"/>
-            <g fill="none" stroke-linejoin="round">
-              <path stroke="#639398" stroke-width="4" d="M3 3H357V189H3Z M48 3V48H96V96H48V144H3 M48 144H96V189 M144 3V48H192V96H144V144H240V96H288V48H240V3 M192 96H216 M288 144H357 M288 144V189 M336 96H357"/>
-              <path stroke="#8cdece" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 8" d="M120 24V168H264V120H324V24"/>
-            </g>
-            <path fill="#ff9568" d="M324 12L336 24 324 36 312 24Z"/>
-            <rect x="110" y="14" width="20" height="20" rx="4" fill="#8cdece"/>
-            <path fill="#0b2931" d="M119 19h3v5h-3zM125 19h3v5h-3z"/>
-          </svg>
-          <span class="out" style="margin-top:.8rem">Try the maze</span>
-        </a>
-      </article>
       <article class="feature">
         <div>
           <p class="eyebrow">Science &amp; education <span>/</span> In development</p>
@@ -461,6 +439,10 @@
         <button type="button" data-show="games" aria-pressed="false">Games</button>
       </div>
       <div class="collection">
+        <a href="gym/" data-category="ai games">
+          <span class="eyebrow out">Reinforcement learning</span><h3>Retro RL Gym</h3>
+          <p>Play ten games in your browser, from Snake to chess, and watch agents learn them: lookup tables, DQN, PPO and a network that learns straight from the pixels.</p>
+        </a>
         <a href="LLM_architecture_explained.html" data-category="ai learning">
           <span class="eyebrow out">AI architecture</span><h3>Transformers at Work</h3>
           <p>Follow a sentence through a real transformer running in your browser, in 3D. Then see the same block in LLMs, BERT, vision transformers, diffusion models and GANs.</p>
@@ -504,10 +486,6 @@
         <a href="DELE_A1_Practice.html?v=80-20261216" data-category="learning">
           <span class="eyebrow out">Spanish · Visual learning</span><h3>DELE A1 Visual Academy</h3>
           <p>Learn beginner Spanish through visual grammar guides and 80 interactive exercises across reading, listening, language use, writing and speaking, with practice and exam modes.</p>
-        </a>
-        <a href="gym/" data-category="ai games">
-          <span class="eyebrow out">Reinforcement learning</span><h3>Retro RL Gym</h3>
-          <p>Play Snake, Pong, checkers or chess, or watch reinforcement learning agents tackle arcade games in your browser.</p>
         </a>
         <a href="https://pablomartinezpancorbo.github.io/fps-game/shoot-the-shooters.html" data-category="games">
           <span class="eyebrow out">WebGL</span><h3>FPS Arena</h3>
