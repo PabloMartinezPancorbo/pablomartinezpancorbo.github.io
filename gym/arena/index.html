@@ -66,12 +66,13 @@
     .handheld .view { border:5px solid #3b3748; border-radius:12px; box-shadow:0 2px 0 #efedf4 }
     .controller { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px clamp(4px,3vw,32px) 5px; max-width:500px; margin:0 auto; user-select:none; touch-action:manipulation; color:#353142 }
     .controller[hidden] { display:none }
-    .dpad { display:grid; grid-template-columns:repeat(3,44px); grid-template-rows:repeat(3,44px); gap:0; touch-action:none }
-    .dpad button,.dpad-center { border:0; background:#353142; color:#f2eff8; font:700 16px/1 var(--mono); display:grid; place-items:center; cursor:pointer; padding:0; box-shadow:inset 0 1px 0 #696477, inset 0 -3px 0 #211e2c }
-    .dpad .up { grid-column:2; grid-row:1; border-radius:9px 9px 0 0 }
-    .dpad .left { grid-column:1; grid-row:2; border-radius:9px 0 0 9px }
-    .dpad .right { grid-column:3; grid-row:2; border-radius:0 9px 9px 0 }
-    .dpad .down { grid-column:2; grid-row:3; border-radius:0 0 9px 9px }
+    .dpad { display:grid; flex:0 0 132px; width:132px; height:132px; grid-template-columns:repeat(3,44px); grid-template-rows:repeat(3,44px); gap:0; touch-action:none }
+    .dpad button,.dpad-center { border:0; background:#353142; color:#f2eff8; font:700 16px/1 var(--mono); display:grid; place-items:center; justify-self:stretch; align-self:stretch; width:44px; height:44px; min-width:44px; min-height:44px; box-sizing:border-box; cursor:pointer; padding:0; margin:0; box-shadow:inset 0 1px 0 #696477, inset 0 -3px 0 #211e2c }
+    .dpad [data-control="up"] { grid-column:2; grid-row:1; border-radius:9px 9px 0 0 }
+    .dpad [data-control="left"] { grid-column:1; grid-row:2; border-radius:9px 0 0 9px }
+    .dpad [data-control="right"] { grid-column:3; grid-row:2; border-radius:0 9px 9px 0 }
+    .dpad [data-control="down"] { grid-column:2; grid-row:3; border-radius:0 0 9px 9px }
+    .dpad button::before,.dpad button::after { content:none; display:none }
     .dpad-center { grid-column:2; grid-row:2; box-shadow:none; cursor:default }
     .dpad-center::after { content:''; width:18px; height:18px; border-radius:50%; border:2px solid #272332 }
     .controller .action-keys { display:flex; align-items:center; gap:10px; transform:rotate(-12deg) }
@@ -183,11 +184,11 @@
 
       <div class="controller" id="controller" role="group" aria-label="Game controls" hidden>
         <div class="dpad" role="group" aria-label="Directional pad">
-          <button class="up" data-control="up" type="button" aria-label="Up">▲</button>
-          <button class="left" data-control="left" type="button" aria-label="Left">◀</button>
+          <button data-control="up" type="button" aria-label="Up">▲</button>
+          <button data-control="left" type="button" aria-label="Left">◀</button>
           <span class="dpad-center" aria-hidden="true"></span>
-          <button class="right" data-control="right" type="button" aria-label="Right">▶</button>
-          <button class="down" data-control="down" type="button" aria-label="Down">▼</button>
+          <button data-control="right" type="button" aria-label="Right">▶</button>
+          <button data-control="down" type="button" aria-label="Down">▼</button>
         </div>
         <div class="action-keys" role="group" aria-label="Action buttons">
           <button data-control="b" type="button" aria-label="B: back or cancel" title="B · Back (X / Esc)">B</button>
@@ -286,6 +287,6 @@
   <script src="agents.js?v=2"></script>
   <script src="sprites.js?v=2"></script>
   <script src="fx.js?v=1"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
