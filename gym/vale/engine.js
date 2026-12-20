@@ -33,11 +33,11 @@
   const cx = e => e.x + e.w / 2, cy = e => e.y + e.h / 2;
   const dist = (a, b) => Math.hypot(cx(a) - cx(b), cy(a) - cy(b));
 
-  function create({mode = 'quest', seed = 1} = {}) {
+  function create({mode = 'quest', seed = 1, manualItems = false} = {}) {
     const rnd = seeded(seed);
     const g = {input: {dx: 0, dy: 0, attack: false, shield: false, use: false, next: false}, prev: {}, events: [], mode};
     const st = g.state = {
-      mode, time: 0, room: null, entry: null, ents: [], flags: {}, opened: {}, chests: {}, msg: null, shop: null, checkpoint: {...WORLD.START}, wave: 0, waveT: 0, won: false, over: false,
+      mode, time: 0, room: null, entry: null, ents: [], flags: {}, opened: {}, chests: {}, msg: null, shop: null, itemMenu: null, checkpoint: {...WORLD.START}, wave: 0, waveT: 0, won: false, over: false,
       player: {x: 0, y: 0, w: 10, h: 10, face: 'down', kx: 0, ky: 0, hp: 6, maxHp: 6, items: {sword: true, shield: true}, arrows: 0, bombs: 0, keys: 0, rupees: 0, swordLevel: 1, sel: null,
         sword: {st: 'idle', t: 0, charge: 0, hit: null}, ifr: 0, shieldUp: false, cool: 0, deaths: 0, walk: 0},
       stats: {kills: 0, hurt: 0, blocked: 0, deflected: 0},
@@ -365,11 +365,32 @@
       const [fx, fy] = FACE[P.face];
       return fx ? {x: fx > 0 ? cx(P) + 2 : cx(P) - 18, y: cy(P) - 11, w: 16, h: 22} : {x: cx(P) - 11, y: fy > 0 ? cy(P) + 2 : cy(P) - 18, w: 22, h: 16};
     }
+    // Human inventory is a modal: browsing never equips or fires an item.
+    // Agents retain the original next-button cycling action for their policies.
+    function ownedItems(){return ITEMS.filter(i=>P.items[i]);}
+    function openItemMenu(){
+      const own=ownedItems();st.itemMenu={cursor:Math.max(0,own.indexOf(P.sel))};
+    }
+    function closeItemMenu(){st.itemMenu=null;}
+    function chooseItem(item){
+      if(!st.itemMenu||!ownedItems().includes(item))return false;
+      P.sel=item;closeItemMenu();emit({type:'select',item});return true;
+    }
+    function itemMenuInput(){
+      const menu=st.itemMenu,own=ownedItems(),inp=g.input,n=own.length;
+      if(edge('use')){closeItemMenu();return;}
+      const dx=Math.sign(inp.dx||0),dy=Math.sign(inp.dy||0),ox=Math.sign(g.prev.dx||0),oy=Math.sign(g.prev.dy||0);
+      if(n){
+        if(edge('next')||(dx>0&&ox<=0)||(dy>0&&oy<=0))menu.cursor=(menu.cursor+1)%n;
+        else if((dx<0&&ox>=0)||(dy<0&&oy>=0))menu.cursor=(menu.cursor+n-1)%n;
+        if(edge('attack'))chooseItem(own[menu.cursor]);
+      }else if(edge('attack'))closeItemMenu();
+    }
     function updatePlayer() {
       const inp = g.input, s = P.sword;
       if (P.ifr > 0) P.ifr--; if (P.cool > 0) P.cool--;
       // pick the next item you own
-      if (edge('next')) { const own = ITEMS.filter(i => P.items[i]); if (own.length) { P.sel = own[(own.indexOf(P.sel) + 1) % own.length]; emit({type: 'select'}); } }
+      if (!manualItems && edge('next')) { const own = ITEMS.filter(i => P.items[i]); if (own.length) { P.sel = own[(own.indexOf(P.sel) + 1) % own.length]; emit({type: 'select'}); } }
       P.shieldUp = !!inp.shield && P.items.shield && (s.st === 'idle' || s.st === 'charge');
       // the sword: wind-up, a swing with a hitbox, then recovery; keep holding to charge the spin
       if (edge('attack') && s.st === 'idle' && !interact()) { s.st = 'windup'; s.t = 0; s.hit = new Set(); emit({type: 'swing'}); }
@@ -537,6 +558,8 @@
 
     // ---- one step of the world ----
     g.step = function () {
+      if(st.itemMenu){itemMenuInput();g.prev={...g.input};return;}
+      if(manualItems&&!st.msg&&!st.shop&&!st.over&&edge('next')){openItemMenu();g.prev={...g.input};return;}
       st.time++;
       if (st.msg) {
         if (edge('attack') || edge('use')) { st.msg.i++; if (st.msg.i >= st.msg.lines.length) st.msg = null; }
@@ -569,6 +592,7 @@
     };
     g.objective = () => OBJECTIVE[stage()]; g.stage = stage;
     g.shopOffers=shopOffers;g.shopBuy=buy;g.closeShop=closeShop;
+    g.ownedItems=ownedItems;g.chooseItem=chooseItem;g.closeItemMenu=closeItemMenu;
     g.tile = tile; g.tileIn = tileIn; g.WALK_SOLID = WALK_SOLID; g.def = def; g.swordBox = swordBox; g.FACE = FACE; g.T = T; g.lineClear = lineClear;
 
     if (mode === 'arena') {
