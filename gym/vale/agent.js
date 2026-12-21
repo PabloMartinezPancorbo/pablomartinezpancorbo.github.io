@@ -43,6 +43,7 @@
       let value=0,why='';
       if(e.item==='heart'&&P.hp<P.maxHp){value=profile.heart+(critical?75:0);why='recover missing health';}
       if(e.item==='rupee'||e.item==='rupee5'){value=profile.gem+(e.item==='rupee5'?24:0);why='collect diamonds for supplies and upgrades';}
+      if(e.item==='axe'&&!P.items.axe){value=100;why='recover reusable throwing axe';}
       if(e.item==='arrows'&&P.items.bow&&P.arrows<35){value=profile.ammo+(P.arrows<6?24:0);why='replenish arrows';}
       if(e.item==='bombsP'&&P.items.bombs&&P.bombs<12){value=profile.ammo+(P.bombs<3?30:0);why='replenish bombs';}
       if(!value)continue;
@@ -128,7 +129,8 @@
       }
       // choose the weapon for this foe
       let weapon = 'sword', why = '';
-      if ((t.k === 'bat' || t.k === 'archer') && P.items.bow && P.arrows > 0 && d > 34 && g.lineClear(P, t)) { weapon = 'bow'; why = t.k === 'bat' ? 'bats are hard to reach: arrows' : 'archer at range: shoot back'; }
+      if(P.items.axe&&d>=24&&d<=65&&aligned&&g.lineClear(P,t)&&t.k!=='warden'&&(t.k!=='knight'||t.stun)&&t.hp>=2){weapon='axe';why='clear medium-range shot: double arrow damage without consuming ammunition';}
+      else if ((t.k === 'bat' || t.k === 'archer') && P.items.bow && P.arrows > 0 && d > 34 && g.lineClear(P, t)) { weapon = 'bow'; why = t.k === 'bat' ? 'bats are hard to reach: arrows' : 'archer at range: shoot back'; }
       else if (t.k === 'knight' && !t.stun && P.items.boomerang && !st.ents.some(e => e.k === 'boomerang')) { weapon = 'boomerang'; why = 'stun the knight: its guard drops'; }
       else if (t.k === 'warden') { weapon = t.st === 'stunned' ? 'sword' : (P.bombs > 0 ? 'bombs' : 'sword'); why = t.st === 'stunned' ? 'its core is open: sword!' : 'stone hide: only bombs hurt it'; }
       else if (t.k === 'slime' && foes.filter(e => e.k === 'slime').length >= 3 && P.items.boomerang && d > 30 && aligned) { weapon = 'boomerang'; why = 'a crowd of slimes: stun them'; }
@@ -143,7 +145,7 @@
         const n = Math.hypot(dx, dy) || 1; inp.dx = dx / n; inp.dy = dy / n;
         press('use', inp); think('shoot', weapon, t, why); return inp;
       }
-      if (weapon === 'bow') {
+      if (weapon === 'bow'||weapon==='axe') {
         if (!aligned) { if (Math.abs(dx) < Math.abs(dy)) inp.dx = Math.sign(dx); else inp.dy = Math.sign(dy); think('shoot', weapon, t, `${why}; lining up`); return inp; }
         if (P.face !== toward) { turn(inp, toward); think('shoot', weapon, t, `${why}; turning`); return inp; }
         press('use', inp); think('shoot', weapon, t, why); return inp;
