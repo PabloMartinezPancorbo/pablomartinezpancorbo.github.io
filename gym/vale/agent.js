@@ -141,7 +141,7 @@
       }
       // choose the weapon for this foe
       let weapon = 'sword', why = '';
-      if(P.items.axe&&d>=24&&d<=65&&aligned&&g.lineClear(P,t)&&t.k!=='warden'&&(t.k!=='knight'||t.stun)&&t.hp>=2){weapon='axe';why='clear medium-range shot: double arrow damage without consuming ammunition';}
+      if(P.items.axe&&d>=24&&d<=Math.min(65,g.axeRange(toward))&&aligned&&g.lineClear(P,t)&&t.k!=='warden'&&(t.k!=='knight'||t.stun)&&t.hp>=2){weapon='axe';why='clear medium-range shot: double arrow damage without consuming ammunition';}
       else if ((t.k === 'bat' || t.k === 'archer') && P.items.bow && P.arrows > 0 && d > 34 && g.lineClear(P, t)) { weapon = 'bow'; why = t.k === 'bat' ? 'bats are hard to reach: arrows' : 'archer at range: shoot back'; }
       else if (t.k === 'knight' && !t.stun && P.items.boomerang && !st.ents.some(e => e.k === 'boomerang')) { weapon = 'boomerang'; why = 'stun the knight: its guard drops'; }
       else if (t.k === 'warden') { weapon = t.st === 'stunned' ? 'sword' : (P.bombs > 0 ? 'bombs' : 'sword'); why = t.st === 'stunned' ? 'its core is open: sword!' : 'stone hide: only bombs hurt it'; }
@@ -217,3 +217,4 @@
   const api = {create, ACTIONS, observe, PROFILES, pickup};
   if (isNode) module.exports = api; else root.ValeAgent = api;
 })(typeof self !== 'undefined' ? self : this);
+

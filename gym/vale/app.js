@@ -10,8 +10,8 @@
   const FX = ArenaFX.create();
   const box = GBBox.create($('vbox'), {ids: 'v-'}); box.show(false);
   const SAVE = 'ember-vale-v1', CAST_SAVE='ember-vale-cast-v1';
-  let castConfig=ValeCast.normalise(),hasCast=false;
-  try{const data=JSON.parse(localStorage.getItem(CAST_SAVE));if(data){castConfig=ValeCast.normalise(data);hasCast=true;}}catch{}
+  let castConfig=ValeCast.normalise(),hasCast=false,needsName=false;
+  try{const data=JSON.parse(localStorage.getItem(CAST_SAVE));if(data){castConfig=ValeCast.normalise(data);hasCast=true;needsName=!data.heroName;}}catch{}
   const creatorDialog=$('cast-dialog'),creator=ValeCreator.create(creatorDialog,applyCast);
   const atlasDialog=$('world-atlas'), atlas=ValeAtlas.create(atlasDialog,ValeWorld.ROOMS);
 
@@ -160,13 +160,13 @@ const tapped = new Set();
     document.querySelectorAll('.pad-btn.down').forEach(b=>b.classList.remove('down'));
   }
   function updateCastSummary(){
-    const target=ValeCast.target(g?.state.cast||castConfig);$('cast-summary').textContent='Rescue '+target;$('story-target').textContent=target;
+    const cast=g?.state.cast||castConfig,target=ValeCast.target(cast);$('cast-summary').textContent=cast.heroName+' · Rescue '+target;$('story-target').textContent=target;
   }
   function openCreator(fresh=false,initial=false){
     if(atlas.open||creator.open)return;clearGameInput();creator.show(g?.state.cast||castConfig,fresh,initial);
   }
   function applyCast(next,fresh){
-    castConfig=ValeCast.normalise(next);hasCast=true;
+    castConfig=ValeCast.normalise(next);hasCast=true;needsName=false;
     try{localStorage.setItem(CAST_SAVE,JSON.stringify(castConfig));}catch{}
     if(fresh){try{localStorage.removeItem(SAVE);}catch{}start('quest',true);}
     else if(isRace()){for(const lane of race.lanes)lane.game.setCast(castConfig);}
@@ -175,7 +175,7 @@ const tapped = new Set();
     updateCastSummary();goal={text:'',t:0};
   }
   $('customise-cast').addEventListener('click',()=>openCreator());
-  creatorDialog.addEventListener('close',()=>{if(!hasCast){hasCast=true;try{localStorage.setItem(CAST_SAVE,JSON.stringify(castConfig));}catch{}}clearGameInput();acc=0;last=performance.now();$('customise-cast').focus({preventScroll:true});});
+  creatorDialog.addEventListener('close',()=>{if(!hasCast||needsName){hasCast=true;needsName=false;try{localStorage.setItem(CAST_SAVE,JSON.stringify(castConfig));}catch{}}clearGameInput();acc=0;last=performance.now();$('customise-cast').focus({preventScroll:true});});
   function openAtlas(){
     if(!g||atlas.open||creator.open)return;
     clearGameInput();
@@ -438,7 +438,7 @@ const tapped = new Set();
   function dialogue(t) {
     if(g.state.shop||g.state.itemMenu){box.show(false);lastMsg=null;popupT=0;return;}
     const m = g.state.msg;
-    if (m) { const key = m.lines[m.i]; if (key !== lastMsg) { box.show(true); box.menu([]); box.text(key + ' <span class="cb-more">▼</span>'); lastMsg = key; } popupT = 0; return; }
+    if (m) { const key = m.lines[m.i]; if (key !== lastMsg) { box.show(true); box.menu([]); box.text(key.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])) + ' <span class="cb-more">▼</span>'); lastMsg = key; } popupT = 0; return; }
     if (lastMsg !== null) { lastMsg = null; box.show(false); }
     if (popupT > 0 && --popupT === 0) box.show(false);
   }
@@ -603,7 +603,7 @@ const tapped = new Set();
     render(); renderShop(); renderItemMenu(); agentPanel(); renderRace();
   }
   start('quest');
-  if(!hasCast)openCreator(false,true);
+  if(!hasCast||needsName)openCreator(false,true);
   requestAnimationFrame(loop);
 })();
 

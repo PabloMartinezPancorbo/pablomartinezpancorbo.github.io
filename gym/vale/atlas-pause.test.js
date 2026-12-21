@@ -20,7 +20,7 @@ vm.createContext(sandbox);
 let source=fs.readFileSync(require('node:path').join(__dirname,'app.js'),'utf8');
 // Replace only visual rendering functions. Exercise the real app's start, input,
 // atlas event handlers, game/race state and fixed-timestep simulation loop.
-source=source.replace("  start('quest');\n  if(!hasCast)openCreator(false,true);\n  requestAnimationFrame(loop);",`  render=()=>{};renderShop=()=>{};renderItemMenu=()=>{};agentPanel=()=>{};renderRace=()=>{};handle=()=>{};
+source=source.replace("  start('quest');\n  if(!hasCast||needsName)openCreator(false,true);\n  requestAnimationFrame(loop);",`  render=()=>{};renderShop=()=>{};renderItemMenu=()=>{};agentPanel=()=>{};renderRace=()=>{};handle=()=>{};
   start('quest');globalThis.testHooks={loop,start,openAtlas,openCreator,applyCast,get game(){return g},get race(){return race},runRace(){raceRunning=true}};`);
 vm.runInContext(source,sandbox);const h=sandbox.testHooks;
 function ticks(n){for(let i=0;i<n;i++){time+=1000/60;h.loop(time);}}

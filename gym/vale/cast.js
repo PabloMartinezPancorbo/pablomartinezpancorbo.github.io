@@ -35,6 +35,24 @@
   jade:{label:'Jade Warden',tones:['#d4ddbc','#a2b78b','#728f68','#4e6551','#2c4038'],glow:['#66c76c','#b2ec75','#eaffa9']},
   void:{label:'Void Warden',tones:['#d0c0ec','#a58fca','#756393','#4e3e6e','#292240'],glow:['#9c66ed','#e49cf1','#fff1ff']}
  };
+ // Hand-crafted fantasy names: varied phonetic inspirations, no gender restrictions.
+ // These are a reusable pool, not character names borrowed from other games.
+ const DEFAULT_NAME='Rivenor';
+ const HERO_NAMES=Object.freeze([
+  'Rivenor','Vaelith','Eldran','Thessara','Caerith','Maelune','Aevrin','Bryndel','Nyveris','Orvella',
+  'Solenvar','Ilyrra','Zariven','Almeya','Veyrion','Naylith','Orraven','Liorenne','Kaelora','Ardelin',
+  'Sahirven','Azrayel','Nourvane','Leyzara','Ishvani','Mireyan','Ravethra','Daryune','Amariv','Zoraya',
+  'Kiyoren','Aomira','Sorukai','Renmori','Tavien','Yunvara','Kazuren','Lianori','Ayumel','Hoshivar',
+  'Nyalori','Zubaren','Esiara','Kavulo','Abeniir','Niamora','Tairuvan','Marazul','Intayen','Yaravé'
+ ]);
+ function normalName(value){
+  const clean=typeof value==='string'?value.replace(/[\u0000-\u001f\u007f-\u009f]/g,' ').trim().replace(/\s+/gu,' '):'';
+  return Array.from(clean).slice(0,32).join('')||DEFAULT_NAME;
+ }
+ function randomName(previous='',rng=Math.random){
+  const pool=HERO_NAMES.filter(name=>name!==previous);
+  return pool[Math.max(0,Math.min(pool.length-1,Math.floor(rng()*pool.length)))];
+ }
  const bodyFor=g=>g==='female'?'curved':g==='male'?'broad':'straight';
  const pick=(obj,key,fallback)=>Object.prototype.hasOwnProperty.call(obj,key)?key:fallback;
  const normalPerson=(p={},fallback={gender:'neutral',body:'straight',skin:'fair',style:'spiky',hair:'auburn'})=>{
@@ -45,7 +63,7 @@
   c=c||{};
   const hero=normalPerson(c.hero);
   const rescue={...normalPerson(c.rescue,{gender:'female',body:'curved',skin:'fair',style:'long',hair:'blond'}),role:pick(ROLES,c.rescue?.role,'heir')};
-  return {hero,rescue,warden:pick(WARDENS,c.warden,'ember')};
+  return {heroName:normalName(c.heroName),hero,rescue,warden:pick(WARDENS,c.warden,'ember')};
  }
  function title(p){
   const role=p.role,g=p.gender;
@@ -73,8 +91,8 @@
  function randomise(rng=Math.random){
   const sample=obj=>{const keys=Object.keys(obj);return keys[Math.min(keys.length-1,Math.floor(rng()*keys.length))];};
   const person=()=>{const gender=sample(GENDERS);return {gender,body:bodyFor(gender),skin:sample(SKINS),style:sample(STYLES),hair:sample(HAIR)};};
-  return {hero:person(),rescue:{...person(),role:sample(ROLES)},warden:sample(WARDENS)};
+  return {heroName:randomName('',rng),hero:person(),rescue:{...person(),role:sample(ROLES)},warden:sample(WARDENS)};
  }
- const api={SKINS,HAIR,STYLES,GENDERS,BODIES,ROLES,WARDENS,bodyFor,normalise,title,target,rescuePreset,randomise};
+ const api={SKINS,HAIR,STYLES,GENDERS,BODIES,ROLES,WARDENS,DEFAULT_NAME,HERO_NAMES,normalName,randomName,bodyFor,normalise,title,target,rescuePreset,randomise};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.ValeCast=api;
 })(typeof self!=='undefined'?self:this);
