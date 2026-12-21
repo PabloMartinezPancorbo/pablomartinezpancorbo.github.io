@@ -24,6 +24,19 @@
     .legend .netl i { background:var(--ink) }
     .compare .chip.primary { margin-top:1em }
     .compare .status { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-top:.8em; min-height:1.3em }
+  
+    .pong-shell{box-sizing:border-box;padding:9px;border:1px solid #4b4a48;border-radius:13px 13px 21px 21px;background:linear-gradient(145deg,#57514b,#292a2e);box-shadow:inset 0 2px 1px #fff3,0 4px 0 #1d1d20,0 7px 12px #0003}
+    .pong-marquee{display:flex;justify-content:space-between;align-items:center;padding:8px 5px;margin-bottom:6px;background:#22252b;border:1px solid #736550;border-radius:5px;color:#c8bca7;font:600 8px/1 var(--mono);letter-spacing:.09em}
+    .pong-marquee b{color:#ffe4ad;font-size:22px;letter-spacing:.18em;text-shadow:0 0 7px #ffc66b66}.pong-marquee span:first-child{color:#9be4a8}
+    .pong-bezel{background:#11141b;border:1px solid #090a0d;padding:5px;border-radius:8px}
+    .pong-shell .board{border-radius:4px;overflow:hidden}
+    .pong-shell .pad{grid-template-columns:repeat(2,minmax(56px,88px));grid-template-rows:54px;gap:16px;margin:10px 0 4px;padding:8px;background:linear-gradient(155deg,#494744,#333439);border-radius:8px;border-top:1px solid #8b8273}
+    .pong-shell .pad button{padding:0;border:1px solid #181a20;border-radius:11px;background:linear-gradient(#ded5c1,#a99e88);box-shadow:inset 0 2px 1px #fff8,0 4px 0 #645b4c;color:#292a30;font-size:0;touch-action:none}
+    .pong-shell .pad button::before,.pong-shell .pad button::after{content:none!important;display:none!important}
+    .pong-shell .pad button span{font-size:23px;line-height:1}
+    .pong-shell .pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #645b4c;background:#b4a88e}
+    .pong-footer{display:flex;justify-content:space-between;align-items:center;color:#c8bca7;font:600 8px/1 var(--mono);letter-spacing:.1em;margin:8px 4px 3px}
+    .pong-footer i{width:29px;height:10px;background:repeating-linear-gradient(115deg,#a59a87 0 2px,transparent 2px 5px)}
   </style>
 </head>
 <body>
@@ -46,7 +59,7 @@
 
     <main class="stage" id="stage" data-mode="agent">
       <div>
-        <div class="board">
+        <div class="pong-shell"><div class="pong-marquee" aria-hidden="true"><span>● POWER</span><b>PONG</b><span>1972 STYLE</span></div><div class="pong-bezel"><div class="board">
           <canvas id="board" aria-label="Pong court"></canvas>
           <div class="score play-only" aria-live="polite"><span id="s-you">0</span><span id="s-agent">0</span></div>
           <div class="overlay" id="overlay" hidden>
@@ -55,10 +68,11 @@
             <button class="btn" id="ov-btn" type="button">Start</button>
           </div>
         </div>
-        <div class="pad play-only" aria-label="Paddle buttons">
-          <button class="up" data-move="-1" type="button" aria-label="Up">↑</button>
-          <button class="down" data-move="1" type="button" aria-label="Down">↓</button>
+        </div><div class="pad play-only" aria-label="Paddle buttons">
+          <button class="up" data-move="-1" type="button" aria-label="Up"><span aria-hidden="true">▲</span></button>
+          <button class="down" data-move="1" type="button" aria-label="Down"><span aria-hidden="true">▼</span></button>
         </div>
+        <div class="pong-footer" aria-hidden="true"><span>RETRO · TABLE TENNIS</span><i></i></div></div>
         <div class="agent-only" id="inside"></div>
         <div class="agent-only" id="inside-net"></div>
       </div>
