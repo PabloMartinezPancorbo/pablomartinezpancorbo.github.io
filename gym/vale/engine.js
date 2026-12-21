@@ -18,8 +18,9 @@
     knight: {w: 12, h: 12, hp: 4, dmg: 2},
     warden: {w: 28, h: 26, hp: 16, dmg: 2},
   };
-  const ITEMS = ['bow', 'bombs', 'boomerang'];
+  const ITEMS = ['bow', 'bombs', 'boomerang', 'axe'];
   const ITEM_TEXT = {
+    axe: 'You earned the throwing AXE! Retrieve it after every throw.',
     bow: 'You found the BOW and 15 arrows! Choose it with the item button, then fire in the direction you face.',
     bombs: 'You found BOMBS! Place one, step back: the blast breaks cracked walls and armour alike.',
     boomerang: 'You found the BOOMERANG! It flies out and returns, stunning foes and striking far-off switches.',
@@ -43,6 +44,7 @@
       stats: {kills: 0, hurt: 0, blocked: 0, deflected: 0},
     };
     const P = st.player;
+    const droppedAxes = new Map();
     // A shared session owns room entities, doors and quest switches; each player owns
     // their health, loadout, chest claims, checkpoint and menu.
     if(shared){
@@ -153,6 +155,7 @@
       if(shared&&!existing)shared.rooms.set(key,{ents:[],wave:0,waveT:90});
       st.ents=shared?shared.rooms.get(key).ents:[];
       const d = def();
+      if(!shared && droppedAxes.has(key)) st.ents.push(droppedAxes.get(key));
       if (d.checkpoint) st.checkpoint = {room: key, ...d.checkpoint};
       if(!existing){
       for (const s of d.spawns) {
@@ -320,6 +323,7 @@
     // Merchant transactions are enforced in the engine, not just the UI.
     function shopOffers() {
       const offers=[
+        {id:'axe',label:'Replacement throwing axe',price:8,available:!!P.items.axeUnlocked&&!P.items.axe,why:'Win the knight arena first or retrieve your axe'}, 
         {id:'arrows',label:'Arrows × 10',price:2,available:!!P.items.bow && P.arrows<40,why:!P.items.bow?'Find the bow first':P.arrows>=40?'Quiver stocked':''},
         {id:'bombs',label:'Bombs × 4',price:3,available:!!P.items.bombs && P.bombs<14,why:!P.items.bombs?'Find the bomb satchel first':P.bombs>=14?'Satchel stocked':''},
         {id:'heal',label:'Restore hearts',price:2,available:P.hp<P.maxHp,why:P.hp===P.maxHp?'Full health':''},
@@ -341,6 +345,7 @@
       else if(id==='bombs')P.bombs=Math.min(14,P.bombs+4);
       else if(id==='heal')P.hp=P.maxHp;
       else if(id==='blade')P.swordLevel=2;
+      else if(id==='axe'){P.items.axe=true;P.sel='axe';for(const a of droppedAxes.values())a.dead=true;droppedAxes.clear();}
       else if(id==='emergency-arrow')P.arrows=1;
       else if(id==='emergency-bomb')P.bombs=1;
       st.shop.note='Purchased: '+o.label;emit({type:'purchase',item:id,price:o.price});return true;
@@ -387,6 +392,7 @@
       e.open = true; st.chests[e.id] = true; if(shared)shared.claimed[e.id]=true;
       const it = e.item;
       if(it==='manuscript'){P.items.manuscript=true;emit({type:'chest',item:it,x:cx(e),y:e.y});say(['You found Daniel’s family manuscript. Return it to Daniel in Emberford.']);return;}
+      if(it==='axe'){P.items.axe=true;P.items.axeUnlocked=true;P.sel='axe';}
       if (it === 'bow') { P.items.bow = true; P.arrows += 15; P.sel = 'bow'; }
       if (it === 'bombs') { P.items.bombs = true; P.bombs += 8; P.sel = 'bombs'; }
       if (it === 'boomerang') { P.items.boomerang = true; P.sel = 'boomerang'; }
@@ -398,6 +404,11 @@
     function useItem() {
       if (!P.sel || P.cool > 0) return;
       const [fx, fy] = FACE[P.face];
+      if(P.sel==='axe'){
+        if(!P.items.axe){emit({type:'empty'});return;}
+        P.items.axe=false;P.cool=20;
+        st.ents.push({k:'axeFlight',owner:playerId,x:cx(P)-4+fx*10,y:cy(P)-4+fy*10,w:8,h:8,vx:fx*3.4,vy:fy*3.4,t:0});return;
+      }
       if (P.sel === 'bow') {
         if (P.arrows <= 0) { emit({type: 'empty'}); return; }
         P.arrows--; P.cool = 16;
@@ -568,6 +579,12 @@
     // ---- everything else that moves ----
     function updateThing(e) {
       e.t = (e.t || 0) + 1;
+      if(e.k==='axeFlight'){
+        const nx=e.x+e.vx,ny=e.y+e.vy;
+        let stop=solidAt(nx+4,ny+4,'shot')||e.t>(e.vx?34:22);
+        if(!stop){e.x=nx;e.y=ny;for(const o of st.ents){if(o.enemy&&!o.dead&&overlap(e,o)){hurtEnemy(o,2,{x:cx(e)-e.vx*4,y:cy(e)-e.vy*4},'axe');stop=true;break;}}}
+        if(stop){e.dead=true;const a={k:'pickup',item:'axe',owner:e.owner,x:e.x,y:e.y,w:10,h:10,life:Infinity,t:0};st.ents.push(a);if(!shared)droppedAxes.set(st.room,a);}return;
+      }
       if (e.k === 'arrow' || e.k === 'rock') {
         e.x += e.vx; e.y += e.vy;
         if (e.mine) {
@@ -613,6 +630,7 @@
       if (it.item === 'heart') P.hp = Math.min(P.maxHp, P.hp + 2);
       if (it.item === 'rupee') P.rupees += 1;
       if (it.item === 'rupee5') P.rupees += 5;
+      if(it.item==='axe'){P.items.axe=true;P.items.axeUnlocked=true;P.sel='axe';droppedAxes.delete(st.room);}
       if (it.item === 'arrows') P.arrows += it.count ?? 5;
       if (it.item === 'bombsP') P.bombs += 3;
       emit({type: 'pickup', item: it.item, x: cx(it), y: cy(it)});
