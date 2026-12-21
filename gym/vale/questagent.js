@@ -126,6 +126,7 @@
     }
     function plan(g) {
       const st = g.state, P = st.player, stage = g.stage(), here = st.room;
+      if(P.hp<P.maxHp&&(here==='over:0,0'||(here.startsWith('over:')&&P.hp/P.maxHp<=profile.healAt))){const well=beside('over:0,0',7,6,'talk','restore full health at the free village fountain');if(route(g,well.stand))return well;}
       const urgent=(stage==='eye'&&P.arrows===0)||(stage==='wall'&&P.bombs===0);
       for(const m of World.MERCHANTS){
         if((m.room===here&&purchase(g))||(urgent&&purchase(g,true)&&m.room===(stage==='eye'?'over:0,0':'dun:0,0'))){
