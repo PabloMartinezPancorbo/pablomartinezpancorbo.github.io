@@ -555,6 +555,24 @@ const tapped = new Set();
     for (const e of st.ents) items.push({y: (e.y + e.h) * AR + (e.k === 'bat' ? 30 : 0), draw: () => drawEntity(e, t)});
     for(const {game,i} of visiblePlayers){const p=game.state.player;items.push({y:(p.y+p.h)*AR,draw:()=>drawPlayer(t,game,i)});}
     items.sort((a, b) => a.y - b.y).forEach(d => d.draw());
+    // House roofs are foreground occluders, independent of actor/tree foot depth.
+    // Use the same sprite, placement and palette order as ART.room; clip to roof
+    // and chimney only, so characters in front of the walls remain visible.
+    let roofN = 0;
+    for (let y = 0; y < 10; y++) for (let x = 0; x < 15; x++) {
+      if (g.tile(x,y) !== 'h' || g.tile(x-1,y) === 'h' || g.tile(x,y-1) === 'h') continue;
+      const roof = ART.house(['red','blue','brown','green'][roofN++ % 4]);
+      ac.save();
+      ac.translate(x*32-8,y*32-20);
+      ac.scale(112/96,116/96);
+      ac.beginPath();
+      ac.moveTo(1,49); ac.lineTo(48,3); ac.lineTo(95,49); ac.closePath();
+      ac.rect(67,5,11,24);
+      ac.clip();
+      ac.imageSmoothingEnabled = false;
+      ac.drawImage(roof,0,0);
+      ac.restore();
+    }
     // to the screen, with shake from the effects
     const [ox, oy] = FX.offset();
     ctx.save(); ctx.translate(ox, oy);
