@@ -161,6 +161,11 @@
       // knights: orbit at a safe distance round to their back, then step in and strike
       if (t.k === 'knight' && !t.stun && st.ents.some(e => e.k === 'boomerang')) { inp.dx = -Math.sign(dx) * (d < 40 ? 1 : 0); inp.dy = -Math.sign(dy) * (d < 40 ? 1 : 0); think('wait', 'boomerang', t, 'boomerang in flight: keeping clear'); return inp; }
       if (t.k === 'knight' && !t.stun) {
+        const guard=FACE[t.face];
+        if(d<=22&&(guard[0]*(px-cx(t))+guard[1]*(py-cy(t)))/Math.max(1,d)<=0.35){
+          if(P.face!==toward){turn(inp,toward);think('strike','sword',t,'exposed knight flank: aim sword');return inp;}
+          press('attack',inp);think('strike','sword',t,'exposed knight flank: swing sword now');return inp;
+        }
         const [fx, fy] = FACE[t.face], ang = Math.atan2(py - cy(t), px - cx(t)), behind = Math.atan2(-fy, -fx);
         let diff = behind - ang; while (diff > Math.PI) diff -= 2 * Math.PI; while (diff < -Math.PI) diff += 2 * Math.PI;
         if ((fx*(px-cx(t))+fy*(py-cy(t)))/Math.max(1,d)>0.15) {
