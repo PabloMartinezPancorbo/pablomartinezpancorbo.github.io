@@ -125,10 +125,10 @@
       }
       const openChest = (room, id, x, y, label) => beside(room, x, y, 'talk', label);
       switch (stage) {
-        case 'bow': return openChest('over:1,-1', 'bow', 8, 5, 'open the chest in Whisperwood: the bow');
+        case 'bow': return P.items.manuscript ? beside('over:0,0',11,6,'talk','return the manuscript to Daniel for the bow') : openChest('over:1,-1','bow',8,5,'recover Daniel’s manuscript in Whisperwood');
         case 'eye': {
-          const stand = [3, 4, 5, 6].map(y => ['over:2,-1', 8, y, 'up']);
-          return {label: 'shoot an arrow into the eye above the shrine door', act: 'shoot', item: 'bow', room: 'over:2,-1', stand};
+          const stand = [3, 4, 5, 6].map(y => ['over:2,-2', 8, y, 'up']);
+          return {label: 'shoot an arrow into the eye above the shrine door', act: 'shoot', item: 'bow', room: 'over:2,-2', stand};
         }
         case 'hall': {
           const chest = here === 'dun:0,-1' && ent(g, 'chest', e => e.item === 'key' && (!e.open||(st.shared&&!st.chests[e.id])));
