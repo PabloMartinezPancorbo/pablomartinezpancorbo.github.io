@@ -95,8 +95,9 @@
 
     'over:-1,0': {name:"Emberford market",theme:'over',music:'village',rows:R(["TTTTTTTTTTTTTTT","T.hhh.....hhh.T","T.hhh.....hhh.T","T.hhh.....hhh.T","T.....===......","T.....===......","T.....===......","T.hhh.....hhh.T","T.hhh.....hhh.T","TTTTTT...TTTTTT"]),spawns:[{"k":"npc","x":5,"y":3,"who":"merchant","shop":"Emberford market"},{"k":"sign","x":9,"y":6,"say":["South: the village gardens. East: the village square."]}]},
     'over:0,1': {name:"Emberford commons",theme:'over',music:'village',rows:R(["TTTTTT...TTTTTT","T.hhh.....hhh.T","T.hhh.....hhh.T","T.hhh.....hhh.T",".......=......T",".......=......T",".......=......T","T.....===.....T","T.,.........,.T","TTTTTTTTTTTTTTT"]),spawns:[{"k":"npc","x":9,"y":6,"who":"girl","say":["Welcome to the commons. West: the village gardens."]}]},
-    'over:-1,1': {name:"Emberford gardens",theme:'over',music:'village',rows:R(["TTTTTT...TTTTTT","T.,.........,.T","T..b.......b..T","T.....===.....T","T..............","T.....===......","T.....===......","T..b.......b..T","T.,.........,.T","TTTTTTTTTTTTTTT"]),spawns:[{"k":"sign","x":5,"y":3,"say":["North: the market. East: the commons."]}]},
+    'over:-1,1': {name:"Emberford gardens",theme:'over',music:'village',rows:R(["TTTTTT...TTTTTT","T.,.........,.T","T..b.......b..T","T.....===.....T","T..............","T.....===......","T.....===......","T..b.......b..T","T.,.........,.T","TTTTTT...TTTTTT"]),spawns:[{"k":"sign","x":5,"y":3,"say":["North: the market. East: the commons."]}]},
 
+    'over:-1,2': {name:'Emberford knight arena',theme:'arena',rows:R(["XXXXXX...XXXXXX","X.............X","X..i.......i..X","X.............X","X.............X","X.............X","X.............X","X..i.......i..X","X.............X","XXXXXXXXXXXXXXX"]),onClear:{chest:{x:7,y:5,item:'axe',id:'knight-axe'}},spawns:[{k:'knight',x:7,y:5},{k:'sign',x:3,y:2,say:['Defeat the knight to earn the throwing axe.']}]},
     // ---------------- the Warden's shrine ----------------
     'dun:0,0': {name: 'Shrine entrance', theme: 'dun', checkpoint: {x: 7, y: 7}, rows: R([
       'XXXXXX...XXXXXX',
