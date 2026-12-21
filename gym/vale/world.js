@@ -14,12 +14,12 @@
       'T,...TTTTT..,.T',
       'T.hhh.....hhh.T',
       'T.hhh.....hhh.T',
-      'T.hhh=====hhh..',
-      'T....=.,.=.....',
-      'T.,..=.o.=.....',
+      '..hhh=====hhh..',
+      '.....=.,.=.....',
+      '..,..=.o.=.....',
       'T....=====..,.T',
       'T.,.......b...T',
-      'TTTTTTTTTTTTTTT']),
+      'TTTTTT...TTTTTT']),
       spawns: [
         {k: 'npc', x: 6, y: 3, who: 'elder', say: ['Elder Maren: The Warden of the old shrine has woken and carried off Princess Lyra!', 'Take my sword and shield. Hold the sword button to charge a spin: while you spin, arrows break against your blade.', 'Hold the shield button to block whatever comes at your face. The shrine lies north-east, past the forest.']},
         {k: 'npc', x: 11, y: 6, who: 'girl', say: ['Tessa: Someone hid a bow in the forest, north of the meadow. Bats hate arrows!']},
@@ -90,6 +90,10 @@
       'XXXXXXXXXXXXXXX']),
       warps: {'7,7': {room: 'over:2,0', x: 12, y: 2}},
       spawns: [{k: 'chest', x: 7, y: 3, item: 'heart', id: 'grotto-heart'}, {k: 'pickup', x: 5, y: 5, item: 'rupee5'}, {k: 'pickup', x: 9, y: 5, item: 'rupee5'}]},
+
+    'over:-1,0': {name:"Emberford market",theme:'over',music:'village',rows:R(["TTTTTTTTTTTTTTT","T.hhh.....hhh.T","T.hhh.....hhh.T","T.hhh.....hhh.T","T.....===......","T.....===......","T.....===......","T.hhh.....hhh.T","T.hhh.....hhh.T","TTTTTT...TTTTTT"]),spawns:[{"k":"npc","x":5,"y":3,"who":"merchant","shop":"Emberford market"},{"k":"sign","x":9,"y":6,"say":["South: the village gardens. East: the village square."]}]},
+    'over:0,1': {name:"Emberford commons",theme:'over',music:'village',rows:R(["TTTTTT...TTTTTT","T.hhh.....hhh.T","T.hhh.....hhh.T","T.hhh.....hhh.T",".......=......T",".......=......T",".......=......T","T.....===.....T","T.,.........,.T","TTTTTTTTTTTTTTT"]),spawns:[{"k":"npc","x":9,"y":6,"who":"girl","say":["Welcome to the commons. West: the village gardens."]}]},
+    'over:-1,1': {name:"Emberford gardens",theme:'over',music:'village',rows:R(["TTTTTT...TTTTTT","T.,.........,.T","T..b.......b..T","T.....===.....T","T..............","T.....===......","T.....===......","T..b.......b..T","T.,.........,.T","TTTTTTTTTTTTTTT"]),spawns:[{"k":"sign","x":5,"y":3,"say":["North: the market. East: the commons."]}]},
 
     // ---------------- the Warden's shrine ----------------
     'dun:0,0': {name: 'Shrine entrance', theme: 'dun', checkpoint: {x: 7, y: 7}, rows: R([
