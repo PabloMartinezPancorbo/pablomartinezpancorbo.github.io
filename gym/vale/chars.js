@@ -271,6 +271,11 @@
   LOOKS.ivara=civilian('green','violet','curls',['#e0c6a1','#b38c62','#73573e','#4f3c2c'],{body:'curved',robe:true,basket:true,earring:'#f4c58b',iris:'#675899'});
   LOOKS.miroven=civilian('blue','silver','mohawk',['#cfb5ec','#9776b7','#60477f','#403054'],{body:'broad',cape:['#b3dfde','#69b3b1','#3e7578'],pouch:true,headband:['#f5df8b','#af883f'],iris:'#406d94'});
   LOOKS.shrineforge=civilian('brown','silver','braids',['#bac6d9','#758ca5','#4c5e71','#303f51'],{body:'straight',workApron:['#ac7854','#684c35'],hairTie:'#7adbc0',gem:'#9ce7dc',wrist:true,scale:.95});
+  LOOKS.shaman=civilian('blue','silver','braids',['#d9d0a7','#697e8e','#3d526b','#26384a'],{body:'straight',robe:true,staff:true,amulet:true,earring:'#ffcc7a',gem:'#9ef6f3',hairTie:'#fad99a',scale:.96});
+  LOOKS.taviri=civilian('green','black','long',['#e8c68c','#ac8754','#78563b','#493725'],{body:'broad',pouch:true,headband:['#fde2aa','#ba9556'],wrist:true});
+  LOOKS.nelu=civilian('blue','violet','bun',['#e1b5be','#ba7487','#804859','#4d2a3c'],{body:'curved',robe:true,earring:'#ffda91',basket:true});
+  LOOKS.serai=civilian('green','silver','curls',['#f2d6a1','#d0ad65','#967444','#5b492d'],{body:'straight',scarf:['#90eeea','#379eaa','#236678'],headband:['#f6cbdc','#a97583'],scale:.92});
+  LOOKS.kelan=civilian('blue','black','spiky',['#d3edba','#7db17e','#477856','#2e4b3b'],{body:'broad',workApron:['#94724f','#62482f'],shortBeard:true,earring:'#dbffcc'});
   function customLook(who,person,rival){
     const C=root.ValeCast, base=LOOKS[who];
     if(!person||!C||!['hero','heir'].includes(who))return base;

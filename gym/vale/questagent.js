@@ -137,6 +137,12 @@
         }
       }
       const openChest = (room, id, x, y, label) => beside(room, x, y, 'talk', label);
+      if(P.items.bow&&!race&&profileId==='survival'&&!P.items.frostWand){
+        if(P.items.tidePearl)return beside('over:-2,0',6,3,'talk','return the tide pearl to Oshara for the Frost Wand');
+        if(!P.items.tideQuest)return beside('over:-2,0',6,3,'talk','learn the ice quest from Shaman Oshara');
+        if(st.flags['clear:over:-2,1'])return openChest('over:-2,1','tide-pearl',7,8,'claim the earned tide pearl');
+        return {label:'defeat the pearl reef guardians',act:'arrive',room:'over:-2,1',stand:[['over:-2,1',7,5]]};
+      }
       if(P.items.bow&&!race&&!P.items.axeUnlocked){
         const arena='over:-1,2';
         if(here===arena&&ent(g,'chest',e=>e.item==='axe'&&!e.open))return openChest(arena,'knight-axe',7,5,'claim the knight arena throwing axe');
@@ -200,7 +206,7 @@
     // cancel a trip halfway. Remember which obstacle forced a retreat so a second
     // attempt fights through it instead of repeatedly respawning the same foes.
     const progressKey=g=>[g.stage(),!!g.state.flags.gate,!!g.state.player.items.manuscript,
-      !!g.state.player.items.axeUnlocked,!!g.state.player.items.recipe,!!g.state.player.items.recipeDone,
+      !!g.state.player.items.axeUnlocked,!!g.state.player.items.tideQuest,!!g.state.player.items.tidePearl,!!g.state.player.items.frostWand,!!g.state.player.items.recipe,!!g.state.player.items.recipeDone,
       !!g.state.player.items.ore,!!g.state.player.items.oreDone].join('|');
     function updateRecovery(g){
       const st=g.state,P=st.player,here=st.room;
@@ -211,7 +217,7 @@
       // is much closer than town. Do not turn around with usable health.
       if(here==='over:2,-2'&&st.flags.gate)return;
       // Claim a just-earned key item before making a healing detour.
-      if(!P.items.axeUnlocked&&st.flags['clear:over:-1,2'])return;
+      if(!P.items.axeUnlocked&&st.flags['clear:over:-1,2']||P.items.tideQuest&&!P.items.tidePearl&&!P.items.frostWand&&st.flags['clear:over:-2,1'])return;
       const key=progressKey(g), retry=recovered.has(key);
       if(here!=='over:0,0'&&(P.hp/P.maxHp>profile.healAt||retry))return;
       const goal=beside('over:0,0',7,6,'talk','restore full health at the free village fountain');

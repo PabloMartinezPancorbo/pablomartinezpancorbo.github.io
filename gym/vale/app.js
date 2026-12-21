@@ -205,7 +205,7 @@ const tapped = new Set();
   let popupT = 0;
   function itemPopup() {
     const P = g.state.player, own = V.ITEMS.filter(i => P.items[i]); if (!own.length || g.state.msg) return;
-    const name = {bow: 'BOW', bombs: 'BOMBS', boomerang: 'BOOMERANG', axe:'THROWING AXE'}, sub = i => (i === 'bow' ? P.arrows + ' arrows' : i === 'bombs' ? P.bombs + ' left' : i==='axe'?'Retrieve after throwing':'returns');
+    const name = {bow: 'BOW', bombs: 'BOMBS', boomerang: 'BOOMERANG', axe:'THROWING AXE',frostWand:'FROST WAND'}, sub = i => (i === 'bow' ? P.arrows + ' arrows' : i === 'bombs' ? P.bombs + ' left' : i==='axe'?'Retrieve after throwing':i==='frostWand'?'Freezes foes for 4 seconds':'returns');
     const to = own.indexOf(P.sel), from = (to - 1 + own.length) % own.length;
     box.show(true); box.text(agent ? `${agentName()} switches item` : 'Item'); box.menu(own.map(i => ({label: name[i], sub: sub(i)})), {cursor: from});
     box.setCursor(to); box.press(to); popupT = 70;
@@ -222,6 +222,13 @@ const tapped = new Set();
       case 'blast': FX.impact('flame', W2D(e.x, e.y), true); FX.impact('stone', W2D(e.x, e.y), false); break;
       case 'secret': FX.focus(W2D(e.x, e.y)); break;
       case 'fire-breath': spark(e.x,e.y,ValeCast.WARDENS[g.state.cast.warden].glow,12,3,18); break;
+      case 'frost-cast': ring(e.x,e.y,'#a9f7ff',7,1.5,12); break;
+      case 'frost-hit': spark(e.x,e.y,['#bdfbff','#77b9ff','#ffffff'],16,2.4,18);ring(e.x,e.y,'#a9f7ff',12,2,16);break;
+      case 'frost-thaw': spark(e.x,e.y,['#bdfbff','#edfaff'],12,2,14);break;
+      case 'frost-immune': ring(e.x,e.y,'#9cb8d0',12,2,16);break;
+      case 'rift-shield': ring(e.x,e.y,'#b8d9ff',18,2.2,20);break;
+      case 'rift-shield-down': spark(e.x,e.y,['#9cc8ff','#edfaff'],12,2,16);break;
+      case 'rift-eruption': ring(e.x,e.y,ValeCast.WARDENS[g.state.cast.warden].glow[0],18,3.0,18);break;
       case 'riftmaw-open': ring(e.x,e.y,ValeCast.WARDENS[g.state.cast.warden].glow[1],14,1.8,12); break;
       case 'riftmaw-defeated': ring(e.x,e.y,ValeCast.WARDENS[g.state.cast.warden].glow[2],24,3,20); break;
       case 'quake': FX.impact('stone', W2D(e.x, e.y + 8), true); break;
@@ -273,7 +280,10 @@ const tapped = new Set();
         break;
       }
       case 'warden': flashSprite(e, ART.warden(e.st, t, g.state.cast.warden), bx - 40 + (e.st === 'windup' ? (t % 2 ? 2 : -2) : 0), by - 70); break;
-      case 'riftmaw': flashSprite(e,ART.riftmaw(e.st,t,g.state.cast.warden,e.enraged,e.face),bx-56,by-98);break;
+      case 'riftmaw':
+        flashSprite(e,ART.riftmaw(e.st,t,g.state.cast.warden,e.enraged,e.face),bx-56,by-98);
+        if(e.st==='shield'){ac.save();ac.fillStyle='rgba(100,180,255,.20)';ac.strokeStyle='#b2e4ff';ac.lineWidth=3;ac.beginPath();ac.ellipse(bx,by-51,60,52,0,0,Math.PI*2);ac.fill();ac.stroke();ac.strokeStyle='rgba(255,255,255,.85)';ac.lineWidth=1;ac.beginPath();ac.ellipse(bx,by-51,55,47,0,t/12,t/12+4.1);ac.stroke();ac.restore();}break;
+      case 'frostBolt': ac.save();ac.translate(cx(e)*AR,cy(e)*AR-4);ac.rotate(Math.atan2(e.vy,e.vx));ac.fillStyle='#65d8f5';ac.fillRect(-15,-2,16,4);ac.fillStyle='#c6ffff';ac.beginPath();ac.moveTo(8,0);ac.lineTo(0,-6);ac.lineTo(-6,0);ac.lineTo(0,6);ac.closePath();ac.fill();ac.restore();break;
       case 'fireball': ac.save();ac.translate(cx(e)*AR,cy(e)*AR-5);ac.rotate(Math.atan2(e.vy,e.vx));sprite(ART.riftFire(Math.floor(t/4)%3,g.state.cast.warden),-14,-11);ac.restore();break;
       case 'npc':
         if(e.shop)sprite(ART.forge(Math.floor(t/9)%3,g.def().theme==='dun'),bx-30,by-72);
@@ -299,6 +309,12 @@ const tapped = new Set();
         break;
       }
     }
+    if(e.frozen>0&&e.enemy){
+      ac.save();const h=e.k==='bat'?32:37,y=by-h;ac.fillStyle='rgba(102,211,247,.35)';ac.strokeStyle='#baf4ff';ac.lineWidth=1.5;
+      ac.beginPath();ac.moveTo(bx-16,by-3);ac.lineTo(bx-18,y+10);ac.lineTo(bx-8,y);ac.lineTo(bx+9,y+2);ac.lineTo(bx+18,y+13);ac.lineTo(bx+14,by-2);ac.closePath();ac.fill();ac.stroke();
+      ac.strokeStyle='rgba(231,255,255,.85)';ac.beginPath();ac.moveTo(bx-8,y+3);ac.lineTo(bx-5,by-9);ac.moveTo(bx+10,y+5);ac.lineTo(bx+5,by-5);ac.stroke();
+      ac.fillStyle='#152c4e';ac.fillRect(bx-13,y-6,26,3);ac.fillStyle='#8cf4ff';ac.fillRect(bx-13,y-6,26*e.frozen/240,3);ac.restore();
+    }
     if (e.stun > 0 && e.enemy) for (let i = 0; i < 3; i++) { const a = t / 8 + i * 2.1; ac.fillStyle = '#ffd34d'; ac.fillRect(bx + Math.cos(a) * 12 - 1.5, by - (e.k === 'warden' ? 72 : 38) + Math.sin(a) * 3, 3, 3); }
   }
   let ROCK = null;
@@ -323,7 +339,7 @@ const tapped = new Set();
       ac.fillStyle=lane===0?'#255a9b':'#8a3d63';ac.fillRect(bx-6,by-42,12,10);
       ac.font='bold 8px monospace';ac.fillStyle='#fff4e0';ac.textAlign='center';ac.fillText(String(lane+1),bx,by-34);ac.textAlign='left';
     }
-    if (game===g&&moving && P.walk % 14 === 0 && P.walk !== lastDust) { lastDust = P.walk; const out = g.def().theme === 'over' || g.def().theme === 'forest'; spark(cx(P) - fx * 4, P.y + P.h, out ? ['#e8d8b0', '#c8b088', '#a6dc7a'] : ['#c8c0d8', '#9a90b0'], 5, 1.4, 16, 4); }
+    if (game===g&&moving && P.walk % 14 === 0 && P.walk !== lastDust) { lastDust = P.walk; const out = g.def().theme === 'over' || g.def().theme === 'forest' || g.def().theme === 'coast'; spark(cx(P) - fx * 4, P.y + P.h, out ? ['#e8d8b0', '#c8b088', '#a6dc7a'] : ['#c8c0d8', '#9a90b0'], 5, 1.4, 16, 4); }
   }
   let lastDust = -1;
 
@@ -353,7 +369,7 @@ const tapped = new Set();
     ctx.fillStyle = '#ffd34d'; ctx.save(); ctx.translate(ax, ay); ctx.rotate(ang); ctx.fillRect(-4, -10, 8, 20); ctx.fillStyle = '#8a5a2a'; ctx.fillRect(-14, -3, 10, 6); ctx.restore();
   }
   function lighting(t) {
-    const theme = g.def().theme, out = theme === 'over' || theme === 'forest';
+    const theme = g.def().theme, out = theme === 'over' || theme === 'forest' || theme === 'coast';
     if (out) {
       // sun shafts drifting through the trees, then a warm vignette
       ctx.save(); ctx.globalCompositeOperation = 'screen';
@@ -394,7 +410,7 @@ const tapped = new Set();
   }
   const lightMask = document.createElement('canvas'); lightMask.width = 240; lightMask.height = 160;
   function ambient(t) {
-    const theme = g.def().theme, out = theme === 'over' || theme === 'forest';
+    const theme = g.def().theme, out = theme === 'over' || theme === 'forest' || theme === 'coast';
     if (motes.length < (out ? 26 : 22) && Math.random() < 0.3) motes.push(out
       ? {x: Math.random() * 1000 - 20, y: -10, vx: 0.4 + Math.random() * 0.6, vy: 0.5 + Math.random() * 0.6, k: theme === 'forest' && Math.random() < 0.5 ? 'fly' : 'petal', life: 900, ph: Math.random() * 6}
       : {x: Math.random() * 960, y: 640 + 10, vx: (Math.random() - 0.5) * 0.3, vy: -0.25 - Math.random() * 0.3, k: 'dust', life: 900, ph: Math.random() * 6});
@@ -417,6 +433,7 @@ const tapped = new Set();
     ctx.fillStyle = '#1c1424'; ctx.font = '700 22px ui-monospace, monospace'; ctx.textAlign = 'left';
     const count = P.sel === 'bow' ? P.arrows : P.sel === 'bombs' ? P.bombs : '';
     if (count !== '') ctx.fillText('×' + count, 896, 50);
+    if(P.sel==='frostWand'){ctx.font='700 14px ui-monospace, monospace';ctx.fillStyle='#286b8a';ctx.fillText(P.frostCool>0?(P.frostCool/60).toFixed(1)+'s':'Ready',888,50);}
     ctx.font = '700 18px ui-monospace, monospace'; ctx.fillStyle = '#2a8a44'; ctx.fillText('◆' + P.rupees, 896, 76);
     if (P.keys) { ctx.fillStyle = '#a07a10'; ctx.fillText('⚷' + P.keys, 14, 72); }
     if (!adventure() || g.state.room === 'arena:0,0') {
@@ -427,7 +444,7 @@ const tapped = new Set();
         ctx.fillStyle='#332034';ctx.fillRect(329,39,302,15);
         ctx.fillStyle=ValeCast.WARDENS[g.state.cast.warden].glow[0];ctx.fillRect(331,41,298*Math.max(0,boss.hp/boss.maxHp),11);
         ctx.fillStyle='#1c1424';ctx.font='700 15px ui-monospace, monospace';
-        const phase=boss.st==='inhale'?'FIRE BREATH INCOMING':boss.st==='breath'?'DODGE OR SHIELD':boss.st==='recover'?'CORE EXPOSED · STRIKE':boss.st==='wake'?'AWAKENING':boss.enraged?'ENRAGED':'WATCH FOR FIRE';
+        const phase=boss.st==='inhale'?'FIRE BREATH INCOMING':boss.st==='breath'?'DODGE OR SHIELD':boss.st==='recover'?'CORE EXPOSED · STRIKE':boss.st==='wake'?'AWAKENING':boss.st==='shield'?'SHIELD · INVULNERABLE':boss.st==='rushTell'?'WING RUSH INCOMING':boss.st==='rush'?'SIDESTEP THE CHARGE':boss.st==='eruptionTell'?'RADIAL ERUPTION INCOMING':boss.st==='eruption'?'SHIELD AGAINST FIRE':boss.enraged?'ENRAGED · 1.5× SPEED':'WATCH FOR ATTACKS';
         ctx.fillText(phase,480,76);
       }else{gbPanel(330,8,300,56);ctx.fillStyle='#1c1424';ctx.font='700 22px ui-monospace, monospace';ctx.textAlign='center';ctx.fillText(g.state.won||g.state.flags.trial?'ALL WAVES CLEARED':`WAVE ${g.state.wave} / ${g.totalWaves}`,480,44);}
     }
@@ -470,8 +487,8 @@ const tapped = new Set();
     if(signature===itemSignature)return;
     itemSignature=signature;
     const grid=$('item-options');grid.replaceChildren();
-    const names={bow:'Bow',bombs:'Bombs',boomerang:'Boomerang',axe:'Throwing axe'};
-    const detail={bow:P.arrows+' arrows',bombs:P.bombs+' remaining',boomerang:'Reusable',axe:'Retrieve after throwing'};
+    const names={bow:'Bow',bombs:'Bombs',boomerang:'Boomerang',axe:'Throwing axe',frostWand:'Frost Wand'};
+    const detail={bow:P.arrows+' arrows',bombs:P.bombs+' remaining',boomerang:'Reusable',axe:'Retrieve after throwing',frostWand:'4-second freeze · 5-second recharge'};
     $('item-empty').hidden=!!own.length;
     own.forEach((id,i)=>{
       const b=document.createElement('button');b.type='button';b.className='item-option'+(i===menu.cursor?' selected':'');
@@ -521,6 +538,12 @@ const tapped = new Set();
       const x=cx(e)*AR,y=cy(e)*AR,a=Math.atan2(e.aimY,e.aimX),spread=e.enraged?.58:.34,col=ValeCast.WARDENS[st.cast.warden].glow[0];
       ac.save();ac.fillStyle=col;ac.globalAlpha=e.st==='inhale'?.12+.05*Math.sin(t/3):.16;ac.beginPath();ac.moveTo(x,y);ac.arc(x,y,222,a-spread,a+spread);ac.closePath();ac.fill();
       ac.globalAlpha=.68;ac.strokeStyle=col;ac.lineWidth=1.5;ac.setLineDash([6,5]);ac.beginPath();ac.moveTo(x,y);ac.lineTo(x+Math.cos(a-spread)*222,y+Math.sin(a-spread)*222);ac.moveTo(x,y);ac.lineTo(x+Math.cos(a+spread)*222,y+Math.sin(a+spread)*222);ac.stroke();ac.restore();
+    }
+    for(const e of st.ents)if(e.k==='riftmaw'&&['rushTell','rush','eruptionTell','eruption'].includes(e.st)){
+      const x=cx(e)*AR,y=cy(e)*AR,col=ValeCast.WARDENS[st.cast.warden].glow[0];ac.save();ac.strokeStyle=col;ac.fillStyle=col;ac.globalAlpha=e.st.endsWith('Tell')?.30:.16;
+      if(e.st==='rushTell'||e.st==='rush'){const ax=e.aimX||0,ay=e.aimY||1;ac.beginPath();ac.moveTo(x-ay*22,y+ax*22);ac.lineTo(x+ax*160-ay*22,y+ay*160+ax*22);ac.lineTo(x+ax*160+ay*22,y+ay*160-ax*22);ac.lineTo(x+ay*22,y-ax*22);ac.closePath();ac.fill();ac.globalAlpha=.85;ac.lineWidth=2;ac.stroke();}
+      else{ac.beginPath();ac.arc(x,y,65+Math.min(45,e.t)*1.1,0,Math.PI*2);ac.fill();ac.globalAlpha=.8;ac.lineWidth=2;ac.stroke();}
+      ac.restore();
     }
     // shadows, then everything that stands, sorted by its feet
     ac.fillStyle = 'rgba(10,10,30,.32)';

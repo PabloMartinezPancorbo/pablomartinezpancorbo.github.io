@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),W=require('./world'),V=require('./engine'),C=require('./cast');
 const sb={ValeCast:C,Pix:{},console};vm.createContext(sb);vm.runInContext(fs.readFileSync(__dirname+'/chars.js','utf8'),sb);
 const all=Object.entries(W.ROOMS).flatMap(([room,def])=>def.spawns.filter(e=>e.k==='npc').map(e=>({...e,room})));
-assert.equal(all.length,13);
+assert.equal(all.length,18);
 assert.equal(new Set(all.map(e=>e.who)).size,all.length);
 assert.equal(new Set(all.map(e=>e.name)).size,all.length);
 const looks=all.map(e=>{const l=sb.ValeChars.LOOKS[e.who];assert.ok(l,e.who);return l;});
@@ -10,7 +10,7 @@ assert.equal(new Set(looks.map(l=>JSON.stringify(l))).size,all.length);
 for(const tone of ['fair','tan','brown','deep','yellow','blue','green'])assert.ok(looks.some(l=>JSON.stringify(l.skin)===JSON.stringify(C.SKINS[tone].colors)),tone);
 const step=[[1,0,'left'],[-1,0,'right'],[0,1,'up'],[0,-1,'down']];
 const town=['over:0,0','over:-1,0','over:0,1','over:-1,1'];
-for(const room of town.concat('dun:0,0')){
+for(const room of town.concat('dun:0,0','over:-2,0')){
   const def=W.ROOMS[room],g=V.create(),solid=new Set(def.spawns.filter(e=>['npc','chest','sign','heir'].includes(e.k)).map(e=>e.x+','+e.y));
   const open=(x,y)=>x>=0&&x<15&&y>=0&&y<10&&!g.WALK_SOLID.includes(def.rows[y][x])&&!solid.has(x+','+y);
   const starts=[];for(let y=0;y<10;y++)for(let x=0;x<15;x++)if(open(x,y)&&(x===0||x===14||y===0||y===9))starts.push([x,y]);
@@ -34,4 +34,4 @@ for(const room of town.concat('dun:0,0')){
 }
 assert.equal(all.filter(e=>town.includes(e.room)).length,12);
 assert.equal(all.filter(e=>town.includes(e.room)&&e.shop).length,1);
-console.log('PASS 13 individual NPC profiles, four human and three fantasy tones, all room passages connected, every NPC accessible with dialogue or shop, no duplicate town shop');
+console.log('PASS 18 individual NPC profiles, four human and three fantasy tones, all room passages connected, every NPC accessible with dialogue or shop, no duplicate town shop');

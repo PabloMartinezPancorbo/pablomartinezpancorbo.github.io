@@ -94,15 +94,28 @@
       warps: {'7,7': {room: 'over:2,0', x: 12, y: 2}},
       spawns: [{k: 'chest', x: 7, y: 3, item: 'heart', id: 'grotto-heart'}, {k: 'pickup', x: 5, y: 5, item: 'rupee5'}, {k: 'pickup', x: 9, y: 5, item: 'rupee5'}]},
 
-    'over:-1,0': {name:'Emberford archive',theme:'over',music:'village',rows:R(["TTTTTTTTTTTTTTT", "T..HHHHHHH....T", "T..HHHHHHH..,.T", "T..HHHHHHH....T", "T..sssssss=....", "T..sssssss=====", "T.,...=........", "T.b.,===.,b...T", "T..,..=....,..T", "TTTTTT...TTTTTT"]),spawns:[
+    'over:-1,0': {name:'Emberford archive',theme:'over',music:'village',rows:R(["TTTTTTTTTTTTTTT", "T..HHHHHHH....T", "T..HHHHHHH..,.T", "T..HHHHHHH....T", "...sssssss=....", "===sssssss=====", "..,...=........", "T.b.,===.,b...T", "T..,..=....,..T", "TTTTTT...TTTTTT"]),spawns:[
       {k:'npc',x:5,y:4,who:'archivist',name:'Imani',say:['Archivist Imani: Welcome to the town archive. We preserve the history of Emberford and the stories of all its people.','The plaza and gardens are open to everyone. The village forge is east of here.']},
       {k:'npc',x:9,y:5,who:'smith',name:'Rowan',say:['Rowan: I need redstone ore.']},
       {k:'npc',x:12,y:3,who:'nahla',name:'Nahla',face:'left',say:['Nahla: I travel between the hills and the coast collecting stories. Imani always has a new one for me.']},
-      {k:'sign',x:11,y:6,say:['Archive plaza. South: the village gardens. East: the village square.']}
+      {k:'sign',x:11,y:6,say:['Archive plaza. West: the Tideglass coast. South: the village gardens. East: the village square.']}
     ]},
     'over:0,1': {name:"Emberford commons",theme:'over',music:'village',rows:R(["TTTTTT...TTTTTT","T.hhh.....hhh.T","T.hhh.....hhh.T","T.hhh.....hhh.T",".......=......T",".......=......T",".......=......T","T.....===.....T","T.,.........,.T","TTTTTTTTTTTTTTT"]),spawns:[{"k":"npc","x":9,"y":6,"who":"cook","name":"Mira","say":["Mira: My family recipe is missing."]},{k:"npc",x:4,y:6,who:"soren",name:"Soren",face:"right",say:["Soren: The free fountain is in the village square. A rest before the woods can save your life."]},{k:"npc",x:12,y:7,who:"aki",name:"Aki",say:["Aki: The commons is the best place to swap stories after a long journey."]}]},
     'over:-1,1': {name:"Emberford gardens",theme:'over',music:'village',rows:R(["TTTTTT...TTTTTT","T.,.........,.T","T..b.......b..T","T.....===.....T","T..............","T.....===......","T.....===......","T..b.......b..T","T.,.........,.T","TTTTTT...TTTTTT"]),spawns:[{"k":"sign","x":5,"y":3,"say":["North: the town archive. East: the commons."]},{k:"npc",x:3,y:4,who:"ivara",name:"Ivara",face:"right",say:["Ivara: The gardens are for everyone. If you head south, bring a shield to the knight arena."]},{k:"npc",x:11,y:6,who:"miroven",name:"Miroven",face:"left",say:["Miroven: I come from the mist coast. Emberford is a good place to call home."]}]},
 
+    // Tideglass: an original coastal community built on raised timber platforms.
+    'over:-2,0': {name:'Tideglass harbour',theme:'coast',music:'village',rows:R(["wwwwwwwwwwwwwwT", "wwzzwwwwzzww..T", "wwzzjjjjzzww..T", "wwjjjjjjjjjj..T", "wwjjwwjjwwjj===", "wwjjjjjjjjjj===", "wwjjwwjjjjjj===", "wwwwjjjjjww...T", "wwwwwwjjjww...T", "wwwwwwjjjwwwwww"]),spawns:[
+      {k:'npc',x:6,y:3,who:'shaman',name:'Oshara',say:['Shaman Oshara: Welcome, traveller. The Frost Wand awaits someone who restores the lost tide pearl.']},
+      {k:'npc',x:3,y:5,who:'taviri',name:'Taviri',face:'right',say:['Taviri: We build above the water so the reef can flourish underneath.']},
+      {k:'npc',x:10,y:4,who:'nelu',name:'Nelu',face:'left',say:['Nelu: The shaman studies the cold currents beneath the sea. The reef to the south is dangerous.']},
+      {k:'npc',x:9,y:6,who:'serai',name:'Serai',say:['Serai: A frozen foe cannot move or attack, but its ice armour softens each blow.']},
+      {k:'npc',x:5,y:7,who:'kelan',name:'Kelan',face:'right',say:['Kelan: Follow the timber walkway south to the pearl reef.']},
+      {k:'sign',x:11,y:3,say:['Tideglass harbour. South: pearl reef. East: Emberford archive.']}
+    ]},
+    'over:-2,1': {name:'Tideglass pearl reef',theme:'coast',onClear:{chest:{x:7,y:8,item:'tidePearl',id:'tide-pearl'}},rows:R(["wwwwwwjjjwwwwww", "wwwwwwjjjwwwwww", "www...jjj...www", "ww....jjj....ww", "w.....===.....w", "w..b..===..b..w", "w......=......w", "ww....===....ww", "www.........www", "wwwwwwwwwwwwwww"]),spawns:[
+      {k:'slime',x:4,y:5},{k:'bat',x:10,y:4},{k:'knight',x:7,y:7},
+      {k:'sign',x:10,y:2,say:['Pearl reef: brave the guardians to find Oshara’s tide pearl.']}
+    ]},
     'over:-1,2': {name:'Emberford knight arena',theme:'arena',rows:R(["XXXXXX...XXXXXX","X.............X","X..i.......i..X","X.............X","X.............X","X.............X","X.............X","X..i.......i..X","X.............X","XXXXXXXXXXXXXXX"]),onClear:{chest:{x:7,y:5,item:'axe',id:'knight-axe'}},spawns:[{k:'knight',x:7,y:5},{k:'sign',x:3,y:2,say:['Defeat the knight to earn the throwing axe.']}]},
     // ---------------- the Warden's shrine ----------------
     'dun:0,0': {name: 'Shrine entrance', theme: 'dun', checkpoint: {x: 7, y: 7}, rows: R([
