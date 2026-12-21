@@ -164,7 +164,7 @@
       spawns: [{k: 'warden', x: 6, y: 2}], warps: {'11,5': {room: 'arena:0,0', x: 7, y: 6}}},
 
     'dun:0,-3': {name:"Frozen sanctuary",theme:'dun',rows:R(["XXXXXXXXXXXXXXX","X.............X","X.IIIIIIIIIII.X","X.IIXIIIIXIII.X","X.IIIIIIIIIII.X","X.IIIIXIIIIII.X","X.IIIIIIIIIII.X","X.IIXIIIIXIII.X","X.............X","XXXXXXX.XXXXXXX"]),spawns:[{"k":"chest","x":12,"y":1,"item":"heart","id":"ice-heart"},{"k":"sign","x":5,"y":8,"say":["Ice carries you in a straight line until you reach stone or dry ground."]}]},
-    'dun:1,0': {name:"Frozen passage",theme:'dun',rows:R(["XXXXXXXXXXXXXXX","X.............X","X.IIIIIIIIIII.X","X.IIIIXIIIIII.X","..IIIIIIIIIII.X","..IIXIIIIIIII.X","X.IIIIIIIIIII.X","X.IIIIIIIIIII.X","X.............X","XXXXXXXXXXXXXXX"]),spawns:[{"k":"chest","x":12,"y":2,"item":"heart","id":"frost-heart"},{"k":"bat","x":10,"y":7}]},
+    'dun:1,0': {name:"Frozen passage",theme:'dun',rows:R(["XXXXXXXXXXXXXXX","X.............X","X.IIIIIIIIIVV.X","X.IIIIXIIIIXV.X","..IIIIIIIIIXV.X","..IIXIIIIIIXX.X","X.IIIIIIIIIII.X","X.IIIIIIIIIII.X","X.............X","XXXXXXXXXXXXXXX"]),spawns:[{"k":"chest","x":12,"y":2,"item":"heart","id":"frost-heart"},{"k":"bat","x":10,"y":7},{"k":"sign","x":2,"y":2,"say":["Heavy timber barriers can only be broken with a throwing axe."]}]},
     // ---------------- training arena (the agent's room) ----------------
     'arena:0,0': {name: 'The Ember Trial', theme: 'arena', rows: R([
       'XXXXXXXXXXXXXXX',
