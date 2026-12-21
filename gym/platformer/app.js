@@ -385,7 +385,7 @@
     screen: 'Pre-trained, full-screen view: a network trained offline that sees the whole 20 × 15 tile screen, like a human player, and has to work out for itself which parts matter. It plays without exploring.',
     live: 'Learning live, partial view: a fresh network learning in your browser from random button presses, seeing only the 10 × 8 tile window around Pia. On Very fast it starts to clear the first pits and enemies after a few hundred attempts.',
     liveScreen: 'Learning from scratch: a randomly initialised network learns using the whole 20 × 15 tile screen.',
-    transfer: 'Fine-tuning from the Level 1 pre-trained partial-view model. The displayed shared policy is protected; experimental learning occurs separately and only non-regressing candidates are promoted.',
+    transfer: 'Fine-tuning from the Level 1 pre-trained partial-view model. The displayed shared policy uses bounded deterministic stall recovery; experimental learning occurs separately and only non-regressing candidates are promoted.',
     transferScreen: 'Fine-tuning from the certified Levels 1 and 2 pre-trained full-screen model. The displayed shared policy is protected; experimental learning occurs separately and only non-regressing candidates are promoted.',
   };
   function viewGrid(f) {
@@ -415,7 +415,7 @@
     $('policy-status').hidden=!isLive(kind);
     $('policy-status').textContent=live?(best?'Best validated policy · '+best.scores.map(x=>`L${x.level+1}: ${x.cleared?'clear'+(live.protectedMode?' · '+(x.decisions/15).toFixed(1)+' s · '+x.coins+' coins':''):Math.round(x.progress*100)+'%'}`).join(' · ')+` · ${live.completed} attempts learned · ${live.elites.size} worlds remembered · ${live.recoveryCount} recoveries`:'Evaluating initial policy…'):'Waiting for model…';
     $('mastery-status').hidden=!isLive(kind);
-    $('mastery-status').textContent=live?.protectedMode?`Protected shared policy · zero exploration on screen · ${live.guard.promotions} promoted · ${live.guard.totalRejected} rejected · ${live.shadowEpisodes||0} hidden training attempts`:live?`L${game.level+1} · ${live.episodeMode==='mastered'?'Mastered policy · no exploration':live.episodeMode==='verify'?'Greedy verification · no exploration':'Practice · '+(live.episodeEpsilon*100).toFixed(1)+'% exploration'} · ${live.successes.get(game.level)?.length||0} success demonstrations · ${live.skills.has(game.level)?'Neural skill verified '+live.skills.get(game.level).runs+'/'+live.skills.get(game.level).runs:live.consolidation?.level===game.level?'Consolidating successful actions':'Skill not yet verified'} · ${live.storageStatus||'Session memory'}`:'Waiting for model…';
+    $('mastery-status').textContent=live?.protectedMode?`Protected shared policy · deterministic stall recovery · zero random exploration · ${live.guard.promotions} promoted · ${live.guard.totalRejected} rejected · ${live.shadowEpisodes||0} hidden training attempts`:live?`L${game.level+1} · ${live.episodeMode==='mastered'?'Mastered policy · no exploration':live.episodeMode==='verify'?'Greedy verification · no exploration':'Practice · '+(live.episodeEpsilon*100).toFixed(1)+'% exploration'} · ${live.successes.get(game.level)?.length||0} success demonstrations · ${live.skills.has(game.level)?'Neural skill verified '+live.skills.get(game.level).runs+'/'+live.skills.get(game.level).runs:live.consolidation?.level===game.level?'Consolidating successful actions':'Skill not yet verified'} · ${live.storageStatus||'Session memory'}`:'Waiting for model…';
     const recent=list.slice(-20),greedy=list.filter(a=>a.mode==='verify'||a.mode==='mastered'||a.mode==='incumbent').slice(-20);
     $('a-rate').textContent=recent.length?Math.round(100*recent.filter(a=>a.cleared).length/recent.length)+'%':'–';
     $('a-greedy').textContent=greedy.length?Math.round(100*greedy.filter(a=>a.cleared).length/greedy.length)+'%':'–';
@@ -485,7 +485,7 @@
         live.shadowEnv=new v.Env({level,jumpPenalty:live.config.jumpPenalty,progressFirst:true});
         live.beginEpisode(level);
       }
-      const e=live.shadowEnv,s=e.features(),a=live.choose(s),prior=e.jumpStats.avoidable,o=e.step(ACTIONS[a]);
+      const e=live.shadowEnv,s=e.features(),a=e.recoveryAction(live.choose(s)),prior=e.jumpStats.avoidable,o=e.step(ACTIONS[a]);
       live.remember(s,a,o.reward,e.features(),o.done,e.jumpStats.avoidable>prior);
       if(o.done){
         live.finishEpisode(o.result==='cleared'?1:Math.min(.999,e.distance/Math.max(1,e.game.pole.x-e.startX)),o.result==='cleared');
@@ -502,7 +502,8 @@
     if (!net) return;
     const s = agentEnv.features(new Float32Array(v.F));
     const greedy = argmax(net.forward(s));
-    const a = !live||live.protectedMode ? greedy : live.choose(s);
+    const proposed = !live||live.protectedMode ? greedy : live.choose(s);
+    const a = live ? agentEnv.recoveryAction(proposed) : proposed;
     if (render) {
       const p = agentEnv.game.player;
       panel.setSees([{grid: viewGrid(s), size: v.w, label: v.screen ? 'The whole screen' : 'What it sees around Pia'},
