@@ -106,6 +106,7 @@
     const beside = (room, x, y, act, label) => ({label, act, target: [x, y], room, stand: DIRS.map(([dx, dy]) => [room, x - dx, y - dy, FACE_OF[`${dx},${dy}`]])});
     function purchase(g, urgent=false){
       const P=g.state.player, offers=g.shopOffers(), has=id=>offers.some(o=>o.id===id&&o.enabled);
+      if(has('axe')&&P.items.axeUnlocked&&!P.items.axe)return 'axe';
       if(has('emergency-arrow'))return 'emergency-arrow';
       if(has('emergency-bomb'))return 'emergency-bomb';
       if(has('arrows')&&P.arrows<=(urgent?0:5))return 'arrows';
@@ -124,6 +125,13 @@
         }
       }
       const openChest = (room, id, x, y, label) => beside(room, x, y, 'talk', label);
+      if(P.items.bow&&!race&&!P.items.axeUnlocked){
+        const arena='over:-1,2';
+        if(here===arena&&ent(g,'chest',e=>e.item==='axe'&&!e.open))return openChest(arena,'knight-axe',7,5,'claim the knight arena throwing axe');
+        return {label:'defeat the village knight to earn the axe',act:'arrive',room:arena,stand:[[arena,7,6]]};
+      }
+      if(P.items.bow&&!race&&profileId==='survival'&&!P.items.recipeDone){return P.items.recipe?beside('over:0,1',9,6,'talk','return Mira’s recipe'):openChest('over:1,-2','mira-recipe',11,8,'recover Mira’s recipe');}
+      if(P.items.bow&&!race&&profileId==='survival'&&!P.items.oreDone){return P.items.ore?beside('over:-1,0',9,5,'talk','return redstone ore to Rowan'):openChest('over:2,0','rowan-ore',10,1,'recover redstone ore');}
       switch (stage) {
         case 'bow': return P.items.manuscript ? beside('over:0,0',11,6,'talk','return the manuscript to Daniel for the bow') : openChest('over:1,-1','bow',8,5,'recover Daniel’s manuscript in Whisperwood');
         case 'eye': {
@@ -248,6 +256,8 @@
         }
         return out;
       }
+      const lostAxe=st.ents.find(e=>e.k==='pickup'&&e.item==='axe'&&!e.dead);
+      if(lostAxe&&!P.items.axe){const step=localStep(g,Math.floor(cx(lostAxe)/T),Math.floor(cy(lostAxe)/T));if(step&&Math.hypot(cx(lostAxe)-px,cy(lostAxe)-py)>20)steer(g,inp,step[0]*T+8,step[1]*T+8);else steer(g,inp,cx(lostAxe),cy(lostAxe));think('loot','retrieve the throwing axe','axe');return inp;}
       a.goal = plan(g);
       if (!a.goal) { think('plan', 'nothing left to do'); return inp; }
       const G = a.goal, goals = G.stand.map(s => [s[0], s[1], s[2]]), r = route(g, goals);
