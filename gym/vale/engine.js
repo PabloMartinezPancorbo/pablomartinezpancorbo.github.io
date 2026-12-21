@@ -8,8 +8,8 @@
   const WORLD = isNode ? require('./world.js') : root.ValeWorld;
   const T = 16, COLS = 15, ROWS = 10, W = COLS * T, H = ROWS * T;
   const TRIAL = 'arena:0,0';
-  const WALK_SOLID = 'ThoXiCLBDGwb^';          // blocks walking
-  const SHOT_SOLID = 'ThoXCLBDGb';             // blocks arrows (they fly over water, pits and ledges)
+  const WALK_SOLID = 'ThoXiCLBDGwb^V';          // blocks walking
+  const SHOT_SOLID = 'ThoXCLBDGbV';             // blocks arrows (they fly over water, pits and ledges)
   const FACE = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]};
   const ENEMY = {
     slime: {w: 12, h: 10, hp: 2, dmg: 1},
@@ -588,6 +588,8 @@
       e.t = (e.t || 0) + 1;
       if(e.k==='axeFlight'){
         const nx=e.x+e.vx,ny=e.y+e.vy;
+        const tx=Math.floor((nx+4)/T),ty=Math.floor((ny+4)/T);
+        if(tile(tx,ty)==='V'){setTile(tx,ty,'.');emit({type:'cut',x:tx*T+8,y:ty*T+8});}
         let stop=solidAt(nx+4,ny+4,'shot')||e.t>(e.vx?34:22);
         if(!stop){e.x=nx;e.y=ny;if(shared?.aggressive){const rival=shared.players.find(o=>o&&o.playerId!==e.owner&&o.state.room===st.room&&!o.state.won&&overlap(e,o.state.player));if(rival){rival.receiveHit(2,{x:cx(e)-e.vx*4,y:cy(e)-e.vy*4},'shot');stop=true;}}for(const o of st.ents){if(o.enemy&&!o.dead&&overlap(e,o)){hurtEnemy(o,2,{x:cx(e)-e.vx*4,y:cy(e)-e.vy*4},'axe');stop=true;break;}}}
         if(stop){e.dead=true;const a={k:'pickup',item:'axe',owner:e.owner,x:e.x,y:e.y,w:10,h:10,life:Infinity,t:0};st.ents.push(a);if(!shared)droppedAxes.set(st.room,a);}return;
