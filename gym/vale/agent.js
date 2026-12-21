@@ -113,7 +113,7 @@
         if (s.charge >= 36 && (near || shotNear)) { release('attack'); a.charging = false; think('helicopter', 'spin', foes[0], shotNear ? 'release the spin: it breaks the incoming shot' : `release the spin on ${near} foe${near > 1 ? 's' : ''}`); return inp; }
         if (s.charge > 160) { release('attack'); a.charging = false; return inp; }
         inp.attack = true; a.held.attack = true;
-        const t = foes[0]; if (t) { inp.dx = Math.sign(cx(t) - px); inp.dy = Math.sign(cy(t) - py); }
+        const t = foes[0]; if (t) { const d=dist(t); const k=t.k==='knight'; if(k){inp.shield=true;const dir=d<25&&s.charge<36?-1:d>29?1:0;inp.dx=Math.sign(cx(t)-px)*dir;inp.dy=Math.sign(cy(t)-py)*dir;}else{inp.dx=Math.sign(cx(t)-px);inp.dy=Math.sign(cy(t)-py);} }
         think('helicopter', 'spin', t, s.charge >= 36 ? 'charged: closing in to spin' : 'charging the spin');
         return inp;
       }
@@ -170,6 +170,11 @@
       if (a.retreat > 0) { a.retreat--; inp.dx = -Math.sign(dx); inp.dy = -Math.sign(dy); think('bomb', 'bombs', t, 'backing away from the fuse'); return inp; }
       // the Warden while armoured: keep distance until it charges into a wall
       if (t.k === 'warden' && t.st !== 'stunned') { inp.dx = -Math.sign(dx); inp.dy = -Math.sign(dy) * 0.5; if (t.st === 'windup') inp.dy = Math.abs(dx) > Math.abs(dy) ? 1 : 0, inp.dx = Math.abs(dx) > Math.abs(dy) ? 0 : 1; think('dodge', 'none', t, t.st === 'windup' ? 'it is about to charge: sidestep' : 'armoured: keep away'); return inp; }
+      if(t.k==='knight'&&weapon==='sword'&&d<=65&&d>=25){
+        if(P.face!==toward){turn(inp,toward);think('guard','shield',t,'face knight before charging spin');return inp;}
+        if(a.held.attack){release('attack');return inp;}
+        a.charging=true;inp.attack=true;a.held.attack=true;think('helicopter','spin',t,'charge circular sword attack at safe distance');return inp;
+      }
       // knights: orbit at a safe distance round to their back, then step in and strike
       if (t.k === 'knight' && !t.stun && st.ents.some(e => e.k === 'boomerang')) { inp.dx = -Math.sign(dx) * (d < 40 ? 1 : 0); inp.dy = -Math.sign(dy) * (d < 40 ? 1 : 0); think('wait', 'boomerang', t, 'boomerang in flight: keeping clear'); return inp; }
       if (t.k === 'knight' && !t.stun) {
