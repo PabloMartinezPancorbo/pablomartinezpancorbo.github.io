@@ -104,8 +104,8 @@
       'Xi...........iX',
       'X.............X',
       'X...p.....p...X',
-      'X.............X',
-      'X.............X',
+      'X..............',
+      'X..............',
       'X...p.....p...X',
       'X.............X',
       'Xi.....u.....iX',
@@ -151,7 +151,7 @@
       spawns: [{k: 'chest', x: 7, y: 2, item: 'boomerang', id: 'boomerang'}, {k: 'crystal', x: 3, y: 7}, {k: 'bat', x: 10, y: 4}, {k: 'knight', x: 6, y: 5},
         {k: 'sign', x: 12, y: 2, say: ['The crystal across the pit opens the Warden\'s door. Something that flies out and comes back could reach it.']}]},
     'dun:0,-2': {name: 'The Warden\'s chamber', theme: 'dun', boss: true, trial: true, rows: R([
-      'XXXXXXXXXXXXXXX',
+      'XXXXXXX.XXXXXXX',
       'Xi...........iX',
       'X.............X',
       'X.............X',
@@ -163,6 +163,8 @@
       'XXXXXXX.XXXXXXX']),
       spawns: [{k: 'warden', x: 6, y: 2}], warps: {'11,5': {room: 'arena:0,0', x: 7, y: 6}}},
 
+    'dun:0,-3': {name:"Frozen sanctuary",theme:'dun',rows:R(["XXXXXXXXXXXXXXX","X.............X","X.IIIIIIIIIII.X","X.IIXIIIIXIII.X","X.IIIIIIIIIII.X","X.IIIIXIIIIII.X","X.IIIIIIIIIII.X","X.IIXIIIIXIII.X","X.............X","XXXXXXX.XXXXXXX"]),spawns:[{"k":"chest","x":12,"y":1,"item":"heart","id":"ice-heart"},{"k":"sign","x":5,"y":8,"say":["Ice carries you in a straight line until you reach stone or dry ground."]}]},
+    'dun:1,0': {name:"Frozen passage",theme:'dun',rows:R(["XXXXXXXXXXXXXXX","X.............X","X.IIIIIIIIIII.X","X.IIIIXIIIIII.X","..IIIIIIIIIII.X","..IIXIIIIIIII.X","X.IIIIIIIIIII.X","X.IIIIIIIIIII.X","X.............X","XXXXXXXXXXXXXXX"]),spawns:[{"k":"chest","x":12,"y":2,"item":"heart","id":"frost-heart"},{"k":"bat","x":10,"y":7}]},
     // ---------------- training arena (the agent's room) ----------------
     'arena:0,0': {name: 'The Ember Trial', theme: 'arena', rows: R([
       'XXXXXXXXXXXXXXX',
