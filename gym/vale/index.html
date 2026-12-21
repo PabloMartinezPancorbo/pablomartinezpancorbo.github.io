@@ -179,6 +179,19 @@
     #cast-apply { background:#f0cc79; color:#302518; border-color:#f0cc79; font-weight:700 }
     .cast-note { color:#c9bfce; font-size:.72rem; line-height:1.35; margin:8px 0 0 }
     @media(max-width:530px){.cast-main{padding:9px 7px}.cast-grid{gap:6px}.cast-card{padding:7px}.cast-fields{grid-template-columns:1fr}.cast-preview{height:100px}.cast-preview canvas{height:96px}.cast-heading{padding:10px}.cast-heading h2{font-size:1.1rem}.cast-field select{font-size:.73rem;padding:6px 4px}.cast-footer{padding:10px 8px}}
+    /* A compact pearl-silver handheld shell; existing controls stay intact. */
+    .vale-handheld { box-sizing:border-box; padding:clamp(8px,2vw,15px); border:1px solid #a5a8ad; border-radius:22px 22px 34px 34px; background:linear-gradient(145deg,#f9fafb 0%,#e4e6e9 48%,#c4c8cf 100%); box-shadow:inset 0 2px 2px #fff,inset 0 -3px 5px #8b90994d,0 5px 14px #0003; color:#343944; }
+    .vale-bezel { padding:7px 8px 9px; background:linear-gradient(150deg,#30343c,#15171d); border:1px solid #101218; border-radius:13px; box-shadow:inset 0 1px 2px #ffffff30,0 1px 2px #0005; }
+    .vale-device-label { display:flex; align-items:center; justify-content:space-between; gap:4px; color:#aeb5c0; font:600 8px/1.3 var(--mono); letter-spacing:.09em; padding:0 2px 6px; }
+    .vale-device-label b { color:#e5e7eb; font-size:10px; letter-spacing:.16em; }
+    .vale-device-label i { display:inline-block; width:6px; height:6px; border-radius:50%; background:#75d997; box-shadow:0 0 5px #75d997; }
+    .vale-handheld .screen-wrap { border:1px solid #090a0d; border-radius:6px; }
+    .vale-handheld .pad { margin:12px 3px 5px; }
+    .vale-handheld .stick { background:radial-gradient(circle,#bfc4cb,#9299a3); border-color:#8a9099; box-shadow:inset 0 2px 5px #0003,0 1px 1px #fff; }
+    .vale-handheld .stick i { background:#343944; }
+    .vale-device-footer { display:flex; justify-content:space-between; align-items:center; margin:8px 6px 1px; font:600 8px/1 var(--mono); letter-spacing:.12em; color:#555d68; }
+    .vale-device-footer i { width:34px; height:13px; background:repeating-linear-gradient(115deg,#747c86 0 2px,transparent 2px 6px); border-radius:3px; }
+    @media(max-width:420px){.vale-handheld{padding:7px;border-radius:17px 17px 26px 26px}.vale-bezel{padding:5px}.vale-handheld .pad{margin:9px 0 3px}}
   </style>
 </head>
 <body>
@@ -234,7 +247,7 @@
         </div>
         <div id="race-viewport-name">Watching Agent 1</div><p id="race-controls-note">Both competitors keep racing, no matter who you watch.</p>
       </section>
-      <div class="screen-wrap"><canvas id="screen" width="960" height="640" aria-label="Ember Vale"></canvas><div id="vbox"></div><section id="shop-panel" hidden aria-label="Blacksmith forge">
+      <div class="vale-handheld"><div class="vale-bezel"><div class="vale-device-label" aria-hidden="true"><span><i></i> POWER</span><b>EMBER VALE</b><span>COLOR</span></div><div class="screen-wrap"><canvas id="screen" width="960" height="640" aria-label="Ember Vale"></canvas><div id="vbox"></div><section id="shop-panel" hidden aria-label="Blacksmith forge">
         <div id="shop-heading"><b id="shop-title">Forge</b><b id="shop-money"></b></div>
         <div id="shop-offers"></div><div id="shop-note"></div><span class="shop-help">Tap an item, or use directions / SEL, A to buy, B to leave.</span>
       </section>
@@ -242,7 +255,7 @@
           <div class="item-heading"><b>Choose an item</b><button id="item-close" type="button">Close</button></div>
           <div id="item-options"></div><p id="item-empty" hidden>No usable items yet. Find equipment as you explore.</p>
           <span class="shop-help">Tap to equip, or use directions / SEL, A to equip, B to cancel.</span>
-        </section></div>
+        </section></div></div>
       <div class="pad" aria-label="Touch controls">
         <div class="stick" id="stick"><i id="knob"></i></div>
         <div class="btns">
@@ -252,6 +265,7 @@
           <button class="pad-btn" data-k="attack" type="button">A<small>sword / act</small></button>
         </div>
       </div>
+      <div class="vale-device-footer" aria-hidden="true"><span>RETRO · ADVENTURE</span><i></i></div></div>
       <div class="atlas-toolbar"><button id="see-map" type="button" aria-haspopup="dialog" aria-controls="world-atlas">See map</button></div>
       <div class="vbar" id="quest-bar"><span class="hint">Progress saves at every room. Face people, signs, chests or a forge and press A to interact.</span><button class="rbtn" id="new-quest" type="button">New quest</button></div>
       <div class="panel" id="agent-panel" hidden>
