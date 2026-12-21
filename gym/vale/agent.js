@@ -163,10 +163,10 @@
       if (t.k === 'knight' && !t.stun) {
         const [fx, fy] = FACE[t.face], ang = Math.atan2(py - cy(t), px - cx(t)), behind = Math.atan2(-fy, -fx);
         let diff = behind - ang; while (diff > Math.PI) diff -= 2 * Math.PI; while (diff < -Math.PI) diff += 2 * Math.PI;
-        if (Math.abs(diff) > 0.6) {
-          const R = 34, na = ang + Math.sign(diff) * 0.7, tx = cx(t) + Math.cos(na) * R, ty = cy(t) + Math.sin(na) * R;
+        if ((fx*(px-cx(t))+fy*(py-cy(t)))/Math.max(1,d)>0.15) {
+          const R = 23, na = ang + Math.sign(diff) * 0.7, tx = cx(t) + Math.cos(na) * R, ty = cy(t) + Math.sin(na) * R;
           inp.dx = (tx - px) / 4; inp.dy = (ty - py) / 4;
-          if (d < 24) { inp.dx -= Math.cos(ang - Math.PI) * 1.2; inp.dy -= Math.sin(ang - Math.PI) * 1.2; }
+          if (d < 15) { inp.dx += Math.cos(ang) * 1.2; inp.dy += Math.sin(ang) * 1.2; }
           think('flank', 'sword', t, 'shield faces me: circling round to its back'); return inp;
         }
         if (d > 19) { inp.dx = Math.sign(dx); inp.dy = Math.sign(dy); think('flank', 'sword', t, 'behind it: stepping in'); return inp; }
