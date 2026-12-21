@@ -172,12 +172,12 @@
           const R = 23, na = ang + Math.sign(diff) * 0.7, tx = cx(t) + Math.cos(na) * R, ty = cy(t) + Math.sin(na) * R;
           inp.dx = (tx - px) / 4; inp.dy = (ty - py) / 4;
           if (d < 15) { inp.dx += Math.cos(ang) * 1.2; inp.dy += Math.sin(ang) * 1.2; }
-          think('flank', 'sword', t, 'shield faces me: circling round to its back'); return inp;
+          if(d<40&&P.items.shield){if(P.face!==toward){turn(inp,toward);think('guard','shield',t,'face knight before guarded flank');return inp;}inp.shield=true;}think('flank', 'shield', t, 'guarded sidestep around knight shield'); return inp;
         }
-        if (d > 19) { inp.dx = Math.sign(dx); inp.dy = Math.sign(dy); think('flank', 'sword', t, 'behind it: stepping in'); return inp; }
+        if (d > 19) { if(P.face!==toward){turn(inp,toward);think('guard','shield',t,'face knight before guarded approach');return inp;} inp.dx = Math.sign(dx); inp.dy = Math.sign(dy); inp.shield=true; think('flank', 'shield', t, 'approach exposed flank with shield raised'); return inp; }
       }
       // strike: get in reach, face the foe, swing
-      if (d > 19) { inp.dx = Math.sign(dx) * (Math.abs(dx) > 3 ? 1 : 0); inp.dy = Math.sign(dy) * (Math.abs(dy) > 3 ? 1 : 0); if (t.k === 'archer') inp.shield = d < 70; think('strike', 'sword', t, t.k === 'archer' ? 'rushing the archer behind my shield' : `closing on the ${t.k}`); return inp; }
+      if (d > 19) { inp.dx = Math.sign(dx) * (Math.abs(dx) > 3 ? 1 : 0); inp.dy = Math.sign(dy) * (Math.abs(dy) > 3 ? 1 : 0); if(d<70&&P.items.shield){if(P.face!==toward){turn(inp,toward);think('guard','shield',t,'face enemy before closing');return inp;}inp.shield=true;} think('strike', 'sword', t, t.k === 'archer' ? 'rushing the archer behind my shield' : `closing on the ${t.k}`); return inp; }
       if (P.face !== toward) { turn(inp, toward); think('strike', 'sword', t, 'facing it'); return inp; }
       press('attack', inp); think('strike', 'sword', t, `slash the ${t.k}`);
       return inp;
