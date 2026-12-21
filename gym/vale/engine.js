@@ -206,6 +206,7 @@
       }
       // the Warden is stone: only bombs hurt it, unless it is stunned and its core shows
       if (e.k === 'warden' && kind !== 'bomb' && e.st !== 'stunned') { emit({type: 'clank', x: cx(e), y: cy(e)}); return false; }
+      if (kind === 'arrow') e.embeddedArrows = (e.embeddedArrows || 0) + 1;
       e.hp -= dmg; e.ifr = 18; e.kx = Math.cos(ang) * 3; e.ky = Math.sin(ang) * 3;
       if (e.k === 'warden') { e.kx = e.ky = 0; }
       emit({type: 'hit', x: cx(e), y: cy(e), kind});
@@ -215,11 +216,16 @@
     function killEnemy(e) {
       e.dead = true; st.stats.kills++;
       emit({type: 'die', x: cx(e), y: cy(e), k: e.k});
+      if (e.embeddedArrows > 0) {
+        let count = 0;
+        for (let i = 0; i < e.embeddedArrows; i++) if (rnd() < .75) count++;
+        st.ents.push({k:'pickup', item:'arrows', count:Math.max(1,count), x:cx(e)-5, y:cy(e)-5, w:10,h:10,life:Infinity,t:0});
+      }
       if (e.k === 'warden') { st.flags.bossDead = true; afterBoss(true); return; }
       const r = rnd();
       // Reliable economy, with extra heart drops when injured.
       const heartChance = P.hp <= P.maxHp/2 ? .37 : .24;
-      const item = r < heartChance ? 'heart' : r < heartChance+.37 ? (rnd()<.14?'rupee5':'rupee') : r < heartChance+.49 && P.items.bow ? 'arrows' : r < heartChance+.58 && P.items.bombs ? 'bombsP' : null;
+      const item = r < heartChance ? 'heart' : r < heartChance+.37 ? (rnd()<.14?'rupee5':'rupee') : r < heartChance+.58 && P.items.bombs ? 'bombsP' : null;
       if (item) st.ents.push({k: 'pickup', item, x: cx(e) - 5, y: cy(e) - 5, w: 10, h: 10, life: 540, t: 0});
     }
     function afterBoss(fresh) {
@@ -601,7 +607,7 @@
       if (it.item === 'heart') P.hp = Math.min(P.maxHp, P.hp + 2);
       if (it.item === 'rupee') P.rupees += 1;
       if (it.item === 'rupee5') P.rupees += 5;
-      if (it.item === 'arrows') P.arrows += 5;
+      if (it.item === 'arrows') P.arrows += it.count ?? 5;
       if (it.item === 'bombsP') P.bombs += 3;
       emit({type: 'pickup', item: it.item, x: cx(it), y: cy(it)});
     }
