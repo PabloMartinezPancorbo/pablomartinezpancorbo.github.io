@@ -57,7 +57,7 @@
       </a>
       <a href="pong/">
         <span class="eyebrow out">Lookup table <span>/</span> Neural network</span>
-        <h2><span>Pong</span>
+        <h2><span>Pixel Ping Pong</span>
           <svg viewBox="0 0 100 36" aria-hidden="true"><rect width="100" height="36" fill="#102837"/><path fill="none" stroke="#608092" stroke-width="2" stroke-dasharray="4 4" d="M50 0V36"/><rect x="7" y="5" width="4" height="16" rx="0" fill="#75efc6"/><rect x="89" y="16" width="4" height="16" rx="0" fill="#ff7968"/><path fill="none" stroke="#fff5db" stroke-width="2" stroke-dasharray="2 4" d="M25 28L44 19"/><rect x="44" y="15" width="6" height="6" rx="0" fill="#fff5db"/></svg>
         </h2>
         <p>Play against a trained agent, or compare two lookup tables and a network learning to return the ball.</p>
@@ -130,7 +130,7 @@
     <section class="ideas">
       <p class="eyebrow">How the gym works</p>
       <p>Each game exposes the same four things: start a new attempt, describe what the agent can see, list the moves it may make, and take a move, returning a reward and whether the attempt is over. That is the same contract used by standard reinforcement learning toolkits, so any agent can play any game.</p>
-      <p>The arcade games use two kinds of brain: a lookup table (tabular Q-learning) and a neural network (a deep Q-network with experience replay and a target network). Brick Fall scores the situation each move leads to instead of the move itself (afterstate learning), with a table and a network in the same way. Pong and Lantern Maze also compare DQN with three policy-gradient methods (REINFORCE, A2C and PPO), which learn move probabilities directly. Chess and Checkers use neural afterstate Monte Carlo control and experience replay with random, minimax and self-play opponents. The networks are written from scratch in plain JavaScript; the board-game agents train directly in the browser.</p>
+      <p>The arcade games use two kinds of brain: a lookup table (tabular Q-learning) and a neural network (a deep Q-network with experience replay and a target network). Brick Fall scores the situation each move leads to instead of the move itself (afterstate learning), with a table and a network in the same way. Pixel Ping Pong and Lantern Maze also compare DQN with three policy-gradient methods (REINFORCE, A2C and PPO), which learn move probabilities directly. Chess and Checkers use neural afterstate Monte Carlo control and experience replay with random, minimax and self-play opponents. The networks are written from scratch in plain JavaScript; the board-game agents train directly in the browser.</p>
       <p><a class="textlink" href="https://github.com/PabloMartinezPancorbo/snakeproject">Code on GitHub</a></p>
     </section>
   </div>
