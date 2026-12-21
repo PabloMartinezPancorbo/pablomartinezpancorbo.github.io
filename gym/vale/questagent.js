@@ -47,6 +47,15 @@
           nr = k; nx = (nx + COLS) % COLS; ny = (ny + ROWS) % ROWS;
         }
         if (!walkable(g, nr, nx, ny)) continue;
+        if(g.tileIn(nr,nx,ny)==='I'){
+          let lx=nx,ly=ny;
+          while(g.tileIn(nr,lx,ly)==='I'){
+            const ax=lx+dx,ay=ly+dy;
+            if(ax<0||ay<0||ax>=COLS||ay>=ROWS||!walkable(g,nr,ax,ay))break;
+            lx=ax;ly=ay;
+          }
+          yield {room:nr,x:nx,y:ny,to:[nr,lx,ly]};continue;
+        }
         const ch = g.tileIn(nr, nx, ny), w = World.ROOMS[nr].warps && World.ROOMS[nr].warps[nx + ',' + ny];
         if (w && 'uKg'.includes(ch)) yield {room: nr, x: nx, y: ny, to: [w.room, w.x, w.y]};
         else yield {room: nr, x: nx, y: ny};
@@ -64,7 +73,7 @@
           const land = n.to ? n.to : [n.room, n.x, n.y], k = `${land[0]}|${land[1]}|${land[2]}`;
           if (prev.has(k)) continue;
           prev.set(k, {from: `${r}|${x}|${y}`, step: n});
-          if (want.has(k) || (n.to && want.has(`${n.room}|${n.x}|${n.y}`))) {
+          if (want.has(k) || (n.to && g.tileIn(n.room,n.x,n.y)!=='I' && want.has(`${n.room}|${n.x}|${n.y}`))) {
             let cur = k; while (prev.get(cur).from !== start) cur = prev.get(cur).from;
             return {step: prev.get(cur).step, length: [...prev.keys()].length};
           }
@@ -209,6 +218,7 @@
       }
       if (st.msg) { press('attack', inp); think('read', 'reading what they say'); return inp; }
       if (st.won) { think('done', 'quest complete'); return inp; }
+      if(P.slide){think('slide','forced ice movement: wait until landing');return inp;}
       // fights first: foes close by, shots in the air, or a room that only opens when cleared
       const foes = st.ents.filter(e => e.enemy && !e.dead), px = cx(P), py = cy(P);
       // only fight what I can reach on foot (or what flies to me): archers on a ledge are passed by behind the shield
