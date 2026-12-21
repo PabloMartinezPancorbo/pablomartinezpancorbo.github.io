@@ -150,7 +150,7 @@
     }
     function enterRoom(key, px, py, how = 'warp') {
       const from = st.room;
-      st.room = key; st.shop = null;
+      st.room = key; st.shop = null; P.slide=null;
       const existing=shared&&shared.rooms.get(key);
       if(shared&&!existing)shared.rooms.set(key,{ents:[],wave:0,waveT:90});
       st.ents=shared?shared.rooms.get(key).ents:[];
@@ -480,9 +480,15 @@
         const want = Math.abs(dx) > Math.abs(dy) + 0.01 ? (dx > 0 ? 'right' : 'left') : Math.abs(dy) > Math.abs(dx) + 0.01 ? (dy > 0 ? 'down' : 'up') : null;
         if (want) P.face = want; else { const [fx, fy] = FACE[P.face]; if (!(fx && Math.sign(fx) === Math.sign(dx)) && !(fy && Math.sign(fy) === Math.sign(dy))) P.face = dy > 0 ? 'down' : 'up'; }
       }
-      const speed = s.st === 'windup' || s.st === 'swing' ? 0 : s.st === 'spin' ? 0.6 : s.st === 'charge' ? 0.7 : P.shieldUp ? 0.65 : 1.15;
+      const onIce=()=>tile(Math.floor(cx(P)/T),Math.floor(cy(P)/T))==='I';
+      if(!onIce())P.slide=null;
+      if(onIce()&&!P.slide&&(dx||dy))P.slide=Math.abs(dx)>=Math.abs(dy)?[Math.sign(dx),0]:[0,Math.sign(dy)];
+      if(P.slide){[dx,dy]=P.slide;P.kx=P.ky=0;}
+      const speed = P.slide?2.2:s.st === 'windup' || s.st === 'swing' ? 0 : s.st === 'spin' ? 0.6 : s.st === 'charge' ? 0.7 : P.shieldUp ? 0.65 : 1.15;
       if (dx || dy) P.walk++;
+      const beforeX=P.x,beforeY=P.y;
       move(P, dx * speed + P.kx, 0, 'player'); move(P, 0, dy * speed + P.ky, 'player');
+      if(P.slide&&(!onIce()||(P.x===beforeX&&P.y===beforeY)))P.slide=null;
       P.kx *= 0.78; P.ky *= 0.78; if (Math.abs(P.kx) < 0.05) P.kx = 0; if (Math.abs(P.ky) < 0.05) P.ky = 0;
       // sword hits: enemies, bushes, enemy shots during the spin
       const box = swordBox();
