@@ -10,6 +10,7 @@
   const FX = ArenaFX.create();
   const box = GBBox.create($('vbox'), {ids: 'v-'}); box.show(false);
   const SAVE = 'ember-vale-v1';
+  const atlasDialog=$('world-atlas'), atlas=ValeAtlas.create(atlasDialog,ValeWorld.ROOMS);
 
   // ---- theme toggle (shared with the rest of the site) ----
   const setThemeLabel = () => { $('mode-toggle').textContent = document.documentElement.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode'; };
@@ -118,7 +119,16 @@
     j: 'attack', J: 'attack', z: 'attack', Z: 'attack', Enter: 'attack', k: 'use', K: 'use', x: 'use', X: 'use', l: 'shield', L: 'shield', c: 'shield', C: 'shield', Shift: 'shield', q: 'next', Q: 'next', Tab: 'next'};
   // a tap shorter than one frame still counts: presses are latched until the game has read them
 const tapped = new Set();
-  addEventListener('keydown', e => { if(e.key==='Escape'&&g?.state.itemMenu){e.preventDefault();g.closeItemMenu();renderItemMenu();return;} const k = MAP[e.key]; if (!k) return; if (document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return; keys.add(k); tapped.add(k); e.preventDefault(); });
+  addEventListener('keydown', e => {
+    if(e.key.toLowerCase()==='m'&&!e.repeat&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')){e.preventDefault();atlas.open?atlas.close():openAtlas();return;}
+    // A modal traps focus and handles Escape/Tab itself; no game input may leak through.
+    if(atlas.open)return;
+    if(e.key==='Escape'&&g?.state.itemMenu){e.preventDefault();g.closeItemMenu();renderItemMenu();return;}
+    if(e.key==='Enter'&&document.activeElement?.tagName==='BUTTON')return;
+    const k=MAP[e.key];if(!k)return;
+    if(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+    keys.add(k);tapped.add(k);e.preventDefault();
+  });
   addEventListener('keyup', e => { const k = MAP[e.key]; if (k) keys.delete(k); });
   // ---- input: touch (a stick for eight directions, and four buttons) ----
   const touch = {dx: 0, dy: 0, attack: false, use: false, shield: false, next: false};
@@ -140,6 +150,23 @@ const tapped = new Set();
     b.addEventListener('pointerdown', e => { try { b.setPointerCapture(e.pointerId); } catch {} touch[k] = true; tapped.add(k); b.classList.add('down'); e.preventDefault(); });
     for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, () => { touch[k] = false; b.classList.remove('down'); });
   }
+  function clearGameInput(){
+    keys.clear();tapped.clear();touch.dx=touch.dy=0;knob.style.transform='';
+    for(const k of ['attack','use','shield','next'])touch[k]=false;
+    document.querySelectorAll('.pad-btn.down').forEach(b=>b.classList.remove('down'));
+  }
+  function openAtlas(){
+    if(!g||atlas.open)return;
+    clearGameInput();
+    atlasDialog.classList.remove('atlas-large');$('atlas-zoom').setAttribute('aria-pressed','false');$('atlas-zoom').textContent='Larger map';atlasDialog.scrollTop=0;
+    const players=isRace()?race.lanes.map((lane,i)=>({game:lane.game,label:lane.label,number:String(i+1),active:i===camera})):
+      [{game:g,label:agent?'Agent':'You',active:true}];
+    atlas.show(g,players);
+  }
+  $('see-map').addEventListener('click',openAtlas);
+  $('atlas-close').addEventListener('click',()=>atlas.close());
+  $('atlas-zoom').addEventListener('click',()=>{const large=atlasDialog.classList.toggle('atlas-large');$('atlas-zoom').setAttribute('aria-pressed',String(large));$('atlas-zoom').textContent=large?'Fit all':'Larger map';});
+  atlasDialog.addEventListener('close',()=>{clearGameInput();acc=0;last=performance.now();$('see-map').focus({preventScroll:true});});
   function humanInput() {
     let dx = (keys.has('right') ? 1 : 0) - (keys.has('left') ? 1 : 0) + touch.dx, dy = (keys.has('down') ? 1 : 0) - (keys.has('up') ? 1 : 0) + touch.dy;
     const held = k => keys.has(k) || touch[k] || tapped.has(k);
@@ -524,6 +551,9 @@ const tapped = new Set();
   let acc = 0, last = performance.now();
   function loop(now) {
     requestAnimationFrame(loop);
+    // The atlas is a true global pause: no agent decisions, timers, movement,
+    // combat, transitions, game animation or race ticks are advanced.
+    if(atlas.open){last=now;acc=0;return;}
     acc += Math.min(100, now - last); last = now;
     while (acc >= 1000 / 60) {
       acc -= 1000 / 60;
@@ -556,4 +586,5 @@ const tapped = new Set();
   start('quest');
   requestAnimationFrame(loop);
 })();
+
 

@@ -88,6 +88,60 @@
     .panel .big { font:600 1.05rem/1.2 var(--title); color:var(--ink) }
     .keys { font:400 .76rem/1.6 var(--mono); color:var(--body) }
     .keys kbd { font:600 .7rem var(--mono); border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 .35em; color:var(--ink) }
+
+    .atlas-toolbar { display:flex; justify-content:center; margin:.7em 0 .35em }
+    #see-map { display:inline-flex; align-items:center; gap:8px; padding:.6em 1.1em; border:1.5px solid var(--line); border-radius:9px; background:var(--paper); color:var(--ink); font:600 .82rem/1.1 var(--mono); cursor:pointer }
+    #see-map::before { content:""; display:block; width:16px; height:13px; border:1.5px solid currentColor; border-radius:2px; background:linear-gradient(90deg,transparent 29%,currentColor 30%,currentColor 36%,transparent 37%,transparent 64%,currentColor 65%,currentColor 71%,transparent 72%); transform:skewY(-6deg) }
+    #world-atlas { box-sizing:border-box; width:min(1100px,calc(100vw - 24px)); max-width:none; max-height:calc(100dvh - 24px); padding:0; border:1px solid #626079; border-radius:15px; color:#f3eedc; background:#211e2c; box-shadow:0 16px 56px #0009; font:400 .8rem/1.35 var(--mono); overflow:auto; overscroll-behavior:contain }
+    #world-atlas::backdrop { background:#14111cdd }
+    .atlas-header { position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:12px; background:#282435; border-bottom:1px solid #504960; padding:13px 16px }
+    .atlas-header h2 { font:700 1.35rem/1.1 var(--title); color:#fff8df; margin:0 0 4px }
+    .atlas-header p { font-size:.72rem; color:#ccc3d3; margin:0 }
+    #atlas-close { flex:none; border:1px solid #8c7960; border-radius:7px; padding:10px 14px; background:#f0cc79; color:#302518; font:700 .75rem/1 var(--mono); cursor:pointer }
+    .atlas-body { padding:12px 16px 16px }
+    .atlas-location-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:11px }
+    #atlas-zoom { flex:none; border:1px solid #746b85; border-radius:6px; padding:6px 9px; color:#f4ecd9; background:#393244; font:600 .73rem/1 var(--mono); cursor:pointer }
+    #atlas-locations { display:flex; gap:6px 16px; flex-wrap:wrap; color:#fff1ce; font-weight:600 }
+    .atlas-location { display:flex; align-items:center; gap:6px }
+    .atlas-location i,.atlas-marker { display:inline-grid; place-items:center; font:800 9px/1 sans-serif; width:15px; height:15px; border-radius:50%; border:2px solid #211d24; box-sizing:border-box; box-shadow:0 0 0 1.5px #fff8dc; font-style:normal; color:#201b25 }
+    .atlas-primary { background:#ffe076 }
+    .atlas-secondary { background:#8be2f2 }
+    #atlas-state-note { color:#c2b9cb; margin:0 0 10px; font-size:.72rem }
+    #atlas-state-note[hidden] { display:none }
+    #atlas-regions { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,3fr); align-items:start; gap:12px }
+    #world-atlas.atlas-large #atlas-regions { grid-template-columns:minmax(0,1fr); max-width:680px; margin:auto }
+    .atlas-region { min-width:0; background:#191822; border:1px solid #484055; border-radius:9px; padding:10px }
+    .atlas-region h3 { font:700 .85rem/1.15 var(--mono); color:#e9cf91; margin:0 0 8px; letter-spacing:.025em }
+    .atlas-grid { display:grid; grid-template-columns:repeat(var(--columns),minmax(0,1fr)); grid-template-rows:repeat(var(--rows),auto); gap:5px; align-items:start }
+    .atlas-room { box-sizing:border-box; min-width:0; border:1px solid #4a455a; border-radius:4px; overflow:visible; background:#2e293c; padding:2px; }
+    .atlas-thumb { position:relative; aspect-ratio:3/2; background:#393345; }
+    .atlas-tilemap { width:100%; height:100%; display:block; image-rendering:pixelated }
+    .atlas-room-name { display:flex; justify-content:center; align-items:center; text-align:center; min-height:2.2em; font:600 clamp(8px,1.1vw,11px)/1.1 var(--mono); padding:2px 1px; overflow-wrap:anywhere; color:#eee9dd }
+    .atlas-current { border-color:#ffe076; box-shadow:0 0 0 1px #ffe076 }
+    .atlas-current .atlas-room-name { color:#ffe076 }
+    .atlas-inset { border-style:dashed; border-color:#d8bb88; background:#453a35 }
+    .atlas-marker { position:absolute; width:16px; height:16px; transform:translate(-50%,-50%); z-index:1; pointer-events:none }
+    .atlas-marker-left { transform:translate(-85%,-50%) }
+    .atlas-marker-right { transform:translate(-15%,-50%) }
+    .atlas-legend { margin-top:10px; color:#d5ccdc; display:flex; gap:7px 14px; flex-wrap:wrap; font-size:.73rem }
+    .atlas-link { display:inline-flex; align-items:center; gap:5px }
+    .atlas-link-num { display:inline-grid; flex:none; place-items:center; width:17px; height:17px; border:1px solid #e7d2a7; border-radius:50%; background:#5b4f79; color:#fff9dc; font:700 10px/1 sans-serif }
+    .atlas-legend .atlas-caption { flex-basis:100%; color:#beb3c7 }
+    @media(max-width:680px) {
+      #world-atlas { width:calc(100vw - 12px); max-height:calc(100dvh - 12px); border-radius:10px }
+      .atlas-header { padding:10px 11px }
+      .atlas-body { padding:10px 7px 14px }
+      #atlas-regions { gap:5px }
+      .atlas-region { padding:6px }
+      .atlas-grid { gap:2px }
+      .atlas-region { padding:4px }
+      .atlas-region h3 { font-size:.72rem }
+      .atlas-room { padding:1px }
+      .atlas-room-name { display:none }
+      .atlas-marker { width:13px; height:13px; font-size:8px }
+      #world-atlas.atlas-large .atlas-grid { gap:4px }
+      #world-atlas.atlas-large .atlas-room-name { display:flex; min-height:2.2em; font-size:clamp(8px,2.3vw,11px) }
+    }
   </style>
 </head>
 <body>
@@ -160,6 +214,7 @@
           <button class="pad-btn" data-k="attack" type="button">A<small>sword / act</small></button>
         </div>
       </div>
+      <div class="atlas-toolbar"><button id="see-map" type="button" aria-haspopup="dialog" aria-controls="world-atlas">See map</button></div>
       <div class="vbar" id="quest-bar"><span class="hint">Progress saves at every room. Face people, signs, chests or a forge and press A to interact.</span><button class="rbtn" id="new-quest" type="button">New quest</button></div>
       <div class="panel" id="agent-panel" hidden>
         <div class="row"><span>State <span class="big" id="ag-state">–</span></span><span>Weapon <span class="big" id="ag-weapon">–</span></span><span>Target <b id="ag-target">–</b></span></div>
@@ -168,8 +223,23 @@
         <div>Foes and their states: <span id="ag-foes"></span></div>
         <div class="vbar" id="agent-actions"><button class="rbtn" id="agent-restart" type="button">Restart</button><label>Speed <select id="agent-speed" class="agsel"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
       </div>
-      <p class="keys">Keyboard: move <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>WASD</kbd> (diagonals too) · sword <kbd>J</kbd> or <kbd>Z</kbd>, hold to charge the spin · item <kbd>K</kbd> or <kbd>X</kbd> · shield <kbd>L</kbd>, <kbd>C</kbd> or <kbd>Shift</kbd> (hold) · open item selector <kbd>Q</kbd></p>
+      <p class="keys">Keyboard: move <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>WASD</kbd> (diagonals too) · sword <kbd>J</kbd> or <kbd>Z</kbd>, hold to charge the spin · item <kbd>K</kbd> or <kbd>X</kbd> · shield <kbd>L</kbd>, <kbd>C</kbd> or <kbd>Shift</kbd> (hold) · open item selector <kbd>Q</kbd> · map <kbd>M</kbd></p>
     </div>
+
+    <dialog id="world-atlas" aria-labelledby="atlas-title">
+      <header class="atlas-header">
+        <div><h2 id="atlas-title">Ember Vale · World map</h2><p>Game paused · <span id="atlas-room-count"></span></p></div>
+        <button id="atlas-close" type="button">Resume game</button>
+      </header>
+      <div class="atlas-body">
+        <div class="atlas-location-bar"><div id="atlas-locations"></div><button id="atlas-zoom" type="button" aria-pressed="false">Larger map</button></div>
+        <p id="atlas-state-note" hidden>Both positions are shown; doors and terrain reflect the selected competitor’s world.</p>
+        <div id="atlas-regions"></div>
+        <div class="atlas-legend" id="atlas-links" aria-label="Portal connections">
+          <span class="atlas-caption">Numbered portals join the surface, dungeon and side areas. Amber marks a blocked passage; dashed borders mark separate areas.</span>
+        </div>
+      </div>
+    </dialog>
 
     <section class="note">
       <p class="eyebrow">The story</p>
@@ -196,7 +266,9 @@
   <script src="agent.js?v=10"></script>
   <script src="questagent.js?v=14"></script>
   <script src="race.js?v=5"></script>
-  <script src="app.js?v=16"></script>
+  <script src="atlas.js?v=1"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>
+
 
