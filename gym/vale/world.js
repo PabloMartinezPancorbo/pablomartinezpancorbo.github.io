@@ -22,7 +22,7 @@
       'TTTTTT...TTTTTT']),
       spawns: [
         {k: 'npc', x: 6, y: 3, who: 'elder', say: ['Elder Maren: The Warden of the old shrine has woken and carried off Princess Lyra!', 'Take my sword and shield. Hold the sword button to charge a spin: while you spin, arrows break against your blade.', 'Hold the shield button to block whatever comes at your face. The shrine lies north-east, past the forest.']},
-        {k: 'npc', x: 11, y: 6, who: 'girl', say: ['Tessa: Someone hid a bow in the forest, north of the meadow. Bats hate arrows!']},
+        {k: 'npc', x: 11, y: 6, who: 'daniel', say: ['Daniel: Please find my family manuscript in Whisperwood.']},
         {k: 'npc', x: 3, y: 7, who: 'merchant', shop: 'Emberford forge'},
         {k: 'pickup', x: 5, y: 5, item: 'rupee5'},
         {k: 'sign', x: 4, y: 8, say: ['The well of Emberford: drink to heal. East: the meadow. The forge sells supplies and sword upgrades.']},
@@ -50,7 +50,7 @@
       'TT.....,....T.T',
       'T..T..b....T..T',
       'TTTTTT...TTTTTT']),
-      spawns: [{k: 'chest', x: 8, y: 5, item: 'bow', id: 'bow'}, {k: 'bat', x: 4, y: 2}, {k: 'bat', x: 11, y: 7}, {k: 'bat', x: 9, y: 2}, {k: 'slime', x: 3, y: 6}]},
+      spawns: [{k: 'chest', x: 8, y: 5, item: 'manuscript', id: 'bow'}, {k: 'bat', x: 4, y: 2}, {k: 'bat', x: 11, y: 7}, {k: 'bat', x: 9, y: 2}, {k: 'slime', x: 3, y: 6}]},
     'over:2,0': {name: 'Redstone cliffs', theme: 'over', rows: R([
       'TTTTTT...TTTTTT',
       'T..T.......TCTT',
