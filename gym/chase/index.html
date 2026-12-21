@@ -25,7 +25,25 @@
     .legend .beforel i { background:var(--line) }
     .compare .chip.primary { margin-top:1em }
     .compare .status { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-top:.8em; min-height:1.3em }
-  .level-config{display:grid;gap:.35rem;margin-bottom:.65rem;font-size:.85rem}.level-config select{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;padding:.45rem}.level-config #level-info{font-weight:600;min-height:2.5em}.level-config #campaign-info{font-variant-numeric:tabular-nums}.bench-scroll{overflow-x:auto}.bench-scroll table{min-width:440px}.bench-scroll td{white-space:nowrap}</style>
+  .level-config{display:grid;gap:.35rem;margin-bottom:.65rem;font-size:.85rem}.level-config select{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;padding:.45rem}.level-config #level-info{font-weight:600;min-height:2.5em}.level-config #campaign-info{font-variant-numeric:tabular-nums}.bench-scroll{overflow-x:auto}.bench-scroll table{min-width:440px}.bench-scroll td{white-space:nowrap}
+    .chase-shell{box-sizing:border-box;padding:9px;border:1px solid #9693a6;border-radius:18px 18px 27px 27px;background:linear-gradient(145deg,#dedce7,#b9b6c9);box-shadow:inset 0 2px 1px #fff9,0 4px 0 #858195,0 7px 12px #0002}
+    .chase-bezel{padding:6px;background:#302e3c;border-radius:11px}
+    .chase-brand{display:flex;justify-content:space-between;align-items:center;color:#c9c6d5;font:600 8px/1.3 var(--mono);letter-spacing:.08em;padding:0 2px 5px}
+    .chase-brand span:first-child{color:#8de5a8}.chase-brand b{color:#fff;font-size:10px}
+    .chase-shell .board{border-radius:5px;overflow:hidden}
+    .chase-shell .pad{grid-template-columns:repeat(3,43px);grid-template-rows:repeat(3,43px);gap:0;width:129px;margin:12px auto 8px;position:relative;isolation:isolate}
+    .chase-shell .pad::before{content:"";position:absolute;left:43px;top:43px;width:43px;height:43px;background:#343141;z-index:-1;box-shadow:inset 0 0 0 11px #343141,inset 0 0 0 13px #24212e}
+    .chase-shell .pad button{position:relative;padding:0;min-width:0;width:43px;height:43px;border:0;background:linear-gradient(#494555,#343141);color:#fff;box-shadow:0 3px 0 #211e2b;font-size:0;touch-action:none}
+    .chase-shell .pad button::before,.chase-shell .pad button::after{content:none!important;display:none!important}
+    .chase-shell .pad button span{font-size:19px;line-height:1;color:#f4f2fa}
+    .chase-shell .pad .up{grid-area:1/2;border-radius:9px 9px 0 0}
+    .chase-shell .pad .left{grid-area:2/1;border-radius:9px 0 0 9px}
+    .chase-shell .pad .right{grid-area:2/3;border-radius:0 9px 9px 0}
+    .chase-shell .pad .down{grid-area:3/2;border-radius:0 0 9px 9px}
+    .chase-shell .pad button:active{background:#252231;transform:translateY(2px);box-shadow:none}
+    .chase-footer{display:flex;justify-content:space-between;align-items:center;color:#555264;font:600 8px/1 var(--mono);letter-spacing:.1em;margin:9px 4px 3px}
+    .chase-footer i{width:29px;height:10px;background:repeating-linear-gradient(115deg,#777385 0 2px,transparent 2px 5px)}
+  </style>
 </head>
 <body>
   <div class="wrap">
@@ -47,7 +65,7 @@
 
     <main class="stage" id="stage" data-mode="agent">
       <div>
-        <div class="level-config"><label for="level-select">Adventure</label><select id="level-select"><option value="0">Five-level campaign</option><option value="1">Level 1 · Ember corridors</option><option value="2">Level 2 · Moonlit courtyard</option><option value="3">Level 3 · Crosswind crossings</option><option value="4">Level 4 · Twilight ring</option><option value="5">Level 5 · Obsidian lattice</option></select><div id="level-info"></div><div id="campaign-info"></div></div><div class="board">
+        <div class="level-config"><label for="level-select">Adventure</label><select id="level-select"><option value="0">Five-level campaign</option><option value="1">Level 1 · Ember corridors</option><option value="2">Level 2 · Moonlit courtyard</option><option value="3">Level 3 · Crosswind crossings</option><option value="4">Level 4 · Twilight ring</option><option value="5">Level 5 · Obsidian lattice</option></select><div id="level-info"></div><div id="campaign-info"></div></div><div class="chase-shell"><div class="chase-bezel"><div class="chase-brand" aria-hidden="true"><span>● POWER</span><b>LANTERN MAZE</b><span>COLOR</span></div><div class="board">
           <canvas id="board" aria-label="Lantern Maze"></canvas>
           <div class="hud play-only" aria-live="polite"><span id="h-score">0</span><span id="h-lives">♥♥♥</span></div>
           <div class="overlay" id="overlay" hidden>
@@ -56,12 +74,13 @@
             <button class="btn" id="ov-btn" type="button">Start</button>
           </div>
         </div>
-        <div class="pad play-only" aria-label="Direction buttons">
-          <button class="up" data-dir="0" type="button" aria-label="Up">↑</button>
-          <button class="left" data-dir="2" type="button" aria-label="Left">←</button>
-          <button class="down" data-dir="1" type="button" aria-label="Down">↓</button>
-          <button class="right" data-dir="3" type="button" aria-label="Right">→</button>
+        </div><div class="pad play-only" aria-label="Direction buttons">
+          <button class="up" data-dir="0" type="button" aria-label="Up"><span aria-hidden="true">▲</span></button>
+          <button class="left" data-dir="2" type="button" aria-label="Left"><span aria-hidden="true">◀</span></button>
+          <button class="down" data-dir="1" type="button" aria-label="Down"><span aria-hidden="true">▼</span></button>
+          <button class="right" data-dir="3" type="button" aria-label="Right"><span aria-hidden="true">▶</span></button>
         </div>
+        <div class="chase-footer" aria-hidden="true"><span>RETRO · MAZE CHASE</span><i></i></div></div>
         <div class="agent-only" id="inside"></div>
         <div class="agent-only" id="inside-net"></div>
       </div>
