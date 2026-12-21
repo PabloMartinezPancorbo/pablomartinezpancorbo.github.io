@@ -82,6 +82,18 @@
       const think = (state, weapon, target, why) => { a.thought = {state, weapon, target: target ? (target.item || target.k) : null, why}; };
       if (st.msg) { press('attack', inp); return inp; }
       const px = cx(P), py = cy(P);
+      // A also interacts with signs/NPCs/chests. Move away before attempting combat.
+      const threat=st.ents.find(e=>e.enemy&&!e.dead&&Math.hypot(cx(e)-px,cy(e)-py)<48);
+      if(threat&&s.st==='idle'){
+        const [fx,fy]=FACE[P.face];
+        const blocker=st.ents.find(e=>['sign','npc','heir','chest'].includes(e.k)&&!(e.k==='chest'&&e.open)&&Math.abs(cx(e)-(px+fx*11))<16&&Math.abs(cy(e)-(py+fy*11))<16);
+        if(blocker){
+          const options=[[fy,-fx],[-fy,fx],[-fx,-fy]].filter(([dx,dy])=>!st.ents.some(e=>['sign','npc','heir','chest'].includes(e.k)&&Math.hypot(cx(e)-px-dx*16,cy(e)-py-dy*16)<14));
+          const [dx,dy]=options.sort((a,b)=>Math.hypot(px+b[0]*16-cx(threat),py+b[1]*16-cy(threat))-Math.hypot(px+a[0]*16-cx(threat),py+a[1]*16-cy(threat)))[0]||[-fx,-fy];
+          inp.dx=dx;inp.dy=dy;inp.shield=true;release('attack');think('reposition','shield',threat,'avoid interaction trap near sign or NPC before attacking');return inp;
+        }
+      }
+
       const foes = st.ents.filter(e => e.enemy && !e.dead), dist = e => Math.hypot(cx(e) - px, cy(e) - py);
       foes.sort((x, y) => dist(x) - dist(y));
       // incoming shots: close, heading my way, and on course to hit
