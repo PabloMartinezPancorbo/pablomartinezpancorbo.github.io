@@ -22,6 +22,18 @@
     .legend .netl i { background:var(--ink) }
     .compare .chip.primary { margin-top:1em }
     .compare .status { font:400 .72rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-top:.8em; min-height:1.3em }
+    .brick-handheld{box-sizing:border-box;max-width:470px;margin:0 auto;padding:9px;border:1px solid #9693a6;border-radius:18px 18px 27px 27px;background:linear-gradient(145deg,#dedce7,#b9b6c9);box-shadow:inset 0 2px 1px #fff9,0 4px 0 #858195,0 7px 12px #0002}
+    .brick-bezel{padding:6px;background:#302e3c;border-radius:11px;box-shadow:inset 0 1px 2px #fff3}
+    .brick-brand{display:flex;justify-content:space-between;align-items:center;color:#c9c6d5;font:600 8px/1.3 var(--mono);letter-spacing:.08em;padding:0 2px 5px}
+    .brick-brand span:first-child{color:#8de5a8}
+    .brick-brand b{color:#fff;font-size:10px}
+    .brick-handheld .board{border-radius:5px;overflow:hidden}
+    .brick-handheld .bpad{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 2px 8px}
+    .brick-handheld .bpad button{min-width:0;padding:0;height:clamp(40px,12vw,54px);border:1px solid #211e2d;border-radius:12px;background:linear-gradient(#494555,#302d3e);color:#fff;box-shadow:inset 0 1px 1px #fff4,0 3px 0 #201d29}
+    .brick-handheld .bpad button[data-key=turn],.brick-handheld .bpad button[data-key=drop]{background:linear-gradient(#9b537a,#79365b);border-color:#65304f;box-shadow:inset 0 1px 1px #fff4,0 3px 0 #54243f;border-radius:50%}
+    .brick-handheld .bpad button:active{transform:translateY(2px);box-shadow:0 1px 0 #201d29}
+    .brick-footer{display:flex;justify-content:space-between;align-items:center;color:#555264;font:600 8px/1 var(--mono);letter-spacing:.1em;margin:9px 4px 3px}
+    .brick-footer i{width:29px;height:10px;background:repeating-linear-gradient(115deg,#777385 0 2px,transparent 2px 5px)}
   </style>
 </head>
 <body>
@@ -44,7 +56,7 @@
 
     <main class="stage" id="stage" data-mode="agent">
       <div>
-        <div class="board">
+        <div class="brick-handheld"><div class="brick-bezel"><div class="brick-brand" aria-hidden="true"><span>● POWER</span><b>BRICK FALL</b><span>COLOR</span></div><div class="board">
           <canvas id="board" aria-label="Brick Fall well"></canvas>
           <div class="overlay" id="overlay" hidden>
             <h2 id="ov-title">Brick Fall</h2>
@@ -52,13 +64,14 @@
             <button class="btn" id="ov-btn" type="button">Start</button>
           </div>
         </div>
-        <div class="bpad play-only" aria-label="Brick buttons">
+        </div><div class="bpad play-only" aria-label="Brick buttons">
           <button data-key="left" type="button" aria-label="Move left">←</button>
           <button data-key="turn" type="button" aria-label="Turn">⟳</button>
           <button data-key="right" type="button" aria-label="Move right">→</button>
           <button data-key="down" type="button" aria-label="Drop faster">↓</button>
           <button data-key="drop" type="button" aria-label="Drop at once">⤓</button>
         </div>
+        <div class="brick-footer" aria-hidden="true"><span>RETRO · PUZZLE</span><i></i></div></div>
         <div class="agent-only" id="inside"></div>
         <div class="agent-only" id="inside-net"></div>
       </div>
