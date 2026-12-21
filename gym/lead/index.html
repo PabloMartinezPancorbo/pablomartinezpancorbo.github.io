@@ -67,6 +67,23 @@
     .attgrid i.me { opacity:1 !important; background:var(--ink) }
     .edges { flex-wrap:wrap }
     .chip.test { border-style:dashed } .chip:disabled { opacity:.45; cursor:not-allowed }
+  
+    .shell{box-sizing:border-box;padding:9px;border:1px solid #583184;border-radius:18px 18px 32px 18px;background:linear-gradient(145deg,#8a50ba,#592b83);box-shadow:inset 0 2px 2px #ffffff40,inset 0 -4px 0 #0003,0 6px 12px #0003}
+    .bezel{padding:8px 9px 7px;border-radius:10px;background:#242435;border:1px solid #171725}
+    .bezel .led{left:3px;top:8px;width:5px;height:5px}
+    .shell .pads{margin:12px 2px 6px;gap:8px;align-items:center}
+    .shell .dpad{grid-template-columns:repeat(3,clamp(29px,10vw,46px));grid-template-rows:repeat(3,clamp(29px,10vw,46px))}
+    .shell .dpad button{padding:0;background:linear-gradient(#464454,#292838);box-shadow:0 3px 0 #1c1929;color:#e5e2f4}
+    .shell .dpad span{background:#353344;box-shadow:inset 0 0 0 10px #353344,inset 0 0 0 12px #252333}
+    .shell .abs{transform:none;grid-template-columns:repeat(2,clamp(43px,13vw,62px));gap:7px}
+    .shell .abs button{width:100%;height:auto;aspect-ratio:1;margin:0;font-size:clamp(9px,2.6vw,13px);padding:0;box-shadow:inset 0 2px 2px #fff5,0 4px 0 #0006}
+    .shell .abs [data-key=fire]{background:radial-gradient(circle at 35% 25%,#ff8173,#c52d35)}
+    .shell .abs [data-key=jump]{background:radial-gradient(circle at 35% 25%,#78aaff,#285cc0)}
+    .shell .abs [data-key=bomb]{background:linear-gradient(#779c3d,#3e5c1b)}
+    .shell .abs [data-key=super]{background:linear-gradient(#d0d5df,#929bac)}
+    .shell .pads button.on,.shell .pads button:active{transform:translateY(2px);filter:brightness(1.15);box-shadow:0 1px 0 #0006}
+    .lead-footer{display:flex;justify-content:space-between;align-items:center;color:#e1cdef;font:600 8px/1 var(--mono);letter-spacing:.1em;margin:10px 4px 4px}
+    .lead-footer i{width:29px;height:10px;background:repeating-linear-gradient(115deg,#d4b4e9 0 2px,transparent 2px 5px)}
   </style>
 </head>
 <body>
@@ -110,7 +127,6 @@
             </div>
             <p class="brand"><b>Lead</b> for <i>All</i> · <em>Colour</em></p>
           </div>
-        </div>
         <div class="pads play-only" aria-label="Controls">
           <div class="dpad">
             <button data-key="up" type="button" aria-label="Aim up">▲</button>
@@ -126,6 +142,7 @@
             <button data-key="super" type="button" aria-label="Lead Storm">STORM</button>
           </div>
         </div>
+        <div class="lead-footer" aria-hidden="true"><span>RETRO · RUN &amp; GUN</span><i></i></div></div>
         <div class="agent-only" id="inside"></div>
       </div>
 
