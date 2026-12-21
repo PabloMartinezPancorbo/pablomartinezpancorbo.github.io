@@ -18,6 +18,9 @@
 
   // ---- modes ----
   let mode = 'quest', g = null, agent = null, speed = 1;
+  let race=null,raceRunning=false,camera=0,raceSeed=1,raceSpeed=1;
+  const isRace=()=>mode==='race-agents'||mode==='race-human';
+  const adventure=()=>mode==='quest'||mode==='journey'||isRace();
   let policy='balanced',shopSignature='',itemSignature='';
   try{const saved=localStorage.getItem('vale-policy');if(ValeAgent.PROFILES[saved])policy=saved;}catch{}
   const makeAgent=m=>m==='agent'?ValeAgent.create(policy):m==='journey'?ValeQuestAgent.create(policy):null;
@@ -31,15 +34,51 @@
     // Keep the current room, inventory and health when switching policy.
   });
   showPolicy();
+  function resetView(){
+    sparks=[];motes=[];trans=null;hitStop=0;banner={text:g.def().name,t:130};goal={text:'',t:0};bgKey='';
+    FX.clear();box.show(false);lastMsg=null;popupT=0;itemSignature='';shopSignature='';$('shop-panel').hidden=true;$('item-panel').hidden=true;
+  }
+  function bindCamera(i){
+    if(!race)return;
+    camera=i;g=race.lanes[i].game;agent=race.lanes[i].agent;
+    resetView();keys.clear();tapped.clear();touch.dx=touch.dy=0;knob.style.transform='';
+    for(const k of ['attack','use','shield','next'])touch[k]=false;
+    $('agent-panel').hidden=!agent;
+    $('race-viewport-name').textContent='Watching '+(i+1)+' · '+race.lanes[i].label;
+    $('race-controls-note').textContent=mode==='race-human'?(i===0?'Your controls are active. The rival keeps racing.':'Spectating the rival. Switch to You to resume control; your world keeps running.'):'Both agents continue racing regardless of the selected camera.';
+    renderRace(true);
+  }
+  function resetRace(){
+    raceRunning=false;raceSeed=(Date.now()&0xffff)||1;
+    race=ValeRace.create({human:mode==='race-human',profiles:[$('race-agent-0').value,$('race-agent-1').value],seed:raceSeed});
+    $('race-agent-0').disabled=false;$('race-agent-1').disabled=false;
+    $('race-start').textContent='Start race';bindCamera(0);
+  }
+  $('race-start').addEventListener('click',()=>{
+    if(!isRace())return;
+    if(raceRunning||race.complete){resetRace();return;}
+    raceRunning=true;$('race-agent-0').disabled=true;$('race-agent-1').disabled=true;
+    $('race-start').textContent='Reset race';renderRace(true);
+  });
+  for(const id of ['race-agent-0','race-agent-1'])$(id).addEventListener('change',()=>{if(isRace()&&!raceRunning)resetRace();});
+  $('race-speed').addEventListener('change',e=>{raceSpeed=+e.target.value;});
+  for(const b of document.querySelectorAll('[data-camera]'))b.addEventListener('click',()=>{if(isRace()&&camera!==+b.dataset.camera)bindCamera(+b.dataset.camera);});
   function start(m, fresh = false) {
     mode = m;
     for (const b of document.querySelectorAll('#modes button')) b.classList.toggle('on', b.dataset.mode === m);
+    $('race-panel').hidden=!isRace();$('race-speed-wrap').hidden=m!=='race-agents';$('race-first-select').hidden=m==='race-human';
+    $('agent-actions').hidden=isRace();
+    if(isRace()){
+      $('agent-select-bar').hidden=true;$('quest-bar').hidden=true;
+      resetRace();return;
+    }
+    race=null;raceRunning=false;
     const agentMode = m === 'agent' || m === 'journey';
     $('agent-panel').hidden = !agentMode; $('agent-select-bar').hidden=!agentMode; shopSignature=''; itemSignature=''; $('quest-bar').hidden = m !== 'quest';
     g = V.create({mode: m === 'quest' || m === 'journey' ? 'quest' : 'arena', seed: (Date.now() & 0xffff) || 1, manualItems: !agentMode});
     if (m === 'quest' && !fresh) { try { const d = JSON.parse(localStorage.getItem(SAVE)); if (d) g.load(d); } catch {} }
     agent = makeAgent(m);
-    sparks = []; motes = []; trans = null; banner = {text: g.def().name, t: 130}; bgKey = ''; if (typeof FX !== 'undefined') FX.clear(); box.show(false); lastMsg = null; popupT = 0;
+    resetView();
   }
   for (const b of document.querySelectorAll('#modes button')) b.addEventListener('click', () => start(b.dataset.mode));
   $('new-quest').addEventListener('click', () => { if (confirm('Start the quest over? Your progress will be lost.')) { try { localStorage.removeItem(SAVE); } catch {} start('quest', true); } });
@@ -94,12 +133,12 @@ const tapped = new Set();
     const name = {bow: 'BOW', bombs: 'BOMBS', boomerang: 'BOOMERANG'}, sub = i => (i === 'bow' ? P.arrows + ' arrows' : i === 'bombs' ? P.bombs + ' left' : 'returns');
     const to = own.indexOf(P.sel), from = (to - 1 + own.length) % own.length;
     box.show(true); box.text(agent ? `${agentName()} switches item` : 'Item'); box.menu(own.map(i => ({label: name[i], sub: sub(i)})), {cursor: from});
-    box.choose(to, 90); popupT = 70;
+    box.setCursor(to); box.press(to); popupT = 70;
   }
-  const agentName = () => ValeAgent.PROFILES[policy].name;
+  const agentName = () => isRace()?race.lanes[camera].label:ValeAgent.PROFILES[policy].name;
   function handle(e) {
     switch (e.type) {
-      case 'hit': if (e.kind === 'sword' || e.kind === 'spin') hitStop = 4; FX.impact(e.kind === 'arrow' ? 'plain' : e.kind === 'bomb' ? 'flame' : 'plain', W2D(e.x, e.y), e.kind === 'spin'); break;
+      case 'hit': if (!isRace()&&(e.kind === 'sword' || e.kind === 'spin')) hitStop = 4; FX.impact(e.kind === 'arrow' ? 'plain' : e.kind === 'bomb' ? 'flame' : 'plain', W2D(e.x, e.y), e.kind === 'spin'); break;
       case 'clank': spark(e.x, e.y, ['#ffd34d', '#ffffff'], 7, 4, 10); ring(e.x, e.y, '#ffd34d', 10, 2.5); break;
       case 'block': spark(e.x, e.y, ['#8cc8ff', '#ffffff'], 8, 3.5, 12); ring(e.x, e.y, '#8cc8ff', 12, 2.5); break;
       case 'deflect': spark(e.x, e.y, ['#ffffff', '#c8e8ff'], 10, 5, 12); ring(e.x, e.y, '#ffffff', 10, 3); break;
@@ -119,8 +158,7 @@ const tapped = new Set();
       case 'select': if(agent)itemPopup(); break;
       case 'room':
         if (e.from) {
-          const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; c.getContext('2d').drawImage(cv, 0, 0);
-          trans = {img: c, dir: e.how, t: 0}; FX.clear(); sparks = [];
+          if(!isRace()){const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);trans={img:c,dir:e.how,t:0};} FX.clear();sparks=[];
           banner = {text: g.def().name, t: 130}; goal.t = Math.max(goal.t, 420);
           if (mode === 'quest') { try { localStorage.setItem(SAVE, JSON.stringify(g.save())); } catch {} }
         }
@@ -293,9 +331,9 @@ const tapped = new Set();
     if (count !== '') ctx.fillText('×' + count, 896, 50);
     ctx.font = '700 18px ui-monospace, monospace'; ctx.fillStyle = '#2a8a44'; ctx.fillText('◆' + P.rupees, 896, 76);
     if (P.keys) { ctx.fillStyle = '#a07a10'; ctx.fillText('⚷' + P.keys, 14, 72); }
-    if ((mode !== 'quest' && mode !== 'journey') || g.state.room === 'arena:0,0') { gbPanel(330, 8, 300, 56); ctx.fillStyle = '#1c1424'; ctx.font = '700 22px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.fillText(g.state.won ? 'ALL WAVES CLEARED' : `WAVE ${g.state.wave} / 4`, 480, 44); }
+    if (!adventure() || g.state.room === 'arena:0,0') { gbPanel(330, 8, 300, 56); ctx.fillStyle = '#1c1424'; ctx.font = '700 22px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.fillText(g.state.won ? 'ALL WAVES CLEARED' : `WAVE ${g.state.wave} / 4`, 480, 44); }
     // the current objective: shown when it changes and on entering a room
-    if ((mode === 'quest' || mode === 'journey') && g.objective) {
+    if (adventure() && g.objective) {
       const o = g.objective();
       if (o !== goal.text) { goal.fresh = goal.text !== ''; goal.text = o; goal.t = 600; }
       if (goal.t > 0 && !g.state.msg) {
@@ -421,11 +459,31 @@ const tapped = new Set();
     if (!agent || frame % 6) return;
     const th = agent.thought, st = g.state, P = st.player;
     $('ag-state').textContent = th.state; $('ag-weapon').textContent = th.weapon; $('ag-target').textContent = th.target || '–'; $('ag-why').textContent = th.why;
-    $('ag-stats').textContent = (mode === 'journey' ? `Goal: ${th.goal || '–'} · ${st.room === 'arena:0,0' ? `wave ${st.wave}/4` : g.def().name}` : `Wave ${st.wave}/4`) + ` · health ${P.hp}/${P.maxHp} · defeated ${st.stats.kills} · blocked ${st.stats.blocked} · spin-deflected ${st.stats.deflected} · diamonds ${P.rupees} · blade Lv ${P.swordLevel} · arrows ${P.arrows} · bombs ${P.bombs}`;
+    $('ag-stats').textContent = (adventure() ? `Goal: ${th.goal || '–'} · ${st.room === 'arena:0,0' ? `wave ${st.wave}/4` : g.def().name}` : `Wave ${st.wave}/4`) + ` · health ${P.hp}/${P.maxHp} · defeated ${st.stats.kills} · blocked ${st.stats.blocked} · spin-deflected ${st.stats.deflected} · diamonds ${P.rupees} · blade Lv ${P.swordLevel} · arrows ${P.arrows} · bombs ${P.bombs}`;
     const foes = st.ents.filter(e => e.enemy).map(e => `${e.k}: ${e.stun ? 'stunned' : e.st}`).join(' · ');
     $('ag-foes').textContent = foes || 'none';
   }
 
+  // Both lane summaries remain visible; only g (the selected lane) is rendered.
+  const raceText=(id,value)=>{const el=$(id);if(el.textContent!==value)el.textContent=value;};
+  const raceTime=t=>{const secs=Math.floor(t/60);return String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0')+'.'+Math.floor((t%60)*10/60);};
+  function renderRace(force=false){
+    if(!isRace()||!race||(!force&&frame%6))return;
+    const lanes=race.lanes,levels=lanes.map(l=>ValeRace.progress(l.game));
+    raceText('race-clock',raceTime(race.ticks));
+    const result=race.tie?'Tie · same finish tick':race.winner!==null?((race.winner===0?'1':'2')+' · '+lanes[race.winner].label+' wins in '+raceTime(lanes[race.winner].finish)):!raceRunning?'Ready · same starting world':race.complete?'Race ended':levels[0]===levels[1]?'Same quest milestone':(levels[0]>levels[1]?'1':'2')+' leads on quest milestones';
+    raceText('race-result',result);
+    lanes.forEach((l,i)=>{
+      const P=l.game.state.player,button=$('race-camera-'+i);
+      button.classList.toggle('on',camera===i);button.setAttribute('aria-pressed',String(camera===i));
+      $('race-name-'+i).textContent=(i+1)+' · '+l.label;
+      $('race-stage-'+i).textContent=ValeRace.milestone(l.game);
+      $('race-room-'+i).textContent=l.game.def().name;
+      raceText('race-vitals-'+i,'♥ '+P.hp+'/'+P.maxHp+' · deaths '+P.deaths+(l.finish!==null?' · '+raceTime(l.finish):''));
+      raceText('race-status-'+i,l.finish!==null?(race.tie?'Tied':race.winner===i?'Winner':'Finished')+(camera===i?' · Watching':' · Follow'):l.failed?'Defeated':camera===i?'Watching':'Follow');
+    });
+    if(race.complete){raceRunning=false;$('race-start').textContent='New race';}
+  }
   // ---- loop: fixed 60 steps a second ----
   let acc = 0, last = performance.now();
   function loop(now) {
@@ -433,7 +491,20 @@ const tapped = new Set();
     acc += Math.min(100, now - last); last = now;
     while (acc >= 1000 / 60) {
       acc -= 1000 / 60;
-      for (let k = 0; k < (agent ? speed : 1); k++) {
+      if(isRace()){
+        const human=mode==='race-human';
+        // The human may spectate but can only control their own world. Both clocks
+        // advance even while a shop/inventory menu is open in either lane.
+        const inp=human&&camera===0&&raceRunning?humanInput():{};
+        if(!human||camera!==0||!raceRunning)tapped.clear();
+        if(raceRunning&&!race.complete){
+          for(let k=0;k<(human?1:raceSpeed);k++){
+            const events=race.step(inp,camera);
+            for(const e of events)handle(e);
+            if(race.complete)break;
+          }
+        }
+      }else for (let k = 0; k < (agent ? speed : 1); k++) {
         if (trans) { trans.t++; if (trans.t > 18) trans = null; break; }
         if (hitStop > 0) { hitStop--; break; }   // a brief freeze sells the impact
         g.input = agent ? agent.act(g) : humanInput();
@@ -444,7 +515,7 @@ const tapped = new Set();
       }
       frame++;
     }
-    render(); renderShop(); renderItemMenu(); agentPanel();
+    render(); renderShop(); renderItemMenu(); agentPanel(); renderRace();
   }
   start('quest');
   requestAnimationFrame(loop);

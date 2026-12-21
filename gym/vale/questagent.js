@@ -15,9 +15,10 @@
   const BLOCKERS = ['chest', 'npc', 'sign', 'heir', 'eye', 'crystal'];
   const MUST_CLEAR = (g, r) => r === 'arena:0,0' || r === 'dun:0,-2' || (!!World.ROOMS[r].onClear && !g.state.flags['clear:' + r]);
 
-  function create(profileId='balanced') {
+  function create(profileId='balanced',{race=false}={}) {
     const profile=Fight.PROFILES[profileId]||Fight.PROFILES.balanced;
     const fight = Fight.create(profileId);
+    let behind=false;
     const a = {thought: {state: 'plan', weapon: 'none', target: null, why: ''}, goal: null, held: {}, stuck: 0, last: null, bombWait: 0, cut: 0};
     const press = (k, inp) => { if (!a.held[k]) inp[k] = true; a.held[k] = !!inp[k]; };
     const think = (state, why, weapon = 'none', target = null) => { a.thought = {state, weapon, target, why, goal: a.goal && a.goal.label}; };
@@ -157,7 +158,7 @@
         }
         case 'warden': {
           // first, the optional heart in the cliffs' cave: one more heart makes the Warden much safer
-          if (!st.chests['grotto-heart'] && P.bombs > 2) {
+          if (!st.chests['grotto-heart'] && P.bombs > 2 && (!race || (!behind && (profileId==='survival'||P.hp<=P.maxHp/2)))) {
             if (g.tileIn('over:2,0', 12, 1) === 'C') return {...beside('over:2,0', 12, 1, 'bomb', 'bomb the cracked rock on the cliffs: a hidden cave'), item: 'bombs'};
             return beside('cave:0,0', 7, 3, 'talk', 'open the chest in the grotto: a heart container');
           }
@@ -187,7 +188,8 @@
       press('next', inp); return false;
     }
 
-    a.act = function (g) {
+    a.act = function (g, rival=null) {
+      behind=!!(race&&rival&&(rival.opponentFinished||rival.opponentProgress>rival.ownProgress));
       const st = g.state, P = st.player, inp = {dx: 0, dy: 0, attack: false, shield: false, use: false, next: false};
       if(st.shop){
         const id=purchase(g);
@@ -221,7 +223,7 @@
       // in the boss's doorway: step all the way in first (the door shuts behind you)
       if (st.room === 'dun:0,-2' && foes.length && py > (ROWS - 2) * T - 4) { inp.dy = -1; inp.dx = Math.sign(7 * T + 8 - px) * 0.5; think('travel', 'into the Warden\'s chamber'); return inp; }
       if(sword==='idle'&&!shot&&!st.ents.some(e=>e.k==='bomb'&&Math.hypot(cx(e)-px,cy(e)-py)<45)){
-        const loot=Fight.pickup(g,profile);
+        const loot=Fight.pickup(g,race&&behind?{...profile,radius:Math.min(profile.radius,80),gem:Math.max(18,profile.gem-12)}:profile);
         if(loot){inp.dx=loot.dx;inp.dy=loot.dy;think('collect',loot.why,'none',loot.entity.item);return inp;}
       }
       if (near.length || (shots && must) || (foes.length && must) || sword === 'charge' || sword === 'spin') {
