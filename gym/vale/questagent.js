@@ -126,6 +126,7 @@
     }
     function plan(g) {
       const st = g.state, P = st.player, stage = g.stage(), here = st.room;
+      if(!P.items.axeUnlocked&&(st.flags['clear:over:-1,2']||(here==='over:-1,2'&&ent(g,'chest',e=>e.item==='axe'&&!e.open))))return beside('over:-1,2',7,5,'talk','claim earned throwing axe before any healing detour');
       if(P.hp<P.maxHp&&(here==='over:0,0'||(here.startsWith('over:')&&P.hp/P.maxHp<=profile.healAt))){const well=beside('over:0,0',7,6,'talk','restore full health at the free village fountain');if(route(g,well.stand))return well;}
       const urgent=(stage==='eye'&&P.arrows===0)||(stage==='wall'&&P.bombs===0);
       for(const m of World.MERCHANTS){
@@ -231,7 +232,7 @@
       }
       // only fight what I can reach on foot (or what flies to me): archers on a ledge are passed by behind the shield
       // out on the road, don't get bogged down: shielded knights and far archers are walked past, not fought
-      const must = MUST_CLEAR(g, st.room);
+      const must = MUST_CLEAR(g, st.room) || (st.room==='over:-1,2'&&!P.items.axeUnlocked&&foes.some(e=>e.k==='knight'));
       const worth = e => must || !((e.k === 'knight' && !e.stun && !P.items.boomerang) || (e.k === 'archer' && Math.hypot(cx(e) - px, cy(e) - py) > 34));
       const near = foes.filter(e => Math.hypot(cx(e) - px, cy(e) - py) < 62 && (e.fly || reachable(g, e)) && worth(e));
       const shot = st.ents.find(e => ((e.k === 'arrow' && !e.mine) || e.k === 'rock') && Math.hypot(cx(e) - px, cy(e) - py) < 50);
@@ -249,7 +250,7 @@
       }
       // in the boss's doorway: step all the way in first (the door shuts behind you)
       if (st.room === 'dun:0,-2' && foes.length && py > (ROWS - 2) * T - 4) { inp.dy = -1; inp.dx = Math.sign(7 * T + 8 - px) * 0.5; think('travel', 'into the Warden\'s chamber'); return inp; }
-      if(sword==='idle'&&!shot&&!st.ents.some(e=>e.k==='bomb'&&Math.hypot(cx(e)-px,cy(e)-py)<45)){
+      if(!(st.room==='over:-1,2'&&!P.items.axeUnlocked)&&sword==='idle'&&!shot&&!st.ents.some(e=>e.k==='bomb'&&Math.hypot(cx(e)-px,cy(e)-py)<45)){
         const loot=Fight.pickup(g,race&&behind?{...profile,radius:Math.min(profile.radius,80),gem:Math.max(18,profile.gem-12)}:profile);
         if(loot){inp.dx=loot.dx;inp.dy=loot.dy;think('collect',loot.why,'none',loot.entity.item);return inp;}
       }
