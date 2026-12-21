@@ -34,6 +34,18 @@
     .brick-handheld .bpad button:active{transform:translateY(2px);box-shadow:0 1px 0 #201d29}
     .brick-footer{display:flex;justify-content:space-between;align-items:center;color:#555264;font:600 8px/1 var(--mono);letter-spacing:.1em;margin:9px 4px 3px}
     .brick-footer i{width:29px;height:10px;background:repeating-linear-gradient(115deg,#777385 0 2px,transparent 2px 5px)}
+  
+    .brick-handheld .bpad{--key:clamp(32px,10vw,48px);grid-template-columns:repeat(3,var(--key)) minmax(4px,1fr) repeat(2,minmax(40px,58px));grid-template-rows:repeat(2,var(--key));gap:0;align-items:center;position:relative;isolation:isolate;margin:14px 2px 10px}
+    .brick-handheld .bpad::before{content:"";position:absolute;left:var(--key);top:0;width:var(--key);height:var(--key);background:#343141;box-shadow:inset 0 0 0 10px #343141,inset 0 0 0 12px #252230;z-index:-1}
+    .brick-handheld .bpad button[data-key=left],.brick-handheld .bpad button[data-key=right],.brick-handheld .bpad button[data-key=down]{height:var(--key);width:var(--key);border:0;background:linear-gradient(#494555,#343141);font-size:19px;touch-action:none}
+    .brick-handheld .bpad [data-key=left]{grid-area:1/1;border-radius:10px 0 0 10px}
+    .brick-handheld .bpad [data-key=right]{grid-area:1/3;border-radius:0 10px 10px 0}
+    .brick-handheld .bpad [data-key=down]{grid-area:2/2;border-radius:0 0 10px 10px}
+    .brick-handheld .bpad [data-key=turn]{grid-area:1/5/3/6}
+    .brick-handheld .bpad [data-key=drop]{grid-area:1/6/3/7}
+    .brick-handheld .bpad button[data-key=turn],.brick-handheld .bpad button[data-key=drop]{width:calc(100% - 4px);height:auto;aspect-ratio:1;justify-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:none}
+    .brick-handheld .bpad button span{font-size:21px;line-height:1}
+    .brick-handheld .bpad button small{font:700 clamp(7px,2vw,9px)/1 var(--mono);letter-spacing:0}
   </style>
 </head>
 <body>
@@ -65,11 +77,11 @@
           </div>
         </div>
         </div><div class="bpad play-only" aria-label="Brick buttons">
-          <button data-key="left" type="button" aria-label="Move left">←</button>
-          <button data-key="turn" type="button" aria-label="Turn">⟳</button>
-          <button data-key="right" type="button" aria-label="Move right">→</button>
-          <button data-key="down" type="button" aria-label="Drop faster">↓</button>
-          <button data-key="drop" type="button" aria-label="Drop at once">⤓</button>
+          <button data-key="left" type="button" aria-label="Move left">◀</button>
+          <button data-key="turn" type="button" aria-label="Rotate"><span>⟳</span><small>ROTATE</small></button>
+          <button data-key="right" type="button" aria-label="Move right">▶</button>
+          <button data-key="down" type="button" aria-label="Drop faster">▼</button>
+          <button data-key="drop" type="button" aria-label="Drop at once"><span>⤓</span><small>DROP</small></button>
         </div>
         <div class="brick-footer" aria-hidden="true"><span>RETRO · PUZZLE</span><i></i></div></div>
         <div class="agent-only" id="inside"></div>
