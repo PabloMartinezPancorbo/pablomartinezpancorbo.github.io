@@ -25,7 +25,7 @@
       if(r.complete)return [];
       // Snapshot progress before generating either decision, independent of update order.
       const levels=lanes.map(l=>progress(l.game));
-      const inputs=lanes.map((l,i)=>l.finish!==null||l.failed?null:l.human?humanInput:l.agent.act(l.game,{racing:true,ticks:r.ticks,ownProgress:levels[i],opponentProgress:levels[1-i],opponentFinished:lanes[1-i].finish!==null}));
+      const inputs=lanes.map((l,i)=>l.finish!==null||l.failed?null:l.human?humanInput:l.agent.act(l.game,{racing:true,aggressive:!!shared?.aggressive,ticks:r.ticks,ownProgress:levels[i],opponentProgress:levels[1-i],opponentFinished:lanes[1-i].finish!==null}));
       r.ticks++;
       let visibleEvents=[];
       if(brawl){
@@ -42,7 +42,7 @@
             if(e.dead)continue;
             const active=occupants();if(!active.length)break;
             let target=null;
-            if(e.owner!==undefined&&(e.mine||e.k==='bomb'||e.k==='boomerang'))target=active.find(l=>l.game.playerId===e.owner);
+            if(e.owner!==undefined&&(e.mine||e.k==='bomb'||e.k==='boomerang'||e.k==='axeFlight'))target=active.find(l=>l.game.playerId===e.owner);
             if(!target){
               const [x,y]=centre(e),ex=x+(e.vx||0),ey=y+(e.vy||0);
               target=active.reduce((best,l)=>{const [px,py]=centre(l.game.state.player);const d=Math.hypot(px-ex,py-ey);return !best||d<best.d?{l,d}:best;},null).l;
