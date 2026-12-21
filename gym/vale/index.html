@@ -39,6 +39,24 @@
     .shop-item small { display:block; font-size:.75em; color:#e0caab }
     #shop-note { margin:.4em 0; min-height:1.2em }
     #shop-panel .shop-help { font-size:.8em; color:#d9cbbd }
+    #race-panel { margin:0 0 .65em; font: .78rem/1.35 var(--mono); }
+    #race-panel[hidden],#race-first-select[hidden],#race-speed-wrap[hidden],#agent-actions[hidden] { display:none }
+    .race-config { display:flex; gap:6px; align-items:end; flex-wrap:wrap; margin-bottom:8px }
+    .race-config label { flex:1 1 125px; min-width:0 }
+    .race-config select { display:block; width:100%; box-sizing:border-box; border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);padding:6px;font:inherit }
+    #race-speed-wrap { flex:0 1 72px }
+    .race-clock-row { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:5px }
+    #race-clock { font-size:1.3em; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap }
+    #race-result { color:var(--ink); flex:1; text-align:right; min-height:2.65em; display:flex; align-items:center; justify-content:flex-end }
+    .race-cameras { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+    .race-card { min-width:0; display:flex; flex-direction:column; gap:3px; text-align:left; border:1.5px solid var(--line);border-radius:9px; background:var(--paper);color:var(--body);padding:7px;font:inherit;cursor:pointer; overflow:hidden }
+    .race-card.on { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink) }
+    .race-card span,.race-card b { display:block; overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100% }
+    .race-card .race-card-status { font-weight:700;color:var(--ink); font-size:.95em; min-height:1.35em }
+    .race-card b { color:var(--ink);font-size:1em }
+    .race-card .race-vitals { font-size:.87em;font-variant-numeric:tabular-nums }
+    #race-viewport-name { margin:.5em 0 .15em; font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
+    #race-controls-note { font-size:.91em;min-height:2.7em; margin:0 }
     .modes { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 .7em }
     .modes button { font:600 .74rem/1 var(--mono); letter-spacing:.05em; text-transform:uppercase; border:1.5px solid var(--line); background:var(--paper); color:var(--body); border-radius:999px; padding:.65em 1em; cursor:pointer }
     .modes button.on { background:var(--ink); color:var(--paper); border-color:var(--ink) }
@@ -90,11 +108,27 @@
         <button type="button" data-mode="journey">Agent plays the quest</button>
         <button type="button" data-mode="agent">Agent in the arena</button>
         <button type="button" data-mode="arena">You in the arena</button>
+        <button type="button" data-mode="race-agents">Agent vs agent · quest race</button>
+        <button type="button" data-mode="race-human">You vs agent · quest race</button>
       </nav>
       <div id="agent-select-bar" hidden><label for="agent-policy"><b>Active agent</b></label>
         <select id="agent-policy"><option value="balanced">Balanced tactics</option><option value="survival">Survival-first tactics</option><option value="treasure">Treasure-seeker tactics</option></select>
         <span id="agent-desc"></span>
       </div>
+      <section id="race-panel" hidden aria-label="Quest race">
+        <div class="race-config">
+          <label id="race-first-select">Agent 1<select id="race-agent-0"><option value="balanced">Balanced</option><option value="survival">Survival-first</option><option value="treasure">Treasure-seeker</option></select></label>
+          <label>Agent 2<select id="race-agent-1"><option value="balanced">Balanced</option><option value="survival" selected>Survival-first</option><option value="treasure">Treasure-seeker</option></select></label>
+          <label id="race-speed-wrap">Speed<select id="race-speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+          <button class="rbtn" id="race-start" type="button">Start race</button>
+        </div>
+        <div class="race-clock-row"><b id="race-clock">00:00.0</b><span id="race-result">Ready</span></div>
+        <div class="race-cameras" aria-label="Choose competitor to watch">
+          <button class="race-card on" id="race-camera-0" data-camera="0" aria-pressed="true" type="button"><b id="race-name-0">Agent 1</b><span id="race-stage-0">Ready</span><span id="race-room-0">Emberford village</span><span class="race-vitals" id="race-vitals-0">–</span><span class="race-card-status" id="race-status-0">Watching</span></button>
+          <button class="race-card" id="race-camera-1" data-camera="1" aria-pressed="false" type="button"><b id="race-name-1">Agent 2</b><span id="race-stage-1">Ready</span><span id="race-room-1">Emberford village</span><span class="race-vitals" id="race-vitals-1">–</span><span class="race-card-status" id="race-status-1">Follow</span></button>
+        </div>
+        <div id="race-viewport-name">Watching Agent 1</div><p id="race-controls-note">Both competitors keep racing, no matter who you watch.</p>
+      </section>
       <div class="screen-wrap"><canvas id="screen" width="960" height="640" aria-label="Ember Vale"></canvas><div id="vbox"></div><section id="shop-panel" hidden aria-label="Blacksmith forge">
         <div id="shop-heading"><b id="shop-title">Forge</b><b id="shop-money"></b></div>
         <div id="shop-offers"></div><div id="shop-note"></div><span class="shop-help">Tap an item, or use directions / SEL, A to buy, B to leave.</span>
@@ -119,7 +153,7 @@
         <div>Why: <b id="ag-why">–</b></div>
         <div id="ag-stats"></div>
         <div>Foes and their states: <span id="ag-foes"></span></div>
-        <div class="vbar"><button class="rbtn" id="agent-restart" type="button">Restart</button><label>Speed <select id="agent-speed" class="agsel"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
+        <div class="vbar" id="agent-actions"><button class="rbtn" id="agent-restart" type="button">Restart</button><label>Speed <select id="agent-speed" class="agsel"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
       </div>
       <p class="keys">Keyboard: move <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>WASD</kbd> (diagonals too) · sword <kbd>J</kbd> or <kbd>Z</kbd>, hold to charge the spin · item <kbd>K</kbd> or <kbd>X</kbd> · shield <kbd>L</kbd>, <kbd>C</kbd> or <kbd>Shift</kbd> (hold) · open item selector <kbd>Q</kbd></p>
     </div>
@@ -132,6 +166,7 @@
         <li><b>Combat in the world.</b> Every swing has a wind-up, an active sweep and a recovery. Hold the sword after a swing to charge; release for a spin that hits all round you for double damage and breaks arrows and rocks that touch it. The shield blocks only what comes at your face, so turn it toward the shot. Getting hit knocks you back and makes you briefly invulnerable.</li>
         <li><b>Tools that open the world.</b> The bow opens the shrine (an arrow in the eye above its door) and handles bats and archers. Bombs break cracked walls, including a cave on the cliffs you will pass before you can open it. The boomerang flies in any of eight directions, stuns foes and strikes switches out of reach. A key opens the locked door.</li>
         <li><b>Enemies with behaviour states.</b> Slimes idle and hop. Bats flutter, then swoop. Archers keep their distance, line up, show a tell, then fire. Knights patrol, then pursue with a shield that blocks frontal blows: flank them, stun them or bomb them. The Warden walks, winds up, charges, is stunned when it hits a wall (its core shows), then slams the ground.</li>
+        <li><b>Quest races.</b> Race two agents or compete yourself. Both start from identical seeded worlds with independent enemies, loot and progress. The shared clock keeps running while you switch cameras or use menus. First to rescue Lyra wins; the other can finish afterwards. Agents adapt optional detours to the rival’s progress.</li>
         <li><b>The journey agent (rule-based)</b> plays the whole quest: a planner reads the current goal, a route search crosses rooms, doors and stairs to reach it, and fights are handed to the arena agent below. It cuts bushes, shoots the eye, bombs walls, throws the boomerang at the crystal, picks up the optional heart, beats the Warden and clears the Ember Trial.</li>
         <li><b>The arena agent (rule-based)</b> plays the arena with the same buttons you have and picks its weapon for each threat. Select a balanced, survival-first or treasure-seeking policy. It collects reachable hearts, diamonds and ammunition, then uses blacksmith forges to restock. Combat includes: shield toward incoming shots, a spin when surrounded, arrows for bats and archers, the boomerang to stun knights before striking.</li>
       </ul>
@@ -145,7 +180,8 @@
   <script src="art.js?v=5"></script>
   <script src="chars.js?v=1"></script>
   <script src="agent.js?v=4"></script>
-  <script src="questagent.js?v=4"></script>
-  <script src="app.js?v=9"></script>
+  <script src="questagent.js?v=5"></script>
+  <script src="race.js?v=1"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
