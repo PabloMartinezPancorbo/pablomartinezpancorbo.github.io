@@ -46,6 +46,23 @@
     .keys { display:grid; grid-template-columns:auto 1fr; gap:.4em 1em; font-size:.92rem; margin:1em 0 }
     .keys kbd { font:400 .76rem/1 var(--mono); border:1px solid var(--line); border-radius:4px; padding:.3em .45em; color:var(--ink); white-space:nowrap }
     .sound { font:400 .8rem/1 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--teal) }
+  
+    .coin-shell{box-sizing:border-box;padding:9px;border:1px solid #9693a6;border-radius:20px 20px 30px 30px;background:linear-gradient(145deg,#e5e2eb,#b6b2c6);box-shadow:inset 0 2px 1px #fff9,0 4px 0 #817d92,0 7px 12px #0002}
+    .coin-brand{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:8px 5px;margin-bottom:6px;border-radius:6px;background:#343144;color:#d3d0e0;font:600 8px/1 var(--mono);letter-spacing:.06em}
+    .coin-brand b{color:#ffe16b;font-size:clamp(10px,3.2vw,17px);letter-spacing:.08em}.coin-brand span:first-child{color:#8de5a8}
+    .coin-bezel{padding:6px;background:#20202e;border:1px solid #13131d;border-radius:10px}
+    .coin-shell .board.screen{margin:0;box-shadow:none;border-radius:5px;overflow:hidden}
+    .coin-shell .pads{margin:14px 2px 8px;gap:8px}
+    .coin-shell .pads .grp{gap:7px}
+    .coin-shell .pads button{width:clamp(40px,13vw,64px);height:clamp(40px,13vw,64px);padding:0;box-shadow:inset 0 2px 2px #fff5,0 4px 0 #0006}
+    .coin-shell .pads .dir{gap:0}
+    .coin-shell .pads .dir button{background:linear-gradient(#504d60,#302d3e);color:#f1edf8;border:1px solid #252233}
+    .coin-shell .pads .dir button:first-child{border-radius:12px 0 0 12px}.coin-shell .pads .dir button:last-child{border-radius:0 12px 12px 0}
+    .coin-shell .pads button.ab{font-size:clamp(10px,3vw,15px);background:radial-gradient(circle at 35% 25%,#ff8173,#c52d35)}
+    .coin-shell .pads button.ab[data-key=run]{background:radial-gradient(circle at 35% 25%,#78aaff,#285cc0)}
+    .coin-shell .pads button.on,.coin-shell .pads button:active{transform:translateY(3px);box-shadow:0 1px 0 #0006;filter:brightness(1.12)}
+    .coin-footer{display:flex;justify-content:space-between;align-items:center;color:#555264;font:600 8px/1 var(--mono);letter-spacing:.1em;margin:10px 4px 3px}
+    .coin-footer i{width:29px;height:10px;background:repeating-linear-gradient(115deg,#777385 0 2px,transparent 2px 5px)}
   </style>
 </head>
 <body>
@@ -85,7 +102,7 @@
           </select>
           <span id="level-info" class="note" aria-live="polite" style="margin:0"></span>
         </div>
-        <div class="board screen">
+        <div class="coin-shell"><div class="coin-brand" aria-hidden="true"><span>● POWER</span><b>SUPER COIN PICKER</b><span>16 BIT</span></div><div class="coin-bezel"><div class="board screen">
           <canvas id="board" aria-label="Super Coin Picker"></canvas>
           <div class="overlay" id="overlay">
             <h2 id="ov-title">Super Coin Picker</h2>
@@ -94,7 +111,7 @@
             <small id="ov-hint">Enter to start</small>
           </div>
         </div>
-        <div class="pads play-only" aria-label="Controls">
+        </div><div class="pads play-only" aria-label="Controls">
           <div class="grp dir">
             <button data-key="left" type="button" aria-label="Left">◀</button>
             <button data-key="right" type="button" aria-label="Right">▶</button>
@@ -104,6 +121,7 @@
             <button class="ab" data-key="jump" type="button" aria-label="Jump">JUMP</button>
           </div>
         </div>
+        <div class="coin-footer" aria-hidden="true"><span>RETRO · PLATFORMER</span><i></i></div></div>
         <div class="agent-only" id="inside"></div>
       </div>
 
