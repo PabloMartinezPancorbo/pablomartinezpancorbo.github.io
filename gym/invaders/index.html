@@ -22,6 +22,18 @@
     .legend .dqn i { background:var(--teal) }
     .legend .table i { background:var(--accent) }
     .legend .base i { background:none; border-top:2px dashed var(--line); height:0 }
+  
+    .inv-cabinet{box-sizing:border-box;padding:8px;border:2px solid #363e58;border-radius:16px 16px 23px 23px;background:linear-gradient(150deg,#333a51,#151a2a);box-shadow:inset 0 1px 2px #ffffff30,0 5px 0 #101420,0 8px 14px #0003}
+    .inv-marquee{display:flex;align-items:center;justify-content:center;gap:16px;padding:9px 4px;color:#7ee9ff;background:linear-gradient(100deg,#24213e,#131b32,#24213e);border:1px solid #655b9c;border-radius:8px 8px 3px 3px;box-shadow:inset 0 0 12px #655b9c44;margin-bottom:6px;font:800 clamp(17px,5vw,26px)/1 var(--mono);letter-spacing:.14em;text-shadow:0 0 8px #43caff88}
+    .inv-marquee span{color:#ffcf68;font-size:13px}
+    .inv-bezel{padding:5px;border:1px solid #090c15;background:#080b14;border-radius:8px;box-shadow:inset 0 2px 6px #000}
+    .inv-cabinet .board{border-radius:5px;overflow:hidden}
+    .inv-cabinet .pad{grid-template-columns:minmax(44px,65px) minmax(60px,85px) minmax(44px,65px);grid-template-rows:60px;align-items:center;gap:12px;margin:10px 0 5px;padding:8px 4px;background:linear-gradient(160deg,#41475d,#282d40);border-radius:8px;border-top:2px solid #777e92}
+    .inv-cabinet .pad button{height:49px;padding:0;border:1px solid #0c101a;border-radius:10px;background:linear-gradient(#626d83,#30394c);color:#f0f6ff;box-shadow:inset 0 2px 1px #ffffff35,0 4px 0 #111624;touch-action:none}
+    .inv-cabinet .pad .fire{height:60px;width:60px;justify-self:center;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ff8273,#d83c38 60%,#a32329);border:2px solid #7d2028;color:#fff;box-shadow:0 5px 0 #681820,inset 0 2px 2px #ffffff66,0 0 0 4px #191d2b}
+    .inv-cabinet .pad button:active{transform:translateY(3px);filter:brightness(.85);box-shadow:0 1px 0 #111624}
+    .inv-footer{display:flex;justify-content:space-between;padding:7px 4px 2px;color:#a5afc7;font:600 8px/1 var(--mono);letter-spacing:.1em}
+    .inv-footer span:first-child{color:#80e5a1}
   </style>
 </head>
 <body>
@@ -44,7 +56,7 @@
 
     <main class="stage" id="stage" data-mode="agent">
       <div>
-        <div class="board">
+        <div class="inv-cabinet"><div class="inv-marquee" aria-hidden="true"><span>✦</span><b>INVADERS</b><span>✦</span></div><div class="inv-bezel"><div class="board">
           <canvas id="board" aria-label="Invaders"></canvas>
           <div class="hud"><span id="hud-score">Score 0</span><span id="hud-wave">Wave 1</span><span id="hud-lives">Lives 3</span></div>
           <div class="overlay" id="overlay" hidden>
@@ -53,11 +65,12 @@
             <button class="btn" id="ov-btn" type="button">Start</button>
           </div>
         </div>
-        <div class="pad play-only" aria-label="Controls">
+        </div><div class="pad play-only" aria-label="Controls">
           <button class="left" data-act="LEFT" type="button" aria-label="Left">←</button>
           <button class="fire" data-act="FIRE" type="button">FIRE</button>
           <button class="right" data-act="RIGHT" type="button" aria-label="Right">→</button>
         </div>
+        <div class="inv-footer" aria-hidden="true"><span>● POWER</span><span>RETRO RL · ARCADE</span></div></div>
         <div class="agent-only" id="inside-net"></div>
         <div class="agent-only" id="inside-table"></div>
       </div>
