@@ -12,21 +12,21 @@
     'over:0,0': {name: 'Emberford village', theme: 'over', music: 'village', checkpoint: {x: 7, y: 5}, rows: R([
       'TTTTTTTTTTTTTTT',
       'T,...TTTTT..,.T',
-      'T.hhh.....hhh.T',
-      'T.hhh.....hhh.T',
-      '..hhh=====hhh..',
-      '.....=.,.=.....',
+      'T.hhh..hhh.ss.T',
+      'T.hhh..hhh.ss.T',
+      '..hhh==hhh===..',
+      '.....=======...',
       '..,..=.o.=.....',
       'T....=====..,.T',
       'T.,.......b...T',
       'TTTTTT...TTTTTT']),
       spawns: [
-        {k: 'npc', x: 6, y: 3, who: 'elder', name:'Maren', say: ['Elder Maren: {hero}, the Warden of the old shrine has woken and carried off {target}!', 'Take my sword and shield. Hold the sword button to charge a spin: while you spin, arrows break against your blade.', 'Hold the shield button to block whatever comes at your face. The shrine lies north-east, past the forest.']},
+        {k: 'npc', x: 4, y: 6, who: 'elder', name:'Maren', say: ['Elder Maren: {hero}, the Warden of the old shrine has woken and carried off {target}!', 'Take my sword and shield. Hold the sword button to charge a spin: while you spin, arrows break against your blade.', 'Hold the shield button to block whatever comes at your face. The shrine lies north-east, past the forest.']},
         {k: 'npc', x: 11, y: 6, who: 'vaelric', name:'Vaelric', say: ['Vaelric: Please find my family manuscript in Whisperwood.']},
-        {k: 'npc', x: 3, y: 7, who: 'forgekeeper', name:'Odren', shop: 'Emberford forge'},
+        {k: 'npc', x: 12, y: 3, who: 'forgekeeper', name:'Odren', shop: 'Emberford forge'},
         {k:'npc',x:2,y:5,who:'girl',name:'Tessa',say:['Tessa: I saw strange lights in Whisperwood. Take care beyond the village.']},
         {k: 'pickup', x: 5, y: 5, item: 'rupee5'},
-        {k: 'sign', x: 4, y: 8, say: ['The well of Emberford: drink to heal. East: the meadow. The forge sells supplies and sword upgrades.']},
+        {k: 'sign', x: 4, y: 8, say: ['The well of Emberford: drink to heal. East: the meadow. The forge to the north-east sells supplies and sword upgrades.']},
       ]},
     'over:1,0': {name: 'Sunlit meadow', theme: 'over', rows: R([
       'TTTTTT...TTTTTT',
@@ -194,7 +194,7 @@
     [{k:'riftmaw',x:7,y:2},{k:'pickup',x:5,y:7,item:'heart'},{k:'pickup',x:9,y:7,item:'heart'},{k:'pickup',x:7,y:3,item:'arrows'}],
   ];
   const START = {room: 'over:0,0', x: 7, y: 5};
-  const MERCHANTS = [{room:'over:0,0',x:3,y:7,name:'Emberford forge'},{room:'dun:0,0',x:12,y:7,name:'Shrine forge'}];
+  const MERCHANTS = [{room:'over:0,0',x:12,y:3,name:'Emberford forge'},{room:'dun:0,0',x:12,y:7,name:'Shrine forge'}];
   const api = {ROOMS, WAVES, START, MERCHANTS};
   if (typeof module !== 'undefined') module.exports = api; else root.ValeWorld = api;
 })(typeof self !== 'undefined' ? self : this);

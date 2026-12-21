@@ -17,9 +17,9 @@
 
   function create(profileId='balanced',{race=false}={}) {
     const profile=Fight.PROFILES[profileId]||Fight.PROFILES.balanced;
-    const fight = Fight.create(profileId);
+    let fight = Fight.create(profileId);
     let behind=false;
-    const roomMemory=new Map();let lastRoom=null;
+    const roomMemory=new Map(), recovered=new Set();let lastRoom=null, recovery=null;
     const a = {thought: {state: 'plan', weapon: 'none', target: null, why: ''}, goal: null, held: {}, stuck: 0, last: null, bombWait: 0, cut: 0};
     const press = (k, inp) => { if (!a.held[k]) inp[k] = true; a.held[k] = !!inp[k]; };
     const think = (state, why, weapon = 'none', target = null) => { a.thought = {state, weapon, target, why, goal: a.goal && a.goal.label}; };
@@ -121,14 +121,14 @@
       if(has('emergency-bomb'))return 'emergency-bomb';
       if(has('arrows')&&P.arrows<=(urgent?0:5))return 'arrows';
       if(has('bombs')&&P.bombs<=(urgent?0:2))return 'bombs';
-      if(!urgent&&has('heal')&&P.hp/P.maxHp<=profile.healAt)return 'heal';
+      if(!urgent&&g.state.room!=='over:0,0'&&has('heal')&&P.hp/P.maxHp<=profile.healAt)return 'heal';
       if(!urgent&&has('blade'))return 'blade';
       return null;
     }
     function plan(g) {
       const st = g.state, P = st.player, stage = g.stage(), here = st.room;
       if(!P.items.axeUnlocked&&(st.flags['clear:over:-1,2']||(here==='over:-1,2'&&ent(g,'chest',e=>e.item==='axe'&&!e.open))))return beside('over:-1,2',7,5,'talk','claim earned throwing axe before any healing detour');
-      if(P.hp<P.maxHp&&(here==='over:0,0'||(here.startsWith('over:')&&P.hp/P.maxHp<=profile.healAt&&(!(roomMemory.get(here)?.respawns)||P.hp<=2||roomMemory.get(here).remaining>=roomMemory.get(here).initial)))){const well=beside('over:0,0',7,6,'talk','restore full health at the free village fountain');if(route(g,well.stand))return well;}
+      if(recovery)return recovery.goal;
       const urgent=(stage==='eye'&&!st.flags.gate&&P.arrows===0)||(stage==='wall'&&P.bombs===0);
       for(const m of World.MERCHANTS){
         if((m.room===here&&purchase(g))||(urgent&&purchase(g,true)&&m.room===(stage==='eye'?'over:0,0':'dun:0,0'))){
@@ -196,6 +196,49 @@
       return null;
     }
 
+    // Recovery is a goal, not a per-frame reaction. A pickup or new room must not
+    // cancel a trip halfway. Remember which obstacle forced a retreat so a second
+    // attempt fights through it instead of repeatedly respawning the same foes.
+    const progressKey=g=>[g.stage(),!!g.state.flags.gate,!!g.state.player.items.manuscript,
+      !!g.state.player.items.axeUnlocked,!!g.state.player.items.recipe,!!g.state.player.items.recipeDone,
+      !!g.state.player.items.ore,!!g.state.player.items.oreDone].join('|');
+    function updateRecovery(g){
+      const st=g.state,P=st.player,here=st.room;
+      if(recovery&&here==='over:0,0'&&P.hp===P.maxHp){recovered.add(recovery.key);recovery=null;}
+      if(recovery)return;
+      if(P.hp===P.maxHp||!here.startsWith('over:'))return;
+      // Once the lock is released, the refuge/checkpoint inside the fortress
+      // is much closer than town. Do not turn around with usable health.
+      if(here==='over:2,-2'&&st.flags.gate)return;
+      // Claim a just-earned key item before making a healing detour.
+      if(!P.items.axeUnlocked&&st.flags['clear:over:-1,2'])return;
+      const key=progressKey(g), retry=recovered.has(key);
+      if(here!=='over:0,0'&&(P.hp/P.maxHp>profile.healAt||retry))return;
+      const goal=beside('over:0,0',7,6,'talk','restore full health at the free village fountain');
+      if(route(g,goal.stand))recovery={goal,key};
+    }
+    // Combat movement never intentionally crosses a room boundary. Only the
+    // navigator chooses an exit, so dodge/loot/obstacle detours cannot reset fights.
+    function stayInRoom(g,inp){
+      const P=g.state.player,x=cx(P),y=cy(P),pad=18;
+      // Commit to clearing the doorway after an outward combat movement.
+      // The commitment is held until well inside, not toggled at the boundary.
+      if(x<pad&&inp.dx<0||x>COLS*T-pad&&inp.dx>0||y<pad&&inp.dy<0||y>ROWS*T-pad&&inp.dy>0){
+        // A mandatory fight must finish its spin rather than break the charge
+        // when its retreat reaches a wall. Only ordinary transit needs a reset.
+        const locked=MUST_CLEAR(g,g.state.room)||g.state.room==='over:-1,2'||P.sword.st!=='idle';
+        if(locked){
+          if(x<pad&&inp.dx<0||x>COLS*T-pad&&inp.dx>0)inp.dx=0;
+          if(y<pad&&inp.dy<0||y>ROWS*T-pad&&inp.dy>0)inp.dy=0;
+        }else{
+          a.entryClear=true;
+          inp.dx=x<pad?1:x>COLS*T-pad?-1:0;
+          inp.dy=y<pad?1:y>ROWS*T-pad?-1:0;
+        }
+      }
+      return inp;
+    }
+
     // ---- acting ----
     function steer(g, inp, tx, ty) {
       const P = g.state.player, ddx = tx - cx(P), ddy = ty - cy(P);
@@ -216,7 +259,9 @@
       const live=st.ents.filter(e=>e.enemy&&!e.dead), hpSum=live.reduce((n,e)=>n+e.hp,0);
       let memory=roomMemory.get(st.room);
       if(!memory){memory={visits:0,respawns:0,remaining:hpSum,initial:hpSum};roomMemory.set(st.room,memory);}
-      if(lastRoom!==st.room){if(memory.visits&&hpSum>memory.remaining)memory.respawns++;memory.visits++;memory.initial=hpSum;lastRoom=st.room;}
+      if(lastRoom!==st.room){if(memory.visits&&hpSum>memory.remaining)memory.respawns++;memory.visits++;memory.initial=hpSum;lastRoom=st.room;
+        fight=Fight.create(profileId);a.entryClear=!MUST_CLEAR(g,st.room)&&st.room!=='over:-1,2';a.trail=[];a.wp=null;a.unstick=0;a.stuck=0;a.last=null;a.held={};
+      }
       memory.remaining=hpSum;a.roomMemory=roomMemory;
       if(st.shop){
         const id=purchase(g);
@@ -228,8 +273,22 @@
       if (st.msg) { press('attack', inp); think('read', 'reading what they say'); return inp; }
       if (st.won) { think('done', 'quest complete'); return inp; }
       if(P.slide){think('slide','forced ice movement: wait until landing');return inp;}
+      updateRecovery(g);
       // fights first: foes close by, shots in the air, or a room that only opens when cleared
       const foes = st.ents.filter(e => e.enemy && !e.dead), px = cx(P), py = cy(P);
+      if(a.entryClear&&P.sword.st==='idle'){
+        // Walk far enough into the new screen for combat to turn and dodge safely.
+        const x=px<30?1:px>COLS*T-30?-1:0,y=py<30?1:py>ROWS*T-30?-1:0;
+        if(x||y){
+          const tx=Math.floor(px/T),ty=Math.floor(py/T);
+          const mx=x&&walkable(g,st.room,tx+x,ty)?x:0,my=y&&walkable(g,st.room,tx,ty+y)?y:0;
+          if(mx||my){
+            inp.dx=mx;inp.dy=my;think('travel','step clear of the room entrance before choosing the next action');return inp;
+          }
+        }
+        a.entryClear=false;
+      }
+
       if(rival?.aggressive&&!foes.some(e=>Math.hypot(cx(e)-px,cy(e)-py)<45)&&P.hp>P.maxHp*.4){
         const target=g.peerPositions().find(p=>Math.hypot(cx(p)-px,cy(p)-py)<70);
         if(target){const dx=cx(target)-px,dy=cy(target)-py,d=Math.hypot(dx,dy),dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
@@ -239,9 +298,10 @@
       }
       // only fight what I can reach on foot (or what flies to me): archers on a ledge are passed by behind the shield
       // out on the road, don't get bogged down: shielded knights and far archers are walked past, not fought
+      const gateThreat=st.room==='over:2,-2'&&!recovery;
       const must = MUST_CLEAR(g, st.room) || (st.room==='over:-1,2'&&!P.items.axeUnlocked&&foes.some(e=>e.k==='knight'));
-      const worth = e => must || !((e.k === 'knight' && !e.stun && !P.items.boomerang) || (e.k === 'archer' && Math.hypot(cx(e) - px, cy(e) - py) > 34));
-      const near = foes.filter(e => Math.hypot(cx(e) - px, cy(e) - py) < 62 && (e.fly || reachable(g, e)) && worth(e));
+      const worth = e => must || gateThreat || !((e.k === 'knight' && !e.stun && !P.items.boomerang) || (e.k === 'archer' && Math.hypot(cx(e) - px, cy(e) - py) > 34));
+      const near = foes.filter(e => Math.hypot(cx(e) - px, cy(e) - py) < (recovery?27:gateThreat&&st.flags.gate?34:62) && (e.fly || reachable(g, e)) && (worth(e)||e.k==='knight'&&Math.hypot(cx(e)-px,cy(e)-py)<30));
       const shot = st.ents.find(e => ((e.k === 'arrow' && !e.mine) || e.k === 'rock'||e.k==='fireball') && Math.hypot(cx(e) - px, cy(e) - py) < 50);
       if (shot && !near.length && !MUST_CLEAR(g, st.room) && P.sword.st === 'idle') {
         const ddx = cx(shot) - px, ddy = cy(shot) - py, dir = Math.abs(ddx) > Math.abs(ddy) ? (ddx > 0 ? 'right' : 'left') : (ddy > 0 ? 'down' : 'up');
@@ -257,7 +317,7 @@
       }
       // in the boss's doorway: step all the way in first (the door shuts behind you)
       if (st.room === 'dun:0,-2' && foes.length && py > (ROWS - 2) * T - 4) { inp.dy = -1; inp.dx = Math.sign(7 * T + 8 - px) * 0.5; think('travel', 'into the Warden\'s chamber'); return inp; }
-      if(!foes.some(e=>e.k==='riftmaw')&&!(st.room==='over:-1,2'&&!P.items.axeUnlocked)&&sword==='idle'&&!shot&&!st.ents.some(e=>e.k==='bomb'&&Math.hypot(cx(e)-px,cy(e)-py)<45)){
+      if(!recovery&&!gateThreat&&!foes.some(e=>e.k==='riftmaw')&&!(st.room==='over:-1,2'&&!P.items.axeUnlocked)&&sword==='idle'&&!shot&&!st.ents.some(e=>e.k==='bomb'&&Math.hypot(cx(e)-px,cy(e)-py)<45)){
         const loot=Fight.pickup(g,race&&behind?{...profile,radius:Math.min(profile.radius,80),gem:Math.max(18,profile.gem-12)}:profile);
         if(loot){inp.dx=loot.dx;inp.dy=loot.dy;think('collect',loot.why,'none',loot.entity.item);return inp;}
       }
@@ -280,10 +340,10 @@
           }
           if (a.wp) { steer(g, out, a.wp.x * T + 8, a.wp.y * T + 8); a.thought.why += ' (taking the path round)'; }
         }
-        return out;
+        return stayInRoom(g,out);
       }
-      const lostAxe=st.ents.find(e=>e.k==='pickup'&&e.item==='axe'&&!e.dead);
-      if(lostAxe&&!P.items.axe){const step=localStep(g,Math.floor(cx(lostAxe)/T),Math.floor(cy(lostAxe)/T));if(step&&Math.hypot(cx(lostAxe)-px,cy(lostAxe)-py)>20)steer(g,inp,step[0]*T+8,step[1]*T+8);else steer(g,inp,cx(lostAxe),cy(lostAxe));think('loot','retrieve the throwing axe','axe');return inp;}
+      // Reachable axes are handled by the same path-aware pickup policy as
+      // other loot. An axe lodged beyond a cliff must not monopolise the journey.
       a.goal = plan(g);
       if (!a.goal) { think('plan', 'nothing left to do'); return inp; }
       const G = a.goal, goals = G.stand.map(s => [s[0], s[1], s[2]]), r = route(g, goals);

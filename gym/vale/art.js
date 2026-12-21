@@ -400,7 +400,7 @@
   // projecting above it like the other scenery. Three ember/smoke frames keep it alive.
   function forge(frame=0, indoor=false) {
     const f=frame%3;
-    return memo('forge-v2'+f+indoor,()=>make(60,76,g=>{
+    return memo('forge-v3'+f+indoor,()=>make(60,76,g=>{
       const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
       const poly=(p,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(...p[0]);for(const v of p.slice(1))g.lineTo(...v);g.closePath();g.fill();};
       const dark=indoor?'#333044':'#342627', mortar=indoor?'#625a71':'#706051';
@@ -426,21 +426,10 @@
       poly([[16,59],[16,49],[19,46],[23,46],[26,49],[26,59]],'#281a23');
       rect(17,56,8,3,'#e95129');poly([[17,57],[18,52],[20,54-f],[21,49+f],[24,53],[25,57]],'#ff9e38');rect(20,55,3,2,'#fff09a');
       rect(12,61,18,2,light);
-      // Human blacksmith in a leather apron, with a distinct beard, bare arms,
-      // boots and a three-frame hammering motion behind the anvil.
-      const x=32,y=32,ink='#2b1d24',skin='#e7b284',skinShadow='#a86949',hair='#503227';
-      rect(x+3,y,13,12,ink);rect(x+4,y+1,11,11,skin);rect(x+4,y+1,11,4,hair);rect(x+4,y+4,2,4,hair);
-      rect(x+14,y+5,2,4,skinShadow);rect(x+7,y+5,2,1,ink);rect(x+12,y+5,2,1,ink);
-      rect(x+6,y+9,9,4,hair);rect(x+8,y+9,5,1,'#d5a37b');rect(x+8,y+12,5,1,'#825540');
-      poly([[x+4,y+12],[x+15,y+12],[x+18,y+18],[x+16,y+26],[x+3,y+26],[x+1,y+18]],ink);
-      rect(x+4,y+13,11,11,'#d6c3a5');rect(x+6,y+14,8,13,'#824b2e');rect(x+7,y+15,6,11,'#b37542');rect(x+7,y+19,6,1,'#f0c188');rect(x+7,y+23,4,2,'#6f3e2c');
-      rect(x+4,y+25,5,7,'#513d34');rect(x+11,y+25,5,7,'#513d34');
-      rect(x+3,y+30,6,3,ink);rect(x+11,y+30,6,3,ink);
-      rect(x+2,y+15,4,5,skin);rect(x+1,y+20,5,3,skinShadow); // holding sword blank
-      const hy=f===0?y+7:f===1?y+13:y+20;
-      poly([[x+15,y+14],[x+18,y+14],[x+20,hy],[x+17,hy]],skinShadow);
-      rect(x+17,hy-2,3,4,skin);rect(x+18,hy-7,2,7,'#70432d');rect(x+15,hy-9,8,4,'#323040');rect(x+15,hy-9,8,1,'#bbbdc8');
-      // Anvil, stump, metal blank; foreground overlaps the lower apron.
+      // The proprietor is rendered separately by ValeChars, so the forge
+      // does not contain a second, identical baked-in human sprite.
+      rect(36,35,12,2,'#ab8c65');rect(38,37,2,10,'#936644');rect(46,37,2,10,'#936644');
+      // Anvil, stump, metal blank; foreground work surface.
       rect(34,60,10,6,'#704730');rect(35,60,2,5,'#b77b50');
       poly([[30,53],[47,53],[51,56],[46,58],[43,58],[43,61],[35,61],[35,58],[30,56]],'#242332');
       rect(31,53,16,2,'#bfc3d1');rect(35,58,8,2,'#747886');rect(31,52,14,1,'#fae3b5');
