@@ -221,6 +221,13 @@
       if(P.slide){think('slide','forced ice movement: wait until landing');return inp;}
       // fights first: foes close by, shots in the air, or a room that only opens when cleared
       const foes = st.ents.filter(e => e.enemy && !e.dead), px = cx(P), py = cy(P);
+      if(rival?.aggressive&&!foes.some(e=>Math.hypot(cx(e)-px,cy(e)-py)<45)&&P.hp>P.maxHp*.4){
+        const target=g.peerPositions().find(p=>Math.hypot(cx(p)-px,cy(p)-py)<70);
+        if(target){const dx=cx(target)-px,dy=cy(target)-py,d=Math.hypot(dx,dy),dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
+          if(d<20){if(face(g,inp,dir))press('attack',inp);think('pvp','rival within sword reach','sword');return inp;}
+          if(rival.opponentProgress>=rival.ownProgress&&Math.min(Math.abs(dx),Math.abs(dy))<7){const weapon=P.items.axe&&d<=65?'axe':P.items.bow&&P.arrows>0?'bow':null;if(weapon&&g.lineClear(P,target)){if(select(g,inp,weapon)&&face(g,inp,dir))press('use',inp);think('pvp','clear shot at competing rival',weapon);return inp;}}
+        }
+      }
       // only fight what I can reach on foot (or what flies to me): archers on a ledge are passed by behind the shield
       // out on the road, don't get bogged down: shielded knights and far archers are walked past, not fought
       const must = MUST_CLEAR(g, st.room);
