@@ -7,7 +7,7 @@
   const isNode = typeof module === 'object' && module.exports;
   const WORLD = isNode ? require('./world.js') : root.ValeWorld;
   const T = 16, COLS = 15, ROWS = 10, W = COLS * T, H = ROWS * T;
-  const TRIAL = 'arena:0,0';
+  const TRIAL = 'arena:0,0', GATE_TIME = 42;
   const WALK_SOLID = 'ThoXiCLBDGwb^V';          // blocks walking
   const SHOT_SOLID = 'ThoXCLBDGbV';             // blocks arrows (they fly over water, pits and ledges)
   const FACE = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]};
@@ -68,7 +68,7 @@
       const ch = WORLD.ROOMS[room].rows[ty][tx];
       if (ch === 'u' && WORLD.ROOMS[room].trial && !st.flags.bossDead) return '.';
       if (ch === 'u' && room === TRIAL && st.mode !== 'quest') return '.';
-      if (ch === 'G' && st.flags.gate) return 'g';
+      if (ch === 'G' && st.flags.gateOpened) return 'g';
       if (ch === 'B' && st.flags.crystal) return '.';
       if (ch === 'h' || ch === 'o') return ch;
       return ch;
@@ -272,11 +272,14 @@
       const [fx, fy] = FACE[P.face];
       return {x: cx(P) + fx * range - 6, y: cy(P) + fy * range - 6, w: 12, h: 12};
     }
+    // In shared races both players see the same gate and opening animation.
+    const gateClock = () => shared ? (shared.time ?? Math.max(...shared.players.filter(Boolean).map(p => p.state.time))) : st.time;
+    const gateProgress = () => st.flags.gateOpened ? 1 : st.flags.gateOpeningAt == null ? 0 : Math.min(1, Math.max(0, (gateClock() - st.flags.gateOpeningAt) / GATE_TIME));
     // ---- what to do next: every accomplishment points at the next step ----
     function stage() {
       if (st.mode !== 'quest') return 'arena';
       if (!P.items.bow) return 'bow';
-      if (!st.flags.gate) return 'eye';
+      if (!st.flags.gateOpened) return 'eye';
       if (!st.chests['hall-key'] && !P.keys && !P.items.bombs) return 'hall';
       if (!P.items.bombs) return 'lock';
       if (!P.items.boomerang) return 'wall';
@@ -288,7 +291,7 @@
     const OBJECTIVE = {
       arena: 'Survive all four waves.',
       bow: 'Find the bow in Whisperwood, north of the meadow.',
-      eye: 'Go to the shrine road (north of the cliffs) and shoot an arrow into the eye above the door.',
+      eye: 'Go to the shrine road (north of the cliffs) and shoot the stone eye to unlock the fortress gate.',
       hall: 'Inside the shrine, defeat every enemy in the Hall of doors to win a small key.',
       lock: 'Open the locked east door in the Hall of doors and find the bombs.',
       wall: 'Bomb the hollow west wall of the Hall of doors.',
@@ -300,7 +303,7 @@
     const TALK = {
       elder: {
         bow: P => P.talked ? ['Elder Maren: Tessa saw a bow hidden in Whisperwood, north of the meadow. Start there.'] : null,
-        eye: () => ['Elder Maren: A bow! Good. The shrine road is north of the cliffs, east of the meadow.', 'An arrow into the stone eye above the door will open the shrine.'],
+        eye: () => ['Elder Maren: A bow! Good. The shrine road is north of the cliffs, east of the meadow.', 'Shoot the stone eye to release the gate lock, then approach the gate and press A to raise it.'],
         hall: () => ['Elder Maren: The shrine is open! Its hall guards a small key. Clear the room and the key will appear.'],
         lock: () => ['Elder Maren: Use your key on the locked east door in the hall. Bombs were stored behind it.'],
         wall: () => ['Elder Maren: Bombs! The hall\'s west wall sounds hollow. Blast it. Cracked rocks by the cliffs hide a cave too.'],
@@ -311,7 +314,7 @@
       },
       girl: {
         bow: () => ['Tessa: Someone hid a bow in the forest, north of the meadow. Bats hate arrows!'],
-        eye: () => ['Tessa: You found the bow! Now shoot the stone eye above the shrine door. The shrine road is north of the cliffs.'],
+        eye: () => ['Tessa: You found the bow! Now shoot the stone eye beside the fortress gate, then walk up and press A. The shrine road is north of the cliffs.'],
         hall: () => ['Tessa: Knights block arrows with their shields. Hit them from the side or behind!'],
         lock: () => ['Tessa: A key! Locked doors open when you walk up and press A.'],
         wall: () => ['Tessa: Bombs! Press the item button to set one down, then step back.'],
@@ -392,6 +395,14 @@
       }
       const tx = Math.floor((box.x + 6) / T), ty = Math.floor((box.y + 6) / T), ch = tile(tx, ty);
       if (ch === 'o') { P.hp = P.maxHp; say(['You drink from the well. Health restored!']); emit({type: 'heal'}); return true; }
+      if (ch === 'G') {
+        if (!st.flags.gate) say(['The fortress gate is locked. An arrow into the stone eye will release the lock.']);
+        else if (st.flags.gateOpeningAt == null) {
+          st.flags.gateOpeningAt = gateClock();
+          emit({type: 'gate', x: tx * T + 8, y: ty * T + 8});
+        }
+        return true;
+      }
       if (ch === 'L') {
         if (P.keys > 0) { P.keys--; for (let y = 0; y < ROWS; y++) if (tile(tx, y) === 'L') setTile(tx, y, '.'); emit({type: 'unlock', x: tx * T + 8, y: ty * T + 8}); say(['The lock clicks open.']); }
         else say(['Locked. You need a small key.']);
@@ -612,7 +623,7 @@
           if(shared?.aggressive){const rival=shared.players.find(o=>o&&o.playerId!==e.owner&&o.state.room===st.room&&!o.state.won&&overlap(e,o.state.player));if(rival){rival.receiveHit(1,{x:cx(e)-e.vx*4,y:cy(e)-e.vy*4},'shot');e.dead=true;return;}}
           for (const o of st.ents) {
             if (o.enemy && !o.dead && overlap(e, o)) { hurtEnemy(o, 1, {x: cx(e) - e.vx * 4, y: cy(e) - e.vy * 4}, 'arrow'); e.dead = true; return; }
-            if (o.k === 'eye' && !st.flags.gate && overlap(e, o)) { st.flags.gate = true; e.dead = true; emit({type: 'gate', x: cx(o), y: cy(o)}); say(['The eye blinks shut... the shrine door grinds open!']); return; }
+            if (o.k === 'eye' && !st.flags.gate && overlap(e, o)) { st.flags.gate = true; st.flags.gateOpened = false; e.dead = true; emit({type: 'gate', x: cx(o), y: cy(o)}); say(['The stone eye releases the lock. Approach the fortress gate and press A to raise it.']); return; }
             if (o.k === 'crystal' && overlap(e, o)) { e.dead = true; emit({type: 'clank', x: cx(o), y: cy(o)}); if (!st.flags.crystalHint) { st.flags.crystalHint = true; say(['The arrow glances off the crystal. It needs a blow that flies out and comes back.']); } return; }
           }
         } else if (overlap(e, P)) { hurtPlayer(e.k === 'rock' ? 2 : 1, {x: cx(e) - e.vx * 6, y: cy(e) - e.vy * 6}, 'shot'); e.dead = true; return; }
@@ -663,6 +674,11 @@
       if(st.itemMenu){itemMenuInput();g.prev={...g.input};return;}
       if(manualItems&&!st.msg&&!st.shop&&!st.over&&edge('next')){openItemMenu();g.prev={...g.input};return;}
       st.time++;
+      if (st.flags.gateOpeningAt != null && gateProgress() >= 1) {
+        st.flags.gateOpened = true;
+        delete st.flags.gateOpeningAt;
+        if (st.room === 'over:2,-2') emit({type: 'gate-opened', x: 7 * T + 8, y: 2 * T + 8});
+      }
       if (st.msg) {
         if (edge('attack') || edge('use')) { st.msg.i++; if (st.msg.i >= st.msg.lines.length) st.msg = null; }
         g.prev = {...g.input}; return;
@@ -694,10 +710,17 @@
       player: {hp: P.hp, maxHp: P.maxHp, items: P.items, arrows: P.arrows, bombs: P.bombs, keys: P.keys, rupees: P.rupees, swordLevel:P.swordLevel, sel: P.sel, deaths: P.deaths, talked: !!P.talked}}));
     g.load = d => {
       Object.assign(st, {flags: d.flags || {}, opened: d.opened || {}, chests: d.chests || {}, checkpoint: d.checkpoint || {...WORLD.START}, won: !!d.won});
+      // Older saves treated shooting the eye as opening the gate. Preserve that progress.
+      if (st.flags.gate && st.flags.gateOpened == null) st.flags.gateOpened = true;
+      // An interrupted animation restarts from the unlocked, closed position on load.
+      delete st.flags.gateOpeningAt;
       Object.assign(P, d.player || {}); P.hp = P.maxHp;
       const c = st.checkpoint; enterRoom(c.room, c.x * T + 3, c.y * T + 3, 'warp');
     };
-    g.objective = () => OBJECTIVE[stage()]; g.stage = stage;
+    g.objective = () => stage() === 'eye' && st.flags.gate
+      ? (st.flags.gateOpeningAt != null ? 'The fortress gate is rising. Wait, then enter the passage.' : 'The lock is released. Face the fortress gate and press A (J/Z on keyboard) to raise it.')
+      : OBJECTIVE[stage()];
+    g.stage = stage; g.gateProgress = gateProgress;
     g.shopOffers=shopOffers;g.shopBuy=buy;g.closeShop=closeShop;
     g.ownedItems=ownedItems;g.chooseItem=chooseItem;g.closeItemMenu=closeItemMenu;
     g.tile = tile; g.tileIn = tileIn; g.WALK_SOLID = WALK_SOLID; g.def = def; g.swordBox = swordBox; g.FACE = FACE; g.T = T; g.lineClear = lineClear;
@@ -714,3 +737,4 @@
   const api = {create, T, COLS, ROWS, W, H, ENEMY, ITEMS, FACE};
   if (isNode) module.exports = api; else root.Vale = api;
 })(typeof self !== 'undefined' ? self : this);
+

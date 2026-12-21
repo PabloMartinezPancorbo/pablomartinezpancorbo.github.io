@@ -1,7 +1,7 @@
 // Ember Vale world: rooms of 15 × 10 tiles (16 px each = 240 × 160, a handheld screen).
 // Tiles: T tree · . ground · , flowers · = path · b bush (cut with the sword) · w water · h house (3 × 3 blocks)
 //        o well (heals) · ^ cliff ledge (blocks walking, not arrows) · C cracked rock or wall (bombs)
-//        X dungeon wall · p pit · i torch · u stairs (warp) · K cave mouth (warp) · G shrine door (opened by the eye)
+//        X dungeon wall · p pit · i torch · u stairs (warp) · K cave mouth (warp) · G fortress gate (eye unlocks, A raises)
 //        L locked door (a key) · B boss door (opened by the crystal) · D shutter (closed while the boss lives)
 // Spawns use tile coordinates. Room keys are "area:x,y"; walking off an edge enters the neighbouring room.
 (function (root) {
@@ -64,7 +64,7 @@
       'TTTTTTTTTTTTTTT']),
       warps: {'12,1': {room: 'cave:0,0', x: 7, y: 6}},
       spawns: [{k: 'archer', x: 3, y: 2}, {k: 'archer', x: 11, y: 2}, {k: 'slime', x: 9, y: 7}, {k:'chest',x:10,y:1,item:'ore',id:'rowan-ore'}, {k: 'sign', x: 2, y: 6, say: ['Cracked rocks hide caves. Bombs would open them.']}]},
-    'over:2,-2': {name: 'Shrine road', theme: 'over', rows: R([
+    'over:2,-2': {name: 'Warden’s fortress', theme: 'over', rows: R([
       'TTTXXXXXXXXXTTT',
       'T..XXXXXXXXX..T',
       'T..XXXXGXXXX..T',
@@ -76,7 +76,7 @@
       'T......=....,.T',
       'TTTTTT...TTTTTT']),
       warps: {'7,2': {room: 'dun:0,0', x: 7, y: 7}},
-      spawns: [{k: 'eye', x: 8, y: 2}, {k: 'knight', x: 4, y: 5}, {k: 'archer', x: 11, y: 4}, {k: 'sign', x: 5, y: 3, say: ['The shrine door answers only to an arrow in the eye above it.']}]},
+      spawns: [{k: 'eye', x: 8, y: 2}, {k: 'knight', x: 4, y: 5}, {k: 'archer', x: 11, y: 4}, {k: 'sign', x: 5, y: 3, say: ['Shoot the stone eye beside the gate to release its lock. Then face the gate and press A to raise it.']}]},
     'over:2,-1': {name:"Shrine foothills",theme:"over",rows:R(["TTTTTT...TTTTTT","T.....===.....T","T..b...=...b..T","T......=......T",".......=......T",".......=......T","......===.....T","T.,....=......T","T......=....,.T","TTTTTT...TTTTTT"]),spawns:[{"k":"knight","x":4,"y":5},{"k":"slime","x":11,"y":4},{"k":"sign","x":5,"y":3,"say":["North: the shrine. West: Whisperwood."]}]},
     'over:1,-2': {name:"Deep Whisperwood",theme:"forest",rows:R(["TTTTTTTTTTTTTTT","TT..T....T..TTT","T..,..T.....,.T","T.T....bb..T..T","T....T.....T...","T.b............","T...T.....T....","TT.....,....T.T","T..T..b....T..T","TTTTTT...TTTTTT"]),spawns:[{"k":"bat","x":4,"y":2},{"k":"bat","x":11,"y":7},{"k":"slime","x":3,"y":6},{"k":"pickup","x":8,"y":5,"item":"rupee5"},{"k":"chest","x":11,"y":8,"item":"recipe","id":"mira-recipe"}]},
     'cave:0,0': {name: 'Hidden grotto', theme: 'cave', rows: R([
@@ -191,3 +191,4 @@
   const api = {ROOMS, WAVES, START, MERCHANTS};
   if (typeof module !== 'undefined') module.exports = api; else root.ValeWorld = api;
 })(typeof self !== 'undefined' ? self : this);
+

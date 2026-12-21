@@ -192,12 +192,12 @@ const tapped = new Set();
         break;
       case 'boss': case 'win': if (mode === 'quest') { try { localStorage.setItem(SAVE, JSON.stringify(g.save())); } catch {} } break;
     }
-    if (['chest','purchase','pickup','select'].includes(e.type) && mode === 'quest') { try { localStorage.setItem(SAVE, JSON.stringify(g.save())); } catch {} }
+    if (['chest','purchase','pickup','select','gate','gate-opened'].includes(e.type) && mode === 'quest') { try { localStorage.setItem(SAVE, JSON.stringify(g.save())); } catch {} }
   }
 
   // ---- the baked room, rebuilt when anything in it opens or breaks ----
   let bg = null, bgKey = '';
-  function roomKey() { const st = g.state; return st.room + JSON.stringify(st.opened[st.room] || {}) + !!st.flags.gate + !!st.flags.crystal; }
+  function roomKey() { const st = g.state; return st.room + JSON.stringify(st.opened[st.room] || {}) + !!st.flags.gate + !!st.flags.gateOpened + !!st.flags.crystal; }
 
   // ---- drawing the pixel world ----
   const cx = e => e.x + e.w / 2, cy = e => e.y + e.h / 2;
@@ -442,6 +442,7 @@ const tapped = new Set();
     const t = frame, st = g.state;
     const key = roomKey(); if (key !== bgKey) { bg = ART.room(g); bgKey = key; }
     ac.clearRect(0, 0, 480, 320); ac.drawImage(bg.canvas, 0, 0);
+    if (st.room === 'over:2,-2') ac.drawImage(ART.shrineGate(g.gateProgress(), !!st.flags.gate), 7 * 32, 2 * 32);
     // flames, water sparkle
     const fk = Math.floor(t / 6) % 3;
     for (let y = 0; y < 10; y++) for (let x = 0; x < 15; x++) {
@@ -555,3 +556,4 @@ const tapped = new Set();
   start('quest');
   requestAnimationFrame(loop);
 })();
+
