@@ -235,7 +235,7 @@
       const p=this.pending;if(!p)return null;
       for(let i=0;i<limit;i++){
         if(!p.env){p.env=new this.Env({level:this.levels[p.index],random:()=>.5});p.decisions=0;}
-        const e=p.env,o=e.step(this.actions[argmax(p.net.forward(e.features()))]);p.decisions++;
+        const e=p.env,a=argmax(p.net.forward(e.features())),o=e.step(this.actions[this.strict?e.recoveryAction(a):a]);p.decisions++;
         if(!o.done&&p.decisions<4000)continue;
         const clear=o.result==='cleared',progress=clear?1:Math.min(.999,e.distance/Math.max(1,e.game.pole.x-e.startX));
         p.scores.push({level:this.levels[p.index],progress,cleared:clear,decisions:p.decisions,coins:e.game.coins||0,...(e.jumpStats?{jumps:e.jumpStats.total,avoidableJumps:e.jumpStats.avoidable,gameScore:e.game.score,seconds:e.steps/15,timeBonus:clear?50*e.game.time:0}:{})});p.env=null;p.index++;
