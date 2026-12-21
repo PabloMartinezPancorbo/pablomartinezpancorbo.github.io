@@ -9,7 +9,10 @@
   const ac = art.getContext('2d'); ac.imageSmoothingEnabled = false;
   const FX = ArenaFX.create();
   const box = GBBox.create($('vbox'), {ids: 'v-'}); box.show(false);
-  const SAVE = 'ember-vale-v1';
+  const SAVE = 'ember-vale-v1', CAST_SAVE='ember-vale-cast-v1';
+  let castConfig=ValeCast.normalise(),hasCast=false;
+  try{const data=JSON.parse(localStorage.getItem(CAST_SAVE));if(data){castConfig=ValeCast.normalise(data);hasCast=true;}}catch{}
+  const creatorDialog=$('cast-dialog'),creator=ValeCreator.create(creatorDialog,applyCast);
   const atlasDialog=$('world-atlas'), atlas=ValeAtlas.create(atlasDialog,ValeWorld.ROOMS);
 
   // ---- theme toggle (shared with the rest of the site) ----
@@ -46,7 +49,7 @@
   function bindCamera(i){
     if(!race)return;
     camera=i;g=race.lanes[i].game;agent=race.lanes[i].agent;
-    resetView();keys.clear();tapped.clear();touch.dx=touch.dy=0;knob.style.transform='';
+    resetView();updateCastSummary();keys.clear();tapped.clear();touch.dx=touch.dy=0;knob.style.transform='';
     for(const k of ['attack','use','shield','next'])touch[k]=false;
     $('agent-panel').hidden=!agent;
     $('race-viewport-name').textContent='Watching '+(i+1)+' · '+race.lanes[i].label;
@@ -55,7 +58,7 @@
   }
   function resetRace(){
     raceRunning=false;raceSeed=(Date.now()&0xffff)||1;
-    race=ValeRace.create({human:humanRace(),brawl:isBrawl(),aggressive:aggressiveBrawl(),profiles:[$('race-agent-0').value,$('race-agent-1').value],seed:raceSeed});
+    race=ValeRace.create({human:humanRace(),brawl:isBrawl(),aggressive:aggressiveBrawl(),profiles:[$('race-agent-0').value,$('race-agent-1').value],seed:raceSeed,cast:castConfig});
     $('race-agent-0').disabled=false;$('race-agent-1').disabled=false;
     $('race-start').textContent='Start '+raceWord();bindCamera(0);
   }
@@ -103,13 +106,13 @@
     race=null;raceRunning=false;
     const agentMode = m === 'agent' || m === 'journey';
     $('agent-panel').hidden = !agentMode; $('agent-select-bar').hidden=!agentMode; shopSignature=''; itemSignature=''; $('quest-bar').hidden = m !== 'quest';
-    g = V.create({mode: m === 'quest' || m === 'journey' ? 'quest' : 'arena', seed: (Date.now() & 0xffff) || 1, manualItems: !agentMode});
-    if (m === 'quest' && !fresh) { try { const d = JSON.parse(localStorage.getItem(SAVE)); if (d) g.load(d); } catch {} }
+    g = V.create({mode: m === 'quest' || m === 'journey' ? 'quest' : 'arena', seed: (Date.now() & 0xffff) || 1, manualItems: !agentMode,cast:castConfig});
+    if (m === 'quest' && !fresh) { try { const d = JSON.parse(localStorage.getItem(SAVE)); if (d) {g.load(d);if(hasCast)g.setCast(castConfig);else castConfig=g.state.cast;} } catch {} }
     agent = makeAgent(m);
-    resetView();
+    resetView();updateCastSummary();
   }
   for (const b of document.querySelectorAll('#modes button')) b.addEventListener('click', () => {if(b.dataset.mode!==mode)start(b.dataset.mode);});
-  $('new-quest').addEventListener('click', () => { if (confirm('Start the quest over? Your progress will be lost.')) { try { localStorage.removeItem(SAVE); } catch {} start('quest', true); } });
+  $('new-quest').addEventListener('click', () => { if (confirm('Start a new quest? Current quest progress will be lost only when you confirm the new cast.')) openCreator(true); });
   $('agent-restart').addEventListener('click', () => start(mode));
   $('agent-speed').addEventListener('change', e => { speed = +e.target.value; });
 
@@ -120,6 +123,7 @@
   // a tap shorter than one frame still counts: presses are latched until the game has read them
 const tapped = new Set();
   addEventListener('keydown', e => {
+    if(creator.open)return;
     if(e.key.toLowerCase()==='m'&&!e.repeat&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')){e.preventDefault();atlas.open?atlas.close():openAtlas();return;}
     // A modal traps focus and handles Escape/Tab itself; no game input may leak through.
     if(atlas.open)return;
@@ -155,8 +159,25 @@ const tapped = new Set();
     for(const k of ['attack','use','shield','next'])touch[k]=false;
     document.querySelectorAll('.pad-btn.down').forEach(b=>b.classList.remove('down'));
   }
+  function updateCastSummary(){
+    const target=ValeCast.target(g?.state.cast||castConfig);$('cast-summary').textContent='Rescue '+target;$('story-target').textContent=target;
+  }
+  function openCreator(fresh=false,initial=false){
+    if(atlas.open||creator.open)return;clearGameInput();creator.show(g?.state.cast||castConfig,fresh,initial);
+  }
+  function applyCast(next,fresh){
+    castConfig=ValeCast.normalise(next);hasCast=true;
+    try{localStorage.setItem(CAST_SAVE,JSON.stringify(castConfig));}catch{}
+    if(fresh){try{localStorage.removeItem(SAVE);}catch{}start('quest',true);}
+    else if(isRace()){for(const lane of race.lanes)lane.game.setCast(castConfig);}
+    else if(g)g.setCast(castConfig);
+    if(mode==='quest'&&g){try{localStorage.setItem(SAVE,JSON.stringify(g.save()));}catch{}}
+    updateCastSummary();goal={text:'',t:0};
+  }
+  $('customise-cast').addEventListener('click',()=>openCreator());
+  creatorDialog.addEventListener('close',()=>{if(!hasCast){hasCast=true;try{localStorage.setItem(CAST_SAVE,JSON.stringify(castConfig));}catch{}}clearGameInput();acc=0;last=performance.now();$('customise-cast').focus({preventScroll:true});});
   function openAtlas(){
-    if(!g||atlas.open)return;
+    if(!g||atlas.open||creator.open)return;
     clearGameInput();
     atlasDialog.classList.remove('atlas-large');$('atlas-zoom').setAttribute('aria-pressed','false');$('atlas-zoom').textContent='Larger map';atlasDialog.scrollTop=0;
     const players=isRace()?race.lanes.map((lane,i)=>({game:lane.game,label:lane.label,number:String(i+1),active:i===camera})):
@@ -248,13 +269,13 @@ const tapped = new Set();
         if (e.face !== 'up') sprite(sh, sx, sy);
         break;
       }
-      case 'warden': flashSprite(e, ART.warden(e.st, t), bx - 40 + (e.st === 'windup' ? (t % 2 ? 2 : -2) : 0), by - 70); break;
+      case 'warden': flashSprite(e, ART.warden(e.st, t, g.state.cast.warden), bx - 40 + (e.st === 'windup' ? (t % 2 ? 2 : -2) : 0), by - 70); break;
       case 'npc':
         if(e.shop){
           sprite(ART.forge(Math.floor(t/9)%3,g.def().theme==='dun'),bx-30,by-72);
-        }else sprite(ValeChars.sprite(e.who==='elder'?'elder':'girl','down',Math.floor(t/40)%2?1:0),e.x*AR+4,e.y*AR-1);
+        }else sprite(ValeChars.sprite(e.who==='elder'?'elder':e.who==='archivist'?'archivist':'girl','down',Math.floor(t/40)%2?1:0),e.x*AR+4,e.y*AR-1);
         break;
-      case 'heir': sprite(ValeChars.sprite('heir', 'down', Math.floor(t / 40) % 2 ? 1 : 0), e.x * AR + 4, e.y * AR - 1); break;
+      case 'heir': sprite(ValeChars.sprite('heir', 'down', Math.floor(t / 40) % 2 ? 1 : 0,0,{person:g.state.cast.rescue}), e.x * AR + 4, e.y * AR - 1); break;
       case 'sign': sprite(ART.sign(), e.x * AR + 1, e.y * AR + 2); break;
       case 'chest': sprite(ART.chest(e.open), e.x * AR + 1, e.y * AR + 2); break;
       case 'eye': sprite(ART.eye(!g.state.flags.gate), e.x * AR + 1, e.y * AR + 1); break;
@@ -289,9 +310,7 @@ const tapped = new Set();
     const sy = up ? by - 15 + sfy * 6 - sh.height / 2 : by - 15 - sh.height / 2;
     const back = face === 'up' ? !up : (face === 'left' || face === 'right') ? !up : false;
     if (back) sprite(sh, sx, sy);
-    if(lane===1){ac.save();ac.filter='hue-rotate(115deg)';}
-    sprite(ValeChars.sprite('hero', face, frame, act), bx - 12, by - 31);
-    if(lane===1)ac.restore();
+    sprite(ValeChars.sprite('hero', face, frame, act,{person:game.state.cast.hero,rival:lane===1}), bx - 12, by - 31);
     if (!back) sprite(sh, sx, sy);
     // dust at the heels every few steps
     if(lane!==null){
@@ -553,7 +572,7 @@ const tapped = new Set();
     requestAnimationFrame(loop);
     // The atlas is a true global pause: no agent decisions, timers, movement,
     // combat, transitions, game animation or race ticks are advanced.
-    if(atlas.open){last=now;acc=0;return;}
+    if(atlas.open||creator.open){last=now;acc=0;return;}
     acc += Math.min(100, now - last); last = now;
     while (acc >= 1000 / 60) {
       acc -= 1000 / 60;
@@ -584,7 +603,9 @@ const tapped = new Set();
     render(); renderShop(); renderItemMenu(); agentPanel(); renderRace();
   }
   start('quest');
+  if(!hasCast)openCreator(false,true);
   requestAnimationFrame(loop);
 })();
+
 
 

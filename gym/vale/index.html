@@ -142,6 +142,34 @@
       #world-atlas.atlas-large .atlas-grid { gap:4px }
       #world-atlas.atlas-large .atlas-room-name { display:flex; min-height:2.2em; font-size:clamp(8px,2.3vw,11px) }
     }
+
+    .cast-toolbar { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 9px; padding:7px 9px; border:1px solid var(--line); border-radius:8px; font:500 .74rem/1.3 var(--mono); color:var(--body) }
+    #cast-summary { min-width:0; color:var(--ink); overflow-wrap:anywhere }
+    #customise-cast { flex:none; border:1.5px solid var(--line); border-radius:7px; padding:7px 10px; background:var(--paper); color:var(--ink); font:600 .74rem/1.15 var(--mono); cursor:pointer }
+    #cast-dialog { box-sizing:border-box; width:min(790px,calc(100vw - 16px)); max-width:none; max-height:calc(100dvh - 16px); padding:0; border:1px solid #68607b; border-radius:14px; background:#242031; color:#f6eeda; box-shadow:0 20px 64px #0009; overflow:auto; overscroll-behavior:contain; font:400 .8rem/1.3 var(--mono) }
+    #cast-dialog::backdrop { background:#14111cdd }
+    .cast-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; position:sticky; top:0; z-index:2; background:#2d283b; border-bottom:1px solid #51475f; padding:12px 16px }
+    .cast-heading h2 { font:700 1.3rem/1.1 var(--title); margin:0;color:#fff4d8 }
+    .cast-heading button,.cast-footer button { font:600 .77rem/1.2 var(--mono); cursor:pointer; border-radius:7px; border:1px solid #8a7c92; padding:9px 13px; color:#f7ead6; background:#41374e }
+    .cast-main { padding:12px 14px; }
+    .cast-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px }
+    .cast-card { min-width:0; border:1px solid #554b65; border-radius:10px; padding:10px; background:#1c1928; }
+    .cast-card h3 { margin:0 0 6px; color:#f5d894; font:700 .86rem/1.2 var(--mono) }
+    .cast-preview { display:flex; justify-content:center; align-items:end; height:128px; background:radial-gradient(ellipse at 50% 100%,#554a60,#282437 65%); border-radius:7px; overflow:hidden; margin-bottom:7px }
+    .cast-preview canvas { width:auto; height:120px; max-width:100%; object-fit:contain; image-rendering:pixelated }
+    .cast-fields { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:7px }
+    .cast-field { display:flex; flex-direction:column; min-width:0; gap:3px; color:#e1d4e5; font-size:.72rem }
+    .cast-field select { display:block; min-width:0; width:100%; box-sizing:border-box; padding:7px 5px; font:500 .75rem/1.1 var(--mono); border:1px solid #746481; color:#fff2da;background:#393147;border-radius:6px; }
+    .cast-field span { display:flex; gap:5px;align-items:center }
+    .cast-swatch { display:inline-block; width:11px;height:11px;border:1px solid #e6d3b0;border-radius:50%; flex:none }
+    .cast-caption { text-align:center; min-height:1.3em; margin:0 0 7px;color:#fff0bf; font-weight:700 }
+    .cast-boss { display:grid; grid-template-columns:84px 1fr; gap:12px; align-items:center; margin-top:10px; }
+    .cast-boss canvas { width:84px;height:76px; image-rendering:pixelated; background:radial-gradient(ellipse at 50% 100%,#51445c,#292438); border-radius:7px }
+    .cast-boss .cast-caption { text-align:left;margin:0 0 5px }
+    .cast-footer { display:flex; align-items:center; justify-content:space-between; gap:8px; position:sticky; bottom:0; z-index:2; padding:11px 14px; border-top:1px solid #51475f;background:#2d283b }
+    #cast-apply { background:#f0cc79; color:#302518; border-color:#f0cc79; font-weight:700 }
+    .cast-note { color:#c9bfce; font-size:.72rem; line-height:1.35; margin:8px 0 0 }
+    @media(max-width:530px){.cast-main{padding:9px 7px}.cast-grid{gap:6px}.cast-card{padding:7px}.cast-fields{grid-template-columns:1fr}.cast-preview{height:100px}.cast-preview canvas{height:96px}.cast-heading{padding:10px}.cast-heading h2{font-size:1.1rem}.cast-field select{font-size:.73rem;padding:6px 4px}.cast-footer{padding:10px 8px}}
   </style>
 </head>
 <body>
@@ -178,6 +206,7 @@
           <button type="button" data-mode="brawl-agents-aggressive" aria-pressed="false">Agent vs agent · aggressive brawl</button>
         </div>
       </nav>
+      <div class="cast-toolbar"><span id="cast-summary">Rescue Princess Lyra</span><button id="customise-cast" type="button" aria-haspopup="dialog">Customise adventure</button></div>
       <div id="agent-select-bar" hidden><label for="agent-policy"><b>Active agent</b></label>
         <select id="agent-policy"><option value="balanced">Balanced tactics</option><option value="survival">Survival-first tactics</option><option value="treasure">Treasure-seeker tactics</option></select>
         <span id="agent-desc"></span>
@@ -226,6 +255,19 @@
       <p class="keys">Keyboard: move <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>WASD</kbd> (diagonals too) · sword <kbd>J</kbd> or <kbd>Z</kbd>, hold to charge the spin · item <kbd>K</kbd> or <kbd>X</kbd> · shield <kbd>L</kbd>, <kbd>C</kbd> or <kbd>Shift</kbd> (hold) · open item selector <kbd>Q</kbd> · map <kbd>M</kbd></p>
     </div>
 
+    <dialog id="cast-dialog" aria-labelledby="cast-heading">
+      <header class="cast-heading"><h2 id="cast-heading">Create your adventure</h2><button id="cast-close" type="button">Close</button></header>
+      <div class="cast-main">
+        <div class="cast-grid">
+          <section class="cast-card"><h3>Your hero</h3><div class="cast-preview"><canvas id="hero-preview" width="96" height="128" aria-label="Hero sprite preview"></canvas></div><p class="cast-caption">Adventurer</p><div class="cast-fields"><label class="cast-field"><span>Gender</span><select data-cast-field="hero.gender"></select></label><label class="cast-field"><span>Body shape</span><select data-cast-field="hero.body"></select></label><label class="cast-field"><span>Skin tone<i class="cast-swatch" id="hero-skin-swatch" aria-hidden="true"></i></span><select data-cast-field="hero.skin"></select></label><label class="cast-field"><span>Hairstyle</span><select data-cast-field="hero.style"></select></label><label class="cast-field"><span>Hair colour<i class="cast-swatch" id="hero-hair-swatch" aria-hidden="true"></i></span><select data-cast-field="hero.hair"></select></label></div></section>
+          <section class="cast-card"><h3>Who to rescue</h3><div class="cast-preview"><canvas id="rescue-preview" width="96" height="128" aria-label="Rescue character sprite preview"></canvas></div><p class="cast-caption" id="rescue-title">Princess Lyra</p><div class="cast-fields"><label class="cast-field"><span>Status</span><select data-cast-field="rescue.role"></select></label><label class="cast-field"><span>Gender</span><select data-cast-field="rescue.gender"></select></label><label class="cast-field"><span>Skin tone<i class="cast-swatch" id="rescue-skin-swatch" aria-hidden="true"></i></span><select data-cast-field="rescue.skin"></select></label><label class="cast-field"><span>Hairstyle</span><select data-cast-field="rescue.style"></select></label><label class="cast-field"><span>Hair colour<i class="cast-swatch" id="rescue-hair-swatch" aria-hidden="true"></i></span><select data-cast-field="rescue.hair"></select></label><label class="cast-field"><span>Body shape</span><select data-cast-field="rescue.body"></select></label></div></section>
+        </div>
+        <section class="cast-card cast-boss"><canvas id="warden-preview" width="84" height="76" aria-label="Warden sprite preview"></canvas><div><h3>Antagonist</h3><p class="cast-caption" id="warden-title">Ember Warden</p><label class="cast-field"><span>Warden appearance</span><select data-cast-field="cast.warden"></select></label></div></section>
+        <p class="cast-note">All appearances have identical gameplay abilities. Body shape is independent of gender; choose any combination.</p>
+      </div>
+      <footer class="cast-footer"><button id="cast-random" type="button">Randomise cast</button><button id="cast-apply" type="button">Apply cast</button></footer>
+    </dialog>
+
     <dialog id="world-atlas" aria-labelledby="atlas-title">
       <header class="atlas-header">
         <div><h2 id="atlas-title">Ember Vale · World map</h2><p>Game paused · <span id="atlas-room-count"></span></p></div>
@@ -243,32 +285,35 @@
 
     <section class="note">
       <p class="eyebrow">The story</p>
-      <p>Princess Lyra has been carried off by the Warden of the old shrine. Cross the meadow, the forest and the cliffs, find the bow, unlock the fortress with an arrow and raise its gate, then find the key, the bombs and the boomerang inside, and defeat the Warden. Then take the stairs it was guarding down to the Ember Trial, the arena, and survive its four waves to break the curse. Move in eight directions; slash, or hold the sword to charge a spin that breaks arrows in mid-air; raise your shield toward what's coming.</p>
+      <p><span id="story-target">Princess Lyra</span> has been carried off by the Warden of the old shrine. Cross the meadow, the forest and the cliffs, find the bow, unlock the fortress with an arrow and raise its gate, then find the key, the bombs and the boomerang inside, and defeat the Warden. Then take the stairs it was guarding down to the Ember Trial, the arena, and survive its four waves to break the curse. Move in eight directions; slash, or hold the sword to charge a spin that breaks arrows in mid-air; raise your shield toward what's coming.</p>
       <p class="eyebrow">How it plays</p>
       <ul>
         <li><b>Combat in the world.</b> Every swing has a wind-up, an active sweep and a recovery. Hold the sword after a swing to charge; release for a spin that hits all round you for double damage and breaks arrows and rocks that touch it. The shield blocks only what comes at your face, so turn it toward the shot. Getting hit knocks you back and makes you briefly invulnerable.</li>
         <li><b>Tools that open the world.</b> The bow unlocks the fortress (shoot the stone eye beside its gate, then face the gate and press A to raise it) and handles bats and archers. Bombs break cracked walls, including a cave on the cliffs you will pass before you can open it. The boomerang flies in any of eight directions, stuns foes and strikes switches out of reach. A key opens the locked door.</li>
         <li><b>Enemies with behaviour states.</b> Slimes idle and hop. Bats flutter, then swoop. Archers keep their distance, line up, show a tell, then fire. Knights patrol, then pursue with a shield that blocks frontal blows: flank them, stun them or bomb them. The Warden walks, winds up, charges, is stunned when it hits a wall (its core shows), then slams the ground.</li>
-        <li><b>Shared brawls.</b> Both competitors explore the same adventure, see one another in the same room and can push each other without dealing damage in friendly mode. In aggressive mode, weapons can damage rivals and defeated players respawn at home without losing quest progress. Enemies, doors, switches and loose pickups are shared. Equipment chests can be claimed once by each player. First to reach Lyra wins.</li>
-        <li><b>Quest races.</b> Race two agents or compete yourself. Both start from identical seeded worlds with independent enemies, loot and progress. The shared clock keeps running while you switch cameras or use menus. First to rescue Lyra wins; the other can finish afterwards. Agents adapt optional detours to the rival’s progress.</li>
+        <li><b>Shared brawls.</b> Both competitors explore the same adventure, see one another in the same room and can push each other without dealing damage in friendly mode. In aggressive mode, weapons can damage rivals and defeated players respawn at home without losing quest progress. Enemies, doors, switches and loose pickups are shared. Equipment chests can be claimed once by each player. First to reach the rescue target wins.</li>
+        <li><b>Quest races.</b> Race two agents or compete yourself. Both start from identical seeded worlds with independent enemies, loot and progress. The shared clock keeps running while you switch cameras or use menus. First to rescue the chosen character wins; the other can finish afterwards. Agents adapt optional detours to the rival’s progress.</li>
         <li><b>The journey agent (rule-based)</b> plays the whole quest: a planner reads the current goal, a route search crosses rooms, doors and stairs to reach it, and fights are handed to the arena agent below. It cuts bushes, shoots the eye, raises the gate, bombs walls, throws the boomerang at the crystal, picks up the optional heart, beats the Warden and clears the Ember Trial.</li>
         <li><b>The arena agent (rule-based)</b> plays the arena with the same buttons you have and picks its weapon for each threat. Select a balanced, survival-first or treasure-seeking policy. It collects reachable hearts, diamonds and ammunition, then uses blacksmith forges to restock. Combat includes: shield toward incoming shots, a spin when surrounded, arrows for bats and archers, the boomerang to stun knights before striking.</li>
       </ul>
     </section>
   </div>
-  <script src="world.js?v=9"></script>
-  <script src="engine.js?v=13"></script>
+  <script src="cast.js?v=1"></script>
+  <script src="world.js?v=10"></script>
+  <script src="engine.js?v=14"></script>
   <script src="../ui/pix.js?v=1"></script>
   <script src="../ui/gbbox.js?v=2"></script>
   <script src="../arena/fx.js?v=1"></script>
-  <script src="art.js?v=8"></script>
-  <script src="chars.js?v=1"></script>
+  <script src="art.js?v=9"></script>
+  <script src="chars.js?v=2"></script>
   <script src="agent.js?v=10"></script>
-  <script src="questagent.js?v=14"></script>
-  <script src="race.js?v=5"></script>
-  <script src="atlas.js?v=1"></script>
-  <script src="app.js?v=17"></script>
+  <script src="questagent.js?v=15"></script>
+  <script src="race.js?v=6"></script>
+  <script src="atlas.js?v=2"></script>
+  <script src="creator.js?v=1"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>
+
 
 

@@ -4,7 +4,7 @@
   'use strict';
   const TILE=12,COLS=15,ROWS=10,W=COLS*TILE,H=ROWS*TILE;
   const REGION_NAMES={over:'Overworld',dun:'Shrine dungeon',cave:'Hidden grotto',arena:'Ember Trial'};
-  const SHORT={'over:0,0':'Village','over:-1,0':'Market','over:-1,1':'Gardens','over:0,1':'Commons','over:-1,2':'Knight arena','over:1,0':'Sunlit meadow','over:1,-1':'Whisperwood','over:1,-2':'Deep Whisperwood','over:2,-2':'Warden’s fortress','over:2,-1':'Foothills','over:2,0':'Redstone cliffs','dun:0,0':'Shrine entrance','dun:0,-1':'Hall of doors','dun:-1,-1':'Crystal gallery','dun:1,-1':'Powder store','dun:0,-2':'Warden’s chamber','dun:0,-3':'Frozen sanctuary','dun:1,0':'Frozen passage'};
+  const SHORT={'over:0,0':'Village','over:-1,0':'Town archive','over:-1,1':'Gardens','over:0,1':'Commons','over:-1,2':'Knight arena','over:1,0':'Sunlit meadow','over:1,-1':'Whisperwood','over:1,-2':'Deep Whisperwood','over:2,-2':'Warden’s fortress','over:2,-1':'Foothills','over:2,0':'Redstone cliffs','dun:0,0':'Shrine entrance','dun:0,-1':'Hall of doors','dun:-1,-1':'Crystal gallery','dun:1,-1':'Powder store','dun:0,-2':'Warden’s chamber','dun:0,-3':'Frozen sanctuary','dun:1,0':'Frozen passage'};
   const coord=key=>{const [area,xy]=key.split(':');const [x,y]=xy.split(',').map(Number);return {key,area,x,y,inset:false};};
   function layout(rooms){
     const groups=new Map();
@@ -52,7 +52,8 @@
     }else if(ch==='='){color(g,'#c9ac70',x,y,12,12);color(g,'#dfc58e',x+2+n,y+3,2,1);}
     else if(ch===','){color(g,'#ecdfa0',x+3,y+3,2,2);color(g,'#f6b4a1',x+8,y+8,2,2);}
     else if(ch==='w'){color(g,'#3e8eb4',x,y,12,12);color(g,'#a0d2d8',x+1,y+3+n,5,1);}
-    else if(ch==='h'){color(g,'#9e704f',x,y,12,12);color(g,'#d0a17a',x,y,12,2);}
+    else if(ch==='s'){color(g,'#c8b899',x,y,12,12);color(g,'#9e927e',x,y,12,1);color(g,'#9e927e',x+6,y,1,12);}
+    else if(ch==='h'||ch==='H'){color(g,'#9e704f',x,y,12,12);color(g,'#d0a17a',x,y,12,2);}
     else if(ch==='X'||ch==='^'||ch==='C'||ch==='V'||'LBDG'.includes(ch)){
       const wall=ch==='V'?'#8d5f38':ch==='^'?'#88765f':cave?'#65513e':'#4c485f';
       color(g,wall,x,y,12,12);color(g,ch==='V'?'#c18a51':'#827d92',x,y,12,2);color(g,'#302d40',x,y+10,12,2);color(g,'#302d40',x+5,y+2,1,8);
@@ -74,6 +75,7 @@
       for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(tile(x,y)==='h'&&(x===0||tile(x-1,y)!=='h')&&(y===0||tile(x,y-1)!=='h')){
         g.drawImage(art.house('red'),x*TILE,y*TILE-4,36,40);
       }
+      if(key==='over:-1,0')g.drawImage(art.archive(),3*TILE,TILE,7*TILE,3*TILE);
       if(key==='over:2,-2'){
         g.drawImage(art.shrine(),3*TILE,0,9*TILE,3*TILE);
         g.drawImage(art.shrineGate(game.gateProgress(),!!game.state.flags.gate),7*TILE,2*TILE,TILE,TILE);
@@ -135,3 +137,4 @@
   const api={layout,portals,position,create};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.ValeAtlas=api;
 })(typeof self!=='undefined'?self:this);
+
