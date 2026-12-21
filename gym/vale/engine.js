@@ -260,8 +260,8 @@
       if (st.mode === 'arena') { st.over = true; P.hp = 0; return; }
       // back to the last checkpoint with full health; items, keys and opened doors are kept
       P.hp = P.maxHp; P.ifr = 90;
-      const c = st.checkpoint; enterRoom(c.room, c.x * T + 3, c.y * T + 3, 'warp');
-      say(['You wake up at ' + def().name + '. You keep everything you found.']);
+      const c = shared&&shared.aggressive?WORLD.START:st.checkpoint; enterRoom(c.room, c.x * T + 3, c.y * T + 3, 'warp');
+      if(!(shared&&shared.aggressive))say(['You wake up at ' + def().name + '. You keep everything you found.']);
     }
     const say = lines => { st.msg = {lines, i: 0}; emit({type: 'msg'}); };
 
@@ -493,6 +493,7 @@
       // sword hits: enemies, bushes, enemy shots during the spin
       const box = swordBox();
       if (box) {
+        if(shared?.aggressive)for(const rival of peers()){const target=rival.state.player;if(!s.hit.has(target)&&overlap(box,target)){s.hit.add(target);rival.receiveHit((box.spin?2:1)+Math.max(0,P.swordLevel-1),{x:cx(P),y:cy(P)},'contact');}}
         for (const e of st.ents) {
           if (e.enemy && !e.dead && !s.hit.has(e) && overlap(box, e)) { s.hit.add(e); hurtEnemy(e, (box.spin ? 2 : 1) + Math.max(0,P.swordLevel-1), {x: cx(P), y: cy(P)}, box.spin ? 'spin' : 'sword'); }
           if (box.spin && e.k === 'arrow' && !e.mine && overlap(box, e)) { e.dead = true; st.stats.deflected++; emit({type: 'deflect', x: cx(e), y: cy(e)}); }
@@ -588,12 +589,13 @@
       if(e.k==='axeFlight'){
         const nx=e.x+e.vx,ny=e.y+e.vy;
         let stop=solidAt(nx+4,ny+4,'shot')||e.t>(e.vx?34:22);
-        if(!stop){e.x=nx;e.y=ny;for(const o of st.ents){if(o.enemy&&!o.dead&&overlap(e,o)){hurtEnemy(o,2,{x:cx(e)-e.vx*4,y:cy(e)-e.vy*4},'axe');stop=true;break;}}}
+        if(!stop){e.x=nx;e.y=ny;if(shared?.aggressive){const rival=shared.players.find(o=>o&&o.playerId!==e.owner&&o.state.room===st.room&&!o.state.won&&overlap(e,o.state.player));if(rival){rival.receiveHit(2,{x:cx(e)-e.vx*4,y:cy(e)-e.vy*4},'shot');stop=true;}}for(const o of st.ents){if(o.enemy&&!o.dead&&overlap(e,o)){hurtEnemy(o,2,{x:cx(e)-e.vx*4,y:cy(e)-e.vy*4},'axe');stop=true;break;}}}
         if(stop){e.dead=true;const a={k:'pickup',item:'axe',owner:e.owner,x:e.x,y:e.y,w:10,h:10,life:Infinity,t:0};st.ents.push(a);if(!shared)droppedAxes.set(st.room,a);}return;
       }
       if (e.k === 'arrow' || e.k === 'rock') {
         e.x += e.vx; e.y += e.vy;
         if (e.mine) {
+          if(shared?.aggressive){const rival=shared.players.find(o=>o&&o.playerId!==e.owner&&o.state.room===st.room&&!o.state.won&&overlap(e,o.state.player));if(rival){rival.receiveHit(1,{x:cx(e)-e.vx*4,y:cy(e)-e.vy*4},'shot');e.dead=true;return;}}
           for (const o of st.ents) {
             if (o.enemy && !o.dead && overlap(e, o)) { hurtEnemy(o, 1, {x: cx(e) - e.vx * 4, y: cy(e) - e.vy * 4}, 'arrow'); e.dead = true; return; }
             if (o.k === 'eye' && !st.flags.gate && overlap(e, o)) { st.flags.gate = true; e.dead = true; emit({type: 'gate', x: cx(o), y: cy(o)}); say(['The eye blinks shut... the shrine door grinds open!']); return; }
@@ -626,7 +628,7 @@
           if (isCave) setTile(tx, ty, 'K'); else for (let y = 0; y < ROWS; y++) if (def().rows[y][tx] === 'C') setTile(tx, y, '.');
           emit({type: 'secret', x: tx * T + 8, y: ty * T + 8});
         }
-        if(selfBlast)hurtPlayer(2,{x:bx,y:by},'blast');
+        if(shared?.aggressive){for(const rival of shared.players.filter(o=>o&&o.state.room===st.room&&!o.state.won)){if(Math.hypot(cx(rival.state.player)-bx,cy(rival.state.player)-by)<R)rival.receiveHit(2,{x:bx,y:by},'blast');}}else if(selfBlast)hurtPlayer(2,{x:bx,y:by},'blast');
       }
       if (e.k === 'blast' && e.t > 18) e.dead = true;
       if (e.k === 'pickup') { if (overlap(e, P)) { e.dead = true; collect(e); } else if (e.life !== undefined && --e.life <= 0) e.dead = true; }
@@ -691,6 +693,7 @@
       Object.assign(P.items, {bow: true, bombs: true, boomerang: true});
       enterRoom('arena:0,0', 7 * T + 3, 5 * T + 3, 'warp');
     } else enterRoom(WORLD.START.room, WORLD.START.x * T + 3, WORLD.START.y * T + 3, 'warp');
+    g.receiveHit=hurtPlayer;
     return g;
   }
 
