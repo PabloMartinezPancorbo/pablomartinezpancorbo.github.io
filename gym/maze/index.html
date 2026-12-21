@@ -33,6 +33,21 @@
     #inside-policy { min-width:0; }
     #training-strategy[hidden], #neural-algorithm[hidden] { display:none; }
     #policy-curriculum { white-space:nowrap; font-size:clamp(10px,3vw,14px); font-variant-numeric:tabular-nums; }
+  
+    .maze-shell{box-sizing:border-box;padding:9px;border:1px solid #929ba4;border-radius:18px 18px 28px 28px;background:linear-gradient(145deg,#d8e0e5,#a4b2bd);box-shadow:inset 0 2px 1px #fff9,0 4px 0 #778591,0 7px 12px #0002}
+    .maze-brand{display:flex;justify-content:space-between;align-items:center;padding:8px 5px;margin-bottom:6px;border-radius:6px;background:#303d49;color:#c9d5df;font:600 8px/1 var(--mono);letter-spacing:.08em}
+    .maze-brand b{color:#ffe3a2;font-size:clamp(12px,3.5vw,18px);letter-spacing:.12em}.maze-brand span:first-child{color:#8de5a8}
+    .maze-bezel{padding:5px;background:#25313d;border:1px solid #19232d;border-radius:8px}
+    .maze-shell .board{border-radius:4px;overflow:hidden}
+    .maze-shell .pad{grid-template-columns:repeat(3,43px);grid-template-rows:repeat(3,43px);gap:0;width:129px;margin:12px auto 8px;position:relative;isolation:isolate}
+    .maze-shell .pad::before{content:"";position:absolute;left:43px;top:43px;width:43px;height:43px;background:#34424e;z-index:-1;box-shadow:inset 0 0 0 11px #34424e,inset 0 0 0 13px #202c36}
+    .maze-shell .pad button{position:relative;padding:0;width:43px;height:43px;border:0;background:linear-gradient(#4b5b69,#34424e);color:#f6e4ba;box-shadow:0 3px 0 #202c36;font-size:0;touch-action:none}
+    .maze-shell .pad button::before,.maze-shell .pad button::after{content:none!important;display:none!important}
+    .maze-shell .pad button span{font-size:19px;line-height:1}
+    .maze-shell .pad .up{grid-area:1/2;border-radius:9px 9px 0 0}.maze-shell .pad .left{grid-area:2/1;border-radius:9px 0 0 9px}.maze-shell .pad .right{grid-area:2/3;border-radius:0 9px 9px 0}.maze-shell .pad .down{grid-area:3/2;border-radius:0 0 9px 9px}
+    .maze-shell .pad button:active{background:#26333e;transform:translateY(2px);box-shadow:none}
+    .maze-footer{display:flex;justify-content:space-between;align-items:center;color:#42515e;font:600 8px/1 var(--mono);letter-spacing:.1em;margin:9px 4px 3px}
+    .maze-footer i{width:29px;height:10px;background:repeating-linear-gradient(115deg,#647583 0 2px,transparent 2px 5px)}
   </style>
 </head>
 <body>
@@ -55,7 +70,7 @@
 
     <main class="stage" id="stage" data-mode="agent">
       <div>
-        <div class="board">
+        <div class="maze-shell"><div class="maze-brand" aria-hidden="true"><span>● POWER</span><b>MAZE RUNNER</b><span>COLOR</span></div><div class="maze-bezel"><div class="board">
           <canvas id="board" aria-label="Maze"></canvas>
           <div class="overlay" id="overlay" hidden>
             <h2 id="ov-title">Ready?</h2>
@@ -63,12 +78,13 @@
             <button class="btn" id="ov-btn" type="button">Start</button>
           </div>
         </div>
-        <div class="pad play-only" aria-label="Direction buttons">
-          <button class="up" data-dir="UP" type="button" aria-label="Up">↑</button>
-          <button class="left" data-dir="LEFT" type="button" aria-label="Left">←</button>
-          <button class="down" data-dir="DOWN" type="button" aria-label="Down">↓</button>
-          <button class="right" data-dir="RIGHT" type="button" aria-label="Right">→</button>
+        </div><div class="pad play-only" aria-label="Direction buttons">
+          <button class="up" data-dir="UP" type="button" aria-label="Up"><span aria-hidden="true">▲</span></button>
+          <button class="left" data-dir="LEFT" type="button" aria-label="Left"><span aria-hidden="true">◀</span></button>
+          <button class="down" data-dir="DOWN" type="button" aria-label="Down"><span aria-hidden="true">▼</span></button>
+          <button class="right" data-dir="RIGHT" type="button" aria-label="Right"><span aria-hidden="true">▶</span></button>
         </div>
+        <div class="maze-footer" aria-hidden="true"><span>RETRO · EXPLORER</span><i></i></div></div>
         <div class="agent-only" id="inside"></div>
         <div class="agent-only" id="inside-net"></div>
         <div class="agent-only" id="inside-policy" hidden><p class="label" id="policy-title">REINFORCE · action probabilities</p><table id="policy-values" aria-label="Action probabilities"><thead><tr><th scope="col">UP</th><th scope="col">DOWN</th><th scope="col">LEFT</th><th scope="col">RIGHT</th></tr></thead><tbody><tr><td><output id="policy-up">—</output></td><td><output id="policy-down">—</output></td><td><output id="policy-left">—</output></td><td><output id="policy-right">—</output></td></tr></tbody></table><label class="toggle" id="policy-decimal-row"><input type="checkbox" id="policy-decimals"> Show decimals</label><p class="note" id="policy-status"></p><p class="note" id="policy-curriculum"></p></div>
