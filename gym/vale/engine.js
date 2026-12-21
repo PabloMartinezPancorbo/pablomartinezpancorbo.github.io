@@ -360,6 +360,16 @@
       if(edge('attack'))buy(offers[sh.cursor].id);
     }
     function talkTo(e) {
+      if(e.who==='cook'){
+        if(P.items.recipeDone){say(['Mira: Thank you for bringing back our family recipe!']);return;}
+        if(P.items.recipe){P.items.recipe=false;P.items.recipeDone=true;P.maxHp+=2;P.hp=P.maxHp;P.rupees+=5;say(['Mira: Our recipe is saved! Take a heart container and five rupees.']);return;}
+        say(['Mira: My family recipe was lost in Deep Whisperwood. Please bring it home.']);return;
+      }
+      if(e.who==='smith'){
+        if(P.items.oreDone){say(['Rowan: May your tempered blade serve you well.']);return;}
+        if(P.items.ore){P.items.ore=false;P.items.oreDone=true;P.swordLevel=Math.max(2,P.swordLevel);say(['Rowan: Excellent redstone ore! I have tempered your sword.']);return;}
+        say(['Rowan: Bring me redstone ore from the cliffs and I will temper your blade.']);return;
+      }
       if(e.who==='daniel'){
         if(P.items.bow){say(['Daniel: Thank you for returning my family manuscript!']);return;}
         if(P.items.manuscript){P.items.manuscript=false;P.items.bow=true;P.arrows+=15;P.sel='bow';emit({type:'chest',item:'bow',x:cx(e),y:e.y});say(['Daniel: My family manuscript! Take this bow and 15 arrows as your reward.']);return;}
@@ -391,6 +401,7 @@
     function openChest(e) {
       e.open = true; st.chests[e.id] = true; if(shared)shared.claimed[e.id]=true;
       const it = e.item;
+      if(it==='recipe'||it==='ore'){P.items[it]=true;emit({type:'chest',item:it,x:cx(e),y:e.y});say([it==='recipe'?'You found Mira’s family recipe. Return to the commons.':'You found redstone ore. Return to Rowan in the market.']);return;}
       if(it==='manuscript'){P.items.manuscript=true;emit({type:'chest',item:it,x:cx(e),y:e.y});say(['You found Daniel’s family manuscript. Return it to Daniel in Emberford.']);return;}
       if(it==='axe'){P.items.axe=true;P.items.axeUnlocked=true;P.sel='axe';}
       if (it === 'bow') { P.items.bow = true; P.arrows += 15; P.sel = 'bow'; }
