@@ -129,7 +129,7 @@
       const st = g.state, P = st.player, stage = g.stage(), here = st.room;
       if(!P.items.axeUnlocked&&(st.flags['clear:over:-1,2']||(here==='over:-1,2'&&ent(g,'chest',e=>e.item==='axe'&&!e.open))))return beside('over:-1,2',7,5,'talk','claim earned throwing axe before any healing detour');
       if(P.hp<P.maxHp&&(here==='over:0,0'||(here.startsWith('over:')&&P.hp/P.maxHp<=profile.healAt&&(!(roomMemory.get(here)?.respawns)||P.hp<=2||roomMemory.get(here).remaining>=roomMemory.get(here).initial)))){const well=beside('over:0,0',7,6,'talk','restore full health at the free village fountain');if(route(g,well.stand))return well;}
-      const urgent=(stage==='eye'&&P.arrows===0)||(stage==='wall'&&P.bombs===0);
+      const urgent=(stage==='eye'&&!st.flags.gate&&P.arrows===0)||(stage==='wall'&&P.bombs===0);
       for(const m of World.MERCHANTS){
         if((m.room===here&&purchase(g))||(urgent&&purchase(g,true)&&m.room===(stage==='eye'?'over:0,0':'dun:0,0'))){
           const goal=beside(m.room,m.x,m.y,'talk','visit '+m.name+' for supplies');
@@ -147,8 +147,9 @@
       switch (stage) {
         case 'bow': return P.items.manuscript ? beside('over:0,0',11,6,'talk','return the manuscript to Daniel for the bow') : openChest('over:1,-1','bow',8,5,'recover Daniel’s manuscript in Whisperwood');
         case 'eye': {
+          if (st.flags.gate) return {label: st.flags.gateOpeningAt != null ? 'wait for the fortress gate to rise' : 'raise the unlocked fortress gate', act: st.flags.gateOpeningAt != null ? 'arrive' : 'talk', room: 'over:2,-2', stand: [['over:2,-2', 7, 3, 'up']]};
           const stand = [3, 4, 5, 6].map(y => ['over:2,-2', 8, y, 'up']);
-          return {label: 'shoot an arrow into the eye above the shrine door', act: 'shoot', item: 'bow', room: 'over:2,-2', stand};
+          return {label: 'shoot an arrow into the stone eye beside the fortress gate', act: 'shoot', item: 'bow', room: 'over:2,-2', stand};
         }
         case 'hall': {
           const chest = here === 'dun:0,-1' && ent(g, 'chest', e => e.item === 'key' && (!e.open||(st.shared&&!st.chests[e.id])));
@@ -320,3 +321,4 @@
   const api = {create};
   if (isNode) module.exports = api; else root.ValeQuestAgent = api;
 })(typeof self !== 'undefined' ? self : this);
+

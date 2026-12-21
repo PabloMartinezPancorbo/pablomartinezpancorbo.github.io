@@ -27,6 +27,7 @@
       const levels=lanes.map(l=>progress(l.game));
       const inputs=lanes.map((l,i)=>l.finish!==null||l.failed?null:l.human?humanInput:l.agent.act(l.game,{racing:true,aggressive:!!shared?.aggressive,ticks:r.ticks,ownProgress:levels[i],opponentProgress:levels[1-i],opponentFinished:lanes[1-i].finish!==null}));
       r.ticks++;
+      if(shared)shared.time=r.ticks;
       let visibleEvents=[];
       if(brawl){
         // Alternate first movement priority each tick. Then simulate each occupied
@@ -75,3 +76,4 @@
   const api={create,progress,milestone};
   if(isNode)module.exports=api;else root.ValeRace=api;
 })(typeof self!=='undefined'?self:this);
+

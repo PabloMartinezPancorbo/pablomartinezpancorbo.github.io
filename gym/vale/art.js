@@ -326,12 +326,18 @@
   }
   // Monumental exterior, occupying the same nine solid tiles as the shrine's frontage.
   // The west/east towers and stepped central keep frame the existing gate and eye.
-  function shrine(open) {
-    return memo('shrine-v2'+open,()=>make(288,96,g=>{
+  function shrine() {
+    return memo('fortress-v3',()=>make(288,96,g=>{
       const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
       const P=(points,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(...points[0]);for(const p of points.slice(1))g.lineTo(...p);g.closePath();g.fill();};
       const dark='#302b43',shadow='#484058',mid='#797184',light='#aca5b4',edge='#cdc4c0';
-      R(0,42,288,54,dark);R(4,46,280,48,mid);
+      R(0,0,288,96,dark);
+      R(0,0,288,13,shadow);R(0,0,288,3,light);
+      R(0,13,288,83,mid);
+      for(let y=18;y<96;y+=9){R(0,y,288,1,shadow);for(let x=(y%2?8:0);x<288;x+=19)R(x,y,1,9,shadow);}
+      R(0,37,288,6,dark);R(0,38,288,3,light);
+      for(let x=69;x<222;x+=18){R(x,5,12,14,dark);R(x+1,6,10,8,light);}
+      R(0,92,288,4,dark);
       // Great central hall, receding roof and pediment.
       P([[64,36],[94,12],[194,12],[224,36],[224,92],[64,92]],dark);
       P([[67,34],[96,13],[192,13],[221,34]],'#4e526b');
@@ -351,22 +357,42 @@
         for(let y of [34,58]){R(x+28,y,10,17,dark);R(x+29,y,2,15,light);R(x+32,y+4,4,11,'#262331');}
         R(x-2,88,70,5,light);R(x-3,93,72,3,shadow);
       }
-      // Grand entry portal. The actual door occupies only the central 32px tile.
-      for(const x of [103,174]){R(x,42,11,51,dark);R(x+2,43,7,49,light);R(x+2,45,2,42,edge);R(x-2,39,15,5,light);R(x-2,88,15,5,shadow);}
-      P([[114,91],[114,58],[122,45],[144,36],[166,45],[174,58],[174,91]],dark);
-      P([[119,91],[119,59],[126,48],[144,40],[162,48],[169,59],[169,91]],light);
-      P([[126,95],[126,62],[131,54],[144,47],[157,54],[162,62],[162,95]],'#211c32');
-      if(!open){
-        P([[128,94],[128,63],[132,56],[144,49],[156,56],[160,63],[160,94]],'#575168');
-        for(let x=132;x<160;x+=6)R(x,63,1,31,'#302b42');
-        R(143,60,2,34,'#9c929f');R(133,76,22,2,'#8f839b');
-        P([[144,63],[151,72],[144,82],[137,72]],'#68dac1');R(143,69,2,7,'#d8ffe4');
-      }else{R(131,84,26,2,'#777086');R(129,90,30,3,'#575163');}
-      // Raised eye stone at the right of the gate; actual interactive eye sprite is drawn here.
-      P([[166,72],[176,62],[186,72],[186,90],[166,90]],dark);R(169,73,14,15,'#a49bae');
+      // Deep vaulted passage; its clear floor is the 32px walkable gate tile.
+      for(const x of [104,173]){R(x,42,11,51,dark);R(x+2,43,7,49,light);R(x+2,45,2,42,edge);R(x-2,39,15,5,light);R(x-2,88,15,5,shadow);}
+      P([[113,96],[113,61],[120,48],[132,40],[144,36],[156,40],[168,48],[175,61],[175,96]],dark);
+      P([[117,96],[117,62],[124,50],[135,43],[144,40],[153,43],[164,50],[171,62],[171,96]],light);
+      P([[123,96],[123,63],[130,52],[144,45],[158,52],[165,63],[165,96]],shadow);
+      P([[128,96],[128,64],[130,57],[144,50],[158,57],[160,64],[160,96]],'#171827');
+      R(128,89,32,7,'#77717b');R(128,92,32,2,'#aaa3a0');R(128,95,32,1,'#453f4d');
+      R(128,85,32,3,'#4e4958');R(128,82,32,2,'#393643');
+      // Stone voussoirs and iron guide rails frame the lift gate.
+      for(const [x,y] of [[117,64],[122,54],[130,46],[142,41],[155,46],[163,54],[168,64]]) R(x,y,4,2,edge);
+      R(124,64,4,32,dark);R(160,64,4,32,dark);
+      R(126,64,1,29,edge);R(161,64,1,29,edge);
+      // Heraldic banners, torch sconces, and the stone lock beside the portal.
+      for(const x of [82,192]){
+        R(x,45,14,28,dark);R(x+1,46,12,22,'#763c4b');P([[x+1,68],[x+7,76],[x+13,68]],'#763c4b');
+        R(x-2,44,18,2,edge);P([[x+7,50],[x+10,55],[x+7,61],[x+4,55]],'#efc37b');
+      }
+      R(164,63,30,30,dark);R(166,65,26,26,light);R(169,68,20,20,shadow);
       // Moss, worn foundations and horizontal stone ledges.
-      for(let x=0;x<288;x+=16){R(x,93,15,3,shadow);if(hash(x,93,5)>.58){R(x+3,89,8,2,'#68865a');R(x+5,87,3,2,'#8ca66a');}}
+      for(let x=0;x<288;x+=16){if(x>=128&&x<160)continue;R(x,93,15,3,shadow);if(hash(x,93,5)>.58){R(x+3,89,8,2,'#68865a');R(x+5,87,3,2,'#8ca66a');}}
     },{levels:26,inkMix:.5}));
+  }
+  function shrineGate(progress, unlocked) {
+    const frame=Math.floor(Math.max(0,Math.min(1,progress))*8);
+    return memo('fortress-gate'+frame+unlocked,()=>make(32,32,g=>{
+      if(frame===8)return;
+      const y=-frame*4, R=(x,a,w,h,c)=>{g.fillStyle=c;g.fillRect(x,a,w,h);};
+      g.save();g.beginPath();g.rect(0,0,32,32);g.clip();
+      // Heavy metal lattice, riveted crossbars and a lock plate, all rising together.
+      for(let x=1;x<32;x+=6){R(x,y,4,29,'#211e2b');R(x+1,y,2,28,'#9b9ba6');R(x+2,y,1,28,'#d3ced0');
+        g.fillStyle='#2c2935';g.beginPath();g.moveTo(x,y+27);g.lineTo(x+4,y+27);g.lineTo(x+2,y+32);g.fill();}
+      for(const a of [3,15,25]){R(0,y+a,32,4,'#242130');R(0,y+a,32,1,'#bcb8b7');for(let x=3;x<32;x+=6)R(x,y+a+1,1,1,'#e1d5bd');}
+      R(11,y+11,10,10,'#262330');R(12,y+12,8,8,unlocked?'#73bd9c':'#c99d57');R(15,y+14,2,4,'#34313c');
+      if(unlocked)R(13,y+12,6,1,'#e3ffd7');
+      g.restore();
+    },{outline:false,levels:22,inkMix:.2}));
   }
   const well = () => memo('well', () => make(32, 32, (g) => { blob(g, 16, 18, 13, '#d8d4e0', '#9a96a8', '#5a566a', 11); const w = g.createRadialGradient(14, 16, 1, 16, 18, 9); w.addColorStop(0, '#a8e0ff'); w.addColorStop(1, '#2a6ab8'); g.fillStyle = w; g.beginPath(); g.ellipse(16, 18, 8.5, 6.5, 0, 0, 7); g.fill(); }));
   const flame = k => memo(`flame${k}`, () => make(16, 20, (g) => { const sx = [0, 1, -1][k]; const fg = g.createRadialGradient(8, 14, 1, 8, 11, 9); fg.addColorStop(0, '#ffffff'); fg.addColorStop(0.3, '#fff070'); fg.addColorStop(0.65, '#ff9a2a'); fg.addColorStop(1, '#d83a1a'); g.fillStyle = fg; g.beginPath(); g.moveTo(8 + sx, 1 + k); g.quadraticCurveTo(14, 10, 12, 15); g.quadraticCurveTo(8, 19, 4, 15); g.quadraticCurveTo(2, 10, 8 + sx, 1 + k); g.fill(); }, {outline: false}));
@@ -466,7 +492,7 @@
       if (ch === 'o') g.drawImage(well(), X, Y);
       if (ch === 'i') { g.fillStyle = lin(g, 0, Y + 12, 0, Y + 32, ['#b8aec8', '#5a5070']); g.fillRect(X + 11, Y + 14, 10, 17); g.fillStyle = '#3a3048'; g.fillRect(X + 9, Y + 12, 14, 4); }
       if (ch === 'u') { for (let k = 0; k < 4; k++) { g.fillStyle = S[4 - k] ? `rgb(${S[4 - k]})` : '#888'; g.fillRect(X + 3, Y + 3 + k * 7, 26, 5); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(X + 3, Y + 8 + k * 7, 26, 2); } }
-      if ('LBGDg'.includes(ch)) {
+      if ('LBGDg'.includes(ch) && !(game.state.room==='over:2,-2' && 'Gg'.includes(ch))) {
         g.fillStyle = '#1a1226'; g.beginPath(); g.moveTo(X + 3, Y + 32); g.lineTo(X + 3, Y + 10); g.quadraticCurveTo(X + 16, Y - 2, X + 29, Y + 10); g.lineTo(X + 29, Y + 32); g.fill();
         if (ch !== 'g') {
           g.fillStyle = ch === 'L' ? lin(g, 0, Y, 0, Y + 32, ['#b8784a', '#6a3e1e']) : ch === 'B' ? lin(g, 0, Y, 0, Y + 32, ['#8a3a5a', '#3e1428']) : lin(g, 0, Y, 0, Y + 32, ['#9a92b8', '#4e4668']);
@@ -478,12 +504,13 @@
       }
       if (ch === 'X' && outdoor(theme) && ty > 0 && hash(tx, ty, 2) > 0.5) { g.strokeStyle = '#4af0c8'; g.globalAlpha = 0.8; g.lineWidth = 1; g.beginPath(); g.moveTo(X + 8, Y + 12); g.lineTo(X + 16, Y + 8); g.lineTo(X + 24, Y + 12); g.moveTo(X + 16, Y + 8); g.lineTo(X + 16, Y + 22); g.stroke(); g.globalAlpha = 1; }
     }
-    if(game.state.room==='over:2,-1')g.drawImage(shrine(!!game.state.flags.gate),3*TS,0);
+    if(game.state.room==='over:2,-2')g.drawImage(shrine(),3*TS,0);
     // trees stand in the scene (drawn by the renderer so you can walk behind them)
     for (let ty = 0; ty < 10; ty++) for (let tx = 0; tx < 15; tx++) if (tile(tx, ty) === 'T') sprites.push({x: tx * TS + 16 - 32, y: ty * TS + 32 - 76 + 2, foot: ty * TS + 30, img: tree(Math.floor(hash(tx, ty, 6) * 3), theme)});
     return {canvas: c, trees: sprites};
   }
 
-  const api = {A, TS, hero, slime, bat, archer, knight, warden, person, chest, sign, item, eye, crystal, tree, bush, boulder, house, forge, shrine, well, flame, heartIcon, room, PAL};
+  const api = {A, TS, hero, slime, bat, archer, knight, warden, person, chest, sign, item, eye, crystal, tree, bush, boulder, house, forge, shrine, shrineGate, well, flame, heartIcon, room, PAL};
   root.ValeArt = api;
 })(typeof self !== 'undefined' ? self : this);
+
