@@ -19,7 +19,10 @@
   // ---- modes ----
   let mode = 'quest', g = null, agent = null, speed = 1;
   let race=null,raceRunning=false,camera=0,raceSeed=1,raceSpeed=1;
-  const isRace=()=>mode==='race-agents'||mode==='race-human';
+  const isBrawl=()=>mode==='brawl-agents'||mode==='brawl-human';
+  const isRace=()=>mode==='race-agents'||mode==='race-human'||isBrawl();
+  const humanRace=()=>mode==='race-human'||mode==='brawl-human';
+  const raceWord=()=>isBrawl()?'brawl':'race';
   const adventure=()=>mode==='quest'||mode==='journey'||isRace();
   let policy='balanced',shopSignature='',itemSignature='';
   try{const saved=localStorage.getItem('vale-policy');if(ValeAgent.PROFILES[saved])policy=saved;}catch{}
@@ -45,25 +48,25 @@
     for(const k of ['attack','use','shield','next'])touch[k]=false;
     $('agent-panel').hidden=!agent;
     $('race-viewport-name').textContent='Watching '+(i+1)+' · '+race.lanes[i].label;
-    $('race-controls-note').textContent=mode==='race-human'?(i===0?'Your controls are active. The rival keeps racing.':'Spectating the rival. Switch to You to resume control; your world keeps running.'):'Both agents continue racing regardless of the selected camera.';
+    $('race-controls-note').textContent=humanRace()?(i===0?(isBrawl()?'Both players share one world. Push the rival, but weapons cannot hurt them.':'Your controls are active. The rival keeps racing.'):'Spectating the rival. Switch to You to resume control; your world keeps running.'):(isBrawl()?'Both agents share the world. You can push, but never damage, the other player.':'Both agents continue racing regardless of the selected camera.');
     renderRace(true);
   }
   function resetRace(){
     raceRunning=false;raceSeed=(Date.now()&0xffff)||1;
-    race=ValeRace.create({human:mode==='race-human',profiles:[$('race-agent-0').value,$('race-agent-1').value],seed:raceSeed});
+    race=ValeRace.create({human:humanRace(),brawl:isBrawl(),profiles:[$('race-agent-0').value,$('race-agent-1').value],seed:raceSeed});
     $('race-agent-0').disabled=false;$('race-agent-1').disabled=false;
-    $('race-start').textContent='Start race';bindCamera(0);
+    $('race-start').textContent='Start '+raceWord();bindCamera(0);
   }
   $('race-start').addEventListener('click',()=>{
     if(!isRace())return;
     if(raceRunning||race.complete){resetRace();return;}
     raceRunning=true;$('race-agent-0').disabled=true;$('race-agent-1').disabled=true;
-    $('race-start').textContent='Reset race';renderRace(true);
+    $('race-start').textContent='Reset '+raceWord();renderRace(true);
   });
   for(const id of ['race-agent-0','race-agent-1'])$(id).addEventListener('change',()=>{if(isRace()&&!raceRunning)resetRace();});
   $('race-speed').addEventListener('change',e=>{raceSpeed=+e.target.value;});
   for(const b of document.querySelectorAll('[data-camera]'))b.addEventListener('click',()=>{if(isRace()&&camera!==+b.dataset.camera)bindCamera(+b.dataset.camera);});
-  const modeGroup=m=>['quest','arena','race-human'].includes(m)?'play':'watch';
+  const modeGroup=m=>['quest','arena','race-human','brawl-human'].includes(m)?'play':'watch';
   const rememberedMode={play:'quest',watch:'journey'};
   function showMode(m){
     const group=modeGroup(m);rememberedMode[group]=m;
@@ -89,7 +92,7 @@
   function start(m, fresh = false) {
     mode = m;
     showMode(m);
-    $('race-panel').hidden=!isRace();$('race-speed-wrap').hidden=m!=='race-agents';$('race-first-select').hidden=m==='race-human';
+    $('race-panel').hidden=!isRace();$('race-speed-wrap').hidden=!isRace()||humanRace();$('race-first-select').hidden=humanRace();
     $('agent-actions').hidden=isRace();
     if(isRace()){
       $('agent-select-bar').hidden=true;$('quest-bar').hidden=true;
@@ -243,11 +246,11 @@ const tapped = new Set();
     if (e.stun > 0 && e.enemy) for (let i = 0; i < 3; i++) { const a = t / 8 + i * 2.1; ac.fillStyle = '#ffd34d'; ac.fillRect(bx + Math.cos(a) * 12 - 1.5, by - (e.k === 'warden' ? 72 : 38) + Math.sin(a) * 3, 3, 3); }
   }
   let ROCK = null;
-  function drawPlayer(t) {
-    const P = g.state.player, s = P.sword;
+  function drawPlayer(t,game=g,lane=null) {
+    const P = game.state.player, s = P.sword;
     if (P.ifr > 0 && Math.floor(P.ifr / 3) % 2 && P.hp > 0) return;
     const bx = cx(P) * AR, by = (P.y + P.h) * AR, [fx, fy] = V.FACE[P.face];
-    const moving = Math.hypot(g.input.dx || 0, g.input.dy || 0) > 0.2 && (s.st === 'idle' || s.st === 'charge');
+    const moving = Math.hypot(game.input.dx || 0, game.input.dy || 0) > 0.2 && (s.st === 'idle' || s.st === 'charge');
     // walk cycle while moving; the action pose while swinging; during the spin the body turns through all four sides
     const face = s.st === 'spin' ? ['down', 'left', 'up', 'right'][Math.floor(s.t / 3) % 4] : P.face;
     const frame = moving ? Math.floor(P.walk / 7) % 4 : 0, act = s.st === 'windup' || s.st === 'swing' || s.st === 'charge' ? 1 : 0;
@@ -257,16 +260,22 @@ const tapped = new Set();
     const sy = up ? by - 15 + sfy * 6 - sh.height / 2 : by - 15 - sh.height / 2;
     const back = face === 'up' ? !up : (face === 'left' || face === 'right') ? !up : false;
     if (back) sprite(sh, sx, sy);
+    if(lane===1){ac.save();ac.filter='hue-rotate(115deg)';}
     sprite(ValeChars.sprite('hero', face, frame, act), bx - 12, by - 31);
+    if(lane===1)ac.restore();
     if (!back) sprite(sh, sx, sy);
     // dust at the heels every few steps
-    if (moving && P.walk % 14 === 0 && P.walk !== lastDust) { lastDust = P.walk; const out = g.def().theme === 'over' || g.def().theme === 'forest'; spark(cx(P) - fx * 4, P.y + P.h, out ? ['#e8d8b0', '#c8b088', '#a6dc7a'] : ['#c8c0d8', '#9a90b0'], 5, 1.4, 16, 4); }
+    if(lane!==null){
+      ac.fillStyle=lane===0?'#255a9b':'#8a3d63';ac.fillRect(bx-6,by-42,12,10);
+      ac.font='bold 8px monospace';ac.fillStyle='#fff4e0';ac.textAlign='center';ac.fillText(String(lane+1),bx,by-34);ac.textAlign='left';
+    }
+    if (game===g&&moving && P.walk % 14 === 0 && P.walk !== lastDust) { lastDust = P.walk; const out = g.def().theme === 'over' || g.def().theme === 'forest'; spark(cx(P) - fx * 4, P.y + P.h, out ? ['#e8d8b0', '#c8b088', '#a6dc7a'] : ['#c8c0d8', '#9a90b0'], 5, 1.4, 16, 4); }
   }
   let lastDust = -1;
 
   // ---- the modern layer on top ----
-  function drawSword(t) {
-    const P = g.state.player, s = P.sword, [fx, fy] = V.FACE[P.face], px = cx(P) * D, py = cy(P) * D - 10, a0 = Math.atan2(fy, fx);
+  function drawSword(t,game=g) {
+    const P = game.state.player, s = P.sword, [fx, fy] = V.FACE[P.face], px = cx(P) * D, py = cy(P) * D - 10, a0 = Math.atan2(fy, fx);
     let ang = null, len = 54;
     if (s.st === 'windup') ang = a0 - 1.5;
     else if (s.st === 'swing') ang = a0 - 1.3 + 2.6 * Math.min(1, s.t / 6);
@@ -442,16 +451,17 @@ const tapped = new Set();
     ac.fillStyle = 'rgba(10,10,30,.32)';
     const shadow = (x, y, r) => { ac.beginPath(); ac.ellipse(x, y, r, r * 0.38, 0, 0, 7); ac.fill(); };
     for (const e of st.ents) if (e.enemy || e.k === 'npc' || e.k === 'heir') shadow(cx(e) * AR, (e.y + e.h) * AR, e.k === 'warden' ? 28 : e.shop ? 16 : 10);
-    shadow(cx(st.player) * AR, (st.player.y + st.player.h) * AR, 10);
+    const visiblePlayers=isBrawl()?race.lanes.map((l,i)=>({game:l.game,i})).filter(l=>l.game.state.room===st.room):[{game:g,i:null}];
+    for(const {game} of visiblePlayers){const p=game.state.player;shadow(cx(p)*AR,(p.y+p.h)*AR,10);}
     const items = bg.trees.map(tr => ({y: tr.foot, draw: () => ac.drawImage(tr.img, tr.x, tr.y)}));
     for (const e of st.ents) items.push({y: (e.y + e.h) * AR + (e.k === 'bat' ? 30 : 0), draw: () => drawEntity(e, t)});
-    items.push({y: (st.player.y + st.player.h) * AR, draw: () => drawPlayer(t)});
+    for(const {game,i} of visiblePlayers){const p=game.state.player;items.push({y:(p.y+p.h)*AR,draw:()=>drawPlayer(t,game,i)});}
     items.sort((a, b) => a.y - b.y).forEach(d => d.draw());
     // to the screen, with shake from the effects
     const [ox, oy] = FX.offset();
     ctx.save(); ctx.translate(ox, oy);
     ctx.imageSmoothingEnabled = false; ctx.drawImage(art, 0, 0, 960, 640);
-    drawSword(t);
+    for(const {game} of visiblePlayers)drawSword(t,game);
     lighting(t);
     ambient(t);
     FX.draw(ctx, 1000 / 60);
@@ -494,7 +504,7 @@ const tapped = new Set();
     if(!isRace()||!race||(!force&&frame%6))return;
     const lanes=race.lanes,levels=lanes.map(l=>ValeRace.progress(l.game));
     raceText('race-clock',raceTime(race.ticks));
-    const result=race.tie?'Tie · same finish tick':race.winner!==null?((race.winner===0?'1':'2')+' · '+lanes[race.winner].label+' wins in '+raceTime(lanes[race.winner].finish)):!raceRunning?'Ready · same starting world':race.complete?'Race ended':levels[0]===levels[1]?'Same quest milestone':(levels[0]>levels[1]?'1':'2')+' leads on quest milestones';
+    const result=race.tie?'Tie · same finish tick':race.winner!==null?((race.winner===0?'1':'2')+' · '+lanes[race.winner].label+' wins in '+raceTime(lanes[race.winner].finish)):!raceRunning?(isBrawl()?'Ready · shared world':'Ready · identical worlds'):race.complete?'Competition ended':levels[0]===levels[1]?'Same quest milestone':(levels[0]>levels[1]?'1':'2')+' leads on quest milestones';
     raceText('race-result',result);
     lanes.forEach((l,i)=>{
       const P=l.game.state.player,button=$('race-camera-'+i);
@@ -505,7 +515,7 @@ const tapped = new Set();
       raceText('race-vitals-'+i,'♥ '+P.hp+'/'+P.maxHp+' · deaths '+P.deaths+(l.finish!==null?' · '+raceTime(l.finish):''));
       raceText('race-status-'+i,l.finish!==null?(race.tie?'Tied':race.winner===i?'Winner':'Finished')+(camera===i?' · Watching':' · Follow'):l.failed?'Defeated':camera===i?'Watching':'Follow');
     });
-    if(race.complete){raceRunning=false;$('race-start').textContent='New race';}
+    if(race.complete){raceRunning=false;$('race-start').textContent='New '+raceWord();}
   }
   // ---- loop: fixed 60 steps a second ----
   let acc = 0, last = performance.now();
@@ -515,7 +525,7 @@ const tapped = new Set();
     while (acc >= 1000 / 60) {
       acc -= 1000 / 60;
       if(isRace()){
-        const human=mode==='race-human';
+        const human=humanRace();
         // The human may spectate but can only control their own world. Both clocks
         // advance even while a shop/inventory menu is open in either lane.
         const inp=human&&camera===0&&raceRunning?humanInput():{};

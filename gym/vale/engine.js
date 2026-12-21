@@ -33,7 +33,7 @@
   const cx = e => e.x + e.w / 2, cy = e => e.y + e.h / 2;
   const dist = (a, b) => Math.hypot(cx(a) - cx(b), cy(a) - cy(b));
 
-  function create({mode = 'quest', seed = 1, manualItems = false} = {}) {
+  function create({mode = 'quest', seed = 1, manualItems = false, shared = null, playerId = 0} = {}) {
     const rnd = seeded(seed);
     const g = {input: {dx: 0, dy: 0, attack: false, shield: false, use: false, next: false}, prev: {}, events: [], mode};
     const st = g.state = {
@@ -43,6 +43,17 @@
       stats: {kills: 0, hurt: 0, blocked: 0, deflected: 0},
     };
     const P = st.player;
+    // A shared session owns room entities, doors and quest switches; each player owns
+    // their health, loadout, chest claims, checkpoint and menu.
+    if(shared){
+      st.flags=shared.flags;st.opened=shared.opened;st.shared=true;
+      Object.defineProperties(st,{
+        wave:{get:()=>shared.rooms.get(st.room)?.wave||0,set:v=>{const room=shared.rooms.get(st.room);if(room)room.wave=v;}},
+        waveT:{get:()=>shared.rooms.get(st.room)?.waveT||0,set:v=>{const room=shared.rooms.get(st.room);if(room)room.waveT=v;}}
+      });
+      g.playerId=playerId;shared.players[playerId]=g;
+    }
+    const peers=()=>shared?shared.players.filter(o=>o&&o!==g&&o.state.room===st.room&&!o.state.over&&!o.state.won):[];
     const emit = e => g.events.push(e);
 
     // ---- tiles ----
@@ -85,11 +96,36 @@
       if (kind === 'player' || kind === 'ground') for (const o of st.ents) if (o.block && o !== e && overlap({x, y, w: e.w, h: e.h}, o) && !overlap(e, o)) return false;
       return true;
     }
+    // Player-on-player contact is purely positional. Push only into safe floor;
+    // no health change, recoil damage, or forced room/warp transition.
+    function pushFree(x,y){
+      if(x<0||y<0||x+P.w>W||y+P.h>H||!boxFree(P,x,y,'player'))return false;
+      for(const [px,py] of [[x,y],[x+P.w-.01,y],[x,y+P.h-.01],[x+P.w-.01,y+P.h-.01]]){
+        const ch=tile(Math.floor(px/T),Math.floor(py/T));if('pugK'.includes(ch))return false;
+      }
+      return true;
+    }
+    g.peerPositions=()=>peers().map(o=>o.state.player);
+    g.tryPush=(dx,dy)=>{if(!pushFree(P.x+dx,P.y+dy))return false;P.x+=dx;P.y+=dy;return true;};
+    function peerFree(e,x,y){
+      if(!shared||e!==P)return true;
+      const proposed={x,y,w:e.w,h:e.h};
+      for(const other of peers()){
+        const o=other.state.player;
+        if(!overlap(proposed,o))continue;
+        const dx=x-e.x,dy=y-e.y;
+        // Allow separation of players who arrived on the same tile.
+        if(overlap(e,o)&&dist(proposed,o)>dist(e,o))continue;
+        if(!boxFree(e,x,y,'player')||!other.tryPush(dx,dy))return false;
+        if(overlap(proposed,o))return false;
+      }
+      return true;
+    }
     // move with sliding along walls and a small nudge around corners, like the handheld classics
     function move(e, dx, dy, kind) {
       let hitX = false, hitY = false;
-      if (dx) { if (boxFree(e, e.x + dx, e.y, kind)) e.x += dx; else { hitX = true; if (!dy) for (const n of [1, -1, 2, -2, 3, -3]) if (boxFree(e, e.x + dx, e.y + n, kind)) { e.y += Math.sign(n) * 0.75; break; } } }
-      if (dy) { if (boxFree(e, e.x, e.y + dy, kind)) e.y += dy; else { hitY = true; if (!dx) for (const n of [1, -1, 2, -2, 3, -3]) if (boxFree(e, e.x + n, e.y + dy, kind)) { e.x += Math.sign(n) * 0.75; break; } } }
+      if (dx) { if (boxFree(e, e.x + dx, e.y, kind)&&peerFree(e,e.x+dx,e.y)) e.x += dx; else { hitX = true; if (!dy) for (const n of [1, -1, 2, -2, 3, -3]) if (boxFree(e, e.x + dx, e.y + n, kind)&&peerFree(e,e.x,e.y+Math.sign(n)*.75)) { e.y += Math.sign(n) * 0.75; break; } } }
+      if (dy) { if (boxFree(e, e.x, e.y + dy, kind)&&peerFree(e,e.x,e.y+dy)) e.y += dy; else { hitY = true; if (!dx) for (const n of [1, -1, 2, -2, 3, -3]) if (boxFree(e, e.x + n, e.y + dy, kind)&&peerFree(e,e.x+Math.sign(n)*.75,e.y)) { e.x += Math.sign(n) * 0.75; break; } } }
       return hitX || hitY;
     }
     function lineClear(a, b) {
@@ -105,16 +141,20 @@
       const en = ENEMY[s.k];
       if (en) { Object.assign(e, {enemy: true, hp: en.hp, maxHp: en.hp, dmg: en.dmg, w: en.w, h: en.h, fly: !!en.fly}); e.x = s.x * T + (16 - en.w) / 2; e.y = s.y * T + (16 - en.h) / 2; e.t = Math.floor(rnd() * 40); e.st = s.k === 'warden' ? 'wake' : s.k === 'archer' ? 'keep' : s.k === 'bat' ? 'flutter' : s.k === 'knight' ? 'patrol' : 'idle'; }
       if (['chest', 'npc', 'sign', 'heir'].includes(s.k)) { e.block = true; e.x = s.x * T; e.y = s.y * T; e.w = 16; e.h = 16; }
-      if (s.k === 'chest') { e.open = !!st.chests[s.id]; if (s.item === 'key' && st.chests[s.id]) e.open = true; }
+      if (s.k === 'chest') { e.open = !!(shared?shared.claimed[s.id]:st.chests[s.id]); if (s.item === 'key' && st.chests[s.id]) e.open = true; }
       if (s.k === 'eye' || s.k === 'crystal') { e.x = s.x * T; e.y = s.y * T; e.w = 16; e.h = 16; }
       if (s.k === 'pickup') { e.w = 10; e.h = 10; e.x = s.x * T + 3; e.y = s.y * T + 3; e.life = Infinity; }
       st.ents.push(e); return e;
     }
     function enterRoom(key, px, py, how = 'warp') {
       const from = st.room;
-      st.room = key; st.ents = []; st.shop = null;
+      st.room = key; st.shop = null;
+      const existing=shared&&shared.rooms.get(key);
+      if(shared&&!existing)shared.rooms.set(key,{ents:[],wave:0,waveT:90});
+      st.ents=shared?shared.rooms.get(key).ents:[];
       const d = def();
       if (d.checkpoint) st.checkpoint = {room: key, ...d.checkpoint};
+      if(!existing){
       for (const s of d.spawns) {
         if (s.k === 'warden' && st.flags.bossDead) continue;
         if (s.k === 'chest' && s.item === 'key') continue;
@@ -128,7 +168,15 @@
         st.wave = st.flags.trial ? WORLD.WAVES.length : 0; st.waveT = 90;
         if (st.mode === 'quest') { st.checkpoint = {room: 'dun:0,-2', x: 11, y: 4}; if (st.flags.trial) spawnLyra(); }
       }
-      P.x = px; P.y = py; st.entry = {x: px, y: py};
+      }
+      if(shared&&key===TRIAL&&st.mode==='quest')st.checkpoint={room:'dun:0,-2',x:11,y:4};
+      P.x = px; P.y = py;
+      if(shared&&peers().some(o=>overlap(P,o.state.player))){
+        for(const [dx,dy] of [[12,0],[-12,0],[0,12],[0,-12],[12,12],[-12,-12]]){
+          if(pushFree(px+dx,py+dy)&&!peers().some(o=>overlap({...P,x:px+dx,y:py+dy},o.state.player))){P.x=px+dx;P.y=py+dy;break;}
+        }
+      }
+      st.entry = {x: P.x, y: P.y};
       P.sword = {st: 'idle', t: 0, charge: 0, hit: null};
       emit({type: 'room', from, to: key, how});
     }
@@ -313,7 +361,7 @@
         if (e.k === 'npc') { talkTo(e); return true; }
         if (e.k === 'sign') { say(e.say); return true; }
         if (e.k === 'heir') { say(e.say); if (e.win && !st.won) { st.won = true; emit({type: 'win'}); } return true; }
-        if (e.k === 'chest' && !e.open) { openChest(e); return true; }
+        if (e.k === 'chest' && (!e.open||(shared&&!st.chests[e.id]))) { openChest(e); return true; }
       }
       const tx = Math.floor((box.x + 6) / T), ty = Math.floor((box.y + 6) / T), ch = tile(tx, ty);
       if (ch === 'o') { P.hp = P.maxHp; say(['You drink from the well. Health restored!']); emit({type: 'heal'}); return true; }
@@ -325,7 +373,7 @@
       return false;
     }
     function openChest(e) {
-      e.open = true; st.chests[e.id] = true;
+      e.open = true; st.chests[e.id] = true; if(shared)shared.claimed[e.id]=true;
       const it = e.item;
       if (it === 'bow') { P.items.bow = true; P.arrows += 15; P.sel = 'bow'; }
       if (it === 'bombs') { P.items.bombs = true; P.bombs += 8; P.sel = 'bombs'; }
@@ -341,21 +389,21 @@
       if (P.sel === 'bow') {
         if (P.arrows <= 0) { emit({type: 'empty'}); return; }
         P.arrows--; P.cool = 16;
-        st.ents.push({k: 'arrow', mine: true, x: cx(P) - 3 + fx * 6, y: cy(P) - 3 + fy * 6, w: 6, h: 6, vx: fx * 3.4, vy: fy * 3.4, face: P.face, t: 0});
+        st.ents.push({k: 'arrow', owner:playerId, mine: true, x: cx(P) - 3 + fx * 6, y: cy(P) - 3 + fy * 6, w: 6, h: 6, vx: fx * 3.4, vy: fy * 3.4, face: P.face, t: 0});
         emit({type: 'shoot'});
       }
       if (P.sel === 'bombs') {
-        if (P.bombs <= 0 || st.ents.filter(e => e.k === 'bomb').length >= 2) { emit({type: 'empty'}); return; }
+        if (P.bombs <= 0 || st.ents.filter(e => e.k === 'bomb'&&(!shared||e.owner===playerId)).length >= 2) { emit({type: 'empty'}); return; }
         P.bombs--; P.cool = 20;
-        st.ents.push({k: 'bomb', x: cx(P) - 5 + fx * 12, y: cy(P) - 5 + fy * 12, w: 10, h: 10, fuse: 100, t: 0});
+        st.ents.push({k: 'bomb', owner:playerId, x: cx(P) - 5 + fx * 12, y: cy(P) - 5 + fy * 12, w: 10, h: 10, fuse: 100, t: 0});
       }
       if (P.sel === 'boomerang') {
-        if (st.ents.some(e => e.k === 'boomerang')) return;
+        if (st.ents.some(e => e.k === 'boomerang'&&(!shared||e.owner===playerId))) return;
         P.cool = 10;
         // the boomerang flies the way you steer (eight directions), or the way you face if you stand still
         let bx = g.input.dx || 0, by = g.input.dy || 0; const bl = Math.hypot(bx, by);
         if (bl > 0.2) { bx /= bl; by /= bl; } else { bx = fx; by = fy; }
-        st.ents.push({k: 'boomerang', x: cx(P) - 4, y: cy(P) - 4, w: 8, h: 8, vx: bx * 3.2, vy: by * 3.2, t: 0, back: false, hits: new Set(), got: []});
+        st.ents.push({k: 'boomerang', owner:playerId, x: cx(P) - 4, y: cy(P) - 4, w: 8, h: 8, vx: bx * 3.2, vy: by * 3.2, t: 0, back: false, hits: new Set(), got: []});
       }
     }
     function swordBox() {
@@ -520,6 +568,7 @@
         if (solidAt(cx(e), cy(e), 'shot') || e.t > 160) { e.dead = true; emit({type: 'thud', x: cx(e), y: cy(e)}); }
       }
       if (e.k === 'boomerang') {
+        if(shared&&e.owner!==playerId){e.dead=true;for(const it of e.got){it.dead=false;it.x=e.x;it.y=e.y;st.ents.push(it);}return;}
         if (!e.back) { e.x += e.vx; e.y += e.vy; if (e.t > 26 || solidAt(cx(e), cy(e), 'shot')) e.back = true; }
         else { const [vx, vy] = towards(e, cx(P), cy(P), 3.4); e.x += vx; e.y += vy; if (overlap(e, P)) { e.dead = true; for (const it of e.got) collect(it); return; } }
         for (const o of st.ents) {
@@ -534,7 +583,7 @@
         st.ents.push({k: 'blast', x: bx - R, y: by - R, w: 2 * R, h: 2 * R, t: 0});
         emit({type: 'blast', x: bx, y: by});
         for (const o of st.ents) if (o.enemy && !o.dead && Math.hypot(cx(o) - bx, cy(o) - by) < R + o.w / 2) hurtEnemy(o, o.k === 'warden' ? 3 : 2, {x: bx, y: by}, 'bomb');
-        if (Math.hypot(cx(P) - bx, cy(P) - by) < R) hurtPlayer(2, {x: bx, y: by}, 'blast');
+        const selfBlast=(!shared||e.owner===playerId)&&Math.hypot(cx(P)-bx,cy(P)-by)<R;
         for (let ty = Math.floor((by - R) / T); ty <= Math.floor((by + R) / T); ty++) for (let tx = Math.floor((bx - R) / T); tx <= Math.floor((bx + R) / T); tx++) {
           if (tile(tx, ty) !== 'C' || Math.hypot(tx * T + 8 - bx, ty * T + 8 - by) > R + 10) continue;
           const isCave = def().warps && def().warps[tx + ',' + ty];
@@ -542,6 +591,7 @@
           if (isCave) setTile(tx, ty, 'K'); else for (let y = 0; y < ROWS; y++) if (def().rows[y][tx] === 'C') setTile(tx, y, '.');
           emit({type: 'secret', x: tx * T + 8, y: ty * T + 8});
         }
+        if(selfBlast)hurtPlayer(2,{x:bx,y:by},'blast');
       }
       if (e.k === 'blast' && e.t > 18) e.dead = true;
       if (e.k === 'pickup') { if (overlap(e, P)) { e.dead = true; collect(e); } else if (e.life !== undefined && --e.life <= 0) e.dead = true; }
@@ -557,7 +607,7 @@
     }
 
     // ---- one step of the world ----
-    g.step = function () {
+    function stepPlayer() {
       if(st.itemMenu){itemMenuInput();g.prev={...g.input};return;}
       if(manualItems&&!st.msg&&!st.shop&&!st.over&&edge('next')){openItemMenu();g.prev={...g.input};return;}
       st.time++;
@@ -569,8 +619,12 @@
       if (st.over) { g.prev = {...g.input}; return; }
       updatePlayer();
       if(st.shop){g.prev={...g.input};return;}
-      for (const e of st.ents.slice()) { if (e.dead) continue; if (e.enemy) updateEnemy(e); else updateThing(e); }
-      st.ents = st.ents.filter(e => !e.dead);
+      g.prev={...g.input};return true;
+    }
+    function stepEntity(e){if(!e.dead){if(e.enemy)updateEnemy(e);else updateThing(e);}}
+    function finishRoom(){
+      if(shared){for(let i=st.ents.length-1;i>=0;i--)if(st.ents[i].dead)st.ents.splice(i,1);}
+      else st.ents=st.ents.filter(e=>!e.dead);
       // a cleared room may reveal something
       const d = def(), alive = st.ents.some(e => e.enemy);
       if (d.onClear && !alive && !st.flags['clear:' + st.room]) { st.flags['clear:' + st.room] = true; spawn({k: 'chest', ...d.onClear.chest}); emit({type: 'secret', x: d.onClear.chest.x * T + 8, y: d.onClear.chest.y * T + 8}); }
@@ -580,8 +634,9 @@
         else if (st.mode === 'arena' && !st.won) { st.won = true; emit({type: 'win'}); }
         else if (st.mode === 'quest' && !st.flags.trial) { st.flags.trial = true; spawnLyra(); emit({type: 'trial'}); say(['The last flame gutters out. The Ember Trial is won!', 'Princess Lyra hurries down the stairs.']); }
       }
-      g.prev = {...g.input};
-    };
+    }
+    g.step=function(){if(stepPlayer()){for(const e of st.ents.slice())stepEntity(e);finishRoom();}};
+    if(shared){g.stepPlayer=stepPlayer;g.stepEntity=stepEntity;g.finishRoom=finishRoom;}
     // saving: what you found and opened survives; you come back at your last checkpoint
     g.save = () => JSON.parse(JSON.stringify({flags: st.flags, opened: st.opened, chests: st.chests, checkpoint: st.checkpoint, won: st.won,
       player: {hp: P.hp, maxHp: P.maxHp, items: P.items, arrows: P.arrows, bombs: P.bombs, keys: P.keys, rupees: P.rupees, swordLevel:P.swordLevel, sel: P.sel, deaths: P.deaths, talked: !!P.talked}}));

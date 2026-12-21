@@ -26,6 +26,7 @@
     // ---- the map, as the agent knows it: room layouts plus doors opened so far ----
     function blocked(g, room, x, y) {
       const st = g.state;
+      if(room===st.room&&st.shared&&g.peerPositions().some(p=>Math.floor(cx(p)/T)===x&&Math.floor(cy(p)/T)===y))return true;
       if (room === st.room) return st.ents.some(e => BLOCKERS.includes(e.k) && Math.floor((e.x + 1) / T) === x && Math.floor((e.y + 1) / T) === y);
       return (World.ROOMS[room].spawns || []).some(s => BLOCKERS.includes(s.k) && s.x === x && s.y === y);
     }
@@ -130,7 +131,7 @@
           return {label: 'shoot an arrow into the eye above the shrine door', act: 'shoot', item: 'bow', room: 'over:2,-1', stand};
         }
         case 'hall': {
-          const chest = here === 'dun:0,-1' && ent(g, 'chest', e => e.item === 'key' && !e.open);
+          const chest = here === 'dun:0,-1' && ent(g, 'chest', e => e.item === 'key' && (!e.open||(st.shared&&!st.chests[e.id])));
           if (chest) return openChest('dun:0,-1', 'hall-key', 7, 4, 'open the chest that appeared: a small key');
           return {label: 'clear the Hall of doors to win the key', act: 'arrive', room: 'dun:0,-1', stand: [['dun:0,-1', 7, 6]]};
         }
@@ -166,7 +167,7 @@
         }
         case 'trial': return {label: 'take the stairs down to the Ember Trial', act: 'arrive', room: 'arena:0,0', stand: [['arena:0,0', 7, 6], ['arena:0,0', 7, 5]]};
         case 'lyra': {
-          const ly = ent(g, 'heir');
+          const ly = ent(g, 'heir',e=>e.win);
           if (ly) return beside(here, Math.floor(ly.x / T), Math.floor(ly.y / T), 'talk', 'talk to Princess Lyra');
           return {label: 'find Princess Lyra', act: 'arrive', room: 'arena:0,0', stand: [['arena:0,0', 7, 5]]};
         }
