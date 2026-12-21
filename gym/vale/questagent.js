@@ -19,6 +19,7 @@
     const profile=Fight.PROFILES[profileId]||Fight.PROFILES.balanced;
     const fight = Fight.create(profileId);
     let behind=false;
+    const roomMemory=new Map();let lastRoom=null;
     const a = {thought: {state: 'plan', weapon: 'none', target: null, why: ''}, goal: null, held: {}, stuck: 0, last: null, bombWait: 0, cut: 0};
     const press = (k, inp) => { if (!a.held[k]) inp[k] = true; a.held[k] = !!inp[k]; };
     const think = (state, why, weapon = 'none', target = null) => { a.thought = {state, weapon, target, why, goal: a.goal && a.goal.label}; };
@@ -127,7 +128,7 @@
     function plan(g) {
       const st = g.state, P = st.player, stage = g.stage(), here = st.room;
       if(!P.items.axeUnlocked&&(st.flags['clear:over:-1,2']||(here==='over:-1,2'&&ent(g,'chest',e=>e.item==='axe'&&!e.open))))return beside('over:-1,2',7,5,'talk','claim earned throwing axe before any healing detour');
-      if(P.hp<P.maxHp&&(here==='over:0,0'||(here.startsWith('over:')&&P.hp/P.maxHp<=profile.healAt))){const well=beside('over:0,0',7,6,'talk','restore full health at the free village fountain');if(route(g,well.stand))return well;}
+      if(P.hp<P.maxHp&&(here==='over:0,0'||(here.startsWith('over:')&&P.hp/P.maxHp<=profile.healAt&&(!(roomMemory.get(here)?.respawns)||P.hp<=2||roomMemory.get(here).remaining>=roomMemory.get(here).initial)))){const well=beside('over:0,0',7,6,'talk','restore full health at the free village fountain');if(route(g,well.stand))return well;}
       const urgent=(stage==='eye'&&P.arrows===0)||(stage==='wall'&&P.bombs===0);
       for(const m of World.MERCHANTS){
         if((m.room===here&&purchase(g))||(urgent&&purchase(g,true)&&m.room===(stage==='eye'?'over:0,0':'dun:0,0'))){
@@ -211,6 +212,11 @@
     a.act = function (g, rival=null) {
       behind=!!(race&&rival&&(rival.opponentFinished||rival.opponentProgress>rival.ownProgress));
       const st = g.state, P = st.player, inp = {dx: 0, dy: 0, attack: false, shield: false, use: false, next: false};
+      const live=st.ents.filter(e=>e.enemy&&!e.dead), hpSum=live.reduce((n,e)=>n+e.hp,0);
+      let memory=roomMemory.get(st.room);
+      if(!memory){memory={visits:0,respawns:0,remaining:hpSum,initial:hpSum};roomMemory.set(st.room,memory);}
+      if(lastRoom!==st.room){if(memory.visits&&hpSum>memory.remaining)memory.respawns++;memory.visits++;memory.initial=hpSum;lastRoom=st.room;}
+      memory.remaining=hpSum;a.roomMemory=roomMemory;
       if(st.shop){
         const id=purchase(g);
         if(!id){press('use',inp);think('shop','supplies ready; leave the shop');return inp;}
