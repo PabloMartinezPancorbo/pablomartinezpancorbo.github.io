@@ -35,13 +35,15 @@
 
   // ---- State ---------------------------------------------------------------------------------
   // kind: 'trained' or 'net' (neural networks), 'near' or 'simple' (lookup tables)
-  let mode = 'agent', kind = 'trained', speed = 30;
+  let mode = 'agent', kind = 'guided', speed = 30;
   let network = null, windowNet = null, bothNet = null, modesNet = null, huntNet = null, experiment2 = null, experiment3 = null, experiment4 = null;   // pre-trained route and window networks, routes-vs-window results
-  const isNet = () => ['trained', 'net', 'window', 'both', 'modes', 'hunt'].includes(kind);
-  const preTrained = () => ['trained', 'window', 'both', 'modes', 'hunt'].includes(kind);
+  let advancedModels=null, advancedAgent=null, selectedLevel=0, agentLevel=1, playLevel=1, campaignScore=0, campaignClears=0;
+  const advancedKind = () => ['guided','dagger','clone'].includes(kind);
+  const isNet = () => ['guided','dagger','clone','trained', 'net', 'window', 'both', 'modes', 'hunt'].includes(kind);
+  const preTrained = () => ['guided','dagger','clone','trained', 'window', 'both', 'modes', 'hunt'].includes(kind);
   const seesWindow = () => kind === 'window' || kind === 'both';
   // the network to play with, or null while a pre-trained one is still loading
-  const loadedNet = () => (preTrained() ? {window: windowNet, both: bothNet, trained: network, modes: modesNet, hunt: huntNet}[kind] : agent);
+  const loadedNet = () => advancedKind() ? (advancedModels ? {net: kind==='clone'?advancedModels.bcNet:advancedModels.daggerNet} : null) : (preTrained() ? {window: windowNet, both: bothNet, trained: network, modes: modesNet, hunt: huntNet}[kind] : agent);
   const WIN = Chase.WIN, HALF = (WIN - 1) / 2, CELLS = WIN * WIN;
   let env = new Chase.ChaseEnv({view: 'near'});
   let agent = {episodes: 0};
@@ -53,20 +55,20 @@
   // The maze itself is drawn once into a cache: walls as blocks with an outline where they meet the floor.
   let mazeCache = null;
   function mazeImage(w, h, pal, retro) {
-    const key = [w, h, pal.teal, pal.grid, pal.paper, retro].join();
+    const key = [env.level.id, w, h, pal.teal, pal.grid, pal.paper, retro].join();
     if (mazeCache && mazeCache.key === key) return mazeCache.img;
     const img = document.createElement('canvas'); img.width = w; img.height = h;
     const q = img.getContext('2d'), cx = w / W, cy = h / H, lw = Math.max(1, Math.round(Math.min(cx, cy) * .12));
     q.fillStyle = pal.paper; q.fillRect(0, 0, w, h);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      if (!Chase.wall(x, y)) continue;
+      if (!env.wall(x, y)) continue;
       const x0 = Math.round(x * cx), y0 = Math.round(y * cy), x1 = Math.round((x + 1) * cx), y1 = Math.round((y + 1) * cy);
       q.fillStyle = pal.grid; q.fillRect(x0, y0, x1 - x0, y1 - y0);
       q.fillStyle = pal.teal;
-      if (y > 0 && !Chase.wall(x, y - 1)) q.fillRect(x0, y0, x1 - x0, lw);
-      if (y < H - 1 && !Chase.wall(x, y + 1)) q.fillRect(x0, y1 - lw, x1 - x0, lw);
-      if (x > 0 && !Chase.wall(x - 1, y)) q.fillRect(x0, y0, lw, y1 - y0);
-      if (x < W - 1 && !Chase.wall(x + 1, y)) q.fillRect(x1 - lw, y0, lw, y1 - y0);
+      if (y > 0 && !env.wall(x, y - 1)) q.fillRect(x0, y0, x1 - x0, lw);
+      if (y < H - 1 && !env.wall(x, y + 1)) q.fillRect(x0, y1 - lw, x1 - x0, lw);
+      if (x > 0 && !env.wall(x - 1, y)) q.fillRect(x0, y0, lw, y1 - y0);
+      if (x < W - 1 && !env.wall(x + 1, y)) q.fillRect(x1 - lw, y0, lw, y1 - y0);
     }
     mazeCache = {key, img};
     return img;
@@ -223,6 +225,10 @@
   const panel = new Viz.Panel($('inside'), {brain: 'table'});
   const netPanel = new Viz.Panel($('inside-net'), {brain: 'net', memory: true});
   const notes = {
+    guided: 'High-performance hybrid: a deep DAgger policy combined with route safety and a five-move beam search near enemies. The network scores all four moves; the search can override unsafe choices. This is not a neural-only RL policy.',
+    dagger: 'Neural-only DAgger (dataset aggregation). A 54-input deep network learns expert decisions, then learns corrections in states visited by its own policy. Only illegal moves are masked during inference.',
+    clone: 'Neural-only behaviour cloning: learns the route-safety teacher’s decisions on all five layouts. This is supervised imitation learning, not reinforcement learning.',
+
     hunt: 'A neural network trained under the new rule, where each pale wisp eaten before the lantern wears off is worth double the last. It sees the 22 route numbers plus its last move; the panel shows whether the wisps are pale. On the maze, solid teal lines are its routes to the nearest seed, dashed orange lines to the nearest dangerous wisp and dashed blue-grey lines to the nearest pale one.',
     modes: 'A neural network with one behaviour for each mood, switched by the pale timer: one for while the wisps are pale and can be eaten (hunter), one for the rest of the time (prey). It sees the 22 route numbers plus its last move. The panel shows which mode is choosing. On the maze, solid teal lines are its routes to the nearest seed in each direction and dashed lines its routes to the nearest wisp.',
     both: 'A neural network trained offline that sees both: the 9 × 9 window with where the wisps were a move ago, and the 22 route numbers that say how far the nearest seed, lantern, wisp and pale wisp are along the corridors in each direction: 514 numbers. Its saved version was picked on mazes cleared as well as share eaten. On the maze you see both: its window, the dashed rings, and the routes it measures.',
@@ -269,7 +275,12 @@
     $('inside').hidden = isNet(); $('inside-net').hidden = !isNet();
     const curve = curveOf(attempts);
     const eating = curve.length ? ` · eating ${pct(curve[curve.length - 1])}` : '';
-    if (kind === 'modes' || kind === 'hunt') {
+    if (advancedKind()) {
+      const m=advancedModels, stats=m?.[kind==='clone'?'bcTraining':'daggerTraining'];
+      const row=m?.evaluation?.[kind==='clone'?'bc':kind]?.find(x=>x.level===env.level.id);
+      netPanel.setStatus({live:false,text:kind==='guided'?'Neural + safety search':'Pre-trained imitation policy',train:stats?fmt(stats.samples)+' labelled states · '+(row?row.cleared+'/'+row.episodes+' held-out clears here':'trained'):'Loading…',curve:[]});
+      netPanel.setBrainLabel('54 → 64 → 64 → 32 → 4');
+    } else if (kind === 'modes' || kind === 'hunt') {
       const n = loadedNet();
       netPanel.setStatus({live: false, text: 'Pre-trained offline',
         train: n ? `${fmt(n.moves)} moves · ${fmt(n.episodes)} attempts · test: ${pct(n.evaluation.eaten)} eaten, ${pct(n.evaluation.cleared)} cleared` : 'loading…',
@@ -294,29 +305,37 @@
       panel.setBrainLabel(`${fmt(agent.q.size)} situations × 4 moves`);
     }
     $('kind-note').textContent = notes[kind];
-    $('train').hidden = isNet(); $('reset').hidden = preTrained();
+    $('train').hidden = isNet(); $('reset').hidden = false; $('reset').textContent=preTrained()?'Restart run':'Start from scratch';
   }
 
   // ---- Watching the agent learn ---------------------------------------------------------------------
   function finishAttempt() {
     attempts.push({eaten: env.progress(), cleared: env.result === 'cleared'});
     if (attempts.length > 20000) attempts.splice(0, attempts.length - 20000);
-    env.reset(); prev = snapshot(env); seen = null;
+    if(selectedLevel===0){
+      if(env.result==='cleared'){if(agentLevel===5){campaignClears++;agentLevel=1;}else agentLevel++;}
+      else agentLevel=1;
+      env=watchEnv();
+    } else env.reset();
+    if(advancedAgent)advancedAgent.reset();
+    prev=snapshot(env); seen=null; updateLevelInfo();
     updateAgentStats(); drawChart(); refreshPanel();
   }
   function netTick(render) {
     prev = snapshot(env);
-    const s = env.features(new Float32Array(env.F));
     const net = loadedNet().net;
-    const greedy = argmax(net.forward(s));
-    const a = preTrained() ? greedy : agent.choose(s);
+    if(advancedKind()&&!advancedAgent)advancedAgent=ChaseAdvanced.create(net,kind==='guided'?'guided':'neural');
+    const decision=advancedKind()?advancedAgent.act(env):null;
+    const s=decision?decision.features:env.features(new Float32Array(env.F));
+    const greedy=argmax(net.forward(s));
+    const a=decision?decision.action:preTrained()?greedy:agent.choose(s);
     if (render) {
       captureSees(); netPanel.setSees(seesWindow() ? windowSees(env) : kind === 'modes' || kind === 'hunt' ? modeSees(env) : netSees(env));
       if (net.moves && net.gate && !net.experts) {   // two heads: show both heads' outputs, the chosen one in its mode's half
         const m = GymModes.modeOf(net.gate, s);
         netPanel.setNet(net, s, m * 4 + a, ACTIONS.map(x => x + ' · prey').concat(ACTIONS.map(x => x + ' · hunter')));
       } else netPanel.setNet(net, s, a, ACTIONS);
-      netPanel.seesText = kind === 'both' ? 'window + routes' : kind === 'window' ? '9 × 9 window' : kind === 'modes' ? (env.pale > 0 ? 'hunter mode' : 'prey mode') : kind === 'trained' || kind === 'hunt' ? '26 numbers' : '22 numbers'; netPanel.brainText = 'neural network';
+      netPanel.seesText = advancedKind() ? '54 route / safety features' : kind === 'both' ? 'window + routes' : kind === 'window' ? '9 × 9 window' : kind === 'modes' ? (env.pale > 0 ? 'hunter mode' : 'prey mode') : kind === 'trained' || kind === 'hunt' ? '26 numbers' : '22 numbers'; netPanel.brainText = kind==='guided'?'network + search':'neural network';
     }
     const out = env.step(a);
     if (kind === 'net') {
@@ -326,9 +345,9 @@
     }
     if (render) {
       netPanel.gameText = `${env.left} seeds left`;
-      netPanel.step({move: ACTIONS[a], reward: out.reward, exploration: kind === 'net' ? agent.exploration : 0, explored: a !== greedy});
+      netPanel.step({move: ACTIONS[a], reward: out.reward, exploration: kind === 'net' ? agent.exploration : 0, explored: !advancedKind() && a !== greedy});
     }
-    if (out.done) finishAttempt();
+    if (out.done) finishAttempt(); else if(render) updateLevelInfo();
   }
   function agentTick(render) {
     if (isNet()) { if (loadedNet()) netTick(render); return; }
@@ -347,7 +366,7 @@
       panel.brainText = `${fmt(agent.q.size)} situations`;
       panel.step({move: ACTIONS[a], reward: out.reward, exploration: agent.exploration, explored});
     }
-    if (out.done) { agent.endEpisode(); finishAttempt(); }
+    if (out.done) { agent.endEpisode(); finishAttempt(); } else if(render) updateLevelInfo();
   }
   function updateAgentStats() {
     $('a-games').textContent = fmt(attempts.length);
@@ -355,10 +374,20 @@
     $('a-eaten').textContent = recent.length ? pct(recent.reduce((s, p) => s + p.eaten, 0) / recent.length) : '–';
     $('a-cleared').textContent = recent.length ? pct(recent.filter(p => p.cleared).length / recent.length) : '–';
   }
+  function updateLevelInfo(){
+    const l=env.level;
+    $('level-info').textContent='Level '+l.id+' / 5 · '+l.name+' · '+l.style;
+    $('campaign-info').textContent=(selectedLevel===0?(mode==='agent'?'Campaigns cleared: '+campaignClears:'Campaign · '+(playLevel-1)+' levels completed'):'Single level')+' · Lives: '+env.livesLeft+'/3';
+  }
+  function watchEnv(){
+    const options={level:agentLevel,lives:3};
+    return seesWindow()?GymMotion.wrap(new Chase.ChaseEnv({...options,sense:kind}),Chase.WISP_LAYER)
+      : ['modes','trained','hunt'].includes(kind)?new Chase.ChaseEnv({...options,sense:'routesMove',escalate:kind==='hunt'})
+      : new Chase.ChaseEnv({...options,view:kind==='simple'?'simple':'near'});
+  }
   function newAgent() {
-    env = seesWindow() ? GymMotion.wrap(new Chase.ChaseEnv({sense: kind}), Chase.WISP_LAYER)
-      : kind === 'modes' || kind === 'trained' || kind === 'hunt' ? new Chase.ChaseEnv({sense: 'routesMove', escalate: kind === 'hunt'})
-      : new Chase.ChaseEnv({view: kind === 'simple' ? 'simple' : 'near'});
+    agentLevel=selectedLevel||1;campaignClears=0;env=watchEnv();advancedAgent=null;
+    updateLevelInfo();
     agent = kind === 'net' ? new NN.DQNAgent(Chase.FEATURES, ACTIONS, NET_OPTIONS)
       : preTrained() ? {episodes: 0} : new Gym.QAgent(ACTIONS, TABLE_OPTIONS);
     netPanel.netChanged();
@@ -382,6 +411,14 @@
     speed = Number(b.dataset.speed);
     document.querySelectorAll('[data-speed]').forEach(o => o.setAttribute('aria-pressed', o === b));
   }));
+  fetch('advanced-network.json?v=1').then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(data=>{
+    advancedModels={...data,bcNet:NN.MLP.fromJSON(data.bc),daggerNet:NN.MLP.fromJSON(data.dagger)};
+    const models=['baseline','bc','dagger','guided'];
+    const rows=Chase.LEVELS.map(l=>'<tr><td>'+l.id+'. '+l.name+'</td>'+models.map(k=>{const e=data.evaluation[k][l.id-1];return '<td>'+e.cleared+'/'+e.episodes+' ('+Math.round(e.eaten*100)+'%)</td>';}).join('')+'</tr>');
+    $('advanced-benchmark').innerHTML=rows.join('');
+    $('advanced-protocol').textContent='Each cell: three-life clears (mean seeds eaten), '+data.protocol.episodesPerLevel+' unseen seeds per level. Same 1,500-move cap and seeds for every model. One-life total clears: '+models.map(k=>k+' '+data.evaluation[k].reduce((s,r)=>s+r.oneLifeCleared,0)+'/'+(5*data.protocol.episodesPerLevel)).join(' · ')+'.';
+    if(mode==='agent'&&advancedKind()){netPanel.netChanged();refreshPanel();}
+  }).catch(e=>{$('advanced-protocol').textContent='Benchmark or model failed to load.';console.warn(e);});
   fetch('network.json?v=2').then(r => r.json()).then(data => {
     network = {...data, net: NN.MLP.fromJSON(data.net)};
     netPanel.netChanged(); refreshPanel(); showNetworkResults();
@@ -436,13 +473,16 @@
   const game = {running: false, wanted: 2, pauseUntil: 0, best: 0};
   try { game.best = Number(localStorage.getItem('lantern-maze-best')) || 0; } catch {}
   function showPlayStats() {
-    $('h-score').textContent = $('p-score').textContent = fmt(env.score);
+    $('h-score').textContent = $('p-score').textContent = fmt(campaignScore+env.score);
+    updateLevelInfo();
     $('p-left').textContent = env.left;
     $('p-best').textContent = fmt(game.best);
     $('h-lives').textContent = '♥'.repeat(Math.max(0, env.livesLeft));
   }
   function resetMatch() {
-    env = new Chase.ChaseEnv({lives: 3, limit: Infinity, escalate: true});
+    playLevel=selectedLevel||1;campaignScore=0;
+    env = new Chase.ChaseEnv({level:playLevel,lives:3,limit:Infinity,escalate:true});
+    game.pauseUntil=0;
     game.running = false; game.wanted = 2; prev = snapshot(env);
     $('ov-title').textContent = 'Lantern Maze';
     $('ov-text').textContent = 'Arrow keys or WASD. On a phone, swipe or use the buttons. Three lives.';
@@ -465,10 +505,18 @@
     if (out.result === 'lost a life') { game.pauseUntil = performance.now() + 900; prev = snapshot(env); }
     if (out.done) {
       game.running = false;
-      game.best = Math.max(game.best, env.score);
+      if(out.result==='cleared'&&selectedLevel===0&&playLevel<5){
+        campaignScore+=env.score;playLevel++;
+        env=new Chase.ChaseEnv({level:playLevel,lives:3,limit:Infinity,escalate:true});
+        game.wanted=2;game.pauseUntil=0;prev=snapshot(env);
+        $('ov-title').textContent='Level '+(playLevel-1)+' cleared!';
+        $('ov-text').textContent='Next: '+env.level.name+'. Three fresh lives.';
+        $('ov-btn').textContent='Next level';overlay.hidden=false;showPlayStats();return;
+      }
+      game.best = Math.max(game.best, campaignScore+env.score);
       try { localStorage.setItem('lantern-maze-best', game.best); } catch {}
-      $('ov-title').textContent = out.result === 'cleared' ? 'Maze cleared!' : 'Caught';
-      $('ov-text').textContent = `Score ${fmt(env.score)}. ${out.result === 'cleared' ? 'Every seed eaten.' : `${env.left} seeds were left.`}`;
+      $('ov-title').textContent = out.result === 'cleared' ? (selectedLevel===0?'Campaign complete!':'Maze cleared!') : 'Caught';
+      $('ov-text').textContent = `Score ${fmt(campaignScore+env.score)}. ${out.result === 'cleared' ? 'Every seed eaten.' : `${env.left} seeds were left.`}`;
       $('ov-btn').textContent = 'Play again'; overlay.hidden = false;
     }
     showPlayStats();
@@ -476,7 +524,7 @@
   function envOpen(d) {
     let nx = env.hero.x + DIRS[d][0], ny = env.hero.y + DIRS[d][1];
     if (nx < 0) nx = W - 1; else if (nx >= W) nx = 0;
-    return !Chase.wall(nx, ny);
+    return !!env.neighbour(env.hero.x,env.hero.y,d);
   }
   const keyMap = {ArrowUp: 0, w: 0, W: 0, ArrowDown: 1, s: 1, S: 1, ArrowLeft: 2, a: 2, A: 2, ArrowRight: 3, d: 3, D: 3};
   addEventListener('keydown', e => {
@@ -502,18 +550,22 @@
   // ---- Modes ------------------------------------------------------------------------------------------
   let watchState = null;
   function setMode(next) {
+    if(mode===next&&next==='play')return;
+    if(mode===next&&next==='agent'&&env.level&&advancedAgent)return;
     mode = next; stage.dataset.mode = next;
     $('tab-play').setAttribute('aria-selected', next === 'play');
     $('tab-agent').setAttribute('aria-selected', next === 'agent');
-    if (next === 'play') { watchState = {env, agent, attempts}; resetMatch(); }
+    if (next === 'play') { watchState = {env, agent, attempts, advancedAgent, agentLevel, campaignClears}; resetMatch(); }
     else {
       game.running = false; overlay.hidden = true;
-      if (watchState) ({env, agent, attempts} = watchState);
+      if (watchState) ({env, agent, attempts, advancedAgent, agentLevel, campaignClears} = watchState); else newAgent();
+      watchState=null;updateLevelInfo();
       prev = snapshot(env); seen = null;
       updateAgentStats(); drawChart(); drawExperiment(); drawExperiment2(); drawExperiment3(); drawExperiment4(); refreshPanel();
     }
     loop();
   }
+  $('level-select').addEventListener('change',e=>{selectedLevel=Number(e.target.value);if(mode==='play'){watchState=null;resetMatch();}else newAgent();});
   $('tab-play').addEventListener('click', () => setMode('play'));
   $('tab-agent').addEventListener('click', () => setMode('agent'));
 

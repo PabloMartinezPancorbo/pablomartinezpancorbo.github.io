@@ -83,8 +83,31 @@
   const CORNERS = [{x: W - 2, y: 1}, {x: 1, y: 1}, {x: 1, y: H - 2}];
   const WISP_NAMES = ['Ember', 'Bloom', 'Drift'];
 
+  // Five connected original layouts, same dimensions so one network transfers between them.
+  // Enemy pen and exits remain compatible with the movement model.
+  function makeLevel(id, name, style, period, noise, pale, edits){
+    const grid=MAP.map(row=>[...row]);
+    for(const [x,y,ch] of edits)if(grid[y]?.[x]!==undefined&& !['P','G'].includes(grid[y][x]))grid[y][x]=ch;
+    const map=grid.map(row=>row.join('')), open=(x,y)=>y>=0&&y<H&&x>=0&&x<W&&map[y][x]!=='#';
+    const links=Array.from({length:W*H},(_,i)=>{
+      const x=i%W,y=(i/W)|0;if(!open(x,y))return [];
+      return DIRS.map(([dx,dy])=>{let nx=x+dx,ny=y+dy;if(nx<0||nx>=W){if(ny!==TUNNEL)return -1;nx=(nx+W)%W;}return open(nx,ny)?idx(nx,ny):-1;});
+    });
+    return {id,name,style,period,noise,pale,map,links,open};
+  }
+  const openTiles=(coords)=>coords.map(([x,y])=>[x,y,'.']);
+  const walls=(coords)=>coords.map(([x,y])=>[x,y,'#']);
+  const LEVELS=[
+    makeLevel(1,'Ember corridors','Classic pursuit, ambush and retreat',5,.12,30,[]),
+    makeLevel(2,'Moonlit courtyard','Wide junctions; two direct hunters',6,.17,32,openTiles([[9,3],[9,5],[4,2],[14,2],[3,4],[15,4],[2,6],[3,6],[15,6],[16,6],[4,10],[14,10],[9,11],[9,15],[4,14],[14,14],[6,12],[12,12]])),
+    makeLevel(3,'Crosswind crossings','Intercepting scouts and frequent patrol changes',5,.18,29,[...openTiles([[3,2],[15,2],[5,5],[13,5],[4,6],[14,6],[5,8],[13,8],[6,10],[12,10],[9,11],[9,12],[5,14],[13,14]]),...walls([[4,3],[14,3],[7,11],[11,11]])]),
+    makeLevel(4,'Twilight ring','Persistent pursuit and shorter safe lantern windows',6,.10,27,[...openTiles([[9,1],[9,3],[2,4],[16,4],[5,6],[13,6],[3,9],[15,9],[3,10],[15,10],[9,11],[9,12],[9,15],[5,14],[13,14]]),...walls([[6,3],[12,3],[4,11],[14,11]])]),
+    makeLevel(5,'Obsidian lattice','Fast flankers; extra lanterns at central junctions',7,.09,26,[...openTiles([[9,1],[9,3],[5,5],[13,5],[5,6],[13,6],[5,8],[13,8],[5,10],[13,10],[9,11],[9,12],[9,15],[7,4],[11,4],[7,12],[11,12]]),...walls([[6,1],[12,1],[4,3],[14,3],[4,15],[14,15]]),[5,5,'o'],[13,5,'o'],[9,11,'o']])
+  ];
   class ChaseEnv {
     constructor(options = {}) {
+      this.level=LEVELS[Math.max(0,Math.min(4,(options.level||1)-1))];
+      this.links=this.level.links;this.map=this.level.map;
       this.view = options.view || 'near';
       this.sense = options.sense || 'routes';         // what the network sees: 'routes', 'window' or 'both'
       this.F = {window: WINDOW_FEATURES, both: WINDOW_FEATURES + FEATURES, routes2: ROUTES2_FEATURES, routesMove: FEATURES + 4, routesHunt: FEATURES + 9}[this.sense] || FEATURES;
@@ -99,10 +122,18 @@
       this.maps = {seed: new Int16Array(W * H), lantern: new Int16Array(W * H), danger: new Int16Array(W * H), pale: new Int16Array(W * H)};
       this.reset();
     }
+    wall(x,y){return y<0||y>=H||(x>=0&&x<W?!this.level.open(x,y):y!==TUNNEL);}
+    neighbour(x,y,d){const n=this.links[idx(x,y)]?.[d];return n>=0?{x:n%W,y:(n/W)|0}:null;}
+    distances(sources,out=new Int16Array(W*H)){
+      out.fill(-1);let head=0,tail=0;const q=queue;
+      for(const s of sources)if(out[s]<0){out[s]=0;q[tail++]=s;}
+      while(head<tail){const i=q[head++];for(const n of this.links[i])if(n>=0&&out[n]<0){out[n]=out[i]+1;q[tail++]=n;}}
+      return out;
+    }
     reset() {
       this.food = new Uint8Array(W * H);              // 1 seed, 2 lantern
       this.total = 0;
-      MAP.forEach((row, y) => [...row].forEach((ch, x) => {
+      this.map.forEach((row, y) => [...row].forEach((ch, x) => {
         if (ch === '.') { this.food[idx(x, y)] = 1; this.total++; }
         if (ch === 'o') { this.food[idx(x, y)] = 2; this.total++; }
       }));
@@ -128,17 +159,17 @@
         if (this.food[i] === 1) seeds.push(i); else if (this.food[i] === 2) lanterns.push(i);
       }
       for (const g of this.wisps) if (!g.home) (g.pale ? pale : danger).push(idx(g.x, g.y));
-      distances(seeds.length ? seeds : lanterns, this.maps.seed);
-      distances(lanterns, this.maps.lantern);
-      distances(danger, this.maps.danger);
-      distances(pale, this.maps.pale);
+      this.distances(seeds.length ? seeds : lanterns, this.maps.seed);
+      this.distances(lanterns, this.maps.lantern);
+      this.distances(danger, this.maps.danger);
+      this.distances(pale, this.maps.pale);
       this.mapsDirty = false;
     }
     // For each direction: how far the nearest seed, lantern, wisp and pale wisp are if you go that way.
     around() {
       this.refreshMaps();
       const h = idx(this.hero.x, this.hero.y);
-      return LINKS[h].map(n => n < 0 ? null : {seed: this.maps.seed[n], lantern: this.maps.lantern[n], danger: this.maps.danger[n], pale: this.maps.pale[n]});
+      return this.links[h].map(n => n < 0 ? null : {seed: this.maps.seed[n], lantern: this.maps.lantern[n], danger: this.maps.danger[n], pale: this.maps.pale[n]});
     }
     // The route the agent is measuring when it says "the nearest seed is 4 steps away if I go up":
     // from the hero, one step in direction d, then always downhill on that distance map.
@@ -146,18 +177,18 @@
     route(d, kind) {
       this.refreshMaps();
       const map = this.maps[kind], h = idx(this.hero.x, this.hero.y);
-      let c = LINKS[h][d];
+      let c = this.links[h][d];
       if (c < 0 || map[c] < 0) return null;
       const cells = [{x: this.hero.x, y: this.hero.y}, {x: c % W, y: (c / W) | 0}];
       while (map[c] > 0) {
-        c = LINKS[c].find(n => n >= 0 && map[n] === map[c] - 1);
+        c = this.links[c].find(n => n >= 0 && map[n] === map[c] - 1);
         cells.push({x: c % W, y: (c / W) | 0});
       }
       return cells;
     }
     // Cells within n steps of the hero (what the "sees the wisps" table can notice).
     within(n) {
-      const d = distances([idx(this.hero.x, this.hero.y)]), out = [];
+      const d = this.distances([idx(this.hero.x, this.hero.y)]), out = [];
       for (let i = 0; i < d.length; i++) if (d[i] >= 0 && d[i] <= n) out.push({x: i % W, y: (i / W) | 0});
       return out;
     }
@@ -200,7 +231,7 @@
       for (let j = 0; j < WIN; j++) for (let i = 0; i < WIN; i++) {
         let x = hx + i - R; const y = hy + j - R, k = j * WIN + i;
         if (y === TUNNEL) x = (x + W) % W;
-        if (wall(x, y) || x < 0 || x >= W) { out[k] = 1; continue; }
+        if (this.wall(x, y) || x < 0 || x >= W) { out[k] = 1; continue; }
         const f = this.food[idx(x, y)];
         if (f === 1) out[CELLS + k] = 1; else if (f === 2) out[2 * CELLS + k] = 1;
       }
@@ -211,7 +242,7 @@
         if (Math.abs(dx) <= R && Math.abs(dy) <= R) out[(g.pale ? 4 : 3) * CELLS + (dy + R) * WIN + dx + R] = 1;
       }
       const o = LAYERS.length * CELLS, seed = this.seedDirection();
-      out[o] = this.pale / PALE; out[o + 1] = this.left / this.total;
+      out[o] = this.pale / this.level.pale; out[o + 1] = this.left / this.total;
       if (seed >= 0) out[o + 2 + seed] = 1;
       return out;
     }
@@ -227,7 +258,7 @@
         const was = this.lastDanger && this.lastDanger[d];
         out[o + 5] = a && a.danger >= 0 && was != null && was >= 0 && a.danger < was ? 1 : 0;
       });
-      out[24] = this.pale / PALE; out[25] = this.left / this.total;
+      out[24] = this.pale / this.level.pale; out[25] = this.left / this.total;
       for (let d = 0; d < 4; d++) out[26 + d] = d === this.lastMove ? 1 : 0;
       return out;
     }
@@ -238,14 +269,14 @@
       this.routeFeatures(out.subarray(0, FEATURES));
       for (let d = 0; d < 4; d++) out[FEATURES + d] = d === this.lastMove ? 1 : 0;
       out[FEATURES + 4] = this.escalate ? 2 ** Math.min(this.streak, 3) / 8 : 1 / 8;
-      const toHero = distances([idx(this.hero.x, this.hero.y)]);
+      const toHero = this.distances([idx(this.hero.x, this.hero.y)]);
       for (let d = 0; d < 4; d++) {
         const r = this.route(d, 'danger');
         let toward = 0;
         if (r && r.length <= 16) {
           const end = r[r.length - 1], g = this.wisps.find(w => !w.home && !w.pale && w.x === end.x && w.y === end.y);
           if (g) {
-            const ahead = neighbour(g.x, g.y, g.dir);
+            const ahead = this.neighbour(g.x, g.y, g.dir);
             if (ahead && toHero[idx(ahead.x, ahead.y)] < toHero[idx(g.x, g.y)]) toward = 1;
           }
         }
@@ -274,7 +305,7 @@
         out[o + 3] = a ? near(a.danger) : 0;
         out[o + 4] = a ? near(a.pale) : 0;
       });
-      out[20] = this.pale / PALE;
+      out[20] = this.pale / this.level.pale;
       out[21] = this.left / this.total;
       return out;
     }
@@ -282,12 +313,15 @@
     // ---- the wisps -------------------------------------------------------------------------
     target(g, i) {
       const h = this.hero;
-      if (this.steps % 90 < 18) return CORNERS[i];               // every so often they retreat to their corners
-      if (i === 0) return h;                                   // Ember: straight for the hero
+      if (this.steps % (this.level.id===3?65:90) < (this.level.id===5?9:18)) return CORNERS[i];               // every so often they retreat to their corners
+      if (i === 0 || (this.level.id===2&&i===2)) return h;                                   // Ember: straight for the hero
       if (i === 1) {                                           // Bloom: aims four cells ahead of it
         const [dx, dy] = DIRS[h.dir];
-        return {x: h.x + 4 * dx, y: h.y + 4 * dy};
+        const ahead=this.level.id===3?6:this.level.id===5?3:4;
+        return {x: h.x + ahead * dx, y: h.y + ahead * dy};
       }
+      if(this.level.id===4)return h;
+      if(this.level.id===5)return {x:h.x-2*DIRS[h.dir][0],y:h.y-2*DIRS[h.dir][1]};
       return Math.abs(g.x - h.x) + Math.abs(g.y - h.y) > 7 ? h : CORNERS[i];   // Drift: shy when close
     }
     moveWisp(g, i) {
@@ -298,12 +332,12 @@
       const options = [];
       for (let d = 0; d < 4; d++) {
         if (d === OPPOSITE[g.dir]) continue;
-        const n = neighbour(g.x, g.y, d);
+        const n = this.neighbour(g.x, g.y, d);
         if (n && !(n.y === 8 && n.x >= 8 && n.x <= 10)) options.push({d, n});   // the pen is one-way
       }
-      if (!options.length) { const n = neighbour(g.x, g.y, OPPOSITE[g.dir]); if (n) options.push({d: OPPOSITE[g.dir], n}); }
+      if (!options.length) { const n = this.neighbour(g.x, g.y, OPPOSITE[g.dir]); if (n) options.push({d: OPPOSITE[g.dir], n}); }
       let pick;
-      if (g.pale || this.random() < 0.12) pick = options[Math.floor(this.random() * options.length)];
+      if (g.pale || this.random() < this.level.noise) pick = options[Math.floor(this.random() * options.length)];
       else {
         const t = this.target(g, i);
         pick = options.reduce((b, o) => ((o.n.x - t.x) ** 2 + (o.n.y - t.y) ** 2 < (b.n.x - t.x) ** 2 + (b.n.y - t.y) ** 2 ? o : b));
@@ -339,7 +373,7 @@
     move(d) {
       this.steps++;
       const reward = {value: REWARD.step, event: 'moved'};
-      const n = neighbour(this.hero.x, this.hero.y, d);
+      const n = this.neighbour(this.hero.x, this.hero.y, d);
       if (n) { this.hero.x = n.x; this.hero.y = n.y; this.hero.dir = d; this.mapsDirty = true; }
       else reward.event = 'bumped';
       const k = idx(this.hero.x, this.hero.y), food = this.food[k];
@@ -348,7 +382,7 @@
         if (food === 1) { reward.value += REWARD.seed; this.score += 10; reward.event = 'ate a seed'; }
         else {
           reward.value += REWARD.lantern; this.score += 50; reward.event = 'lit a lantern';
-          this.pale = PALE; this.streak = 0;
+          this.pale = this.level.pale; this.streak = 0;
           for (const g of this.wisps) if (!g.home) { g.pale = true; g.dir = OPPOSITE[g.dir]; }
         }
       }
@@ -356,7 +390,7 @@
       if (!caught) {
         // wisps are a little slower than the hero, and pale wisps slower still
         for (const [i, g] of this.wisps.entries()) {
-          const moves = g.pale ? this.steps % 2 === 0 : this.steps % 5 !== 0;
+          const moves = g.pale ? this.steps % 2 === 0 : this.steps % this.level.period !== 0;
           if (moves) this.moveWisp(g, i);
         }
         caught = this.meet(reward);
@@ -379,7 +413,7 @@
     progress() { return this.eaten / this.total; }
   }
 
-  const api = {MAP, W, H, TUNNEL, ACTIONS, DIRS, REWARD, PALE, FEATURES, NEAR, WIN, LAYERS, WINDOW_FEATURES, WISP_LAYER, ROUTES2_FEATURES, SHAPING, wall, ChaseEnv};
+  const api = {LEVELS, MAP, W, H, TUNNEL, ACTIONS, DIRS, REWARD, PALE, FEATURES, NEAR, WIN, LAYERS, WINDOW_FEATURES, WISP_LAYER, ROUTES2_FEATURES, SHAPING, wall, ChaseEnv};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Chase = api;
 })(this);
