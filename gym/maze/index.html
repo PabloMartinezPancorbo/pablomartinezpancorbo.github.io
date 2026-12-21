@@ -48,6 +48,17 @@
     .maze-shell .pad button:active{background:#26333e;transform:translateY(2px);box-shadow:none}
     .maze-footer{display:flex;justify-content:space-between;align-items:center;color:#42515e;font:600 8px/1 var(--mono);letter-spacing:.1em;margin:9px 4px 3px}
     .maze-footer i{width:29px;height:10px;background:repeating-linear-gradient(115deg,#647583 0 2px,transparent 2px 5px)}
+  
+    .maze-shell{background:linear-gradient(145deg,#e0e7ec,#a8b8c4);padding:8px;border-radius:21px 21px 32px 32px}
+    .maze-brand{margin-bottom:4px}
+    .maze-bezel :is(.display-toggle,.display-switch,.display-label){color:#dce8ef}
+    .maze-shell .pad{--k:44px;grid-template-columns:repeat(3,var(--k));grid-template-rows:repeat(3,var(--k));width:calc(3 * var(--k));margin:10px auto 6px;justify-items:center;align-items:center}
+    .maze-shell .pad button{display:grid;place-items:center;box-sizing:border-box;width:var(--k);height:var(--k);line-height:1;text-align:center;background:linear-gradient(145deg,#4b5b69,#303e4a);box-shadow:inset 0 1px 1px #ffffff25,0 3px 0 #202c36}
+    .maze-shell .pad button span{display:block;width:100%;text-align:center;line-height:1;transform:none;margin:0;padding:0}
+    .maze-shell .pad::before{left:var(--k);top:var(--k);width:var(--k);height:var(--k);background:#34424e;box-shadow:none}
+    .maze-shell .pad::after{content:"";position:absolute;left:50%;top:50%;width:19px;height:19px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #26333e;box-shadow:inset 0 1px 2px #17251c66;pointer-events:none}
+    .maze-shell .pad button:active{background:#26333e;box-shadow:0 1px 0 #202c36}
+    .maze-footer{margin-top:6px}
   </style>
 </head>
 <body>
