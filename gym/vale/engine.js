@@ -160,6 +160,7 @@
       if(!existing){
       for (const s of d.spawns) {
         if (s.k === 'warden' && st.flags.bossDead) continue;
+        if(key==='over:-1,2'&&s.k==='knight'&&st.flags['clear:'+key])continue;
         if (s.k === 'chest' && s.item === 'key') continue;
         const lootId=s.k==='pickup'?key+':'+s.x+','+s.y+':'+s.item:null;
         if(lootId&&st.flags['loot:'+lootId])continue;
