@@ -72,6 +72,21 @@
     [data-mode=agent] .play-only, [data-mode=play] .agent-only { display:none }
     @media (hover:none) { [data-mode=play] .pad { display:grid } .overlay small { display:none } }
     @media (max-width:860px) { .stage { grid-template-columns:1fr } }
+  
+    .snake-shell{box-sizing:border-box;padding:9px;border:1px solid #65736b;border-radius:20px 20px 30px 30px;background:linear-gradient(145deg,#b9c5b8,#82958a);box-shadow:inset 0 2px 1px #fff9,0 4px 0 #52665b,0 7px 12px #0002}
+    .snake-brand{display:flex;justify-content:space-between;align-items:center;padding:8px 5px;margin-bottom:6px;border-radius:6px;background:#303d36;color:#d1dfd0;font:600 8px/1 var(--mono);letter-spacing:.08em}
+    .snake-brand b{color:#d6efac;font-size:19px;letter-spacing:.16em}.snake-brand span:first-child{color:#a8ed86}
+    .snake-bezel{padding:5px;background:#26352d;border:1px solid #19271f;border-radius:8px}
+    .snake-shell .board{border-radius:4px;overflow:hidden}
+    .snake-shell .pad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:0;width:132px;margin:12px auto 8px;position:relative;isolation:isolate}
+    .snake-shell .pad::before{content:"";position:absolute;left:44px;top:44px;width:44px;height:44px;background:#35443b;z-index:-1;box-shadow:inset 0 0 0 11px #35443b,inset 0 0 0 13px #243129}
+    .snake-shell .pad button{position:relative;padding:0;width:44px;height:44px;border:0;background:linear-gradient(#52665a,#35443b);color:#e4efce;box-shadow:0 3px 0 #243129;font-size:0;touch-action:none}
+    .snake-shell .pad button::before,.snake-shell .pad button::after{content:none!important;display:none!important}
+    .snake-shell .pad button span{font-size:19px;line-height:1}
+    .snake-shell .pad .up{grid-area:1/2;border-radius:9px 9px 0 0}.snake-shell .pad .left{grid-area:2/1;border-radius:9px 0 0 9px}.snake-shell .pad .right{grid-area:2/3;border-radius:0 9px 9px 0}.snake-shell .pad .down{grid-area:3/2;border-radius:0 0 9px 9px}
+    .snake-shell .pad button:active{background:#26352d;transform:translateY(2px);box-shadow:none}
+    .snake-footer{display:flex;justify-content:space-between;align-items:center;color:#35483b;font:600 8px/1 var(--mono);letter-spacing:.1em;margin:9px 4px 3px}
+    .snake-footer i{width:29px;height:10px;background:repeating-linear-gradient(115deg,#52685a 0 2px,transparent 2px 5px)}
   </style>
 </head>
 <body>
@@ -94,7 +109,7 @@
 
     <main class="stage" id="stage" data-mode="play">
       <div>
-        <div class="board">
+        <div class="snake-shell"><div class="snake-brand" aria-hidden="true"><span>● POWER</span><b>SNAKE</b><span>CLASSIC</span></div><div class="snake-bezel"><div class="board">
           <canvas id="board" aria-label="Snake board"></canvas>
           <div class="overlay" id="overlay">
             <h2 id="ov-title">Ready?</h2>
@@ -103,12 +118,13 @@
             <small id="ov-hint">Space to pause</small>
           </div>
         </div>
-        <div class="pad play-only" aria-label="Direction buttons">
-          <button class="up" data-dir="UP" type="button" aria-label="Up">↑</button>
-          <button class="left" data-dir="LEFT" type="button" aria-label="Left">←</button>
-          <button class="down" data-dir="DOWN" type="button" aria-label="Down">↓</button>
-          <button class="right" data-dir="RIGHT" type="button" aria-label="Right">→</button>
+        </div><div class="pad play-only" aria-label="Direction buttons">
+          <button class="up" data-dir="UP" type="button" aria-label="Up"><span aria-hidden="true">▲</span></button>
+          <button class="left" data-dir="LEFT" type="button" aria-label="Left"><span aria-hidden="true">◀</span></button>
+          <button class="down" data-dir="DOWN" type="button" aria-label="Down"><span aria-hidden="true">▼</span></button>
+          <button class="right" data-dir="RIGHT" type="button" aria-label="Right"><span aria-hidden="true">▶</span></button>
         </div>
+        <div class="snake-footer" aria-hidden="true"><span>RETRO · POCKET EDITION</span><i></i></div></div>
         <div class="agent-only" id="inside"></div>
         <div class="agent-only" id="inside-net"></div>
       </div>
