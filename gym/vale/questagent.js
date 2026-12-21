@@ -137,7 +137,9 @@
         }
       }
       const openChest = (room, id, x, y, label) => beside(room, x, y, 'talk', label);
-      if(P.items.bow&&!race&&profileId==='survival'&&!P.items.frostWand){
+      // Equipment-oriented profiles know about the optional coastal quest.
+      // In races only treasure seekers take the detour; other racers stay focused.
+      if(P.items.bow&&!P.items.frostWand&&(!race||profileId==='treasure')){
         if(P.items.tidePearl)return beside('over:-2,0',6,3,'talk','return the tide pearl to Oshara for the Frost Wand');
         if(!P.items.tideQuest)return beside('over:-2,0',6,3,'talk','learn the ice quest from Shaman Oshara');
         if(st.flags['clear:over:-2,1'])return openChest('over:-2,1','tide-pearl',7,8,'claim the earned tide pearl');
