@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pong: play it, or watch an agent learn it · Retro RL Gym</title>
-  <meta name="description" content="Play Pong against a reinforcement learning agent, or watch it learn to return the ball from scratch.">
+  <title>Pixel Ping Pong: play it, or watch an agent learn it · Retro RL Gym</title>
+  <meta name="description" content="Play Pixel Ping Pong against a reinforcement learning agent, or watch it learn to return the ball from scratch.">
   <link rel="icon" href="../../assets/mark.svg?v=2" type="image/svg+xml">
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
@@ -45,7 +45,8 @@
     .pong-bezel :is(.display-toggle,.display-switch,.display-label){color:#e4d8c3}
     .pong-marquee{margin-bottom:4px}
     .pong-footer{margin-top:6px}
-  </style>
+  .pong-marquee b{font-size:clamp(12px,3.8vw,20px);letter-spacing:.07em;text-align:center}.pong-marquee{gap:5px}
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -55,8 +56,8 @@
     </header>
 
     <section class="head">
-      <p class="eyebrow">Retro RL Gym <span>/</span> Pong</p>
-      <h1>Play Pong against an agent, or watch it <em>learn</em></h1>
+      <p class="eyebrow">Retro RL Gym <span>/</span> Pixel Ping Pong</p>
+      <h1>Play Pixel Ping Pong against an agent, or watch it <em>learn</em></h1>
       <p>The agent plays the right paddle. It starts by moving at random, misses almost everything, and gradually learns to follow the ball and send it back.</p>
     </section>
 
@@ -67,8 +68,8 @@
 
     <main class="stage" id="stage" data-mode="agent">
       <div>
-        <div class="pong-shell"><div class="pong-marquee" aria-hidden="true"><span>● POWER</span><b>PONG</b><span>1972 STYLE</span></div><div class="pong-bezel"><div class="board">
-          <canvas id="board" aria-label="Pong court"></canvas>
+        <div class="pong-shell"><div class="pong-marquee" aria-hidden="true"><span>● POWER</span><b>PIXEL PING PONG</b><span>1972 STYLE</span></div><div class="pong-bezel"><div class="board">
+          <canvas id="board" aria-label="Pixel Ping Pong court"></canvas>
           <div class="score play-only" aria-live="polite"><span id="s-you">0</span><span id="s-agent">0</span></div>
           <div class="overlay" id="overlay" hidden>
             <h2 id="ov-title">You are on the left</h2>
@@ -162,13 +163,13 @@
   <script src="../algorithms.js?v=2"></script>
   <script>
     GymAlgorithms.mount(document.getElementById('algorithms'), 'algorithms.json?v=1', {
-      intro: 'Every network above learns with DQN. Here the same Pong, with the same inputs, network size and budget of 300,000 moves, is learned four ways: DQN and three policy-gradient methods, which learn move probabilities directly instead of scoring each move. Each was trained twice with different seeds and tested on 1,000 points it never trained on.',
+      intro: 'Every network above learns with DQN. Here the same Pixel Ping Pong, with the same inputs, network size and budget of 300,000 moves, is learned four ways: DQN and three policy-gradient methods, which learn move probabilities directly instead of scoring each move. Each was trained twice with different seeds and tested on 1,000 points it never trained on.',
       rows: [{label: 'Points won (test)', value: run => run.test, format: 'percent'}],
       curveLabel: 'EVERY POINT WON', curveMax: 1, caption: 'Share of points won while training, averaged over the two seeds.',
     });
     GymAlgorithms.mount(document.getElementById('rainbow'), 'rainbow.json?v=1', {
       title: 'Which DQN upgrades help?', blurbLabel: 'What it adds',
-      intro: "Rainbow (Hessel et al., 2018) combined six upgrades to DQN. The gym's DQN already uses Double DQN; here are four more, each added on its own and then all together, on the same Pong, inputs, network and 300,000 moves. Each was trained twice and tested on 1,000 points it never trained on. (The sixth, distributional values, isn't included.)",
+      intro: "Rainbow (Hessel et al., 2018) combined six upgrades to DQN. The gym's DQN already uses Double DQN; here are four more, each added on its own and then all together, on the same Pixel Ping Pong, inputs, network and 300,000 moves. Each was trained twice and tested on 1,000 points it never trained on. (The sixth, distributional values, isn't included.)",
       arms: [
         {key: 'base', name: 'DQN', blurb: 'Double DQN: the standard learner in this gym'},
         {key: 'nstep', name: '+ n-step', blurb: 'learns from the next 3 rewards at once, so credit reaches earlier moves faster'},
