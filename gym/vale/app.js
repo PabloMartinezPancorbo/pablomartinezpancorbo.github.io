@@ -157,7 +157,7 @@ const tapped = new Set();
   let popupT = 0;
   function itemPopup() {
     const P = g.state.player, own = V.ITEMS.filter(i => P.items[i]); if (!own.length || g.state.msg) return;
-    const name = {bow: 'BOW', bombs: 'BOMBS', boomerang: 'BOOMERANG'}, sub = i => (i === 'bow' ? P.arrows + ' arrows' : i === 'bombs' ? P.bombs + ' left' : 'returns');
+    const name = {bow: 'BOW', bombs: 'BOMBS', boomerang: 'BOOMERANG', axe:'THROWING AXE'}, sub = i => (i === 'bow' ? P.arrows + ' arrows' : i === 'bombs' ? P.bombs + ' left' : i==='axe'?'Retrieve after throwing':'returns');
     const to = own.indexOf(P.sel), from = (to - 1 + own.length) % own.length;
     box.show(true); box.text(agent ? `${agentName()} switches item` : 'Item'); box.menu(own.map(i => ({label: name[i], sub: sub(i)})), {cursor: from});
     box.setCursor(to); box.press(to); popupT = 70;
@@ -234,6 +234,7 @@ const tapped = new Set();
       case 'crystal': sprite(ART.crystal(!!g.state.flags.crystal, t), e.x * AR + 2, e.y * AR - 4 + Math.sin(t / 20) * 1.5); break;
       case 'pickup': if (!(e.life < 120 && Math.floor(e.life / 4) % 2)) sprite(ART.item(e.item, t), bx - 10, by - 18 + Math.sin((t + e.x) / 8) * 1.5); break;
       case 'bomb': sprite(ART.item('bombs'), bx - 10, by - 18); if (e.fuse < 36 && Math.floor(e.fuse / 3) % 2) { ac.fillStyle = 'rgba(255,80,60,.55)'; ac.beginPath(); ac.arc(bx, by - 7, 8, 0, 7); ac.fill(); } break;
+      case 'axeFlight': ac.save(); ac.translate(bx,by-8); ac.rotate(t*0.55); ac.drawImage(ART.item('axe'),-10,-10); ac.restore(); break;
       case 'boomerang': ac.save(); ac.translate(bx, by - 8); ac.rotate(t * 0.55); ac.drawImage(ART.item('boomerang'), -10, -10); ac.restore(); break;
       case 'rock': sprite(ROCK || (ROCK = Pix.make(14, 13, (c) => Pix.blob(c, 7, 7, 5.5, '#d8d4cc', '#9a948a', '#4a463e'))), bx - 7, by - 12); break;
       case 'arrow': {
@@ -404,8 +405,8 @@ const tapped = new Set();
     if(signature===itemSignature)return;
     itemSignature=signature;
     const grid=$('item-options');grid.replaceChildren();
-    const names={bow:'Bow',bombs:'Bombs',boomerang:'Boomerang'};
-    const detail={bow:P.arrows+' arrows',bombs:P.bombs+' remaining',boomerang:'Reusable'};
+    const names={bow:'Bow',bombs:'Bombs',boomerang:'Boomerang',axe:'Throwing axe'};
+    const detail={bow:P.arrows+' arrows',bombs:P.bombs+' remaining',boomerang:'Reusable',axe:'Retrieve after throwing'};
     $('item-empty').hidden=!!own.length;
     own.forEach((id,i)=>{
       const b=document.createElement('button');b.type='button';b.className='item-option'+(i===menu.cursor?' selected':'');
