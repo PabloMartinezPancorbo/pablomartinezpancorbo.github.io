@@ -467,6 +467,16 @@
       }
       this.startX = g.player.x; this.maxX = g.player.x; this.steps = 0; this.stuck = 0; this.result = null; this.jumpStats={total:0,avoidable:0};
     }
+    // Bounded deterministic escape manoeuvre after two seconds without progress.
+    // Release jump, build momentum, then jump; retry from a short retreat.
+    recoveryAction(a) {
+      if(this.stuck<30)return a;
+      const phase=(this.stuck-30)%40;
+      if(phase<6)return ACTIONS.indexOf('LEFT');
+      if(phase<12)return ACTIONS.indexOf('RUN');
+      if(phase<30)return ACTIONS.indexOf('RUN+JUMP');
+      return ACTIONS.indexOf('RIGHT');
+    }
     get distance() { return this.maxX - this.startX; }
     step(action, soundEvents = null) {
       const g = this.game, press = PRESS[action];
