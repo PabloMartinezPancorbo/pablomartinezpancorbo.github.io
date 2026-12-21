@@ -53,6 +53,8 @@
   const pool=HERO_NAMES.filter(name=>name!==previous);
   return pool[Math.max(0,Math.min(pool.length-1,Math.floor(rng()*pool.length)))];
  }
+ const RIFTMAW_NAMES={ember:'Ember Riftmaw',frost:'Frost Riftmaw',jade:'Jade Riftmaw',void:'Void Riftmaw'};
+ const riftmawName=variant=>RIFTMAW_NAMES[variant]||RIFTMAW_NAMES.ember;
  const bodyFor=g=>g==='female'?'curved':g==='male'?'broad':'straight';
  const pick=(obj,key,fallback)=>Object.prototype.hasOwnProperty.call(obj,key)?key:fallback;
  const normalPerson=(p={},fallback={gender:'neutral',body:'straight',skin:'fair',style:'spiky',hair:'auburn'})=>{
@@ -93,6 +95,6 @@
   const person=()=>{const gender=sample(GENDERS);return {gender,body:bodyFor(gender),skin:sample(SKINS),style:sample(STYLES),hair:sample(HAIR)};};
   return {heroName:randomName('',rng),hero:person(),rescue:{...person(),role:sample(ROLES)},warden:sample(WARDENS)};
  }
- const api={SKINS,HAIR,STYLES,GENDERS,BODIES,ROLES,WARDENS,DEFAULT_NAME,HERO_NAMES,normalName,randomName,bodyFor,normalise,title,target,rescuePreset,randomise};
+ const api={SKINS,HAIR,STYLES,GENDERS,BODIES,ROLES,WARDENS,RIFTMAW_NAMES,riftmawName,DEFAULT_NAME,HERO_NAMES,normalName,randomName,bodyFor,normalise,title,target,rescuePreset,randomise};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.ValeCast=api;
 })(typeof self!=='undefined'?self:this);

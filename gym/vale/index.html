@@ -168,9 +168,13 @@
     .cast-field span { display:flex; gap:5px;align-items:center }
     .cast-swatch { display:inline-block; width:11px;height:11px;border:1px solid #e6d3b0;border-radius:50%; flex:none }
     .cast-caption { text-align:center; min-height:1.3em; margin:0 0 7px;color:#fff0bf; font-weight:700 }
-    .cast-boss { display:grid; grid-template-columns:84px 1fr; gap:12px; align-items:center; margin-top:10px; }
-    .cast-boss canvas { width:84px;height:76px; image-rendering:pixelated; background:radial-gradient(ellipse at 50% 100%,#51445c,#292438); border-radius:7px }
-    .cast-boss .cast-caption { text-align:left;margin:0 0 5px }
+    .cast-boss { margin-top:10px; display:grid; gap:10px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:end; }
+    .cast-boss .cast-field,.cast-boss h3 { grid-column:1/-1 }
+    .cast-boss figure { min-width:0; margin:0;text-align:center }
+    .cast-boss canvas { width:100%; max-width:145px;height:100px; object-fit:contain; image-rendering:pixelated; background:radial-gradient(ellipse at 50% 100%,#51445c,#292438); border-radius:7px }
+    .cast-boss .cast-caption { text-align:center;margin:3px 0 0;overflow-wrap:anywhere }
+    .cast-boss figcaption small { display:block;font-size:.65rem;color:#c9bfce;font-weight:400 }
+    @media(max-width:530px){.cast-boss canvas{height:82px}}
     .cast-footer { display:flex; align-items:center; justify-content:space-between; gap:8px; position:sticky; bottom:0; z-index:2; padding:11px 14px; border-top:1px solid #51475f;background:#2d283b }
     #cast-apply { background:#f0cc79; color:#302518; border-color:#f0cc79; font-weight:700 }
     .cast-note { color:#c9bfce; font-size:.72rem; line-height:1.35; margin:8px 0 0 }
@@ -267,7 +271,7 @@
           <section class="cast-card"><h3>Your hero</h3><div class="cast-preview"><canvas id="hero-preview" width="96" height="128" aria-label="Hero sprite preview"></canvas></div><p class="cast-caption" id="hero-title">Rivenor</p><div class="cast-fields"><div class="cast-name"><label class="cast-field"><span>Hero name</span><input id="hero-name" type="text" maxlength="64" autocomplete="off" spellcheck="false" placeholder="Up to 32 characters" value="Rivenor"></label><button id="hero-random-name" type="button">Random name</button></div><label class="cast-field"><span>Gender</span><select data-cast-field="hero.gender"></select></label><label class="cast-field"><span>Body shape</span><select data-cast-field="hero.body"></select></label><label class="cast-field"><span>Skin tone<i class="cast-swatch" id="hero-skin-swatch" aria-hidden="true"></i></span><select data-cast-field="hero.skin"></select></label><label class="cast-field"><span>Hairstyle</span><select data-cast-field="hero.style"></select></label><label class="cast-field"><span>Hair colour<i class="cast-swatch" id="hero-hair-swatch" aria-hidden="true"></i></span><select data-cast-field="hero.hair"></select></label></div></section>
           <section class="cast-card"><h3>Who to rescue</h3><div class="cast-preview"><canvas id="rescue-preview" width="96" height="128" aria-label="Rescue character sprite preview"></canvas></div><p class="cast-caption" id="rescue-title">Princess Lyra</p><div class="cast-fields"><label class="cast-field"><span>Status</span><select data-cast-field="rescue.role"></select></label><label class="cast-field"><span>Gender</span><select data-cast-field="rescue.gender"></select></label><label class="cast-field"><span>Skin tone<i class="cast-swatch" id="rescue-skin-swatch" aria-hidden="true"></i></span><select data-cast-field="rescue.skin"></select></label><label class="cast-field"><span>Hairstyle</span><select data-cast-field="rescue.style"></select></label><label class="cast-field"><span>Hair colour<i class="cast-swatch" id="rescue-hair-swatch" aria-hidden="true"></i></span><select data-cast-field="rescue.hair"></select></label><label class="cast-field"><span>Body shape</span><select data-cast-field="rescue.body"></select></label></div></section>
         </div>
-        <section class="cast-card cast-boss"><canvas id="warden-preview" width="84" height="76" aria-label="Warden sprite preview"></canvas><div><h3>Antagonist</h3><p class="cast-caption" id="warden-title">Ember Warden</p><label class="cast-field"><span>Warden appearance</span><select data-cast-field="cast.warden"></select></label></div></section>
+        <section class="cast-card cast-boss"><h3>Boss appearances</h3><figure><canvas id="warden-preview" width="112" height="100" aria-label="Warden sprite preview"></canvas><figcaption class="cast-caption"><span id="warden-title">Ember Warden</span><small>Shrine guardian</small></figcaption></figure><figure><canvas id="riftmaw-preview" width="112" height="100" aria-label="Riftmaw sprite preview"></canvas><figcaption class="cast-caption"><span id="riftmaw-title">Ember Riftmaw</span><small>Final boss · wave 5</small></figcaption></figure><label class="cast-field"><span>Shared boss palette</span><select data-cast-field="cast.warden"></select></label></section>
         <p class="cast-note">All appearances have identical gameplay abilities. Body shape is independent of gender; choose any combination.</p>
       </div>
       <footer class="cast-footer"><button id="cast-random" type="button">Randomise cast</button><button id="cast-apply" type="button">Apply cast</button></footer>
@@ -290,12 +294,12 @@
 
     <section class="note">
       <p class="eyebrow">The story</p>
-      <p><span id="story-target">Princess Lyra</span> has been carried off by the Warden of the old shrine. Cross the meadow, the forest and the cliffs, find the bow, unlock the fortress with an arrow and raise its gate, then find the key, the bombs and the boomerang inside, and defeat the Warden. Then take the stairs it was guarding down to the Ember Trial, the arena, and survive its four waves to break the curse. Move in eight directions; slash, or hold the sword to charge a spin that breaks arrows in mid-air; raise your shield toward what's coming.</p>
+      <p><span id="story-target">Princess Lyra</span> has been carried off by the Warden of the old shrine. Cross the meadow, the forest and the cliffs, find the bow, unlock the fortress with an arrow and raise its gate, then find the key, the bombs and the boomerang inside, and defeat the Warden. Then take the stairs it was guarding down to the Ember Trial, the arena, and clear five waves, culminating in the fire-breathing Riftmaw, to break the curse. Move in eight directions; slash, or hold the sword to charge a spin that breaks arrows in mid-air; raise your shield toward what's coming.</p>
       <p class="eyebrow">How it plays</p>
       <ul>
-        <li><b>Combat in the world.</b> Every swing has a wind-up, an active sweep and a recovery. Hold the sword after a swing to charge; release for a spin that hits all round you for double damage and breaks arrows and rocks that touch it. The shield blocks only what comes at your face, so turn it toward the shot. Getting hit knocks you back and makes you briefly invulnerable.</li>
+        <li><b>Combat in the world.</b> Every swing has a wind-up, an active sweep and a recovery. Hold the sword after a swing to charge; release for a spin that hits all round you for double damage and breaks arrows, rocks and fireballs that touch it. The shield blocks only what comes at your face, so turn it toward the shot. Getting hit knocks you back and makes you briefly invulnerable.</li>
         <li><b>Tools that open the world.</b> The bow unlocks the fortress (shoot the stone eye beside its gate, then face the gate and press A to raise it) and handles bats and archers. Bombs break cracked walls, including a cave on the cliffs you will pass before you can open it. The boomerang flies in any of eight directions, stuns foes and strikes switches out of reach. A key opens the locked door.</li>
-        <li><b>Enemies with behaviour states.</b> Slimes idle and hop. Bats flutter, then swoop. Archers keep their distance, line up, show a tell, then fire. Knights patrol, then pursue with a shield that blocks frontal blows: flank them, stun them or bomb them. The Warden walks, winds up, charges, is stunned when it hits a wall (its core shows), then slams the ground.</li>
+        <li><b>Enemies with behaviour states.</b> Slimes idle and hop. Bats flutter, then swoop. Archers keep their distance, line up, show a tell, then fire. Knights patrol, then pursue with a shield that blocks frontal blows: flank them, stun them or bomb them. The Warden charges into walls and exposes its core. Riftmaw, the final boss, telegraphs sweeping fire volleys, then exposes its glowing chest. Its breath intensifies at half health.</li>
         <li><b>Shared brawls.</b> Both competitors explore the same adventure, see one another in the same room and can push each other without dealing damage in friendly mode. In aggressive mode, weapons can damage rivals and defeated players respawn at home without losing quest progress. Enemies, doors, switches and loose pickups are shared. Equipment chests can be claimed once by each player. First to reach the rescue target wins.</li>
         <li><b>Quest races.</b> Race two agents or compete yourself. Both start from identical seeded worlds with independent enemies, loot and progress. The shared clock keeps running while you switch cameras or use menus. First to rescue the chosen character wins; the other can finish afterwards. Agents adapt optional detours to the rival’s progress.</li>
         <li><b>The journey agent (rule-based)</b> plays the whole quest: a planner reads the current goal, a route search crosses rooms, doors and stairs to reach it, and fights are handed to the arena agent below. It cuts bushes, shoots the eye, raises the gate, bombs walls, throws the boomerang at the crystal, picks up the optional heart, beats the Warden and clears the Ember Trial.</li>
@@ -303,20 +307,20 @@
       </ul>
     </section>
   </div>
-  <script src="cast.js?v=2"></script>
-  <script src="world.js?v=11"></script>
-  <script src="engine.js?v=15"></script>
+  <script src="cast.js?v=3"></script>
+  <script src="world.js?v=12"></script>
+  <script src="engine.js?v=16"></script>
   <script src="../ui/pix.js?v=1"></script>
   <script src="../ui/gbbox.js?v=2"></script>
   <script src="../arena/fx.js?v=1"></script>
-  <script src="art.js?v=9"></script>
+  <script src="art.js?v=10"></script>
   <script src="chars.js?v=2"></script>
-  <script src="agent.js?v=11"></script>
-  <script src="questagent.js?v=16"></script>
-  <script src="race.js?v=6"></script>
+  <script src="agent.js?v=12"></script>
+  <script src="questagent.js?v=17"></script>
+  <script src="race.js?v=7"></script>
   <script src="atlas.js?v=2"></script>
-  <script src="creator.js?v=2"></script>
-  <script src="app.js?v=19"></script>
+  <script src="creator.js?v=3"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>
 

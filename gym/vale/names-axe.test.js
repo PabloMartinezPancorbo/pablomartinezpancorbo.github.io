@@ -34,12 +34,13 @@ const element=id=>{
 };
 const fields=['hero.gender','hero.body','hero.skin','hero.style','hero.hair','rescue.role','rescue.gender','rescue.skin','rescue.style','rescue.hair','rescue.body','cast.warden'].map(key=>{const el=element(key);el.dataset.castField=key;return el;});
 const dialog={open:false,querySelectorAll:()=>fields,querySelector:s=>element(s.slice(1)),close(){this.open=false},showModal(){this.open=true}};
-const sb={ValeCast:C,ValeChars:{sprite:()=>({width:24,height:32})},ValeArt:{warden:()=>({width:64,height:64})},document:{createElement:()=>({})}};
+const sb={ValeCast:C,ValeChars:{sprite:()=>({width:24,height:32})},ValeArt:{warden:()=>({width:64,height:64}),riftmaw:()=>({width:112,height:100})},document:{createElement:()=>({})}};
 vm.createContext(sb);vm.runInContext(fs.readFileSync(require.resolve('./creator.js'),'utf8'),sb);
 let applied=null;const creator=sb.ValeCreator.create(dialog,(c,fresh)=>applied={c,fresh});
 creator.show({heroName:'Ashryn',hero:{skin:'green'}},false,true);assert.equal(element('cast-apply').textContent,'Start adventure');
 assert.equal(element('hero-name').value,'Ashryn');
 handlers.get('hero-random-name:click')();assert.ok(C.HERO_NAMES.includes(element('hero-name').value));assert.equal(element('hero.skin').value,'green');
+assert.equal(element('riftmaw-title').textContent,'Ember Riftmaw');element('cast.warden').value='jade';handlers.get('cast.warden:change')();assert.equal(element('riftmaw-title').textContent,'Jade Riftmaw');
 const first=element('hero-name').value;handlers.get('hero-random-name:click')();assert.notEqual(element('hero-name').value,first);
 element('hero-name').value='蒼龍 Éir';handlers.get('hero-name:input')();assert.equal(element('hero-title').textContent,'蒼龍 Éir');
 handlers.get('cast-apply:click')();assert.equal(applied.c.heroName,'蒼龍 Éir');assert.equal(applied.c.hero.skin,'green');assert.equal(dialog.open,false);

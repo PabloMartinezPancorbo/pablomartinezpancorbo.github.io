@@ -70,7 +70,7 @@
       const P = g.state.player, inp = decide(g);
       const moved = a.lastPos ? Math.hypot(P.x - a.lastPos.x, P.y - a.lastPos.y) : 1;
       a.lastPos = {x: P.x, y: P.y};
-      if(a.thought.state==='collect')a.detour=null;
+      if(a.thought.state==='collect'||g.state.ents.some(e=>e.k==='riftmaw'&&!e.dead))a.detour=null;
       if (a.detour && a.detour.t > 0) { a.detour.t--; inp.dx = a.detour.dx; inp.dy = a.detour.dy; inp.shield = false; a.thought.why += ' (going round an obstacle)'; return inp; }
       const wants = Math.hypot(inp.dx, inp.dy) > 0.5 && P.sword.st === 'idle' && !inp.shield;
       a.stuck = wants && moved < 0.1 ? a.stuck + 1 : 0;
@@ -79,7 +79,7 @@
     };
     function decide(g) {
       const st = g.state, P = st.player, s = P.sword, inp = {dx: 0, dy: 0, attack: false, shield: false, use: false, next: false};
-      const think = (state, weapon, target, why) => { a.thought = {state, weapon, target: target ? (target.item || target.k) : null, why}; };
+      const think = (state, weapon, target, why) => { a.thought = {state, weapon, target: target ? (target.item || (target.k==='riftmaw'?'Riftmaw':target.k)) : null, why}; };
       if (st.msg) { press('attack', inp); return inp; }
       const px = cx(P), py = cy(P);
       // A also interacts with signs/NPCs/chests. Move away before attempting combat.
@@ -97,7 +97,7 @@
       const foes = st.ents.filter(e => e.enemy && !e.dead), dist = e => Math.hypot(cx(e) - px, cy(e) - py);
       foes.sort((x, y) => dist(x) - dist(y));
       // incoming shots: close, heading my way, and on course to hit
-      const shots = st.ents.filter(e => (e.k === 'arrow' && !e.mine) || e.k === 'rock').map(e => {
+      const shots = st.ents.filter(e => (e.k === 'arrow' && !e.mine) || e.k === 'rock'||e.k==='fireball').map(e => {
         const rx = px - cx(e), ry = py - cy(e), sp = Math.hypot(e.vx, e.vy) || 1, along = (rx * e.vx + ry * e.vy) / sp, side = Math.abs(rx * e.vy - ry * e.vx) / sp;
         return {e, along, side};
       }).filter(o => o.along > -4 && o.along < 70 && o.side < 11).sort((x, y) => x.along - y.along);
@@ -119,7 +119,7 @@
       }
       // 1. a shot is coming: if a spin would be quicker than turning the shield, still block (spin needs a charge)
       if (shots.length && shots[0].along < 46) {
-        const o = shots[0], want = faceOf(cx(o.e) - px, cy(o.e) - py);
+        const o=shots[0],source=o.e.k==='fireball'?foes.find(e=>e.k==='riftmaw')||o.e:o.e,want=faceOf(cx(source)-px,cy(source)-py);
         if (P.face !== want) { turn(inp, want); think('block', 'shield', o.e, 'turning the shield toward the shot'); return inp; }
         inp.shield = true; think('block', 'shield', o.e, 'shield up: the shot is coming at my face'); return inp;
       }
@@ -129,11 +129,59 @@
       // the Warden is about to wake from its stun and slam: back off before the rocks fly
       const wd = foes.find(e => e.k === 'warden');
       if (wd && wd.st === 'stunned' && wd.t > (wd.hp <= 8 ? 100 : 130) - 22 && dist(wd) < 50) { inp.dx = -Math.sign(cx(wd) - px); inp.dy = -Math.sign(cy(wd) - py); think('dodge', 'none', wd, 'it is waking up: backing off before the slam'); return inp; }
-      const loot=pickup(g,profile);
+      const rift=foes.find(e=>e.k==='riftmaw');
+      // Prioritise the final boss's visible attack tell over incidental diamonds.
+      const loot=rift&&!['wake','recover'].includes(rift.st)?null:pickup(g,profile);
       if(loot){inp.dx=loot.dx;inp.dy=loot.dy;think('collect','none',loot.entity,loot.why);return inp;}
       const t = foes[0];
       if (!t) { think('wait', 'none', null, 'no foes: waiting for the next wave'); a.charging = false; return inp; }
       const d = dist(t), dx = cx(t) - px, dy = cy(t) - py, aligned = Math.min(Math.abs(dx), Math.abs(dy)) < 7, toward = faceOf(dx, dy);
+      if(t.k==='riftmaw'){
+        // Prefer the side of the fire fan and keep away from the exit stairs.
+        const free=(mx,my)=>{
+          // Do not sidestep *through* its contact hitbox while the beast is awake.
+          const bx=px+mx*9,by=py+my*9;
+          if(t.st==='stalk'&&Math.abs(bx-cx(t))<t.w/2+7&&Math.abs(by-cy(t))<t.h/2+7&&Math.hypot(bx-cx(t),by-cy(t))<=d+1)return false;
+          return [[-5,-5],[-5,5],[5,-5],[5,5]].every(([ox,oy])=>{
+          const x=Math.floor((px+mx*9+ox)/g.T),y=Math.floor((py+my*9+oy)/g.T);
+          if(x<0||y<0||x>=15||y>=10)return false;
+          return !g.WALK_SOLID.includes(g.tile(x,y))&&!['u','p'].includes(g.tile(x,y));
+        });};
+        const steerSafe=(mx,my)=>{const n=Math.hypot(mx,my)||1;mx/=n;my/=n;for(const [x,y] of [[mx,my],[mx,0],[0,my],[-my,mx],[my,-mx],[-mx,-my]]){const len=Math.hypot(x,y);if(len>.25&&free(x/len,y/len)){inp.dx=x/len;inp.dy=y/len;return true;}}return false;};
+        if(t.st==='inhale'||t.st==='breath'){
+          if(t.st==='inhale'&&d<36&&steerSafe(-dx,-dy)){think('dodge','none',t,'make room to evade the fire before it launches');return inp;}
+          const ax=t.aimX||0,ay=t.aimY||0,side=ax*(py-cy(t))-ay*(px-cx(t)),front=ax*(px-cx(t))+ay*(py-cy(t));
+          if(front>0&&Math.abs(side)<front*(t.enraged?.65:.40)+12){
+            const sign=side<0?-1:1;
+            if(steerSafe(-ay*sign,ax*sign)){think('dodge','none',t,'Riftmaw has locked its fire direction: sidestep the fan');return inp;}
+          }
+          if(P.face!==toward){turn(inp,toward);think('guard','shield',t,'face the fire-breathing boss');return inp;}
+          inp.shield=true;think('guard','shield',t,'wait safely outside the fire fan for the exposed core');return inp;
+        }
+        if(t.st==='recover'||t.st==='wake'){
+          // The last fire volley is still in flight as the core opens.
+          // Guard for the first moment before stepping in through the fan.
+          if(t.st==='recover'&&t.t<18){if(P.face!==toward)turn(inp,toward);else inp.shield=true;think('guard','shield',t,'let the last volley pass before exploiting the exposed core');return inp;}
+          if(t.st==='recover'&&t.t>=(t.enraged?100:130)-24){
+            if(P.face!==toward){turn(inp,toward);think('guard','shield',t,'face the boss before retreating');return inp;}
+            inp.shield=true;if(d<38)steerSafe(-dx,-dy);
+            think('guard','shield',t,'the exposed core is closing: retreat behind the shield');return inp;
+          }
+          const horizontal=toward==='left'||toward==='right',onAxis=horizontal?Math.abs(dy)<t.h/2+8:Math.abs(dx)<t.w/2+8;
+          const reach=(horizontal?t.w:t.h)/2+15;
+          if(onAxis&&Math.max(Math.abs(dx),Math.abs(dy))<reach){
+            if(P.face!==toward){turn(inp,toward);think('strike','sword',t,'face the exposed stone drake');return inp;}
+            press('attack',inp);think('strike','sword',t,'strike Riftmaw’s exposed chest while it recovers');return inp;
+          }
+          if(steerSafe(dx,dy)){think('strike','sword',t,'close on the resting boss before the next breath');return inp;}
+        }
+        if(d>32){
+          if(P.face!==toward){turn(inp,toward);think('guard','shield',t,'face Riftmaw before advancing');return inp;}
+          if(steerSafe(dx,dy)){inp.shield=true;think('guard','shield',t,'approach the stone drake behind the shield');return inp;}
+        }
+        if(P.face!==toward)turn(inp,toward);else inp.shield=true;
+        think('guard','shield',t,'keep a safe distance and wait for the fire tell');return inp;
+      }
       // 3. surrounded: start a spin (press, then keep holding)
       if (foes.filter(e => dist(e) < 44).length >= 2 && !foes.some(e => (e.k === 'knight' && !e.stun || e.k === 'warden') && dist(e) < 44)) {
         if (a.held.attack) { release('attack'); return inp; }
@@ -210,7 +258,7 @@
     const st = g.state, P = st.player, px = cx(P), py = cy(P), out = [P.hp / P.maxHp, P.sword.st === 'charge' ? Math.min(1, P.sword.charge / 36) : 0, P.shieldUp ? 1 : 0];
     const near = st.ents.filter(e => e.enemy).sort((a, b) => Math.hypot(cx(a) - px, cy(a) - py) - Math.hypot(cx(b) - px, cy(b) - py)).slice(0, 4);
     for (let i = 0; i < 4; i++) { const e = near[i]; out.push(e ? 1 : 0, e ? (cx(e) - px) / 240 : 0, e ? (cy(e) - py) / 160 : 0, e ? e.hp / e.maxHp : 0); }
-    const shot = st.ents.find(e => (e.k === 'arrow' && !e.mine) || e.k === 'rock');
+    const shot = st.ents.find(e => (e.k === 'arrow' && !e.mine) || e.k === 'rock'||e.k==='fireball');
     out.push(shot ? 1 : 0, shot ? (cx(shot) - px) / 240 : 0, shot ? (cy(shot) - py) / 160 : 0);
     return out;
   }

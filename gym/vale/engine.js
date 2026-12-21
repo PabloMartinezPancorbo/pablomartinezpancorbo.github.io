@@ -21,6 +21,7 @@
     archer: {w: 10, h: 12, hp: 2, dmg: 1},
     knight: {w: 12, h: 12, hp: 4, dmg: 2},
     warden: {w: 28, h: 26, hp: 16, dmg: 2},
+    riftmaw:{w:34,h:30,hp:24,dmg:2,fly:true},
   };
   const ITEMS = ['bow', 'bombs', 'boomerang', 'axe'];
   const ITEM_TEXT = {
@@ -30,7 +31,7 @@
     boomerang: 'You found the BOOMERANG! It flies out and returns, stunning foes and striking far-off switches.',
     key: 'You found a small KEY. It opens one locked door.',
     heart: 'A HEART CONTAINER! Your health grows by one heart.',
-    relic: 'The EMBER RELIC! The Warden\'s curse breaks, and your health grows by one heart.',
+    relic: 'The EMBER RELIC! The Warden falls, and your health grows by one heart. The final trial awaits below.',
   };
 
   function seeded(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296; }; }
@@ -145,7 +146,7 @@
       const e = {k: s.k, x: s.x * T + 2, y: s.y * T + 2, w: 12, h: 12, vx: 0, vy: 0, kx: 0, ky: 0, t: 0, st: 'idle', face: 'down', ifr: 0, stun: 0, cd: 0, ...s};
       e.x = s.x * T + 2; e.y = s.y * T + 2;
       const en = ENEMY[s.k];
-      if (en) { Object.assign(e, {enemy: true, hp: en.hp, maxHp: en.hp, dmg: en.dmg, w: en.w, h: en.h, fly: !!en.fly}); e.x = s.x * T + (16 - en.w) / 2; e.y = s.y * T + (16 - en.h) / 2; e.t = Math.floor(rnd() * 40); e.st = s.k === 'warden' ? 'wake' : s.k === 'archer' ? 'keep' : s.k === 'bat' ? 'flutter' : s.k === 'knight' ? 'patrol' : 'idle'; }
+      if (en) { Object.assign(e, {enemy: true, hp: en.hp, maxHp: en.hp, dmg: en.dmg, w: en.w, h: en.h, fly: !!en.fly}); e.x = s.x * T + (16 - en.w) / 2; e.y = s.y * T + (16 - en.h) / 2; e.t = Math.floor(rnd() * 40); e.st = s.k === 'warden' || s.k === 'riftmaw' ? 'wake' : s.k === 'archer' ? 'keep' : s.k === 'bat' ? 'flutter' : s.k === 'knight' ? 'patrol' : 'idle'; }
       if (['chest', 'npc', 'sign', 'heir'].includes(s.k)) { e.block = true; e.x = s.x * T; e.y = s.y * T; e.w = 16; e.h = 16; }
       if (s.k === 'chest') { e.open = !!(shared?shared.claimed[s.id]:st.chests[s.id]); if (s.item === 'key' && st.chests[s.id]) e.open = true; }
       if (s.k === 'eye' || s.k === 'crystal') { e.x = s.x * T; e.y = s.y * T; e.w = 16; e.h = 16; }
@@ -204,7 +205,7 @@
       if (e.dead || e.ifr > 0) return false;
       const ang = Math.atan2(cy(e) - src.y, cx(e) - src.x);
       if (kind === 'boomerang') {
-        if (e.k === 'warden') { emit({type: 'clank', x: cx(e), y: cy(e)}); return false; }
+        if (e.k === 'warden'||e.k==='riftmaw') { emit({type: 'clank', x: cx(e), y: cy(e)}); return false; }
         if (e.k !== 'bat') { e.stun = 150; emit({type: 'stun', x: cx(e), y: cy(e)}); return true; }
       }
       // the knight's shield faces where it walks: hit it from the side or behind, or with bombs
@@ -214,9 +215,12 @@
       }
       // the Warden is stone: only bombs hurt it, unless it is stunned and its core shows
       if (e.k === 'warden' && kind !== 'bomb' && e.st !== 'stunned') { emit({type: 'clank', x: cx(e), y: cy(e)}); return false; }
+      // Riftmaw's scales can be chipped by any damaging weapon. The chest
+      // opens after each breath: close-range attacks deal bonus damage then.
+      if(e.k==='riftmaw'&&e.st==='recover'&&(kind==='sword'||kind==='spin'))dmg++;
       if (kind === 'arrow') e.embeddedArrows = (e.embeddedArrows || 0) + 1;
       e.hp -= dmg; e.ifr = 18; e.kx = Math.cos(ang) * 3; e.ky = Math.sin(ang) * 3;
-      if (e.k === 'warden') { e.kx = e.ky = 0; }
+      if (e.k === 'warden'||e.k==='riftmaw') { e.kx = e.ky = 0; }
       emit({type: 'hit', x: cx(e), y: cy(e), kind});
       if (e.hp <= 0) killEnemy(e);
       return true;
@@ -230,6 +234,7 @@
         st.ents.push({k:'pickup', item:'arrows', count:Math.max(1,count), x:cx(e)-5, y:cy(e)-5, w:10,h:10,life:Infinity,t:0});
       }
       if (e.k === 'warden') { st.flags.bossDead = true; afterBoss(true); return; }
+      if(e.k==='riftmaw'){st.flags.riftmawDead=true;st.waveT=0;for(const o of st.ents)if(o.k==='fireball')o.dead=true;emit({type:'riftmaw-defeated',x:cx(e),y:cy(e)});return;}
       const r = rnd();
       // Reliable economy, with extra heart drops when injured.
       const heartChance = P.hp <= P.maxHp/2 ? .37 : .24;
@@ -238,7 +243,7 @@
     }
     function afterBoss(fresh) {
       if (!st.chests.relic) spawn({k: 'chest', x: 7, y: 4, item: 'relic', id: 'relic'});
-      if (!st.flags.trial) spawn({k: 'heir', x: 7, y: 1, say: ['{target}: You beat the Warden! But it was only the guard.', 'The curse still burns below, in the Ember Trial. Take the stairs and put out its flames. I\'ll wait here.']});
+      if (!st.flags.trial) spawn({k: 'heir', x: 7, y: 1, say: ['{target}: You beat the Warden! But it was only the guard.', 'Riftmaw, the source of the curse, waits below. Survive the five trials and defeat it. I\'ll wait here.']});
       if (fresh) { emit({type: 'boss'}); emit({type: 'stairs', x: 11 * T + 8, y: 5 * T + 8}); }
     }
     function spawnRescuedPerson() {
@@ -294,7 +299,7 @@
       return 'lyra';
     }
     const OBJECTIVE = {
-      arena: 'Survive all four waves.',
+      arena: 'Survive all five waves and defeat Riftmaw.',
       bow: 'Find the bow in Whisperwood, north of the meadow.',
       eye: 'Go to the shrine road (north of the cliffs) and shoot the stone eye to unlock the fortress gate.',
       hall: 'Inside the shrine, defeat every enemy in the Hall of doors to win a small key.',
@@ -302,7 +307,7 @@
       wall: 'Bomb the hollow west wall of the Hall of doors.',
       crystal: 'Throw the boomerang across the pit to strike the crystal.',
       warden: 'Face the Warden through the north door. Bombs always hurt it; when it slumps, strike its core.',
-      trial: 'Take the stairs in the Warden\'s chamber down to the Ember Trial and survive its four waves.',
+      trial: 'Take the stairs in the Warden\'s chamber down to the Ember Trial and defeat Riftmaw in wave five.',
       lyra: 'Talk to {target}.',
     };
     const TALK = {
@@ -325,7 +330,7 @@
         wall: () => ['Tessa: Bombs! Press the item button to set one down, then step back.'],
         crystal: () => ['Tessa: Throw the boomerang diagonally by holding two directions!'],
         warden: () => ['Tessa: Dodge the Warden\'s charge and let it hit a wall. That\'s your chance.'],
-        trial: () => ['Tessa: Four waves in the Ember Trial? Spin when they crowd you, and save bombs for the knights!'],
+        trial: () => ['Tessa: Five waves! Face or dodge Riftmaw’s fire, then strike its exposed chest while it recovers.'],
         lyra: () => ['Tessa: You did it! Bring {target} home!'],
       },
     };
@@ -525,7 +530,7 @@
         for (const e of st.ents) {
           if (e.enemy && !e.dead && !s.hit.has(e) && overlap(box, e)) { s.hit.add(e); hurtEnemy(e, (box.spin ? 2 : 1) + Math.max(0,P.swordLevel-1), {x: cx(P), y: cy(P)}, box.spin ? 'spin' : 'sword'); }
           if (box.spin && e.k === 'arrow' && !e.mine && overlap(box, e)) { e.dead = true; st.stats.deflected++; emit({type: 'deflect', x: cx(e), y: cy(e)}); }
-          if (box.spin && e.k === 'rock' && overlap(box, e)) { e.dead = true; emit({type: 'deflect', x: cx(e), y: cy(e)}); }
+          if (box.spin && (e.k === 'rock'||e.k==='fireball') && !e.dead && overlap(box, e)) { e.dead = true; st.stats.deflected++; emit({type: 'deflect', x: cx(e), y: cy(e)}); }
         }
         for (let ty = Math.floor(box.y / T); ty <= Math.floor((box.y + box.h) / T); ty++) for (let tx = Math.floor(box.x / T); tx <= Math.floor((box.x + box.w) / T); tx++) {
           if (tile(tx, ty) === 'b') { setTile(tx, ty, '.'); emit({type: 'cut', x: tx * T + 8, y: ty * T + 8}); if (rnd() < 0.3) st.ents.push({k: 'pickup', item: rnd() < 0.5 ? 'heart' : 'rupee', x: tx * T + 3, y: ty * T + 3, w: 10, h: 10, life: 540, t: 0}); }
@@ -593,8 +598,9 @@
         }
       }
       if (e.k === 'warden') updateWarden(e, d, px, py);
+      if(e.k==='riftmaw')updateRiftmaw(e,d,px,py);
       // touching you hurts (stunned enemies are harmless)
-      if (overlap(e, P) && !e.stun && e.st !== 'stunned') { const r = hurtPlayer(e.dmg, {x: cx(e), y: cy(e)}, 'contact'); if (r === 'block') { const a = Math.atan2(cy(e) - py, cx(e) - px); e.kx = Math.cos(a) * 3.5; e.ky = Math.sin(a) * 3.5; } }
+      if (overlap(e, P) && !e.stun && e.st !== 'stunned' && !(e.k==='riftmaw'&&(e.st!=='stalk'||e.t<10))) { const r = hurtPlayer(e.dmg, {x: cx(e), y: cy(e)}, 'contact'); if (r === 'block') { const a = Math.atan2(cy(e) - py, cx(e) - px); e.kx = Math.cos(a) * 3.5; e.ky = Math.sin(a) * 3.5; } }
     }
     function updateWarden(e, d, px, py) {
       const angry = e.hp <= 8;
@@ -611,6 +617,29 @@
       } else if (e.st === 'slam' && e.t > 40) { e.st = 'walk'; e.t = 0; }
     }
 
+    // Riftmaw: wings carry the stone beast across debris. The breath direction
+    // is committed at the start of the tell, so it is possible to sidestep it.
+    // At half health the fan widens and the recovery becomes slightly shorter.
+    function updateRiftmaw(e,d,px,py){
+      const enraged=e.hp<=e.maxHp/2; e.enraged=enraged;
+      if(e.st==='wake'){if(e.t>55){e.st='stalk';e.t=0;emit({type:'roar'});}return;}
+      if(e.st==='stalk'){
+        if(d>43){const [vx,vy]=towards(e,px,py,enraged?.65:.48);move(e,vx,vy,'fly');faceTo(e,vx,vy);}
+        if((d<100&&e.t>=45)||e.t>=115){[e.aimX,e.aimY]=towards(e,px,py,1);if(!e.aimX&&!e.aimY)e.aimY=1;faceTo(e,e.aimX,e.aimY);e.st='inhale';e.t=0;emit({type:'fire-tell',x:cx(e),y:cy(e)});}
+        return;
+      }
+      if(e.st==='inhale'){if(e.t>=(enraged?30:42)){e.st='breath';e.t=0;}return;}
+      if(e.st==='breath'){
+        if(e.t===1||e.t===15||e.t===29){
+          const angle=Math.atan2(e.aimY,e.aimX),spread=enraged?[-.48,-.24,0,.24,.48]:[-.24,0,.24];
+          for(const offset of spread){const a=angle+offset,dx=Math.cos(a),dy=Math.sin(a),speed=enraged?2.25:1.9;st.ents.push({k:'fireball',x:cx(e)-5+dx*11,y:cy(e)-5+dy*11,w:10,h:10,vx:dx*speed,vy:dy*speed,t:0});}
+          emit({type:'fire-breath',x:cx(e),y:cy(e)});
+        }
+        if(e.t>=38){e.st='recover';e.t=0;emit({type:'riftmaw-open',x:cx(e),y:cy(e)});}return;
+      }
+      if(e.st==='recover'&&e.t>=(enraged?100:130)){e.st='stalk';e.t=0;}
+    }
+
     // ---- everything else that moves ----
     function updateThing(e) {
       e.t = (e.t || 0) + 1;
@@ -622,6 +651,12 @@
         let stop=solidAt(nx+4,ny+4,'shot');
         if(!stop){e.x=nx;e.y=ny;e.rangeLeft-=step;if(shared?.aggressive){const rival=shared.players.find(o=>o&&o.playerId!==e.owner&&o.state.room===st.room&&!o.state.won&&overlap(e,o.state.player));if(rival){rival.receiveHit(2,{x:cx(e)-e.vx*4,y:cy(e)-e.vy*4},'shot');stop=true;}}for(const o of st.ents){if(o.enemy&&!o.dead&&overlap(e,o)){hurtEnemy(o,2,{x:cx(e)-e.vx*4,y:cy(e)-e.vy*4},'axe');stop=true;break;}}}
         if(stop||e.rangeLeft<=1e-9){e.dead=true;const a={k:'pickup',item:'axe',owner:e.owner,x:cx(e)-5,y:cy(e)-5,w:10,h:10,life:Infinity,t:0};st.ents.push(a);if(!shared)droppedAxes.set(st.room,a);}return;
+      }
+      if(e.k==='fireball'){
+        e.x+=e.vx;e.y+=e.vy;
+        if(solidAt(cx(e),cy(e),'shot')||e.t>105){e.dead=true;return;}
+        if(overlap(e,P)){hurtPlayer(2,{x:cx(e)-e.vx*6,y:cy(e)-e.vy*6},'shot');e.dead=true;}
+        return;
       }
       if (e.k === 'arrow' || e.k === 'rock') {
         e.x += e.vx; e.y += e.vy;
@@ -650,7 +685,7 @@
         const bx = cx(e), by = cy(e), R = 28;
         st.ents.push({k: 'blast', x: bx - R, y: by - R, w: 2 * R, h: 2 * R, t: 0});
         emit({type: 'blast', x: bx, y: by});
-        for (const o of st.ents) if (o.enemy && !o.dead && Math.hypot(cx(o) - bx, cy(o) - by) < R + o.w / 2) hurtEnemy(o, o.k === 'warden' ? 3 : 2, {x: bx, y: by}, 'bomb');
+        for (const o of st.ents) if (o.enemy && !o.dead && Math.hypot(cx(o) - bx, cy(o) - by) < R + o.w / 2) hurtEnemy(o, (o.k === 'warden'||o.k==='riftmaw') ? 3 : 2, {x: bx, y: by}, 'bomb');
         const selfBlast=(!shared||e.owner===playerId)&&Math.hypot(cx(P)-bx,cy(P)-by)<R;
         for (let ty = Math.floor((by - R) / T); ty <= Math.floor((by + R) / T); ty++) for (let tx = Math.floor((bx - R) / T); tx <= Math.floor((bx + R) / T); tx++) {
           if (tile(tx, ty) !== 'C' || Math.hypot(tx * T + 8 - bx, ty * T + 8 - by) > R + 10) continue;
@@ -706,7 +741,7 @@
         if (st.waveT > 0) st.waveT--;
         else if (st.wave < WORLD.WAVES.length) { for (const s of WORLD.WAVES[st.wave]) spawn(s); st.wave++; st.waveT = 90; emit({type: 'wave', n: st.wave}); }
         else if (st.mode === 'arena' && !st.won) { st.won = true; emit({type: 'win'}); }
-        else if (st.mode === 'quest' && !st.flags.trial) { st.flags.trial = true; spawnRescuedPerson(); emit({type: 'trial'}); say(['The last flame gutters out. The Ember Trial is won!', '{target} hurries down the stairs.']); }
+        else if (st.mode === 'quest' && !st.flags.trial) { st.flags.trial = true; spawnRescuedPerson(); emit({type: 'trial'}); say(['Riftmaw falls and the last flame gutters out. The Ember Trial is won!', '{target} hurries down the stairs.']); }
       }
     }
     g.step=function(){if(stepPlayer()){for(const e of st.ents.slice())stepEntity(e);finishRoom();}};
@@ -724,10 +759,11 @@
       Object.assign(P, d.player || {}); P.hp = P.maxHp;
       const c = st.checkpoint; enterRoom(c.room, c.x * T + 3, c.y * T + 3, 'warp');
     };
-    g.objective = () => stage() === 'eye' && st.flags.gate
+    g.objective = () => st.room===TRIAL&&st.ents.some(e=>e.k==='riftmaw'&&!e.dead) ? 'Defeat '+Cast.riftmawName(st.cast.warden)+'. Dodge or shield its fire; strike the glowing chest after it exhales.' : stage() === 'eye' && st.flags.gate
       ? (st.flags.gateOpeningAt != null ? 'The fortress gate is rising. Wait, then enter the passage.' : 'The lock is released. Face the fortress gate and press A (J/Z on keyboard) to raise it.')
       : OBJECTIVE[stage()].replaceAll('{target}',Cast.target(st.cast));
     g.setCast=cast=>{st.cast=Cast.normalise(cast);if(st.msg?.templates)st.msg.lines=st.msg.templates.map(dialogueLine);};
+    g.riftmawName=()=>Cast.riftmawName(st.cast.warden);g.totalWaves=WORLD.WAVES.length;
     g.heroName=()=>st.cast.heroName;g.rescueName=()=>Cast.target(st.cast);g.axeRange=axeRange;
     g.stage = stage; g.gateProgress = gateProgress;
     g.shopOffers=shopOffers;g.shopBuy=buy;g.closeShop=closeShop;
