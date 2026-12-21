@@ -18,6 +18,8 @@
     .game { max-width:1180px; margin:0 auto; position:relative }
     #s-pick, #s-map, #s-lineup, #s-intro { max-width:900px; margin:0 auto }
     .modes { display:flex; gap:6px; flex-wrap:wrap; margin:0 auto .6em; max-width:900px }
+    .arena-tabs { max-width:900px; margin-left:auto; margin-right:auto }
+    #modes .modes[hidden] { display:none }
     .modes button { font:600 .74rem/1 var(--mono); letter-spacing:.05em; text-transform:uppercase; border:1.5px solid var(--line); background:var(--paper); color:var(--body); border-radius:999px; padding:.65em 1em; cursor:pointer }
     .modes button.on { background:var(--ink); color:var(--paper); border-color:var(--ink) }
     .modebar { display:flex; gap:.6em; flex-wrap:wrap; align-items:center; margin:0 auto 1em; max-width:900px; font:400 .76rem/1.3 var(--mono); color:var(--body) }
@@ -159,10 +161,18 @@
     </section>
 
     <div class="game">
-      <nav class="modes" id="modes" aria-label="Mode">
-        <button type="button" data-mode="play" class="on">Play the journey</button>
-        <button type="button" data-mode="agent">Agent plays the journey</button>
-        <button type="button" data-mode="versus">Agent vs agent</button>
+      <div class="tabs arena-tabs" role="tablist" aria-label="Game mode">
+        <button role="tab" id="tab-play" aria-selected="true" aria-controls="play-modes" type="button">Play</button>
+        <button role="tab" id="tab-watch" aria-selected="false" aria-controls="watch-modes" tabindex="-1" type="button">Watch agents</button>
+      </div>
+      <nav id="modes" aria-label="Journey and battle modes">
+        <div class="modes" id="play-modes" role="tabpanel" aria-labelledby="tab-play">
+          <button type="button" data-mode="play" class="on" aria-pressed="true">Play the journey</button>
+        </div>
+        <div class="modes" id="watch-modes" role="tabpanel" aria-labelledby="tab-watch" hidden>
+          <button type="button" data-mode="agent" aria-pressed="false">Agent plays the journey</button>
+          <button type="button" data-mode="versus" aria-pressed="false">Agent vs agent</button>
+        </div>
       </nav>
       <div class="modebar" id="bar-play"><label>Enemy brain <select id="enemy-brain" class="agsel"></select></label><span class="hint">The AI that controls the opponents on the road. Your own helper is in each battle, beside AUTO.</span></div>
       <div class="modebar" id="bar-agent" hidden><label>Agent <select id="run-agent" class="agsel"></select></label><label>Enemy brain <select id="run-enemy" class="agsel"></select></label>
@@ -279,6 +289,6 @@
   <script src="sprites.js?v=2"></script>
   <script src="../ui/gbbox.js?v=3"></script>
   <script src="fx.js?v=1"></script>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

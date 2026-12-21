@@ -1430,17 +1430,40 @@
   const versusIntro = 'Choose two agents and a format above, then press <b>Watch</b>. The panel beside the battle shows what each one is thinking.';
   function intro(html) { $('intro').innerHTML = html; show('s-intro'); }
   let mode = 'play';
+  const modeGroup=m=>m==='play'?'play':'watch';
+  const rememberedMode={play:'play',watch:'agent'};
+  function showMode(m){
+    const group=modeGroup(m);rememberedMode[group]=m;
+    for(const key of ['play','watch']){
+      const active=key===group,b=$('tab-'+key);b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;
+      $(key+'-modes').hidden=!active;
+    }
+    for(const b of document.querySelectorAll('#modes button')){
+      const active=b.dataset.mode===m;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));
+    }
+  }
+  function chooseGroup(group){if(modeGroup(mode)!==group)setMode(rememberedMode[group]);}
+  for(const group of ['play','watch']){
+    const tab=$('tab-'+group);
+    tab.addEventListener('click',()=>chooseGroup(group));
+    tab.addEventListener('keydown',e=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+      e.preventDefault();e.stopPropagation();
+      const next=e.key==='Home'?'play':e.key==='End'?'watch':group==='play'?'watch':'play';
+      chooseGroup(next);$('tab-'+next).focus();
+    });
+  }
   function setMode(m) {
     if (agentRun && m !== 'agent') stopRun();
     if (spectate && m !== 'versus') { spectate = null; battle = null; }
     mode = m;
-    for (const b of document.querySelectorAll('#modes button')) b.classList.toggle('on', b.dataset.mode === m);
+    showMode(m);
     for (const k of ['play', 'agent', 'versus']) $('bar-' + k).hidden = k !== m;
     if (m === 'play') { battle = null; if (save) openMap(false); else openPicker(); }
     if (m === 'agent' && !agentRun) intro('Pick an agent and the brain of the enemies above, then press <b>Start</b>. It plays the whole journey: walking, choosing who fights, and every order in every battle.');
     if (m === 'versus') intro(versusIntro);
   }
-  for (const b of document.querySelectorAll('#modes button')) b.addEventListener('click', () => setMode(b.dataset.mode));
+  for (const b of document.querySelectorAll('#modes button')) b.addEventListener('click', () => {if(b.dataset.mode!==mode)setMode(b.dataset.mode);});
   $('run-start').addEventListener('click', () => startRun().catch(e => alert(e.message)));
   $('run-stop').addEventListener('click', () => stopRun());
 
