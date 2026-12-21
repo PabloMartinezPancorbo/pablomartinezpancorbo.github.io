@@ -355,6 +355,11 @@
       if(edge('attack'))buy(offers[sh.cursor].id);
     }
     function talkTo(e) {
+      if(e.who==='daniel'){
+        if(P.items.bow){say(['Daniel: Thank you for returning my family manuscript!']);return;}
+        if(P.items.manuscript){P.items.manuscript=false;P.items.bow=true;P.arrows+=15;P.sel='bow';emit({type:'chest',item:'bow',x:cx(e),y:e.y});say(['Daniel: My family manuscript! Take this bow and 15 arrows as your reward.']);return;}
+        say(['Daniel: Please recover my family manuscript from Whisperwood, north of the meadow. I will reward you with a bow.']);return;
+      }
       if(e.shop){st.shop={name:e.shop,cursor:0,note:'Choose supplies or upgrade your sword.'};emit({type:'shop'});return;}
       const by = e.who && TALK[e.who], f = by && by[stage()], lines = f && f(P);
       say(lines || e.say);
@@ -381,6 +386,7 @@
     function openChest(e) {
       e.open = true; st.chests[e.id] = true; if(shared)shared.claimed[e.id]=true;
       const it = e.item;
+      if(it==='manuscript'){P.items.manuscript=true;emit({type:'chest',item:it,x:cx(e),y:e.y});say(['You found Daniel’s family manuscript. Return it to Daniel in Emberford.']);return;}
       if (it === 'bow') { P.items.bow = true; P.arrows += 15; P.sel = 'bow'; }
       if (it === 'bombs') { P.items.bombs = true; P.bombs += 8; P.sel = 'bombs'; }
       if (it === 'boomerang') { P.items.boomerang = true; P.sel = 'boomerang'; }
