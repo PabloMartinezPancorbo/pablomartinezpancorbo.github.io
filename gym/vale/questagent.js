@@ -242,7 +242,7 @@
       const must = MUST_CLEAR(g, st.room) || (st.room==='over:-1,2'&&!P.items.axeUnlocked&&foes.some(e=>e.k==='knight'));
       const worth = e => must || !((e.k === 'knight' && !e.stun && !P.items.boomerang) || (e.k === 'archer' && Math.hypot(cx(e) - px, cy(e) - py) > 34));
       const near = foes.filter(e => Math.hypot(cx(e) - px, cy(e) - py) < 62 && (e.fly || reachable(g, e)) && worth(e));
-      const shot = st.ents.find(e => ((e.k === 'arrow' && !e.mine) || e.k === 'rock') && Math.hypot(cx(e) - px, cy(e) - py) < 50);
+      const shot = st.ents.find(e => ((e.k === 'arrow' && !e.mine) || e.k === 'rock'||e.k==='fireball') && Math.hypot(cx(e) - px, cy(e) - py) < 50);
       if (shot && !near.length && !MUST_CLEAR(g, st.room) && P.sword.st === 'idle') {
         const ddx = cx(shot) - px, ddy = cy(shot) - py, dir = Math.abs(ddx) > Math.abs(ddy) ? (ddx > 0 ? 'right' : 'left') : (ddy > 0 ? 'down' : 'up');
         if (face(g, inp, dir)) inp.shield = true;
@@ -257,7 +257,7 @@
       }
       // in the boss's doorway: step all the way in first (the door shuts behind you)
       if (st.room === 'dun:0,-2' && foes.length && py > (ROWS - 2) * T - 4) { inp.dy = -1; inp.dx = Math.sign(7 * T + 8 - px) * 0.5; think('travel', 'into the Warden\'s chamber'); return inp; }
-      if(!(st.room==='over:-1,2'&&!P.items.axeUnlocked)&&sword==='idle'&&!shot&&!st.ents.some(e=>e.k==='bomb'&&Math.hypot(cx(e)-px,cy(e)-py)<45)){
+      if(!foes.some(e=>e.k==='riftmaw')&&!(st.room==='over:-1,2'&&!P.items.axeUnlocked)&&sword==='idle'&&!shot&&!st.ents.some(e=>e.k==='bomb'&&Math.hypot(cx(e)-px,cy(e)-py)<45)){
         const loot=Fight.pickup(g,race&&behind?{...profile,radius:Math.min(profile.radius,80),gem:Math.max(18,profile.gem-12)}:profile);
         if(loot){inp.dx=loot.dx;inp.dy=loot.dy;think('collect',loot.why,'none',loot.entity.item);return inp;}
       }
@@ -271,7 +271,7 @@
         if (a.trail.length === 60 && wanting && Math.hypot(P.x - ox, P.y - oy) < 6) a.unstick = 90;
         if (a.unstick > 0) a.unstick--;
         const moving = (out.dx || out.dy) && !out.attack && !out.use && (fight.thought.state!=='collect'&&(['strike', 'flank'].includes(fight.thought.state) || a.unstick > 0));
-        if (tgt && moving && !tgt.fly && tgt.k !== 'warden' && fight.thought.state !== 'flank' && Math.hypot(cx(tgt) - px, cy(tgt) - py) > 22) {
+        if (tgt && moving && !tgt.fly && tgt.k !== 'warden' && tgt.k!=='riftmaw' && fight.thought.state !== 'flank' && Math.hypot(cx(tgt) - px, cy(tgt) - py) > 22) {
           // keep one waypoint until I reach it, so the route can't flicker between two equal paths
           const w = a.wp;
           if (!w || w.room !== st.room || w.age++ > 50 || (Math.abs(w.x * T + 8 - px) < 2.5 && Math.abs(w.y * T + 8 - py) < 2.5)) {

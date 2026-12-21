@@ -10,9 +10,9 @@
   function progress(game){
     if(game.state.won)return 100;
     const i=Math.max(0,STAGES.indexOf(game.stage()));
-    return i+(i===7?Math.min(4,game.state.wave||0)*.1:0);
+    return i+(i===7?Math.min(game.totalWaves,game.state.wave||0)*.1:0);
   }
-  function milestone(game){return game.state.won?'Quest complete':game.stage()==='lyra'?'Reach '+game.rescueName():LABELS[Math.max(0,STAGES.indexOf(game.stage()))]+(game.stage()==='trial'&&game.state.room==='arena:0,0'?' · wave '+game.state.wave+'/4':'');}
+  function milestone(game){return game.state.won?'Quest complete':game.stage()==='lyra'?'Reach '+game.rescueName():LABELS[Math.max(0,STAGES.indexOf(game.stage()))]+(game.stage()==='trial'&&game.state.room==='arena:0,0'?' · wave '+game.state.wave+'/'+game.totalWaves+(game.state.wave===game.totalWaves?' · '+game.riftmawName():''):'');}
   function create({human=false,profiles=['balanced','survival'],seed=1,brawl=false,aggressive=false,cast=null}={}){
     const shared=brawl?{aggressive,rooms:new Map(),flags:{},opened:{},claimed:{},players:[]}:null;
     const lanes=profiles.slice(0,2).map((id,i)=>{

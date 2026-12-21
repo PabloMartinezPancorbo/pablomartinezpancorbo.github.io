@@ -217,10 +217,13 @@ const tapped = new Set();
       case 'clank': spark(e.x, e.y, ['#ffd34d', '#ffffff'], 7, 4, 10); ring(e.x, e.y, '#ffd34d', 10, 2.5); break;
       case 'block': spark(e.x, e.y, ['#8cc8ff', '#ffffff'], 8, 3.5, 12); ring(e.x, e.y, '#8cc8ff', 12, 2.5); break;
       case 'deflect': spark(e.x, e.y, ['#ffffff', '#c8e8ff'], 10, 5, 12); ring(e.x, e.y, '#ffffff', 10, 3); break;
-      case 'die': FX.puff(W2D(e.x, e.y)); if (e.k === 'warden') FX.impact('stone', W2D(e.x, e.y), true); break;
+      case 'die': FX.puff(W2D(e.x, e.y)); if(e.k==='riftmaw')FX.impact('flame',W2D(e.x,e.y),true); if (e.k === 'warden') FX.impact('stone', W2D(e.x, e.y), true); break;
       case 'cut': spark(e.x, e.y, ['#5aa83a', '#a6dc7a', '#3a7a2a', '#ff7ab0'], 12, 3, 24); break;
       case 'blast': FX.impact('flame', W2D(e.x, e.y), true); FX.impact('stone', W2D(e.x, e.y), false); break;
       case 'secret': FX.focus(W2D(e.x, e.y)); break;
+      case 'fire-breath': spark(e.x,e.y,ValeCast.WARDENS[g.state.cast.warden].glow,12,3,18); break;
+      case 'riftmaw-open': ring(e.x,e.y,ValeCast.WARDENS[g.state.cast.warden].glow[1],14,1.8,12); break;
+      case 'riftmaw-defeated': ring(e.x,e.y,ValeCast.WARDENS[g.state.cast.warden].glow[2],24,3,20); break;
       case 'quake': FX.impact('stone', W2D(e.x, e.y + 8), true); break;
       case 'hurt': FX.impact('plain', W2D(e.x, e.y), false); break;
       case 'spin': ring(g.state.player.x + 5, g.state.player.y + 5, '#ffffff', 16, 3.2, 4); break;
@@ -238,7 +241,7 @@ const tapped = new Set();
           if (mode === 'quest') { try { localStorage.setItem(SAVE, JSON.stringify(g.save())); } catch {} }
         }
         break;
-      case 'boss': case 'win': if (mode === 'quest') { try { localStorage.setItem(SAVE, JSON.stringify(g.save())); } catch {} } break;
+      case 'trial': case 'boss': case 'win': if (mode === 'quest') { try { localStorage.setItem(SAVE, JSON.stringify(g.save())); } catch {} } break;
     }
     if (['chest','purchase','pickup','select','gate','gate-opened'].includes(e.type) && mode === 'quest') { try { localStorage.setItem(SAVE, JSON.stringify(g.save())); } catch {} }
   }
@@ -270,6 +273,8 @@ const tapped = new Set();
         break;
       }
       case 'warden': flashSprite(e, ART.warden(e.st, t, g.state.cast.warden), bx - 40 + (e.st === 'windup' ? (t % 2 ? 2 : -2) : 0), by - 70); break;
+      case 'riftmaw': flashSprite(e,ART.riftmaw(e.st,t,g.state.cast.warden,e.enraged,e.face),bx-56,by-98);break;
+      case 'fireball': ac.save();ac.translate(cx(e)*AR,cy(e)*AR-5);ac.rotate(Math.atan2(e.vy,e.vx));sprite(ART.riftFire(Math.floor(t/4)%3,g.state.cast.warden),-14,-11);ac.restore();break;
       case 'npc':
         if(e.shop){
           sprite(ART.forge(Math.floor(t/9)%3,g.def().theme==='dun'),bx-30,by-72);
@@ -376,6 +381,8 @@ const tapped = new Set();
       if (e.k === 'blast') hole(cx(e), cy(e), 70);
       if (e.k === 'bomb') hole(cx(e), cy(e), 16, 0.6);
       if (e.k === 'warden' && e.st === 'stunned') { hole(cx(e), cy(e), 40); glows.push([cx(e), cy(e) + 4, '#ff7a3a']); }
+      if (e.k==='riftmaw'){hole(cx(e),cy(e),48);if(e.st==='inhale'||e.st==='breath'||e.st==='recover')glows.push([cx(e),cy(e),ValeCast.WARDENS[g.state.cast.warden].glow[0]]);}
+      if(e.k==='fireball'){hole(cx(e),cy(e),14,.65);}
       if (e.k === 'chest' && e.open) hole(cx(e), cy(e), 20, 0.5);
       if (e.k === 'heir') hole(cx(e), cy(e), 40);
     }
@@ -411,7 +418,18 @@ const tapped = new Set();
     if (count !== '') ctx.fillText('×' + count, 896, 50);
     ctx.font = '700 18px ui-monospace, monospace'; ctx.fillStyle = '#2a8a44'; ctx.fillText('◆' + P.rupees, 896, 76);
     if (P.keys) { ctx.fillStyle = '#a07a10'; ctx.fillText('⚷' + P.keys, 14, 72); }
-    if (!adventure() || g.state.room === 'arena:0,0') { gbPanel(330, 8, 300, 56); ctx.fillStyle = '#1c1424'; ctx.font = '700 22px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.fillText(g.state.won ? 'ALL WAVES CLEARED' : `WAVE ${g.state.wave} / 4`, 480, 44); }
+    if (!adventure() || g.state.room === 'arena:0,0') {
+      const boss=g.state.ents.find(e=>e.k==='riftmaw'&&!e.dead);
+      if(boss){
+        gbPanel(310,8,340,86);ctx.textAlign='center';ctx.fillStyle='#1c1424';ctx.font='700 17px ui-monospace, monospace';
+        ctx.fillText('WAVE '+g.state.wave+' / '+g.totalWaves+' · '+g.riftmawName().toUpperCase(),480,29);
+        ctx.fillStyle='#332034';ctx.fillRect(329,39,302,15);
+        ctx.fillStyle=ValeCast.WARDENS[g.state.cast.warden].glow[0];ctx.fillRect(331,41,298*Math.max(0,boss.hp/boss.maxHp),11);
+        ctx.fillStyle='#1c1424';ctx.font='700 15px ui-monospace, monospace';
+        const phase=boss.st==='inhale'?'FIRE BREATH INCOMING':boss.st==='breath'?'DODGE OR SHIELD':boss.st==='recover'?'CORE EXPOSED · STRIKE':boss.st==='wake'?'AWAKENING':boss.enraged?'ENRAGED':'WATCH FOR FIRE';
+        ctx.fillText(phase,480,76);
+      }else{gbPanel(330,8,300,56);ctx.fillStyle='#1c1424';ctx.font='700 22px ui-monospace, monospace';ctx.textAlign='center';ctx.fillText(g.state.won||g.state.flags.trial?'ALL WAVES CLEARED':`WAVE ${g.state.wave} / ${g.totalWaves}`,480,44);}
+    }
     // the current objective: shown when it changes and on entering a room
     if (adventure() && g.objective) {
       const o = g.objective();
@@ -430,7 +448,7 @@ const tapped = new Set();
         ctx.globalAlpha = 1;
       }
     }
-    if (banner && banner.t > 0) { banner.t--; ctx.globalAlpha = Math.min(1, banner.t / 25); gbPanel(270, 70, 420, 60); ctx.fillStyle = '#1c1424'; ctx.font = '700 22px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.fillText(banner.text, 480, 108); ctx.globalAlpha = 1; }
+    if (banner && banner.t > 0 && !g.state.ents.some(e=>e.k==='riftmaw'&&!e.dead)) { banner.t--; ctx.globalAlpha = Math.min(1, banner.t / 25); gbPanel(270, 70, 420, 60); ctx.fillStyle = '#1c1424'; ctx.font = '700 22px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.fillText(banner.text, 480, 108); ctx.globalAlpha = 1; }
     if (g.state.over) { gbPanel(220, 250, 520, 120); ctx.fillStyle = '#1c1424'; ctx.font = '700 24px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.fillText(`Defeated on wave ${g.state.wave}`, 480, 300); ctx.font = '500 18px ui-monospace, monospace'; ctx.fillText(mode === 'agent' ? 'Press Restart to run it again' : 'Choose a mode above to try again', 480, 334); }
   }
   // dialogue goes in the shared Game Boy box
@@ -496,10 +514,17 @@ const tapped = new Set();
       if (ch === 'i') ac.drawImage(ART.flame((fk + x) % 3), x * 32 + 8, y * 32 - 4);
       if (ch === 'w' && Pix.hash(x, y, Math.floor(t / 12)) > 0.6) { ac.fillStyle = '#ffffff'; ac.fillRect(x * 32 + Pix.hash(x, y, Math.floor(t / 12) + 1) * 28, y * 32 + Pix.hash(x, y, Math.floor(t / 12) + 2) * 28, 3, 1); }
     }
+    // The translucent fan is drawn on the floor before sprites. It shows the
+    // committed breath direction, not a homing indicator.
+    for(const e of st.ents)if(e.k==='riftmaw'&&['inhale','breath'].includes(e.st)){
+      const x=cx(e)*AR,y=cy(e)*AR,a=Math.atan2(e.aimY,e.aimX),spread=e.enraged?.58:.34,col=ValeCast.WARDENS[st.cast.warden].glow[0];
+      ac.save();ac.fillStyle=col;ac.globalAlpha=e.st==='inhale'?.12+.05*Math.sin(t/3):.16;ac.beginPath();ac.moveTo(x,y);ac.arc(x,y,222,a-spread,a+spread);ac.closePath();ac.fill();
+      ac.globalAlpha=.68;ac.strokeStyle=col;ac.lineWidth=1.5;ac.setLineDash([6,5]);ac.beginPath();ac.moveTo(x,y);ac.lineTo(x+Math.cos(a-spread)*222,y+Math.sin(a-spread)*222);ac.moveTo(x,y);ac.lineTo(x+Math.cos(a+spread)*222,y+Math.sin(a+spread)*222);ac.stroke();ac.restore();
+    }
     // shadows, then everything that stands, sorted by its feet
     ac.fillStyle = 'rgba(10,10,30,.32)';
     const shadow = (x, y, r) => { ac.beginPath(); ac.ellipse(x, y, r, r * 0.38, 0, 0, 7); ac.fill(); };
-    for (const e of st.ents) if (e.enemy || e.k === 'npc' || e.k === 'heir') shadow(cx(e) * AR, (e.y + e.h) * AR, e.k === 'warden' ? 28 : e.shop ? 16 : 10);
+    for (const e of st.ents) if (e.enemy || e.k === 'npc' || e.k === 'heir') shadow(cx(e) * AR, (e.y + e.h) * AR, e.k==='riftmaw'?36:e.k === 'warden' ? 28 : e.shop ? 16 : 10);
     const visiblePlayers=isBrawl()?race.lanes.map((l,i)=>({game:l.game,i})).filter(l=>l.game.state.room===st.room):[{game:g,i:null}];
     for(const {game} of visiblePlayers){const p=game.state.player;shadow(cx(p)*AR,(p.y+p.h)*AR,10);}
     const items = bg.trees.map(tr => ({y: tr.foot, draw: () => ac.drawImage(tr.img, tr.x, tr.y)}));
@@ -541,7 +566,7 @@ const tapped = new Set();
     if (!agent || frame % 6) return;
     const th = agent.thought, st = g.state, P = st.player;
     $('ag-state').textContent = th.state; $('ag-weapon').textContent = th.weapon; $('ag-target').textContent = th.target || '–'; $('ag-why').textContent = th.why;
-    $('ag-stats').textContent = (adventure() ? `Goal: ${th.goal || '–'} · ${st.room === 'arena:0,0' ? `wave ${st.wave}/4` : g.def().name}` : `Wave ${st.wave}/4`) + ` · health ${P.hp}/${P.maxHp} · defeated ${st.stats.kills} · blocked ${st.stats.blocked} · spin-deflected ${st.stats.deflected} · diamonds ${P.rupees} · blade Lv ${P.swordLevel} · arrows ${P.arrows} · bombs ${P.bombs}`;
+    $('ag-stats').textContent = (adventure() ? `Goal: ${th.goal || '–'} · ${st.room === 'arena:0,0' ? `wave ${st.wave}/${g.totalWaves}` : g.def().name}` : `Wave ${st.wave}/${g.totalWaves}`) + ` · health ${P.hp}/${P.maxHp} · defeated ${st.stats.kills} · blocked ${st.stats.blocked} · spin-deflected ${st.stats.deflected} · diamonds ${P.rupees} · blade Lv ${P.swordLevel} · arrows ${P.arrows} · bombs ${P.bombs}`;
     const foes = st.ents.filter(e => e.enemy).map(e => `${e.k}: ${e.stun ? 'stunned' : e.st}`).join(' · ');
     $('ag-foes').textContent = foes || 'none';
   }

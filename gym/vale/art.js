@@ -184,6 +184,104 @@
       if (state !== 'stunned') { rock([[34, 34.5 + y], [46, 34.5 + y], [45, 39 + y], [35, 39 + y]]); }
     }, {levels: 22, dither: 0.5}));
   }
+  // Riftmaw, an original stone drake with a horned reptilian skull, fractured
+  // armour and leathery wings. Palette and flame colour follow the Wardens.
+  function riftmaw(state,t,variant='ember',enraged=false,face='down'){
+    const p=root.ValeCast?.WARDENS[variant]||root.ValeCast?.WARDENS.ember;
+    const T=p?.tones||['#e2dccc','#b8b0a0','#8e8676','#655e52','#3e3932'],F=p?.glow||['#ff8a3a','#ffb050','#ffe070'];
+    const frame=Math.floor(t/8)%4,open=state==='breath'||state==='inhale',rest=state==='recover';
+    const lift=rest?5:open?-4:[0,2,0,-2][frame],jaw=state==='breath'?7:state==='inhale'?3:0,headX=face==='left'?-4:face==='right'?4:0;
+    return memo(`riftmaw|${variant}|${state}|${frame}|${!!enraged}|${face}`,()=>make(112,100,g=>{
+      const edge='#1b1524',dark=T[4],mid=T[2],light=T[0],membrane='rgb('+mix(hex(dark),hex(F[0]),.28).join(',')+')',membraneHi='rgb('+mix(hex(T[3]),hex(F[0]),.46).join(',')+')',glow=F[enraged?1:0];
+      const poly=(pts,fill,stroke=edge,w=1.5)=>{g.fillStyle=fill;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.lineJoin='round';g.stroke();}};
+      const line=(pts,col,w=1)=>{g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=col;g.lineWidth=w;g.lineJoin='round';g.lineCap='round';g.stroke();};
+      const seam=(pts,w=1.6)=>{g.shadowColor=F[0];g.shadowBlur=3;line(pts,glow,w);g.shadowBlur=0;line(pts,F[2],.65);};
+      function rock(pts){
+        poly(pts,T[3],edge,1.7);
+        const c=pts.reduce((a,[x,y])=>[a[0]+x/pts.length,a[1]+y/pts.length],[0,0]),ic=[c[0]-1,c[1]-1.5];
+        for(let i=0;i<pts.length;i++){
+          const a=pts[i],b=pts[(i+1)%pts.length],nx=b[1]-a[1],ny=a[0]-b[0],d=Math.hypot(nx,ny)||1;
+          poly([ic,a,b],T[Math.max(0,Math.min(4,Math.round(2+(nx*.6+ny*.8)/d*1.8)))],null);
+        }
+        line([pts[0],pts[1]],T[0],.7);
+      }
+      // Heavy tail curls out behind the left foot, ending in a stone arrowhead.
+      line([[53,75],[40,82],[23,84],[15,76],[15,67]],edge,10);line([[53,75],[40,82],[23,84],[15,76],[15,67]],T[3],7);
+      line([[40,80],[24,81],[17,74]],T[1],1.5);poly([[9,68],[16,59],[23,69],[16,77]],T[2]);seam([[17,66],[17,72]],1);
+      // Each wing has an angular bony frame and scalloped membranes, not a cape.
+      for(const side of [-1,1]){
+        const pt=(x,y)=>[56+side*x,y],q=(x,y)=>pt(x,y+lift);
+        const wing=[pt(17,42),q(24,19),q(41,7),q(53,19),q(50,39),q(43,31),q(37,51),q(31,42),q(23,59),pt(16,53)];
+        poly(wing,membrane,edge,2);
+        poly([pt(18,42),q(24,19),q(41,7),q(35,34),q(31,42)],membraneHi,null);
+        poly([q(41,7),q(53,19),q(50,39),q(43,31),q(35,34)],membrane,null);
+        for(const [x,y] of [[50,39],[37,51],[23,59]])line([pt(18,46),q(24,19),q(x,y)],dark,2);
+        line([pt(18,42),q(24,19),q(41,7),q(53,19)],edge,4);line([pt(18,42),q(24,19),q(41,7),q(53,19)],T[1],2);
+        poly([q(39,11),q(43,2),q(46,13)],T[0],edge,1);
+      }
+      // Back spikes, haunches, clawed legs.
+      for(const side of [-1,1]){
+        const pt=(x,y)=>[56+side*x,y];
+        poly([pt(10,31),pt(18,15),pt(23,34)],T[1]);poly([pt(18,37),pt(29,27),pt(28,48)],T[2]);
+        rock([pt(5,67),pt(19,65),pt(23,79),pt(10,87),pt(2,80)]);
+        rock([pt(9,80),pt(22,80),pt(26,92),pt(4,96),pt(1,89)]);
+        for(const x of [6,13,20])poly([pt(x-3,90),pt(x+4,91),pt(x+2,98)],light,edge,1);
+      }
+      // Broad segmented stone cuirass, with luminous cracks between plates.
+      rock([[42,37],[70,37],[77,53],[70,71],[62,81],[50,81],[42,71],[35,53]]);
+      for(const side of [-1,1]){
+        const pt=(x,y)=>[56+side*x,y];
+        rock([pt(11,42),pt(27,34),pt(34,42),pt(31,55),pt(21,60),pt(12,54)]);
+        rock([pt(27,55),pt(34,53),pt(40,66),pt(36,77),pt(25,73),pt(22,64)]);
+        rock([pt(26,72),pt(37,71),pt(41,82),pt(33,88),pt(24,82)]);
+        for(const [x,y] of [[27,82],[32,85],[37,82]])poly([pt(x-2,y-3),pt(x+3,y-2),pt(x+2,y+6)],light,edge,1);
+        seam([pt(20,44),pt(23,48),pt(21,52)]);seam([pt(27,59),pt(31,64),pt(29,69)]);
+        rock([pt(2,57),pt(16,55),pt(14,63),pt(5,67)]);
+        rock([pt(2,68),pt(13,66),pt(11,73),pt(3,76)]);
+      }
+      // Open chest visibly exposes the glowing inner core after the fire attack.
+      poly([[49,44],[63,44],[67,54],[56,65],[45,54]],edge,edge,2);
+      if(rest||open){
+        g.shadowColor=F[0];g.shadowBlur=7;poly([[53,45],[59,45],[63,53],[56,60],[49,53]],F[0],null);g.shadowBlur=0;
+        poly([[56,46],[60,53],[56,58],[52,53]],F[2],null);seam([[45,55],[40,60]]);seam([[67,55],[72,60]]);
+      }else{
+        rock([[47,44],[65,44],[66,51],[56,58],[46,51]]);seam([[49,47],[56,52],[64,47]]);
+      }
+      // Reptilian neck and horned skull. Jaw opens on the telegraph and
+      // muzzle shines during the breath; the upper face turns with the aim.
+      g.save();g.translate(headX,rest?3:0);
+      rock([[44,28],[68,28],[69,42],[56,47],[43,42]]);
+      for(const side of [-1,1]){
+        const pt=(x,y)=>[56+side*x,y];
+        poly([pt(8,16),pt(17,9),pt(20,1),pt(24,9),pt(20,20),pt(12,24)],T[1],edge,1.7);
+        poly([pt(15,13),pt(20,1),pt(21,9),pt(18,15)],light,null);
+        poly([pt(13,22),pt(22,17),pt(20,29),pt(13,31)],T[3]);
+      }
+      rock([[45,12],[67,12],[72,23],[67,34],[45,34],[40,23]]);
+      poly([[42,21],[51,21],[54,25],[48,28],[44,27]],edge,null);
+      poly([[58,25],[61,21],[70,21],[68,27],[64,28]],edge,null);
+      g.shadowColor=F[0];g.shadowBlur=open?5:2;poly([[45,23],[50,23],[51,25],[47,26]],F[2],null);poly([[61,25],[62,23],[67,23],[65,26]],F[2],null);g.shadowBlur=0;
+      // Long snout, nostrils, open mouth, teeth.
+      poly([[47,27],[65,27],[69,34],[64,40],[48,40],[43,34]],T[2]);
+      poly([[48,28],[64,28],[66,32],[46,32]],T[0],null);
+      g.fillStyle=edge;g.fillRect(48,33,3,2);g.fillRect(61,33,3,2);
+      poly([[46,36],[66,36],[64,41+jaw],[56,43+jaw],[48,41+jaw]],edge);
+      if(open){g.shadowColor=F[0];g.shadowBlur=6;poly([[49,37],[63,37],[61,41+jaw],[56,42+jaw],[51,41+jaw]],F[0],null);g.shadowBlur=0;poly([[54,37],[59,38],[56,41+jaw]],F[2],null);}
+      for(const x of [48,53,59,64])poly([[x-1,36],[x+2,36],[x,40+(jaw?1:0)]],light,null);
+      poly([[48,41+jaw],[64,41+jaw],[61,44+jaw],[51,44+jaw]],T[3],edge,1);
+      g.restore();
+      // Floating embers accent the enraged phase without obscuring hitboxes.
+      if(enraged||open){for(let i=0;i<7;i++){const x=35+hash(i,frame,3)*42,y=7+hash(i,frame,7)*60;g.fillStyle=i%2?F[0]:F[2];g.fillRect(x,y,1.5,2);}}
+    },{levels:28,dither:.35}));
+  }
+  function riftFire(frame,variant='ember'){
+    const F=root.ValeCast?.WARDENS[variant]?.glow||['#ff8a3a','#ffb050','#ffe070'];
+    return memo(`rift-fire${variant}${frame}`,()=>make(28,22,g=>{
+      const l=frame%3;g.fillStyle=F[0];g.shadowColor=F[0];g.shadowBlur=6;
+      g.beginPath();g.moveTo(2,11);g.lineTo(9,6-l);g.lineTo(7,2+l);g.lineTo(18,5);g.quadraticCurveTo(27,5,26,12);g.quadraticCurveTo(25,20,15,20);g.lineTo(4,18-l);g.lineTo(8,14);g.closePath();g.fill();g.shadowBlur=0;
+      g.fillStyle=F[1];g.beginPath();g.ellipse(17,12,8,7,0,0,7);g.fill();g.fillStyle=F[2];g.beginPath();g.ellipse(21,11,4,4,0,0,7);g.fill();
+    },{levels:24,dither:.2}));
+  }
   function person(who) {
     return memo(`person${who}`, () => make(30, 38, (g) => {
       const C = {elder: {robe: ['#9aa8f0', '#5a64b8', '#323a7a'], hair: '#f4f4f4', skin: '#f0c8a0'}, girl: {robe: ['#8ae09a', '#3aa86a', '#1e6a42'], hair: '#f08a3a', skin: '#f6c8a0'}, heir: {robe: ['#ffb0d8', '#e86aa8', '#a83a78'], hair: '#f8d870', skin: '#f8d2b0'}}[who];
@@ -539,7 +637,7 @@
     return {canvas: c, trees: sprites};
   }
 
-  const api = {A, TS, hero, slime, bat, archer, knight, warden, person, chest, sign, item, eye, crystal, tree, bush, boulder, house, forge, archive, shrine, shrineGate, well, flame, heartIcon, room, PAL};
+  const api = {A, TS, hero, slime, bat, archer, knight, warden, riftmaw,riftFire,person, chest, sign, item, eye, crystal, tree, bush, boulder, house, forge, archive, shrine, shrineGate, well, flame, heartIcon, room, PAL};
   root.ValeArt = api;
 })(typeof self !== 'undefined' ? self : this);
 

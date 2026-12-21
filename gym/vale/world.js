@@ -189,6 +189,7 @@
     [{k: 'bat', x: 3, y: 2}, {k: 'bat', x: 11, y: 7}, {k: 'archer', x: 12, y: 2}],
     [{k: 'knight', x: 3, y: 7}, {k: 'archer', x: 2, y: 2}, {k: 'archer', x: 12, y: 2}],
     [{k: 'knight', x: 11, y: 7}, {k: 'knight', x: 3, y: 2}, {k: 'bat', x: 7, y: 2}, {k: 'slime', x: 7, y: 7}, {k: 'archer', x: 12, y: 5}],
+    [{k:'riftmaw',x:7,y:2},{k:'pickup',x:5,y:7,item:'heart'},{k:'pickup',x:9,y:7,item:'heart'},{k:'pickup',x:7,y:3,item:'arrows'}],
   ];
   const START = {room: 'over:0,0', x: 7, y: 5};
   const MERCHANTS = [{room:'over:0,0',x:3,y:7,name:'Emberford forge'},{room:'dun:0,0',x:12,y:7,name:'Shrine forge'}];

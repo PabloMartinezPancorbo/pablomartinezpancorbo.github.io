@@ -27,9 +27,10 @@
    preview('hero-preview',root.ValeChars.sprite('hero','down',0,0,{person:draft.hero}));
    preview('rescue-preview',root.ValeChars.sprite('heir','down',0,0,{person:draft.rescue}));
    preview('warden-preview',root.ValeArt.warden('idle',0,draft.warden));
+   preview('riftmaw-preview',root.ValeArt.riftmaw('breath',0,draft.warden));
    get('hero-name').value=draft.heroName;get('hero-title').textContent=draft.heroName;
    get('rescue-title').textContent=(draft.rescue.role==='child'?'Child · ':'')+C.target(draft);
-   get('warden-title').textContent=C.WARDENS[draft.warden].label;
+   get('warden-title').textContent=C.WARDENS[draft.warden].label;get('riftmaw-title').textContent=C.riftmawName(draft.warden);
    for(const part of ['hero','rescue'])for(const key of ['skin','hair']){
     get(part+'-'+key+'-swatch').style.background=choices[key][draft[part][key]].colors[1];
    }
