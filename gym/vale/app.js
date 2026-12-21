@@ -19,9 +19,10 @@
   // ---- modes ----
   let mode = 'quest', g = null, agent = null, speed = 1;
   let race=null,raceRunning=false,camera=0,raceSeed=1,raceSpeed=1;
-  const isBrawl=()=>mode==='brawl-agents'||mode==='brawl-human';
+  const isBrawl=()=>mode.startsWith('brawl-');
+  const aggressiveBrawl=()=>mode.endsWith('-aggressive');
   const isRace=()=>mode==='race-agents'||mode==='race-human'||isBrawl();
-  const humanRace=()=>mode==='race-human'||mode==='brawl-human';
+  const humanRace=()=>mode==='race-human'||mode.startsWith('brawl-human');
   const raceWord=()=>isBrawl()?'brawl':'race';
   const adventure=()=>mode==='quest'||mode==='journey'||isRace();
   let policy='balanced',shopSignature='',itemSignature='';
@@ -48,12 +49,12 @@
     for(const k of ['attack','use','shield','next'])touch[k]=false;
     $('agent-panel').hidden=!agent;
     $('race-viewport-name').textContent='Watching '+(i+1)+' · '+race.lanes[i].label;
-    $('race-controls-note').textContent=humanRace()?(i===0?(isBrawl()?'Both players share one world. Push the rival, but weapons cannot hurt them.':'Your controls are active. The rival keeps racing.'):'Spectating the rival. Switch to You to resume control; your world keeps running.'):(isBrawl()?'Both agents share the world. You can push, but never damage, the other player.':'Both agents continue racing regardless of the selected camera.');
+    $('race-controls-note').textContent=humanRace()?(i===0?(isBrawl()?(aggressiveBrawl()?'Aggressive brawl: weapons damage rivals. Death returns you home.':'Friendly brawl: push rivals without damaging them.'):'Your controls are active. The rival keeps racing.'):'Spectating the rival. Switch to You to resume control; your world keeps running.'):(isBrawl()?(aggressiveBrawl()?'Aggressive brawl: agents can damage each other.':'Friendly brawl: agents can push but cannot damage each other.'):'Both agents continue racing regardless of the selected camera.');
     renderRace(true);
   }
   function resetRace(){
     raceRunning=false;raceSeed=(Date.now()&0xffff)||1;
-    race=ValeRace.create({human:humanRace(),brawl:isBrawl(),profiles:[$('race-agent-0').value,$('race-agent-1').value],seed:raceSeed});
+    race=ValeRace.create({human:humanRace(),brawl:isBrawl(),aggressive:aggressiveBrawl(),profiles:[$('race-agent-0').value,$('race-agent-1').value],seed:raceSeed});
     $('race-agent-0').disabled=false;$('race-agent-1').disabled=false;
     $('race-start').textContent='Start '+raceWord();bindCamera(0);
   }
@@ -66,7 +67,7 @@
   for(const id of ['race-agent-0','race-agent-1'])$(id).addEventListener('change',()=>{if(isRace()&&!raceRunning)resetRace();});
   $('race-speed').addEventListener('change',e=>{raceSpeed=+e.target.value;});
   for(const b of document.querySelectorAll('[data-camera]'))b.addEventListener('click',()=>{if(isRace()&&camera!==+b.dataset.camera)bindCamera(+b.dataset.camera);});
-  const modeGroup=m=>['quest','arena','race-human','brawl-human'].includes(m)?'play':'watch';
+  const modeGroup=m=>['quest','arena','race-human','brawl-human','brawl-human-aggressive'].includes(m)?'play':'watch';
   const rememberedMode={play:'quest',watch:'journey'};
   function showMode(m){
     const group=modeGroup(m);rememberedMode[group]=m;
