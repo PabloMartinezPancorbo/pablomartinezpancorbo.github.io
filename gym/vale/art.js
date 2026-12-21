@@ -273,46 +273,98 @@
   // projecting above it like the other scenery. Three ember/smoke frames keep it alive.
   function forge(frame=0, indoor=false) {
     const f=frame%3;
-    return memo('forge'+f+indoor,()=>make(44,60,g=>{
+    return memo('forge-v2'+f+indoor,()=>make(60,76,g=>{
       const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
       const poly=(p,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(...p[0]);for(const v of p.slice(1))g.lineTo(...v);g.closePath();g.fill();};
       const dark=indoor?'#333044':'#342627', mortar=indoor?'#625a71':'#706051';
       const stone=indoor?'#9d94af':'#a69a83', light=indoor?'#c4bad3':'#c8bba0';
-      // Chimney, cap, drifting smoke.
-      rect(9,5,12,22,dark);rect(10,6,9,19,stone);
-      rect(10,11,9,1,mortar);rect(10,17,9,1,mortar);rect(14,6,1,5,mortar);
-      rect(7,5,15,4,dark);rect(8,5,13,2,light);
-      for(let i=0;i<3;i++){const x=14+i*4+(f===1?1:0),y=3-i*2;rect(x,y,4-i,2,'rgba(174,166,171,'+(.5-i*.1)+')');}
-      // Recessed working area, slate canopy and heavy timbers.
-      rect(7,23,30,28,dark);rect(8,25,28,26,'#52372f');
-      poly([[2,25],[12,14],[33,14],[42,25],[42,29],[2,29]],dark);
-      poly([[4,24],[13,15],[32,15],[40,24]],indoor?'#756a89':'#a34f3d');
-      poly([[5,23],[13,15],[20,15],[12,23]],indoor?'#a59bb5':'#d17955');
-      for(let y=18;y<25;y+=3)rect(12-(y-15)*.5,y,21+(y-15),1,'rgba(35,20,30,.35)');
-      rect(3,25,38,3,indoor?'#8e86a0':'#d3a06a');rect(4,28,36,2,'#342429');
-      rect(7,28,3,24,'#392927');rect(8,29,1,22,'#bb8554');
-      rect(34,28,3,24,'#392927');rect(34,29,1,20,'#bb8554');
-      // Hanging golden hammer emblem on the lintel.
-      rect(23,15,10,9,'#483128');rect(24,16,8,7,'#b88750');
-      rect(25,17,6,2,'#ffdda0');rect(27,19,2,3,'#fff0ba');
-      // Stone furnace: dark arched mouth, hot coals and animated flame.
-      rect(10,34,15,18,mortar);rect(11,33,13,5,stone);rect(10,38,15,12,stone);
-      rect(11,38,3,11,light);rect(23,38,2,12,dark);
-      poly([[13,47],[13,40],[15,37],[20,37],[22,40],[22,47]],'#281a23');
-      rect(14,45,7,2,'#f45b29');
-      poly([[14,46],[15,42],[17,43-f],[18,39+(f%2)],[20,43],[21,46]],'#ff9e38');
-      rect(16+f%2,44,3,2,'#fff09a');rect(10,50,15,2,light);
-      // Anvil on a stump, with a tiny sword blank and tongs laid across it.
-      rect(27,47,7,5,'#6a412d');rect(28,46,1,5,'#be8050');
-      poly([[25,39],[35,39],[39,41],[35,43],[33,43],[33,46],[28,46],[28,43],[25,42]],'#242332');
-      rect(26,39,9,2,'#c3c4cf');rect(28,43,4,2,'#747886');
-      rect(26,38,10,1,'#f3e3c0');rect(30,37,1,3,'#b4854f');
-      // Cobblestone plinth restricted to the collision tile; front is the interaction side.
-      rect(7,52,30,5,dark);rect(8,52,28,3,stone);rect(8,52,28,1,light);
-      for(const x of [14,22,30])rect(x,53,1,2,mortar);
-      // One or two sparks over the hearth.
-      rect(17+f,35-f,1,1,'#ffdc7b');if(f===1)rect(21,32,1,1,'#ffa347');
-    },{levels:24,inkMix:.5}));
+      // Chimney, layered roof, timber posts.
+      rect(7,3,13,24,dark);rect(9,4,9,21,stone);rect(6,3,15,4,light);
+      for(let y=9;y<26;y+=6)rect(9,y,9,1,mortar);
+      for(let i=0;i<3;i++)rect(14+i*4+f,1-i,4-i,2,'rgba(174,166,171,'+(.46-i*.09)+')');
+      rect(8,28,44,38,dark);rect(10,31,40,32,'#513830');
+      poly([[1,28],[12,14],[48,14],[59,28],[59,32],[1,32]],dark);
+      poly([[3,27],[13,15],[47,15],[57,27]],indoor?'#776b8b':'#9d4938');
+      for(let y=18;y<28;y+=3)rect(12-(y-15)*.8,y,36+(y-15)*1.6,1,'rgba(33,18,26,.38)');
+      rect(3,29,54,3,indoor?'#a098b3':'#d3a06a');
+      rect(8,32,4,34,'#392927');rect(9,33,1,30,'#bb8554');
+      rect(48,32,4,34,'#392927');rect(49,33,1,30,'#bb8554');
+      // Large readable shop sign, using original hand-drawn 5x7 pixel letters.
+      rect(15,7,42,15,'#392927');rect(16,8,40,13,'#b9844d');rect(17,9,38,11,'#563327');
+      const letters={S:['11111','10000','10000','11111','00001','00001','11111'],H:['10001','10001','10001','11111','10001','10001','10001'],O:['01110','10001','10001','10001','10001','10001','01110'],P:['11110','10001','10001','11110','10000','10000','10000']};
+      [...'SHOP'].forEach((ch,i)=>letters[ch].forEach((row,y)=>[...row].forEach((v,x)=>{if(v==='1')rect(19+i*9+x*1.35,10+y*1.35,1.35,1.35,'#fff0bd');})));
+      // Stone forge and orange hearth.
+      rect(12,43,18,20,mortar);rect(13,40,16,6,stone);rect(12,45,18,16,stone);
+      rect(12,45,3,16,light);rect(27,45,3,16,dark);
+      poly([[16,59],[16,49],[19,46],[23,46],[26,49],[26,59]],'#281a23');
+      rect(17,56,8,3,'#e95129');poly([[17,57],[18,52],[20,54-f],[21,49+f],[24,53],[25,57]],'#ff9e38');rect(20,55,3,2,'#fff09a');
+      rect(12,61,18,2,light);
+      // Human blacksmith in a leather apron, with a distinct beard, bare arms,
+      // boots and a three-frame hammering motion behind the anvil.
+      const x=32,y=32,ink='#2b1d24',skin='#e7b284',skinShadow='#a86949',hair='#503227';
+      rect(x+3,y,13,12,ink);rect(x+4,y+1,11,11,skin);rect(x+4,y+1,11,4,hair);rect(x+4,y+4,2,4,hair);
+      rect(x+14,y+5,2,4,skinShadow);rect(x+7,y+5,2,1,ink);rect(x+12,y+5,2,1,ink);
+      rect(x+6,y+9,9,4,hair);rect(x+8,y+9,5,1,'#d5a37b');rect(x+8,y+12,5,1,'#825540');
+      poly([[x+4,y+12],[x+15,y+12],[x+18,y+18],[x+16,y+26],[x+3,y+26],[x+1,y+18]],ink);
+      rect(x+4,y+13,11,11,'#d6c3a5');rect(x+6,y+14,8,13,'#824b2e');rect(x+7,y+15,6,11,'#b37542');rect(x+7,y+19,6,1,'#f0c188');rect(x+7,y+23,4,2,'#6f3e2c');
+      rect(x+4,y+25,5,7,'#513d34');rect(x+11,y+25,5,7,'#513d34');
+      rect(x+3,y+30,6,3,ink);rect(x+11,y+30,6,3,ink);
+      rect(x+2,y+15,4,5,skin);rect(x+1,y+20,5,3,skinShadow); // holding sword blank
+      const hy=f===0?y+7:f===1?y+13:y+20;
+      poly([[x+15,y+14],[x+18,y+14],[x+20,hy],[x+17,hy]],skinShadow);
+      rect(x+17,hy-2,3,4,skin);rect(x+18,hy-7,2,7,'#70432d');rect(x+15,hy-9,8,4,'#323040');rect(x+15,hy-9,8,1,'#bbbdc8');
+      // Anvil, stump, metal blank; foreground overlaps the lower apron.
+      rect(34,60,10,6,'#704730');rect(35,60,2,5,'#b77b50');
+      poly([[30,53],[47,53],[51,56],[46,58],[43,58],[43,61],[35,61],[35,58],[30,56]],'#242332');
+      rect(31,53,16,2,'#bfc3d1');rect(35,58,8,2,'#747886');rect(31,52,14,1,'#fae3b5');
+      if(f===2){rect(43,50,2,1,'#ffdc7b');rect(46,48,1,2,'#ffb44e');rect(41,47,1,1,'#fff0aa');}
+      rect(14,66,32,6,dark);rect(15,66,30,3,stone);rect(15,66,30,1,light);
+      for(const x of [22,30,38])rect(x,67,1,2,mortar);
+    },{levels:26,inkMix:.45}));
+  }
+  // Monumental exterior, occupying the same nine solid tiles as the shrine's frontage.
+  // The west/east towers and stepped central keep frame the existing gate and eye.
+  function shrine(open) {
+    return memo('shrine-v2'+open,()=>make(288,96,g=>{
+      const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
+      const P=(points,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(...points[0]);for(const p of points.slice(1))g.lineTo(...p);g.closePath();g.fill();};
+      const dark='#302b43',shadow='#484058',mid='#797184',light='#aca5b4',edge='#cdc4c0';
+      R(0,42,288,54,dark);R(4,46,280,48,mid);
+      // Great central hall, receding roof and pediment.
+      P([[64,36],[94,12],[194,12],[224,36],[224,92],[64,92]],dark);
+      P([[67,34],[96,13],[192,13],[221,34]],'#4e526b');
+      P([[78,32],[101,15],[143,15],[130,32]],'#85849b');
+      for(let x=96;x<200;x+=12)R(x,16,1,15,'#34364c');
+      R(68,34,152,7,light);R(69,41,150,51,mid);
+      for(let y=44;y<91;y+=10){R(69,y,150,1,shadow);for(let x=72+(y%20?6:0);x<220;x+=20)R(x,y,1,9,shadow);}
+      P([[111,35],[144,19],[177,35]],dark);P([[116,34],[144,22],[172,34]],light);
+      P([[138,30],[144,24],[150,30],[144,35]],'#65cbb5');R(143,27,2,5,'#d3ffe6');
+      // Two massive defensive towers, with crenellations, courses and arrow slits.
+      for(const x of [5,217]){
+        R(x,13,66,79,dark);R(x+3,16,60,72,mid);
+        R(x+3,16,7,72,light);R(x+55,17,8,70,shadow);
+        R(x-2,11,70,10,dark);R(x,13,66,5,light);
+        for(let k=0;k<4;k++){R(x+k*17,4,12,12,dark);R(x+k*17+1,5,10,6,light);}
+        for(let y=24;y<88;y+=9){R(x+4,y,56,1,shadow);for(let j=x+12+(y%2?9:0);j<x+59;j+=18)R(j,y,1,8,shadow);}
+        for(let y of [34,58]){R(x+28,y,10,17,dark);R(x+29,y,2,15,light);R(x+32,y+4,4,11,'#262331');}
+        R(x-2,88,70,5,light);R(x-3,93,72,3,shadow);
+      }
+      // Grand entry portal. The actual door occupies only the central 32px tile.
+      for(const x of [103,174]){R(x,42,11,51,dark);R(x+2,43,7,49,light);R(x+2,45,2,42,edge);R(x-2,39,15,5,light);R(x-2,88,15,5,shadow);}
+      P([[114,91],[114,58],[122,45],[144,36],[166,45],[174,58],[174,91]],dark);
+      P([[119,91],[119,59],[126,48],[144,40],[162,48],[169,59],[169,91]],light);
+      P([[126,95],[126,62],[131,54],[144,47],[157,54],[162,62],[162,95]],'#211c32');
+      if(!open){
+        P([[128,94],[128,63],[132,56],[144,49],[156,56],[160,63],[160,94]],'#575168');
+        for(let x=132;x<160;x+=6)R(x,63,1,31,'#302b42');
+        R(143,60,2,34,'#9c929f');R(133,76,22,2,'#8f839b');
+        P([[144,63],[151,72],[144,82],[137,72]],'#68dac1');R(143,69,2,7,'#d8ffe4');
+      }else{R(131,84,26,2,'#777086');R(129,90,30,3,'#575163');}
+      // Raised eye stone at the right of the gate; actual interactive eye sprite is drawn here.
+      P([[166,72],[176,62],[186,72],[186,90],[166,90]],dark);R(169,73,14,15,'#a49bae');
+      // Moss, worn foundations and horizontal stone ledges.
+      for(let x=0;x<288;x+=16){R(x,93,15,3,shadow);if(hash(x,93,5)>.58){R(x+3,89,8,2,'#68865a');R(x+5,87,3,2,'#8ca66a');}}
+    },{levels:26,inkMix:.5}));
   }
   const well = () => memo('well', () => make(32, 32, (g) => { blob(g, 16, 18, 13, '#d8d4e0', '#9a96a8', '#5a566a', 11); const w = g.createRadialGradient(14, 16, 1, 16, 18, 9); w.addColorStop(0, '#a8e0ff'); w.addColorStop(1, '#2a6ab8'); g.fillStyle = w; g.beginPath(); g.ellipse(16, 18, 8.5, 6.5, 0, 0, 7); g.fill(); }));
   const flame = k => memo(`flame${k}`, () => make(16, 20, (g) => { const sx = [0, 1, -1][k]; const fg = g.createRadialGradient(8, 14, 1, 8, 11, 9); fg.addColorStop(0, '#ffffff'); fg.addColorStop(0.3, '#fff070'); fg.addColorStop(0.65, '#ff9a2a'); fg.addColorStop(1, '#d83a1a'); g.fillStyle = fg; g.beginPath(); g.moveTo(8 + sx, 1 + k); g.quadraticCurveTo(14, 10, 12, 15); g.quadraticCurveTo(8, 19, 4, 15); g.quadraticCurveTo(2, 10, 8 + sx, 1 + k); g.fill(); }, {outline: false}));
@@ -403,7 +455,7 @@
         for (let k = 0; k < n; k++) { const fx = X + 4 + hash(tx, ty, k * 3) * 24, fy = Y + 4 + hash(tx, ty, k * 3 + 1) * 24, col = F[Math.floor(hash(tx, ty, k * 3 + 2) * F.length)]; g.fillStyle = '#2e6a30'; g.fillRect(fx, fy + 2, 1, 3); g.fillStyle = col; g.fillRect(fx - 1, fy, 3, 2); g.fillRect(fx, fy - 1, 1, 4); g.fillStyle = '#ffe070'; g.fillRect(fx, fy, 1, 1); }
       }
       if (ch === 'T') { g.fillStyle = 'rgba(10,30,10,.35)'; g.beginPath(); g.ellipse(X + 16, Y + 28, 22, 8, 0, 0, 7); g.fill(); }
-      if (ch === 'h' && tile(tx - 1, ty) !== 'h' && tile(tx, ty - 1) !== 'h') { g.fillStyle = 'rgba(10,30,10,.3)'; g.fillRect(X + 4, Y + 90, 92, 8); g.drawImage(house(['red', 'blue', 'brown', 'green'][houseN++ % 4]), X, Y); }
+      if (ch === 'h' && tile(tx - 1, ty) !== 'h' && tile(tx, ty - 1) !== 'h') { g.fillStyle = 'rgba(10,30,10,.3)'; g.fillRect(X + 4, Y + 90, 92, 8); g.save();g.imageSmoothingEnabled=false;g.drawImage(house(['red', 'blue', 'brown', 'green'][houseN++ % 4]), X-8, Y-20, 112, 116);g.restore(); }
       if (ch === 'b') { g.fillStyle = 'rgba(10,30,10,.3)'; g.beginPath(); g.ellipse(X + 16, Y + 27, 14, 5, 0, 0, 7); g.fill(); g.drawImage(bush(theme), X, Y + 1); }
       if (ch === 'C' && outdoor(theme)) g.drawImage(boulder(true), X, Y + 1);
       if (ch === 'C' && !outdoor(theme)) { g.strokeStyle = '#1a1226'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X + 10, Y + 6); g.lineTo(X + 16, Y + 16); g.lineTo(X + 12, Y + 26); g.moveTo(X + 16, Y + 16); g.lineTo(X + 24, Y + 18); g.stroke(); }
@@ -423,11 +475,12 @@
       }
       if (ch === 'X' && outdoor(theme) && ty > 0 && hash(tx, ty, 2) > 0.5) { g.strokeStyle = '#4af0c8'; g.globalAlpha = 0.8; g.lineWidth = 1; g.beginPath(); g.moveTo(X + 8, Y + 12); g.lineTo(X + 16, Y + 8); g.lineTo(X + 24, Y + 12); g.moveTo(X + 16, Y + 8); g.lineTo(X + 16, Y + 22); g.stroke(); g.globalAlpha = 1; }
     }
+    if(game.state.room==='over:2,-1')g.drawImage(shrine(!!game.state.flags.gate),3*TS,0);
     // trees stand in the scene (drawn by the renderer so you can walk behind them)
     for (let ty = 0; ty < 10; ty++) for (let tx = 0; tx < 15; tx++) if (tile(tx, ty) === 'T') sprites.push({x: tx * TS + 16 - 32, y: ty * TS + 32 - 76 + 2, foot: ty * TS + 30, img: tree(Math.floor(hash(tx, ty, 6) * 3), theme)});
     return {canvas: c, trees: sprites};
   }
 
-  const api = {A, TS, hero, slime, bat, archer, knight, warden, person, chest, sign, item, eye, crystal, tree, bush, boulder, house, forge, well, flame, heartIcon, room, PAL};
+  const api = {A, TS, hero, slime, bat, archer, knight, warden, person, chest, sign, item, eye, crystal, tree, bush, boulder, house, forge, shrine, well, flame, heartIcon, room, PAL};
   root.ValeArt = api;
 })(typeof self !== 'undefined' ? self : this);

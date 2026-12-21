@@ -223,7 +223,7 @@ const tapped = new Set();
       case 'warden': flashSprite(e, ART.warden(e.st, t), bx - 40 + (e.st === 'windup' ? (t % 2 ? 2 : -2) : 0), by - 70); break;
       case 'npc':
         if(e.shop){
-          sprite(ART.forge(Math.floor(t/9)%3,g.def().theme==='dun'),bx-22,by-57);
+          sprite(ART.forge(Math.floor(t/9)%3,g.def().theme==='dun'),bx-30,by-72);
         }else sprite(ValeChars.sprite(e.who==='elder'?'elder':'girl','down',Math.floor(t/40)%2?1:0),e.x*AR+4,e.y*AR-1);
         break;
       case 'heir': sprite(ValeChars.sprite('heir', 'down', Math.floor(t / 40) % 2 ? 1 : 0), e.x * AR + 4, e.y * AR - 1); break;
