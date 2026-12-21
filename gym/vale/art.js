@@ -213,6 +213,8 @@
       else if (name === 'bombs' || name === 'bombsP') { blob(g, 10, 12, 6.5, '#8a8ad8', '#3a3a7a', '#141432'); g.fillStyle = '#c8a040'; g.fillRect(9, 3, 2.4, 3.5); g.fillStyle = '#ffd34d'; g.beginPath(); g.arc(11.5, 2.5, 1.8, 0, 7); g.fill(); g.fillStyle = '#ff7a3a'; g.fillRect(12, 1, 1.4, 1.4); }
       else if (name === 'key') { g.fillStyle = lin(g, 0, 2, 0, 18, ['#fff4a0', '#ffc830', '#b8801a']); g.beginPath(); g.arc(10, 6, 4.5, 0, 7); g.fill(); g.fillRect(8.6, 9, 2.8, 9); g.fillRect(11, 13, 4, 2); g.fillRect(11, 16, 3, 2); g.fillStyle = '#7a5410'; g.beginPath(); g.arc(10, 6, 1.8, 0, 7); g.fill(); }
       else if (name === 'bow') { g.strokeStyle = '#a8763a'; g.lineWidth = 2.4; g.beginPath(); g.arc(4, 10, 9, -1.15, 1.15); g.stroke(); g.strokeStyle = '#f0e8d0'; g.lineWidth = 0.7; g.beginPath(); g.moveTo(7.6, 2); g.lineTo(7.6, 18); g.stroke(); }
+      else if(name==='axe'){g.fillStyle='#633b23';g.fillRect(9,5,3,14);g.fillStyle='#b98246';g.fillRect(9,6,1,12);g.fillStyle='#536678';g.fillRect(3,2,13,8);g.fillStyle='#d9e9f2';g.fillRect(2,3,3,6);g.fillRect(13,3,4,6);g.fillStyle='#f4fbff';g.fillRect(3,3,12,1);}
+      else if(name==='manuscript'){g.fillStyle='#805b36';g.fillRect(3,2,14,16);g.fillStyle='#f4dfaa';g.fillRect(5,3,10,14);g.fillStyle='#946c43';for(let y=6;y<15;y+=3)g.fillRect(7,y,6,1);}
       else if (name === 'boomerang') { g.fillStyle = lin(g, 2, 2, 18, 18, ['#ffb060', '#c8602a', '#7a3418']); g.beginPath(); g.moveTo(2, 3); g.lineTo(17, 3); g.quadraticCurveTo(17, 7, 13, 7); g.lineTo(7, 7); g.lineTo(7, 13); g.quadraticCurveTo(7, 17, 3, 17); g.lineTo(2, 3); g.fill(); g.fillStyle = '#ffd34d'; g.fillRect(3, 4, 3, 3); }
       else if (name === 'relic') { blob(g, 10, 10, 7, '#fff8c0', '#ff9a3a', '#a83a1a'); g.fillStyle = '#fff'; g.fillRect(7, 6, 2, 3); }
     }));
@@ -403,6 +405,7 @@
         else if (h > 0.992) k = Math.min(5, k + 1);
         set(i, G[k]); continue;
       }
+      if(ch==='I'){const glint=(lx+ly+tx*3+ty*5)%17===0;set(i,glint?[225,250,255]:lx===0||ly===0?[116,177,204]:[161,216,235]);continue;}
       if (ch === 'w') { // water: deeper in the middle, foam at the shore
         let near = 99; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (tile(tx + dx, ty + dy) !== 'w') near = Math.min(near, dx === 1 ? TS - lx : dx === -1 ? lx : dy === 1 ? TS - ly : ly);
         const k = near < 2 + vnoise(x, y, 4) * 3 ? 5 : near < 6 ? 4 : Math.min(3, Math.floor(1 + vnoise(x, y, 14, 6) * 2.6 + b * 0.4));
