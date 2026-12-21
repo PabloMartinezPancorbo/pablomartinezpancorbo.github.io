@@ -72,6 +72,9 @@
         if (L.wrist) { R(x, 20 + b + dy + reach, 2, 1, B1); P(x, 20 + b + dy + reach, G1); }
         R(x, 21 + b + dy + reach, 2, 2, L.armor ? T3 : S1); P(x + 1, 22 + b + dy + reach, L.armor ? T4 : S2);
       });
+      if(L.workApron){R(9,18+b,6,4,L.workApron[0]);R(8,22+b,8,5,L.workApron[0]);R(15,22+b,1,5,L.workApron[1]);R(8,27+b,8,1,L.workApron[1]);if(!up){P(10,19+b,G1);P(13,19+b,G2);R(10,24+b,4,1,L.workApron[1]);}}
+      if(L.book&&!up){R(3,18+b,5,6,'#503244');R(4,19+b,4,4,'#a97447');R(5,20+b,2,2,'#eadcb6');R(3,24+b,5,1,'#eee0c5');}
+      if(L.basket&&!up){R(16,21+b,6,5,'#996b3c');R(17,20+b,4,1,'#d8aa67');R(18,21+b,2,1,'#73b358');R(17,23+b,4,1,'#d5a65d');P(16,25+b,'#694c2f');}
       if (L.staff && !up) { R(19, 6 + b, 1, 24, '#8a5a2a'); P(19, 6 + b, '#c8945a'); R(18, 3 + b, 3, 3, L.gem); P(18, 3 + b, '#ffffff'); }
       if (L.quiver && up) { R(13, 14 + b, 3, 9, '#7a4a24'); R(13, 13 + b, 1, 2, '#e8e0c8'); R(15, 12 + b, 1, 3, '#e8e0c8'); }
       if (extra.bow && !up) { R(19, 13 + b, 1, 12, '#a8763a'); P(18, 13 + b, '#a8763a'); P(18, 24 + b, '#a8763a'); R(18, 14 + b, 1, 10, extra.aim ? '#ffffff' : null); if (extra.aim) { R(13, 18 + b, 6, 1, '#c8945a'); P(12, 18 + b, '#e8eef8'); } }
@@ -111,6 +114,13 @@
         R(5, 5 + b, 2, len - 4, H2); R(17, 5 + b, 2, len - 4, H3); P(5, 5 + b, H1);
         if (up) { R(6, 6 + b, 12, len - 5, H2); R(8, 7 + b, 2, len - 7, H1); R(16, 7 + b, 1, len - 6, H3); }
         if (st === 'bob') { R(16, 2 + b, 3, 2, L.gem); P(17, 2 + b, '#ffffff'); }
+      } else if(st==='braids'){
+        R(6,2+b,12,5,H2);R(7,1+b,10,1,H2);R(8,2+b,4,1,H1);R(6,6+b,12,1,H3);
+        for(const x of [5,17]){R(x,5+b,2,9,H2);R(x,12+b,2,6,H3);for(let y=7;y<17;y+=3)P(x+(x===5?0:1),y+b,H1);R(x,15+b,2,1,L.hairTie||L.gem);}
+        if(up){R(7,6+b,10,9,H2);R(8,7+b,2,7,H1);R(15,7+b,1,8,H3);}
+      } else if(st==='bun'){
+        R(9,0+b,6,3,H2);R(10,0+b,3,1,H1);R(6,3+b,12,4,H2);R(8,3+b,4,1,H1);P(6,7+b,H3);P(17,7+b,H3);
+        if(up){R(7,6+b,10,7,H2);R(10,8+b,4,4,H1);R(10,12+b,4,1,H3);}
       } else if(st==='buzz'){
         R(7,3+b,10,3,H2);R(8,3+b,8,1,H1);R(6,5+b,2,3,H3);R(16,5+b,2,3,H3);if(up)R(7,6+b,10,7,H2);
       } else if(st==='curls'){
@@ -124,6 +134,13 @@
         if (up) { R(7, 5 + b, 10, 8, H2); R(8, 5 + b, 3, 6, H1); R(15, 6 + b, 2, 7, H3); }
         if (!up) { R(9, 7 + b, 2, 1, H2); R(13, 7 + b, 2, 1, H2); }
         if (L.beard && !up) { R(8, 11 + b, 8, 5, H1); R(9, 15 + b, 6, 2, H2); R(15, 11 + b, 1, 5, H3); P(11, 11 + b, S3); P(12, 11 + b, S3); }
+      }
+      if(L.headband){R(6,5+b,12,1,L.headband[0]);R(6,6+b,12,1,L.headband[1]);if(!up)P(11,5+b,G1);}
+      if(!up){
+        if(L.glasses){for(const x of [8,12]){R(x,8+b,4,1,L.glasses);R(x,10+b,4,1,L.glasses);P(x,9+b,L.glasses);P(x+3,9+b,L.glasses);}P(11,9+b,L.glasses);P(12,9+b,L.glasses);}
+        if(L.freckles){P(8,11+b,S3);P(10,10+b,S3);P(15,11+b,S3);}
+        if(L.shortBeard){R(8,11+b,8,2,H3);R(9,13+b,6,1,H2);R(11,11+b,2,1,S3);}
+        if(L.earring){P(6,10+b,L.earring);P(17,11+b,L.earring);}
       }
       if (L.crown) { R(8, 0 + b, 8, 2, L.gold[0]); P(8, -1 + b, L.gold[0]); P(11, -1 + b, L.gold[0]); P(12, -1 + b, L.gold[0]); P(15, -1 + b, L.gold[0]); P(11, 1 + b, L.gem); P(12, 1 + b, L.gem); R(8, 1 + b, 8, 1, L.gold[1]); P(11, 0 + b, '#ffffff'); }
     }, {ss: 1, levels: 256, dither: 0, inkMix: 0.6});
@@ -159,6 +176,9 @@
     R(ax - (act ? 2 : 0), ay + b, act ? 4 : 2, 2, L.armor ? T2 : S2); if (L.wrist) R(ax + (act ? 1 : 0), ay + b + (act ? 0 : 2), act ? 1 : 2, act ? 2 : 1, B1);
     R(ax + (act ? 2 : 0), ay + b + (act ? 0 : 3), 2, 2, L.armor ? T3 : S1);
     if (extra.bow) { R(17, 12 + b, 1, 13, '#a8763a'); P(16, 12 + b, '#a8763a'); P(16, 24 + b, '#a8763a'); R(16, 13 + b, 1, 11, extra.aim ? null : '#f0e8d0'); if (extra.aim) { R(10, 18 + b, 8, 1, '#c8945a'); P(18, 18 + b, '#e8eef8'); R(12, 13 + b, 1, 5, '#f0e8d0'); R(12, 19 + b, 1, 5, '#f0e8d0'); } }
+    if(L.workApron){R(11,18+b,5,4,L.workApron[0]);R(10,22+b,7,5,L.workApron[0]);R(16,22+b,1,5,L.workApron[1]);R(10,27+b,7,1,L.workApron[1]);}
+    if(L.book){R(16,18+b,5,6,'#503244');R(17,19+b,3,4,'#a97447');R(17,24+b,4,1,'#eee0c5');}
+    if(L.basket){R(17,21+b,6,5,'#996b3c');R(18,20+b,4,1,'#d8aa67');P(20,21+b,'#73b358');R(18,23+b,4,1,'#d5a65d');}
     if (L.scarf) { const [F1, F2, F3] = L.scarf; R(9, 13 + b, 7, 2, F2); R(10, 13 + b, 3, 1, F1); R(9, 14 + b, 7, 1, F3); }
     // head in profile
     if (L.hair_style === 'helmet') {
@@ -178,11 +198,18 @@
       const len = st === 'long' ? 16 : 10;
       R(8, 2 + b, 9, 5, H2); R(9, 2 + b, 4, 1, H1); R(7, 4 + b, 5, len - 2, H2); R(7, 5 + b, 1, len - 4, H1); R(11, 6 + b, 1, len - 5, H3); P(16, 6 + b, H2);
       if (st === 'bob') { R(12, 2 + b, 3, 2, L.gem); P(13, 2 + b, '#ffffff'); }
-    } else if(st==='buzz'){R(9,3+b,8,3,H2);R(8,4+b,3,5,H3);R(10,3+b,6,1,H1);}
+    } else if(st==='braids'){R(8,2+b,9,5,H2);R(9,2+b,4,1,H1);R(7,5+b,3,12,H2);R(7,12+b,2,6,H3);for(let y=7;y<17;y+=3)P(7,y+b,H1);R(7,15+b,2,1,L.hairTie||L.gem);}
+    else if(st==='bun'){R(6,2+b,5,4,H2);R(7,2+b,3,1,H1);R(8,3+b,9,4,H2);R(9,3+b,3,1,H1);R(8,6+b,3,6,H3);}
+    else if(st==='buzz'){R(9,3+b,8,3,H2);R(8,4+b,3,5,H3);R(10,3+b,6,1,H1);}
     else if(st==='curls'){R(8,2+b,9,6,H2);R(7,4+b,5,8,H2);for(const [x,y]of [[7,2],[10,0],[13,1],[15,2],[6,5],[7,8],[10,10]]){R(x,y+b,2,2,H3);P(x,y+b,H1);}}
     else if(st==='mohawk'){R(9,4+b,8,2,H3);R(10,0+b,4,6,H2);R(10,0+b,2,4,H1);R(8,3+b,2,4,H3);}
     else if(st==='tendrils'){R(8,2+b,9,5,H2);R(10,0+b,2,4,H1);R(14,0+b,2,4,H1);R(7,4+b,4,11,H2);R(6,8+b,2,8,H1);R(9,13+b,2,4,H3);}
     else if (st === 'elder') { R(9, 3 + b, 8, 3, H1); R(8, 5 + b, 4, 6, H2); if (L.beard) { R(14, 11 + b, 5, 5, H1); R(15, 15 + b, 3, 2, H2); } }
+    if(L.headband){R(8,5+b,9,1,L.headband[0]);R(8,6+b,9,1,L.headband[1]);}
+    if(L.glasses){R(14,8+b,4,1,L.glasses);R(14,10+b,4,1,L.glasses);P(14,9+b,L.glasses);P(17,9+b,L.glasses);R(11,8+b,3,1,L.glasses);}
+    if(L.freckles){P(14,11+b,S3);P(15,10+b,S3);}
+    if(L.shortBeard){R(14,11+b,4,2,H3);R(15,13+b,3,1,H2);}
+    if(L.earring)P(12,11+b,L.earring);
     if (L.crown) { R(11, 0 + b, 6, 2, G1); P(11, -1 + b, G1); P(14, -1 + b, G1); P(16, -1 + b, G1); P(14, 1 + b, L.gem); }
     if (L.staff) { R(19, 6 + b, 1, 24, '#8a5a2a'); R(18, 3 + b, 3, 3, L.gem); P(18, 3 + b, '#ffffff'); }
   }
@@ -225,7 +252,25 @@
   }
 
   // public: cached sprites
-  LOOKS.archivist={...LOOKS.elder,skin:['#c58d65','#9b603d','#69412f'],hair:['#756680','#3e374a','#231e2c'],hair_style:'curls',beard:false,staff:false,top:['#c1e0c5','#699d8e','#386c63','#254d48']};
+  // Each named NPC has their own persistent appearance. Skin colour, hair,
+  // profession and name are independent, and fantastical residents are ordinary
+  // neighbours. No random rolls on room entry, so identities remain recognisable.
+  const C=root.ValeCast;
+  const skin=key=>C.SKINS[key].colors,hair=key=>C.HAIR[key].colors;
+  const civilian=(tone,colour,style,top,options={})=>({...LOOKS.hero,skin:skin(tone),hair:hair(colour),hair_style:style,top,body:'straight',cape:null,scarf:null,amulet:false,pouch:false,wrist:false,gem:'#e1b76b',iris:'#493b44',...options});
+  LOOKS.elder={...LOOKS.elder,skin:skin('tan'),body:'straight',scale:.94};
+  LOOKS.vaelric=civilian('fair','chestnut','long',['#f2ce93','#b97d43','#79502e','#4a3023'],{body:'broad',book:true,pouch:true,earring:'#ffd480',iris:'#648a95'});
+  LOOKS.forgekeeper=civilian('deep','black','buzz',['#b9b4a8','#796d60','#4b403c','#302829'],{body:'broad',workApron:['#925c39','#603923'],shortBeard:true,wrist:true,headband:['#987345','#513623']});
+  LOOKS.girl=civilian('brown','black','braids',['#f0a4a6','#bd596d','#7f3448','#502337'],{body:'curved',robe:true,hairTie:'#8af1c9',gem:'#6be1c1',earring:'#ffd480',scale:.90});
+  LOOKS.archivist=civilian('deep','black','bun',['#c1e0c5','#699d8e','#386c63','#254d48'],{robe:true,glasses:'#e7c786',book:true,body:'straight',earring:'#e7c786'});
+  LOOKS.smith=civilian('fair','auburn','spiky',['#e0b681','#ae7354','#71482e','#493126'],{body:'broad',freckles:true,workApron:['#604b64','#392f40'],wrist:true});
+  LOOKS.nahla=civilian('yellow','silver','long',['#d8b7ed','#9871b4','#63457f','#412b56'],{body:'curved',robe:true,scarf:['#faeab6','#ca9c63','#9b6c3c'],earring:'#ace8ff',iris:'#965da8'});
+  LOOKS.cook=civilian('tan','black','bob',['#ffdb9b','#c9894e','#8c5439','#513b2b'],{body:'curved',robe:true,apron:true,basket:true,gem:'#e6a8bb'});
+  LOOKS.soren=civilian('brown','chestnut','bun',['#9ab4e5','#536f9a','#34476c','#202d49'],{body:'broad',shortBeard:true,pouch:true,scarf:['#f0d181','#c5a051','#836538']});
+  LOOKS.aki=civilian('fair','black','bob',['#a5d4d4','#519a9c','#30676b','#204349'],{body:'straight',headband:['#ee9c98','#a94c54'],scarf:['#e9a09e','#bd515c','#74344a'],scale:.92});
+  LOOKS.ivara=civilian('green','violet','curls',['#e0c6a1','#b38c62','#73573e','#4f3c2c'],{body:'curved',robe:true,basket:true,earring:'#f4c58b',iris:'#675899'});
+  LOOKS.miroven=civilian('blue','silver','mohawk',['#cfb5ec','#9776b7','#60477f','#403054'],{body:'broad',cape:['#b3dfde','#69b3b1','#3e7578'],pouch:true,headband:['#f5df8b','#af883f'],iris:'#406d94'});
+  LOOKS.shrineforge=civilian('brown','silver','braids',['#bac6d9','#758ca5','#4c5e71','#303f51'],{body:'straight',workApron:['#ac7854','#684c35'],hairTie:'#7adbc0',gem:'#9ce7dc',wrist:true,scale:.95});
   function customLook(who,person,rival){
     const C=root.ValeCast, base=LOOKS[who];
     if(!person||!C||!['hero','heir'].includes(who))return base;
@@ -244,8 +289,10 @@
     const key = `${who}|${face}|${frame}|${act}|${extra.bow ? 1 : 0}${extra.aim ? 1 : 0}|${JSON.stringify(extra.person||null)}|${!!extra.rival}`;
     if(cache[key])return cache[key];
     const look=customLook(who,extra.person,extra.rival),img=draw(look,face,frame,act,extra);
-    if(!look.child)return cache[key]=img;
-    const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(img,3,7,18,25);return cache[key]=c;
+    if(!look.child&&!look.scale)return cache[key]=img;
+    const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
+    const w=look.child?18:Math.round(W*look.scale),h=look.child?25:Math.round(H*look.scale);
+    g.drawImage(img,Math.floor((W-w)/2),H-h,w,h);return cache[key]=c;
   }
   const memo = (k, f) => cache[k] || (cache[k] = f());
   root.ValeChars = {sprite, LOOKS, W, H,

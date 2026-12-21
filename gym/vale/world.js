@@ -21,9 +21,10 @@
       'T.,.......b...T',
       'TTTTTT...TTTTTT']),
       spawns: [
-        {k: 'npc', x: 6, y: 3, who: 'elder', say: ['Elder Maren: {hero}, the Warden of the old shrine has woken and carried off {target}!', 'Take my sword and shield. Hold the sword button to charge a spin: while you spin, arrows break against your blade.', 'Hold the shield button to block whatever comes at your face. The shrine lies north-east, past the forest.']},
-        {k: 'npc', x: 11, y: 6, who: 'vaelric', say: ['Vaelric: Please find my family manuscript in Whisperwood.']},
-        {k: 'npc', x: 3, y: 7, who: 'merchant', shop: 'Emberford forge'},
+        {k: 'npc', x: 6, y: 3, who: 'elder', name:'Maren', say: ['Elder Maren: {hero}, the Warden of the old shrine has woken and carried off {target}!', 'Take my sword and shield. Hold the sword button to charge a spin: while you spin, arrows break against your blade.', 'Hold the shield button to block whatever comes at your face. The shrine lies north-east, past the forest.']},
+        {k: 'npc', x: 11, y: 6, who: 'vaelric', name:'Vaelric', say: ['Vaelric: Please find my family manuscript in Whisperwood.']},
+        {k: 'npc', x: 3, y: 7, who: 'forgekeeper', name:'Odren', shop: 'Emberford forge'},
+        {k:'npc',x:2,y:5,who:'girl',name:'Tessa',say:['Tessa: I saw strange lights in Whisperwood. Take care beyond the village.']},
         {k: 'pickup', x: 5, y: 5, item: 'rupee5'},
         {k: 'sign', x: 4, y: 8, say: ['The well of Emberford: drink to heal. East: the meadow. The forge sells supplies and sword upgrades.']},
       ]},
@@ -94,12 +95,13 @@
       spawns: [{k: 'chest', x: 7, y: 3, item: 'heart', id: 'grotto-heart'}, {k: 'pickup', x: 5, y: 5, item: 'rupee5'}, {k: 'pickup', x: 9, y: 5, item: 'rupee5'}]},
 
     'over:-1,0': {name:'Emberford archive',theme:'over',music:'village',rows:R(["TTTTTTTTTTTTTTT", "T..HHHHHHH....T", "T..HHHHHHH..,.T", "T..HHHHHHH....T", "T..sssssss=....", "T..sssssss=====", "T.,...=........", "T.b.,===.,b...T", "T..,..=....,..T", "TTTTTT...TTTTTT"]),spawns:[
-      {k:'npc',x:5,y:4,who:'archivist',say:['Archivist Imani: Welcome to the town archive. We preserve the history of Emberford and the stories of all its people.','The plaza and gardens are open to everyone. The village forge is east of here.']},
-      {k:'npc',x:9,y:5,who:'smith',say:['Rowan: I need redstone ore.']},
+      {k:'npc',x:5,y:4,who:'archivist',name:'Imani',say:['Archivist Imani: Welcome to the town archive. We preserve the history of Emberford and the stories of all its people.','The plaza and gardens are open to everyone. The village forge is east of here.']},
+      {k:'npc',x:9,y:5,who:'smith',name:'Rowan',say:['Rowan: I need redstone ore.']},
+      {k:'npc',x:12,y:3,who:'nahla',name:'Nahla',face:'left',say:['Nahla: I travel between the hills and the coast collecting stories. Imani always has a new one for me.']},
       {k:'sign',x:11,y:6,say:['Archive plaza. South: the village gardens. East: the village square.']}
     ]},
-    'over:0,1': {name:"Emberford commons",theme:'over',music:'village',rows:R(["TTTTTT...TTTTTT","T.hhh.....hhh.T","T.hhh.....hhh.T","T.hhh.....hhh.T",".......=......T",".......=......T",".......=......T","T.....===.....T","T.,.........,.T","TTTTTTTTTTTTTTT"]),spawns:[{"k":"npc","x":9,"y":6,"who":"cook","say":["Mira: My family recipe is missing."]}]},
-    'over:-1,1': {name:"Emberford gardens",theme:'over',music:'village',rows:R(["TTTTTT...TTTTTT","T.,.........,.T","T..b.......b..T","T.....===.....T","T..............","T.....===......","T.....===......","T..b.......b..T","T.,.........,.T","TTTTTT...TTTTTT"]),spawns:[{"k":"sign","x":5,"y":3,"say":["North: the town archive. East: the commons."]}]},
+    'over:0,1': {name:"Emberford commons",theme:'over',music:'village',rows:R(["TTTTTT...TTTTTT","T.hhh.....hhh.T","T.hhh.....hhh.T","T.hhh.....hhh.T",".......=......T",".......=......T",".......=......T","T.....===.....T","T.,.........,.T","TTTTTTTTTTTTTTT"]),spawns:[{"k":"npc","x":9,"y":6,"who":"cook","name":"Mira","say":["Mira: My family recipe is missing."]},{k:"npc",x:4,y:6,who:"soren",name:"Soren",face:"right",say:["Soren: The free fountain is in the village square. A rest before the woods can save your life."]},{k:"npc",x:12,y:7,who:"aki",name:"Aki",say:["Aki: The commons is the best place to swap stories after a long journey."]}]},
+    'over:-1,1': {name:"Emberford gardens",theme:'over',music:'village',rows:R(["TTTTTT...TTTTTT","T.,.........,.T","T..b.......b..T","T.....===.....T","T..............","T.....===......","T.....===......","T..b.......b..T","T.,.........,.T","TTTTTT...TTTTTT"]),spawns:[{"k":"sign","x":5,"y":3,"say":["North: the town archive. East: the commons."]},{k:"npc",x:3,y:4,who:"ivara",name:"Ivara",face:"right",say:["Ivara: The gardens are for everyone. If you head south, bring a shield to the knight arena."]},{k:"npc",x:11,y:6,who:"miroven",name:"Miroven",face:"left",say:["Miroven: I come from the mist coast. Emberford is a good place to call home."]}]},
 
     'over:-1,2': {name:'Emberford knight arena',theme:'arena',rows:R(["XXXXXX...XXXXXX","X.............X","X..i.......i..X","X.............X","X.............X","X.............X","X.............X","X..i.......i..X","X.............X","XXXXXXXXXXXXXXX"]),onClear:{chest:{x:7,y:5,item:'axe',id:'knight-axe'}},spawns:[{k:'knight',x:7,y:5},{k:'sign',x:3,y:2,say:['Defeat the knight to earn the throwing axe.']}]},
     // ---------------- the Warden's shrine ----------------
@@ -115,7 +117,7 @@
       'Xi.....u.....iX',
       'XXXXXXXXXXXXXXX']),
       warps: {'7,8': {room: 'over:2,-2', x: 7, y: 4}},
-      spawns: [{k: 'slime', x: 3, y: 2}, {k: 'slime', x: 11, y: 2}, {k: 'npc', x: 12, y: 7, who: 'merchant', shop: 'Shrine forge'}, {k:'pickup',x:11,y:7,item:'rupee5'}]},
+      spawns: [{k: 'slime', x: 3, y: 2}, {k: 'slime', x: 11, y: 2}, {k: 'npc', x: 12, y: 7, who: 'shrineforge', name:'Kaito', shop: 'Shrine forge'}, {k:'pickup',x:11,y:7,item:'rupee5'}]},
     'dun:0,-1': {name: 'Hall of doors', theme: 'dun', rows: R([
       'XXXXXXXBXXXXXXX',
       'X.............X',
