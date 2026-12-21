@@ -10,13 +10,14 @@
   // ---- palettes, after lush handheld fantasy art ----
   const PAL = {
     over: {grass: ['#2e6a30', '#4a9038', '#6cb444', '#8cc850', '#b4dc68', '#d4ec88'], dirt: ['#7a5432', '#a07444', '#c09458', '#d8b070', '#ecd090'], flower: ['#ffc830', '#ff9a2a', '#ff7ab0', '#ffffff', '#b07ae0']},
+    coast: {grass:['#a18e64','#bba676','#d2bd88','#e4d0a0','#f0dcb2','#ffebc4'],dirt:['#9d7950','#b99262','#c8ac77','#dec592','#efe0b3'],flower:['#ffad91','#f4d492','#e1f5c0','#d9edff']},
     forest: {grass: ['#1e4e30', '#2e6a3a', '#3e8a44', '#58a84e', '#7cc45a', '#a0dc70'], dirt: ['#5a4430', '#7a5c3c', '#9a7a50', '#b89868', '#d0b484'], flower: ['#ffffff', '#c8a8ff', '#ffd860', '#ff8ac0', '#a8e0ff']},
     dun: {stone: ['#3a3050', '#4e4468', '#62587e', '#786c94', '#9286ac', '#b0a4c8'], moss: ['#3a6a3a', '#5a8a4a', '#7aa85a'], rune: '#4af0c8'},
     cave: {stone: ['#3a2a20', '#54402e', '#6e543a', '#8a6c4a', '#a8885e', '#c4a478'], moss: ['#4a6a3a', '#6a8a4a', '#8aa85a'], rune: '#ffb050'},
     arena: {stone: ['#6a5a48', '#8a7860', '#a89478', '#c4b090', '#d8c8a8', '#ece0c4'], moss: ['#6a8a4a', '#8aa85a', '#a8c070'], rune: '#ffd34d'},
   };
   const paletteOf = theme => PAL[theme] || PAL.over;
-  const outdoor = theme => theme === 'over' || theme === 'forest';
+  const outdoor = theme => theme === 'over' || theme === 'forest' || theme === 'coast';
 
   // ---------------------------------------------------------------- sprites --------------------------------
   // the hero: messy auburn hair, a teal scarf, a red tunic and a blue cape
@@ -312,6 +313,8 @@
       else if (name === 'bombs' || name === 'bombsP') { blob(g, 10, 12, 6.5, '#8a8ad8', '#3a3a7a', '#141432'); g.fillStyle = '#c8a040'; g.fillRect(9, 3, 2.4, 3.5); g.fillStyle = '#ffd34d'; g.beginPath(); g.arc(11.5, 2.5, 1.8, 0, 7); g.fill(); g.fillStyle = '#ff7a3a'; g.fillRect(12, 1, 1.4, 1.4); }
       else if (name === 'key') { g.fillStyle = lin(g, 0, 2, 0, 18, ['#fff4a0', '#ffc830', '#b8801a']); g.beginPath(); g.arc(10, 6, 4.5, 0, 7); g.fill(); g.fillRect(8.6, 9, 2.8, 9); g.fillRect(11, 13, 4, 2); g.fillRect(11, 16, 3, 2); g.fillStyle = '#7a5410'; g.beginPath(); g.arc(10, 6, 1.8, 0, 7); g.fill(); }
       else if (name === 'bow') { g.strokeStyle = '#a8763a'; g.lineWidth = 2.4; g.beginPath(); g.arc(4, 10, 9, -1.15, 1.15); g.stroke(); g.strokeStyle = '#f0e8d0'; g.lineWidth = 0.7; g.beginPath(); g.moveTo(7.6, 2); g.lineTo(7.6, 18); g.stroke(); }
+      else if(name==='frostWand'){g.strokeStyle='#3b4c67';g.lineWidth=4;g.beginPath();g.moveTo(4,17);g.lineTo(13,7);g.stroke();g.strokeStyle='#b8e1de';g.lineWidth=1.5;g.stroke();g.fillStyle='#4f94d7';g.beginPath();g.moveTo(10,7);g.lineTo(13,1);g.lineTo(18,4);g.lineTo(16,10);g.closePath();g.fill();g.fillStyle='#d8ffff';g.fillRect(13,3,3,3);g.fillStyle='#88eaf3';g.fillRect(12,7,3,2);}
+      else if(name==='tidePearl'){blob(g,10,10,7,'#f7fff8','#a6ded8','#496e90');g.fillStyle='#ffffff';g.fillRect(7,6,3,2);}
       else if(name==='axe'){g.fillStyle='#633b23';g.fillRect(9,5,3,14);g.fillStyle='#b98246';g.fillRect(9,6,1,12);g.fillStyle='#536678';g.fillRect(3,2,13,8);g.fillStyle='#d9e9f2';g.fillRect(2,3,3,6);g.fillRect(13,3,4,6);g.fillStyle='#f4fbff';g.fillRect(3,3,12,1);}
       else if(name==='manuscript'){g.fillStyle='#805b36';g.fillRect(3,2,14,16);g.fillStyle='#f4dfaa';g.fillRect(5,3,10,14);g.fillStyle='#946c43';for(let y=6;y<15;y+=3)g.fillRect(7,y,6,1);}
       else if (name === 'boomerang') { g.fillStyle = lin(g, 2, 2, 18, 18, ['#ffb060', '#c8602a', '#7a3418']); g.beginPath(); g.moveTo(2, 3); g.lineTo(17, 3); g.quadraticCurveTo(17, 7, 13, 7); g.lineTo(7, 7); g.lineTo(7, 13); g.quadraticCurveTo(7, 17, 3, 17); g.lineTo(2, 3); g.fill(); g.fillStyle = '#ffd34d'; g.fillRect(3, 4, 3, 3); }
@@ -514,6 +517,31 @@
 
   // ---------------------------------------------------------------- the room background -------------------
   // Everything that doesn't move is baked once per room (and rebuilt when a wall breaks or a bush is cut).
+  function tideHut(v=0){
+    return memo('tide-hut'+v,()=>make(80,86,g=>{
+      const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
+      const poly=(pts,c,edge='#473b32')=>{g.fillStyle=c;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();if(edge){g.strokeStyle=edge;g.lineWidth=1.5;g.stroke();}};
+      // Raised platform, pilings and hand-woven walls.
+      for(const x of [12,30,51,68]){R(x,56,5,27,'#604437');R(x,56,2,27,'#ac8451');}
+      poly([[6,61],[73,61],[79,67],[1,67]],'#aa804d');R(3,67,74,4,'#6a4834');
+      R(13,29,54,32,'#825b41');R(16,31,48,27,'#cfb17a');
+      for(let y=33;y<57;y+=4)R(16,y,48,1,'#aa8855');
+      for(const x of [14,34,63])R(x,30,3,32,'#694835');
+      R(33,43,14,17,'#493a32');R(36,44,8,15,'#6d4a3b');
+      R(20,41,9,8,'#325b65');R(51,41,9,8,'#325b65');R(21,42,6,2,'#90c6be');R(52,42,6,2,'#90c6be');
+      // Curved reed roof with turquoise or ochre woven bands.
+      const roof=v%2?['#b99a57','#dfc27d','#977646']:['#537e72','#8cb79a','#3c625a'];
+      poly([[3,32],[12,20],[27,10],[40,1],[53,10],[68,20],[77,32],[63,34],[40,29],[17,34]],roof[0]);
+      poly([[12,23],[40,3],[68,23],[57,23],[40,12],[23,23]],roof[1],null);
+      for(let y=13;y<=28;y+=4){const d=(y-1)*.97;R(40-d,y,d*2,1,roof[2]);}
+      poly([[3,32],[17,34],[40,29],[63,34],[77,32],[70,37],[40,34],[10,37]],'#704c37');
+      R(39,1,2,10,'#d0c79b');R(28,61,24,2,'#edd5a0');
+      // Coral-shell hanging ornaments and an open front step.
+      for(const x of [17,61]){R(x,36,1,8,'#573e32');R(x-2,44,5,3,v%2?'#87ece1':'#f4c096');}
+      R(30,66,20,4,'#bc8b53');R(32,70,16,3,'#8b5f41');
+    },{levels:30,inkMix:.36}));
+  }
+
   function room(game) {
     const d = game.def(), theme = d.theme, P = paletteOf(theme), W = 480, H = 320;
     const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -529,12 +557,19 @@
     const set = (i, col) => { px[i] = col[0]; px[i + 1] = col[1]; px[i + 2] = col[2]; px[i + 3] = 255; };
     const G = (P.grass || PAL.over.grass).map(hex), D = (P.dirt || PAL.over.dirt).map(hex), S = (P.stone || PAL.dun.stone).map(hex), M = (P.moss || PAL.dun.moss).map(hex);
     const ROCK = ['#3e3e4c', '#5a5a68', '#787884', '#9898a2', '#b8b8c0', '#d8d8dc'].map(hex), MOSS = PAL.dun.moss.map(hex);
-    const waterCol = ['#1e5aa8', '#2a72c8', '#3a8ad8', '#5ab0ec', '#a8dcff', '#e8f8ff'].map(hex);
+    const waterCol = (theme==='coast'?['#125875','#247c97','#2e9da7','#50c6ba','#92e4d3','#e0fff0']:['#1e5aa8', '#2a72c8', '#3a8ad8', '#5ab0ec', '#a8dcff', '#e8f8ff']).map(hex);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const i = (y * W + x) * 4, tx = Math.floor(x / TS), ty = Math.floor(y / TS), ch = tile(tx, ty), lx = x % TS, ly = y % TS;
       const b = bayer(x, y);
+      if(ch==='j'){
+        // Weathered planks, staggered joins and nail heads on raised boardwalk.
+        const plank=Math.floor(ly/8),join=(lx+(plank%2)*16)%32;
+        const wood=[[153,102,61],[172,123,76],[190,140,90],[202,153,99]][(plank+tx+ty)%4];
+        const edge=ly%8===7||join===31,grain=hash(x>>2,y,5)>.88;
+        set(i,edge?[85,59,42]:((lx===3||lx===29)&&ly%8===3?[73,56,43]:grain?[wood[0]-12,wood[1]-9,wood[2]-5]:wood));continue;
+      }
       if(ch==='s'){const k=(Math.floor(lx/8)+Math.floor(ly/8)+tx+ty)%3;set(i,lx%8===0||ly%8===0?[142,130,112]:[[201,185,155],[211,195,167],[193,179,155]][k]);continue;}
-      if (outdoor(theme) && !isWall(ch) && ch !== 'w' && ch !== '^') {
+      if (outdoor(theme) && !isWall(ch) && ch !== 'w' && ch !== 'z' && ch !== '^') {
         // grass with sunlit patches and blades, or a dirt path with soft, worn edges
         const pf = pathF(x, y) + (vnoise(x, y, 7, 3) - 0.5) * 0.45;
         if (pf > 0.5) { const n = vnoise(x, y, 9, 5) * 0.7 + hash(x, y, 1) * 0.3 + b * 0.25; set(i, D[Math.max(0, Math.min(4, Math.floor(n * 4.2)))]); if (hash(x, y, 9) > 0.988) { set(i, D[4]); } continue; }
@@ -547,10 +582,10 @@
         set(i, G[k]); continue;
       }
       if(ch==='I'){const glint=(lx+ly+tx*3+ty*5)%17===0;set(i,glint?[225,250,255]:lx===0||ly===0?[116,177,204]:[161,216,235]);continue;}
-      if (ch === 'w') { // water: deeper in the middle, foam at the shore
-        let near = 99; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (tile(tx + dx, ty + dy) !== 'w') near = Math.min(near, dx === 1 ? TS - lx : dx === -1 ? lx : dy === 1 ? TS - ly : ly);
+      if (ch === 'w' || ch==='z') { // water beneath raised huts
+        let near = 99; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!['w','j','z','edge'].includes(tile(tx + dx, ty + dy))) near = Math.min(near, dx === 1 ? TS - lx : dx === -1 ? lx : dy === 1 ? TS - ly : ly);
         const k = near < 2 + vnoise(x, y, 4) * 3 ? 5 : near < 6 ? 4 : Math.min(3, Math.floor(1 + vnoise(x, y, 14, 6) * 2.6 + b * 0.4));
-        set(i, waterCol[k]); continue;
+        set(i, theme==='coast'&&k<4&&(Math.floor(y+Math.sin(x*.11)*3)%19===0)&&hash(x>>3,y>>2,8)>.42?waterCol[Math.min(k+1,5)]:waterCol[k]); continue;
       }
       if (ch === '^') { // cliff: a grassy lip over a stone face with cracks and moss
         if (ly < 7) { set(i, G[Math.min(5, 2 + Math.floor((vnoise(x, y, 6) + b * 0.3) * 3))]); continue; }
@@ -599,6 +634,16 @@
         for (let k = 0; k < n; k++) { const fx = X + 4 + hash(tx, ty, k * 3) * 24, fy = Y + 4 + hash(tx, ty, k * 3 + 1) * 24, col = F[Math.floor(hash(tx, ty, k * 3 + 2) * F.length)]; g.fillStyle = '#2e6a30'; g.fillRect(fx, fy + 2, 1, 3); g.fillStyle = col; g.fillRect(fx - 1, fy, 3, 2); g.fillRect(fx, fy - 1, 1, 4); g.fillStyle = '#ffe070'; g.fillRect(fx, fy, 1, 1); }
       }
       if (ch === 'T') { g.fillStyle = 'rgba(10,30,10,.35)'; g.beginPath(); g.ellipse(X + 16, Y + 28, 22, 8, 0, 0, 7); g.fill(); }
+      if(ch==='z'&&tile(tx-1,ty)!=='z'&&tile(tx,ty-1)!=='z'){
+        g.drawImage(tideHut(tx<5?0:1),X-7,Y-18,78,86);
+      }
+      if(ch==='j'){
+        // Visible supports at exposed boardwalk edges, not collision obstacles.
+        for(const [dx,dy] of [[-1,0],[1,0],[0,1]])if(tile(tx+dx,ty+dy)==='w'){
+          g.fillStyle='#654631';const px=X+(dx<0?0:dx>0?28:4),py=Y+(dy?27:5);g.fillRect(px,py,4,6);g.fillStyle='#d4ac74';g.fillRect(px,py,4,2);
+          if(dy){g.fillStyle='#815737';g.fillRect(X+22,py,4,6);g.fillStyle='#d4ac74';g.fillRect(X+22,py,4,2);}
+        }
+      }
       if (ch === 'h' && tile(tx - 1, ty) !== 'h' && tile(tx, ty - 1) !== 'h') { g.fillStyle = 'rgba(10,30,10,.3)'; g.fillRect(X + 4, Y + 90, 92, 8); g.save();g.imageSmoothingEnabled=false;g.drawImage(house(['red', 'blue', 'brown', 'green'][houseN++ % 4]), X-8, Y-20, 112, 116);g.restore(); }
       if (ch === 'b') { g.fillStyle = 'rgba(10,30,10,.3)'; g.beginPath(); g.ellipse(X + 16, Y + 27, 14, 5, 0, 0, 7); g.fill(); g.drawImage(bush(theme), X, Y + 1); }
       if (ch === 'C' && outdoor(theme)) g.drawImage(boulder(true), X, Y + 1);
@@ -622,11 +667,27 @@
     if(game.state.room==='over:2,-2')g.drawImage(shrine(),3*TS,0);
     if(game.state.room==='over:-1,0')g.drawImage(archive(),3*TS,TS);
     // trees stand in the scene (drawn by the renderer so you can walk behind them)
+    if(theme==='coast'){
+      // Reef grasses and coral silhouettes in shallow water; a moored canoe.
+      for(let ty=0;ty<10;ty++)for(let tx=0;tx<15;tx++){
+        if(tile(tx,ty)!=='w'||hash(tx,ty,24)<.70)continue;
+        const x=tx*TS+8+hash(tx,ty,26)*12,y=ty*TS+12+hash(tx,ty,27)*10;
+        g.fillStyle='rgba(15,91,100,.40)';g.beginPath();g.ellipse(x,y,7,3,0,0,Math.PI*2);g.fill();
+        g.strokeStyle='rgba(159,236,183,.45)';g.lineWidth=1.5;g.beginPath();g.moveTo(x,y);g.lineTo(x-3,y-8);g.moveTo(x,y);g.lineTo(x+4,y-6);g.moveTo(x,y);g.lineTo(x+1,y-10);g.stroke();
+      }
+      if(d.name==='Tideglass harbour'){
+        const x=43,y=175;g.save();g.translate(x,y);g.rotate(-.16);
+        g.fillStyle='rgba(7,49,65,.40)';g.beginPath();g.ellipse(0,4,13,29,0,0,Math.PI*2);g.fill();
+        g.fillStyle='#634232';g.beginPath();g.moveTo(0,-27);g.quadraticCurveTo(23,0,0,27);g.quadraticCurveTo(-23,0,0,-27);g.closePath();g.fill();
+        g.fillStyle='#c39658';g.beginPath();g.moveTo(0,-21);g.quadraticCurveTo(16,0,0,21);g.quadraticCurveTo(-16,0,0,-21);g.closePath();g.fill();
+        g.fillStyle='#755039';g.fillRect(-8,-7,16,3);g.fillRect(-8,5,16,3);g.strokeStyle='#d8c094';g.lineWidth=1.5;g.beginPath();g.moveTo(4,-17);g.lineTo(19,-23);g.stroke();g.restore();
+      }
+    }
     for (let ty = 0; ty < 10; ty++) for (let tx = 0; tx < 15; tx++) if (tile(tx, ty) === 'T') sprites.push({x: tx * TS + 16 - 32, y: ty * TS + 32 - 76 + 2, foot: ty * TS + 30, img: tree(Math.floor(hash(tx, ty, 6) * 3), theme)});
     return {canvas: c, trees: sprites};
   }
 
-  const api = {A, TS, hero, slime, bat, archer, knight, warden, riftmaw,riftFire,person, chest, sign, item, eye, crystal, tree, bush, boulder, house, forge, archive, shrine, shrineGate, well, flame, heartIcon, room, PAL};
+  const api = {A, TS, hero, slime, bat, archer, knight, warden, riftmaw,riftFire,person, chest, sign, item, eye, crystal, tree, bush, boulder, house, tideHut, forge, archive, shrine, shrineGate, well, flame, heartIcon, room, PAL};
   root.ValeArt = api;
 })(typeof self !== 'undefined' ? self : this);
 

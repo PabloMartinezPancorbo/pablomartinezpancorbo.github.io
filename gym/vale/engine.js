@@ -8,12 +8,12 @@
   const WORLD = isNode ? require('./world.js') : root.ValeWorld;
   const Cast = isNode ? require('./cast.js') : root.ValeCast;
   const T = 16, COLS = 15, ROWS = 10, W = COLS * T, H = ROWS * T;
-  const TRIAL = 'arena:0,0', GATE_TIME = 42;
+  const TRIAL = 'arena:0,0', GATE_TIME = 42, FROST_TICKS=240, FROST_COOLDOWN=300, FROST_RANGE=86;
   const AXE_SPEED=3.4,AXE_LAUNCH=10;
   // Range measured from the player's centre, including the launch offset.
   const axeRange=face=>(AXE_LAUNCH + AXE_SPEED * (face==='left'||face==='right'?34:22))*2/3;
-  const WALK_SOLID = 'ThHoXiCLBDGwb^V';          // blocks walking
-  const SHOT_SOLID = 'ThHoXCLBDGbV';             // blocks arrows (they fly over water, pits and ledges)
+  const WALK_SOLID = 'ThHoXiCLBDGwb^Vz';          // blocks walking
+  const SHOT_SOLID = 'ThHoXCLBDGbVz';             // blocks arrows (they fly over water, pits and ledges)
   const FACE = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]};
   const ENEMY = {
     slime: {w: 12, h: 10, hp: 2, dmg: 1},
@@ -23,7 +23,7 @@
     warden: {w: 28, h: 26, hp: 16, dmg: 2},
     riftmaw:{w:34,h:30,hp:24,dmg:2,fly:true},
   };
-  const ITEMS = ['bow', 'bombs', 'boomerang', 'axe'];
+  const ITEMS = ['bow', 'bombs', 'boomerang', 'axe', 'frostWand'];
   const ITEM_TEXT = {
     axe: 'You earned the throwing AXE! Retrieve it after every throw.',
     bow: 'You found the BOW and 15 arrows! Choose it with the item button, then fire in the direction you face.',
@@ -45,7 +45,7 @@
     const st = g.state = {
       mode, cast: Cast.normalise(cast), time: 0, room: null, entry: null, ents: [], flags: {}, opened: {}, chests: {}, msg: null, shop: null, itemMenu: null, checkpoint: {...WORLD.START}, wave: 0, waveT: 0, won: false, over: false,
       player: {x: 0, y: 0, w: 10, h: 10, face: 'down', kx: 0, ky: 0, hp: 6, maxHp: 6, items: {sword: true, shield: true}, arrows: 0, bombs: 0, keys: 0, rupees: 0, swordLevel: 1, sel: null,
-        sword: {st: 'idle', t: 0, charge: 0, hit: null}, ifr: 0, shieldUp: false, cool: 0, deaths: 0, walk: 0},
+        sword: {st: 'idle', t: 0, charge: 0, hit: null}, ifr: 0, shieldUp: false, cool: 0, frostCool:0, deaths: 0, walk: 0},
       stats: {kills: 0, hurt: 0, blocked: 0, deflected: 0},
     };
     const P = st.player;
@@ -87,7 +87,7 @@
       const ch = tile(tx, ty);
       if (bossShut(tx, ty)) return true;
       if (kind === 'shot') return SHOT_SOLID.includes(ch);
-      if (kind === 'fly') return 'TXhHCLBDG'.includes(ch);
+      if (kind === 'fly') return 'TXhHCLBDGz'.includes(ch);
       if (kind === 'ground') return WALK_SOLID.includes(ch) || ch === 'p';
       return WALK_SOLID.includes(ch);
     }
@@ -203,13 +203,14 @@
     // ---- damage ----
     function hurtEnemy(e, dmg, src, kind) {
       if (e.dead || e.ifr > 0) return false;
+      if(e.k==='riftmaw'&&e.st==='shield'){emit({type:'clank',x:cx(e),y:cy(e)});return false;}
       const ang = Math.atan2(cy(e) - src.y, cx(e) - src.x);
       if (kind === 'boomerang') {
         if (e.k === 'warden'||e.k==='riftmaw') { emit({type: 'clank', x: cx(e), y: cy(e)}); return false; }
         if (e.k !== 'bat') { e.stun = 150; emit({type: 'stun', x: cx(e), y: cy(e)}); return true; }
       }
       // the knight's shield faces where it walks: hit it from the side or behind, or with bombs
-      if (e.k === 'knight' && (kind === 'sword' || kind === 'arrow') && !e.stun) {
+      if (e.k === 'knight' && (kind === 'sword' || kind === 'arrow') && !e.stun && !e.frozen) {
         const [fx, fy] = FACE[e.face]; const tx = src.x - cx(e), ty = src.y - cy(e), n = Math.hypot(tx, ty) || 1;
         if ((fx * tx + fy * ty) / n > 0.45) { emit({type: 'clank', x: cx(e) + fx * 6, y: cy(e) + fy * 6}); if (kind === 'sword') { P.kx = -fx * 2.5; P.ky = -fy * 2.5; } e.kx = Math.cos(ang) * 1.5; e.ky = Math.sin(ang) * 1.5; return false; }
       }
@@ -219,7 +220,9 @@
       // opens after each breath: close-range attacks deal bonus damage then.
       if(e.k==='riftmaw'&&e.st==='recover'&&(kind==='sword'||kind==='spin'))dmg++;
       if (kind === 'arrow') e.embeddedArrows = (e.embeddedArrows || 0) + 1;
+      if(e.frozen>0)dmg*=0.5;
       e.hp -= dmg; e.ifr = 18; e.kx = Math.cos(ang) * 3; e.ky = Math.sin(ang) * 3;
+      if(e.frozen>0)e.kx=e.ky=0;
       if (e.k === 'warden'||e.k==='riftmaw') { e.kx = e.ky = 0; }
       emit({type: 'hit', x: cx(e), y: cy(e), kind});
       if (e.hp <= 0) killEnemy(e);
@@ -374,6 +377,11 @@
       if(edge('attack'))buy(offers[sh.cursor].id);
     }
     function talkTo(e) {
+      if(e.who==='shaman'){
+        if(P.items.frostWand){say(['Oshara: The Frost Wand freezes a normal enemy for four seconds. Ice halves weapon damage; the Warden and Riftmaw are immune.']);return;}
+        if(P.items.tidePearl){P.items.tidePearl=false;P.items.frostWand=true;P.sel='frostWand';P.frostCool=0;emit({type:'chest',item:'frostWand',x:cx(e),y:e.y});say(['Oshara: You returned our sacred tide pearl! Take the Frost Wand and learn the ice spell.','Select the wand and press B to cast. Foes stay frozen for four seconds; weapons deal half damage until the ice melts.','The stone Warden and Riftmaw resist frost. The wand recharges in five seconds.']);return;}
+        P.items.tideQuest=true;say(['Oshara: Our tide pearl was lost to the guardians on the reef. Follow the boardwalk south, recover it and return to me.','In return, I will teach you the ice spell and give you a Frost Wand.']);return;
+      }
       if(e.who==='cook'){
         if(P.items.recipeDone){say(['Mira: Thank you for bringing back our family recipe!']);return;}
         if(P.items.recipe){P.items.recipe=false;P.items.recipeDone=true;P.maxHp+=2;P.hp=P.maxHp;P.rupees+=5;say(['Mira: Our recipe is saved! Take a heart container and five rupees.']);return;}
@@ -423,6 +431,7 @@
     function openChest(e) {
       e.open = true; st.chests[e.id] = true; if(shared)shared.claimed[e.id]=true;
       const it = e.item;
+      if(it==='tidePearl'){P.items.tidePearl=true;emit({type:'chest',item:it,x:cx(e),y:e.y});say(['You recovered the tide pearl. Return it to Shaman Oshara in Tideglass harbour.']);return;}
       if(it==='recipe'||it==='ore'){P.items[it]=true;emit({type:'chest',item:it,x:cx(e),y:e.y});say([it==='recipe'?'You found Mira’s family recipe. Return to the commons.':'You found redstone ore. Return to Rowan at the town archive.']);return;}
       if(it==='manuscript'){P.items.manuscript=true;emit({type:'chest',item:it,x:cx(e),y:e.y});say(['You found Vaelric’s family manuscript. Return it to Vaelric in Emberford.']);return;}
       if(it==='axe'){P.items.axe=true;P.items.axeUnlocked=true;P.sel='axe';}
@@ -437,6 +446,12 @@
     function useItem() {
       if (!P.sel || P.cool > 0) return;
       const [fx, fy] = FACE[P.face];
+      if(P.sel==='frostWand'){
+        if(!P.items.frostWand||P.frostCool>0){emit({type:'empty'});return;}
+        P.frostCool=FROST_COOLDOWN;P.cool=12;
+        st.ents.push({k:'frostBolt',owner:playerId,x:cx(P)-4+fx*7,y:cy(P)-4+fy*7,w:8,h:8,vx:fx*3.2,vy:fy*3.2,rangeLeft:FROST_RANGE-7,t:0});
+        emit({type:'frost-cast',x:cx(P),y:cy(P)});return;
+      }
       if(P.sel==='axe'){
         if(!P.items.axe){emit({type:'empty'});return;}
         P.items.axe=false;P.cool=20;
@@ -492,7 +507,7 @@
     }
     function updatePlayer() {
       const inp = g.input, s = P.sword;
-      if (P.ifr > 0) P.ifr--; if (P.cool > 0) P.cool--;
+      if (P.ifr > 0) P.ifr--; if (P.cool > 0) P.cool--; if(P.frostCool>0)P.frostCool--;
       // pick the next item you own
       if (!manualItems && edge('next')) { const own = ITEMS.filter(i => P.items[i]); if (own.length) { P.sel = own[(own.indexOf(P.sel) + 1) % own.length]; emit({type: 'select'}); } }
       P.shieldUp = !!inp.shield && P.items.shield && (s.st === 'idle' || s.st === 'charge');
@@ -550,7 +565,9 @@
     function towards(e, tx, ty, speed) { const d = Math.hypot(tx - cx(e), ty - cy(e)) || 1; return [(tx - cx(e)) / d * speed, (ty - cy(e)) / d * speed]; }
     function faceTo(e, dx, dy) { e.face = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'); }
     function updateEnemy(e) {
-      e.t++; if (e.ifr > 0) e.ifr--; if (e.cd > 0) e.cd--;
+      if(e.ifr>0)e.ifr--;
+      if(e.frozen>0){e.frozen--;e.kx=e.ky=0;if(!e.frozen)emit({type:'frost-thaw',x:cx(e),y:cy(e)});return;}
+      e.t+=e.k==='riftmaw'&&e.hp/e.maxHp<.30?1.5:1;if(e.cd>0)e.cd--;
       const kind = e.fly ? 'fly' : 'ground';
       if (e.kx || e.ky) { move(e, e.kx, e.ky, kind); e.kx *= 0.75; e.ky *= 0.75; if (Math.abs(e.kx) + Math.abs(e.ky) < 0.1) e.kx = e.ky = 0; }
       if (e.stun > 0) { e.stun--; return; }
@@ -600,7 +617,7 @@
       if (e.k === 'warden') updateWarden(e, d, px, py);
       if(e.k==='riftmaw')updateRiftmaw(e,d,px,py);
       // touching you hurts (stunned enemies are harmless)
-      if (overlap(e, P) && !e.stun && e.st !== 'stunned' && !(e.k==='riftmaw'&&(e.st!=='stalk'||e.t<10))) { const r = hurtPlayer(e.dmg, {x: cx(e), y: cy(e)}, 'contact'); if (r === 'block') { const a = Math.atan2(cy(e) - py, cx(e) - px); e.kx = Math.cos(a) * 3.5; e.ky = Math.sin(a) * 3.5; } }
+      if (overlap(e, P) && !e.stun && e.st !== 'stunned' && !(e.k==='riftmaw'&&!((e.st==='stalk'&&e.t>=10)||e.st==='rush'))) { const r = hurtPlayer(e.dmg, {x: cx(e), y: cy(e)}, 'contact'); if (r === 'block') { const a = Math.atan2(cy(e) - py, cx(e) - px); e.kx = Math.cos(a) * 3.5; e.ky = Math.sin(a) * 3.5; } }
     }
     function updateWarden(e, d, px, py) {
       const angry = e.hp <= 8;
@@ -617,32 +634,59 @@
       } else if (e.st === 'slam' && e.t > 40) { e.st = 'walk'; e.t = 0; }
     }
 
-    // Riftmaw: wings carry the stone beast across debris. The breath direction
-    // is committed at the start of the tell, so it is possible to sidestep it.
-    // At half health the fan widens and the recovery becomes slightly shorter.
+    // Four-step attack pattern: fan of fire, invulnerable shield, wing rush,
+    // and radial flame eruption. Below 30% the phase clock and all movement /
+    // projectile speeds are exactly 1.5 times their normal values.
     function updateRiftmaw(e,d,px,py){
-      const enraged=e.hp<=e.maxHp/2; e.enraged=enraged;
-      if(e.st==='wake'){if(e.t>55){e.st='stalk';e.t=0;emit({type:'roar'});}return;}
+      const enraged=e.hp/e.maxHp<.30,mult=enraged?1.5:1,wide=e.hp<=e.maxHp/2;
+      e.enraged=enraged; e.wide=wide; e.attackRate=mult;
+      const phase=(st,event)=>{e.st=st;e.t=0;if(event)emit({type:event,x:cx(e),y:cy(e)});};
+      const aim=()=>{[e.aimX,e.aimY]=towards(e,px,py,1);if(!e.aimX&&!e.aimY)e.aimY=1;faceTo(e,e.aimX,e.aimY);};
+      const crossed=k=>e.t>=k&&e.t-mult<k;
+      const fire=(angle,speed,offset=11)=>{const dx=Math.cos(angle),dy=Math.sin(angle);st.ents.push({k:'fireball',x:cx(e)-5+dx*offset,y:cy(e)-5+dy*offset,w:10,h:10,vx:dx*speed*mult,vy:dy*speed*mult,t:0});};
+      if(e.st==='wake'){if(e.t>55)phase('stalk','roar');return;}
       if(e.st==='stalk'){
-        if(d>43){const [vx,vy]=towards(e,px,py,enraged?.65:.48);move(e,vx,vy,'fly');faceTo(e,vx,vy);}
-        if((d<100&&e.t>=45)||e.t>=115){[e.aimX,e.aimY]=towards(e,px,py,1);if(!e.aimX&&!e.aimY)e.aimY=1;faceTo(e,e.aimX,e.aimY);e.st='inhale';e.t=0;emit({type:'fire-tell',x:cx(e),y:cy(e)});}
-        return;
+        if(d>43){const [vx,vy]=towards(e,px,py,.48*mult);move(e,vx,vy,'fly');faceTo(e,vx,vy);}
+        if((d<100&&e.t>=45)||e.t>=115){
+          const pattern=['inhale','shield','rushTell','eruptionTell'];const choice=pattern[(e.attackCycle||0)%pattern.length];e.attackCycle=(e.attackCycle||0)+1;aim();
+          phase(choice,{inhale:'fire-tell',shield:'rift-shield',rushTell:'rift-rush-tell',eruptionTell:'rift-eruption-tell'}[choice]);
+        }return;
       }
-      if(e.st==='inhale'){if(e.t>=(enraged?30:42)){e.st='breath';e.t=0;}return;}
+      if(e.st==='shield'){if(e.t>=54)phase('stalk','rift-shield-down');return;}
+      if(e.st==='inhale'){if(e.t>=(wide?30:42))phase('breath');return;}
       if(e.st==='breath'){
-        if(e.t===1||e.t===15||e.t===29){
-          const angle=Math.atan2(e.aimY,e.aimX),spread=enraged?[-.48,-.24,0,.24,.48]:[-.24,0,.24];
-          for(const offset of spread){const a=angle+offset,dx=Math.cos(a),dy=Math.sin(a),speed=enraged?2.25:1.9;st.ents.push({k:'fireball',x:cx(e)-5+dx*11,y:cy(e)-5+dy*11,w:10,h:10,vx:dx*speed,vy:dy*speed,t:0});}
+        for(const k of [1,15,29])if(crossed(k)){
+          const angle=Math.atan2(e.aimY,e.aimX),spread=wide?[-.48,-.24,0,.24,.48]:[-.24,0,.24];
+          for(const offset of spread)fire(angle+offset,1.9);
           emit({type:'fire-breath',x:cx(e),y:cy(e)});
         }
-        if(e.t>=38){e.st='recover';e.t=0;emit({type:'riftmaw-open',x:cx(e),y:cy(e)});}return;
+        if(e.t>=38)phase('recover','riftmaw-open');return;
       }
-      if(e.st==='recover'&&e.t>=(enraged?100:130)){e.st='stalk';e.t=0;}
+      if(e.st==='rushTell'){if(e.t>=40)phase('rush','rift-rush');return;}
+      if(e.st==='rush'){
+        const stop=move(e,e.aimX*1.85*mult,e.aimY*1.85*mult,'fly');
+        if(stop||e.t>=32)phase('recover','riftmaw-open');return;
+      }
+      if(e.st==='eruptionTell'){if(e.t>=42)phase('eruption');return;}
+      if(e.st==='eruption'){
+        if(crossed(1)){const n=wide?12:8,base=Math.atan2(e.aimY,e.aimX);for(let i=0;i<n;i++)fire(base+2*Math.PI*i/n,1.55,18);emit({type:'rift-eruption',x:cx(e),y:cy(e)});}
+        if(e.t>=24)phase('recover','riftmaw-open');return;
+      }
+      if(e.st==='recover'&&e.t>=(wide?100:130))phase('stalk');
     }
 
     // ---- everything else that moves ----
     function updateThing(e) {
       e.t = (e.t || 0) + 1;
+      if(e.k==='frostBolt'){
+        const moveBy=Math.min(3.2,e.rangeLeft)/3.2;e.x+=e.vx*moveBy;e.y+=e.vy*moveBy;e.rangeLeft-=3.2*moveBy;
+        if(solidAt(cx(e),cy(e),'shot')||e.rangeLeft<=0){e.dead=true;return;}
+        for(const o of st.ents)if(o.enemy&&!o.dead&&overlap(e,o)){
+          e.dead=true;
+          if(o.k==='warden'||o.k==='riftmaw'){emit({type:'frost-immune',x:cx(o),y:cy(o)});return;}
+          if(!o.frozen){o.frozen=FROST_TICKS;o.kx=o.ky=0;emit({type:'frost-hit',x:cx(o),y:cy(o)});}return;
+        }return;
+      }
       if(e.k==='axeFlight'){
         const step=Math.min(AXE_SPEED,e.rangeLeft),factor=step/AXE_SPEED;
         const nx=e.x+e.vx*factor,ny=e.y+e.vy*factor;
@@ -759,7 +803,9 @@
       Object.assign(P, d.player || {}); P.hp = P.maxHp;
       const c = st.checkpoint; enterRoom(c.room, c.x * T + 3, c.y * T + 3, 'warp');
     };
-    g.objective = () => st.room===TRIAL&&st.ents.some(e=>e.k==='riftmaw'&&!e.dead) ? 'Defeat '+Cast.riftmawName(st.cast.warden)+'. Dodge or shield its fire; strike the glowing chest after it exhales.' : stage() === 'eye' && st.flags.gate
+    g.objective = () => (st.room==='over:-2,0'||st.room==='over:-2,1')&&!P.items.frostWand
+      ? (P.items.tidePearl?'Tideglass quest: return the tide pearl to Shaman Oshara.':!P.items.tideQuest?'Optional quest: speak to Shaman Oshara on the harbour boardwalk.':st.flags['clear:over:-2,1']?'Tideglass quest: open the chest on the pearl reef.':'Tideglass quest: clear the guardians on the reef south of the harbour.')
+      : st.room===TRIAL&&st.ents.some(e=>e.k==='riftmaw'&&!e.dead) ? 'Defeat '+Cast.riftmawName(st.cast.warden)+'. Dodge its fire and rush; shield against the eruption. Wait out its barrier, then strike the exposed core.' : stage() === 'eye' && st.flags.gate
       ? (st.flags.gateOpeningAt != null ? 'The fortress gate is rising. Wait, then enter the passage.' : 'The lock is released. Face the fortress gate and press A (J/Z on keyboard) to raise it.')
       : OBJECTIVE[stage()].replaceAll('{target}',Cast.target(st.cast));
     g.setCast=cast=>{st.cast=Cast.normalise(cast);if(st.msg?.templates)st.msg.lines=st.msg.templates.map(dialogueLine);};
@@ -779,7 +825,7 @@
     return g;
   }
 
-  const api = {create, T, COLS, ROWS, W, H, ENEMY, ITEMS, FACE};
+  const api = {create, T, COLS, ROWS, W, H, ENEMY, ITEMS, FACE,FROST_TICKS,FROST_COOLDOWN,FROST_RANGE};
   if (isNode) module.exports = api; else root.Vale = api;
 })(typeof self !== 'undefined' ? self : this);
 

@@ -119,7 +119,7 @@
       }
       // 1. a shot is coming: if a spin would be quicker than turning the shield, still block (spin needs a charge)
       if (shots.length && shots[0].along < 46) {
-        const o=shots[0],source=o.e.k==='fireball'?foes.find(e=>e.k==='riftmaw')||o.e:o.e,want=faceOf(cx(source)-px,cy(source)-py);
+        const o=shots[0],want=faceOf(cx(o.e)-o.e.vx*6-px,cy(o.e)-o.e.vy*6-py);
         if (P.face !== want) { turn(inp, want); think('block', 'shield', o.e, 'turning the shield toward the shot'); return inp; }
         inp.shield = true; think('block', 'shield', o.e, 'shield up: the shot is coming at my face'); return inp;
       }
@@ -141,17 +141,32 @@
         const free=(mx,my)=>{
           // Do not sidestep *through* its contact hitbox while the beast is awake.
           const bx=px+mx*9,by=py+my*9;
-          if(t.st==='stalk'&&Math.abs(bx-cx(t))<t.w/2+7&&Math.abs(by-cy(t))<t.h/2+7&&Math.hypot(bx-cx(t),by-cy(t))<=d+1)return false;
+          if((t.st==='stalk'||t.st==='rush')&&Math.abs(bx-cx(t))<t.w/2+7&&Math.abs(by-cy(t))<t.h/2+7&&Math.hypot(bx-cx(t),by-cy(t))<=d+1)return false;
           return [[-5,-5],[-5,5],[5,-5],[5,5]].every(([ox,oy])=>{
           const x=Math.floor((px+mx*9+ox)/g.T),y=Math.floor((py+my*9+oy)/g.T);
           if(x<0||y<0||x>=15||y>=10)return false;
           return !g.WALK_SOLID.includes(g.tile(x,y))&&!['u','p'].includes(g.tile(x,y));
         });};
         const steerSafe=(mx,my)=>{const n=Math.hypot(mx,my)||1;mx/=n;my/=n;for(const [x,y] of [[mx,my],[mx,0],[0,my],[-my,mx],[my,-mx],[-mx,-my]]){const len=Math.hypot(x,y);if(len>.25&&free(x/len,y/len)){inp.dx=x/len;inp.dy=y/len;return true;}}return false;};
+        if(t.st==='shield'){
+          if(P.face!==toward)turn(inp,toward);else{inp.shield=true;if(d<34)steerSafe(-dx,-dy);else if(d>65)steerSafe(dx,dy);}
+          think('guard','shield',t,'Riftmaw’s barrier blocks every weapon; wait for it to fall');return inp;
+        }
+        if(t.st==='rushTell'||t.st==='rush'){
+          const ax=t.aimX||0,ay=t.aimY||0,side=ax*(py-cy(t))-ay*(px-cx(t)),front=ax*(px-cx(t))+ay*(py-cy(t));
+          if(front> -10&&Math.abs(side)<35){const sign=side<0?-1:1;if(steerSafe(-ay*sign,ax*sign)){think('dodge','none',t,'sidestep the marked wing rush');return inp;}}
+          if(P.face!==toward)turn(inp,toward);else inp.shield=true;
+          think('guard','shield',t,'stay outside the rush path');return inp;
+        }
+        if(t.st==='eruptionTell'||t.st==='eruption'){
+          if(P.face!==toward){turn(inp,toward);think('guard','shield',t,'face the radial fire eruption');return inp;}
+          inp.shield=true;if(d<46&&t.st==='eruptionTell')steerSafe(-dx,-dy);
+          think('guard','shield',t,'guard against the expanding ring of fire');return inp;
+        }
         if(t.st==='inhale'||t.st==='breath'){
           if(t.st==='inhale'&&d<36&&steerSafe(-dx,-dy)){think('dodge','none',t,'make room to evade the fire before it launches');return inp;}
           const ax=t.aimX||0,ay=t.aimY||0,side=ax*(py-cy(t))-ay*(px-cx(t)),front=ax*(px-cx(t))+ay*(py-cy(t));
-          if(front>0&&Math.abs(side)<front*(t.enraged?.65:.40)+12){
+          if(front>0&&Math.abs(side)<front*(t.wide?.65:.40)+12){
             const sign=side<0?-1:1;
             if(steerSafe(-ay*sign,ax*sign)){think('dodge','none',t,'Riftmaw has locked its fire direction: sidestep the fan');return inp;}
           }
@@ -162,9 +177,9 @@
           // The last fire volley is still in flight as the core opens.
           // Guard for the first moment before stepping in through the fan.
           if(t.st==='recover'&&t.t<18){if(P.face!==toward)turn(inp,toward);else inp.shield=true;think('guard','shield',t,'let the last volley pass before exploiting the exposed core');return inp;}
-          if(t.st==='recover'&&t.t>=(t.enraged?100:130)-24){
+          if(t.st==='recover'&&t.t>=(t.wide?100:130)-34*(t.attackRate||1)){
             if(P.face!==toward){turn(inp,toward);think('guard','shield',t,'face the boss before retreating');return inp;}
-            inp.shield=true;if(d<38)steerSafe(-dx,-dy);
+            inp.shield=true;if(d<45)steerSafe(-dx,-dy);
             think('guard','shield',t,'the exposed core is closing: retreat behind the shield');return inp;
           }
           const horizontal=toward==='left'||toward==='right',onAxis=horizontal?Math.abs(dy)<t.h/2+8:Math.abs(dx)<t.w/2+8;
@@ -175,7 +190,8 @@
           }
           if(steerSafe(dx,dy)){think('strike','sword',t,'close on the resting boss before the next breath');return inp;}
         }
-        if(d>32){
+        if(t.st==='stalk'&&d<32){if(P.face!==toward)turn(inp,toward);else{inp.shield=true;steerSafe(-dx,-dy);}think('guard','shield',t,'disengage from the boss before contact damage');return inp;}
+        if(d>38){
           if(P.face!==toward){turn(inp,toward);think('guard','shield',t,'face Riftmaw before advancing');return inp;}
           if(steerSafe(dx,dy)){inp.shield=true;think('guard','shield',t,'approach the stone drake behind the shield');return inp;}
         }
@@ -189,7 +205,13 @@
       }
       // choose the weapon for this foe
       let weapon = 'sword', why = '';
-      if(P.items.axe&&d>=24&&d<=Math.min(65,g.axeRange(toward))&&aligned&&g.lineClear(P,t)&&t.k!=='warden'&&(t.k!=='knight'||t.stun)&&t.hp>=2){weapon='axe';why='clear medium-range shot: double arrow damage without consuming ammunition';}
+      if(t.frozen>0){
+        if(d>19){inp.dx=Math.sign(dx)*(Math.abs(dx)>3?1:0);inp.dy=Math.sign(dy)*(Math.abs(dy)>3?1:0);think('strike','sword',t,'frozen enemy cannot attack; approach and deal half damage');return inp;}
+        if(P.face!==toward){turn(inp,toward);think('strike','sword',t,'face the frozen enemy');return inp;}
+        press('attack',inp);think('strike','sword',t,'strike the frozen enemy before it thaws');return inp;
+      }
+      if(P.items.frostWand&&!P.frostCool&&t.k!=='warden'&&t.k!=='riftmaw'&&d>=22&&d<78&&g.lineClear(P,t)&&(t.k==='knight'||foes.length>=2||P.hp<=P.maxHp/2)){weapon='frostWand';why='freeze a threatening foe for four seconds';}
+      else if(P.items.axe&&d>=24&&d<=Math.min(65,g.axeRange(toward))&&aligned&&g.lineClear(P,t)&&t.k!=='warden'&&(t.k!=='knight'||t.stun)&&t.hp>=2){weapon='axe';why='clear medium-range shot: double arrow damage without consuming ammunition';}
       else if ((t.k === 'bat' || t.k === 'archer') && P.items.bow && P.arrows > 0 && d > 34 && g.lineClear(P, t)) { weapon = 'bow'; why = t.k === 'bat' ? 'bats are hard to reach: arrows' : 'archer at range: shoot back'; }
       else if (t.k === 'knight' && !t.stun && P.items.boomerang && !st.ents.some(e => e.k === 'boomerang')) { weapon = 'boomerang'; why = 'stun the knight: its guard drops'; }
       else if (t.k === 'warden') { weapon = t.st === 'stunned' ? 'sword' : (P.bombs > 0 ? 'bombs' : 'sword'); why = t.st === 'stunned' ? 'its core is open: sword!' : 'stone hide: only bombs hurt it'; }
@@ -205,7 +227,7 @@
         const n = Math.hypot(dx, dy) || 1; inp.dx = dx / n; inp.dy = dy / n;
         press('use', inp); think('shoot', weapon, t, why); return inp;
       }
-      if (weapon === 'bow'||weapon==='axe') {
+      if (weapon === 'bow'||weapon==='axe'||weapon==='frostWand') {
         if (!aligned) { if (Math.abs(dx) < Math.abs(dy)) inp.dx = Math.sign(dx); else inp.dy = Math.sign(dy); think('shoot', weapon, t, `${why}; lining up`); return inp; }
         if (P.face !== toward) { turn(inp, toward); think('shoot', weapon, t, `${why}; turning`); return inp; }
         press('use', inp); think('shoot', weapon, t, why); return inp;
