@@ -145,7 +145,7 @@
       if(P.items.bow&&!race&&profileId==='survival'&&!P.items.recipeDone){return P.items.recipe?beside('over:0,1',9,6,'talk','return Mira’s recipe'):openChest('over:1,-2','mira-recipe',11,8,'recover Mira’s recipe');}
       if(P.items.bow&&!race&&profileId==='survival'&&!P.items.oreDone){return P.items.ore?beside('over:-1,0',9,5,'talk','return redstone ore to Rowan'):openChest('over:2,0','rowan-ore',10,1,'recover redstone ore');}
       switch (stage) {
-        case 'bow': return P.items.manuscript ? beside('over:0,0',11,6,'talk','return the manuscript to Daniel for the bow') : openChest('over:1,-1','bow',8,5,'recover Daniel’s manuscript in Whisperwood');
+        case 'bow': return P.items.manuscript ? beside('over:0,0',11,6,'talk','return the manuscript to Vaelric for the bow') : openChest('over:1,-1','bow',8,5,'recover Vaelric’s manuscript in Whisperwood');
         case 'eye': {
           if (st.flags.gate) return {label: st.flags.gateOpeningAt != null ? 'wait for the fortress gate to rise' : 'raise the unlocked fortress gate', act: st.flags.gateOpeningAt != null ? 'arrive' : 'talk', room: 'over:2,-2', stand: [['over:2,-2', 7, 3, 'up']]};
           const stand = [3, 4, 5, 6].map(y => ['over:2,-2', 8, y, 'up']);
@@ -234,7 +234,7 @@
         const target=g.peerPositions().find(p=>Math.hypot(cx(p)-px,cy(p)-py)<70);
         if(target){const dx=cx(target)-px,dy=cy(target)-py,d=Math.hypot(dx,dy),dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
           if(d<20){if(face(g,inp,dir))press('attack',inp);think('pvp','rival within sword reach','sword');return inp;}
-          if(rival.opponentProgress>=rival.ownProgress&&Math.min(Math.abs(dx),Math.abs(dy))<7){const weapon=P.items.axe&&d<=65?'axe':P.items.bow&&P.arrows>0?'bow':null;if(weapon&&g.lineClear(P,target)){if(select(g,inp,weapon)&&face(g,inp,dir))press('use',inp);think('pvp','clear shot at competing rival',weapon);return inp;}}
+          if(rival.opponentProgress>=rival.ownProgress&&Math.min(Math.abs(dx),Math.abs(dy))<7){const weapon=P.items.axe&&d<=Math.min(65,g.axeRange(dir))?'axe':P.items.bow&&P.arrows>0?'bow':null;if(weapon&&g.lineClear(P,target)){if(select(g,inp,weapon)&&face(g,inp,dir))press('use',inp);think('pvp','clear shot at competing rival',weapon);return inp;}}
         }
       }
       // only fight what I can reach on foot (or what flies to me): archers on a ledge are passed by behind the shield

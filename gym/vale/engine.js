@@ -9,6 +9,9 @@
   const Cast = isNode ? require('./cast.js') : root.ValeCast;
   const T = 16, COLS = 15, ROWS = 10, W = COLS * T, H = ROWS * T;
   const TRIAL = 'arena:0,0', GATE_TIME = 42;
+  const AXE_SPEED=3.4,AXE_LAUNCH=10;
+  // Range measured from the player's centre, including the launch offset.
+  const axeRange=face=>(AXE_LAUNCH + AXE_SPEED * (face==='left'||face==='right'?34:22))*2/3;
   const WALK_SOLID = 'ThHoXiCLBDGwb^V';          // blocks walking
   const SHOT_SOLID = 'ThHoXCLBDGbV';             // blocks arrows (they fly over water, pits and ledges)
   const FACE = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]};
@@ -240,7 +243,7 @@
     }
     function spawnRescuedPerson() {
       const ly = Math.abs(cx(P) - 7.5 * T) < 20 && cy(P) < 4 * T ? 5 : 2;
-      spawn({k: 'heir', x: 7, y: ly, say: ['{target}: The curse is broken, and Emberford is safe again!', 'Thank you, hero. Let\'s go home.'], win: true});
+      spawn({k: 'heir', x: 7, y: ly, say: ['{target}: The curse is broken, and Emberford is safe again!', 'Thank you, {hero}. Let\'s go home.'], win: true});
     }
     function hurtPlayer(dmg, src, kind) {
       if (P.ifr > 0 || st.over) return 'none';
@@ -265,7 +268,8 @@
       const c = shared&&shared.aggressive?WORLD.START:st.checkpoint; enterRoom(c.room, c.x * T + 3, c.y * T + 3, 'warp');
       if(!(shared&&shared.aggressive))say(['You wake up at ' + def().name + '. You keep everything you found.']);
     }
-    const say = lines => { st.msg = {lines: lines.map(line=>line.replaceAll('{target}',Cast.target(st.cast))), i: 0}; emit({type: 'msg'}); };
+    const dialogueLine=line=>line.replace(/\{(target|hero)\}/g,(_,key)=>key==='hero'?st.cast.heroName:Cast.target(st.cast));
+    const say = lines => { st.msg = {templates:lines.slice(),lines:lines.map(dialogueLine),i:0}; emit({type:'msg'}); };
 
     // ---- the player ----
     const edge = k => g.input[k] && !g.prev[k];
@@ -375,10 +379,10 @@
         if(P.items.ore){P.items.ore=false;P.items.oreDone=true;P.swordLevel=Math.max(2,P.swordLevel);say(['Rowan: Excellent redstone ore! I have tempered your sword.']);return;}
         say(['Rowan: Bring me redstone ore from the cliffs and I will temper your blade.']);return;
       }
-      if(e.who==='daniel'){
-        if(P.items.bow){say(['Daniel: Thank you for returning my family manuscript!']);return;}
-        if(P.items.manuscript){P.items.manuscript=false;P.items.bow=true;P.arrows+=15;P.sel='bow';emit({type:'chest',item:'bow',x:cx(e),y:e.y});say(['Daniel: My family manuscript! Take this bow and 15 arrows as your reward.']);return;}
-        say(['Daniel: Please recover my family manuscript from Whisperwood, north of the meadow. I will reward you with a bow.']);return;
+      if(e.who==='vaelric'){
+        if(P.items.bow){say(['Vaelric: Thank you for returning my family manuscript!']);return;}
+        if(P.items.manuscript){P.items.manuscript=false;P.items.bow=true;P.arrows+=15;P.sel='bow';emit({type:'chest',item:'bow',x:cx(e),y:e.y});say(['Vaelric: My family manuscript! Take this bow and 15 arrows as your reward.']);return;}
+        say(['Vaelric: {hero}, please recover my family manuscript from Whisperwood, north of the meadow. I will reward you with a bow.']);return;
       }
       if(e.shop){st.shop={name:e.shop,cursor:0,note:'Choose supplies or upgrade your sword.'};emit({type:'shop'});return;}
       const by = e.who && TALK[e.who], f = by && by[stage()], lines = f && f(P);
@@ -415,7 +419,7 @@
       e.open = true; st.chests[e.id] = true; if(shared)shared.claimed[e.id]=true;
       const it = e.item;
       if(it==='recipe'||it==='ore'){P.items[it]=true;emit({type:'chest',item:it,x:cx(e),y:e.y});say([it==='recipe'?'You found Mira’s family recipe. Return to the commons.':'You found redstone ore. Return to Rowan at the town archive.']);return;}
-      if(it==='manuscript'){P.items.manuscript=true;emit({type:'chest',item:it,x:cx(e),y:e.y});say(['You found Daniel’s family manuscript. Return it to Daniel in Emberford.']);return;}
+      if(it==='manuscript'){P.items.manuscript=true;emit({type:'chest',item:it,x:cx(e),y:e.y});say(['You found Vaelric’s family manuscript. Return it to Vaelric in Emberford.']);return;}
       if(it==='axe'){P.items.axe=true;P.items.axeUnlocked=true;P.sel='axe';}
       if (it === 'bow') { P.items.bow = true; P.arrows += 15; P.sel = 'bow'; }
       if (it === 'bombs') { P.items.bombs = true; P.bombs += 8; P.sel = 'bombs'; }
@@ -431,7 +435,7 @@
       if(P.sel==='axe'){
         if(!P.items.axe){emit({type:'empty'});return;}
         P.items.axe=false;P.cool=20;
-        st.ents.push({k:'axeFlight',owner:playerId,x:cx(P)-4+fx*10,y:cy(P)-4+fy*10,w:8,h:8,vx:fx*3.4,vy:fy*3.4,t:0});return;
+        st.ents.push({k:'axeFlight',owner:playerId,x:cx(P)-4+fx*AXE_LAUNCH,y:cy(P)-4+fy*AXE_LAUNCH,w:8,h:8,vx:fx*AXE_SPEED,vy:fy*AXE_SPEED,rangeLeft:axeRange(P.face)-AXE_LAUNCH,t:0});return;
       }
       if (P.sel === 'bow') {
         if (P.arrows <= 0) { emit({type: 'empty'}); return; }
@@ -611,12 +615,13 @@
     function updateThing(e) {
       e.t = (e.t || 0) + 1;
       if(e.k==='axeFlight'){
-        const nx=e.x+e.vx,ny=e.y+e.vy;
+        const step=Math.min(AXE_SPEED,e.rangeLeft),factor=step/AXE_SPEED;
+        const nx=e.x+e.vx*factor,ny=e.y+e.vy*factor;
         const tx=Math.floor((nx+4)/T),ty=Math.floor((ny+4)/T);
         if(tile(tx,ty)==='V'){setTile(tx,ty,'.');emit({type:'cut',x:tx*T+8,y:ty*T+8});}
-        let stop=solidAt(nx+4,ny+4,'shot')||e.t>(e.vx?34:22);
-        if(!stop){e.x=nx;e.y=ny;if(shared?.aggressive){const rival=shared.players.find(o=>o&&o.playerId!==e.owner&&o.state.room===st.room&&!o.state.won&&overlap(e,o.state.player));if(rival){rival.receiveHit(2,{x:cx(e)-e.vx*4,y:cy(e)-e.vy*4},'shot');stop=true;}}for(const o of st.ents){if(o.enemy&&!o.dead&&overlap(e,o)){hurtEnemy(o,2,{x:cx(e)-e.vx*4,y:cy(e)-e.vy*4},'axe');stop=true;break;}}}
-        if(stop){e.dead=true;const a={k:'pickup',item:'axe',owner:e.owner,x:e.x,y:e.y,w:10,h:10,life:Infinity,t:0};st.ents.push(a);if(!shared)droppedAxes.set(st.room,a);}return;
+        let stop=solidAt(nx+4,ny+4,'shot');
+        if(!stop){e.x=nx;e.y=ny;e.rangeLeft-=step;if(shared?.aggressive){const rival=shared.players.find(o=>o&&o.playerId!==e.owner&&o.state.room===st.room&&!o.state.won&&overlap(e,o.state.player));if(rival){rival.receiveHit(2,{x:cx(e)-e.vx*4,y:cy(e)-e.vy*4},'shot');stop=true;}}for(const o of st.ents){if(o.enemy&&!o.dead&&overlap(e,o)){hurtEnemy(o,2,{x:cx(e)-e.vx*4,y:cy(e)-e.vy*4},'axe');stop=true;break;}}}
+        if(stop||e.rangeLeft<=1e-9){e.dead=true;const a={k:'pickup',item:'axe',owner:e.owner,x:cx(e)-5,y:cy(e)-5,w:10,h:10,life:Infinity,t:0};st.ents.push(a);if(!shared)droppedAxes.set(st.room,a);}return;
       }
       if (e.k === 'arrow' || e.k === 'rock') {
         e.x += e.vx; e.y += e.vy;
@@ -722,8 +727,8 @@
     g.objective = () => stage() === 'eye' && st.flags.gate
       ? (st.flags.gateOpeningAt != null ? 'The fortress gate is rising. Wait, then enter the passage.' : 'The lock is released. Face the fortress gate and press A (J/Z on keyboard) to raise it.')
       : OBJECTIVE[stage()].replaceAll('{target}',Cast.target(st.cast));
-    g.setCast=cast=>{const previous=Cast.target(st.cast);st.cast=Cast.normalise(cast);if(st.msg)st.msg.lines=st.msg.lines.map(line=>line.replaceAll(previous,Cast.target(st.cast)));};
-    g.rescueName=()=>Cast.target(st.cast);
+    g.setCast=cast=>{st.cast=Cast.normalise(cast);if(st.msg?.templates)st.msg.lines=st.msg.templates.map(dialogueLine);};
+    g.heroName=()=>st.cast.heroName;g.rescueName=()=>Cast.target(st.cast);g.axeRange=axeRange;
     g.stage = stage; g.gateProgress = gateProgress;
     g.shopOffers=shopOffers;g.shopBuy=buy;g.closeShop=closeShop;
     g.ownedItems=ownedItems;g.chooseItem=chooseItem;g.closeItemMenu=closeItemMenu;

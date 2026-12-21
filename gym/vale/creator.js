@@ -27,15 +27,18 @@
    preview('hero-preview',root.ValeChars.sprite('hero','down',0,0,{person:draft.hero}));
    preview('rescue-preview',root.ValeChars.sprite('heir','down',0,0,{person:draft.rescue}));
    preview('warden-preview',root.ValeArt.warden('idle',0,draft.warden));
+   get('hero-name').value=draft.heroName;get('hero-title').textContent=draft.heroName;
    get('rescue-title').textContent=(draft.rescue.role==='child'?'Child · ':'')+C.target(draft);
    get('warden-title').textContent=C.WARDENS[draft.warden].label;
    for(const part of ['hero','rescue'])for(const key of ['skin','hair']){
     get(part+'-'+key+'-swatch').style.background=choices[key][draft[part][key]].colors[1];
    }
   }
-  get('cast-random').addEventListener('click',()=>{draft=C.randomise();refresh();});
+  get('hero-name').addEventListener('input',()=>{const input=get('hero-name'),limited=Array.from(input.value).slice(0,32).join('');if(input.value!==limited)input.value=limited;draft.heroName=limited;get('hero-title').textContent=C.normalName(draft.heroName);});
+  get('hero-random-name').addEventListener('click',()=>{draft.heroName=C.randomName(C.normalName(draft.heroName));get('hero-name').value=draft.heroName;get('hero-title').textContent=draft.heroName;});
+  get('cast-random').addEventListener('click',()=>{const previous=C.normalName(draft.heroName);draft=C.randomise();if(draft.heroName===previous)draft.heroName=C.randomName(previous);refresh();});
   get('cast-close').addEventListener('click',()=>dialog.close());
-  get('cast-apply').addEventListener('click',()=>{const next=C.normalise(draft),fresh=newQuest;dialog.close();onApply(next,fresh);});
+  get('cast-apply').addEventListener('click',()=>{const next=C.normalise({...draft,heroName:get('hero-name').value}),fresh=newQuest;dialog.close();onApply(next,fresh);});
   return {get open(){return dialog.open;},show(cast,fresh=false,initial=false){
    if(dialog.open)return;newQuest=fresh;draft=C.normalise(cast);get('cast-apply').textContent=fresh?'Start new quest':initial?'Start adventure':'Apply cast';refresh();dialog.showModal();get('cast-apply').focus({preventScroll:true});
   }};

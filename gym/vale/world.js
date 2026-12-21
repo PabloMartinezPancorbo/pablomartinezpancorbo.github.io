@@ -21,8 +21,8 @@
       'T.,.......b...T',
       'TTTTTT...TTTTTT']),
       spawns: [
-        {k: 'npc', x: 6, y: 3, who: 'elder', say: ['Elder Maren: The Warden of the old shrine has woken and carried off {target}!', 'Take my sword and shield. Hold the sword button to charge a spin: while you spin, arrows break against your blade.', 'Hold the shield button to block whatever comes at your face. The shrine lies north-east, past the forest.']},
-        {k: 'npc', x: 11, y: 6, who: 'daniel', say: ['Daniel: Please find my family manuscript in Whisperwood.']},
+        {k: 'npc', x: 6, y: 3, who: 'elder', say: ['Elder Maren: {hero}, the Warden of the old shrine has woken and carried off {target}!', 'Take my sword and shield. Hold the sword button to charge a spin: while you spin, arrows break against your blade.', 'Hold the shield button to block whatever comes at your face. The shrine lies north-east, past the forest.']},
+        {k: 'npc', x: 11, y: 6, who: 'vaelric', say: ['Vaelric: Please find my family manuscript in Whisperwood.']},
         {k: 'npc', x: 3, y: 7, who: 'merchant', shop: 'Emberford forge'},
         {k: 'pickup', x: 5, y: 5, item: 'rupee5'},
         {k: 'sign', x: 4, y: 8, say: ['The well of Emberford: drink to heal. East: the meadow. The forge sells supplies and sword upgrades.']},

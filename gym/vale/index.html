@@ -160,6 +160,11 @@
     .cast-fields { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:7px }
     .cast-field { display:flex; flex-direction:column; min-width:0; gap:3px; color:#e1d4e5; font-size:.72rem }
     .cast-field select { display:block; min-width:0; width:100%; box-sizing:border-box; padding:7px 5px; font:500 .75rem/1.1 var(--mono); border:1px solid #746481; color:#fff2da;background:#393147;border-radius:6px; }
+    .cast-name { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px; align-items:end; margin-bottom:2px }
+    .cast-name input { min-width:0; width:100%; box-sizing:border-box; padding:8px 6px; border:1px solid #746481; color:#fff2da;background:#393147;border-radius:6px; font:500 .83rem/1.1 var(--mono) }
+    .cast-name button { border:1px solid #8a7c92; border-radius:6px; padding:8px 7px; color:#f7ead6;background:#41374e; font:600 .72rem/1.15 var(--mono); cursor:pointer }
+    #hero-title { overflow-wrap:anywhere }
+    @media(max-width:530px){.cast-name{grid-template-columns:1fr}.cast-name button{width:100%}}
     .cast-field span { display:flex; gap:5px;align-items:center }
     .cast-swatch { display:inline-block; width:11px;height:11px;border:1px solid #e6d3b0;border-radius:50%; flex:none }
     .cast-caption { text-align:center; min-height:1.3em; margin:0 0 7px;color:#fff0bf; font-weight:700 }
@@ -206,7 +211,7 @@
           <button type="button" data-mode="brawl-agents-aggressive" aria-pressed="false">Agent vs agent · aggressive brawl</button>
         </div>
       </nav>
-      <div class="cast-toolbar"><span id="cast-summary">Rescue Princess Lyra</span><button id="customise-cast" type="button" aria-haspopup="dialog">Customise adventure</button></div>
+      <div class="cast-toolbar"><span id="cast-summary">Rivenor · Rescue Princess Lyra</span><button id="customise-cast" type="button" aria-haspopup="dialog">Customise adventure</button></div>
       <div id="agent-select-bar" hidden><label for="agent-policy"><b>Active agent</b></label>
         <select id="agent-policy"><option value="balanced">Balanced tactics</option><option value="survival">Survival-first tactics</option><option value="treasure">Treasure-seeker tactics</option></select>
         <span id="agent-desc"></span>
@@ -259,7 +264,7 @@
       <header class="cast-heading"><h2 id="cast-heading">Create your adventure</h2><button id="cast-close" type="button">Close</button></header>
       <div class="cast-main">
         <div class="cast-grid">
-          <section class="cast-card"><h3>Your hero</h3><div class="cast-preview"><canvas id="hero-preview" width="96" height="128" aria-label="Hero sprite preview"></canvas></div><p class="cast-caption">Adventurer</p><div class="cast-fields"><label class="cast-field"><span>Gender</span><select data-cast-field="hero.gender"></select></label><label class="cast-field"><span>Body shape</span><select data-cast-field="hero.body"></select></label><label class="cast-field"><span>Skin tone<i class="cast-swatch" id="hero-skin-swatch" aria-hidden="true"></i></span><select data-cast-field="hero.skin"></select></label><label class="cast-field"><span>Hairstyle</span><select data-cast-field="hero.style"></select></label><label class="cast-field"><span>Hair colour<i class="cast-swatch" id="hero-hair-swatch" aria-hidden="true"></i></span><select data-cast-field="hero.hair"></select></label></div></section>
+          <section class="cast-card"><h3>Your hero</h3><div class="cast-preview"><canvas id="hero-preview" width="96" height="128" aria-label="Hero sprite preview"></canvas></div><p class="cast-caption" id="hero-title">Rivenor</p><div class="cast-fields"><div class="cast-name"><label class="cast-field"><span>Hero name</span><input id="hero-name" type="text" maxlength="64" autocomplete="off" spellcheck="false" placeholder="Up to 32 characters" value="Rivenor"></label><button id="hero-random-name" type="button">Random name</button></div><label class="cast-field"><span>Gender</span><select data-cast-field="hero.gender"></select></label><label class="cast-field"><span>Body shape</span><select data-cast-field="hero.body"></select></label><label class="cast-field"><span>Skin tone<i class="cast-swatch" id="hero-skin-swatch" aria-hidden="true"></i></span><select data-cast-field="hero.skin"></select></label><label class="cast-field"><span>Hairstyle</span><select data-cast-field="hero.style"></select></label><label class="cast-field"><span>Hair colour<i class="cast-swatch" id="hero-hair-swatch" aria-hidden="true"></i></span><select data-cast-field="hero.hair"></select></label></div></section>
           <section class="cast-card"><h3>Who to rescue</h3><div class="cast-preview"><canvas id="rescue-preview" width="96" height="128" aria-label="Rescue character sprite preview"></canvas></div><p class="cast-caption" id="rescue-title">Princess Lyra</p><div class="cast-fields"><label class="cast-field"><span>Status</span><select data-cast-field="rescue.role"></select></label><label class="cast-field"><span>Gender</span><select data-cast-field="rescue.gender"></select></label><label class="cast-field"><span>Skin tone<i class="cast-swatch" id="rescue-skin-swatch" aria-hidden="true"></i></span><select data-cast-field="rescue.skin"></select></label><label class="cast-field"><span>Hairstyle</span><select data-cast-field="rescue.style"></select></label><label class="cast-field"><span>Hair colour<i class="cast-swatch" id="rescue-hair-swatch" aria-hidden="true"></i></span><select data-cast-field="rescue.hair"></select></label><label class="cast-field"><span>Body shape</span><select data-cast-field="rescue.body"></select></label></div></section>
         </div>
         <section class="cast-card cast-boss"><canvas id="warden-preview" width="84" height="76" aria-label="Warden sprite preview"></canvas><div><h3>Antagonist</h3><p class="cast-caption" id="warden-title">Ember Warden</p><label class="cast-field"><span>Warden appearance</span><select data-cast-field="cast.warden"></select></label></div></section>
@@ -298,20 +303,20 @@
       </ul>
     </section>
   </div>
-  <script src="cast.js?v=1"></script>
-  <script src="world.js?v=10"></script>
-  <script src="engine.js?v=14"></script>
+  <script src="cast.js?v=2"></script>
+  <script src="world.js?v=11"></script>
+  <script src="engine.js?v=15"></script>
   <script src="../ui/pix.js?v=1"></script>
   <script src="../ui/gbbox.js?v=2"></script>
   <script src="../arena/fx.js?v=1"></script>
   <script src="art.js?v=9"></script>
   <script src="chars.js?v=2"></script>
-  <script src="agent.js?v=10"></script>
-  <script src="questagent.js?v=15"></script>
+  <script src="agent.js?v=11"></script>
+  <script src="questagent.js?v=16"></script>
   <script src="race.js?v=6"></script>
   <script src="atlas.js?v=2"></script>
-  <script src="creator.js?v=1"></script>
-  <script src="app.js?v=18"></script>
+  <script src="creator.js?v=2"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>
 
