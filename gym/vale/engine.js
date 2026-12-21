@@ -570,7 +570,7 @@
           const [fx, fy] = FACE[e.face]; if (move(e, fx * 0.35, fy * 0.35, kind)) e.face = {up: 'down', down: 'up', left: 'right', right: 'left'}[e.face];
           if (d < 100 && lineClear(e, P)) { e.st = 'pursue'; e.t = 0; }
         } else if (e.st === 'pursue') {
-          if (e.t % 22 === 0) faceTo(e, px - cx(e), py - cy(e));
+          if (e.t % (st.room==='over:-1,2'?100:22) === 0) faceTo(e, px - cx(e), py - cy(e));
           const [vx, vy] = towards(e, px, py, 0.55); move(e, vx, vy, kind);
           if (d > 150) { e.st = 'patrol'; e.t = 0; }
         }
