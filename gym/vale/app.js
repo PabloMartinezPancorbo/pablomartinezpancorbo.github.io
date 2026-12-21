@@ -276,9 +276,10 @@ const tapped = new Set();
       case 'riftmaw': flashSprite(e,ART.riftmaw(e.st,t,g.state.cast.warden,e.enraged,e.face),bx-56,by-98);break;
       case 'fireball': ac.save();ac.translate(cx(e)*AR,cy(e)*AR-5);ac.rotate(Math.atan2(e.vy,e.vx));sprite(ART.riftFire(Math.floor(t/4)%3,g.state.cast.warden),-14,-11);ac.restore();break;
       case 'npc':
-        if(e.shop){
-          sprite(ART.forge(Math.floor(t/9)%3,g.def().theme==='dun'),bx-30,by-72);
-        }else sprite(ValeChars.sprite(e.who==='elder'?'elder':e.who==='archivist'?'archivist':'girl','down',Math.floor(t/40)%2?1:0),e.x*AR+4,e.y*AR-1);
+        if(e.shop)sprite(ART.forge(Math.floor(t/9)%3,g.def().theme==='dun'),bx-30,by-72);
+        // Every resident has a stable individual appearance, including both
+        // forgekeepers. Offset idle poses so neighbours don't bob in sync.
+        sprite(ValeChars.sprite(e.who,e.face||'down',Math.floor((t+e.x*3+e.y*5)/53)%2),bx-12,by-32);
         break;
       case 'heir': sprite(ValeChars.sprite('heir', 'down', Math.floor(t / 40) % 2 ? 1 : 0,0,{person:g.state.cast.rescue}), e.x * AR + 4, e.y * AR - 1); break;
       case 'sign': sprite(ART.sign(), e.x * AR + 1, e.y * AR + 2); break;

@@ -389,7 +389,7 @@
         if(P.items.manuscript){P.items.manuscript=false;P.items.bow=true;P.arrows+=15;P.sel='bow';emit({type:'chest',item:'bow',x:cx(e),y:e.y});say(['Vaelric: My family manuscript! Take this bow and 15 arrows as your reward.']);return;}
         say(['Vaelric: {hero}, please recover my family manuscript from Whisperwood, north of the meadow. I will reward you with a bow.']);return;
       }
-      if(e.shop){st.shop={name:e.shop,cursor:0,note:'Choose supplies or upgrade your sword.'};emit({type:'shop'});return;}
+      if(e.shop){st.shop={name:e.shop,cursor:0,note:(e.name?e.name+': ':'')+'Choose supplies or upgrade your sword.'};emit({type:'shop'});return;}
       const by = e.who && TALK[e.who], f = by && by[stage()], lines = f && f(P);
       say(lines || e.say);
       if (e.who === 'elder') P.talked = true;
