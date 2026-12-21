@@ -173,7 +173,7 @@
             const dx = kx - x, dy = ky - y, n = Math.max(Math.abs(dx), Math.abs(dy));
             if (!n || n > 7 || !(dx === 0 || dy === 0 || Math.abs(dx) === Math.abs(dy))) continue;
             if (!walkable(g, room, x, y)) continue;
-            let clear = true; for (let i = 1; i < n; i++) { const c = g.tileIn(room, x + Math.sign(dx) * i, y + Math.sign(dy) * i); if ('TXhCLBDG'.includes(c)) clear = false; }
+            let clear = true; for (let i = 1; i < n; i++) { const c = g.tileIn(room, x + Math.sign(dx) * i, y + Math.sign(dy) * i); if ('TXhHCLBDG'.includes(c)) clear = false; }
             if (clear) stand.push([room, x, y, [Math.sign(dx), Math.sign(dy)]]);
           }
           return {label: 'throw the boomerang across the pit at the crystal', act: 'throw', item: 'boomerang', room, stand};
@@ -189,8 +189,8 @@
         case 'trial': return {label: 'take the stairs down to the Ember Trial', act: 'arrive', room: 'arena:0,0', stand: [['arena:0,0', 7, 6], ['arena:0,0', 7, 5]]};
         case 'lyra': {
           const ly = ent(g, 'heir',e=>e.win);
-          if (ly) return beside(here, Math.floor(ly.x / T), Math.floor(ly.y / T), 'talk', 'talk to Princess Lyra');
-          return {label: 'find Princess Lyra', act: 'arrive', room: 'arena:0,0', stand: [['arena:0,0', 7, 5]]};
+          if (ly) return beside(here, Math.floor(ly.x / T), Math.floor(ly.y / T), 'talk', 'talk to '+g.rescueName());
+          return {label: 'find '+g.rescueName(), act: 'arrive', room: 'arena:0,0', stand: [['arena:0,0', 7, 5]]};
         }
       }
       return null;
@@ -321,4 +321,5 @@
   const api = {create};
   if (isNode) module.exports = api; else root.ValeQuestAgent = api;
 })(typeof self !== 'undefined' ? self : this);
+
 

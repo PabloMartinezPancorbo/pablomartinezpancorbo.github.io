@@ -1,5 +1,5 @@
 // Ember Vale world: rooms of 15 × 10 tiles (16 px each = 240 × 160, a handheld screen).
-// Tiles: T tree · . ground · , flowers · = path · b bush (cut with the sword) · w water · h house (3 × 3 blocks)
+// Tiles: T tree · . ground · , flowers · = path · b bush (cut with the sword) · w water · h house (3 × 3 blocks) · H archive hall · s paved plaza
 //        o well (heals) · ^ cliff ledge (blocks walking, not arrows) · C cracked rock or wall (bombs)
 //        X dungeon wall · p pit · i torch · u stairs (warp) · K cave mouth (warp) · G fortress gate (eye unlocks, A raises)
 //        L locked door (a key) · B boss door (opened by the crystal) · D shutter (closed while the boss lives)
@@ -21,7 +21,7 @@
       'T.,.......b...T',
       'TTTTTT...TTTTTT']),
       spawns: [
-        {k: 'npc', x: 6, y: 3, who: 'elder', say: ['Elder Maren: The Warden of the old shrine has woken and carried off Princess Lyra!', 'Take my sword and shield. Hold the sword button to charge a spin: while you spin, arrows break against your blade.', 'Hold the shield button to block whatever comes at your face. The shrine lies north-east, past the forest.']},
+        {k: 'npc', x: 6, y: 3, who: 'elder', say: ['Elder Maren: The Warden of the old shrine has woken and carried off {target}!', 'Take my sword and shield. Hold the sword button to charge a spin: while you spin, arrows break against your blade.', 'Hold the shield button to block whatever comes at your face. The shrine lies north-east, past the forest.']},
         {k: 'npc', x: 11, y: 6, who: 'daniel', say: ['Daniel: Please find my family manuscript in Whisperwood.']},
         {k: 'npc', x: 3, y: 7, who: 'merchant', shop: 'Emberford forge'},
         {k: 'pickup', x: 5, y: 5, item: 'rupee5'},
@@ -93,9 +93,13 @@
       warps: {'7,7': {room: 'over:2,0', x: 12, y: 2}},
       spawns: [{k: 'chest', x: 7, y: 3, item: 'heart', id: 'grotto-heart'}, {k: 'pickup', x: 5, y: 5, item: 'rupee5'}, {k: 'pickup', x: 9, y: 5, item: 'rupee5'}]},
 
-    'over:-1,0': {name:"Emberford market",theme:'over',music:'village',rows:R(["TTTTTTTTTTTTTTT","T.hhh.....hhh.T","T.hhh.....hhh.T","T.hhh.....hhh.T","T.....===......","T.....===......","T.....===......","T.hhh.....hhh.T","T.hhh.....hhh.T","TTTTTT...TTTTTT"]),spawns:[{"k":"npc","x":5,"y":3,"who":"merchant","shop":"Emberford market"},{"k":"npc","x":9,"y":5,"who":"smith","say":["Rowan: I need redstone ore."]},{"k":"sign","x":9,"y":6,"say":["South: the village gardens. East: the village square."]}]},
+    'over:-1,0': {name:'Emberford archive',theme:'over',music:'village',rows:R(["TTTTTTTTTTTTTTT", "T..HHHHHHH....T", "T..HHHHHHH..,.T", "T..HHHHHHH....T", "T..sssssss=....", "T..sssssss=====", "T.,...=........", "T.b.,===.,b...T", "T..,..=....,..T", "TTTTTT...TTTTTT"]),spawns:[
+      {k:'npc',x:5,y:4,who:'archivist',say:['Archivist Imani: Welcome to the town archive. We preserve the history of Emberford and the stories of all its people.','The plaza and gardens are open to everyone. The village forge is east of here.']},
+      {k:'npc',x:9,y:5,who:'smith',say:['Rowan: I need redstone ore.']},
+      {k:'sign',x:11,y:6,say:['Archive plaza. South: the village gardens. East: the village square.']}
+    ]},
     'over:0,1': {name:"Emberford commons",theme:'over',music:'village',rows:R(["TTTTTT...TTTTTT","T.hhh.....hhh.T","T.hhh.....hhh.T","T.hhh.....hhh.T",".......=......T",".......=......T",".......=......T","T.....===.....T","T.,.........,.T","TTTTTTTTTTTTTTT"]),spawns:[{"k":"npc","x":9,"y":6,"who":"cook","say":["Mira: My family recipe is missing."]}]},
-    'over:-1,1': {name:"Emberford gardens",theme:'over',music:'village',rows:R(["TTTTTT...TTTTTT","T.,.........,.T","T..b.......b..T","T.....===.....T","T..............","T.....===......","T.....===......","T..b.......b..T","T.,.........,.T","TTTTTT...TTTTTT"]),spawns:[{"k":"sign","x":5,"y":3,"say":["North: the market. East: the commons."]}]},
+    'over:-1,1': {name:"Emberford gardens",theme:'over',music:'village',rows:R(["TTTTTT...TTTTTT","T.,.........,.T","T..b.......b..T","T.....===.....T","T..............","T.....===......","T.....===......","T..b.......b..T","T.,.........,.T","TTTTTT...TTTTTT"]),spawns:[{"k":"sign","x":5,"y":3,"say":["North: the town archive. East: the commons."]}]},
 
     'over:-1,2': {name:'Emberford knight arena',theme:'arena',rows:R(["XXXXXX...XXXXXX","X.............X","X..i.......i..X","X.............X","X.............X","X.............X","X.............X","X..i.......i..X","X.............X","XXXXXXXXXXXXXXX"]),onClear:{chest:{x:7,y:5,item:'axe',id:'knight-axe'}},spawns:[{k:'knight',x:7,y:5},{k:'sign',x:3,y:2,say:['Defeat the knight to earn the throwing axe.']}]},
     // ---------------- the Warden's shrine ----------------
@@ -191,4 +195,5 @@
   const api = {ROOMS, WAVES, START, MERCHANTS};
   if (typeof module !== 'undefined') module.exports = api; else root.ValeWorld = api;
 })(typeof self !== 'undefined' ? self : this);
+
 

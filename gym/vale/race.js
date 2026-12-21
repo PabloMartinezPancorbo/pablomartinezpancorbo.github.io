@@ -6,18 +6,18 @@
   const Quest=isNode?require('./questagent.js'):root.ValeQuestAgent;
   const Fight=isNode?require('./agent.js'):root.ValeAgent;
   const STAGES=['bow','eye','hall','lock','wall','crystal','warden','trial','lyra'];
-  const LABELS=['Find the bow','Open shrine gate','Clear hall','Unlock powder store','Find boomerang','Activate crystal','Defeat Warden','Clear Ember Trial','Reach Lyra'];
+  const LABELS=['Find the bow','Open shrine gate','Clear hall','Unlock powder store','Find boomerang','Activate crystal','Defeat Warden','Clear Ember Trial','Reach rescue target'];
   function progress(game){
     if(game.state.won)return 100;
     const i=Math.max(0,STAGES.indexOf(game.stage()));
     return i+(i===7?Math.min(4,game.state.wave||0)*.1:0);
   }
-  function milestone(game){return game.state.won?'Quest complete':LABELS[Math.max(0,STAGES.indexOf(game.stage()))]+(game.stage()==='trial'&&game.state.room==='arena:0,0'?' · wave '+game.state.wave+'/4':'');}
-  function create({human=false,profiles=['balanced','survival'],seed=1,brawl=false,aggressive=false}={}){
+  function milestone(game){return game.state.won?'Quest complete':game.stage()==='lyra'?'Reach '+game.rescueName():LABELS[Math.max(0,STAGES.indexOf(game.stage()))]+(game.stage()==='trial'&&game.state.room==='arena:0,0'?' · wave '+game.state.wave+'/4':'');}
+  function create({human=false,profiles=['balanced','survival'],seed=1,brawl=false,aggressive=false,cast=null}={}){
     const shared=brawl?{aggressive,rooms:new Map(),flags:{},opened:{},claimed:{},players:[]}:null;
     const lanes=profiles.slice(0,2).map((id,i)=>{
       const isHuman=human&&i===0,profile=Fight.PROFILES[id]?id:'balanced';
-      return {game:V.create({mode:'quest',seed,manualItems:isHuman,shared,playerId:i}),agent:isHuman?null:Quest.create(profile,{race:true}),profile,human:isHuman,
+      return {game:V.create({mode:'quest',seed,manualItems:isHuman,shared,playerId:i,cast}),agent:isHuman?null:Quest.create(profile,{race:true}),profile,human:isHuman,
         label:isHuman?'You':Fight.PROFILES[profile].name,finish:null,failed:false};
     });
     const r={lanes,seed,brawl,shared,ticks:0,winner:null,tie:false,complete:false};
@@ -76,4 +76,5 @@
   const api={create,progress,milestone};
   if(isNode)module.exports=api;else root.ValeRace=api;
 })(typeof self!=='undefined'?self:this);
+
 

@@ -49,20 +49,22 @@
           if (L.armor) P(x + 1, 25, '#ffffff');
         });
       }
-      // torso
-      R(8, 15 + b, 8, 6, T2); R(9, 15 + b, 1, 4, T1); R(15, 15 + b, 1, 6, T3); R(8, 20 + b, 8, 1, T3);
+      // Subtle, independently selectable body silhouettes; physics is unchanged.
+      const shoulder=L.body==='broad'?1:0,hip=L.body==='curved'?1:0,straight=L.body==='straight';
+      R(8-shoulder,15+b,8+shoulder*2,4,T2);R(8,19+b,8,2,T2);
+      R(9-shoulder,15+b,1,4,T1);R(15+shoulder,15+b,1,4,T3);R(15,19+b,1,2,T3);R(8,20+b,8,1,T3);
       if (L.armor) { R(8, 15 + b, 8, 2, T1); P(9, 18 + b, '#ffffff'); R(11, 17 + b, 2, 3, L.cape ? L.cape[1] : T3); P(11, 17 + b, G1); }
       if (!up && !L.armor && !L.robe) { P(11, 15 + b, S2); P(12, 15 + b, S2); P(11, 16 + b, S3); }
       if (!up && L.amulet) { P(10, 16 + b, G2); P(13, 16 + b, G2); P(10, 15 + b, G1); P(13, 15 + b, G1); R(11, 17 + b, 2, 2, L.gem); P(11, 17 + b, '#ffffff'); P(12, 18 + b, '#1a7a68'); }
       // belt, buckle and pouch, then the tunic skirt
-      R(7, 21 + b, 10, 1, B2); R(7, 21 + b, 4, 1, B1);
+      R(7+(straight?1:0)-hip,21+b,10-(straight?2:0)+hip*2,1,B2); R(7+(straight?1:0)-hip,21+b,4,1,B1);
       if (!up) { R(11, 21 + b, 2, 1, G1); P(12, 21 + b, G2); }
       if (L.pouch) { R(up ? 7 : 14, 21 + b, 2, 2, B1); P(up ? 7 : 14, 22 + b, B2); }
-      if (!L.robe) { R(7, 22 + b, 10, 2, T2); P(9, 22 + b, T3); P(12, 23 + b, T3); P(14, 22 + b, T3); R(7, 24 + b, 10, 1, T4); R(7, 22 + b, 1, 2, T1); }
+      if (!L.robe) { const x=7+(straight?1:0)-hip,w=10-(straight?2:0)+hip*2;R(x,22+b,w,2,T2);P(9,22+b,T3);P(12,23+b,T3);P(14,22+b,T3);R(x,24+b,w,1,T4);R(x,22+b,1,2,T1); }
       if (up && L.cape) { const [C1, C2, C3] = L.cape; R(7, 15 + b, 10, 10, C2); R(7, 15 + b, 1, 10, C1); R(16, 15 + b, 1, 10, C3); R(10, 17 + b, 1, 7, C3); R(13, 18 + b, 1, 6, C3); R(7, 25 + b, 10, 1, C3); }
       // arms swing opposite the legs; wristbands with a gold stud
       const sw = walk === 1 ? 1 : walk === 3 ? -1 : 0;
-      [[5, sw], [17, -sw]].forEach(([x, dy], k) => {
+      [[5-shoulder, sw], [17+shoulder, -sw]].forEach(([x, dy], k) => {
         const reach = act && k === 1 && !up ? 2 : 0;
         R(x, 15 + b, 2, 3, T2); R(x, 15 + b, 2, 1, T1); P(k ? x + 1 : x, 16 + b, T3);
         if (L.armor) { R(x - 1, 14 + b, 4, 2, T1); P(x - 1, 15 + b, T3); }
@@ -92,7 +94,7 @@
       P(6, 9 + b, S2); P(6, 10 + b, S3); P(17, 9 + b, S3); P(17, 10 + b, S3);
       if (!up) {
         for (const ex of [9, 13]) { R(ex, 8 + b, 2, 3, L.eye); P(ex + 1, 8 + b, '#ffffff'); P(ex, 10 + b, L.iris); }
-        R(11, 11 + b, 2, 1, S3); P(8, 10 + b, '#f2a0a0'); P(15, 10 + b, '#f2a0a0');
+        R(11, 11 + b, 2, 1, S3); P(8,10+b,S2); P(15,10+b,S2);
         if (L.hair_style !== 'elder') { R(9, 7 + b, 2, 1, H3); R(13, 7 + b, 2, 1, H3); }
       }
       // hair
@@ -109,6 +111,14 @@
         R(5, 5 + b, 2, len - 4, H2); R(17, 5 + b, 2, len - 4, H3); P(5, 5 + b, H1);
         if (up) { R(6, 6 + b, 12, len - 5, H2); R(8, 7 + b, 2, len - 7, H1); R(16, 7 + b, 1, len - 6, H3); }
         if (st === 'bob') { R(16, 2 + b, 3, 2, L.gem); P(17, 2 + b, '#ffffff'); }
+      } else if(st==='buzz'){
+        R(7,3+b,10,3,H2);R(8,3+b,8,1,H1);R(6,5+b,2,3,H3);R(16,5+b,2,3,H3);if(up)R(7,6+b,10,7,H2);
+      } else if(st==='curls'){
+        R(6,2+b,12,6,H2);for(const [x,y] of [[5,4],[6,1],[9,0],[12,1],[15,0],[17,2],[18,5],[5,7],[17,7]]){R(x,y+b,2,2,H3);P(x,y+b,H1);}if(up){R(6,7+b,12,6,H2);for(let x=7;x<17;x+=3)P(x,10+b,H1);}
+      } else if(st==='mohawk'){
+        R(7,4+b,10,2,H3);R(10,1+b,4,6,H2);R(11,0+b,2,5,H1);P(13,0+b,H2);if(up)R(10,6+b,4,7,H2);
+      } else if(st==='tendrils'){
+        R(7,2+b,10,5,H2);R(9,0+b,2,5,H1);R(13,0+b,2,5,H1);R(5,4+b,2,8,H2);R(17,4+b,2,8,H3);R(4,8+b,2,7,H1);R(18,8+b,2,7,H2);R(5,14+b,1,3,H3);R(18,14+b,1,3,H3);if(up){R(7,6+b,10,8,H2);R(10,7+b,2,8,H1);}
       } else if (st === 'elder') {
         R(7, 3 + b, 10, 3, H1); R(6, 5 + b, 2, 6, H2); R(16, 5 + b, 2, 6, H3); P(8, 3 + b, '#ffffff');
         if (up) { R(7, 5 + b, 10, 8, H2); R(8, 5 + b, 3, 6, H1); R(15, 6 + b, 2, 7, H3); }
@@ -136,11 +146,11 @@
         R(x - 1, 28 - l, 5, 1, O1); R(x - 1, 29 - l, 5, 2, O2); P(x + 3, 29 - l, O1); R(x - 1, 31 - l, 5, 1, O3);
       });
     }
-    R(9, 15 + b, 7, 6, T2); R(9, 15 + b, 2, 5, T1); R(15, 15 + b, 1, 6, T3); R(9, 20 + b, 7, 1, T3);
+    const sh=L.body==='broad'?1:0,hip=L.body==='curved'?1:0; R(9-sh,15+b,7+sh,4,T2);R(9,19+b,7,2,T2);R(9-sh,15+b,2,4,T1);R(15,15+b,1,6,T3);R(9,20+b,7,1,T3);
     if (L.armor) { R(9, 15 + b, 7, 2, T1); P(10, 17 + b, '#ffffff'); }
     if (L.amulet) { P(15, 16 + b, G2); R(15, 17 + b, 1, 2, L.gem); }
-    R(8, 21 + b, 9, 1, B2); R(14, 21 + b, 2, 1, G1); if (L.pouch) R(9, 21 + b, 2, 2, B1);
-    if (!L.robe) { R(8, 22 + b, 9, 2, T2); P(11, 23 + b, T3); R(8, 24 + b, 9, 1, T4); }
+    R(8-hip,21+b,9+hip,1,B2); R(14,21+b,2,1,G1); if (L.pouch) R(9, 21 + b, 2, 2, B1);
+    if (!L.robe) { R(8-hip,22+b,9+hip,2,T2);P(11,23+b,T3);R(8-hip,24+b,9+hip,1,T4); }
     if (L.quiver) { R(7, 14 + b, 3, 9, '#7a4a24'); R(7, 12 + b, 1, 3, '#e8e0c8'); R(9, 11 + b, 1, 4, '#e8e0c8'); }
     // the near arm swings; in the action pose it reaches forward
     const ax = act ? 15 : [14, 12, 10, 12][walk], ay = act ? 17 : 18;
@@ -157,7 +167,7 @@
     }
     if (L.hair_style === 'hood') { R(7, 2 + b, 11, 12, T2); R(8, 2 + b, 3, 8, T1); R(7, 12 + b, 11, 2, T3); R(13, 6 + b, 5, 7, '#1a1420'); R(14, 11 + b, 4, 2, S3); P(16, 9 + b, L.eye); P(4, 10 + b, T2); R(5, 9 + b, 2, 4, T3); return; }
     R(10, 5 + b, 8, 8, S2); R(11, 6 + b, 3, 2, S1); P(18, 9 + b, S2); P(18, 10 + b, S3); R(11, 12 + b, 6, 1, S3);
-    R(15, 8 + b, 2, 3, L.eye); P(16, 8 + b, '#ffffff'); P(15, 10 + b, L.iris); R(16, 11 + b, 2, 1, S3); P(14, 10 + b, '#f2a0a0');
+    R(15, 8 + b, 2, 3, L.eye); P(16, 8 + b, '#ffffff'); P(15, 10 + b, L.iris); R(16, 11 + b, 2, 1, S3); P(14,10+b,S2);
     P(12, 9 + b, S3); P(12, 10 + b, S3);
     const st = L.hair_style;
     if (st === 'spiky') {
@@ -168,7 +178,11 @@
       const len = st === 'long' ? 16 : 10;
       R(8, 2 + b, 9, 5, H2); R(9, 2 + b, 4, 1, H1); R(7, 4 + b, 5, len - 2, H2); R(7, 5 + b, 1, len - 4, H1); R(11, 6 + b, 1, len - 5, H3); P(16, 6 + b, H2);
       if (st === 'bob') { R(12, 2 + b, 3, 2, L.gem); P(13, 2 + b, '#ffffff'); }
-    } else if (st === 'elder') { R(9, 3 + b, 8, 3, H1); R(8, 5 + b, 4, 6, H2); if (L.beard) { R(14, 11 + b, 5, 5, H1); R(15, 15 + b, 3, 2, H2); } }
+    } else if(st==='buzz'){R(9,3+b,8,3,H2);R(8,4+b,3,5,H3);R(10,3+b,6,1,H1);}
+    else if(st==='curls'){R(8,2+b,9,6,H2);R(7,4+b,5,8,H2);for(const [x,y]of [[7,2],[10,0],[13,1],[15,2],[6,5],[7,8],[10,10]]){R(x,y+b,2,2,H3);P(x,y+b,H1);}}
+    else if(st==='mohawk'){R(9,4+b,8,2,H3);R(10,0+b,4,6,H2);R(10,0+b,2,4,H1);R(8,3+b,2,4,H3);}
+    else if(st==='tendrils'){R(8,2+b,9,5,H2);R(10,0+b,2,4,H1);R(14,0+b,2,4,H1);R(7,4+b,4,11,H2);R(6,8+b,2,8,H1);R(9,13+b,2,4,H3);}
+    else if (st === 'elder') { R(9, 3 + b, 8, 3, H1); R(8, 5 + b, 4, 6, H2); if (L.beard) { R(14, 11 + b, 5, 5, H1); R(15, 15 + b, 3, 2, H2); } }
     if (L.crown) { R(11, 0 + b, 6, 2, G1); P(11, -1 + b, G1); P(14, -1 + b, G1); P(16, -1 + b, G1); P(14, 1 + b, L.gem); }
     if (L.staff) { R(19, 6 + b, 1, 24, '#8a5a2a'); R(18, 3 + b, 3, 3, L.gem); P(18, 3 + b, '#ffffff'); }
   }
@@ -211,9 +225,27 @@
   }
 
   // public: cached sprites
+  LOOKS.archivist={...LOOKS.elder,skin:['#c58d65','#9b603d','#69412f'],hair:['#756680','#3e374a','#231e2c'],hair_style:'curls',beard:false,staff:false,top:['#c1e0c5','#699d8e','#386c63','#254d48']};
+  function customLook(who,person,rival){
+    const C=root.ValeCast, base=LOOKS[who];
+    if(!person||!C||!['hero','heir'].includes(who))return base;
+    const p=who==='hero'?C.normalise({hero:person}).hero:C.normalise({rescue:person}).rescue;
+    let look={...base,skin:C.SKINS[p.skin].colors,hair:C.HAIR[p.hair].colors,hair_style:p.style,body:p.body};
+    if(who==='hero'&&rival)look={...look,cape:['#f6b4e8','#b95189','#74345c'],scarf:['#e4e0ff','#a39ade','#645788']};
+    if(who==='heir'){
+      if(p.role==='sovereign')look={...look,top:['#a9cbf4','#5279b7','#35477f','#2a2953'],cape:['#e8aa72','#b66a40','#743a31'],gown:p.body==='curved',crown:true};
+      if(p.role==='heir')look={...look,top:['#e9bedf','#b76ca6','#753f83','#4e285d'],gown:p.body==='curved',crown:true};
+      if(p.role==='treasurer')look={...look,top:['#b1dfca','#579b89','#386d66','#2b494c'],crown:false,gown:false,pouch:true};
+      if(p.role==='child')look={...LOOKS.hero,skin:look.skin,hair:look.hair,hair_style:p.style,body:'straight',top:['#ffe49a','#d3a54f','#997041','#6a4c31'],cape:null,scarf:null,amulet:false,pouch:false,wrist:false,child:true};
+    }
+    return look;
+  }
   function sprite(who, face = 'down', frame = 0, act = 0, extra = {}) {
-    const key = `${who}|${face}|${frame}|${act}|${extra.bow ? 1 : 0}${extra.aim ? 1 : 0}`;
-    return cache[key] || (cache[key] = draw(LOOKS[who], face, frame, act, extra));
+    const key = `${who}|${face}|${frame}|${act}|${extra.bow ? 1 : 0}${extra.aim ? 1 : 0}|${JSON.stringify(extra.person||null)}|${!!extra.rival}`;
+    if(cache[key])return cache[key];
+    const look=customLook(who,extra.person,extra.rival),img=draw(look,face,frame,act,extra);
+    if(!look.child)return cache[key]=img;
+    const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(img,3,7,18,25);return cache[key]=c;
   }
   const memo = (k, f) => cache[k] || (cache[k] = f());
   root.ValeChars = {sprite, LOOKS, W, H,
@@ -221,3 +253,4 @@
     shield: (owner, face, dull) => memo(`shield${owner}${face}${dull}`, () => shield(owner, face, dull)),
     white: img => memo('w' + (img._id || (img._id = Math.random())), () => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height); return c; })};
 })(typeof self !== 'undefined' ? self : this);
+

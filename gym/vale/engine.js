@@ -6,10 +6,11 @@
 (function (root) {
   const isNode = typeof module === 'object' && module.exports;
   const WORLD = isNode ? require('./world.js') : root.ValeWorld;
+  const Cast = isNode ? require('./cast.js') : root.ValeCast;
   const T = 16, COLS = 15, ROWS = 10, W = COLS * T, H = ROWS * T;
   const TRIAL = 'arena:0,0', GATE_TIME = 42;
-  const WALK_SOLID = 'ThoXiCLBDGwb^V';          // blocks walking
-  const SHOT_SOLID = 'ThoXCLBDGbV';             // blocks arrows (they fly over water, pits and ledges)
+  const WALK_SOLID = 'ThHoXiCLBDGwb^V';          // blocks walking
+  const SHOT_SOLID = 'ThHoXCLBDGbV';             // blocks arrows (they fly over water, pits and ledges)
   const FACE = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]};
   const ENEMY = {
     slime: {w: 12, h: 10, hp: 2, dmg: 1},
@@ -34,11 +35,11 @@
   const cx = e => e.x + e.w / 2, cy = e => e.y + e.h / 2;
   const dist = (a, b) => Math.hypot(cx(a) - cx(b), cy(a) - cy(b));
 
-  function create({mode = 'quest', seed = 1, manualItems = false, shared = null, playerId = 0} = {}) {
+  function create({mode = 'quest', seed = 1, manualItems = false, shared = null, playerId = 0, cast = null} = {}) {
     const rnd = seeded(seed);
     const g = {input: {dx: 0, dy: 0, attack: false, shield: false, use: false, next: false}, prev: {}, events: [], mode};
     const st = g.state = {
-      mode, time: 0, room: null, entry: null, ents: [], flags: {}, opened: {}, chests: {}, msg: null, shop: null, itemMenu: null, checkpoint: {...WORLD.START}, wave: 0, waveT: 0, won: false, over: false,
+      mode, cast: Cast.normalise(cast), time: 0, room: null, entry: null, ents: [], flags: {}, opened: {}, chests: {}, msg: null, shop: null, itemMenu: null, checkpoint: {...WORLD.START}, wave: 0, waveT: 0, won: false, over: false,
       player: {x: 0, y: 0, w: 10, h: 10, face: 'down', kx: 0, ky: 0, hp: 6, maxHp: 6, items: {sword: true, shield: true}, arrows: 0, bombs: 0, keys: 0, rupees: 0, swordLevel: 1, sel: null,
         sword: {st: 'idle', t: 0, charge: 0, hit: null}, ifr: 0, shieldUp: false, cool: 0, deaths: 0, walk: 0},
       stats: {kills: 0, hurt: 0, blocked: 0, deflected: 0},
@@ -82,7 +83,7 @@
       const ch = tile(tx, ty);
       if (bossShut(tx, ty)) return true;
       if (kind === 'shot') return SHOT_SOLID.includes(ch);
-      if (kind === 'fly') return 'TXhCLBDG'.includes(ch);
+      if (kind === 'fly') return 'TXhHCLBDG'.includes(ch);
       if (kind === 'ground') return WALK_SOLID.includes(ch) || ch === 'p';
       return WALK_SOLID.includes(ch);
     }
@@ -170,7 +171,7 @@
       if (d.boss && st.flags.bossDead) afterBoss(false);
       if (key === TRIAL) {
         st.wave = st.flags.trial ? WORLD.WAVES.length : 0; st.waveT = 90;
-        if (st.mode === 'quest') { st.checkpoint = {room: 'dun:0,-2', x: 11, y: 4}; if (st.flags.trial) spawnLyra(); }
+        if (st.mode === 'quest') { st.checkpoint = {room: 'dun:0,-2', x: 11, y: 4}; if (st.flags.trial) spawnRescuedPerson(); }
       }
       }
       if(shared&&key===TRIAL&&st.mode==='quest')st.checkpoint={room:'dun:0,-2',x:11,y:4};
@@ -234,12 +235,12 @@
     }
     function afterBoss(fresh) {
       if (!st.chests.relic) spawn({k: 'chest', x: 7, y: 4, item: 'relic', id: 'relic'});
-      if (!st.flags.trial) spawn({k: 'heir', x: 7, y: 1, say: ['Princess Lyra: You beat the Warden! But it was only the guard.', 'The curse still burns below, in the Ember Trial. Take the stairs and put out its flames. I\'ll wait here.']});
+      if (!st.flags.trial) spawn({k: 'heir', x: 7, y: 1, say: ['{target}: You beat the Warden! But it was only the guard.', 'The curse still burns below, in the Ember Trial. Take the stairs and put out its flames. I\'ll wait here.']});
       if (fresh) { emit({type: 'boss'}); emit({type: 'stairs', x: 11 * T + 8, y: 5 * T + 8}); }
     }
-    function spawnLyra() {
+    function spawnRescuedPerson() {
       const ly = Math.abs(cx(P) - 7.5 * T) < 20 && cy(P) < 4 * T ? 5 : 2;
-      spawn({k: 'heir', x: 7, y: ly, say: ['Princess Lyra: The curse is broken, and Emberford is safe again!', 'Thank you, hero. Let\'s go home.'], win: true});
+      spawn({k: 'heir', x: 7, y: ly, say: ['{target}: The curse is broken, and Emberford is safe again!', 'Thank you, hero. Let\'s go home.'], win: true});
     }
     function hurtPlayer(dmg, src, kind) {
       if (P.ifr > 0 || st.over) return 'none';
@@ -264,7 +265,7 @@
       const c = shared&&shared.aggressive?WORLD.START:st.checkpoint; enterRoom(c.room, c.x * T + 3, c.y * T + 3, 'warp');
       if(!(shared&&shared.aggressive))say(['You wake up at ' + def().name + '. You keep everything you found.']);
     }
-    const say = lines => { st.msg = {lines, i: 0}; emit({type: 'msg'}); };
+    const say = lines => { st.msg = {lines: lines.map(line=>line.replaceAll('{target}',Cast.target(st.cast))), i: 0}; emit({type: 'msg'}); };
 
     // ---- the player ----
     const edge = k => g.input[k] && !g.prev[k];
@@ -298,7 +299,7 @@
       crystal: 'Throw the boomerang across the pit to strike the crystal.',
       warden: 'Face the Warden through the north door. Bombs always hurt it; when it slumps, strike its core.',
       trial: 'Take the stairs in the Warden\'s chamber down to the Ember Trial and survive its four waves.',
-      lyra: 'Talk to Princess Lyra.',
+      lyra: 'Talk to {target}.',
     };
     const TALK = {
       elder: {
@@ -310,7 +311,7 @@
         crystal: () => ['Elder Maren: That boomerang flies out and comes back. Throw it over the pit at the crystal.'],
         warden: () => ['Elder Maren: The Warden\'s door is open. Its stone shrugs off swords, but bombs crack it.', 'When it crashes into a wall and slumps, its core shows. Strike then!'],
         trial: () => ['Elder Maren: The Warden fell, yet the sky still glows red. The curse must burn on below the shrine.', 'Look for the stairs in the Warden\'s chamber.'],
-        lyra: () => ['Elder Maren: The Ember Trial is won! Lyra is waiting for you.'],
+        lyra: () => ['Elder Maren: The Ember Trial is won! {target} is waiting for you.'],
       },
       girl: {
         bow: () => ['Tessa: Someone hid a bow in the forest, north of the meadow. Bats hate arrows!'],
@@ -321,7 +322,7 @@
         crystal: () => ['Tessa: Throw the boomerang diagonally by holding two directions!'],
         warden: () => ['Tessa: Dodge the Warden\'s charge and let it hit a wall. That\'s your chance.'],
         trial: () => ['Tessa: Four waves in the Ember Trial? Spin when they crowd you, and save bombs for the knights!'],
-        lyra: () => ['Tessa: You did it! Bring the princess home!'],
+        lyra: () => ['Tessa: You did it! Bring {target} home!'],
       },
     };
     // Merchant transactions are enforced in the engine, not just the UI.
@@ -413,7 +414,7 @@
     function openChest(e) {
       e.open = true; st.chests[e.id] = true; if(shared)shared.claimed[e.id]=true;
       const it = e.item;
-      if(it==='recipe'||it==='ore'){P.items[it]=true;emit({type:'chest',item:it,x:cx(e),y:e.y});say([it==='recipe'?'You found Mira’s family recipe. Return to the commons.':'You found redstone ore. Return to Rowan in the market.']);return;}
+      if(it==='recipe'||it==='ore'){P.items[it]=true;emit({type:'chest',item:it,x:cx(e),y:e.y});say([it==='recipe'?'You found Mira’s family recipe. Return to the commons.':'You found redstone ore. Return to Rowan at the town archive.']);return;}
       if(it==='manuscript'){P.items.manuscript=true;emit({type:'chest',item:it,x:cx(e),y:e.y});say(['You found Daniel’s family manuscript. Return it to Daniel in Emberford.']);return;}
       if(it==='axe'){P.items.axe=true;P.items.axeUnlocked=true;P.sel='axe';}
       if (it === 'bow') { P.items.bow = true; P.arrows += 15; P.sel = 'bow'; }
@@ -700,13 +701,13 @@
         if (st.waveT > 0) st.waveT--;
         else if (st.wave < WORLD.WAVES.length) { for (const s of WORLD.WAVES[st.wave]) spawn(s); st.wave++; st.waveT = 90; emit({type: 'wave', n: st.wave}); }
         else if (st.mode === 'arena' && !st.won) { st.won = true; emit({type: 'win'}); }
-        else if (st.mode === 'quest' && !st.flags.trial) { st.flags.trial = true; spawnLyra(); emit({type: 'trial'}); say(['The last flame gutters out. The Ember Trial is won!', 'Princess Lyra hurries down the stairs.']); }
+        else if (st.mode === 'quest' && !st.flags.trial) { st.flags.trial = true; spawnRescuedPerson(); emit({type: 'trial'}); say(['The last flame gutters out. The Ember Trial is won!', '{target} hurries down the stairs.']); }
       }
     }
     g.step=function(){if(stepPlayer()){for(const e of st.ents.slice())stepEntity(e);finishRoom();}};
     if(shared){g.stepPlayer=stepPlayer;g.stepEntity=stepEntity;g.finishRoom=finishRoom;}
     // saving: what you found and opened survives; you come back at your last checkpoint
-    g.save = () => JSON.parse(JSON.stringify({flags: st.flags, opened: st.opened, chests: st.chests, checkpoint: st.checkpoint, won: st.won,
+    g.save = () => JSON.parse(JSON.stringify({cast:st.cast, flags: st.flags, opened: st.opened, chests: st.chests, checkpoint: st.checkpoint, won: st.won,
       player: {hp: P.hp, maxHp: P.maxHp, items: P.items, arrows: P.arrows, bombs: P.bombs, keys: P.keys, rupees: P.rupees, swordLevel:P.swordLevel, sel: P.sel, deaths: P.deaths, talked: !!P.talked}}));
     g.load = d => {
       Object.assign(st, {flags: d.flags || {}, opened: d.opened || {}, chests: d.chests || {}, checkpoint: d.checkpoint || {...WORLD.START}, won: !!d.won});
@@ -714,12 +715,15 @@
       if (st.flags.gate && st.flags.gateOpened == null) st.flags.gateOpened = true;
       // An interrupted animation restarts from the unlocked, closed position on load.
       delete st.flags.gateOpeningAt;
+      if(d.cast)st.cast=Cast.normalise(d.cast);
       Object.assign(P, d.player || {}); P.hp = P.maxHp;
       const c = st.checkpoint; enterRoom(c.room, c.x * T + 3, c.y * T + 3, 'warp');
     };
     g.objective = () => stage() === 'eye' && st.flags.gate
       ? (st.flags.gateOpeningAt != null ? 'The fortress gate is rising. Wait, then enter the passage.' : 'The lock is released. Face the fortress gate and press A (J/Z on keyboard) to raise it.')
-      : OBJECTIVE[stage()];
+      : OBJECTIVE[stage()].replaceAll('{target}',Cast.target(st.cast));
+    g.setCast=cast=>{const previous=Cast.target(st.cast);st.cast=Cast.normalise(cast);if(st.msg)st.msg.lines=st.msg.lines.map(line=>line.replaceAll(previous,Cast.target(st.cast)));};
+    g.rescueName=()=>Cast.target(st.cast);
     g.stage = stage; g.gateProgress = gateProgress;
     g.shopOffers=shopOffers;g.shopBuy=buy;g.closeShop=closeShop;
     g.ownedItems=ownedItems;g.chooseItem=chooseItem;g.closeItemMenu=closeItemMenu;
@@ -737,4 +741,5 @@
   const api = {create, T, COLS, ROWS, W, H, ENEMY, ITEMS, FACE};
   if (isNode) module.exports = api; else root.Vale = api;
 })(typeof self !== 'undefined' ? self : this);
+
 

@@ -125,13 +125,14 @@
     }, {levels: 20}));
   }
   // the Warden: a golem of angular stones held together by rune fire in the gaps
-  function warden(state, t) {
-    const eye = state === 'windup' ? (Math.floor(t / 4) % 2 ? '#ff3030' : '#ffd34d') : '#ff9a3a';
-    const core = state === 'stunned' ? (Math.floor(t / 6) % 2 ? '#fff4a0' : '#ff7a3a') : '#5a3a2a';
+  function warden(state, t, variant='ember') {
+    const palette=(root.ValeCast?.WARDENS[variant]||root.ValeCast?.WARDENS.ember)||{tones:['#e2dccc','#b8b0a0','#8e8676','#655e52','#3e3932'],glow:['#ff8a3a','#ffb050','#ffe070']};
+    const eye = state === 'windup' ? (Math.floor(t / 4) % 2 ? '#ff3030' : '#ffd34d') : palette.glow[0];
+    const core = state === 'stunned' ? (Math.floor(t / 6) % 2 ? palette.glow[2] : palette.glow[0]) : '#5a3a2a';
     const pulse = state === 'stunned' ? 2 : Math.floor(t / 20) % 2, slump = state === 'stunned' ? 3 : 0, raise = state === 'windup' ? -4 : 0;
-    return memo(`warden${eye}${core}${pulse}${slump}${raise}`, () => make(80, 72, (g) => {
-      const TONES = ['#e2dccc', '#b8b0a0', '#8e8676', '#655e52', '#3e3932'];
-      const glow = pulse === 2 ? '#ffe070' : pulse ? '#ffb050' : '#ff8a3a';
+    return memo(`warden${variant}${eye}${core}${pulse}${slump}${raise}`, () => make(80, 72, (g) => {
+      const TONES = palette.tones;
+      const glow = palette.glow[pulse===2?2:pulse?1:0];
       // a rock: a polygon split into facets from an inner point, each lit by which way it faces
       function rock(pts, moss = false) {
         const c = pts.reduce((a, p) => [a[0] + p[0] / pts.length, a[1] + p[1] / pts.length], [0, 0]), ic = [c[0] - 1.5, c[1] - 1.5];
@@ -270,6 +271,32 @@
       g.strokeStyle = 'rgba(30,10,10,.35)'; g.lineWidth = 1; for (let y = 12; y < 48; y += 5) { g.beginPath(); g.moveTo(48 - (y - 4) * 1.04, y); g.lineTo(48 + (y - 4) * 1.04, y); g.stroke(); }
       g.fillStyle = 'rgba(255,255,255,.22)'; g.beginPath(); g.moveTo(10, 44); g.lineTo(48, 7); g.lineTo(48, 14); g.lineTo(17, 44); g.fill();
     }, {levels: 22, inkMix: 0.65}));
+  }
+  // A civic archive with a slate roof, pale stone, book emblem and landscaped entry.
+  function archive() {
+    return memo('archive-v1',()=>make(224,96,g=>{
+      const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
+      const P=(points,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(...points[0]);for(const p of points.slice(1))g.lineTo(...p);g.closePath();g.fill();};
+      R(4,81,216,15,'#6d6c68');R(6,84,212,8,'#cdc7b1');R(4,92,216,3,'#9b927d');
+      R(8,39,208,44,'#78664f');R(11,42,202,40,'#d3bc94');R(11,43,202,3,'#f4e0b2');
+      for(let y=48;y<82;y+=8){R(11,y,202,1,'#b5a17c');for(let x=14+(y%16?7:0);x<210;x+=16)R(x,y,1,7,'#b5a17c');}
+      P([[2,44],[22,15],[202,15],[222,44]],'#303e55');P([[5,40],[24,17],[200,17],[219,40]],'#526d8b');
+      for(let y=21;y<40;y+=5){R(23-(y-21)/2,y,178+(y-21),1,'#3f536e');for(let x=27+(y%2?6:0);x<201;x+=12)R(x,y,1,4,'#627d96');}
+      R(2,43,220,4,'#3b3f54');R(5,43,214,1,'#b5c4d4');
+      // Triangular entrance pediment and sturdy portico columns.
+      P([[72,44],[112,7],[152,44]],'#464853');P([[78,41],[112,12],[146,41]],'#dcc8a5');P([[85,38],[112,17],[139,38]],'#baa783');
+      R(98,25,28,13,'#6f6155');R(99,26,26,11,'#eee1c0');R(111,26,2,11,'#98694b');R(102,29,7,1,'#7a6c64');R(115,29,7,1,'#7a6c64');R(102,32,7,1,'#7a6c64');R(115,32,7,1,'#7a6c64');
+      R(73,42,78,4,'#5e5961');R(75,45,74,3,'#f2dcae');
+      for(const x of [77,137]){R(x,48,10,36,'#8e7d67');R(x+1,48,7,35,'#e0d0ad');R(x+1,49,2,33,'#fff0cf');R(x-2,47,14,4,'#d3c19e');R(x-2,80,14,4,'#a39179');}
+      P([[94,84],[94,61],[100,53],[112,49],[124,53],[130,61],[130,84]],'#52463e');
+      P([[98,84],[98,62],[103,56],[112,53],[121,56],[126,62],[126,84]],'#6e4938');
+      R(111,55,2,29,'#3b2a2c');for(const x of [104,118]){R(x,61,2,20,'#976943');R(x,72,2,2,'#e6c77e');}
+      for(const x of [22,48,162,188]){
+        P([[x,71],[x,53],[x+8,48],[x+16,53],[x+16,71]],'#675c56');R(x+2,54,12,15,'#476e85');R(x+3,55,10,4,'#b7e0dd');R(x+7,53,2,16,'#8f795c');R(x+2,61,12,2,'#8f795c');R(x-1,71,18,3,'#e5cfab');
+        R(x-1,76,18,4,'#755d43');R(x,75,16,3,'#659452');R(x+3,75,2,2,'#f7c8b1');R(x+11,75,2,2,'#ffe19c');
+      }
+      R(90,84,44,4,'#d9cbb0');R(86,88,52,4,'#afa491');R(82,92,60,4,'#817d75');
+    },{levels:26,inkMix:.45}));
   }
   // A compact workshop on a single collision tile, with the taller chimney and canopy
   // projecting above it like the other scenery. Three ember/smoke frames keep it alive.
@@ -419,6 +446,7 @@
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const i = (y * W + x) * 4, tx = Math.floor(x / TS), ty = Math.floor(y / TS), ch = tile(tx, ty), lx = x % TS, ly = y % TS;
       const b = bayer(x, y);
+      if(ch==='s'){const k=(Math.floor(lx/8)+Math.floor(ly/8)+tx+ty)%3;set(i,lx%8===0||ly%8===0?[142,130,112]:[[201,185,155],[211,195,167],[193,179,155]][k]);continue;}
       if (outdoor(theme) && !isWall(ch) && ch !== 'w' && ch !== '^') {
         // grass with sunlit patches and blades, or a dirt path with soft, worn edges
         const pf = pathF(x, y) + (vnoise(x, y, 7, 3) - 0.5) * 0.45;
@@ -505,12 +533,14 @@
       if (ch === 'X' && outdoor(theme) && ty > 0 && hash(tx, ty, 2) > 0.5) { g.strokeStyle = '#4af0c8'; g.globalAlpha = 0.8; g.lineWidth = 1; g.beginPath(); g.moveTo(X + 8, Y + 12); g.lineTo(X + 16, Y + 8); g.lineTo(X + 24, Y + 12); g.moveTo(X + 16, Y + 8); g.lineTo(X + 16, Y + 22); g.stroke(); g.globalAlpha = 1; }
     }
     if(game.state.room==='over:2,-2')g.drawImage(shrine(),3*TS,0);
+    if(game.state.room==='over:-1,0')g.drawImage(archive(),3*TS,TS);
     // trees stand in the scene (drawn by the renderer so you can walk behind them)
     for (let ty = 0; ty < 10; ty++) for (let tx = 0; tx < 15; tx++) if (tile(tx, ty) === 'T') sprites.push({x: tx * TS + 16 - 32, y: ty * TS + 32 - 76 + 2, foot: ty * TS + 30, img: tree(Math.floor(hash(tx, ty, 6) * 3), theme)});
     return {canvas: c, trees: sprites};
   }
 
-  const api = {A, TS, hero, slime, bat, archer, knight, warden, person, chest, sign, item, eye, crystal, tree, bush, boulder, house, forge, shrine, shrineGate, well, flame, heartIcon, room, PAL};
+  const api = {A, TS, hero, slime, bat, archer, knight, warden, person, chest, sign, item, eye, crystal, tree, bush, boulder, house, forge, archive, shrine, shrineGate, well, flame, heartIcon, room, PAL};
   root.ValeArt = api;
 })(typeof self !== 'undefined' ? self : this);
+
 
