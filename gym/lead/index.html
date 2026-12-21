@@ -84,6 +84,12 @@
     .shell .pads button.on,.shell .pads button:active{transform:translateY(2px);filter:brightness(1.15);box-shadow:0 1px 0 #0006}
     .lead-footer{display:flex;justify-content:space-between;align-items:center;color:#e1cdef;font:600 8px/1 var(--mono);letter-spacing:.1em;margin:10px 4px 4px}
     .lead-footer i{width:29px;height:10px;background:repeating-linear-gradient(115deg,#d4b4e9 0 2px,transparent 2px 5px)}
+  
+    .shell .abs{transform:rotate(-18deg);gap:8px 10px;margin:9px 8px 9px 0}
+    .shell .abs [data-key=jump]{margin-top:-12px}
+    .shell .abs [data-key=fire]{background:radial-gradient(circle at 35% 25%,#ffbd69,#e66b20 65%,#b94716);box-shadow:inset 0 2px 2px #fff6,0 4px 0 #8c3617}
+    .shell .abs [data-key=bomb],.shell .abs [data-key=super]{width:85%;justify-self:center}
+    @media(max-width:350px){.shell .abs{gap:5px;margin-right:4px;transform:rotate(-12deg)}}
   </style>
 </head>
 <body>
