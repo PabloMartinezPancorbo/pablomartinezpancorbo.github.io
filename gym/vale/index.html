@@ -58,6 +58,7 @@
     #race-viewport-name { margin:.5em 0 .15em; font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
     #race-controls-note { font-size:.91em;min-height:2.7em; margin:0 }
     .modes { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 .7em }
+    #modes .modes[hidden] { display:none }
     .modes button { font:600 .74rem/1 var(--mono); letter-spacing:.05em; text-transform:uppercase; border:1.5px solid var(--line); background:var(--paper); color:var(--body); border-radius:999px; padding:.65em 1em; cursor:pointer }
     .modes button.on { background:var(--ink); color:var(--paper); border-color:var(--ink) }
     .screen-wrap { position:relative; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#1c1424; line-height:0 }
@@ -103,13 +104,21 @@
     </section>
 
     <div class="game">
-      <nav class="modes" id="modes" aria-label="Mode">
-        <button type="button" data-mode="quest" class="on">Play the quest</button>
-        <button type="button" data-mode="journey">Agent plays the quest</button>
-        <button type="button" data-mode="agent">Agent in the arena</button>
-        <button type="button" data-mode="arena">You in the arena</button>
-        <button type="button" data-mode="race-agents">Agent vs agent · quest race</button>
-        <button type="button" data-mode="race-human">You vs agent · quest race</button>
+      <div class="tabs" role="tablist" aria-label="Game mode">
+        <button role="tab" id="tab-play" aria-selected="true" aria-controls="play-modes" type="button">Play</button>
+        <button role="tab" id="tab-watch" aria-selected="false" aria-controls="watch-modes" tabindex="-1" type="button">Watch agents</button>
+      </div>
+      <nav id="modes" aria-label="Adventure mode">
+        <div class="modes" id="play-modes" role="tabpanel" aria-labelledby="tab-play">
+          <button type="button" data-mode="quest" class="on" aria-pressed="true">Play the quest</button>
+          <button type="button" data-mode="arena" aria-pressed="false">You in the arena</button>
+          <button type="button" data-mode="race-human" aria-pressed="false">You vs agent · quest race</button>
+        </div>
+        <div class="modes" id="watch-modes" role="tabpanel" aria-labelledby="tab-watch" hidden>
+          <button type="button" data-mode="journey" aria-pressed="false">Agent plays the quest</button>
+          <button type="button" data-mode="agent" aria-pressed="false">Agent in the arena</button>
+          <button type="button" data-mode="race-agents" aria-pressed="false">Agent vs agent · quest race</button>
+        </div>
       </nav>
       <div id="agent-select-bar" hidden><label for="agent-policy"><b>Active agent</b></label>
         <select id="agent-policy"><option value="balanced">Balanced tactics</option><option value="survival">Survival-first tactics</option><option value="treasure">Treasure-seeker tactics</option></select>
@@ -182,6 +191,6 @@
   <script src="agent.js?v=4"></script>
   <script src="questagent.js?v=5"></script>
   <script src="race.js?v=1"></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

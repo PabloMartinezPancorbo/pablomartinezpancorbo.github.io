@@ -63,9 +63,32 @@
   for(const id of ['race-agent-0','race-agent-1'])$(id).addEventListener('change',()=>{if(isRace()&&!raceRunning)resetRace();});
   $('race-speed').addEventListener('change',e=>{raceSpeed=+e.target.value;});
   for(const b of document.querySelectorAll('[data-camera]'))b.addEventListener('click',()=>{if(isRace()&&camera!==+b.dataset.camera)bindCamera(+b.dataset.camera);});
+  const modeGroup=m=>['quest','arena','race-human'].includes(m)?'play':'watch';
+  const rememberedMode={play:'quest',watch:'journey'};
+  function showMode(m){
+    const group=modeGroup(m);rememberedMode[group]=m;
+    for(const key of ['play','watch']){
+      const active=key===group,b=$('tab-'+key);b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;
+      $(key+'-modes').hidden=!active;
+    }
+    for(const b of document.querySelectorAll('#modes button')){
+      const active=b.dataset.mode===m;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));
+    }
+  }
+  function chooseGroup(group){if(modeGroup(mode)!==group)start(rememberedMode[group]);}
+  for(const group of ['play','watch']){
+    const tab=$('tab-'+group);
+    tab.addEventListener('click',()=>chooseGroup(group));
+    tab.addEventListener('keydown',e=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+      e.preventDefault();e.stopPropagation();
+      const next=e.key==='Home'?'play':e.key==='End'?'watch':group==='play'?'watch':'play';
+      chooseGroup(next);$('tab-'+next).focus();
+    });
+  }
   function start(m, fresh = false) {
     mode = m;
-    for (const b of document.querySelectorAll('#modes button')) b.classList.toggle('on', b.dataset.mode === m);
+    showMode(m);
     $('race-panel').hidden=!isRace();$('race-speed-wrap').hidden=m!=='race-agents';$('race-first-select').hidden=m==='race-human';
     $('agent-actions').hidden=isRace();
     if(isRace()){
@@ -80,7 +103,7 @@
     agent = makeAgent(m);
     resetView();
   }
-  for (const b of document.querySelectorAll('#modes button')) b.addEventListener('click', () => start(b.dataset.mode));
+  for (const b of document.querySelectorAll('#modes button')) b.addEventListener('click', () => {if(b.dataset.mode!==mode)start(b.dataset.mode);});
   $('new-quest').addEventListener('click', () => { if (confirm('Start the quest over? Your progress will be lost.')) { try { localStorage.removeItem(SAVE); } catch {} start('quest', true); } });
   $('agent-restart').addEventListener('click', () => start(mode));
   $('agent-speed').addEventListener('change', e => { speed = +e.target.value; });
