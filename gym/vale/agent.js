@@ -88,7 +88,7 @@
         const [fx,fy]=FACE[P.face];
         const blocker=st.ents.find(e=>['sign','npc','heir','chest'].includes(e.k)&&!(e.k==='chest'&&e.open)&&Math.abs(cx(e)-(px+fx*11))<16&&Math.abs(cy(e)-(py+fy*11))<16);
         if(blocker){
-          const options=[[fy,-fx],[-fy,fx],[-fx,-fy]].filter(([dx,dy])=>!st.ents.some(e=>['sign','npc','heir','chest'].includes(e.k)&&Math.hypot(cx(e)-px-dx*16,cy(e)-py-dy*16)<14));
+          const options=[[fy,-fx],[-fy,fx],[-fx,-fy]].filter(([dx,dy])=>!(g.WALK_SOLID+'p').includes(g.tile(Math.floor((px+dx*14)/g.T),Math.floor((py+dy*14)/g.T)))&&!st.ents.some(e=>['sign','npc','heir','chest'].includes(e.k)&&Math.hypot(cx(e)-px-dx*16,cy(e)-py-dy*16)<14));
           const [dx,dy]=options.sort((a,b)=>Math.hypot(px+b[0]*16-cx(threat),py+b[1]*16-cy(threat))-Math.hypot(px+a[0]*16-cx(threat),py+a[1]*16-cy(threat)))[0]||[-fx,-fy];
           inp.dx=dx;inp.dy=dy;inp.shield=true;release('attack');think('reposition','shield',threat,'avoid interaction trap near sign or NPC before attacking');return inp;
         }
@@ -198,6 +198,14 @@
         if(P.face!==toward)turn(inp,toward);else inp.shield=true;
         think('guard','shield',t,'keep a safe distance and wait for the fire tell');return inp;
       }
+      // Standoff: circling a guarded knight with nobody losing health. A charged spin goes through the
+      // stalemate from any side, so stop looking for its back and charge where I stand.
+      const tally=foes.reduce((n,e)=>n+e.hp,0)*100+foes.length+P.hp/100;
+      if(a.tally!==tally||a.tallyRoom!==st.room){a.tally=tally;a.tallyRoom=st.room;a.still=0;}else a.still++;
+      if(a.still>240&&t.k==='knight'&&!t.stun&&d<40){
+        if(a.held.attack){release('attack');return inp;}
+        a.still=120;a.charging=true;inp.attack=true;a.held.attack=true;think('helicopter','spin',t,'standoff: break it with a charged spin');return inp;
+      }
       // 3. surrounded: start a spin (press, then keep holding)
       if (foes.filter(e => dist(e) < 44).length >= 2 && !foes.some(e => (e.k === 'knight' && !e.stun || e.k === 'warden') && dist(e) < 44)) {
         if (a.held.attack) { release('attack'); return inp; }
@@ -217,8 +225,10 @@
       else if (t.k === 'warden') { weapon = t.st === 'stunned' ? 'sword' : (P.bombs > 0 ? 'bombs' : 'sword'); why = t.st === 'stunned' ? 'its core is open: sword!' : 'stone hide: only bombs hurt it'; }
       else if (t.k === 'slime' && foes.filter(e => e.k === 'slime').length >= 3 && P.items.boomerang && d > 30 && aligned) { weapon = 'boomerang'; why = 'a crowd of slimes: stun them'; }
       if (a.bombT > 0) a.bombT--;
+      // both control tools work on a knight: use the one already in hand rather than cycling between them
+      if(t.k==='knight'&&!t.stun&&weapon==='frostWand'&&P.sel==='boomerang'&&P.items.boomerang&&!st.ents.some(e=>e.k==='boomerang')){weapon='boomerang';why='stun the knight: its guard drops';}
       // switch items with the item-select button when needed
-      if (weapon !== 'sword' && P.sel !== weapon) { press('next', inp); think('switch', weapon, t, `switching to the ${weapon}`); return inp; }
+      if (weapon !== 'sword' && P.sel !== weapon) { if(d<40){inp.dx=-Math.sign(dx);inp.dy=-Math.sign(dy);} press('next', inp); think('switch', weapon, t, `switching to the ${weapon}`); return inp; }
       release('next');
 
       if (weapon === 'boomerang' && t.k === 'knight' && d < 30) { inp.dx = -Math.sign(dx); inp.dy = -Math.sign(dy); think('shoot', weapon, t, 'too close to its shield: backing off to throw'); return inp; }
