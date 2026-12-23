@@ -54,7 +54,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Area | Files |
 | --- | --- |
 | Main loop, player, camera, HUD, map | `game.js` |
-| City | `world.js` terrain, buildings, streets; `tex.js` generated materials; `landmarks.js` monuments |
+| City | `world.js` terrain, buildings, streets; `tex.js` generated materials; `landmarks.js` monuments; `sol.js` Puerta del Sol (statues in `sol.json`, sculpted by `tools/sol.py`) |
 | Free space | `place.js`: every person and vehicle is placed through here |
 | Traffic and vehicles | `traffic.js` street graph, driving physics, traffic, police, pedestrians; `cars.js`; `bikes.js`; `fly.js` |
 | Driving and damage | `drive.js` dashboard, limits, limiter, mirror, belt; `harm.js` crash damage, pedalling, stamina |
