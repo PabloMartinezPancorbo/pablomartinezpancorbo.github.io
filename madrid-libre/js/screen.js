@@ -1,5 +1,7 @@
-// Keeps the game in landscape on phones: a real orientation lock where the browser allows it, otherwise the whole page is turned
-export const scr = { w: innerWidth, h: innerHeight, rot: false, on: false, touch: matchMedia('(pointer:coarse)').matches,
-  fit() { const W = innerWidth, H = innerHeight, r = this.rot = this.touch && this.on && H > W; this.w = r ? H : W; this.h = r ? W : H; const d = document.documentElement, s = d.style; d.classList.toggle('rot', r); s.setProperty('--sw', this.w + 'px'); s.setProperty('--sh', this.h + 'px'); s.setProperty('--vw', this.w / 100 + 'px'); s.setProperty('--vh', this.h / 100 + 'px') },
+// Upright or sideways: the player chooses. A real orientation lock where the browser allows it; otherwise, for sideways, the whole page is turned
+const get = () => { try { return JSON.parse(localStorage.getItem('madrid-libre') || '{}').hold } catch { } };
+export const scr = { w: innerWidth, h: innerHeight, rot: false, on: false, touch: matchMedia('(pointer:coarse)').matches, hold: get() == 'up' ? 'up' : 'side',
+  fit() { const W = innerWidth, H = innerHeight, r = this.rot = this.touch && this.on && this.hold == 'side' && H > W; this.w = r ? H : W; this.h = r ? W : H; const d = document.documentElement, s = d.style; d.classList.toggle('rot', r); d.classList.toggle('up', this.h > this.w); d.classList.toggle('low', this.h <= 520); s.setProperty('--sw', this.w + 'px'); s.setProperty('--sh', this.h + 'px'); s.setProperty('--vw', this.w / 100 + 'px'); s.setProperty('--vh', this.h / 100 + 'px') },
   pt(e) { return this.rot ? { x: e.clientY, y: innerWidth - e.clientX } : { x: e.clientX, y: e.clientY } },
-  async lock() { this.on = true; this.fit(); if (!this.touch) return; try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }); await screen.orientation?.lock?.('landscape') } catch { } dispatchEvent(new Event('resize')) } };
+  set(h) { this.hold = h; if (this.on) return this.lock(); this.fit(); dispatchEvent(new Event('resize')) },
+  async lock() { this.on = true; this.fit(); if (!this.touch) return; try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }); await screen.orientation?.lock?.(this.hold == 'up' ? 'portrait' : 'landscape') } catch { } dispatchEvent(new Event('resize')) } };
