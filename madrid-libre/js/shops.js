@@ -1,19 +1,24 @@
 // Shop catalogue: what each shop is called, how its front is painted and what it sells. Used by the facade textures, the street and the interiors.
 export const SHOPS = [ // name, front style, colour, lettering, window display, category
-  ['PANADERÍA', 0, '#6b4a26', '#f5e6c8', 'bread', 'bakery'], ['FARMACIA', 1, '#e9efe9', '#0f7a3c', 'boxes', 'pharmacy'], ['LIBRERÍA', 0, '#1e2a44', '#e6e2d5', 'books', 'books'], ['MODA GRAN VÍA', 1, '#141416', '#ffffff', 'clothes', 'clothes'],
+  ['PANADERÍA', 0, '#6b4a26', '#f5e6c8', 'bread', 'bakery'], ['FARMACIA', 1, '#e9efe9', '#0f7a3c', 'pharma', 'pharmacy'], ['LIBRERÍA', 0, '#1e2a44', '#e6e2d5', 'books', 'books'], ['MODA GRAN VÍA', 1, '#141416', '#ffffff', 'clothes', 'clothes'],
   ['CHURRERÍA', 2, '#1f5aa8', '#fff6dc', 'cakes', 'churros'], ['FRUTERÍA', 4, '#2d6b34', '#fff7cf', 'fruit', 'fruit'], ['ZAPATERÍA', 3, '#6d2438', '#fbe9d8', 'shoes', 'shoes'], ['BICICLETAS', 1, '#f0b400', '#141414', 'bikes', 'bikes'],
   ['HELADERÍA', 3, '#f3a7b8', '#5a1f33', 'gelato', 'gelato'], ['JOYERÍA', 0, '#17211d', '#e3c06a', 'jewels', 'jewels'], ['GUITARRAS', 0, '#7a3b16', '#ffe7b8', 'guitars', 'music'], ['SUPERMERCADO', 1, '#d8261c', '#ffffff', 'boxes', 'market'],
   ['PASTELERÍA', 3, '#cfe3dc', '#7a3148', 'cakes', 'bakery'], ['ÓPTICA', 1, '#ffffff', '#1a4fa0', 'glasses', 'accessories'], ['FERRETERÍA', 4, '#3a4048', '#ffcf3a', 'tools', 'hardware'], ['CINE CALLE', 1, '#7a0f18', '#ffe9a8', 'posters', 'cinema'],
   ['FALAFEL', 1, '#2f7a3a', '#fff3cf', 'food', 'falafel'], ['FLORISTERÍA', 4, '#33553a', '#ffe3ee', 'flowers', 'flowers'], ['SOMBRERERÍA', 0, '#2b2420', '#e9dcc0', 'hats', 'hats'], ['JUGUETERÍA', 3, '#2a86c8', '#fff27a', 'toys', 'toys'],
   ['CAFETERÍA', 0, '#23302b', '#f0e6d2', 'cakes', 'cafe'], ['PELUQUERÍA', 1, '#ece7e2', '#202020', 'mirrors', 'hair'], ['PIZZERÍA', 3, '#1f7a45', '#ffffff', 'food', 'pizza'], ['DISCOS', 1, '#26143d', '#ff8ad4', 'records', 'music'],
-  ['HERBOLARIO', 2, '#f3efe6', '#2d6b34', 'sacks', 'deli'], ['PAPELERÍA', 3, '#e8c53a', '#23315c', 'books', 'paper'], ['MOTOS', 1, '#1c1e22', '#ff5a2a', 'bikes', 'motos'], ['CERÁMICA', 2, '#c98a2c', '#fffbe8', 'plates', 'gifts'],
-  ['RAMEN', 1, '#1a1a1c', '#ff4b3a', 'food', 'ramen'], ['LAVANDERÍA', 1, '#5bb7d8', '#ffffff', 'washers', 'laundry'], ['ABANICOS', 0, '#8c1f2d', '#fce3a8', 'fans', 'gifts'], ['SASTRERÍA', 0, '#39424e', '#eae4d6', 'clothes', 'clothes'],
-  ['VERDURAS', 2, '#2c86a0', '#f6fbff', 'fruit', 'fruit'], ['MÓVILES', 1, '#0f2f6e', '#ffffff', 'phones', 'tech'], ['HOTEL', 1, '#4a3a22', '#ffe2a0', 'posters', 'hotel'], ['VEGANO', 4, '#e2b23c', '#3a2412', 'sacks', 'deli'],
+  ['HERBOLARIO', 2, '#f3efe6', '#2d6b34', 'sacks', 'deli'], ['PAPELERÍA', 3, '#e8c53a', '#23315c', 'stationery', 'paper'], ['MOTOS', 1, '#1c1e22', '#ff5a2a', 'motos', 'motos'], ['CERÁMICA', 2, '#c98a2c', '#fffbe8', 'plates', 'gifts'],
+  ['RAMEN', 1, '#1a1a1c', '#ff4b3a', 'food', 'ramen'], ['LAVANDERÍA', 1, '#5bb7d8', '#ffffff', 'washers', 'laundry'], ['ABANICOS', 0, '#8c1f2d', '#fce3a8', 'fans', 'gifts'], ['SASTRERÍA', 0, '#39424e', '#eae4d6', 'suits', 'clothes'],
+  ['VERDURAS', 2, '#2c86a0', '#f6fbff', 'fruit', 'fruit'], ['MÓVILES', 1, '#0f2f6e', '#ffffff', 'phones', 'tech'], ['HOTEL', 1, '#4a3a22', '#ffe2a0', 'lobby', 'hotel'], ['VEGANO', 4, '#e2b23c', '#3a2412', 'sacks', 'deli'],
 ];
 export const PORTAL = SHOPS.length;
 export const LAYER_IDS = [6, 7, 8, 12, 13, 14, 15, 16, 17, 18, 19, 20]; // texture layers that hold street fronts, four units each
 export const unitType = (li, u) => u === (li * 3 + 1) % 4 ? PORTAL : li * 3 + (u > (li * 3 + 1) % 4 ? u - 1 : u); // 3 shops + 1 street door per layer
 const D = { // window displays, drawn in a unit box x 0..1, y 0..1 (down)
+  pharma: b => { for (let j = 0; j < 4; j++) { b(0, .27 + j * .2, 1, .014, '#dfe9e4'); for (let i = 0; i < 9; i++) { b(.02 + i * .11, .19 + j * .2, .09, .08, '#fbfcfb'); b(.02 + i * .11, .245 + j * .2, .09, .025, ['#d8312a', '#1f6ab8', '#2a9a8a', '#f08a1c', '#7a3f9a'][(i + j * 2) % 5]) } } b(.44, .03, .04, .13, '#1fcf5a'); b(.395, .075, .13, .04, '#1fcf5a') },
+  stationery: b => { for (let j = 0; j < 3; j++) { b(0, .33 + j * .25, 1, .02, '#b58a4e'); for (let i = 0; i < 6; i++) { const x = .03 + i * .163, y = .33 + j * .25, h = i * 60 + j * 100; if ((i + j) % 3 == 0) { for (let k = 0; k < 5; k++) b(x + .022 + k * .014, y - .16 + (k % 2) * .02, .009, .1, `hsl(${k * 70},80%,55%)`); b(x + .02, y - .07, .07, .07, '#2b2d30') } else if ((i + j) % 3 == 1) { b(x, y - .14, .1, .14, `hsl(${h % 360},75%,52%)`); b(x + .025, y - .11, .05, .035, '#fff') } else for (let k = 0; k < 4; k++) b(x, y - .03 - k * .03, .12, .026, `hsl(${(h + k * 50) % 360},60%,55%)`) } } },
+  motos: (b, r) => { for (let i = 0; i < 2; i++) { const x = .03 + i * .5, c = ['#c4161c', '#1c5ab8', '#f2b705'][r() * 3 | 0]; for (const q of [0, .27]) { b(x + q, .6, .17, .22, '#15171a', 1); b(x + q + .05, .665, .07, .09, '#8b949a', 1) } b(x + .12, .56, .2, .14, '#3b3e43'); b(x + .15, .46, .18, .13, c, 1); b(x + .02, .5, .16, .045, '#151515', 1); b(x + .33, .4, .025, .24, '#caa24a'); b(x + .29, .38, .1, .02, '#111'); b(x + .35, .46, .05, .06, '#f4f4ee', 1) } },
+  lobby: b => { b(0, .1, 1, .9, '#6a5030'); for (const x of [.02, .86]) for (let k = 0; k < 4; k++) b(x + k * .03, .1, .022, .9, '#7d2230'); b(.3, .62, .4, .26, '#3a2417'); b(.28, .6, .44, .03, '#efe6d2'); for (let i = 0; i < 12; i++) b(.33 + (i % 6) * .058, .26 + (i / 6 | 0) * .12, .045, .09, '#c9a24a'); b(.46, .12, .08, .07, '#fff0c0', 1); b(.72, .55, .06, .08, '#ffe6b0', 1) },
+  suits: b => { for (let i = 0; i < 3; i++) { const x = .08 + i * .31, c = ['#26303c', '#4a4238', '#1b1c20'][i]; b(x + .055, .13, .05, .06, '#d8cbb4', 1); b(x, .2, .16, .34, c); b(x + .055, .2, .05, .15, '#f4f1ea'); b(x + .073, .21, .014, .14, ['#7d2230', '#c9a24a', '#2f5d73'][i]); for (const q of [.01, .085]) b(x + q, .53, .065, .34, c) } },
   bread: (b, r) => { for (let j = 0; j < 3; j++) { b(0, .3 + j * .26, 1, .03, '#7a5630'); for (let i = 0; i < 9; i++) b(.03 + i * .107, .17 + j * .26 + r() * .02, .085, .12, `hsl(${28 + r() * 10},60%,${42 + r() * 18}%)`, 1) } },
   cakes: (b, r) => { for (let j = 0; j < 3; j++) { b(0, .34 + j * .25, 1, .025, '#e9e2d4'); for (let i = 0; i < 7; i++) { const x = .04 + i * .137, c = ['#f2c4cf', '#6b3a22', '#f6e7b8', '#d85a6a', '#fff7ea'][r() * 5 | 0]; b(x, .23 + j * .25, .1, .1, c, 1); b(x + .035, .2 + j * .25, .03, .035, '#c81d32', 1) } } },
   boxes: (b, r) => { for (let j = 0; j < 4; j++) { b(0, .26 + j * .2, 1, .015, '#cfd3d4'); for (let i = 0; i < 13; i++) { const h = .08 + r() * .08; b(.01 + i * .076, .26 + j * .2 - h, .064, h, `hsl(${r() * 360},${40 + r() * 40}%,${45 + r() * 30}%)`) } } },
@@ -40,6 +45,7 @@ const D = { // window displays, drawn in a unit box x 0..1, y 0..1 (down)
   washers: (b) => { for (let i = 0; i < 5; i++) for (const y of [.3, .6]) { b(.02 + i * .195, y, .18, .27, '#f3f5f6'); b(.055 + i * .195, y + .07, .11, .15, '#24323a', 1); b(.075 + i * .195, y + .095, .07, .1, '#5e93a8', 1) } },
   phones: (b, r) => { b(0, .62, 1, .03, '#fff'); for (let i = 0; i < 9; i++) { b(.04 + i * .106, .47, .055, .14, '#0d0f13'); b(.046 + i * .106, .48, .043, .115, `hsl(${r() * 360},80%,60%)`) } b(.1, .16, .8, .2, '#2b6bdc') },
 };
+export const windowArt = (t, x, W, H, r) => D[SHOPS[t][4]]((bx, by, bw, bh, col, round) => { x.fillStyle = col; if (round) { x.beginPath(); x.ellipse((bx + bw / 2) * W, (by + bh / 2) * H, bw * W / 2, bh * H / 2, 0, 0, 7); x.fill() } else x.fillRect(bx * W, by * H, bw * W, bh * H) }, r);
 export function shopLayer(li) {
   return (L, r) => {
     const N = L.N, c = L.c; L.rect(0, 0, 1, 1, ['#cfc6b6', '#b8b2a8', '#ded6c6'][li % 3], 128, .8); for (let q = 0; q < 8; q++) L.rect(0, q / 8, 1, .005, 'rgba(80,70,60,.5)', 98); L.rect(0, 0, 1, .06, '#e3dccd', 205, .8); L.rect(0, .06, 1, .012, 'rgba(60,50,40,.6)', 90); L.rect(0, .9, 1, .1, '#8d8983', 150, .75);
@@ -66,3 +72,24 @@ export const GOODS = {
   books: [X('Don Quijote', 14, 'book'), X('City map', 5, 'book')], paper: [X('Notebook', 4, 'book'), X('Fountain pen', 18, 'box')], flowers: [X('Red carnations', 6, 'flowers'), X('Sunflowers', 9, 'flowers')], gifts: [X('Hand-painted plate', 15, 'box'), X('Folding fan', 12, 'box')], jewels: [X('Silver ring', 90, 'box'), X('Gold watch', 420, 'box')], toys: [X('Wooden train', 18, 'box'), X('Teddy bear', 22, 'bear')], music: [X('Flamenco record', 16, 'book'), X('Spanish guitar', 180, 'guitar')], tech: [X('Phone case', 12, 'box'), X('Headphones', 60, 'box')], hardware: [X('Toolbox', 35, 'box'), X('Paint', 14, 'box')], cinema: [F('Popcorn', 5, 'churros', 14)], hair: [C('Fresh haircut', 15, {})], laundry: [C('Clothes washed and pressed', 6, {})], hotel: [{ n: 'Sleep until morning', p: 60, k: 'sleep' }],
   bikes: [{ n: 'City bike', p: 90, k: 'veh', v: 'bike' }], motos: [{ n: 'Scooter', p: 450, k: 'veh', v: 'scooter' }, { n: 'Naked motorbike', p: 1400, k: 'veh', v: 'moto' }],
 };
+// Shops that share a trade but not a counter: each sells its own things
+const OWN = {
+  'PASTELERÍA': [F('Strawberry cake', 4, 'cake', 22), F('Carrot cake', 4, 'cake', 20), F('Apple tart', 4, 'cake', 20), F('Dark chocolate napolitana', 2, 'croissant', 14)],
+  'VERDURAS': [F('Tomato', 1, 'apple', 6), F('Bag of fruit and veg', 6, 'groceries', 35)],
+  'LIBRERÍA': [X('Don Quijote', 14, 'book'), X('Fortunata y Jacinta', 12, 'book'), X('Campos de Castilla', 9, 'book'), X('City map', 5, 'map')],
+  'PAPELERÍA': [X('Notebook', 4, 'notebook'), X('Fountain pen', 18, 'pen'), X('Coloured pencils', 7, 'pencils')],
+  'GUITARRAS': [X('Spanish guitar', 180, 'guitar'), X('Flamenco guitar', 340, 'guitar'), X('Guitar strings', 9, 'packet'), X('Castanets', 14, 'packet')],
+  'DISCOS': [X('Flamenco record', 16, 'record'), X('Madrid pop record', 18, 'record'), X('Jazz record', 20, 'record')],
+  'SASTRERÍA': [C('Tailored suit', 220, { body: 'suit' }), C('White linen shirt', 35, { body: 'hero', top: '#e9e4d8' }), C('Chinos', 40, { leg: '#a98c63' })],
+  'HERBOLARIO': [F('Chamomile tea', 3, 'cup', 10), X('Dried lavender', 5, 'flowers'), X('Rosemary and thyme', 3, 'packet')],
+  'CERÁMICA': [X('Hand-painted plate', 15, 'plate'), X('Clay water jug', 18, 'jug'), X('Painted tile', 8, 'tile')],
+  'ABANICOS': [X('Folding fan', 12, 'fan'), X('Hand-painted fan', 45, 'fan'), X('Castanets', 14, 'packet')],
+  'PELUQUERÍA': [C('Fresh haircut', 15, {}), { n: 'New hairstyle and colour', p: 35, k: 'style' }, X('Shampoo', 8, 'bottle')],
+  'FARMACIA': [F('First aid kit', 12, 'aid', 100), F('Vitamin drink', 4, 'bottle', 25), X('Sun cream', 14, 'bottle')],
+  'FERRETERÍA': [X('Toolbox', 35, 'toolbox'), X('Hammer', 11, 'hammer'), X('Tin of paint', 14, 'paint')],
+  'JUGUETERÍA': [X('Wooden train', 18, 'train'), X('Teddy bear', 22, 'bear'), X('Ball', 9, 'ball')],
+  'FLORISTERÍA': [X('Red carnations', 6, 'flowers'), X('Sunflowers', 9, 'flowers'), X('Potted geranium', 7, 'pot')],
+  'JOYERÍA': [X('Silver ring', 90, 'jewel'), X('Pearl necklace', 160, 'jewel'), X('Gold watch', 420, 'jewel')],
+  'MÓVILES': [X('Phone case', 12, 'packet'), X('Phone charger', 15, 'packet'), X('Headphones', 60, 'headset')], 'CINE CALLE': [F('Popcorn', 5, 'popcorn', 14)],
+};
+export const SOLD = t => OWN[SHOPS[t][0]] || GOODS[SHOPS[t][5]];
