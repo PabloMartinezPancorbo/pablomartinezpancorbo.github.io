@@ -10,6 +10,7 @@ Play it: https://pablomartinezpancorbo.github.io/madrid-libre/
 - **Live several lives.** Start a new character whenever you like; each life keeps its own money, clothes, friends and career.
 - **Be someone.** The character screen sets gender, skin tone, hairstyle and colour, glasses, accessories, height, build and muscle. Jobs and shops change the clothes, never the person.
 - **Get around.** Cars, vans, buses, bicycles, public bikes, scooters, motorbikes, a drone, a helicopter and a flying car. 27 real EMT bus lines and the central metro stations can be ridden as a passenger.
+- **Buy a ticket.** Every metro station has a ticket hall: machines with a working touch screen, staff who teach you how to use them and which way to go, and barriers that take a travel card or a bank card. Single, 10 trips, 30-day pass and tourist ticket, at zone A prices of December 2026 (`js/fares.js`). The 10 trips and the passes work on the buses too.
 - **Skate.** Skateboards, longboards and roller blades, bought in the skate shop or seen under other people. Push, lean, roll downhill.
 - **Carry things.** Small things go in the backpack, anything longer than a pair of shoes stays in the hands, and anything can be put down and picked up again.
 - **Drive properly.** Real speed limits, a speed limiter, mirror, three headlight modes and a seat belt. Damage depends on speed, on what you hit and on the belt.
@@ -63,7 +64,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | City | `world.js` terrain, buildings, streets; `tex.js` generated materials; `landmarks.js` monuments; `sol.js` Puerta del Sol; `plazas.js` Plaza de Cibeles and Plaza Mayor (statues in `sol.json`, sculpted by `tools/sol.py`) |
 | Opening film | `film.js` the planet and the descent; `earth/` its maps, made by `tools/earth.py` |
 | Lives | `lives.js`: several saved lives in one browser |
-| Metro | `lines.js` map; `metro.js` street entrances; `station.js` platforms, each station with its own finish; `convoy.js` the train; `carriage.js` its inside |
+| Metro | `lines.js` map; `metro.js` street entrances; `hall.js` ticket hall, barriers and staff; `kiosk.js` the ticket machine's screen; `fares.js` cards, prices and routes; `station.js` platforms, each station with its own finish; `convoy.js` the train; `carriage.js` its inside |
 | Skates and backpack | `roll.js` models and riding poses; `skate.js` speed, turning and who skates where; `pack.js` the backpack and its animation; `bag.js` what you carry |
 | Night shadows | `lamps.js`: true shadows from the nearest lamps and the headlights, long soft ones for everyone further away |
 | Crowds | `crowd.js`: hundreds of light people in the squares (`crowd.json`, made by `tools/crowd.py`) who turn into full characters near you |

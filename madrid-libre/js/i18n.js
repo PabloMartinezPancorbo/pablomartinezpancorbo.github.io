@@ -8,6 +8,9 @@ export function tr(s) {
   if (!D || !s || typeof s != 'string') return s; let v = memo.get(s); if (v !== undefined) return v; const k = s.trim(); v = D.get(k) ?? low.get(k.toLowerCase()); if (v === undefined) for (const [re, out] of forms) { const m = re.exec(k); if (m) { v = out.replace(/\{(\d)\}/g, (_, i) => tr(m[+i + 1])); break } }
   if (v === undefined) { v = s; if (/[a-z]{3}/.test(s)) lang.missing.add(s) } if (memo.size > 3000) memo.clear(); memo.set(s, v); return v
 }
+export async function words(id) { // one language on its own, for a screen that speaks another one than the game
+  if (id == lang.id) return tr; if (id == 'en') return s => s; const [k, v] = (await Promise.all([get('lang/en.json'), get(`lang/${id}.json`)])).map(flat), d = new Map(k.map((x, i) => [x, v[i]])); return s => d.get(s) ?? s
+}
 export const guess = () => { for (const l of navigator.languages || [navigator.language || 'en']) { const c = l.toLowerCase().split('-')[0].replace('iw', 'he'); if (LANGS.some(x => x[0] == c)) return c } return 'en' };
 const FIXED = '#title p,#go,#ls,#cinex,#cr a,#pun,#run,#brk,#hb,#horn,#mb>div:first-child,#mb .row:not(#chips) button,#mb .row:not(#chips) span,.lh,#who,#hold *,#mb [data-hold]'; // text written in the page itself
 function page() { for (const e of document.querySelectorAll(FIXED)) { e.en ??= e.textContent; e.textContent = tr(e.en) } }
