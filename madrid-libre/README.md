@@ -1,32 +1,103 @@
 # Madrid Libre
 
-An open-world driving game in a true-scale 3D central Madrid (about 3.6 x 2.5 km). Plain ES modules and Three.js, no build step: serve the folder and open `index.html`.
+An open-world game in a true-scale 3D central Madrid (about 3.6 x 2.6 km), in the spirit of GTA: walk, drive, ride, fly, take the metro, get a job, make friends, go shopping. It runs in the browser on a phone or a computer, in 15 languages.
 
-- `js/world.js` terrain, buildings, streets, trees, sky. `js/tex.js` generated materials.
-- `js/traffic.js` street graph, driving physics, traffic, police, pedestrians. `js/cars.js`, `js/people.js` models.
-- `js/people.js` clips, outfits, props and limb posing. `js/bikes.js` two-wheelers and riders. `js/fly.js` drone, helicopter, flying car.
-- `js/place.js`: free-space checks, every person and vehicle is placed through here
-- `js/drive.js`: dashboard, speed limits (`limits.json`, from OpenStreetMap signs via `tools/limits.py`), limiter, mirror, seat belt and crashes without one
-- `js/i18n.js`: 15 languages. Add or change a sentence in `lang/en.json` and in every other file at the same place, then run `tools/lang_check.py`
-- `js/harm.js` how much each crash hurts, pedalling and stamina. `js/bici.js` public bikes and fares. `js/social.js` conversations, robbery, troublemakers and 112
-- `js/phone.js` calls, contacts, favours, meetings, friends and a partner
-- `js/screen.js`: play upright or sideways, the player's choice; the page is turned where phones refuse the lock
-- `js/me.js`: who the player is (hairstyle, skin and hair colour, build, height, accessories) and how each outfit maps to a men's or women's cut. `js/creator.js`: the character screen. `js/teach.js`: the lessons in moving and driving
-- `js/shops.js` the shop catalogue (all food is vegan). `js/rooms.js`, `js/malls.js` interiors. `js/street.js` talking, fighting, buying, dressing.
-- `js/careers.js` careers and quests, built from small reusable steps. `js/metro.js`, `js/bus.js` public transport.
-- `js/landmarks.js` monuments. `js/sound.js` synthesised audio. `js/game.js` player, camera, HUD, map, jobs.
-- `city.json`, `bus.json`, `people.json`, `people2.json`, `people3.json`, `car.json` baked data. The scripts that made them are in `tools/` and need the source data below; their paths are from the original workspace.
+Play it: https://pablomartinezpancorbo.github.io/madrid-libre/
+
+## What you can do
+
+- **Be someone.** The character screen sets gender, skin tone, hairstyle and colour, glasses, accessories, height, build and muscle. Jobs and shops change the clothes, never the person.
+- **Get around.** Cars, vans, buses, bicycles, public bikes, scooters, motorbikes, a drone, a helicopter and a flying car. 27 real EMT bus lines and the central metro stations can be ridden as a passenger.
+- **Drive properly.** Real speed limits, a speed limiter, mirror, three headlight modes and a seat belt. Damage depends on speed, on what you hit and on the belt.
+- **Work.** Food courier, police officer, bus driver, lawyer, student, paramedic or thief, each with a workplace, uniform and quests.
+- **Meet people.** Talk, flirt, help, fight or rob. Strangers phone with favours and invitations; friendships grow and one can become a partner. Some passers-by are violent or thieves. 112 sends the police or an ambulance.
+- **Go inside.** 36 kinds of shop, each with its own interior, stock and prices (all food is vegan), plus homes, offices, a police station with cells and two shopping centres.
+
+A short lesson in moving runs at every start, and one in driving at the first car.
+
+## Controls
+
+On a phone, choose upright or sideways play on the title screen. The left thumb moves and steers, the right thumb looks around, and buttons appear when there is something to do.
+
+| Key | Action |
+| --- | --- |
+| W A S D or arrows | Walk, drive |
+| Mouse | Look |
+| Shift | Run, sprint on a bike |
+| Space | Handbrake |
+| F or E | Get in or out, enter, use |
+| T | Talk; next to someone, C starts a proper chat |
+| X | Punch |
+| Q, O | Eat or heal, change outfit |
+| G, K, H | Seat belt, headlights, horn |
+| L, + and - | Speed limiter on or off, faster, slower |
+| J or C, N, M | Choose a life, drone, map |
+| P, U, Y | Call 112, open the phone, answer it |
+| B | Radio |
+
+Buttons on screen show their own letter, and that letter wins over the table when both apply.
+
+## Run it locally
+
+No build step: plain ES modules, with Three.js 0.170.0 loaded from a CDN. Serve the repository root and open `/madrid-libre/`:
+
+```
+python3 -m http.server 8000
+```
+
+Progress is kept in the browser's local storage, and picture quality is chosen in the map menu.
+
+## Code
+
+Everything is in `js/`. Each file starts with a comment that says what it does.
+
+| Area | Files |
+| --- | --- |
+| Main loop, player, camera, HUD, map | `game.js` |
+| City | `world.js` terrain, buildings, streets; `tex.js` generated materials; `landmarks.js` monuments |
+| Free space | `place.js`: every person and vehicle is placed through here |
+| Traffic and vehicles | `traffic.js` street graph, driving physics, traffic, police, pedestrians; `cars.js`; `bikes.js`; `fly.js` |
+| Driving and damage | `drive.js` dashboard, limits, limiter, mirror, belt; `harm.js` crash damage, pedalling, stamina |
+| Public transport | `metro.js`, `bus.js`, `bici.js` public bikes and fares |
+| People | `people.js` models, animation clips, outfits, props, limb posing; `me.js` who the player is and how each outfit maps to a men's or women's cut; `creator.js` character screen |
+| Life | `careers.js` jobs and quests, built from small reusable steps; `street.js` talking, fighting, buying, dressing; `social.js` conversations, crime, 112; `phone.js` calls, friends, partner |
+| Interiors | `rooms.js` homes, offices, police station; `malls.js` shopping centres |
+| Shops | `shops.js` names, windows and prices (`SOLD`); `fitout.js` opens the right interior; `fit-food.js`, `fit-wear.js`, `fit-things.js` the 36 interiors; `kit.js` shared fittings; `stock.js` products and printed labels |
+| Screen, lessons, sound | `screen.js` upright or sideways, turning the page where phones refuse the lock; `teach.js`; `sound.js` synthesised audio |
+| Languages | `i18n.js` |
+
+### Adding or changing text
+
+The code is written in English and translated when it reaches the screen. Add or change the sentence in `lang/en.json` and at the same place in the other 14 files, then run `python3 tools/lang_check.py`. Shop signs and menus inside the shops stay in Spanish on purpose. The translations have not been checked by native speakers.
+
+### Data files and tools
+
+| File | Holds | Made by |
+| --- | --- | --- |
+| `city.json` | terrain, buildings, streets, trees, lamps, lights | `tools/ext.py`, `tools/bake.py` |
+| `limits.json` | speed limit of every street | `tools/limits.py` |
+| `bus.json` | 27 lines and their stops | `tools/emt.py`, `tools/bus.py` |
+| `people.json`, `people2.json`, `people3.json` | 25 character models (some only a head or a body) and the animation clips | `tools/ppl.py`, `tools/ppl2.py`, then `tools/pack.py` with `tools/mask.py` and `tools/heads.py` |
+| `car.json` | the sports car | `tools/car.mjs` |
+
+The tools need the source data below, and most of them have paths from the original workspace.
+
+The alpha channel of the head and body textures is a mask, not transparency: 1 skin, 0.75 cloth or eyes, 0.5 hair. That is how skin and hair can take any colour.
+
+## Known limits
+
+- Tested in a simulated browser, at phone and desktop sizes, more than on real phones.
+- Interiors are impressions, not surveys. Shops, characters and jobs are invented, and so are the brands, records and films inside the shops.
 
 ## Data and credits
 
 - Streets, crossings and traffic lights: (c) OpenStreetMap contributors, ODbL 1.0.
-- Building footprints, heights and years: Ayuntamiento de Madrid open data and Direccion General del Catastro, via the Madrid Interactive Atlas by Daniel Almazan. Simplified and restyled here.
+- Building footprints, heights and years: Ayuntamiento de Madrid open data and Dirección General del Catastro, via the Madrid Interactive Atlas by Daniel Almazán. Simplified and restyled here.
 - Metro stations, EMT stops and lines: CRTM and EMT Madrid open data, via the same atlas. Line 3 stops were added by hand. Stop order on each bus line is reconstructed on the street graph and can differ from the real service. Not affiliated with Metro de Madrid or EMT; their logos are not used.
-- Interiors, including Principe Pio and Heron City, are impressions and not surveys.
+- Speed limits: `maxspeed` tags from OpenStreetMap where they exist, otherwise the Spanish urban rule: 30 km/h with one lane each way, 50 with more.
+- Public bikes follow the BiciMAD fares, but station positions are approximate. Not affiliated with BiciMAD.
 - Sports car: adapted from "Car Concept", Khronos glTF Sample Assets, CC BY 4.0 (simplified, badges removed).
 - People, animations and horse: Microsoft Rocketbox, MIT, licence below.
-
-Shops, characters and jobs are invented.
 
 ## Microsoft Rocketbox licence
 
@@ -51,7 +122,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-The alpha channel of the head and body textures is a mask, not transparency: 1 skin, 0.75 cloth or eyes, 0.5 hair. `tools/mask.py` segments it and `tools/pack.py` writes the three people packs.
-
-Shops: `js/fitout.js` opens the interior made for each of the 36 trades. `js/fit-food.js`, `js/fit-wear.js` and `js/fit-things.js` hold the interiors, `js/kit.js` the shared fittings (shelves, counters, glass cases, fridges, rails) and `js/stock.js` the products and their printed labels. Prices are in `js/shops.js` (`SOLD`).
