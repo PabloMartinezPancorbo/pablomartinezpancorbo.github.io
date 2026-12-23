@@ -6,6 +6,7 @@ An open-world driving game in a true-scale 3D central Madrid (about 3.6 x 2.5 km
 - `js/traffic.js` street graph, driving physics, traffic, police, pedestrians. `js/cars.js`, `js/people.js` models.
 - `js/people.js` clips, outfits, props and limb posing. `js/bikes.js` two-wheelers and riders. `js/fly.js` drone, helicopter, flying car.
 - `js/place.js`: free-space checks, every person and vehicle is placed through here
+- `js/drive.js`: dashboard, speed limits (`limits.json`, from OpenStreetMap signs via `tools/limits.py`), limiter, mirror, seat belt and crashes without one
 - `js/screen.js`: landscape lock, with a turned page where phones refuse it
 - `js/shops.js` the shop catalogue (all food is vegan). `js/rooms.js`, `js/malls.js` interiors. `js/street.js` talking, fighting, buying, dressing.
 - `js/careers.js` careers and quests, built from small reusable steps. `js/metro.js`, `js/bus.js` public transport.
