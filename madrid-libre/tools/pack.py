@@ -69,7 +69,7 @@ def convert(k,parts):
     p=names[i];m={'name':p,'pbrMetallicRoughness':{'metallicFactor':0,'roughnessFactor':.82 if p=='body' else .6}}
     if p in('head','body'):
       m['pbrMetallicRoughness']['baseColorTexture']=tex(image(k,p,768 if p=='body' else 512));o=io.BytesIO();Image.open(tx(k,p,'normal')).convert('RGB').resize((384,384),Image.LANCZOS).save(o,'WEBP',quality=76);m['normalTexture']=tex(o.getvalue())
-    else:o=io.BytesIO();Image.open(tx(k,p)).convert('RGBA').resize((384,384),Image.LANCZOS).save(o,'WEBP',quality=80);m['pbrMetallicRoughness']['baseColorTexture']=tex(o.getvalue());m.update(alphaMode='MASK',alphaCutoff=.4,doubleSided=True)
+    else:o=io.BytesIO();Image.open(tx(k,p)).convert('RGBA').resize((768,768),Image.LANCZOS).save(o,"WEBP",quality=82);m['pbrMetallicRoughness']['baseColorTexture']=tex(o.getvalue());m.update(alphaMode='MASK',alphaCutoff=.4,doubleSided=True)
     mats.append(m)
   j['materials']=mats;return rebuild(j,bytes(b),sw)
 b64=lambda d:base64.b64encode(d).decode()

@@ -59,7 +59,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Traffic and vehicles | `traffic.js` street graph, driving physics, traffic, police, pedestrians; `cars.js`; `bikes.js`; `fly.js` |
 | Driving and damage | `drive.js` dashboard, limits, limiter, mirror, belt; `harm.js` crash damage, pedalling, stamina |
 | Public transport | `metro.js`, `bus.js`, `bici.js` public bikes and fares |
-| People | `people.js` models, animation clips, outfits, props, limb posing; `me.js` who the player is and how each outfit maps to a men's or women's cut; `creator.js` character screen |
+| People | `people.js` models, animation clips, outfits, props, limb posing; `me.js` who the player is and how each outfit maps to a men's or women's cut; `creator.js` character screen; `wear.js` hats, glasses and headphones fitted to each measured head, and the space the hair is pressed into; `hands.js` finger-by-finger grips, the phone, bags with swinging weight |
 | Life | `careers.js` jobs and quests, built from small reusable steps; `street.js` talking, fighting, buying, dressing; `social.js` conversations, crime, 112; `phone.js` calls, friends, partner |
 | Interiors | `rooms.js` homes, offices, police station; `malls.js` shopping centres |
 | Shops | `shops.js` names, windows and prices (`SOLD`); `fitout.js` opens the right interior; `fit-food.js`, `fit-wear.js`, `fit-things.js` the 36 interiors; `kit.js` shared fittings; `stock.js` products and printed labels |
