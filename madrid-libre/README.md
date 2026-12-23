@@ -6,6 +6,8 @@ Play it: https://pablomartinezpancorbo.github.io/madrid-libre/
 
 ## What you can do
 
+- **Arrive from space.** Every visit and every new life opens with the whole planet, then Europe, Spain, Madrid, and down through the clouds to where your character stands. Any tap or key skips it.
+- **Live several lives.** Start a new character whenever you like; each life keeps its own money, clothes, friends and career.
 - **Be someone.** The character screen sets gender, skin tone, hairstyle and colour, glasses, accessories, height, build and muscle. Jobs and shops change the clothes, never the person.
 - **Get around.** Cars, vans, buses, bicycles, public bikes, scooters, motorbikes, a drone, a helicopter and a flying car. 27 real EMT bus lines and the central metro stations can be ridden as a passenger.
 - **Skate.** Skateboards, longboards and roller blades, bought in the skate shop or seen under other people. Push, lean, roll downhill.
@@ -59,6 +61,8 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | --- | --- |
 | Main loop, player, camera, HUD, map | `game.js` |
 | City | `world.js` terrain, buildings, streets; `tex.js` generated materials; `landmarks.js` monuments; `sol.js` Puerta del Sol; `plazas.js` Plaza de Cibeles and Plaza Mayor (statues in `sol.json`, sculpted by `tools/sol.py`) |
+| Opening film | `film.js` the planet and the descent; `earth/` its maps, made by `tools/earth.py` |
+| Lives | `lives.js`: several saved lives in one browser |
 | Skates and backpack | `roll.js` models and riding poses; `skate.js` speed, turning and who skates where; `pack.js` the backpack and its animation; `bag.js` what you carry |
 | Night shadows | `lamps.js`: true shadows from the nearest lamps and the headlights, long soft ones for everyone further away |
 | Crowds | `crowd.js`: hundreds of light people in the squares (`crowd.json`, made by `tools/crowd.py`) who turn into full characters near you |
@@ -93,6 +97,7 @@ The alpha channel of the head and body textures is a mask, not transparency: 1 s
 
 ## Known limits
 
+- In the opening film, coasts, relief and colour are data. The fields, town outlines and ring roads close to Madrid are drawn, not photographed.
 - Tested in a simulated browser, at phone and desktop sizes, more than on real phones.
 - Interiors are impressions, not surveys. Shops, characters and jobs are invented, and so are the brands, records and films inside the shops.
 
@@ -105,6 +110,7 @@ The alpha channel of the head and body textures is a mask, not transparency: 1 s
 - Public bikes follow the BiciMAD fares, but station positions are approximate. Not affiliated with BiciMAD.
 - Sports car: adapted from "Car Concept", Khronos glTF Sample Assets, CC BY 4.0 (simplified, badges removed).
 - People, animations and horse: Microsoft Rocketbox, MIT, licence below.
+- Planet: NASA Blue Marble and Black Marble (NASA Earth Observatory); Natural Earth shaded relief (public domain); GSHHG coastlines and WDBII rivers (LGPL, through the `basemap-data` packages); cloud map from `three-globe` / `webgl-earth`.
 
 ## Microsoft Rocketbox licence
 
