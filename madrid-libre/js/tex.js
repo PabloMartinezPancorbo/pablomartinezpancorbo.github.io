@@ -85,9 +85,9 @@ const ROOF = [
   (L, r) => { const n = 26; L.rect(0, 0, 1, 1, '#a8755a', 128, .9); for (let j = 0; j < 16; j++) for (let i = 0; i < n; i++) { const v = r(); for (let q = 0; q < 6; q++) { const h = 60 + 170 * Math.sin((q + .5) / 6 * Math.PI) - j % 1; L.rect((i + q / 6) / n, j / 16, 1 / n / 6 + .001, 1 / 16, `hsl(${15 + v * 10},${26 + v * 14}%,${38 + v * 16 + (q > 1 && q < 5 ? 7 : -9)}%)`, h, .9) } L.rect(i / n, j / 16, 1 / n, .008, 'rgba(40,15,5,.5)', 50) } }, // 10 clay tile
   (L, r) => { L.rect(0, 0, 1, 1, '#a89f92', 128, .95); for (let i = 0; i < 5; i++) L.rect(i / 5, 0, .004, 1, '#857c70', 150); for (let i = 0; i < 60; i++) L.rect(r(), r(), r() * .1, r() * .1, `rgba(${r() < .5 ? '70,65,58' : '205,198,188'},.13)`) }, // 11 gravel
 ];
-export const LAYERS = 22;
+export const LAYERS = 23;
 export async function buildArray(N, aniso, tick) {
-  const col = new Uint8Array(N * N * 4 * LAYERS), nrm = new Uint8Array(N * N * 4 * LAYERS), all = [...FACADE, shopLayer(0), shopLayer(1), shopLayer(2), ...ROOF, ...[3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(shopLayer)];
+  const col = new Uint8Array(N * N * 4 * LAYERS), nrm = new Uint8Array(N * N * 4 * LAYERS), all = [...FACADE, shopLayer(0), shopLayer(1), shopLayer(2), ...ROOF, ...[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(shopLayer)];
   for (let i = 0; i < all.length; i++) { const L = layer(N); L.depth = i == 10 ? .9 : i == 3 ? .5 : 1; all[i](L, rng(i * 91 + 5)); finish(L, i * 31 + 7, [.06, .05, .1, 0, .03, .05, .04, .04, .04, .1, .1, .35][i] ?? .04, { col, nrm }, i, i > 8 && i < 12 ? 4 : 7); await tick(i / all.length) }
   const mk = (d, s) => { const t = new T.DataArrayTexture(d, N, N, LAYERS); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; if (s) t.colorSpace = T.SRGBColorSpace; t.needsUpdate = true; return t };
   return { col: mk(col, 1), nrm: mk(nrm, 0) };
