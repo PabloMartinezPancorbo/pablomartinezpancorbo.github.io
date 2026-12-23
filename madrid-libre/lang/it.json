@@ -1078,5 +1078,22 @@
 "Zaino di tela",
 "Zaino rosso",
 "Zaino nero"
+],
+[
+"lives",
+"La Terra",
+"Le tue vite",
+"Ogni vita conserva personaggio, soldi, vestiti, amici e carriera. Non si perde nulla quando cambi.",
+"Vita {0}",
+"{0} luoghi trovati su {1}",
+"Cancellare questa vita per sempre?",
+"Cancella",
+"Conservala",
+"In corso",
+"Continua",
+"Inizia una nuova vita",
+"Questo browser non ha più spazio",
+"Cancella una vita che non vuoi più",
+"Un momento…"
 ]
 ]
