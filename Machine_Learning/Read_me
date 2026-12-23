@@ -1,1 +1,7 @@
+The machine learning pages of this site are in the root of the repository:
 
+- classical-ml-at-work.html
+- neural-networks-at-work.html
+- LLM_architecture_explained.html
+
+The reinforcement-learning games are in gym/.
