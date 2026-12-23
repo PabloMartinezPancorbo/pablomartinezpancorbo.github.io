@@ -9,7 +9,7 @@ export function tr(s) {
   if (v === undefined) { v = s; if (/[a-z]{3}/.test(s)) lang.missing.add(s) } if (memo.size > 3000) memo.clear(); memo.set(s, v); return v
 }
 export const guess = () => { for (const l of navigator.languages || [navigator.language || 'en']) { const c = l.toLowerCase().split('-')[0].replace('iw', 'he'); if (LANGS.some(x => x[0] == c)) return c } return 'en' };
-const FIXED = '#title p,#go,#cr a,#pun,#run,#brk,#hb,#horn,#mb>div:first-child,#mb .row:not(#chips) button,#mb .row:not(#chips) span,.lh'; // text written in the page itself
+const FIXED = '#title p,#go,#cr a,#pun,#run,#brk,#hb,#horn,#mb>div:first-child,#mb .row:not(#chips) button,#mb .row:not(#chips) span,.lh,#who,#hold *,#mb [data-hold]'; // text written in the page itself
 function page() { for (const e of document.querySelectorAll(FIXED)) { e.en ??= e.textContent; e.textContent = tr(e.en) } }
 let turn = 0; export async function setLang(id) {
   const me = ++turn; let d = null; if (id != 'en') { const [k, v] = (await Promise.all([get('lang/en.json'), get(`lang/${id}.json`)])).map(flat); if (me != turn) return; d = new Map(k.map((x, i) => [x, v[i]])) } else if (me != turn) return;
