@@ -19,6 +19,7 @@ export class World {
   constructor(scene, q, ren) { this.scene = scene; this.q = q; this.ren = ren; this.grp = new T.Group(); scene.add(this.grp); this.chunks = new Map(); this.circ = new Map(); this.uTime = U.uTime }
   hz(x, z) { const { D, H } = this, nx = D.nx, a = Math.min(Math.max((x - D.x0) / D.cs, 0), nx - 1.001), b = Math.min(Math.max((-z - D.y0) / D.cs, 0), D.ny - 1.001), i = a | 0, j = b | 0, u = a - i, v = b - j, k = j * nx + i; return (H[k] * (1 - u) + H[k + 1] * u) * (1 - v) + (H[k + nx] * (1 - u) + H[k + nx + 1] * u) * v }
   road(x, z) { const i = (x - this.D.x0) | 0, j = (this.top + z) | 0; return i >= 0 && j >= 0 && i < this.mw && j < this.mh && this.mask[j * this.mw + i] === 1 }
+  surface(x, z) { if (this.road(x, z)) return 'road'; const i = (x - this.D.x0) * this.ms | 0, j = (this.top + z) * this.ms | 0, w = this.map.width; if (i >= 0 && j >= 0 && i < w && j < this.map.height && this.lawn[j * w + i]) return 'grass'; return x > 395 && z < -20 - (x - 395) * .17 ? 'dirt' : 'pave' } // what is under the wheels; the paths of the Retiro are sand
   roof(x, z) { const i = (x - this.D.x0) * .5 | 0, j = (this.top + z) * .5 | 0, v = i >= 0 && j >= 0 && i < this.rw && j < this.rh ? this.roofs[j * this.rw + i] : 0; return v ? v / 1.1 - 80 : -999 }
   gh(x, z) { return this.hz(x, z) + (this.road(x, z) ? 0 : .14) }
   async load(url, tick) {
@@ -62,7 +63,7 @@ float mac=ns(vWP.xz*.07)*.6+ns(vWP.xz*.31)*.4;diffuseColor.rgb*=.8+mac*.42;float
     const mg = new T.BufferGeometry(); mg.setAttribute('position', new T.BufferAttribute(mp, 3)); mg.setAttribute('normal', new T.BufferAttribute(new Float32Array(mp.length).map((_, i) => i % 3 == 1 ? 1 : 0), 3)); mg.setIndex(mi); const mm = new T.Mesh(mg, wet(new T.MeshStandardMaterial({ color: '#d6d5cd', roughness: .6, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6, side: T.DoubleSide }), '1.')); mm.receiveShadow = true; this.grp.add(mm);
     // minimap
     const mc = this.map = document.createElement('canvas'), sc = this.ms = .55; mc.width = W * sc; mc.height = HH * sc; const x = mc.getContext('2d'); x.scale(sc, sc); x.translate(-D.x0, this.top); x.fillStyle = '#3a3f42'; x.fillRect(D.x0, -this.top, W, HH); this.mx = x;
-    const gv = await b64(D.grass, Uint16Array), gi = await b64(D.grassI, Uint32Array); x.fillStyle = x.strokeStyle = '#3f5b3c'; x.lineWidth = 1; x.beginPath(); for (let t = 0; t < gi.length; t += 3) { for (let o = 0; o < 3; o++) x[o ? 'lineTo' : 'moveTo'](X(gv[gi[t + o] * 2]), Z(gv[gi[t + o] * 2 + 1])); x.closePath() } x.fill(); x.stroke();
+    const gv = await b64(D.grass, Uint16Array), gi = await b64(D.grassI, Uint32Array); x.fillStyle = x.strokeStyle = '#3f5b3c'; x.lineWidth = 1; x.beginPath(); for (let t = 0; t < gi.length; t += 3) { for (let o = 0; o < 3; o++) x[o ? 'lineTo' : 'moveTo'](X(gv[gi[t + o] * 2]), Z(gv[gi[t + o] * 2 + 1])); x.closePath() } x.fill(); x.stroke(); { const m = x.getImageData(0, 0, mc.width, mc.height).data; this.lawn = new Uint8Array(mc.width * mc.height); for (let i = 0; i < this.lawn.length; i++) this.lawn[i] = m[i * 4 + 1] > m[i * 4] + 14 ? 1 : 0 }
     x.fillStyle = '#37647c'; const [a1, b1] = ll(40.41805, -3.6846), [a2, b2] = ll(40.4159, -3.68285); x.fillRect(a1, b1, a2 - a1, b2 - b1);
   }
   async buildings(tick) {

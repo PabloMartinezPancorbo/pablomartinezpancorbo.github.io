@@ -1,5 +1,6 @@
 // Life between strangers: proper conversations, robbery, the odd violent person or thief, and the 112 emergency line
 import { Vehicle } from './traffic.js';
+import { hello } from './greet.js';
 const pick = a => a[Math.random() * a.length | 0], hyp = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 export const ODDS = { violent: 1 / 120, thief: 1 / 80 }; // per person met
 const SAY = {
@@ -31,7 +32,7 @@ export class Social {
       ...topic('job', 'What do you do?', () => pick(SAY.job[o.role] || SAY.job.local), [up('That sounds fascinating', 1, 'Finally, somebody says it!'), back]),
       ...topic('from', 'Where are you from?', () => pick(SAY.from)), ...topic('love', 'What do you love about Madrid?', () => { o.rap++; return pick(SAY.love) }), ...topic('fun', 'Tell me something funny', () => { o.rap++; return pick(SAY.fun) }), ...topic('you', 'Tell them about yourself', () => { o.rap++; return pick(SAY.you) }),
       ...(o.rap > 1 && !o.known && !o.done.has('flirt') && o.role != 'student' ? [{ t: 'Flirt', f: () => line('Oh? What is that look?', [{ t: 'You have a wonderful smile', f: () => Math.random() < .3 + .15 * o.rap ? flirt() : refuse() }, { t: 'Are you always this charming?', f: () => Math.random() < .3 + .15 * o.rap ? flirt() : refuse() }, { t: 'Nothing, forget it', f: () => menu() }]) }] : []),
-      ...(o.rap > 2 && !o.friend && !o.known ? [{ t: 'Shall we be friends?', f: () => line('We already are. Write down my number.', [{ t: 'Perfect, thank you', f: () => this.friend(o) }]) }] : []), bye]);
+      ...(o.rap > 2 && !o.friend && !o.known ? [{ t: 'Shall we be friends?', f: () => line('We already are. Write down my number.', [{ t: 'Perfect, thank you', f: () => this.friend(o) }]) }] : []), ...hello(G, o, o.friend || o.known, () => menu()), bye]);
     line(pick(['Hello! Yes?', 'Good day. Do we know each other?', 'Hi there. You look friendly.']), [{ t: 'I just felt like talking to someone', f: () => { o.rap++; menu() } }, { t: 'Do you have a moment?', f: () => menu() }, bye])
   }
   friend(o, spark) { if (o.friend && !spark) return; o.friend = 1; o.pose = null; this.G.phone.from(o, spark) }
