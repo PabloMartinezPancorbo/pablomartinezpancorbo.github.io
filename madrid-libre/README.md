@@ -8,10 +8,12 @@ Play it: https://pablomartinezpancorbo.github.io/madrid-libre/
 
 - **Be someone.** The character screen sets gender, skin tone, hairstyle and colour, glasses, accessories, height, build and muscle. Jobs and shops change the clothes, never the person.
 - **Get around.** Cars, vans, buses, bicycles, public bikes, scooters, motorbikes, a drone, a helicopter and a flying car. 27 real EMT bus lines and the central metro stations can be ridden as a passenger.
+- **Skate.** Skateboards, longboards and roller blades, bought in the skate shop or seen under other people. Push, lean, roll downhill.
+- **Carry things.** Small things go in the backpack, anything longer than a pair of shoes stays in the hands, and anything can be put down and picked up again.
 - **Drive properly.** Real speed limits, a speed limiter, mirror, three headlight modes and a seat belt. Damage depends on speed, on what you hit and on the belt.
 - **Work.** Food courier, police officer, bus driver, lawyer, student, paramedic or thief, each with a workplace, uniform and quests.
 - **Meet people.** Talk, flirt, help, fight or rob. Strangers phone with favours and invitations; friendships grow and one can become a partner. Some passers-by are violent or thieves. 112 sends the police or an ambulance.
-- **Go inside.** 36 kinds of shop, each with its own interior, stock and prices (all food is vegan), plus homes, offices, a police station with cells and two shopping centres.
+- **Go inside.** 39 kinds of shop, each with its own interior, stock and prices (all food is vegan), plus homes, offices, a police station with cells and two shopping centres.
 
 A short lesson in moving runs at every start, and one in driving at the first car.
 
@@ -24,7 +26,9 @@ On a phone, choose upright or sideways play on the title screen. The left thumb 
 | W A S D or arrows | Walk, drive |
 | Mouse | Look |
 | Shift | Run, sprint on a bike |
-| Space | Handbrake |
+| Space | Handbrake, jump |
+| R | Get on the board or skates in your hands, or off them |
+| I, B | Open the backpack, put away what you hold |
 | F or E | Get in or out, enter, use |
 | T | Talk; next to someone, C starts a proper chat |
 | X | Punch |
@@ -33,7 +37,7 @@ On a phone, choose upright or sideways play on the title screen. The left thumb 
 | L, + and - | Speed limiter on or off, faster, slower |
 | J or C, N, M | Choose a life, drone, map |
 | P, U, Y | Call 112, open the phone, answer it |
-| B | Radio |
+| B | Radio, with nothing to put away |
 
 Buttons on screen show their own letter, and that letter wins over the table when both apply.
 
@@ -55,6 +59,8 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | --- | --- |
 | Main loop, player, camera, HUD, map | `game.js` |
 | City | `world.js` terrain, buildings, streets; `tex.js` generated materials; `landmarks.js` monuments; `sol.js` Puerta del Sol; `plazas.js` Plaza de Cibeles and Plaza Mayor (statues in `sol.json`, sculpted by `tools/sol.py`) |
+| Skates and backpack | `roll.js` models and riding poses; `skate.js` speed, turning and who skates where; `pack.js` the backpack and its animation; `bag.js` what you carry |
+| Night shadows | `lamps.js`: true shadows from the nearest lamps and the headlights, long soft ones for everyone further away |
 | Crowds | `crowd.js`: hundreds of light people in the squares (`crowd.json`, made by `tools/crowd.py`) who turn into full characters near you |
 | Free space | `place.js`: every person and vehicle is placed through here |
 | Traffic and vehicles | `traffic.js` street graph, driving physics, traffic, police, pedestrians; `cars.js`; `bikes.js`; `fly.js` |
@@ -63,7 +69,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | People | `people.js` models, animation clips, outfits, props, limb posing; `me.js` who the player is and how each outfit maps to a men's or women's cut; `creator.js` character screen; `wear.js` hats, glasses and headphones fitted to each measured head, and the space the hair is pressed into; `hands.js` finger-by-finger grips, the phone, bags with swinging weight |
 | Life | `careers.js` jobs and quests, built from small reusable steps; `street.js` talking, fighting, buying, dressing; `social.js` conversations, crime, 112; `phone.js` calls, friends, partner |
 | Interiors | `rooms.js` homes, offices, police station; `malls.js` shopping centres |
-| Shops | `shops.js` names, windows and prices (`SOLD`); `fitout.js` opens the right interior; `fit-food.js`, `fit-wear.js`, `fit-things.js` the 36 interiors; `kit.js` shared fittings; `stock.js` products and printed labels |
+| Shops | `shops.js` names, windows and prices (`SOLD`); `fitout.js` opens the right interior; `fit-food.js`, `fit-wear.js`, `fit-things.js` the 39 interiors; `kit.js` shared fittings; `stock.js` products and printed labels |
 | Screen, lessons, sound | `screen.js` upright or sideways, turning the page where phones refuse the lock; `teach.js`; `sound.js` synthesised audio |
 | Languages | `i18n.js` |
 
