@@ -1078,5 +1078,22 @@
 "Sac à dos en toile",
 "Sac à dos rouge",
 "Sac à dos noir"
+],
+[
+"lives",
+"La Terre",
+"Tes vies",
+"Chaque vie garde son personnage, son argent, ses vêtements, ses amis et sa carrière. Rien n’est perdu quand tu changes.",
+"Vie {0}",
+"{0} lieux trouvés sur {1}",
+"Effacer cette vie pour de bon ?",
+"Effacer",
+"La garder",
+"En cours",
+"Continuer",
+"Commencer une nouvelle vie",
+"Ce navigateur n’a plus de place",
+"Efface une vie dont tu ne veux plus",
+"Un instant…"
 ]
 ]

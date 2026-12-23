@@ -1078,5 +1078,22 @@
 "Mochila de lona",
 "Mochila vermelha",
 "Mochila preta"
+],
+[
+"lives",
+"A Terra",
+"As tuas vidas",
+"Cada vida guarda a sua personagem, dinheiro, roupa, amigos e carreira. Nada se perde quando mudas.",
+"Vida {0}",
+"{0} de {1} lugares encontrados",
+"Apagar esta vida para sempre?",
+"Apagar",
+"Guardá-la",
+"A jogar agora",
+"Continuar",
+"Começar uma vida nova",
+"Este navegador já não tem espaço",
+"Apaga uma vida que já não queiras",
+"Um momento…"
 ]
 ]
