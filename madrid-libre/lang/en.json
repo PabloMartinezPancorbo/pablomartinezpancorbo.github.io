@@ -1095,5 +1095,9 @@
 "This browser has no room left",
 "Erase a life you no longer want",
 "One moment…"
+],
+[
+"metro",
+"Other platform: towards {0}"
 ]
 ]
