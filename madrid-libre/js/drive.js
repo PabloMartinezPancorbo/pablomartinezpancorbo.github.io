@@ -15,7 +15,7 @@ export class Drive {
   get max() { return this.mode == 'off' ? 1e9 : this.mode == 'auto' ? this.limit : this.set }
   toggle() { this.mode = { set: 'auto', auto: 'off', off: 'auto' }[this.mode]; this.save(); this.show(1); this.G.snd.chime([this.mode == 'off' ? 440 : 660]) }
   step(d) { const b = this.mode == 'off' ? Math.abs(this.G.pl.car?.v || 0) * KMH : this.max; this.set = cl(d > 0 ? Math.floor(b / 10 + .01) * 10 + 10 : Math.ceil(b / 10 - .01) * 10 - 10, 10, 200); this.mode = 'set'; this.save(); this.show(1); this.G.snd.chime([d > 0 ? 780 : 560]) }
-  pedal(c, thr, over) { const m = this.max / KMH; if (c.s.ped || over || thr <= 0 || m > 200) return thr; const f = c.v; if (f > m + .6) return -Math.min(.45, (f - m) * .16); return Math.min(thr, cl((m - f) / 1.1 + .12, 0, 1)) }
+  pedal(c, thr, over) { const m = this.max / KMH; if (c.s.ped || over || thr <= 0 || m > 200 || this.G.siren.mode) return thr; const f = c.v; if (f > m + .6) return -Math.min(.45, (f - m) * .16); return Math.min(thr, cl((m - f) / 1.1 + .12, 0, 1)) }
 
   // ---------- which street is the car on, and what does its sign say
   street(c) { const S = Math.sin(c.yaw), C = Math.cos(c.yaw); let b, bd = 1e9; for (const [e, s, x, z] of this.G.net.near(c.x, c.z, 24)) { const q = this.G.net.at(e, s, 0), d = Math.max(0, Math.hypot(x - c.x, z - c.z) - e.w) + (1 - Math.abs(q.tx * S + q.tz * C)) * 14 - (e === this.e ? 2 : 0); if (d < bd) { bd = d; b = e } } if (b) this.e = b; return b?.lim }
@@ -32,7 +32,7 @@ export class Drive {
   // ---------- seat belt
   enter(c) { this.belt = null; this.warn = 0; this.e = null; this.limit = this.street(c) || 50; this.show(); if (cabin(c)) { this.G.snd.chime([880, 880]); if (!this.told) { this.told = 1; this.G.toast('Seat belt?', 'The limiter keeps you at the street limit. Change it with − and +.') } } }
   buckle(on) { const G = this.G; if (!cabin(G.pl.car) || G.pl.pass) return; this.belt = on; this.show(); G.snd.burst(0, .035, on ? 2600 : 1500, .9); if (on) setTimeout(() => G.snd.burst(0, .03, 3400, .9), 70) }
-  options() { const c = this.G.pl.car; return cabin(c) && !this.G.pl.pass && this.belt === null ? [{ k: 'G', t: 'Put your seat belt on', f: () => this.buckle(true) }, { k: 'T', t: 'Drive without it', f: () => this.buckle(false) }] : [] }
+  options() { const c = this.G.pl.car; return [...this.belts(c), ...this.G.siren.options()] } belts(c) { return cabin(c) && !this.G.pl.pass && this.belt === null ? [{ k: 'G', t: 'Put your seat belt on', f: () => this.buckle(true) }, { k: 'T', t: 'Drive without it', f: () => this.buckle(false) }] : [] }
 
   update(dt) { // every frame while driving
     const G = this.G, c = G.pl.car; this.shards(dt); if (!c || G.pl.pass || c.s.fly) { this.on = 0; return } this.on = 1; const v = Math.hypot(c.vx, c.vz) * KMH; if ((this.t += dt) > .2) { this.t = 0; const l = this.street(c); if (l && l != this.limit) { if (this.cand == l && (this.ct += .2) > .5) { this.limit = l; this.show(); $('lims').classList.remove('new'); void $('lims').offsetWidth; $('lims').classList.add('new') } else if (this.cand != l) { this.cand = l; this.ct = 0 } } else this.cand = 0; $('lims').classList.toggle('over', v > this.limit + 4); $('gear').textContent = c.s.ped ? '' : c.v < -.3 ? 'R' : v < 1 && !(G.thr > 0) ? 'N' : c.gear || 1 }

@@ -1,5 +1,5 @@
-// How badly a crash hurts, in % of a full life. `k` multiplies it: 1 with a seat belt, 2 without, 2.5 on two wheels, 2 on foot
-export const harm = (kmh, what, k = 1) => { if (kmh < 6) return 0; const v = kmh + 1, b = v < 20 ? 10 : v < 40 ? 10 + (v - 20) : v < 50 ? 30 : what == 'car' ? 60 : 80; return Math.round((what == 'person' ? b * .25 : b) * k) };
+// How badly a crash hurts, in % of a full life. Bumps below 20 km/h do nothing. `k` multiplies it: 1 with a seat belt, 2 without, 2.5 on two wheels, 2 on foot
+export const harm = (kmh, what, k = 1) => { if (kmh < 20) return 0; const v = kmh + 1, b = v < 40 ? 4 + (v - 20) * 1.3 : v < 50 ? 30 : what == 'car' ? 60 : 80; return Math.round((what == 'person' ? b * .25 : b) * k) };
 export const guard = (c, belt) => !c ? 2 : c.s.two ? 2.5 : belt ? 1 : 2;
 // Pedalling. Speeds in km/h on the flat; downhill is 30% faster, uphill 40% slower, blended over gentle slopes
 export const PEDAL = { cruise: 25, sprint: 35, tired: 17 };

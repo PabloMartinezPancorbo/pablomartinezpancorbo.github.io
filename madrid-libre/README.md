@@ -11,11 +11,11 @@ Play it: https://pablomartinezpancorbo.github.io/madrid-libre/
 - **Be someone.** The character screen sets gender, skin tone, hairstyle and colour, glasses, accessories, height, build and muscle. Jobs and shops change the clothes, never the person.
 - **Get around.** Cars, vans, buses, bicycles, public bikes, scooters, motorbikes, a drone, a helicopter and a flying car. 27 real EMT bus lines and the central metro stations can be ridden as a passenger.
 - **Buy a ticket.** Every metro station has a ticket hall: machines with a working touch screen, staff who teach you how to use them and which way to go, and barriers that take a travel card or a bank card. Single, 10 trips, 30-day pass and tourist ticket, at zone A prices of December 2026 (`js/fares.js`). The 10 trips and the passes work on the buses too.
-- **Skate.** Skateboards, longboards and roller blades, bought in the skate shop or seen under other people. Push, lean, roll downhill.
+- **Skate.** Skateboards, longboards and roller blades, bought in the skate shop or seen under other people. Push, lean, roll downhill, and do tricks: ten of them, with points for chaining. Asphalt is quiet and fast, paving clacks, grass almost stops you.
 - **Carry things.** Small things go in the backpack, anything longer than a pair of shoes stays in the hands, and anything can be put down and picked up again.
-- **Drive properly.** Real speed limits, a speed limiter, mirror, three headlight modes and a seat belt. Damage depends on speed, on what you hit and on the belt.
+- **Drive properly.** Real speed limits, a speed limiter, mirror, three headlight modes and a seat belt. Damage depends on speed, on what you hit and on the belt; bumps below 20 km/h do nothing. Police cars and ambulances have lights and a siren, and traffic pulls over for them.
 - **Work.** Food courier, police officer, bus driver, lawyer, student, paramedic or thief, each with a workplace, uniform and quests.
-- **Meet people.** Talk, flirt, help, fight or rob. Strangers phone with favours and invitations; friendships grow and one can become a partner. Some passers-by are violent or thieves. 112 sends the police or an ambulance.
+- **Meet people.** Talk, flirt, help, fight or rob. Strangers phone with favours and invitations; friendships grow and one can become a partner. Shake hands with anyone, or greet friends with two kisses (visitors from abroad may dodge them). Some passers-by are violent or thieves. 112 sends the police or an ambulance.
 - **Go inside.** 39 kinds of shop, each with its own interior, stock and prices (all food is vegan), plus homes, offices, a police station with cells and two shopping centres.
 
 A short lesson in moving runs at every start, and one in driving at the first car.
@@ -34,7 +34,8 @@ On a phone, choose upright or sideways play on the title screen. The left thumb 
 | I, B | Open the backpack, put away what you hold |
 | F or E | Get in or out, enter, use |
 | T | Talk; next to someone, C starts a proper chat |
-| X | Punch |
+| X | Punch; on a board or skates, a trick (hold A, D or S for others) |
+| Z | In a police car or ambulance: lights, siren, off |
 | Q, O | Eat or heal, change outfit |
 | G, K, H | Seat belt, headlights, horn |
 | L, + and - | Speed limiter on or off, faster, slower |
@@ -65,12 +66,14 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Opening film | `film.js` the planet and the descent; `earth/` its maps, made by `tools/earth.py` |
 | Lives | `lives.js`: several saved lives in one browser |
 | Metro | `lines.js` map; `metro.js` street entrances; `hall.js` ticket hall, barriers and staff; `kiosk.js` the ticket machine's screen; `fares.js` cards, prices and routes; `station.js` platforms, each station with its own finish; `convoy.js` the train; `carriage.js` its inside |
-| Skates and backpack | `roll.js` models and riding poses; `skate.js` speed, turning and who skates where; `pack.js` the backpack and its animation; `bag.js` what you carry |
+| Skates and backpack | `roll.js` models and riding poses; `skate.js` speed, surfaces, tricks and who skates where; `pack.js` the backpack and its animation; `bag.js` what you carry |
 | Night shadows | `lamps.js`: true shadows from the nearest lamps and the headlights, long soft ones for everyone further away |
 | Crowds | `crowd.js`: hundreds of light people in the squares (`crowd.json`, made by `tools/crowd.py`) who turn into full characters near you |
 | Free space | `place.js`: every person and vehicle is placed through here |
 | Traffic and vehicles | `traffic.js` street graph, driving physics, traffic, police, pedestrians; `cars.js`; `bikes.js`; `fly.js` |
 | Driving and damage | `drive.js` dashboard, limits, limiter, mirror, belt; `harm.js` crash damage, pedalling, stamina |
+| Emergency vehicles | `siren.js` light patterns, sirens, and how traffic gives way |
+| Greetings | `greet.js` handshakes, kisses, and the dodge |
 | Public transport | `metro.js`, `bus.js`, `bici.js` public bikes and fares |
 | People | `people.js` models, animation clips, outfits, props, limb posing; `me.js` who the player is and how each outfit maps to a men's or women's cut; `creator.js` character screen; `wear.js` hats, glasses and headphones fitted to each measured head, and the space the hair is pressed into; `hands.js` finger-by-finger grips, the phone, bags with swinging weight |
 | Life | `careers.js` jobs and quests, built from small reusable steps; `street.js` talking, fighting, buying, dressing; `social.js` conversations, crime, 112; `phone.js` calls, friends, partner |
