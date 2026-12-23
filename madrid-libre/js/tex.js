@@ -1,5 +1,6 @@
 // Procedural PBR textures, drawn once at load. Walls and roofs share one texture array (one draw call per city block).
 import * as T from 'three';
+import { shopLayer } from './shops.js';
 export const rng = s => () => ((s = Math.imul(s ^ (s >>> 15), 1 | s), s ^= s + Math.imul(s ^ (s >>> 7), 61 | s)), ((s ^ (s >>> 14)) >>> 0) / 4294967296);
 const cv = (w, h = w) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c };
 export function noiseTile(n, cells, seed) { // tileable value noise, Float32 0..1
@@ -79,29 +80,15 @@ const FACADE = [
     for (let i = 0; i < 4; i++) { L.rect(i / 4 - .022, 0, .044, 1, '#ebe6da', 215, .75); for (let k = 0; k < 3; k++) L.rect(i / 4 - .014 + k * .011, 0, .004, 1, '#d2cabb', 180) } L.rect(.978, 0, .022, 1, '#ebe6da', 215, .75);
     for (let j = 0; j < 4; j++) { L.rect(0, j / 4 + .235, 1, .015, '#eee9de', 205, .75); for (let i = 0; i < 4; i++) { const x = i / 4 + .075, y = j / 4 + .05, w = .1, h = .155; L.rect(x - .02, y - .014, w + .04, h + .024, '#f1ece2', 175, .75); L.rect(x - .03, y - .03, w + .06, .018, '#f1ece2', 215, .75); glass(L, x, y, w, h, r, .3); L.rect(x + w / 2 - .003, y, .006, h, '#5a4c3c', 95, .5); for (const q of [.33, .66]) L.rect(x, y + h * q, w, .004, '#5a4c3c', 95, .5) } } },
 ];
-const SHOP = [['#5b1f1d', 'HELADERÍA', '#e9d7a6'], ['#23402f', 'FARMACIA', '#dff5e4'], ['#1e2a44', 'LIBRERÍA', '#e6e2d5'], ['#6b4a26', 'PANADERÍA', '#f5e6c8'], ['#1b1b1d', 'CAFETERÍA', '#f0ede6'], ['#7c2a20', 'CHURRERÍA', '#fbe9b7'], ['#2a3b3c', 'ULTRAMARINOS', '#e9e1c9'], ['#3b2946', 'MERCERÍA', '#eadff0'], ['#77601f', 'JOYERÍA', '#fff3cf'], ['#273a55', 'ZAPATERÍA', '#e6edf5'], ['#4a1530', 'FLORISTERÍA', '#ffe3ee'], ['#20362a', 'FRUTERÍA', '#e6f2cf']];
-const shops = k => (L, r) => { // 6-8 street level: 4 units of 4 m, one storey tall in v
-  const st = ['#cfc6b6', '#b8b2a8', '#ded6c6'][k]; L.rect(0, 0, 1, 1, st, 128, .8);
-  for (let q = 0; q < 8; q++) L.rect(0, q / 8, 1, .005, 'rgba(80,70,60,.5)', 98);
-  L.rect(0, 0, 1, .06, '#e3dccd', 205, .8); L.rect(0, .06, 1, .012, 'rgba(60,50,40,.6)', 90); L.rect(0, .9, 1, .1, '#8d8983', 150, .75);
-  for (let i = 0; i < 4; i++) {
-    const x = i / 4 + .022, w = .206, door = (i + k) % 4 === 3;
-    if (door) { L.rect(x + .03, .14, .146, .86, '#e8e1d2', 165, .8); L.rect(x + .048, .19, .11, .81, k == 1 ? '#3a2417' : '#2c3a30', 70, .45); for (let p = 0; p < 2; p++) for (let q = 0; q < 3; q++) L.rect(x + .055 + p * .052, .32 + q * .22, .042, .18, 'rgba(255,255,255,.07)', 92, .4); glass(L, x + .054, .205, .098, .09, r, 0); L.rect(x + .1, .19, .005, .81, '#0c0c0c', 50); L.rect(x + .094, .62, .004, .06, '#caa44c', 110, .25, .9); continue }
-    const [bg, name, fg] = SHOP[(k * 4 + i) % 12]; L.rect(x, .1, w, .9, bg, 150, .5); L.rect(x + .01, .29, w - .02, .6, G(r()), 60, .05, .85); L.win.push([x + .012, .3, w - .024, .57]);
-    const g = L.c.createLinearGradient(0, .3 * L.N, 0, .88 * L.N); g.addColorStop(0, 'rgba(255,214,150,.32)'); g.addColorStop(1, 'rgba(90,60,40,.3)'); L.c.fillStyle = g; L.c.fillRect((x + .012) * L.N, .3 * L.N, (w - .024) * L.N, .57 * L.N);
-    for (let q = 0; q < 9; q++) L.rect(x + .02 + q * .0195, .66 + r() * .12, .012, .16, `hsla(${r() * 360},45%,${35 + r() * 35}%,.6)`);
-    for (const q of [0, .36, .66, .985]) L.rect(x + .01 + (w - .02) * q, .29, .005, .6, bg, 135, .4); L.rect(x + .01, .41, w - .02, .008, bg, 135, .4); L.rect(x, .885, w, .115, bg, 150, .5);
-    L.c.fillStyle = fg; L.c.font = `600 ${L.N * .062}px Georgia,serif`; L.c.textAlign = 'center'; L.c.textBaseline = 'middle'; L.c.save(); L.c.translate((x + w / 2) * L.N, .195 * L.N); const tw = L.c.measureText(name).width, mx = (w - .03) * L.N; L.c.scale(Math.min(.62, mx / tw), 1.35); L.c.fillText(name, 0, 0); L.c.restore();
-  } };
 const ROOF = [
   (L, r) => { L.rect(0, 0, 1, 1, '#e2dacb', 128, .92); for (let i = 0; i < 40; i++) L.rect(r(), r() * .5, .004 + r() * .01, r() * .5, 'rgba(90,80,65,.07)') }, // 9 plain render
   (L, r) => { const n = 26; L.rect(0, 0, 1, 1, '#a8755a', 128, .9); for (let j = 0; j < 16; j++) for (let i = 0; i < n; i++) { const v = r(); for (let q = 0; q < 6; q++) { const h = 60 + 170 * Math.sin((q + .5) / 6 * Math.PI) - j % 1; L.rect((i + q / 6) / n, j / 16, 1 / n / 6 + .001, 1 / 16, `hsl(${15 + v * 10},${26 + v * 14}%,${38 + v * 16 + (q > 1 && q < 5 ? 7 : -9)}%)`, h, .9) } L.rect(i / n, j / 16, 1 / n, .008, 'rgba(40,15,5,.5)', 50) } }, // 10 clay tile
   (L, r) => { L.rect(0, 0, 1, 1, '#a89f92', 128, .95); for (let i = 0; i < 5; i++) L.rect(i / 5, 0, .004, 1, '#857c70', 150); for (let i = 0; i < 60; i++) L.rect(r(), r(), r() * .1, r() * .1, `rgba(${r() < .5 ? '70,65,58' : '205,198,188'},.13)`) }, // 11 gravel
 ];
-export const LAYERS = 12;
+export const LAYERS = 21;
 export async function buildArray(N, aniso, tick) {
-  const col = new Uint8Array(N * N * 4 * LAYERS), nrm = new Uint8Array(N * N * 4 * LAYERS), all = [...FACADE, shops(0), shops(1), shops(2), ...ROOF];
-  for (let i = 0; i < all.length; i++) { const L = layer(N); L.depth = i == 10 ? .9 : i == 3 ? .5 : 1; all[i](L, rng(i * 91 + 5)); finish(L, i * 31 + 7, [.06, .05, .1, 0, .03, .05, .04, .04, .04, .1, .1, .35][i], { col, nrm }, i, i > 8 ? 4 : 7); await tick(i / all.length) }
+  const col = new Uint8Array(N * N * 4 * LAYERS), nrm = new Uint8Array(N * N * 4 * LAYERS), all = [...FACADE, shopLayer(0), shopLayer(1), shopLayer(2), ...ROOF, ...[3, 4, 5, 6, 7, 8, 9, 10, 11].map(shopLayer)];
+  for (let i = 0; i < all.length; i++) { const L = layer(N); L.depth = i == 10 ? .9 : i == 3 ? .5 : 1; all[i](L, rng(i * 91 + 5)); finish(L, i * 31 + 7, [.06, .05, .1, 0, .03, .05, .04, .04, .04, .1, .1, .35][i] ?? .04, { col, nrm }, i, i > 8 && i < 12 ? 4 : 7); await tick(i / all.length) }
   const mk = (d, s) => { const t = new T.DataArrayTexture(d, N, N, LAYERS); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; if (s) t.colorSpace = T.SRGBColorSpace; t.needsUpdate = true; return t };
   return { col: mk(col, 1), nrm: mk(nrm, 0) };
 }
@@ -127,3 +114,5 @@ export function ground(N, an) {
 export function leafTex() { const N = 512, c = cv(N), x = c.getContext('2d'), r = rng(9); for (let k = 0; k < 15; k++) { const a = r() * 6.28, d = Math.sqrt(r()) * 150, cx = N / 2 + Math.cos(a) * d, cy = N / 2 + Math.sin(a) * d; for (let i = 0; i < 95; i++) { const b = r() * 6.28, e = Math.sqrt(r()) * 82, l = 17 + i / 95 * 15 + r() * 9; x.save(); x.translate(cx + Math.cos(b) * e, cy + Math.sin(b) * e); x.rotate(r() * 6.28); x.scale(.72, .72); x.fillStyle = `hsl(${74 + r() * 26},${26 + r() * 16}%,${l}%)`; x.beginPath(); x.moveTo(0, -11); x.quadraticCurveTo(9, -4, 6, 6); x.lineTo(0, 12); x.lineTo(-6, 6); x.quadraticCurveTo(-9, -4, 0, -11); x.fill(); x.restore() } } const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t }
 export function railTex() { const c = cv(256, 128), x = c.getContext('2d'); x.strokeStyle = '#141414'; x.fillStyle = '#141414'; x.lineWidth = 5; for (let i = 0; i <= 16; i++) { x.fillRect(i * 16 - 2, 0, 4, 128) } x.fillRect(0, 0, 256, 11); x.fillRect(0, 117, 256, 11); for (let i = 0; i < 8; i++) { x.beginPath(); x.arc(i * 32 + 16, 44, 11, 0, 7); x.stroke() } const t = new T.CanvasTexture(c); t.wrapS = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; return t }
 export function glowTex() { const c = cv(128), x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,255,255,.45)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new T.CanvasTexture(c) }
+
+export function stripeTex() { const c = cv(128, 32), x = c.getContext('2d'); for (let i = 0; i < 12; i++) { x.fillStyle = i % 2 ? '#fff' : '#8a8a8a'; x.fillRect(i * 128 / 12, 0, 128 / 12 + 1, 32) } const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t }
