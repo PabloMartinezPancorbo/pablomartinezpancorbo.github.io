@@ -4,6 +4,10 @@ This is Pablo Martinez Pancorbo's public portfolio site (GitHub Pages). It also 
 Retro RL Gym in `gym/`: browser games with reinforcement-learning agents trained offline
 with the same code the pages run (`gym/train/`).
 
+It also hosts Madrid Libre in `madrid-libre/`: an open-world 3D game with no reinforcement
+learning. Read `madrid-libre/README.md` before changing it. Any new text must be added to all
+15 files in `madrid-libre/lang/`; check them with `python3 madrid-libre/tools/lang_check.py`.
+
 ## Retro RL Gym research
 
 Before changing how an agent learns or is evaluated, read `gym/RESEARCH.md`. It holds:
