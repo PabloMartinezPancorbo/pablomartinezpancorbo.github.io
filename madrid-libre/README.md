@@ -10,11 +10,12 @@ An open-world driving game in a true-scale 3D central Madrid (about 3.6 x 2.5 km
 - `js/i18n.js`: 15 languages. Add or change a sentence in `lang/en.json` and in every other file at the same place, then run `tools/lang_check.py`
 - `js/harm.js` how much each crash hurts, pedalling and stamina. `js/bici.js` public bikes and fares. `js/social.js` conversations, robbery, troublemakers and 112
 - `js/phone.js` calls, contacts, favours, meetings, friends and a partner
-- `js/screen.js`: landscape lock, with a turned page where phones refuse it
+- `js/screen.js`: play upright or sideways, the player's choice; the page is turned where phones refuse the lock
+- `js/me.js`: who the player is (hairstyle, skin and hair colour, build, height, accessories) and how each outfit maps to a men's or women's cut. `js/creator.js`: the character screen. `js/teach.js`: the lessons in moving and driving
 - `js/shops.js` the shop catalogue (all food is vegan). `js/rooms.js`, `js/malls.js` interiors. `js/street.js` talking, fighting, buying, dressing.
 - `js/careers.js` careers and quests, built from small reusable steps. `js/metro.js`, `js/bus.js` public transport.
 - `js/landmarks.js` monuments. `js/sound.js` synthesised audio. `js/game.js` player, camera, HUD, map, jobs.
-- `city.json`, `bus.json`, `people.json`, `people2.json`, `car.json` baked data. The scripts that made them are in `tools/` and need the source data below; their paths are from the original workspace.
+- `city.json`, `bus.json`, `people.json`, `people2.json`, `people3.json`, `car.json` baked data. The scripts that made them are in `tools/` and need the source data below; their paths are from the original workspace.
 
 ## Data and credits
 
@@ -50,3 +51,5 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+The alpha channel of the head and body textures is a mask, not transparency: 1 skin, 0.75 cloth or eyes, 0.5 hair. `tools/mask.py` segments it and `tools/pack.py` writes the three people packs.
