@@ -53,3 +53,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 The alpha channel of the head and body textures is a mask, not transparency: 1 skin, 0.75 cloth or eyes, 0.5 hair. `tools/mask.py` segments it and `tools/pack.py` writes the three people packs.
+
+Shops: `js/fitout.js` opens the interior made for each of the 36 trades. `js/fit-food.js`, `js/fit-wear.js` and `js/fit-things.js` hold the interiors, `js/kit.js` the shared fittings (shelves, counters, glass cases, fridges, rails) and `js/stock.js` the products and their printed labels. Prices are in `js/shops.js` (`SOLD`).
