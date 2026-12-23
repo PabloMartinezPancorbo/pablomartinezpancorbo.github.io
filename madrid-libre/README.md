@@ -4,13 +4,18 @@ An open-world driving game in a true-scale 3D central Madrid (about 3.6 x 2.5 km
 
 - `js/world.js` terrain, buildings, streets, trees, sky. `js/tex.js` generated materials.
 - `js/traffic.js` street graph, driving physics, traffic, police, pedestrians. `js/cars.js`, `js/people.js` models.
+- `js/people.js` clips, outfits, props and limb posing. `js/bikes.js` two-wheelers and riders. `js/fly.js` drone, helicopter, flying car.
+- `js/shops.js` the shop catalogue (all food is vegan). `js/rooms.js`, `js/malls.js` interiors. `js/street.js` talking, fighting, buying, dressing.
+- `js/careers.js` careers and quests, built from small reusable steps. `js/metro.js`, `js/bus.js` public transport.
 - `js/landmarks.js` monuments. `js/sound.js` synthesised audio. `js/game.js` player, camera, HUD, map, jobs.
-- `city.json`, `people.json`, `car.json` baked data. The scripts that made them are in `tools/` and need the source data below; their paths are from the original workspace.
+- `city.json`, `bus.json`, `people.json`, `people2.json`, `car.json` baked data. The scripts that made them are in `tools/` and need the source data below; their paths are from the original workspace.
 
 ## Data and credits
 
 - Streets, crossings and traffic lights: (c) OpenStreetMap contributors, ODbL 1.0.
 - Building footprints, heights and years: Ayuntamiento de Madrid open data and Direccion General del Catastro, via the Madrid Interactive Atlas by Daniel Almazan. Simplified and restyled here.
+- Metro stations, EMT stops and lines: CRTM and EMT Madrid open data, via the same atlas. Line 3 stops were added by hand. Stop order on each bus line is reconstructed on the street graph and can differ from the real service. Not affiliated with Metro de Madrid or EMT; their logos are not used.
+- Interiors, including Principe Pio and Heron City, are impressions and not surveys.
 - Sports car: adapted from "Car Concept", Khronos glTF Sample Assets, CC BY 4.0 (simplified, badges removed).
 - People, animations and horse: Microsoft Rocketbox, MIT, licence below.
 
