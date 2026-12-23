@@ -63,6 +63,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | City | `world.js` terrain, buildings, streets; `tex.js` generated materials; `landmarks.js` monuments; `sol.js` Puerta del Sol; `plazas.js` Plaza de Cibeles and Plaza Mayor (statues in `sol.json`, sculpted by `tools/sol.py`) |
 | Opening film | `film.js` the planet and the descent; `earth/` its maps, made by `tools/earth.py` |
 | Lives | `lives.js`: several saved lives in one browser |
+| Metro | `lines.js` map; `metro.js` street entrances; `station.js` platforms, each station with its own finish; `convoy.js` the train; `carriage.js` its inside |
 | Skates and backpack | `roll.js` models and riding poses; `skate.js` speed, turning and who skates where; `pack.js` the backpack and its animation; `bag.js` what you carry |
 | Night shadows | `lamps.js`: true shadows from the nearest lamps and the headlights, long soft ones for everyone further away |
 | Crowds | `crowd.js`: hundreds of light people in the squares (`crowd.json`, made by `tools/crowd.py`) who turn into full characters near you |

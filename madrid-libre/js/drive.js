@@ -50,7 +50,7 @@ export class Drive {
 
   // ---------- rear-view mirror: a second, flipped view refreshed a few times less often than the road ahead
   mirror() {
-    this.rt = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType }); this.rc = new T.PerspectiveCamera(20, 4, .1, 260); this.ms = new T.Scene(); this.mc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    this.rt = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, stencilBuffer: true }); this.rc = new T.PerspectiveCamera(20, 4, .1, 260); this.ms = new T.Scene(); this.mc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     this.ms.add(new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ depthTest: false, transparent: true, uniforms: { t: { value: this.rt.texture }, s: { value: new T.Vector2(4, 1) } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: 'varying vec2 u;uniform sampler2D t;uniform vec2 s;void main(){vec2 p=abs(u-.5)*s-(s*.5-.2);if(length(max(p,0.))>.2)discard;gl_FragColor=vec4(texture2D(t,vec2(1.-u.x,u.y)).rgb*.94,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' })))
   }
   draw(ren, scene, pr) { // after the main picture
