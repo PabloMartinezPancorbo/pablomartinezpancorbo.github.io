@@ -15,7 +15,7 @@ const SAY = {
   rough: ['What are you looking at?', 'This is my street. Move.', 'Wrong day to talk to me.'],
 };
 export class Social {
-  constructor(G) { this.G = G; this.aid = null; this.friends = G.store.get().friends || 0 }
+  constructor(G) { this.G = G; this.aid = null }
   mark(o) { const r = Math.random(); o.bad = r < ODDS.violent ? 'violent' : r < ODDS.violent + ODDS.thief ? 'thief' : null; return o }
   bad() { return this.G.life.peds.filter(o => o.bad && o.wanted && !o.down && !o.held) }
 
@@ -24,17 +24,17 @@ export class Social {
     const G = this.G, S = G.street; S.who(o); if (o.drunk) return S.talk(o); if (o.bad == 'violent') { S.say(o, pick(SAY.rough), 3); this.start(o, 'me'); return } o.rap ??= 0; o.done ??= new Set();
     const line = (s, op) => { S.say(o, s, 5); S.with = o; o.talking = 1; o.pose = 'talk'; S.ask(o.name, s, op) }, back = { t: 'Go on', f: () => menu() }, bye = { t: 'It was nice talking to you', f: () => { o.pose = null; S.say(o, pick(['Likewise. Take care!', 'See you around!']), 3); if (o.rap > 1) G.morale(3) } };
     const topic = (k, t, reply, after) => o.done.has(k) ? [] : [{ t, f: () => { o.done.add(k); line(reply(), after || [back, bye]) } }], up = (t, n, r) => ({ t, f: () => { o.rap += n; o.pose = n > 0 ? 'laugh' : 'talk'; line(r, [back, bye]) } });
-    const flirt = () => line(pick(SAY.warm), [{ t: 'Would you like to get a coffee some day?', f: () => { if (Math.random() < .25 + .12 * o.rap) { o.done.add('flirt'); o.rap += 2; G.morale(15); line(pick(SAY.yes), [{ t: 'See you then', f: () => this.friend(o) }]) } else refuse() } }, { t: 'I just wanted to make you smile', f: () => { o.rap++; o.done.add('flirt'); line('Well, it worked.', [back, bye]) } }]);
+    const flirt = () => line(pick(SAY.warm), [{ t: 'Would you like to get a coffee some day?', f: () => { if (Math.random() < .25 + .12 * o.rap) { o.done.add('flirt'); o.rap += 2; G.morale(15); line(pick(SAY.yes), [{ t: 'See you then', f: () => this.friend(o, 1) }]) } else refuse() } }, { t: 'I just wanted to make you smile', f: () => { o.rap++; o.done.add('flirt'); line('Well, it worked.', [back, bye]) } }]);
     const refuse = () => { o.done.add('flirt'); line(pick(SAY.no), [{ t: 'Of course. Thank you for being honest', f: () => { o.rap++; menu() } }, bye]) };
     const menu = () => line(o.rap > 2 ? 'I am enjoying this. What else?' : pick(['Tell me.', 'I have a few minutes.', 'Go ahead, I am listening.']), [
       ...topic('day', 'How is your day going?', () => pick(SAY.day), [up('I am all ears if you want to tell me more', 1, 'Thank you. That already helps.'), up('Mine is worse', -1, 'Ah. A competition.')]),
       ...topic('job', 'What do you do?', () => pick(SAY.job[o.role] || SAY.job.local), [up('That sounds fascinating', 1, 'Finally, somebody says it!'), back]),
       ...topic('from', 'Where are you from?', () => pick(SAY.from)), ...topic('love', 'What do you love about Madrid?', () => { o.rap++; return pick(SAY.love) }), ...topic('fun', 'Tell me something funny', () => { o.rap++; return pick(SAY.fun) }), ...topic('you', 'Tell them about yourself', () => { o.rap++; return pick(SAY.you) }),
-      ...(o.rap > 1 && !o.done.has('flirt') && o.role != 'student' ? [{ t: 'Flirt', f: () => line('Oh? What is that look?', [{ t: 'You have a wonderful smile', f: () => Math.random() < .3 + .15 * o.rap ? flirt() : refuse() }, { t: 'Are you always this charming?', f: () => Math.random() < .3 + .15 * o.rap ? flirt() : refuse() }, { t: 'Nothing, forget it', f: () => menu() }]) }] : []),
-      ...(o.rap > 2 && !o.friend ? [{ t: 'Shall we be friends?', f: () => line('We already are. Write down my number.', [{ t: 'Perfect, thank you', f: () => this.friend(o) }]) }] : []), bye]);
+      ...(o.rap > 1 && !o.known && !o.done.has('flirt') && o.role != 'student' ? [{ t: 'Flirt', f: () => line('Oh? What is that look?', [{ t: 'You have a wonderful smile', f: () => Math.random() < .3 + .15 * o.rap ? flirt() : refuse() }, { t: 'Are you always this charming?', f: () => Math.random() < .3 + .15 * o.rap ? flirt() : refuse() }, { t: 'Nothing, forget it', f: () => menu() }]) }] : []),
+      ...(o.rap > 2 && !o.friend && !o.known ? [{ t: 'Shall we be friends?', f: () => line('We already are. Write down my number.', [{ t: 'Perfect, thank you', f: () => this.friend(o) }]) }] : []), bye]);
     line(pick(['Hello! Yes?', 'Good day. Do we know each other?', 'Hi there. You look friendly.']), [{ t: 'I just felt like talking to someone', f: () => { o.rap++; menu() } }, { t: 'Do you have a moment?', f: () => menu() }, bye])
   }
-  friend(o) { if (o.friend) return; o.friend = 1; o.pose = null; this.G.store.set({ friends: ++this.friends }); this.G.morale(10); this.G.toast('New friend: ' + o.name, 'Friends in Madrid: ' + this.friends) }
+  friend(o, spark) { if (o.friend && !spark) return; o.friend = 1; o.pose = null; this.G.phone.from(o, spark) }
 
   // ---------- robbery by the player
   rob(o) {
