@@ -8,7 +8,7 @@ const cv = (w, h, f) => { const c = document.createElement('canvas'); c.width = 
 const polar = (r, a) => [60 + r * Math.sin(a), 60 - r * Math.cos(a)], ang = v => (cl(v / SCALE, 0, 1) - .5) * ARC * Math.PI / 180;
 
 export class Drive {
-  constructor(G) { this.G = G; const m = G.store.get().lim || {}; this.mode = m.mode || 'auto'; this.set = m.v || 70; this.limit = 50; this.belt = null; this.t = 0; this.fr = 0; this.dial(); this.signs(); this.mirror(); this.glass() }
+  constructor(G) { this.G = G; const m = G.store.get().lim || {}; this.mode = m.mode || 'auto'; this.set = m.v || 70; this.limit = 50; this.belt = null; this.lamp = G.store.get().lamp ?? 1; this.t = 0; this.fr = 0; this.dial(); this.signs(); this.mirror(); this.glass() }
   save() { this.G.store.set({ lim: { mode: this.mode, v: this.set } }) }
 
   // ---------- speed limiter: the pedal never takes the car past `max` unless the driver holds the override
@@ -24,9 +24,10 @@ export class Drive {
   dial() {
     const p = (r, a, b) => { const [x, y] = polar(r, a), [X, Y] = polar(r, b); return `M${x} ${y}A${r} ${r} 0 ${b - a > Math.PI ? 1 : 0} 1 ${X} ${Y}` }; let tick = ''; for (let v = 0; v <= SCALE; v += 10) { const a = ang(v), [x, y] = polar(52, a), [X, Y] = polar(v % 40 ? 48 : 44, a); tick += `M${x} ${y}L${X} ${Y}` }
     $('gauge').innerHTML = `<path d="${p(56, ang(0), ang(SCALE))}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="4"/><path id="garc" d="${p(56, ang(0), ang(SCALE))}" pathLength="100" stroke-dasharray="0 200" fill="none" stroke="#fff" stroke-width="4"/><path d="${tick}" stroke="rgba(255,255,255,.65)" stroke-width="1.5"/><path id="glim" d="M60 1L60 14" stroke="#ff4a3c" stroke-width="4"/><path id="gset" d="M54 -1L66 -1L60 8Z" fill="#ffd21f"/>`;
-    $('limt').onclick = () => this.toggle(); $('lup').onclick = () => this.step(1); $('ldn').onclick = () => this.step(-1); $('belt').onclick = () => this.buckle(!this.belt)
+    $('limt').onclick = () => this.toggle(); $('lup').onclick = () => this.step(1); $('ldn').onclick = () => this.step(-1); $('lite').onclick = () => this.beam(); $('belt').onclick = () => this.buckle(!this.belt)
   }
-  show() { const m = this.mode; $('limt').className = m == 'off' ? '' : 'on'; const tr = this.G.tr; $('limk').textContent = tr(m == 'auto' ? 'LIMIT' : m == 'set' ? 'MAX' : 'LIMITER'); $('limv').textContent = m == 'off' ? tr('OFF') : this.max; $('gset').style.display = m == 'off' ? 'none' : ''; $('gset').setAttribute('transform', `rotate(${ang(this.max) * 180 / Math.PI} 60 60)`); $('glim').setAttribute('transform', `rotate(${ang(this.limit) * 180 / Math.PI} 60 60)`); $('lims').textContent = this.limit; $('belt').className = this.belt ? 'on' : 'no'; $('belt').setAttribute('aria-pressed', !!this.belt) }
+  beam() { const c = this.G.pl.car; if (!c || c.s.fly || this.G.pl.pass) return; this.lamp = (this.lamp + 1) % 3; this.G.store.set({ lamp: this.lamp }); this.G.snd.burst(0, .03, 2100, .6); this.show(); this.G.toast(['Dipped lights', 'Normal lights', 'Full beam'][this.lamp], '') } // down at the road, forward, far ahead
+  show() { $('lite').className = 'l' + this.lamp;  const m = this.mode; $('limt').className = m == 'off' ? '' : 'on'; const tr = this.G.tr; $('limk').textContent = tr(m == 'auto' ? 'LIMIT' : m == 'set' ? 'MAX' : 'LIMITER'); $('limv').textContent = m == 'off' ? tr('OFF') : this.max; $('gset').style.display = m == 'off' ? 'none' : ''; $('gset').setAttribute('transform', `rotate(${ang(this.max) * 180 / Math.PI} 60 60)`); $('glim').setAttribute('transform', `rotate(${ang(this.limit) * 180 / Math.PI} 60 60)`); $('lims').textContent = this.limit; $('belt').className = this.belt ? 'on' : 'no'; $('belt').setAttribute('aria-pressed', !!this.belt) }
 
   // ---------- seat belt
   enter(c) { this.belt = null; this.warn = 0; this.e = null; this.limit = this.street(c) || 50; this.show(); if (cabin(c)) { this.G.snd.chime([880, 880]); if (!this.told) { this.told = 1; this.G.toast('Seat belt?', 'The limiter keeps you at the street limit. Change it with − and +.') } } }
