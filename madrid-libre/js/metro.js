@@ -3,6 +3,7 @@ import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { STATIONS, LINES, linesAt, dark } from './lines.js';
 import './station.js';
+import './hall.js';
 import './carriage.js';
 export { STATIONS, LINES };
 const FONT = '"Hanken Grotesk",Arial,sans-serif', bx = (w, h, d, x, y, z) => new T.BoxGeometry(w, h, d).translate(x, y + h / 2, z), tube = (p, r, n = 14, s = 7) => new T.TubeGeometry(new T.CatmullRomCurve3(p.map(v => new T.Vector3(...v))), n, r, s), cy = (a, b, h, x, y, z, n = 12) => new T.CylinderGeometry(a, b, h, n).translate(x, y + h / 2, z), mg = a => mergeGeometries(a.map(g => { g = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(g.attributes)) if (!/^(position|normal|color)$/.test(k)) g.deleteAttribute(k); return g }));
