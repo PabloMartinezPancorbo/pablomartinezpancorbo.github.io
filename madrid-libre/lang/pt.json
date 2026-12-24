@@ -1600,5 +1600,30 @@
 "Pouse sobre elas para dirigir de novo",
 "As rodas estão encaixadas",
 "Dirija como um carro de novo"
+],
+[
+"inter",
+"Descer ao terminal",
+"Ir para o terminal",
+"Ir para o metro",
+"Descer à ilha {0}",
+"Descer à ilha {0}",
+"Subir à ilha {0}",
+"Subir ao nível −2",
+"Descer ao nível −2",
+"Planta do terminal",
+"Encontrar o meu autocarro",
+"Todas as linhas e o seu cais",
+"Que linha queres?",
+"Perguntar de onde sai o teu autocarro",
+"Comprar um lanche",
+"Nível −1",
+"Nível −2",
+"Nível −3",
+"Nível −{0} · Ilha {1}",
+"Nível −2 · Lojas e metro",
+"Ilha {0} · cais {1}",
+"Ilha {0} · cais {1} a {2}",
+"Lojas, metro e todas as ilhas"
 ]
 ]
