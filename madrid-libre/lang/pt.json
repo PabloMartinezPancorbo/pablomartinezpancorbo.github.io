@@ -1625,5 +1625,28 @@
 "Ilha {0} · cais {1}",
 "Ilha {0} · cais {1} a {2}",
 "Lojas, metro e todas as ilhas"
+],
+[
+"bus",
+"Entrar na linha {0}",
+"Este é grátis",
+"Encosta o cartão ao leitor",
+"Bilhete pago",
+"Passar sem pagar",
+"Os bilhetes simples do metro não são válidos no autocarro",
+"Paga com o teu cartão bancário",
+"Pagar com cartão bancário (€{0})",
+"Fiscal",
+"Carregar no botão de paragem",
+"O motorista vai parar ali",
+"Levantar-se",
+"Sentar-se",
+"Voltar para dentro",
+"Ver de fora",
+"O bilhete, por favor.",
+"Desculpe! O bilhete!",
+"O motorista pede-te que saias",
+"Sem bilhete não há viagem",
+"Bom dia."
 ]
 ]
