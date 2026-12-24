@@ -1,6 +1,6 @@
 // Madrid's fares: the cards, what is loaded on them, what the machine sells and what the barrier accepts. No drawing here.
 // Prices: zone A, December 2026 (CRTM and Metro de Madrid). Dates are real ones, taken from the clock of the device.
-import { LINES, linesAt } from './lines.js';
+import { LINES, linesAt, next } from './lines.js';
 export const PRICE = { multi: 2.5, personal: 4, single: 1.5, ten: 7.3, adult: 32.7, young: 10, fine: 100 }, TOUR = { 1: 10.3, 2: 17.5, 3: 23.1, 4: 27.8, 5: 33.4, 7: 43.2 };
 export const euro = n => '€' + n.toFixed(2), date = t => new Date(t).toLocaleDateString('en-GB'), midnight = (d = 1) => { const t = new Date(); t.setHours(0, 0, 0, 0); t.setDate(t.getDate() + d); return +t };
 export const NAME = { single: 'Single ticket', ten: '10 trips', tour: 'Tourist ticket', adult: '30-day pass', young: '30-day pass, ages 15 to 25' };
@@ -24,6 +24,6 @@ export class Fares {
   }
 }
 export function route(a, b) { // shortest way across the map, a change counts as four stops: [{ line, dir, to, stops }]
-  if (a == b) return []; const Q = linesAt(a).map(l => ({ s: a, l, c: 0, p: null })), best = {}; while (Q.length) { Q.sort((x, y) => x.c - y.c); const n = Q.shift(), k = n.s + n.l; if (best[k]) continue; best[k] = 1; if (n.s == b) { const P = []; for (let q = n; q; q = q.p) P.unshift(q); const o = []; for (let i = 1; i < P.length; i++) { const x = P[i], y = P[i - 1]; if (x.l != y.l) continue; const L = LINES[x.l][3], dir = L.indexOf(x.s) > L.indexOf(y.s) ? 1 : -1, z = o[o.length - 1]; if (z && z.line == x.l) { z.to = x.s; z.stops++ } else o.push({ line: x.l, dir, end: LINES[x.l][dir > 0 ? 2 : 1], to: x.s, stops: 1 }) } return o }
-    const L = LINES[n.l][3], i = L.indexOf(n.s); for (const j of [i - 1, i + 1]) if (L[j]) Q.push({ s: L[j], l: n.l, c: n.c + 1, p: n }); for (const l of linesAt(n.s)) if (l != n.l) Q.push({ s: n.s, l, c: n.c + 4, p: n }) } return null
+  if (a == b) return []; const Q = linesAt(a).map(l => ({ s: a, l, c: 0, p: null })), best = {}; while (Q.length) { Q.sort((x, y) => x.c - y.c); const n = Q.shift(), k = n.s + n.l; if (best[k]) continue; best[k] = 1; if (n.s == b) { const P = []; for (let q = n; q; q = q.p) P.unshift(q); const o = []; for (let i = 1; i < P.length; i++) { const x = P[i], y = P[i - 1]; if (x.l != y.l) continue; const dir = next(x.l, y.s, 1) == x.s ? 1 : -1, z = o[o.length - 1]; if (z && z.line == x.l) { z.to = x.s; z.stops++ } else o.push({ line: x.l, dir, end: LINES[x.l][dir > 0 ? 2 : 1], to: x.s, stops: 1 }) } return o }
+    for (const d of [-1, 1]) { const t = next(n.l, n.s, d); if (t) Q.push({ s: t, l: n.l, c: n.c + 1, p: n }) } for (const l of linesAt(n.s)) if (l != n.l) Q.push({ s: n.s, l, c: n.c + 4, p: n }) } return null
 }
