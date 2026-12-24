@@ -1600,5 +1600,30 @@
 "Posez-vous dessus pour rouler à nouveau",
 "Les roues sont en place",
 "Conduisez-la de nouveau comme une voiture"
+],
+[
+"inter",
+"Descendre au pôle d'échange",
+"Aller au pôle d'échange",
+"Aller au métro",
+"Descendre à l'îlot {0}",
+"Descendre à l'îlot {0}",
+"Monter à l'îlot {0}",
+"Monter au niveau −2",
+"Descendre au niveau −2",
+"Plan du pôle d'échange",
+"Trouver mon bus",
+"Toutes les lignes et leur quai",
+"Quelle ligne veux-tu ?",
+"Demander d'où part ton bus",
+"Acheter un en-cas",
+"Niveau −1",
+"Niveau −2",
+"Niveau −3",
+"Niveau −{0} · Îlot {1}",
+"Niveau −2 · Boutiques et métro",
+"Îlot {0} · quai {1}",
+"Îlot {0} · quais {1} à {2}",
+"Boutiques, métro et tous les îlots"
 ]
 ]

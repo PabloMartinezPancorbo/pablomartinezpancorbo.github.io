@@ -1600,5 +1600,30 @@
 "Aterriza sobre ellas para volver a conducir",
 "Las ruedas están puestas",
 "Vuelve a conducirlo como un coche"
+],
+[
+"inter",
+"Bajar al intercambiador",
+"Ir al intercambiador",
+"Ir al metro",
+"Bajar a la isla {0}",
+"Bajar a la isla {0}",
+"Subir a la isla {0}",
+"Subir al nivel −2",
+"Bajar al nivel −2",
+"Plano del intercambiador",
+"Buscar mi autobús",
+"Todas las líneas y su dársena",
+"¿Qué línea quieres?",
+"Pregunta de dónde sale tu autobús",
+"Comprar algo de picar",
+"Nivel −1",
+"Nivel −2",
+"Nivel −3",
+"Nivel −{0} · Isla {1}",
+"Nivel −2 · Tiendas y metro",
+"Isla {0} · dársena {1}",
+"Isla {0} · dársenas {1} a {2}",
+"Tiendas, metro y todas las islas"
 ]
 ]
