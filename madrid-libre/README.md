@@ -14,6 +14,8 @@ The whole city is open, about 23 x 25 km: Barajas, Vallecas, Ciudad Universitari
 - **Get around.** Cars, vans, buses, bicycles, public bikes, scooters, motorbikes, a drone, a helicopter and a flying car. 27 real EMT bus lines in the centre, 16 more blue ones around Plaza de Castilla, 5 green ones towards the towns, and 193 metro stations on 12 lines, plus the Ópera shuttle, can be ridden as a passenger. Line 6 goes round for ever.
 - **Go up at Plaza de Castilla.** The two leaning towers of the Puerta de Europa, the four skyscrapers and the fifth can be entered: lobby, lift, an office floor and a sky bar with the real city outside the glass, and the roofs of the leaning pair. The bus interchange has its canopy, bays, kiosks and an underground hall for the green buses.
 - **Pick yourself up close by.** If you are knocked out or die, you come back on a pavement near the spot.
+- **Drive under the plaza.** The Castellana dips into its underpass at Plaza de Castilla, with walls, lights and traffic, along its real course.
+- **Look at the ground.** Watered lawns, straw-coloured grass and sandy lots, worn and patched asphalt, stained paving, and blades of grass and stones around your feet.
 - **Walk on the pitch of the Bernabéu,** or climb to its top tier.
 - **See the landmarks further out.** The Metropolitano, Torrespaña, the Moncloa lighthouse, and Barajas with its waving roofs, parked jets, take-offs and landings.
 - **Notice where you are.** Who you meet changes with the neighbourhood: Lavapiés, Usera, the south and the barrio de Salamanca each have their own mix. Around Diego de León, Sainz de Baranda and the Retiro many dress in classic Madrid "pijo": quilted gilets, chinos, blazers, a jumper over the shoulders, silk scarves. Parks have runners and road cyclists.
@@ -77,6 +79,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Main loop, player, camera, HUD, map | `game.js` |
 | City | `world.js` terrain, buildings, streets; `tex.js` generated materials; `landmarks.js` monuments; `sol.js` Puerta del Sol; `plazas.js` Plaza de Cibeles and Plaza Mayor (statues in `sol.json`, sculpted by `tools/sol.py`) |
 | Rest of the city | `city.js` 887 tiles of 800 m loaded and dropped around the camera, far skyline, ground and map; `barrios.js` landmarks outside the centre, planes; `castilla.js` Plaza de Castilla and the Cuatro Torres; `highrise.js` their insides and the green bus hall; `bernabeu.js` the stadium |
+| Ground | `ground.js` soils, grass blades, stones; `deep.js` the Castellana underpass |
 | Opening film | `film.js` the planet and the descent; `earth/` its maps, made by `tools/earth.py` |
 | Lives | `lives.js`: several saved lives in one browser |
 | Metro | `lines.js` map; `metro.js` street entrances; `hall.js` ticket hall, barriers and staff; `kiosk.js` the ticket machine's screen; `fares.js` cards, prices and routes; `station.js` platforms, each station with its own finish; `convoy.js` the train; `carriage.js` (all cars, gangways, curves) its inside |
@@ -124,10 +127,10 @@ The alpha channel of the head and body textures is a mask, not transparency: 1 s
 
 ## Known limits
 
-- Outside the centre, motorways, bridges and flyovers lie at ground level and tunnels are left out. The Manzanares and the lakes are drawn by hand from their approximate course. Trees, lamps, parked cars and shop fronts are generated.
+- Outside the centre, motorways, bridges and flyovers lie at ground level and tunnels are left out, except the Castellana underpass at Plaza de Castilla. Where the ground is lawn, dry grass or bare soil is decided by noise, not by a land survey. The Manzanares and the lakes are drawn by hand from their approximate course. Trees, lamps, parked cars and shop fronts are generated.
 - Metro lines stop at the city limits, and careers and most enterable buildings with a story are still in the centre.
 - Bus lines cover the centre and Plaza de Castilla, not the whole city. Green lines have one or two stops in Madrid and end at the edge of the map. Their fares are approximate.
-- The towers and the stadium follow survey heights and photographs. Lobbies, offices and sky bars are invented, and tenants' names are left out. The underpass of the Castellana below the plaza is not there: all roads lie at ground level.
+- The towers and the stadium follow survey heights and photographs. Lobbies, offices and sky bars are invented, and tenants' names are left out.
 - The mix of people in each neighbourhood is a design choice, not census data.
 - Street names are missing where the source has none, as on some airport roads.
 - In the opening film, coasts, relief and colour are data. The fields, town outlines and ring roads close to Madrid are drawn, not photographed.
