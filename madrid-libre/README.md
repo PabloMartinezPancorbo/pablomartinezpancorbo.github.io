@@ -45,6 +45,7 @@ The whole city is open, about 23 x 25 km: Barajas, Vallecas, Ciudad Universitari
 - **Take care of yourself.** A night's sleep gives back 15% of your health at most. After falling below 30% you recover to 75% on your own; the rest needs a hospital. Before getting on a motorbike you can put on a helmet and padded clothes.
 - **Make a home of it.** In a flat you rent or own you can push the sofa, carry a chair or hang a painting: heavy things are slow, nothing passes through anything else, what stands on a table travels with it, and a vase that falls breaks. Twenty-odd pieces of furniture can be bought. Roll paint onto the walls yourself or pay a painter, or hire a decorator for the whole place.
 - **Keep it standing.** Homes wear and things break (pipes, fuse box, boiler, hob, damp, burglars), and you can see it: water on the floor, no light, stained walls. Insurance, a professional or your own hands put it right; if you rent, the owner pays, as Spanish law says. Buying costs 6% transfer tax in Madrid plus notary, and owners pay the community and property tax.
+- **Invest.** Thirteen Spanish shares, five American ones, two index funds, gold, Bitcoin and Treasury bills. They start at the real prices of 23 and 24 December 2026 and then move by a random model (dividend yields are approximate; nothing here is advice). One day of the game is one month for the markets. Spanish rules apply: market hours, the 0.2% tax on buying large Spanish shares, savings tax from 19% to 30%, 19% withheld on dividends and interest, first in first out, the two-month rule, four years to offset losses, tax-free moves between funds, and no tax on your main home if you buy another within two years. Every twelve days you file your tax return. Tax on rent is simplified.
 - **Read the paper.** 160 press kiosks on busy pavements sell newspapers, magazines, maps, water and vegan sweets.
 
 A short lesson in moving runs at every start, and one in driving at the first car.
@@ -114,6 +115,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Faces | `face.js`: shapes, brows, irises, beards, hairstyles and wrinkles, worked out in the shader of the head, and the drawings of each option |
 | Foot of the leaning towers | `foot.js`: slopes up to the doors, banded paving, bollards, motorbikes and bins by the kerb, lamps, bus stop surroundings, shops under the office blocks |
 | Hospital and death | `hospital.js` the ward of La Paz, how you get there and how you leave; `once.js` the end of a life and the reminders |
+| Markets | `invest.js` prices, orders and the Spanish savings tax, without graphics; `broker.js` the screens |
 | Homes from inside | `decor.js` furniture that moves, paint and decorators; `upkeep.js` wear, faults, insurance and purchase costs, without graphics |
 | Energy | `energy.js` batteries, posts, wireless plates and the energy stations with their workshop (sites in `stations.json`); `gear.js` motorbike clothes |
 | Damage | `damage.js` dents, scrapes, cracked glass, smoke and how a broken vehicle drives; `faults.js` which part fails and when |
