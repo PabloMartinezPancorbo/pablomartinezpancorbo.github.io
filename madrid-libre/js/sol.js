@@ -1,6 +1,7 @@
 // Puerta del Sol as it is since the 2023 reform: Casa de Correos with its working clock, Carlos III in the oval fountain, the Bear and the Strawberry Tree,
 // the Mariblanca, the glass station dome, lamps, benches, kiosks and kilometre zero. The statues in sol.json are sculpted by tools/sol.py
 import * as T from 'three';
+import { dressing } from './matter.js';
 import { mergeGeometries as mg } from 'three/addons/utils/BufferGeometryUtils.js';
 const P2 = Math.PI * 2, V = (x, y, z) => new T.Vector3(x, y, z), TOWER = [-908.2, 308.5], Y0 = 5.3;
 export const casa = (x, z, top) => x > -921 && x < -870 && z > 300 && z < 335 && (Math.abs(top - 26.05) < .1 || Math.abs(top - 36.3) < .1); // surveyed volumes that this file draws itself
@@ -95,6 +96,7 @@ export function sol(world, D, horse) {
   const more = plazas(W, { M, bx, cy, la, tube, uvW, lump, cv, S, front, at, horseKing });
   for (const X of more.clocks) { const f = new T.Mesh(new T.CircleGeometry(1.3, 40), clock); f.applyMatrix4(X); const G = new T.Group(); G.applyMatrix4(new T.Matrix4().makeTranslation(0, 0, .03).premultiply(X)); const h = new T.Mesh(bx(.11, .76, .02, 0, -.13), M.dark), m = new T.Mesh(bx(.075, 1.2, .02, 0, -.2, .03), M.dark); G.add(h, m); W.grp.add(f, G); hands.push([h, m]) }
   const fine = []; for (const k in B) { const m = new T.Mesh(mg(B[k]), M[k]); m.name = 'sol-' + k; m.castShadow = !/star|glass|iron|blind|lit/.test(k); m.receiveShadow = true; W.grp.add(m); if (/iron|star|blind|white|wood|gold/.test(k)) fine.push(m) }
+  dressing(M);
   const flood = [[M.stone, .16], [M.brick, .2], [M.patina, .07], [M.bronze, .05], [M.marble, .14], [M.lead, .06], [M.idol, .2], [M.rock, .1], [M.stucco, .1], [M.granite, .1], [M.fresco, .16], [M.slate, .03]]; for (const [m] of flood) { m.emissive.set('#ffd7a0'); m.emissiveIntensity = 0; if (m.map) m.emissiveMap = m.map; else m.emissive.multiply(m.color) }
   let rung = -1, strokes = 0, next = 0; // each frame: hands, night lights and the bell
   W.sol = (t, n, G, cam) => { const near = Math.hypot(cam.x + 880, cam.z - 275); for (const m of fine) m.visible = near < 420; clock.emissiveIntensity = .06 + n * .95; M.lit.emissiveIntensity = n * .9; for (const [m, k] of flood) m.emissiveIntensity = n * k; M.star.color.setScalar(.35 + n * 2.6); domeG.color.set('#ffe2b0').multiplyScalar(.7 + n * 1.6); signM.emissiveIntensity = .15 + n * 1.5; more.tick(t, n, cam); if (!G) return; const h = G.hour; for (const [a, b] of hands) { a.rotation.z = -(h % 12) / 12 * P2; b.rotation.z = -(h % 1) * P2 } if (near > 700) return; const w = h | 0; if (rung < 0) rung = w; if (w != rung) { rung = w; strokes = near < 260 && h % 1 < .05 ? w % 12 || 12 : 0; next = t } if (strokes && t >= next) { strokes--; next = t + 1.7; if (!G.room) G.snd?.bell?.(Math.max(.1, 1 - near / 280)) } }
