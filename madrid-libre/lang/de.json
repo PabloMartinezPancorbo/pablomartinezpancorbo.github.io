@@ -1648,5 +1648,16 @@
 "Der Fahrer bittet dich auszusteigen",
 "Ohne Fahrschein keine Fahrt",
 "Guten Morgen."
+],
+[
+"start",
+"Start bei",
+"Wo du aufgehört hast",
+"Wo möchtest du starten?",
+"Zentrum",
+"Norden",
+"Westen",
+"Süden",
+"Osten und Flughafen"
 ]
 ]
