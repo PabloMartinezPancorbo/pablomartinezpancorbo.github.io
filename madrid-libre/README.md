@@ -11,12 +11,15 @@ Play it: https://pablomartinezpancorbo.github.io/madrid-libre/
 - **Be someone.** The character screen sets gender, skin tone, hairstyle and colour, glasses, accessories, height, build and muscle. Jobs and shops change the clothes, never the person.
 - **Get around.** Cars, vans, buses, bicycles, public bikes, scooters, motorbikes, a drone, a helicopter and a flying car. 27 real EMT bus lines and the central metro stations can be ridden as a passenger.
 - **Buy a ticket.** Every metro station has a ticket hall: machines with a working touch screen, staff who teach you how to use them and which way to go, and barriers that take a travel card or a bank card. Single, 10 trips, 30-day pass and tourist ticket, at zone A prices of December 2026 (`js/fares.js`). The 10 trips and the passes work on the buses too.
+- **Walk the whole train.** Every car is there, four or six depending on the line, joined by open gangways. The train bends at the joints when the tunnel curves.
 - **Skate.** Skateboards, longboards and roller blades, bought in the skate shop or seen under other people. Push, lean, roll downhill, and do tricks: ten of them, with points for chaining. Asphalt is quiet and fast, paving clacks, grass almost stops you.
 - **Carry things.** Small things go in the backpack, anything longer than a pair of shoes stays in the hands, and anything can be put down and picked up again.
 - **Drive properly.** Real speed limits, a speed limiter, mirror, three headlight modes and a seat belt. Damage depends on speed, on what you hit and on the belt; bumps below 20 km/h do nothing. Police cars and ambulances have lights and a siren, and traffic pulls over for them.
 - **Get arrested.** Hands up, down on the knees, wrists behind the back, handcuffs. It works the same way when you are the officer.
+- **Mind the police.** Officers patrol on foot and by car. If they see you after you have knocked several people out or run them over, they treat you as dangerous: a warning first, and shots only if you keep moving. Being shot ends in hospital with no money and officers watching you for days.
+- **See a rescue.** Paramedics do chest compressions and wheel the patient to the ambulance on a stretcher. In the paramedic job you do it with a colleague.
 - **Work.** Food courier, police officer, bus driver, lawyer, student, paramedic or thief, each with a workplace, uniform and quests.
-- **Meet people.** Talk, flirt, help, fight or rob. Strangers phone with favours and invitations; friendships grow and one can become a partner. Shake hands with anyone, or greet friends with two kisses (visitors from abroad may dodge them). Some passers-by are violent or thieves. 112 sends the police or an ambulance. Friends can be hugged, and partners kissed. Visitors from Asia, Africa, the United States, Australia, Germany and the United Kingdom walk between the sights in small groups and ask the way.
+- **Meet people.** Talk, flirt, help, fight or rob. Strangers phone with favours and invitations; friendships grow and one can become a partner. Shake hands with anyone, or greet friends with two kisses (visitors from abroad may dodge them). Some passers-by are violent or thieves. 112 sends the police or an ambulance. Friends can be hugged, and partners kissed. Visitors from Asia, Africa, the United States, Australia, Germany and the United Kingdom walk between the sights in small groups and ask the way. The population is mixed on purpose: 51% women, and shares of origins set in `js/folk.js`, with features, skin, hair, build and clothes that vary from one person to the next.
 - **Go inside.** 39 kinds of shop, each with its own interior, stock and prices (all food is vegan), plus homes, offices, a police station with cells and two shopping centres.
 - **Ring at a stranger's door.** Flats have a hall, living room, separate kitchen, bathroom, bedroom and study. Whoever lives there is worried at first and calls the police if you ignore or threaten them. Kind words help; somebody single has a 30% chance of falling for you, decided once per home, and may ask you to stay the night. That shakes off one or two stars. With three or more, officers break the door in.
 - **Read the paper.** 160 press kiosks on busy pavements sell newspapers, magazines, maps, water and vegan sweets.
@@ -68,7 +71,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | City | `world.js` terrain, buildings, streets; `tex.js` generated materials; `landmarks.js` monuments; `sol.js` Puerta del Sol; `plazas.js` Plaza de Cibeles and Plaza Mayor (statues in `sol.json`, sculpted by `tools/sol.py`) |
 | Opening film | `film.js` the planet and the descent; `earth/` its maps, made by `tools/earth.py` |
 | Lives | `lives.js`: several saved lives in one browser |
-| Metro | `lines.js` map; `metro.js` street entrances; `hall.js` ticket hall, barriers and staff; `kiosk.js` the ticket machine's screen; `fares.js` cards, prices and routes; `station.js` platforms, each station with its own finish; `convoy.js` the train; `carriage.js` its inside |
+| Metro | `lines.js` map; `metro.js` street entrances; `hall.js` ticket hall, barriers and staff; `kiosk.js` the ticket machine's screen; `fares.js` cards, prices and routes; `station.js` platforms, each station with its own finish; `convoy.js` the train; `carriage.js` (all cars, gangways, curves) its inside |
 | Skates and backpack | `roll.js` models and riding poses; `skate.js` speed, surfaces, tricks and who skates where; `pack.js` the backpack and its animation; `bag.js` what you carry |
 | Night shadows | `lamps.js`: true shadows from the nearest lamps and the headlights, long soft ones for everyone further away |
 | Crowds | `crowd.js`: hundreds of light people in the squares (`crowd.json`, made by `tools/crowd.py`) who turn into full characters near you |
@@ -78,6 +81,9 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Emergency vehicles | `siren.js` light patterns, sirens, and how traffic gives way |
 | Greetings | `greet.js` handshakes, hugs, kisses, and the dodge |
 | Arrests | `arrest.js`: officer and suspect move together, on the street, out of a car or indoors |
+| Patrols and force | `patrol.js`: beats, who saw what, warnings, shots, and the days after |
+| Paramedics | `rescue.js`: compressions, stretcher, lift and loading, for two people of whom one can be the player |
+| Population | `folk.js`: origins, shares, faces and clothes of everybody you meet; face shapes are applied in `me.js` |
 | Tourists | `tourists.js`: nationalities, looks, small groups, asking the way |
 | Press kiosks | `press.js`: where the 160 stand, how they look and what they sell; `print.js` the paper in your hand |
 | Public transport | `metro.js`, `bus.js`, `bici.js` public bikes and fares |
