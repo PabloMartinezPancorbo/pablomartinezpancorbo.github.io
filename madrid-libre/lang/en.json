@@ -1600,5 +1600,30 @@
 "Land on them to drive again",
 "The wheels are on",
 "Drive it like a car again"
+],
+[
+"inter",
+"Go down to the interchange",
+"Go to the interchange",
+"Go to the metro",
+"Go down to island {0}",
+"Down to island {0}",
+"Up to island {0}",
+"Up to level −2",
+"Down to level −2",
+"Interchange plan",
+"Find my bus",
+"Every line and its bay",
+"Which line do you want?",
+"Ask where your bus leaves",
+"Buy a snack",
+"Level −1",
+"Level −2",
+"Level −3",
+"Level −{0} · Island {1}",
+"Level −2 · Shops and metro",
+"Island {0} · bay {1}",
+"Island {0} · bays {1} to {2}",
+"Shops, metro and all the islands"
 ]
 ]
