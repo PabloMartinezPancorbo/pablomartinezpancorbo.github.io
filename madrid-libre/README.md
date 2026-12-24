@@ -14,9 +14,12 @@ Play it: https://pablomartinezpancorbo.github.io/madrid-libre/
 - **Skate.** Skateboards, longboards and roller blades, bought in the skate shop or seen under other people. Push, lean, roll downhill, and do tricks: ten of them, with points for chaining. Asphalt is quiet and fast, paving clacks, grass almost stops you.
 - **Carry things.** Small things go in the backpack, anything longer than a pair of shoes stays in the hands, and anything can be put down and picked up again.
 - **Drive properly.** Real speed limits, a speed limiter, mirror, three headlight modes and a seat belt. Damage depends on speed, on what you hit and on the belt; bumps below 20 km/h do nothing. Police cars and ambulances have lights and a siren, and traffic pulls over for them.
+- **Get arrested.** Hands up, down on the knees, wrists behind the back, handcuffs. It works the same way when you are the officer.
 - **Work.** Food courier, police officer, bus driver, lawyer, student, paramedic or thief, each with a workplace, uniform and quests.
-- **Meet people.** Talk, flirt, help, fight or rob. Strangers phone with favours and invitations; friendships grow and one can become a partner. Shake hands with anyone, or greet friends with two kisses (visitors from abroad may dodge them). Some passers-by are violent or thieves. 112 sends the police or an ambulance.
+- **Meet people.** Talk, flirt, help, fight or rob. Strangers phone with favours and invitations; friendships grow and one can become a partner. Shake hands with anyone, or greet friends with two kisses (visitors from abroad may dodge them). Some passers-by are violent or thieves. 112 sends the police or an ambulance. Friends can be hugged, and partners kissed. Visitors from Asia, Africa, the United States, Australia, Germany and the United Kingdom walk between the sights in small groups and ask the way.
 - **Go inside.** 39 kinds of shop, each with its own interior, stock and prices (all food is vegan), plus homes, offices, a police station with cells and two shopping centres.
+- **Ring at a stranger's door.** Flats have a hall, living room, separate kitchen, bathroom, bedroom and study. Whoever lives there is worried at first and calls the police if you ignore or threaten them. Kind words help; somebody single has a 30% chance of falling for you, decided once per home, and may ask you to stay the night. That shakes off one or two stars. With three or more, officers break the door in.
+- **Read the paper.** 160 press kiosks on busy pavements sell newspapers, magazines, maps, water and vegan sweets.
 
 A short lesson in moving runs at every start, and one in driving at the first car.
 
@@ -73,11 +76,14 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Traffic and vehicles | `traffic.js` street graph, driving physics, traffic, police, pedestrians; `cars.js`; `bikes.js`; `fly.js` |
 | Driving and damage | `drive.js` dashboard, limits, limiter, mirror, belt; `harm.js` crash damage, pedalling, stamina |
 | Emergency vehicles | `siren.js` light patterns, sirens, and how traffic gives way |
-| Greetings | `greet.js` handshakes, kisses, and the dodge |
+| Greetings | `greet.js` handshakes, hugs, kisses, and the dodge |
+| Arrests | `arrest.js`: officer and suspect move together, on the street, out of a car or indoors |
+| Tourists | `tourists.js`: nationalities, looks, small groups, asking the way |
+| Press kiosks | `press.js`: where the 160 stand, how they look and what they sell; `print.js` the paper in your hand |
 | Public transport | `metro.js`, `bus.js`, `bici.js` public bikes and fares |
 | People | `people.js` models, animation clips, outfits, props, limb posing; `me.js` who the player is and how each outfit maps to a men's or women's cut; `creator.js` character screen; `wear.js` hats, glasses and headphones fitted to each measured head, and the space the hair is pressed into; `hands.js` finger-by-finger grips, the phone, bags with swinging weight |
 | Life | `careers.js` jobs and quests, built from small reusable steps; `street.js` talking, fighting, buying, dressing; `social.js` conversations, crime, 112; `phone.js` calls, friends, partner |
-| Interiors | `rooms.js` homes, offices, police station; `malls.js` shopping centres |
+| Interiors | `rooms.js` the room itself, offices, police station; `house.js` flats with several rooms; `visit.js` the people who live in them, and police raids; `malls.js` shopping centres |
 | Shops | `shops.js` names, windows and prices (`SOLD`); `fitout.js` opens the right interior; `fit-food.js`, `fit-wear.js`, `fit-things.js` the 39 interiors; `kit.js` shared fittings; `stock.js` products and printed labels |
 | Screen, lessons, sound | `screen.js` upright or sideways, turning the page where phones refuse the lock; `teach.js`; `sound.js` synthesised audio |
 | Languages | `i18n.js` |
@@ -104,7 +110,7 @@ The alpha channel of the head and body textures is a mask, not transparency: 1 s
 
 - In the opening film, coasts, relief and colour are data. The fields, town outlines and ring roads close to Madrid are drawn, not photographed.
 - Tested in a simulated browser, at phone and desktop sizes, more than on real phones.
-- Interiors are impressions, not surveys. Shops, characters and jobs are invented, and so are the brands, records and films inside the shops.
+- Interiors are impressions, not surveys. Shops, characters and jobs are invented, and so are the brands, records, films, newspapers and magazines. Press kiosks stand where the pavement has room, not at their real addresses.
 
 ## Data and credits
 
