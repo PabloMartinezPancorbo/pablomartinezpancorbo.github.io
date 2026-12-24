@@ -32,15 +32,16 @@ function glass(L, x, y, w, h, r, curtain = .5) {
 function finish(L, seed, grain, out, idx, S) {
   const N = L.N, f = fbm(N, 8, seed, 5), g = fbm(N, 64, seed + 3, 3), C = L.c.getImageData(0, 0, N, N).data, H = L.h.getImageData(0, 0, N, N).data, R = L.s.getImageData(0, 0, N, N).data;
   const ht = new Float32Array(N * N); for (let i = 0; i < N * N; i++) { const gl = R[i * 4 + 1] > 150 ? 0 : 1; ht[i] = H[i * 4] / 255 * L.depth + (g[i] - .5) * grain * gl + (gl ? 0 : (f[i] - .5) * .004) }
-  const o = idx * N * N * 4, m = (v, n) => (v + n) % n;
+  const o = idx * N * N * 4, m = (v, n) => (v + n) % n; const bl = blur(ht, N, Math.max(2, N >> 6));
   const mask = new Uint8Array(N * N); for (const [x, y, w, h] of L.win) for (let j = y * N | 0; j < (y + h) * N && j < N; j++) mask.fill(255, j * N + (x * N | 0), j * N + Math.min(N, (x + w) * N | 0));
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const i = y * N + x, k = o + ((N - 1 - y) * N + x) * 4, gl = R[i * 4 + 1] > 150, d = gl ? 1 : .84 + f[i] * .22 + (g[i] - .5) * .12;
+    const i = y * N + x, k = o + ((N - 1 - y) * N + x) * 4, gl = R[i * 4 + 1] > 150, cav = Math.max(.5, Math.min(1.12, 1 + (ht[i] - bl[i]) * (idx == 2 ? .7 : 2.4))), d = (gl ? 1 : .84 + f[i] * .22 + (g[i] - .5) * .12) * cav; // hollows are darker, edges catch the light
     out.col[k] = Math.min(255, C[i * 4] * d); out.col[k + 1] = Math.min(255, C[i * 4 + 1] * d); out.col[k + 2] = Math.min(255, C[i * 4 + 2] * d); out.col[k + 3] = mask[i];
     const dx = (ht[y * N + m(x + 1, N)] - ht[y * N + m(x - 1, N)]) * S * N / 1024, dy = (ht[m(y + 1, N) * N + x] - ht[m(y - 1, N) * N + x]) * S * N / 1024, l = 1 / Math.hypot(dx, dy, 1);
     out.nrm[k] = (-dx * l * .5 + .5) * 255; out.nrm[k + 1] = (dy * l * .5 + .5) * 255; out.nrm[k + 2] = Math.min(255, R[i * 4] + (gl ? 0 : (f[i] - .5) * 40)); out.nrm[k + 3] = R[i * 4 + 1];
   }
 }
+function blur(a, n, r) { const b = new Float32Array(n * n), c = new Float32Array(n * n), w = 1 / (r * 2 + 1); for (let y = 0; y < n; y++) { let s = 0; for (let x = -r; x <= r; x++) s += a[y * n + (x + n) % n]; for (let x = 0; x < n; x++) { b[y * n + x] = s * w; s += a[y * n + (x + r + 1) % n] - a[y * n + (x - r + n) % n] } } for (let x = 0; x < n; x++) { let s = 0; for (let y = -r; y <= r; y++) s += b[(y + n) % n * n + x]; for (let y = 0; y < n; y++) { c[y * n + x] = s * w; s += b[(y + r + 1) % n * n + x] - b[(y - r + n) % n * n + x] } } return c }
 // Facades: 4 bays x 4 floors each
 const FACADE = [
   (L, r) => { // 0 castizo stucco: tall french windows, painted surrounds, louvred shutters
