@@ -1436,5 +1436,15 @@
 "Mapa de altitudes",
 "Altitud: {0} m",
 "Destino: {0} m"
+],
+[
+"skin",
+"Detalles de la piel",
+"Pecas",
+"Vitíligo",
+"Acné",
+"Cicatrices",
+"Otro dibujo",
+"Mezcla al azar"
 ]
 ]

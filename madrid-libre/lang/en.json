@@ -1436,5 +1436,15 @@
 "Elevation map",
 "Altitude: {0} m",
 "Destination: {0} m"
+],
+[
+"skin",
+"Skin details",
+"Freckles",
+"Vitiligo",
+"Acne",
+"Scars",
+"Another pattern",
+"Random mix"
 ]
 ]
