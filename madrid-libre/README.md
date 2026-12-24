@@ -102,6 +102,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Tourists | `tourists.js`: nationalities, looks, small groups, asking the way |
 | Faces | `face.js`: shapes, brows, irises, beards, hairstyles and wrinkles, worked out in the shader of the head, and the drawings of each option |
 | Foot of the leaning towers | `foot.js`: slopes up to the doors, banded paving, bollards, motorbikes and bins by the kerb, lamps, bus stop surroundings, shops under the office blocks |
+| Plaza de Castilla, the middle | `plaza.js`: marble mound and hedge, golden column, monument on its round terrace with fountain and reliefs (our own figures), glass entrances of the interchange (you can go down), green vents, night floodlights and, from late November to 7 January, the flag of lamps |
 | Crossings | `cross.js`: finds the zebras from their painted stripes, gives them lights or a sign, decides when people may walk and when drivers must stop; keeps traffic lights off the road |
 | Taxis and Ubort | `rides.js`: hailing, ordering, fares, routes and drop-off |
 | Weather | `sky.js`: when it turns, how wet the ground is and how much it grips |
