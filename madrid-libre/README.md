@@ -15,6 +15,7 @@ The whole city is open, about 23 x 25 km: Barajas, Vallecas, Ciudad Universitari
 - **Go up at Plaza de Castilla.** The two leaning towers of the Puerta de Europa, the four skyscrapers and the fifth can be entered: lobby, lift, an office floor and a sky bar with the real city outside the glass, and the roofs of the leaning pair. The bus interchange has its canopy, bays, kiosks and an underground hall for the green buses.
 - **Pick yourself up close by.** If you are knocked out or die, you come back on a pavement near the spot.
 - **Drive under the plaza.** The Castellana dips into its underpass at Plaza de Castilla, with walls, lights and traffic, along its real course.
+- **Climb real hills.** Heights across the city are real: survey levels under the buildings and the Copernicus elevation model for parks, valleys and open land. Slopes slow you down on foot, by bike and by car. The map has an elevation view with contours every 20 m, your altitude and that of your destination.
 - **Look at the ground.** Watered lawns, straw-coloured grass and sandy lots, worn and patched asphalt, stained paving, and blades of grass and stones around your feet.
 - **Walk on the pitch of the Bernabéu,** or climb to its top tier.
 - **See the landmarks further out.** The Metropolitano, Torrespaña, the Moncloa lighthouse, and Barajas with its waving roofs, parked jets, take-offs and landings.
@@ -125,8 +126,13 @@ The tools need the source data below, and most of them have paths from the origi
 
 The alpha channel of the head and body textures is a mask, not transparency: 1 skin, 0.75 cloth or eyes, 0.5 hair. That is how skin and hair can take any colour.
 
+### Elevation
+
+Heights join two sources: the ground level of every building in the city's survey, and the Copernicus DEM (30 m), used where there are no buildings. The second is a surface model, so trees and roofs were filtered out. `tools/city/dem_get.py`, `dem_mosaic.py`, `relief.py` and `netH.py` make it, in that order, from the [Major TOM Core-DEM](https://huggingface.co/datasets/Major-TOM/Core-DEM) copy. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Major TOM: CC BY-SA 4.0.
+
 ## Known limits
 
+- The ground is one height every 16 m in the centre and every 32 m elsewhere, so stairs, kerbside walls and short banks are smoothed. Open land is good to a few metres.
 - Outside the centre, motorways, bridges and flyovers lie at ground level and tunnels are left out, except the Castellana underpass at Plaza de Castilla. Where the ground is lawn, dry grass or bare soil is decided by noise, not by a land survey. The Manzanares and the lakes are drawn by hand from their approximate course. Trees, lamps, parked cars and shop fronts are generated.
 - Metro lines stop at the city limits, and careers and most enterable buildings with a story are still in the centre.
 - Bus lines cover the centre and Plaza de Castilla, not the whole city. Green lines have one or two stops in Madrid and end at the edge of the map. Their fares are approximate.

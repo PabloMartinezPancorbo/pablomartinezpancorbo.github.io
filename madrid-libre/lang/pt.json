@@ -1430,5 +1430,11 @@
 "Aqui em cima não",
 "Desce primeiro à rua",
 "Entrar na linha {0} ({1} €)"
+],
+[
+"relief",
+"Mapa de altitudes",
+"Altitude: {0} m",
+"Destino: {0} m"
 ]
 ]

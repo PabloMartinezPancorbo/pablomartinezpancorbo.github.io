@@ -1430,5 +1430,11 @@
 "Non quassù",
 "Prima scendi in strada",
 "Sali sulla linea {0} ({1} €)"
+],
+[
+"relief",
+"Mappa altimetrica",
+"Altitudine: {0} m",
+"Destinazione: {0} m"
 ]
 ]
