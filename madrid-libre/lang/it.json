@@ -1625,5 +1625,28 @@
 "Isola {0} · stallo {1}",
 "Isola {0} · stalli da {1} a {2}",
 "Negozi, metro e tutte le isole"
+],
+[
+"bus",
+"Salire sulla linea {0}",
+"Questo è gratis",
+"Avvicina la carta al lettore",
+"Biglietto pagato",
+"Passare senza pagare",
+"I biglietti singoli della metro non valgono sull'autobus",
+"Paga con la tua carta bancaria",
+"Pagare con carta bancaria (€{0})",
+"Controllore",
+"Premere il pulsante di fermata",
+"L'autista si fermerà lì",
+"Alzarsi",
+"Sedersi",
+"Tornare dentro",
+"Guardare da fuori",
+"Il biglietto, per favore.",
+"Scusi! Il biglietto!",
+"L'autista ti chiede di scendere",
+"Senza biglietto non si viaggia",
+"Buongiorno."
 ]
 ]
