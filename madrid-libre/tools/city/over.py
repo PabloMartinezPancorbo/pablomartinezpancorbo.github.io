@@ -31,4 +31,5 @@ for pas in('grass','water','road','parts','trees'):
       if len(v):
         p=q(P(v,I,J));t=p[r[pas+'I'].reshape(-1,3).astype(int)];cv2.fillPoly(im,list(t),{'grass':(62,96,84),'water':(112,92,58),'road':(66,58,54)}[pas],cv2.LINE_8,sh)
 im=cv2.resize(im,(W//SS,H//SS),interpolation=cv2.INTER_AREA);print(im.shape)
+Hh=D['H'][::-1];dx=np.gradient(Hh,axis=1);dy=np.gradient(Hh,axis=0);sh_=np.clip(1+(dx+dy)*.035,.72,1.22);im=np.clip(im*cv2.resize(sh_,(im.shape[1],im.shape[0]),interpolation=cv2.INTER_CUBIC)[...,None],0,255).astype(np.uint8) # light from the north-west
 cv2.imwrite('/home/claude/pablomartinezpancorbo.github.io/madrid-libre/city/map.webp',im,[cv2.IMWRITE_WEBP_QUALITY,72]);cv2.imwrite('/tmp/ov.jpg',cv2.resize(im,None,fx=.45,fy=.45,interpolation=cv2.INTER_AREA))
