@@ -1,5 +1,5 @@
 // Free space: every person and vehicle is placed through here, so nothing appears inside a tree, a wall or another vehicle
-const spine = (x, z, yaw, L, W) => { const r = W / 2, n = Math.max(1, Math.ceil((L - W) / (r * 1.4)) + 1), S = Math.sin(yaw), C = Math.cos(yaw), o = []; for (let i = 0; i < n; i++) { const t = n == 1 ? 0 : (i / (n - 1) - .5) * (L - W); o.push([x + S * t, z + C * t, r]) } return o };
+export const spine = (x, z, yaw, L, W) => { const r = W / 2, n = Math.max(1, Math.ceil((L - W) / (r * 1.4)) + 1), S = Math.sin(yaw), C = Math.cos(yaw), o = []; for (let i = 0; i < n; i++) { const t = n == 1 ? 0 : (i / (n - 1) - .5) * (L - W); o.push([x + S * t, z + C * t, r]) } return o };
 const touch = (A, B, gap) => A.some(a => B.some(b => Math.hypot(a[0] - b[0], a[1] - b[1]) < a[2] + b[2] + gap));
 export class Space {
   constructor(G) { this.G = G; this.fix = [] } // fix: hulls of bus shelters and metro stairs
