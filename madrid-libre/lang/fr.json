@@ -1625,5 +1625,28 @@
 "Îlot {0} · quai {1}",
 "Îlot {0} · quais {1} à {2}",
 "Boutiques, métro et tous les îlots"
+],
+[
+"bus",
+"Monter dans la ligne {0}",
+"Celui-ci est gratuit",
+"Présente ta carte au lecteur",
+"Ticket payé",
+"Passer sans payer",
+"Les tickets de métro à l'unité ne sont pas valables dans le bus",
+"Paie avec ta carte bancaire",
+"Payer par carte bancaire (€{0})",
+"Contrôleur",
+"Appuyer sur le bouton d'arrêt",
+"Le chauffeur s'arrêtera là",
+"Se lever",
+"S'asseoir",
+"Revenir à l'intérieur",
+"Voir de l'extérieur",
+"Le ticket, s'il vous plaît.",
+"Excusez-moi ! Le ticket !",
+"Le chauffeur te demande de descendre",
+"Sans ticket, pas de voyage",
+"Bonjour."
 ]
 ]
