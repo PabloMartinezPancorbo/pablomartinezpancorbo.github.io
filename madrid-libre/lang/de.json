@@ -1436,5 +1436,15 @@
 "Höhenkarte",
 "Höhe: {0} m",
 "Ziel: {0} m"
+],
+[
+"skin",
+"Hautdetails",
+"Sommersprossen",
+"Vitiligo",
+"Akne",
+"Narben",
+"Anderes Muster",
+"Zufallsmischung"
 ]
 ]

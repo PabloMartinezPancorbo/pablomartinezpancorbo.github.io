@@ -10,7 +10,7 @@ The whole city is open, about 23 x 25 km: Barajas, Vallecas, Ciudad Universitari
 
 - **Arrive from space.** Every visit and every new life opens with the whole planet, then Europe, Spain, Madrid, and down through the clouds to where your character stands. Any tap or key skips it.
 - **Live several lives.** Start a new character whenever you like; each life keeps its own money, clothes, friends and career.
-- **Be someone.** The character screen sets gender, skin tone, hairstyle and colour, glasses, accessories, height, build and muscle. Jobs and shops change the clothes, never the person.
+- **Be someone.** The character screen sets gender, skin tone, freckles, vitiligo, acne and scars (with random mixes to flick through), hairstyle and colour, glasses, accessories, height, build and muscle. Jobs and shops change the clothes, never the person.
 - **Get around.** Cars, vans, buses, bicycles, public bikes, scooters, motorbikes, a drone, a helicopter and a flying car. 27 real EMT bus lines in the centre, 16 more blue ones around Plaza de Castilla, 5 green ones towards the towns, and 193 metro stations on 12 lines, plus the Ópera shuttle, can be ridden as a passenger. Line 6 goes round for ever.
 - **Go up at Plaza de Castilla.** The two leaning towers of the Puerta de Europa, the four skyscrapers and the fifth can be entered: lobby, lift, an office floor and a sky bar with the real city outside the glass, and the roofs of the leaning pair. The bus interchange has its canopy, bays, kiosks and an underground hall for the green buses.
 - **Pick yourself up close by.** If you are knocked out or die, you come back on a pavement near the spot.
@@ -32,6 +32,7 @@ The whole city is open, about 23 x 25 km: Barajas, Vallecas, Ciudad Universitari
 - **Meet people.** Talk, flirt, help, fight or rob. Strangers phone with favours and invitations; friendships grow and one can become a partner. Shake hands with anyone, or greet friends with two kisses (visitors from abroad may dodge them). Some passers-by are violent or thieves. 112 sends the police or an ambulance. Friends can be hugged, and partners kissed. Visitors from Asia, Africa, the United States, Australia, Germany and the United Kingdom walk between the sights in small groups and ask the way. The population is mixed on purpose: 51% women, and shares of origins set in `js/folk.js`, with features, skin, hair, build and clothes that vary from one person to the next.
 - **Go inside.** 39 kinds of shop, each with its own interior, stock and prices (all food is vegan), plus homes, offices, a police station with cells and two shopping centres.
 - **Ring at a stranger's door.** Flats have a hall, living room, separate kitchen, bathroom, bedroom and study. Whoever lives there is worried at first and calls the police if you ignore or threaten them. Kind words help; somebody single has a 30% chance of falling for you, decided once per home, and may ask you to stay the night. That shakes off one or two stars. With three or more, officers break the door in.
+- **Cross like a local.** People stay on the pavement and cross at zebras: at the lights they wait for the green man, elsewhere they raise a hand and wait until the cars stop. Drivers give way.
 - **Read the paper.** 160 press kiosks on busy pavements sell newspapers, magazines, maps, water and vegan sweets.
 
 A short lesson in moving runs at every start, and one in driving at the first car.
@@ -83,7 +84,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Ground | `ground.js` soils, grass blades, stones; `deep.js` the Castellana underpass |
 | Opening film | `film.js` the planet and the descent; `earth/` its maps, made by `tools/earth.py` |
 | Lives | `lives.js`: several saved lives in one browser |
-| Metro | `lines.js` map; `metro.js` street entrances; `hall.js` ticket hall, barriers and staff; `kiosk.js` the ticket machine's screen; `fares.js` cards, prices and routes; `station.js` platforms, each station with its own finish; `convoy.js` the train; `carriage.js` (all cars, gangways, curves) its inside |
+| Metro | `lines.js` map; `metro.js` street entrances and `stairs.js` where each one stands (checked against the road map); `hall.js` ticket hall, barriers and staff; `kiosk.js` the ticket machine's screen; `fares.js` cards, prices and routes; `station.js` platforms, each station with its own finish; `convoy.js` the train; `carriage.js` (all cars, gangways, curves) its inside |
 | Skates and backpack | `roll.js` models and riding poses; `skate.js` speed, surfaces, tricks and who skates where; `pack.js` the backpack and its animation; `bag.js` what you carry |
 | Night shadows | `lamps.js`: true shadows from the nearest lamps and the headlights, long soft ones for everyone further away |
 | Crowds | `crowd.js`: hundreds of light people in the squares (`crowd.json`, made by `tools/crowd.py`) who turn into full characters near you |
@@ -97,6 +98,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Paramedics | `rescue.js`: compressions, stretcher, lift and loading, for two people of whom one can be the player |
 | Population | `folk.js`: origins, shares, faces and clothes of everybody you meet; `style.js`: the mix and dress of each neighbourhood, runners and cyclists; face shapes and painted clothes are applied in `me.js` |
 | Tourists | `tourists.js`: nationalities, looks, small groups, asking the way |
+| Crossings | `cross.js`: finds the zebras from their painted stripes, gives them lights or a sign, decides when people may walk and when drivers must stop; keeps traffic lights off the road |
 | Press kiosks | `press.js`: where the 160 stand, how they look and what they sell; `print.js` the paper in your hand |
 | Public transport | `metro.js`, `bus.js`, `bici.js` public bikes and fares |
 | People | `people.js` models, animation clips, outfits, props, limb posing; `me.js` who the player is and how each outfit maps to a men's or women's cut; `creator.js` character screen; `wear.js` hats, glasses and headphones fitted to each measured head, and the space the hair is pressed into; `hands.js` finger-by-finger grips, the phone, bags with swinging weight |
