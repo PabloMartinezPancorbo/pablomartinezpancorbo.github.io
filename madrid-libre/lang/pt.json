@@ -1648,5 +1648,16 @@
 "O motorista pede-te que saias",
 "Sem bilhete não há viagem",
 "Bom dia."
+],
+[
+"start",
+"Começar em",
+"Onde ficaste",
+"Onde queres começar?",
+"Centro",
+"Norte",
+"Oeste",
+"Sul",
+"Este e aeroporto"
 ]
 ]
