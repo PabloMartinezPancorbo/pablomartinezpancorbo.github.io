@@ -1648,5 +1648,16 @@
 "L'autista ti chiede di scendere",
 "Senza biglietto non si viaggia",
 "Buongiorno."
+],
+[
+"start",
+"Inizia da",
+"Dove eri rimasto",
+"Da dove vuoi iniziare?",
+"Centro",
+"Nord",
+"Ovest",
+"Sud",
+"Est e aeroporto"
 ]
 ]
