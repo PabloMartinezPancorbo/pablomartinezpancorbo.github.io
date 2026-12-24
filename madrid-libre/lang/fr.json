@@ -1560,5 +1560,22 @@
 "Vert",
 "Bleu",
 "Gris"
+],
+[
+"leap",
+"Sauter",
+"Escalader le mur",
+"Redescendre",
+"Lâcher prise",
+"Trop lisse pour grimper",
+"Cherchez un autre mur : seuls certains ont des prises",
+"Vous glissez !",
+"Touchez Sauter pour vous rattraper",
+"Vous êtes tombé",
+"Temps sec, muscles et poids léger rendent l’escalade plus sûre",
+"Parkour",
+"Courez vite vers un mur et appuyez sur Sauter pour prendre appui et vous accrocher plus haut",
+"Vous êtes arrivé en haut",
+"Les personnes grandes, minces et musclées sautent plus haut et grimpent mieux."
 ]
 ]
