@@ -1,7 +1,7 @@
 // Ringing at a stranger's door. They are worried, they may calm down, once in a while they fall for you, and with three stars the police come through the door.
 import { Room } from './rooms.js';
 import { CAST } from './people.js';
-import { NAMES } from './street.js';
+import { folk } from './folk.js';
 import { greet, hello } from './greet.js';
 import { rng } from './tex.js';
 export const LOVE = .3; // the chance that somebody single falls for you, decided once for each home
@@ -15,8 +15,8 @@ const T = {
   nice: [['You have a wonderful smile', 'I could listen to you all day', 'Your eyes light up when you talk'], ['This home is as warm as you are', 'You make a stranger feel welcome', 'I am glad I got the wrong door'], ['I would like to know you better', 'I do not want this evening to end', 'You are the best thing about Madrid']]
 };
 Room.prototype.flat = function () {
-  const G = this.G, r = this.r; this.title = 'A flat in Madrid'; this.house(0); this.shower(); if (this.o.quiet) { this.tickRoom = () => this.follow(); return } const sd = 'h' + (this.o.seed || 0), q = rng((this.o.seed || 5) * 31 + 7), k = CAST[q() * CAST.length | 0], other = q() < .4, single = !other && q() < .7, all = G.store.get().homes || {}, me = this.me = all[sd] || { n: NAMES[k[0] == 'f' ? 'f' : 'm'][q() * 8 | 0] }, keep = () => { all[sd] = me; const K = Object.keys(all); if (K.length > 60) delete all[K[0]]; G.store.set({ homes: all }) };
-  const [x, z] = this.at(.45, 1.25), h = this.host = this.who(k, x, z, Math.atan2(-.3 * this.M - x, 3.4 - z), null, { boss: 1, host: 1, name: me.n, role: ['local', 'artist', 'office'][q() * 3 | 0], hp: 70, cash: 20 }); h.friend = me.friend; h.love = me.love == 1; if (other) { const [a, b] = this.at(-3.55, -.2); this.who(CAST[q() * CAST.length | 0], a, b, Math.PI, 'sit', { y: -.07, ghost: 1, sit: 1 }) }
+  const G = this.G, r = this.r; this.title = 'A flat in Madrid'; this.house(0); this.shower(); if (this.o.quiet) { this.tickRoom = () => this.follow(); return } const sd = 'h' + (this.o.seed || 0), q = rng((this.o.seed || 5) * 31 + 7), w = folk(G, q), k = w.k, other = q() < .4, single = !other && q() < .7, all = G.store.get().homes || {}, me = this.me = all[sd] || { n: w.o.call }, keep = () => { all[sd] = me; const K = Object.keys(all); if (K.length > 60) delete all[K[0]]; G.store.set({ homes: all }) };
+  const [x, z] = this.at(.45, 1.25), h = this.host = this.who(k, x, z, Math.atan2(-.3 * this.M - x, 3.4 - z), null, { look: w.look, boss: 1, host: 1, name: me.n, role: ['local', 'artist', 'office'][q() * 3 | 0], hp: 70, cash: 20 }); h.friend = me.friend; h.love = me.love == 1; if (other) { const [a, b] = this.at(-3.55, -.2); this.who(CAST[q() * CAST.length | 0], a, b, Math.PI, 'sit', { y: -.07, ghost: 1, sit: 1 }) }
   const V = this.visit = { trust: me.love == 1 ? 6 : me.friend ? 4 : me.met ? 2 : 0, t: 0, warn: 0, step: 0, done: new Set() }, S = G.street, line = (s, op) => { if (G.room !== this) return; S.say(h, s, 5); S.with = h; h.talking = 1; h.pose = 'talk'; S.ask(h.name, s, op) }, go = { t: 'Go on', f: () => menu() }, leave = { t: 'I should go. Goodbye', f: () => { h.pose = null; G.leave() } }, stop = { t: 'Nothing, forget it', f: () => menu() }, good = (n = 1) => { V.trust += n; if (!me.met) { me.met = 1; keep() } };
   const police = () => { if (V.called) return; V.called = 1; h.pose = 'phone'; S.say(h, 'Police? There is a stranger in my home!', 5); G.crime(1); G.toast('They have called the police', 'Get out before the officers arrive'); V.raid = 22 };
   const once = (k, t, s, n = 1) => V.done.has(k) ? [] : [{ t, f: () => { V.done.add(k); good(n); line(s, [go]) } }], hug = (kind, s) => greet(G, h, kind, () => { G.morale(kind == 'love' ? 12 : 8); S.say(h, s, 3); menu() });
