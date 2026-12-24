@@ -49,5 +49,5 @@ export class Career {
   hook(h) { if (this.on && this.step?.hook) { if (this.step.hook(h) !== undefined) return } if (h == 'class') { if (this.id != 'student') return this.desk(); if (!this.on) return this.desk() } this.G.toast(h == 'court' ? 'The court is in session' : h == 'study' ? 'A quiet hour with a book' : 'You sit and listen', 'Nothing to do here for your current quest') }
   ev(...a) { if (this.on && this.step?.ev?.(...a)) this.next() } extra(p) { return this.on ? this.step?.extra?.(p) : null }
   tick(dt) { if (!this.on) return; if (this.T > 0) { this.T -= dt; if (this.T <= 0) return this.stop('Too late') } const s = this.step; if (s?.tick?.(dt) && s === this.step) this.next() }
-  sleep() { const G = this.G, h = G.hour, n = (h > 8 ? 32 - h : 8 - h); G.fadeTo(() => { this.day++; G.setTime(8); G.eco.add(n); G.pl.hp = 100; G.food = Math.max(35, G.food - 15); this.save(); G.toast('Day ' + this.day, this.earn ? 'Yesterday you earned €' + this.earn : 'A new morning in Madrid', 'big'); this.earn = 0 }) }
+  sleep() { const G = this.G, h = G.hour, n = (h > 8 ? 32 - h : 8 - h); G.fadeTo(() => { this.day++; G.setTime(8); G.eco.add(n); G.heal(15); G.food = Math.max(35, G.food - 15); this.save(); G.toast('Day ' + this.day, this.earn ? 'Yesterday you earned €' + this.earn : 'A new morning in Madrid', 'big'); this.earn = 0 }) }
 }
