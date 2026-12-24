@@ -12,7 +12,7 @@ export async function words(id) { // one language on its own, for a screen that 
   if (id == lang.id) return tr; if (id == 'en') return s => s; const [k, v] = (await Promise.all([get('lang/en.json'), get(`lang/${id}.json`)])).map(flat), d = new Map(k.map((x, i) => [x, v[i]])); return s => d.get(s) ?? s
 }
 export const guess = () => { for (const l of navigator.languages || [navigator.language || 'en']) { const c = l.toLowerCase().split('-')[0].replace('iw', 'he'); if (LANGS.some(x => x[0] == c)) return c } return 'en' };
-const FIXED = '#title p,#go,#ls,#cinex,#cr a,#pun,#run,#brk,#hb,#horn,#mb>div:first-child,#mb .row:not(#chips) button,#mb .row:not(#chips) span,.lh,#who,#hold *,#mb [data-hold]'; // text written in the page itself
+const FIXED = '#title p,#jmp,#go,#ls,#cinex,#cr a,#pun,#run,#brk,#hb,#horn,#mb>div:first-child,#mb .row:not(#chips) button,#mb .row:not(#chips) span,.lh,#who,#hold *,#mb [data-hold]'; // text written in the page itself
 function page() { for (const e of document.querySelectorAll(FIXED)) { e.en ??= e.textContent; e.textContent = tr(e.en) } }
 let turn = 0; export async function setLang(id) {
   const me = ++turn; let d = null; if (id != 'en') { const [k, v] = (await Promise.all([get('lang/en.json'), get(`lang/${id}.json`)])).map(flat); if (me != turn) return; d = new Map(k.map((x, i) => [x, v[i]])) } else if (me != turn) return;
