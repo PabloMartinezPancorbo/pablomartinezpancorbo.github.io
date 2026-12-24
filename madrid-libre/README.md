@@ -1,15 +1,19 @@
 # Madrid Libre
 
-An open-world game in a true-scale 3D central Madrid (about 3.6 x 2.6 km), in the spirit of GTA: walk, drive, ride, fly, take the metro, get a job, make friends, go shopping. It runs in the browser on a phone or a computer, in 15 languages.
+An open-world game in a true-scale 3D Madrid, in the spirit of GTA: walk, drive, ride, fly, take the metro, get a job, make friends, go shopping. It runs in the browser on a phone or a computer, in 15 languages.
 
 Play it: https://pablomartinezpancorbo.github.io/madrid-libre/
+
+The whole city is open, about 23 x 25 km: Barajas, Vallecas, Ciudad Universitaria, Casa de Campo, Villaverde, El Pardo and everything between them. The centre (3.6 x 2.6 km) is finished by hand; the rest is built from the same open data and loads around you as you move.
 
 ## What you can do
 
 - **Arrive from space.** Every visit and every new life opens with the whole planet, then Europe, Spain, Madrid, and down through the clouds to where your character stands. Any tap or key skips it.
 - **Live several lives.** Start a new character whenever you like; each life keeps its own money, clothes, friends and career.
 - **Be someone.** The character screen sets gender, skin tone, hairstyle and colour, glasses, accessories, height, build and muscle. Jobs and shops change the clothes, never the person.
-- **Get around.** Cars, vans, buses, bicycles, public bikes, scooters, motorbikes, a drone, a helicopter and a flying car. 27 real EMT bus lines and the central metro stations can be ridden as a passenger.
+- **Get around.** Cars, vans, buses, bicycles, public bikes, scooters, motorbikes, a drone, a helicopter and a flying car. 27 real EMT bus lines in the centre and 193 metro stations on 12 lines, plus the Ópera shuttle, can be ridden as a passenger. Line 6 goes round for ever.
+- **See the landmarks further out.** The leaning towers of Plaza de Castilla, the Bernabéu and the Metropolitano, Torrespaña, the Moncloa lighthouse, and Barajas with its waving roofs, parked jets, take-offs and landings.
+- **Notice where you are.** Who you meet changes with the neighbourhood: Lavapiés, Usera, the south and the barrio de Salamanca each have their own mix. Around Diego de León, Sainz de Baranda and the Retiro many dress in classic Madrid "pijo": quilted gilets, chinos, blazers, a jumper over the shoulders, silk scarves. Parks have runners and road cyclists.
 - **Buy a ticket.** Every metro station has a ticket hall: machines with a working touch screen, staff who teach you how to use them and which way to go, and barriers that take a travel card or a bank card. Single, 10 trips, 30-day pass and tourist ticket, at zone A prices of December 2026 (`js/fares.js`). The 10 trips and the passes work on the buses too.
 - **Walk the whole train.** Every car is there, four or six depending on the line, joined by open gangways. The train bends at the joints when the tunnel curves.
 - **Skate.** Skateboards, longboards and roller blades, bought in the skate shop or seen under other people. Push, lean, roll downhill, and do tricks: ten of them, with points for chaining. Asphalt is quiet and fast, paving clacks, grass almost stops you.
@@ -69,6 +73,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | --- | --- |
 | Main loop, player, camera, HUD, map | `game.js` |
 | City | `world.js` terrain, buildings, streets; `tex.js` generated materials; `landmarks.js` monuments; `sol.js` Puerta del Sol; `plazas.js` Plaza de Cibeles and Plaza Mayor (statues in `sol.json`, sculpted by `tools/sol.py`) |
+| Rest of the city | `city.js` 887 tiles of 800 m loaded and dropped around the camera, far skyline, ground and map; `barrios.js` landmarks outside the centre, planes |
 | Opening film | `film.js` the planet and the descent; `earth/` its maps, made by `tools/earth.py` |
 | Lives | `lives.js`: several saved lives in one browser |
 | Metro | `lines.js` map; `metro.js` street entrances; `hall.js` ticket hall, barriers and staff; `kiosk.js` the ticket machine's screen; `fares.js` cards, prices and routes; `station.js` platforms, each station with its own finish; `convoy.js` the train; `carriage.js` (all cars, gangways, curves) its inside |
@@ -83,7 +88,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Arrests | `arrest.js`: officer and suspect move together, on the street, out of a car or indoors |
 | Patrols and force | `patrol.js`: beats, who saw what, warnings, shots, and the days after |
 | Paramedics | `rescue.js`: compressions, stretcher, lift and loading, for two people of whom one can be the player |
-| Population | `folk.js`: origins, shares, faces and clothes of everybody you meet; face shapes are applied in `me.js` |
+| Population | `folk.js`: origins, shares, faces and clothes of everybody you meet; `style.js`: the mix and dress of each neighbourhood, runners and cyclists; face shapes and painted clothes are applied in `me.js` |
 | Tourists | `tourists.js`: nationalities, looks, small groups, asking the way |
 | Press kiosks | `press.js`: where the 160 stand, how they look and what they sell; `print.js` the paper in your hand |
 | Public transport | `metro.js`, `bus.js`, `bici.js` public bikes and fares |
@@ -103,7 +108,8 @@ The code is written in English and translated when it reaches the screen. Add or
 | File | Holds | Made by |
 | --- | --- | --- |
 | `city.json` | terrain, buildings, streets, trees, lamps, lights | `tools/ext.py`, `tools/bake.py` |
-| `limits.json` | speed limit of every street | `tools/limits.py` |
+| `city/` | the rest of Madrid: one file per 800 m tile; `net.bin` with streets, terrain and skyline; `map.webp` | `tools/city/`: `ext.py`, `g0.py`, `tile.py`, `cross.py`, `net.py`, `over.py`, in that order; `stops.py` for the metro |
+| `limits.json` | speed limit of every street in the centre | `tools/limits.py` |
 | `bus.json` | 27 lines and their stops | `tools/emt.py`, `tools/bus.py` |
 | `people.json`, `people2.json`, `people3.json` | 25 character models (some only a head or a body) and the animation clips | `tools/ppl.py`, `tools/ppl2.py`, then `tools/pack.py` with `tools/mask.py` and `tools/heads.py` |
 | `car.json` | the sports car | `tools/car.mjs` |
@@ -114,6 +120,10 @@ The alpha channel of the head and body textures is a mask, not transparency: 1 s
 
 ## Known limits
 
+- Outside the centre, motorways, bridges and flyovers lie at ground level and tunnels are left out. The Manzanares and the lakes are drawn by hand from their approximate course. Trees, lamps, parked cars and shop fronts are generated.
+- Metro lines stop at the city limits, and bus lines, careers and most enterable buildings with a story are still in the centre.
+- The mix of people in each neighbourhood is a design choice, not census data.
+- Street names are missing where the source has none, as on some airport roads.
 - In the opening film, coasts, relief and colour are data. The fields, town outlines and ring roads close to Madrid are drawn, not photographed.
 - Tested in a simulated browser, at phone and desktop sizes, more than on real phones.
 - Interiors are impressions, not surveys. Shops, characters and jobs are invented, and so are the brands, records, films, newspapers and magazines. Press kiosks stand where the pavement has room, not at their real addresses.
