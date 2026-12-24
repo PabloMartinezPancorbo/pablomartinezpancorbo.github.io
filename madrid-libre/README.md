@@ -35,7 +35,7 @@ The whole city is open, about 23 x 25 km: Barajas, Vallecas, Ciudad Universitari
 - **Ring at a stranger's door.** Flats have a hall, living room, separate kitchen, bathroom, bedroom and study. Whoever lives there is worried at first and calls the police if you ignore or threaten them. Kind words help; somebody single has a 30% chance of falling for you, decided once per home, and may ask you to stay the night. That shakes off one or two stars. With three or more, officers break the door in.
 - **Be driven.** Hail a taxi in the street as a passenger, or order a black Ubort (an invented app) that comes in under half a minute and costs less. Choose the destination on the map, then watch the city go by or skip the ride.
 - **Mind the weather.** Now and then mist, drizzle or rain moves in. Wet ground has less grip for tyres and shoes, and sprinting on it can, rarely, put you on the floor.
-- **Cross like a local.** People stay on the pavement and cross at zebras: at the lights they wait for the green man, elsewhere they raise a hand and wait until the cars stop. Drivers give way.
+- **Cross like a local.** People stay on the pavement and cross at zebras: at the lights they wait for the green man, elsewhere they raise a hand and wait until the cars stop. Drivers give way. Every crossing runs from kerb to kerb and is wider on wide streets; those with lights are painted the Madrid way, two rows of white squares behind a stop line, the others are zebras, with ribbed paving at both ends.
 - **Read the paper.** 160 press kiosks on busy pavements sell newspapers, magazines, maps, water and vegan sweets.
 
 A short lesson in moving runs at every start, and one in driving at the first car.
@@ -103,10 +103,10 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Tourists | `tourists.js`: nationalities, looks, small groups, asking the way |
 | Faces | `face.js`: shapes, brows, irises, beards, hairstyles and wrinkles, worked out in the shader of the head, and the drawings of each option |
 | Foot of the leaning towers | `foot.js`: slopes up to the doors, banded paving, bollards, motorbikes and bins by the kerb, lamps, bus stop surroundings, shops under the office blocks |
-| Plaza de Castilla, the middle | `plaza.js`: marble mound and hedge, golden column, monument on its round terrace with fountain and reliefs (our own figures), glass entrances of the interchange (you can go down), green vents, night floodlights and, from late November to 7 January, the flag of lamps |
+| Plaza de Castilla, the middle | `plaza.js`: marble mound and hedge, golden column, monument on its round terrace with fountain and reliefs (our own figures), glass entrances of the interchange (slate base, blue glass, a recess with the orange sign over two double doors; you can go down), green vents, night floodlights and, from late November to 7 January, the flag of lamps |
 | Jumping and climbing | `leap.js`: standing and running jumps, a kick off the wall to grab higher, climbing, pulling yourself over an edge, slipping and falling. Muscle, height and little fat give more height; low walls and about one building in six can be climbed. Space on a keyboard, the Jump button on a phone |
 | Electric aircraft | `aero.js`: air taxi (up to 160 m), tilting-rotor plane (300 m) and a road car whose cabin takes off and leaves the wheels behind (120 m), all our own designs. Twelve vertiports and two tower roofs, take-off, landing and autopilot buttons, and a few aircraft that cross the sky by themselves |
-| Crossings | `cross.js`: finds the zebras from their painted stripes, gives them lights or a sign, decides when people may walk and when drivers must stop; keeps traffic lights off the road |
+| Crossings | `cross.js`: finds the crossings from their painted stripes, fits each one to the real kerb lines, sets its width from the lanes, repaints it (squares and stop lines, or a zebra), gives it lights or a sign, decides when people may walk and when drivers must stop; keeps traffic lights off the road |
 | Taxis and Ubort | `rides.js`: hailing, ordering, fares, routes and drop-off |
 | Weather | `sky.js`: when it turns, how wet the ground is and how much it grips |
 | Press kiosks | `press.js`: where the 160 stand, how they look and what they sell; `print.js` the paper in your hand |
