@@ -37,6 +37,10 @@ The whole city is open, about 23 x 25 km: Barajas, Vallecas, Ciudad Universitari
 - **Mind the weather.** Now and then mist, drizzle or rain moves in. Wet ground has less grip for tyres and shoes, and sprinting on it can, rarely, put you on the floor.
 - **Start where you like.** On the title screen, carry on where you left off or pick a place: Puerta del Sol, Plaza Mayor, Cibeles, Plaza de Castilla, the airport and some thirty more.
 - **Cross like a local.** People stay on the pavement and cross at zebras: at the lights they wait for the green man, elsewhere they raise a hand and wait until the cars stop. Drivers give way. Every crossing runs from kerb to kerb and is wider on wide streets; on main streets with lights they are painted the Madrid way, two rows of white squares behind a stop line, and side streets have plain white bars, with ribbed paving at both ends. None starts or ends in the road, lies on another one, or crosses a motorway.
+- **Find a home of your own.** Boards by the street doors say SE VENDE or SE ALQUILA. Visit the studio, flat or penthouse with a terrace, talk to the agent, and rent it, buy it or take out a mortgage. Prices follow the real price per square metre of each part of Madrid, divided by ten. You can let it to tenants or sell it later.
+- **Look after your money.** The bank keeps it safe, pays a little interest and lends according to what you earn. Every 24 hours you live, rent, mortgage, wages and income are settled. Miss too many bills and you lose the home.
+- **Own your vehicles.** What you buy stays where you leave it, keeps its dents, and can sleep in the garage of your home, be repaired, brought to you or sold.
+- **Run a business.** Ask about the business in any shop (except pharmacies, which only a pharmacist can own in Spain), then choose staff, prices and improvements.
 - **Read the paper.** 160 press kiosks on busy pavements sell newspapers, magazines, maps, water and vegan sweets.
 
 A short lesson in moving runs at every start, and one in driving at the first car.
@@ -105,6 +109,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Tourists | `tourists.js`: nationalities, looks, small groups, asking the way |
 | Faces | `face.js`: shapes, brows, irises, beards, hairstyles and wrinkles, worked out in the shader of the head, and the drawings of each option |
 | Foot of the leaning towers | `foot.js`: slopes up to the doors, banded paving, bollards, motorbikes and bins by the kerb, lamps, bus stop surroundings, shops under the office blocks |
+| Money | `economy.js` the state, the daily settlement and the phone menu; `bank.js` account and loans; `property.js` homes on the market, prices by area, renting, buying and letting; `homes.js` the studio and the penthouse; `boards.js` the boards by the doors; `ownership.js` your vehicles and garages; `business.js` shops you own |
 | Materials | `matter.js`: fine grain of stone, granite, stucco, brick, concrete, clay and metals (measured in metres); true metals; glass with Fresnel that mirrors the buildings across the street; a live picture of the surroundings for the bodywork of vehicles (not on phones) |
 | Plaza del Callao | `callao.js`: the cinema with its two screens, the flats beside it, the Capitol, the Palacio de la Prensa, the white corner, La Adriática and the old blocks to the south, modelled on their surveyed footprints with real reveals, cornices and balconies; adverts are invented and the clocks show the game's hour |
 | Plaza de Castilla, the middle | `plaza.js`: marble mound and hedge, golden column, monument on its round terrace with fountain and reliefs (our own figures), glass entrances of the interchange (slate base, blue glass, a recess with the orange sign over two double doors; you can go down), green vents, night floodlights and, from late November to 7 January, the flag of lamps |
@@ -125,6 +130,10 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 ### Adding or changing text
 
 The code is written in English and translated when it reaches the screen. Add or change the sentence in `lang/en.json` and at the same place in the other 14 files, then run `python3 tools/lang_check.py`. Shop signs and menus inside the shops stay in Spanish on purpose. The translations have not been checked by native speakers.
+
+### Checking the economy
+
+`node --experimental-default-type=module tools/eco_test.mjs` plays years of rent, mortgages, loans and shops without the game, and fails if money can be made from nothing or a debt never ends.
 
 ### Data files and tools
 
