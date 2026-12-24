@@ -10,7 +10,7 @@ The whole city is open, about 23 x 25 km: Barajas, Vallecas, Ciudad Universitari
 
 - **Arrive from space.** Every visit and every new life opens with the whole planet, then Europe, Spain, Madrid, and down through the clouds to where your character stands. Any tap or key skips it.
 - **Live several lives.** Start a new character whenever you like; each life keeps its own money, clothes, friends and career.
-- **Be someone.** The character screen sets gender, skin tone, freckles, vitiligo, acne and scars (with random mixes to flick through), hairstyle and colour, glasses, accessories, height, build and muscle. Jobs and shops change the clothes, never the person.
+- **Be someone.** The character screen has six tabs: body, face, eyes, nose and ears, hair, skin. 24 faces take almost any of 28 hairstyles, 25 eyebrows, 25 eye shapes, 7 eye colours, 25 noses, 10 ears and 12 beards, with sliders for cheekbones, jaw, chin, lips, forehead, wrinkles and salt-and-pepper hair, plus freckles, vitiligo, acne and scars. Jobs and shops change the clothes, never the person.
 - **Get around.** Cars, vans, buses, bicycles, public bikes, scooters, motorbikes, a drone, a helicopter and a flying car. 27 real EMT bus lines in the centre, 16 more blue ones around Plaza de Castilla, 5 green ones towards the towns, and 193 metro stations on 12 lines, plus the Ópera shuttle, can be ridden as a passenger. Line 6 goes round for ever.
 - **Go up at Plaza de Castilla.** The two leaning towers of the Puerta de Europa, the four skyscrapers and the fifth can be entered: lobby, lift, an office floor and a sky bar with the real city outside the glass, and the roofs of the leaning pair. The bus interchange has its canopy, bays, kiosks and an underground hall for the green buses.
 - **Pick yourself up close by.** If you are knocked out or die, you come back on a pavement near the spot.
@@ -100,6 +100,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Paramedics | `rescue.js`: compressions, stretcher, lift and loading, for two people of whom one can be the player |
 | Population | `folk.js`: origins, shares, faces and clothes of everybody you meet; `style.js`: the mix and dress of each neighbourhood, runners and cyclists; face shapes and painted clothes are applied in `me.js` |
 | Tourists | `tourists.js`: nationalities, looks, small groups, asking the way |
+| Faces | `face.js`: shapes, brows, irises, beards, hairstyles and wrinkles, worked out in the shader of the head, and the drawings of each option |
 | Crossings | `cross.js`: finds the zebras from their painted stripes, gives them lights or a sign, decides when people may walk and when drivers must stop; keeps traffic lights off the road |
 | Taxis and Ubort | `rides.js`: hailing, ordering, fares, routes and drop-off |
 | Weather | `sky.js`: when it turns, how wet the ground is and how much it grips |
