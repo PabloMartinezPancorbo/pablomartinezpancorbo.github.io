@@ -1600,5 +1600,30 @@
 "Tua juu yake ili uendeshe tena",
 "Magurudumu yameunganishwa",
 "Liendeshe kama gari tena"
+],
+[
+"inter",
+"Shuka kwenye kituo cha kubadilishia",
+"Nenda kwenye kituo cha kubadilishia",
+"Nenda kwenye metro",
+"Shuka hadi kisiwa {0}",
+"Chini hadi kisiwa {0}",
+"Juu hadi kisiwa {0}",
+"Juu hadi ngazi −2",
+"Chini hadi ngazi −2",
+"Ramani ya kituo",
+"Tafuta basi langu",
+"Kila njia na egesho lake",
+"Unataka njia ipi?",
+"Uliza basi lako linaondokea wapi",
+"Nunua vitafunio",
+"Ngazi −1",
+"Ngazi −2",
+"Ngazi −3",
+"Ngazi −{0} · Kisiwa {1}",
+"Ngazi −2 · Maduka na metro",
+"Kisiwa {0} · egesho {1}",
+"Kisiwa {0} · egesho {1} hadi {2}",
+"Maduka, metro na visiwa vyote"
 ]
 ]

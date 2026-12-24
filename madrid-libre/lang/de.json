@@ -1600,5 +1600,30 @@
 "Lande darauf, um wieder zu fahren",
 "Die Räder sind dran",
 "Fahr es wieder wie ein Auto"
+],
+[
+"inter",
+"Zum Busbahnhof hinuntergehen",
+"Zum Busbahnhof",
+"Zur Metro",
+"Hinunter zur Insel {0}",
+"Hinunter zur Insel {0}",
+"Hinauf zur Insel {0}",
+"Hinauf zur Ebene −2",
+"Hinunter zur Ebene −2",
+"Plan des Busbahnhofs",
+"Meinen Bus finden",
+"Alle Linien und ihr Bussteig",
+"Welche Linie möchtest du?",
+"Fragen, wo dein Bus abfährt",
+"Einen Snack kaufen",
+"Ebene −1",
+"Ebene −2",
+"Ebene −3",
+"Ebene −{0} · Insel {1}",
+"Ebene −2 · Läden und Metro",
+"Insel {0} · Bussteig {1}",
+"Insel {0} · Bussteige {1} bis {2}",
+"Läden, Metro und alle Inseln"
 ]
 ]
