@@ -1648,5 +1648,16 @@
 "The driver asks you to get off",
 "No ticket, no trip",
 "Good morning."
+],
+[
+"start",
+"Start from",
+"Where you left off",
+"Where do you want to start?",
+"Centre",
+"North",
+"West",
+"South",
+"East and airport"
 ]
 ]

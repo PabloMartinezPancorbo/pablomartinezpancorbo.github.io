@@ -21,6 +21,6 @@ export class Siren {
   // for a driver in traffic: pull to the side and slow down while someone in a hurry comes up behind
   yield(c, S, C, dt) { // returns the top speed, or nothing
     let near = 0; for (const e of this.list) { const dx = c.x - e.x, dz = c.z - e.z; if (Math.abs(dx) > 75 || Math.abs(dz) > 75) continue; const ES = Math.sin(e.yaw), EC = Math.cos(e.yaw), f = dx * ES + dz * EC, l = Math.abs(dx * EC - dz * ES), same = ES * S + EC * C, reach = e.loud == 2 ? 62 : 32; if (f > -7 && f < reach && l < 9 + f * .1 && Math.abs(same) > .55) near = Math.max(near, 1 - Math.max(0, f) / 75) }
-    c.give = near ? 1.6 : Math.max(0, (c.give || 0) - dt); const go = c.give > 0, off = this.G.net.off(c.e, c.lane), left = c.e.ow && c.lane < (c.e.nl - 1) / 2, room = left ? off + c.e.w - 1.1 : c.e.w - 1.1 - off, want = go && !c.bus ? (left ? -1 : 1) * cl(room, 0, 1.9) : 0; c.side = (c.side || 0) + cl(want - (c.side || 0), -1.3 * dt, 1.3 * dt); if (go) return Math.abs(want - c.side) > .25 ? 3.4 : near > .55 ? .0 : 2.4
+    c.give = near ? 1.6 : Math.max(0, (c.give || 0) - dt); const go = c.give > 0, off = this.G.net.off(c.e, c.lane), left = c.e.ow && c.lane < (c.e.nl - 1) / 2, room = left ? off + c.e.w - 1.1 : c.e.w - 1.1 - off, want = go && !c.bus ? (left ? -1 : 1) * cl(room, 0, 1.9) : c.pass > 1.5 ? c.aside : 0; c.side = (c.side || 0) + cl(want - (c.side || 0), -1.3 * dt, 1.3 * dt); if (go) return Math.abs(want - c.side) > .25 ? 3.4 : near > .55 ? .0 : 2.4
   }
 }

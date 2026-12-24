@@ -35,7 +35,8 @@ The whole city is open, about 23 x 25 km: Barajas, Vallecas, Ciudad Universitari
 - **Ring at a stranger's door.** Flats have a hall, living room, separate kitchen, bathroom, bedroom and study. Whoever lives there is worried at first and calls the police if you ignore or threaten them. Kind words help; somebody single has a 30% chance of falling for you, decided once per home, and may ask you to stay the night. That shakes off one or two stars. With three or more, officers break the door in.
 - **Be driven.** Hail a taxi in the street as a passenger, or order a black Ubort (an invented app) that comes in under half a minute and costs less. Choose the destination on the map, then watch the city go by or skip the ride.
 - **Mind the weather.** Now and then mist, drizzle or rain moves in. Wet ground has less grip for tyres and shoes, and sprinting on it can, rarely, put you on the floor.
-- **Cross like a local.** People stay on the pavement and cross at zebras: at the lights they wait for the green man, elsewhere they raise a hand and wait until the cars stop. Drivers give way. Every crossing runs from kerb to kerb and is wider on wide streets; those with lights are painted the Madrid way, two rows of white squares behind a stop line, the others are zebras, with ribbed paving at both ends.
+- **Start where you like.** On the title screen, carry on where you left off or pick a place: Puerta del Sol, Plaza Mayor, Cibeles, Plaza de Castilla, the airport and some thirty more.
+- **Cross like a local.** People stay on the pavement and cross at zebras: at the lights they wait for the green man, elsewhere they raise a hand and wait until the cars stop. Drivers give way. Every crossing runs from kerb to kerb and is wider on wide streets; on main streets with lights they are painted the Madrid way, two rows of white squares behind a stop line, and side streets have plain white bars, with ribbed paving at both ends. None starts or ends in the road, lies on another one, or crosses a motorway.
 - **Read the paper.** 160 press kiosks on busy pavements sell newspapers, magazines, maps, water and vegan sweets.
 
 A short lesson in moving runs at every start, and one in driving at the first car.
@@ -87,6 +88,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Ground | `ground.js` soils, grass blades, stones; `deep.js` the Castellana underpass |
 | Opening film | `film.js` the planet and the descent; `earth/` its maps, made by `tools/earth.py` |
 | Lives | `lives.js`: several saved lives in one browser |
+| Where to start | `from.js`: on the title screen, begin where you left off or at one of the well-known places; it loads the streets there at once |
 | Metro | `lines.js` map; `metro.js` street entrances and `stairs.js` where each one stands (checked against the road map); `hall.js` ticket hall, barriers and staff; `kiosk.js` the ticket machine's screen; `fares.js` cards, prices and routes; `station.js` platforms, each station with its own finish; `convoy.js` the train; `carriage.js` (all cars, gangways, curves) its inside |
 | Skates and backpack | `roll.js` models and riding poses; `skate.js` speed, surfaces, tricks and who skates where; `pack.js` the backpack and its animation; `bag.js` what you carry |
 | Night shadows | `lamps.js`: true shadows from the nearest lamps and the headlights, long soft ones for everyone further away |

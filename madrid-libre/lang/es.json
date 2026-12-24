@@ -1648,5 +1648,16 @@
 "El conductor te pide que bajes",
 "Sin billete no hay viaje",
 "Buenos días."
+],
+[
+"start",
+"Empezar en",
+"Donde lo dejaste",
+"¿Dónde quieres empezar?",
+"Centro",
+"Norte",
+"Oeste",
+"Sur",
+"Este y aeropuerto"
 ]
 ]

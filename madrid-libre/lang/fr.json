@@ -1648,5 +1648,16 @@
 "Le chauffeur te demande de descendre",
 "Sans ticket, pas de voyage",
 "Bonjour."
+],
+[
+"start",
+"Commencer à",
+"Là où tu t’es arrêté",
+"Où veux-tu commencer ?",
+"Centre",
+"Nord",
+"Ouest",
+"Sud",
+"Est et aéroport"
 ]
 ]
