@@ -38,7 +38,7 @@ export class Phone {
 
   // ---------- the contact list
   open() {
-    const G = this.G; if (G.street.on || !G.run || G.pl.down > 0) return; const B = this.book.slice().sort((a, b) => (b.partner || 0) - (a.partner || 0) || b.bond - a.bond).slice(0, 12);
+    const G = this.G; if (G.px) return G.px.open(); if (G.street.on || !G.run || G.pl.down > 0) return; const B = this.book.slice().sort((a, b) => (b.partner || 0) - (a.partner || 0) || b.bond - a.bond).slice(0, 12);
     if (!G.pl.car) { G.heroPose = 1; G.hero.pose = 'text' } G.street.ask('Phone', B.length ? 'Who do you want to call?' : 'No contacts yet. Chat with people or help those who call you.', [...B.map(c => ({ t: c.n, s: c.partner ? 'your partner' : '♥'.repeat(Math.min(5, Math.ceil(c.bond / 2))), f: () => this.contact(c) })), { t: 'Money and property', s: G.tr('€' + Math.floor(G.funds()).toLocaleString('en')), f: () => G.eco.menu() }, { t: 'Ubort', s: 'a car in half a minute', f: () => G.rides.order('ubort') }, { t: 'Call a taxi', f: () => G.rides.order('taxi') }, { t: 'Emergency: 112', f: () => G.social.call() }, { t: 'Close' }], 'tall')
   }
   contact(c) {
