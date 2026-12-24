@@ -1,0 +1,38 @@
+// Money over time. A day passes every 24 hours you live (sleeping counts, changing the hour in the map menu does not) and then everything is settled at once: rent, mortgage, loan, tenants, businesses, interest.
+// The sums are pure functions of the saved state and the day, so the same life always gives the same result; tools/eco_test.mjs plays years of it.
+import { Bank, interest } from './bank.js';
+import { Property } from './property.js';
+import { Wheels } from './ownership.js';
+import { Business, dayOf } from './business.js';
+export const eur = n => (n < 0 ? '−€' : '€') + Math.abs(Math.round(n)).toLocaleString('en');
+export const hash = (a, b = 0) => { let t = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x6d2b79f5 | 0, 0xc2b2ae35); t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296 }; // two whole numbers in, 0..1 out
+export const blank = () => ({ v: 1, day: 1, t: 0, acc: 0, earned: 0, loan: null, homes: [], main: 0, cars: [], next: 1, biz: [], log: [] });
+export const LATE = { rent: 3, mortgage: 6 }; // days without paying before you lose the home
+export function migrate(s) { const o = { ...blank(), ...(s && typeof s == 'object' ? s : {}) }; for (const k of ['homes', 'cars', 'biz', 'log']) if (!Array.isArray(o[k])) o[k] = []; for (const k of ['acc', 'earned', 't', 'day', 'next']) if (!Number.isFinite(o[k])) o[k] = blank()[k]; return o }
+export function settle(S, cash) { // one day. Returns the cash left, the movements and what went wrong; S changes in place
+  const L = [], bad = []; S.day++; const put = (n, v) => { v = Math.round(v); if (v) L.push([S.day, n, v]) }, pay = (n, v) => { v = Math.round(v); if (v <= 0) return true; if (S.acc + cash < v) return false; const a = Math.min(S.acc, v); S.acc -= a; cash -= v - a; put(n, -v); return true };
+  { const i = interest(S.acc); S.acc += i; put('Interest', i) }
+  for (const b of S.biz) { const d = dayOf(b, S.day); b.rep = d.rep; b.last = Math.round(d.net); b.sum = (b.sum || 0) + b.last; if (d.net >= 0) { S.acc += b.last; put(b.n, b.last) } else if (!pay(b.n, -d.net)) { b.staff = 0; bad.push(['staff', b]) } }
+  for (const h of S.homes) if (h.own && h.let) { S.acc += h.let; put('Rent from tenants', h.let) }
+  for (const h of [...S.homes]) { const n = h.own ? Math.min(h.due || 0, h.debt || 0) : h.rent; if (!n) continue; if (pay(h.own ? 'Mortgage' : 'Rent', n)) { h.late = 0; if (h.own) h.debt = Math.max(0, h.debt * (1 + RATE) - n); if (h.own && h.debt < 1) h.debt = h.due = 0 } else { h.late = (h.late || 0) + 1; bad.push([h.late > (h.own ? LATE.mortgage : LATE.rent) ? 'lost' : 'late', h]) } }
+  if (S.loan) { const n = Math.min(S.loan.due, S.loan.left); if (pay('Loan', n)) { S.loan.left = S.loan.left * (1 + RATE * 2) - n; if (S.loan.left < 1) S.loan = null } else { S.loan.left *= 1.02; bad.push(['late', S.loan]) } }
+  S.log.push(...L); S.log = S.log.slice(-40); return { cash, L, bad }
+}
+export const RATE = .0004; // interest a day on a mortgage; twice that on a loan
+export class Economy {
+  constructor(G) { this.G = G; this.S = migrate(G.store.get().eco); G.funds = () => G.money + this.S.acc; this.bank = new Bank(this); G.prop = this.prop = new Property(this); G.wheels = this.wheels = new Wheels(this); G.biz = this.biz = new Business(this) }
+  save() { const S = this.S; this.G.store.set({ eco: { ...S, cars: S.cars.map(({ live, ...c }) => c), homes: S.homes } }) }
+  add(h) { if (h > 0) this.S.t += h; while (this.S.t >= 24) { this.S.t -= 24; this.day() } }
+  day() {
+    const G = this.G, S = this.S, r = settle(S, G.money), inc = r.L.reduce((a, l) => a + Math.max(0, l[2]), 0), out = r.L.reduce((a, l) => a - Math.min(0, l[2]), 0); G.money = Math.round(r.cash * 100) / 100; G.cash(0); let msg = inc || out ? ['Accounts of the day', `Income ${eur(inc)}, bills ${eur(out)}`] : null;
+    for (const [k, h] of r.bad) if (k == 'late') msg = ['A bill is unpaid', 'Put money in the bank before tomorrow']; else if (k == 'staff') msg = [h.n, 'Your employees left: there was no money to pay them']; for (const [k, h] of r.bad) if (k == 'lost') { this.prop.lose(h); msg = ['You have lost the home', 'Too many unpaid bills'] }
+    this.save(); if (msg) this.note = [2.5, ...msg]
+  }
+  tick(dt) { this.add(dt / 100); if (this.note && !this.G.street.on && (this.note[0] -= dt) < 0) { const [, a, b] = this.note; this.note = null; this.G.toast(a, b, 'big') } this.wheels.update(dt); this.prop.update(dt) }
+  move(n) { this.G.money = Math.max(0, Math.round((this.G.money + n) * 100) / 100); this.G.cash(0) } // cash in hand, without counting it as earned
+  log(n, v) { this.S.log.push([this.S.day, n, Math.round(v)]); this.S.log = this.S.log.slice(-40) }
+  spend(n, what) { if (!this.G.pay(Math.round(n))) return false; this.log(what, -n); this.save(); return true }
+  gain(n, what) { this.S.acc += Math.round(n); this.log(what, n); this.G.snd.chime([523, 784]); this.save() }
+  worth() { const S = this.S; return this.G.funds() - (S.loan?.left || 0) + S.homes.reduce((a, h) => a + (h.own ? this.prop.value(h) - (h.debt || 0) : 0), 0) + S.biz.reduce((a, b) => a + this.biz.value(b), 0) + S.cars.reduce((a, c) => a + this.wheels.value(c), 0) }
+  menu() { const G = this.G, S = this.S; G.street.ask('Money and property', `Cash: ${eur(G.money)}. Account: ${eur(S.acc)}. All you own: ${eur(this.worth())}.`, [{ t: 'Bank', s: S.loan ? '−' + eur(S.loan.left) : '', f: () => this.bank.menu() }, { t: 'Homes', s: '' + (S.homes.length || ''), f: () => this.prop.menu() }, { t: 'Vehicles', s: '' + (S.cars.length || ''), f: () => this.wheels.menu() }, { t: 'Businesses', s: '' + (S.biz.length || ''), f: () => this.biz.menu() }, { t: 'Close' }], 'tall') }
+}
