@@ -1625,5 +1625,28 @@
 "Isla {0} · dársena {1}",
 "Isla {0} · dársenas {1} a {2}",
 "Tiendas, metro y todas las islas"
+],
+[
+"bus",
+"Subir a la línea {0}",
+"Este es gratis",
+"Acerca la tarjeta al lector",
+"Billete pagado",
+"Pasar sin pagar",
+"El billete sencillo de metro no vale en el autobús",
+"Paga con tu tarjeta bancaria",
+"Pagar con tarjeta bancaria (€{0})",
+"Revisor",
+"Pulsar el botón de parada",
+"El conductor parará allí",
+"Levantarse",
+"Sentarse",
+"Volver dentro",
+"Ver desde fuera",
+"El billete, por favor.",
+"¡Oiga! ¡El billete!",
+"El conductor te pide que bajes",
+"Sin billete no hay viaje",
+"Buenos días."
 ]
 ]

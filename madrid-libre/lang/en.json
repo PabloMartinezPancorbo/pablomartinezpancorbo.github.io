@@ -1625,5 +1625,28 @@
 "Island {0} · bay {1}",
 "Island {0} · bays {1} to {2}",
 "Shops, metro and all the islands"
+],
+[
+"bus",
+"Get on line {0}",
+"This one is free",
+"Hold your card on the reader",
+"Ticket paid",
+"Walk past without paying",
+"Single metro tickets are not valid on the bus",
+"Pay with your bank card",
+"Pay with your bank card (€{0})",
+"Ticket inspector",
+"Press the stop button",
+"The driver will stop there",
+"Stand up",
+"Sit down",
+"Back inside",
+"Look from outside",
+"The ticket, please.",
+"Excuse me! The ticket!",
+"The driver asks you to get off",
+"No ticket, no trip",
+"Good morning."
 ]
 ]
