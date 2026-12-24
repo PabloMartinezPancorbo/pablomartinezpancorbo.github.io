@@ -1430,5 +1430,11 @@
 "Nicht hier oben",
 "Geh zuerst hinunter auf die Straße",
 "In Linie {0} einsteigen ({1} €)"
+],
+[
+"relief",
+"Höhenkarte",
+"Höhe: {0} m",
+"Ziel: {0} m"
 ]
 ]

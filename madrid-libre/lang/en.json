@@ -1430,5 +1430,11 @@
 "Not up here",
 "Go down to the street first",
 "Board line {0} (€{1})"
+],
+[
+"relief",
+"Elevation map",
+"Altitude: {0} m",
+"Destination: {0} m"
 ]
 ]
