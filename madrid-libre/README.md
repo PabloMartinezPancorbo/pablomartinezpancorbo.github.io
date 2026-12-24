@@ -158,7 +158,7 @@ Heights join two sources: the ground level of every building in the city's surve
 
 - Streets, crossings and traffic lights: (c) OpenStreetMap contributors, ODbL 1.0.
 - Building footprints, heights and years: Ayuntamiento de Madrid open data and Dirección General del Catastro, via the Madrid Interactive Atlas by Daniel Almazán. Simplified and restyled here.
-- Metro stations, EMT stops and lines: CRTM and EMT Madrid open data, via the same atlas. Line 3 stops were added by hand. Stop order on each bus line is reconstructed on the street graph and can differ from the real service. Not affiliated with Metro de Madrid or EMT; their logos are not used.
+- Metro stations, EMT stops and lines: CRTM and EMT Madrid open data, via the same atlas. Line 3 stops were added by hand. Stop order on each bus line is reconstructed on the street graph and can differ from the real service. Not affiliated with Metro de Madrid or EMT. The Metro de Madrid logo is shown on station entrances for identification; EMT's logo is not used.
 - Speed limits: `maxspeed` tags from OpenStreetMap where they exist, otherwise the Spanish urban rule: 30 km/h with one lane each way, 50 with more.
 - Public bikes follow the BiciMAD fares, but station positions are approximate. Not affiliated with BiciMAD.
 - Sports car: adapted from "Car Concept", Khronos glTF Sample Assets, CC BY 4.0 (simplified, badges removed).
