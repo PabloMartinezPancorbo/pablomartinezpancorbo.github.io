@@ -1,6 +1,7 @@
 // Life between strangers: proper conversations, robbery, the odd violent person or thief, and the 112 emergency line
 import { Vehicle } from './traffic.js';
 import { hello } from './greet.js';
+import { arrest } from './arrest.js';
 const pick = a => a[Math.random() * a.length | 0], hyp = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 export const ODDS = { violent: 1 / 120, thief: 1 / 80 }; // per person met
 const SAY = {
@@ -30,7 +31,7 @@ export class Social {
     const menu = () => line(o.rap > 2 ? 'I am enjoying this. What else?' : pick(['Tell me.', 'I have a few minutes.', 'Go ahead, I am listening.']), [
       ...topic('day', 'How is your day going?', () => pick(SAY.day), [up('I am all ears if you want to tell me more', 1, 'Thank you. That already helps.'), up('Mine is worse', -1, 'Ah. A competition.')]),
       ...topic('job', 'What do you do?', () => pick(SAY.job[o.role] || SAY.job.local), [up('That sounds fascinating', 1, 'Finally, somebody says it!'), back]),
-      ...topic('from', 'Where are you from?', () => pick(SAY.from)), ...topic('love', 'What do you love about Madrid?', () => { o.rap++; return pick(SAY.love) }), ...topic('fun', 'Tell me something funny', () => { o.rap++; return pick(SAY.fun) }), ...topic('you', 'Tell them about yourself', () => { o.rap++; return pick(SAY.you) }),
+      ...topic('from', 'Where are you from?', () => o.tour ? o.tour.from : pick(SAY.from)), ...topic('love', 'What do you love about Madrid?', () => { o.rap++; return pick(SAY.love) }), ...topic('fun', 'Tell me something funny', () => { o.rap++; return pick(SAY.fun) }), ...topic('you', 'Tell them about yourself', () => { o.rap++; return pick(SAY.you) }),
       ...(o.rap > 1 && !o.known && !o.done.has('flirt') && o.role != 'student' ? [{ t: 'Flirt', f: () => line('Oh? What is that look?', [{ t: 'You have a wonderful smile', f: () => Math.random() < .3 + .15 * o.rap ? flirt() : refuse() }, { t: 'Are you always this charming?', f: () => Math.random() < .3 + .15 * o.rap ? flirt() : refuse() }, { t: 'Nothing, forget it', f: () => menu() }]) }] : []),
       ...(o.rap > 2 && !o.friend && !o.known ? [{ t: 'Shall we be friends?', f: () => line('We already are. Write down my number.', [{ t: 'Perfect, thank you', f: () => this.friend(o) }]) }] : []), ...hello(G, o, o.friend || o.known, () => menu()), bye]);
     line(pick(['Hello! Yes?', 'Good day. Do we know each other?', 'Hi there. You look friendly.']), [{ t: 'I just felt like talking to someone', f: () => { o.rap++; menu() } }, { t: 'Do you have a moment?', f: () => menu() }, bye])
@@ -68,10 +69,10 @@ export class Social {
     const G = this.G, L = G.life; v.arrived = 1; v.stay = 26; v.crew = []; if (v.type == 'police') { const T = this.bad().sort((a, b) => hyp(a, v) - hyp(b, v)).filter(o => hyp(o, v) < 130); for (const s of [1, -1]) { const o = L.addPed('cop', v.x + Math.cos(v.yaw) * 1.8 * s, v.z - Math.sin(v.yaw) * 1.8 * s); o.npc = 1; o.hunt = T.length ? T[s > 0 ? 0 : T.length - 1] : null; if (!o.hunt) { o.stay = 1; v.stay = 9 } v.crew.push(o) } G.street.say(v.crew[0], T.length ? 'We see them. Stay back!' : 'All quiet here. Call us if they come back.', 5); G.toast('The police have arrived', T.length ? 'They are going after them' : 'They found nobody to arrest') }
     else { let n = 0; for (const o of L.peds) if (o.sick && !o.npc && hyp(o, v) < 45) { L.drop(o); n++ } if (n) { G.morale(12); G.toast('The patient is on board', 'You may have saved a life') } else G.toast('The ambulance is here', G.pl.hp < 99.5 ? 'Walk up to it and get in' : 'You look perfectly healthy'); if (G.pl.hp > 99.5) v.stay = 7 }
   }
-  leave(v) { const G = this.G; for (const o of v.crew || []) if (!o.gone) G.life.drop(o); const r = G.net.nearest(v.x, v.z); Object.assign(v, { ai: 'traffic', keep: 0, e: r.e, sE: r.s, lane: r.e.nl - 1, spd: 0, cruise: 1, wait: 0, nx: G.life.next(r.e) }); this.aid = null }
+  leave(v) { const G = this.G; for (const o of [...(v.crew || []), ...(v.taken || [])]) if (!o.gone) G.life.drop(o); const r = G.net.nearest(v.x, v.z); Object.assign(v, { ai: 'traffic', keep: 0, e: r.e, sE: r.s, lane: r.e.nl - 1, spd: 0, cruise: 1, wait: 0, nx: G.life.next(r.e) }); this.aid = null }
   hospital() { const G = this.G, v = this.aid, D = G.doorOf('Clínica Retiro'); this.aid = null; G.career?.stop('Shift over'); G.enter('clinic', { ...D.o, door: D }); setTimeout(() => { v.dispose(); G.pl.hp = 100; G.fatal = 0; G.passTime(1.2); G.toast('Clínica Retiro', 'The doctors have healed you. Public health care, no bill') }, 900) }
   update(dt) {
-    const G = this.G, p = G.pl; for (const o of G.life.peds) if (o.bad) this.brain(o, dt); const v = this.aid; if (v?.dead) this.aid = null; else if (v?.type == 'police' && v.arrived) for (const o of v.crew) { const t = o.hunt; if (!t) continue; if (t.gone || t.held) { o.hunt = this.bad().find(q => hyp(q, o) < 90) || null; if (!o.hunt) { o.stay = 1; v.stay = Math.min(v.stay, 5) } } else if (hyp(o, t) < 1.5) { G.life.knock(t, 0, 0); this.caught(t, 'Arrested') } }
+    const G = this.G, p = G.pl; for (const o of G.life.peds) if (o.bad) this.brain(o, dt); const v = this.aid; if (v?.dead) this.aid = null; else if (v?.type == 'police' && v.arrived) for (const o of v.crew) { const t = o.hunt; if (!t || o.act) continue; if (t.gone || t.held) { o.hunt = this.bad().find(q => hyp(q, o) < 90) || null; if (!o.hunt) { o.stay = 1; v.stay = Math.min(v.stay, v.crew.some(c => c.act) ? 9 : 5) } } else if (hyp(o, t) < 1.5) { if (!t.down) { v.stay = Math.max(v.stay, 10); (v.taken ||= []).push(t); arrest(G, o, t, { keep: 1 }) } this.caught(t, 'Arrested') } }
     if (p.hp < 30 && !this.warned && p.hp > 0 && !(p.down > 0)) { this.warned = 1; G.toast('You are badly hurt', 'Call 112 and an ambulance will pick you up') } if (p.hp > 60) this.warned = 0
   }
 }
