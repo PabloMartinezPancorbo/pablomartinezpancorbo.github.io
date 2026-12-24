@@ -6,7 +6,8 @@ import { folk, bin } from './folk.js';
 const V = () => new T.Vector3(), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0], wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 const POSES = ['idle', 'listen', 'talk', 'laugh', 'phone', 'text', 'photo'], WALK = 16, STILL = 9, ZONES = [
   { id: 'sol', x0: -962, x1: -776, z0: 230, z1: 304, fill: 1, inside: () => true, look: [[-813, 257], [-901, 262], [-908, 306]] },
-  { id: 'mayor', x0: -1276, x1: -1146, z0: 388, z1: 484, fill: .6, inside: (x, z) => inMayor(x, z, -3.4), look: [[-1211, 435], [-1214, 393]] }];
+  { id: 'mayor', x0: -1276, x1: -1146, z0: 388, z1: 484, fill: .6, inside: (x, z) => inMayor(x, z, -3.4), look: [[-1211, 435], [-1214, 393]] },
+  { id: 'callao', x0: -1099, x1: -1055, z0: -86, z1: -26, fill: .5, inside: () => true, look: [[-1100, -69], [-1126, -108], [-1081, -128], [-1048, -85]] }];
 export class Crowd {
   constructor(G, data) { this.G = G; this.D = data; this.kinds = {}; this.A = []; this.real = []; this.spare = {}; this.t = 0; this.job = null; this.fr = new T.Frustum(); this.m4 = new T.Matrix4(); this.sp = new T.Sphere(V(), 1.2) }
   // ---- baking: every vertex of the light body in every frame of every movement, a few milliseconds at a time
