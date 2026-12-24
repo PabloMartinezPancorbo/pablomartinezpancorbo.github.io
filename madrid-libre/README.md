@@ -32,6 +32,8 @@ The whole city is open, about 23 x 25 km: Barajas, Vallecas, Ciudad Universitari
 - **Meet people.** Talk, flirt, help, fight or rob. Strangers phone with favours and invitations; friendships grow and one can become a partner. Shake hands with anyone, or greet friends with two kisses (visitors from abroad may dodge them). Some passers-by are violent or thieves. 112 sends the police or an ambulance. Friends can be hugged, and partners kissed. Visitors from Asia, Africa, the United States, Australia, Germany and the United Kingdom walk between the sights in small groups and ask the way. The population is mixed on purpose: 51% women, and shares of origins set in `js/folk.js`, with features, skin, hair, build and clothes that vary from one person to the next.
 - **Go inside.** 39 kinds of shop, each with its own interior, stock and prices (all food is vegan), plus homes, offices, a police station with cells and two shopping centres.
 - **Ring at a stranger's door.** Flats have a hall, living room, separate kitchen, bathroom, bedroom and study. Whoever lives there is worried at first and calls the police if you ignore or threaten them. Kind words help; somebody single has a 30% chance of falling for you, decided once per home, and may ask you to stay the night. That shakes off one or two stars. With three or more, officers break the door in.
+- **Be driven.** Hail a taxi in the street as a passenger, or order a black Ubort (an invented app) that comes in under half a minute and costs less. Choose the destination on the map, then watch the city go by or skip the ride.
+- **Mind the weather.** Now and then mist, drizzle or rain moves in. Wet ground has less grip for tyres and shoes, and sprinting on it can, rarely, put you on the floor.
 - **Cross like a local.** People stay on the pavement and cross at zebras: at the lights they wait for the green man, elsewhere they raise a hand and wait until the cars stop. Drivers give way.
 - **Read the paper.** 160 press kiosks on busy pavements sell newspapers, magazines, maps, water and vegan sweets.
 
@@ -99,6 +101,8 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Population | `folk.js`: origins, shares, faces and clothes of everybody you meet; `style.js`: the mix and dress of each neighbourhood, runners and cyclists; face shapes and painted clothes are applied in `me.js` |
 | Tourists | `tourists.js`: nationalities, looks, small groups, asking the way |
 | Crossings | `cross.js`: finds the zebras from their painted stripes, gives them lights or a sign, decides when people may walk and when drivers must stop; keeps traffic lights off the road |
+| Taxis and Ubort | `rides.js`: hailing, ordering, fares, routes and drop-off |
+| Weather | `sky.js`: when it turns, how wet the ground is and how much it grips |
 | Press kiosks | `press.js`: where the 160 stand, how they look and what they sell; `print.js` the paper in your hand |
 | Public transport | `metro.js`, `bus.js`, `bici.js` public bikes and fares |
 | People | `people.js` models, animation clips, outfits, props, limb posing; `me.js` who the player is and how each outfit maps to a men's or women's cut; `creator.js` character screen; `wear.js` hats, glasses and headphones fitted to each measured head, and the space the hair is pressed into; `hands.js` finger-by-finger grips, the phone, bags with swinging weight |
