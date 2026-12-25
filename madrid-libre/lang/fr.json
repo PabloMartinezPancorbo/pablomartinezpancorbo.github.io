@@ -2925,5 +2925,21 @@
 "Peinte dans l'atelier de Léonard en même temps que l'original. Le fond était noir jusqu'en 2012 : on l'a nettoyé et ce paysage est apparu.",
 "Personne ne sait avec certitude qui il est. La main sur la poitrine est peut-être le signe d'un serment.",
 "Voir de plus près"
+],
+[
+"PHOTOS",
+"Photo enregistrée",
+"Ton téléphone est plein : 20 photos. Supprimes-en une pour en prendre une autre.",
+"La photo n'a pas pu être enregistrée. Ton navigateur n'a plus de place.",
+"{0} photos sur 20"
+],
+[
+"PHOTOS",
+"La garder dans ce téléphone",
+"La télécharger sur mon appareil",
+"Envoyée sur ton appareil",
+"Supprimer",
+"Ton téléphone est plein : 20 photos. Tu peux quand même télécharger celle-ci.",
+"La photo est ratée. Réessaie."
 ]
 ]

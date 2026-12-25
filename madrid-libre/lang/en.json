@@ -2925,5 +2925,21 @@
 "Painted in Leonardo’s workshop at the same time as the original. The background was black until 2012, when it was cleaned and this landscape appeared.",
 "Nobody knows for certain who he is. The hand on his chest may be the sign of an oath.",
 "Look closer"
+],
+[
+"PHOTOS",
+"Photo saved",
+"Your phone is full: 20 photos. Delete one to take another.",
+"This photo could not be saved. Your browser has no room left.",
+"{0} of 20 photos"
+],
+[
+"PHOTOS",
+"Keep it in this phone",
+"Download it to my device",
+"Sent to your device",
+"Discard",
+"Your phone is full: 20 photos. You can still download this one.",
+"The photo did not come out. Try again."
 ]
 ]
