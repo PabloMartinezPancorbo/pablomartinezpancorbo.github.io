@@ -1,6 +1,7 @@
 // Procedural PBR textures, drawn once at load. Walls and roofs share one texture array (one draw call per city block).
 import * as T from 'three';
 import { shopLayer } from './shops.js';
+import { SHEETS } from './facades.js';
 export const rng = s => () => ((s = Math.imul(s ^ (s >>> 15), 1 | s), s ^= s + Math.imul(s ^ (s >>> 7), 61 | s)), ((s ^ (s >>> 14)) >>> 0) / 4294967296);
 const cv = (w, h = w) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c };
 export function noiseTile(n, cells, seed) { // tileable value noise, Float32 0..1
@@ -29,8 +30,9 @@ function glass(L, x, y, w, h, r, curtain = .5) {
   if (r() < curtain) { const a = r() * .5 + .25; L.rect(x, y, w, h * a, 'rgba(196,188,170,.55)', null, .5, .1) }
   else if (r() < .4) { L.rect(x, y, w * .3, h, 'rgba(214,208,196,.4)'); L.rect(x + w * .72, y, w * .28, h, 'rgba(214,208,196,.4)') }
 }
+const noise = {}; // four sheets of noise serve all the fronts
 function finish(L, seed, grain, out, idx, S) {
-  const N = L.N, f = fbm(N, 8, seed, 5), g = fbm(N, 64, seed + 3, 3), C = L.c.getImageData(0, 0, N, N).data, H = L.h.getImageData(0, 0, N, N).data, R = L.s.getImageData(0, 0, N, N).data;
+  const N = L.N, n4 = N + '_' + idx % 4, [f, g] = noise[n4] ||= [fbm(N, 8, 7 + idx % 4 * 31, 5), fbm(N, 64, 10 + idx % 4 * 31, 3)], C = L.c.getImageData(0, 0, N, N).data, H = L.h.getImageData(0, 0, N, N).data, R = L.s.getImageData(0, 0, N, N).data;
   const ht = new Float32Array(N * N); for (let i = 0; i < N * N; i++) { const gl = R[i * 4 + 1] > 150 ? 0 : 1; ht[i] = H[i * 4] / 255 * L.depth + (g[i] - .5) * grain * gl + (gl ? 0 : (f[i] - .5) * .004) }
   const o = idx * N * N * 4, m = (v, n) => (v + n) % n; const bl = blur(ht, N, Math.max(2, N >> 6));
   const mask = new Uint8Array(N * N); for (const [x, y, w, h] of L.win) for (let j = y * N | 0; j < (y + h) * N && j < N; j++) mask.fill(255, j * N + (x * N | 0), j * N + Math.min(N, (x + w) * N | 0));
@@ -62,8 +64,8 @@ const FACADE = [
       L.rect(i / 4 + .046, y + .173, .158, .02, '#cfc5b3', 145, .85);
     } } },
   (L, r) => { // 2 postwar brick: roller shutters, sills
-    L.rect(0, 0, 1, 1, '#b9826a', 120, .92); const b = 88, N = L.N;
-    for (let j = 0; j < b; j++) { L.rect(0, j / b, 1, 1 / b / 5, '#c2ab98', 88, .95); for (let i = 0; i < 26; i++) { const v = r(); L.rect((i + (j % 2) / 2) / 26, j / b + .003, 1 / 26 - .003, 1 / b - .003, `rgba(${v < .5 ? '70,25,15' : '235,180,150'},${Math.abs(v - .5) * .45})`, 118 + v * 24); } }
+    L.rect(0, 0, 1, 1, '#b9826a', 120, .92); const b = Math.min(168, L.N / 3.2) | 0, N = L.N, m = 54;
+    for (let j = 0; j < b; j++) { L.rect(0, j / b, 1, 1 / b / 4, 'rgba(194,171,152,.6)', 112, .95); for (let i = 0; i < m; i++) { const v = r(); L.rect((i + (j % 2) / 2) / m, j / b + .001, 1 / m - .002, 1 / b - .001, `rgba(${v < .5 ? '70,25,15' : '235,180,150'},${Math.abs(v - .5) * .5})`, 118 + v * 9); } }
     for (let j = 0; j < 4; j++) { L.rect(0, j / 4 + .232, 1, .018, '#cfc3b2', 150, .85); for (let i = 0; i < 4; i++) {
       const x = i / 4 + .045, y = j / 4 + .055, w = .16, h = .135; L.rect(x - .008, y - .01, w + .016, h + .02, '#ded6c8', 140, .8); glass(L, x, y, w, h, r, .35);
       const s = r() < .7 ? r() * .75 : 0; if (s) { L.rect(x, y, w, h * s, '#d8d2c4', 100, .6); for (let k = 0; k < s * 14; k++) L.rect(x, y + k * h / 14, w, .002, 'rgba(60,50,40,.4)', 85) }
@@ -86,11 +88,12 @@ const ROOF = [
   (L, r) => { const n = 26; L.rect(0, 0, 1, 1, '#a8755a', 128, .9); for (let j = 0; j < 16; j++) for (let i = 0; i < n; i++) { const v = r(); for (let q = 0; q < 6; q++) { const h = 60 + 170 * Math.sin((q + .5) / 6 * Math.PI) - j % 1; L.rect((i + q / 6) / n, j / 16, 1 / n / 6 + .001, 1 / 16, `hsl(${15 + v * 10},${26 + v * 14}%,${38 + v * 16 + (q > 1 && q < 5 ? 7 : -9)}%)`, h, .9) } L.rect(i / n, j / 16, 1 / n, .008, 'rgba(40,15,5,.5)', 50) } }, // 10 clay tile
   (L, r) => { L.rect(0, 0, 1, 1, '#a89f92', 128, .95); for (let i = 0; i < 5; i++) L.rect(i / 5, 0, .004, 1, '#857c70', 150); for (let i = 0; i < 60; i++) L.rect(r(), r(), r() * .1, r() * .1, `rgba(${r() < .5 ? '70,65,58' : '205,198,188'},.13)`) }, // 11 gravel
 ];
-export const LAYERS = 23;
+export const LAYERS = 33;
 export async function buildArray(N, aniso, tick) {
-  const col = new Uint8Array(N * N * 4 * LAYERS), nrm = new Uint8Array(N * N * 4 * LAYERS), all = [...FACADE, shopLayer(0), shopLayer(1), shopLayer(2), ...ROOF, ...[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(shopLayer)];
+  const col = new Uint8Array(N * N * 4 * LAYERS), nrm = new Uint8Array(N * N * 4 * LAYERS), all = [...FACADE, shopLayer(0), shopLayer(1), shopLayer(2), ...ROOF, ...[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(shopLayer), ...SHEETS];
   for (let i = 0; i < all.length; i++) { const L = layer(N); L.depth = i == 10 ? .9 : i == 3 ? .5 : 1; all[i](L, rng(i * 91 + 5)); finish(L, i * 31 + 7, [.06, .05, .1, 0, .03, .05, .04, .04, .04, .1, .1, .35][i] ?? .04, { col, nrm }, i, i > 8 && i < 12 ? 4 : 7); await tick(i / all.length) }
-  const mk = (d, s) => { const t = new T.DataArrayTexture(d, N, N, LAYERS); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; if (s) t.colorSpace = T.SRGBColorSpace; t.needsUpdate = true; return t };
+  for (const k in noise) delete noise[k];
+  const mk = (d, s) => { const t = new T.DataArrayTexture(d, N, N, LAYERS); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; if (s) t.colorSpace = T.SRGBColorSpace; t.needsUpdate = true; t.onUpdate = () => { t.image.data = null }; /* once it is on the graphics card there is no need for a second copy */ return t };
   return { col: mk(col, 1), nrm: mk(nrm, 0) };
 }
 function tile(N, aniso, fn, S) { // fn(x,y,i)->[r,g,b,height,rough]
