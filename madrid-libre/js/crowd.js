@@ -4,11 +4,12 @@ import * as T from 'three';
 import { inMayor } from './plazas.js';
 import { folk, bin } from './folk.js';
 import { loc, at } from './ramp.js';
+import { foot, STAIR } from './terrace.js';
 const V = () => new T.Vector3(), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0], wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 const POSES = ['idle', 'listen', 'talk', 'laugh', 'phone', 'text', 'photo'], WALK = 16, STILL = 9, ZONES = [
   { id: 'sol', x0: -962, x1: -776, z0: 230, z1: 304, fill: 1, inside: () => true, look: [[-813, 257], [-901, 262], [-908, 306]] },
   { id: 'mayor', x0: -1276, x1: -1146, z0: 388, z1: 484, fill: .6, inside: (x, z) => inMayor(x, z, -3.4), look: [[-1211, 435], [-1214, 393]] },
-  { id: 'moncloa', x0: -2210, x1: -2166, z0: -1725, z1: -1660, fill: .32, inside: (x, z) => { const [u, v] = loc(x, z); return u > -38.2 && u < -32.6 && v > -4 && v < 48 }, look: [at(-44, -40), at(-48, 10), at(-42, 40)] },
+  { id: 'moncloa', all: 1, x0: -2281, x1: -2157, z0: -1777, z1: -1584, fill: .62, inside: (x, z) => { const [u, v] = loc(x, z); if (u > -39) return u < -32.6 && v > -66 && v < 48 || u < -17 && v > -42.6 && v < -31.8; if (u < -113 || v < -30 || v > 100) return false; const f = foot(v); return u > f + .6 && u < f + 7 || STAIR.some(([a, b], i) => v > a + .5 && v < b - .5 && u > -100 && (i || u > -90)) || u < -96 && v > 57 && v < 87 }, look: [at(-44, -40), at(-124, 72), at(-87, 69), at(-42, 40)] },
   { id: 'callao', x0: -1099, x1: -1055, z0: -86, z1: -26, fill: .5, inside: () => true, look: [[-1100, -69], [-1126, -108], [-1081, -128], [-1048, -85]] }];
 export class Crowd {
   constructor(G, data) { this.G = G; this.D = data; this.kinds = {}; this.A = []; this.real = []; this.spare = {}; this.t = 0; this.job = null; this.fr = new T.Frustum(); this.m4 = new T.Matrix4(); this.sp = new T.Sphere(V(), 1.2) }
@@ -28,7 +29,7 @@ export class Crowd {
   }
   // ---- where people can stand: a one metre grid, free of buildings, statues, benches and lamps
   grid(z) { const W = this.G.world, w = Math.ceil(z.x1 - z.x0), h = Math.ceil(z.z1 - z.z0), g = z.g = new Uint8Array(w * h); z.w = w; z.h = h; z.free = []; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const x = z.x0 + i + .5, y = z.z0 + j + .5, c = { x, z: y }; if (!z.inside(x, y) || (z.id != 'mayor' && W.roof(x, y) > -900) || W.road(x, y)) continue; W.collide(c, .5); if (Math.hypot(c.x - x, c.z - y) > .02) continue; g[j * w + i] = 1 } // keep only what can be reached from the middle
-    const seen = new Uint8Array(w * h), st = []; let s = (h >> 1) * w + (w * .55 | 0); while (!g[s] && s < g.length) s++; st.push(s); seen[s] = 1; while (st.length) { const q = st.pop(); z.free.push(q); for (const d of [1, -1, w, -w]) { const r = q + d; if (g[r] && !seen[r]) { seen[r] = 1; st.push(r) } } } z.g = seen }
+    if (z.all) { for (let i = 0; i < g.length; i++) if (g[i]) z.free.push(i); return } const seen = new Uint8Array(w * h), st = []; let s = (h >> 1) * w + (w * .55 | 0); while (!g[s] && s < g.length) s++; st.push(s); seen[s] = 1; while (st.length) { const q = st.pop(); z.free.push(q); for (const d of [1, -1, w, -w]) { const r = q + d; if (g[r] && !seen[r]) { seen[r] = 1; st.push(r) } } } z.g = seen }
   ok(z, x, y) { const i = Math.floor(x - z.x0), j = Math.floor(y - z.z0); return i >= 0 && j >= 0 && i < z.w && j < z.h && z.g[j * z.w + i] }
   spot(z, near) { const p = this.G.pl; for (let n = 0; n < 14; n++) { const q = z.free[Math.random() * z.free.length | 0], x = z.x0 + q % z.w + Math.random(), y = z.z0 + (q / z.w | 0) + Math.random(); if (!near || n > 9 || Math.hypot(x - p.x, y - p.z) < near) return [x, y] } }
   clear(z, x, y, X, Y) { const d = Math.hypot(X - x, Y - y), n = Math.ceil(d / .7); for (let i = 1; i <= n; i++) if (!this.ok(z, x + (X - x) * i / n, y + (Y - y) * i / n)) return false; return true }
