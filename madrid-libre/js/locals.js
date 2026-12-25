@@ -41,7 +41,7 @@ export class Locals {
   atHome(s) { const r = this.dweller(s), q = this.when(r); return q.p == 'home' && q.since > .3 }
   // ---------- on the street
   update(dt) {
-    const G = this.G; if (G.pl.car && Math.hypot(G.pl.car.vx || 0, G.pl.car.vz || 0) > 14) return; for (const [id, o] of this.on) if (o.gone) this.on.delete(id); if ((this.t -= dt) > 0) return; this.t = .45; this.react(); if (G.career?.on && G.stars) return; const p = G.pl.car || G.pl; if (this.on.size >= (G.q.hi ? 12 : G.q.post ? 9 : 6)) return;
+    const G = this.G; if (G.pl.car && Math.hypot(G.pl.car.vx || 0, G.pl.car.vz || 0) > 4) return; for (const [id, o] of this.on) if (o.gone) this.on.delete(id); if ((this.t -= dt) > 0) return; this.t = .45; this.react(); if (G.career?.on && G.stars) return; const p = G.pl.car || G.pl; if (this.on.size >= (G.q.hi ? 12 : G.q.post ? 9 : 6)) return;
     if (!this.near || Math.hypot(this.near.x - p.x, this.near.z - p.z) > 25 || this.near.day != this.day) { const L = G.world.shopsNear(p.x, p.z, REACH + 60).filter(s => s.t == PORTAL && hash(s.x * 13 + s.z | 0, 5) < .3).map(s => this.dweller(s)); for (const r of Object.values(this.D)) if (!r.keep && r.look && Math.hypot(r.h[0] - p.x, r.h[1] - p.z) < REACH + 160 && !L.includes(r)) L.unshift(r); this.near = { x: p.x, z: p.z, day: this.day, L, i: 0 } }
     const N = this.near; for (let n = 0; n < 14 && N.L.length; n++) { const r = N.L[N.i++ % N.L.length]; if (this.on.has(r.id) || r.wait > G.now || r.gone && r.gone <= this.day || G.phone.mate?.c.sid == r.id || G.phone.book.some(c => c.sid == r.id && (G.phone.mate?.c === c || G.phone.task?.c === c))) continue; const q = this.when(r); if (q.p == 'ward' || q.p != 'walk' && q.since > 2.6) continue; if (this.show(r, q)) return }
   }
