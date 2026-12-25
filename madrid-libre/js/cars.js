@@ -50,7 +50,7 @@ export class Garage {
     for (const k of ['taxi', 'police']) this.reg(k, this.types[k].raw, { ...SPEC.sedan, acc: k == 'police' ? 10.5 : 8, vm: 58 });
   }
   extra(n, b) { const r = this.types[b].raw, raw = { ...r, trim: [...r.trim] }; this.types[n] = { raw }; return raw }
-  reg(k, g, s) { const w = wheel(s.r, .22), trim = mergeGeometries(g.trim), tk = s.W / 2 - .13, wh = s.wz.flatMap(z => [[tk, s.r, z], [-tk, s.r, z]]); this.types[k] = { raw: g, s, trim, w, wh, paint: g.paint, glass: g.glass, front: g.front, rear: g.rear } }
+  reg(k, g, s, own) { const w = own || wheel(s.r, .22), trim = mergeGeometries(g.trim), tk = s.tk || s.W / 2 - .13, wh = s.wz.flatMap(z => [[tk, s.r, z], [-tk, s.r, z]]); this.types[k] = { raw: g, s, trim, w, wh, paint: g.paint, glass: g.glass, front: g.front, rear: g.rear } }
   coat_(c, metal) { const m = this.q.post ? new T.MeshPhysicalMaterial({ roughness: .45, metalness: metal, clearcoat: 1, clearcoatRoughness: .03 }) : new T.MeshStandardMaterial({ roughness: .16, metalness: metal * .7 }); if (c) m.color.set(c); this.envs.add(m); return m } // flakes of metal under clear lacquer; phones get one smooth layer
   paintMat(c) { let m = this.pm.get(c); if (!m) { const metal = !/^#(e9|f2|7c|1d6)/.test(c); m = this.coat_(c, metal ? .5 : 0); this.pm.set(c, m); this.probe?.use(m) } return m }
   async sport(url) {
@@ -69,5 +69,5 @@ export class Garage {
     this.pk = PARKED.map(k => { const t = this.types[k], wh = mergeGeometries([t.trim, ...t.wh.map(p => t.w.clone().translate(...p))]); return { k, p: world.pool(t.paint, this.coat_(null, .4), n, 1), o: [world.pool(wh, this.trim, n, 1), world.pool(t.glass, this.glass, n), world.pool(t.front, new T.MeshStandardMaterial({ color: '#dfe1dd', roughness: .1, metalness: .3 }), n), world.pool(t.rear, new T.MeshStandardMaterial({ color: '#5d0a0a', roughness: .2 }), n)] } })
   }
 }
-export const PARKED = ['hatch', 'sedan', 'suv', 'van', 'micro', 'estate', 'coupe'];
-export const kind = i => { const h = (i * 7919) % 100; return h < 30 ? 0 : h < 44 ? 1 : h < 66 ? 2 : h < 72 ? 3 : h < 82 ? 4 : h < 93 ? 5 : 6 };
+export const PARKED = ['hatch', 'sedan', 'suv', 'van', 'micro', 'estate', 'coupe', 'gorrion', 'cierzo', 'terral'];
+export const kind = i => { const h = (i * 7919) % 100; return h < 25 ? 0 : h < 37 ? 1 : h < 54 ? 2 : h < 60 ? 3 : h < 68 ? 4 : h < 77 ? 5 : h < 83 ? 6 : h < 89 ? 7 : h < 95 ? 8 : 9 };
