@@ -2925,5 +2925,21 @@
 "Dipinta nella bottega di Leonardo nello stesso periodo dell'originale. Lo sfondo era nero fino al 2012, quando fu pulito e apparve questo paesaggio.",
 "Nessuno sa con certezza chi sia. La mano sul petto potrebbe essere il segno di un giuramento.",
 "Guarda da vicino"
+],
+[
+"PHOTOS",
+"Foto salvata",
+"Il tuo telefono è pieno: 20 foto. Eliminane una per scattarne un'altra.",
+"Non è stato possibile salvare la foto. Il browser non ha più spazio.",
+"{0} foto su 20"
+],
+[
+"PHOTOS",
+"Tienila in questo telefono",
+"Scaricala sul mio dispositivo",
+"Inviata al tuo dispositivo",
+"Scarta",
+"Il tuo telefono è pieno: 20 foto. Questa puoi comunque scaricarla.",
+"La foto non è riuscita. Riprova."
 ]
 ]
