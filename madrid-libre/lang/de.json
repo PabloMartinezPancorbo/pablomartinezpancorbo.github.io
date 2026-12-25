@@ -2925,5 +2925,21 @@
 "In Leonardos Werkstatt zur selben Zeit wie das Original gemalt. Der Hintergrund war bis 2012 schwarz; dann wurde er gereinigt und diese Landschaft kam zum Vorschein.",
 "Niemand weiß sicher, wer er ist. Die Hand auf der Brust könnte das Zeichen eines Schwurs sein.",
 "Näher ansehen"
+],
+[
+"PHOTOS",
+"Foto gespeichert",
+"Dein Handy ist voll: 20 Fotos. Lösche eines, um ein neues zu machen.",
+"Das Foto konnte nicht gespeichert werden. Dein Browser hat keinen Platz mehr.",
+"{0} von 20 Fotos"
+],
+[
+"PHOTOS",
+"Auf diesem Handy behalten",
+"Auf mein Gerät herunterladen",
+"An dein Gerät gesendet",
+"Verwerfen",
+"Dein Handy ist voll: 20 Fotos. Dieses kannst du trotzdem herunterladen.",
+"Das Foto ist nichts geworden. Versuche es noch einmal."
 ]
 ]

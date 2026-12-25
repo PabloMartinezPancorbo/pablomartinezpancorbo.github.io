@@ -2925,5 +2925,21 @@
 "Pintada en el taller de Leonardo al mismo tiempo que la original. El fondo era negro hasta 2012, cuando la limpiaron y apareció este paisaje.",
 "Nadie sabe con certeza quién es. La mano en el pecho puede ser el gesto de un juramento.",
 "Ver de cerca"
+],
+[
+"PHOTOS",
+"Foto guardada",
+"Tu móvil está lleno: 20 fotos. Borra una para hacer otra.",
+"No se ha podido guardar la foto. A tu navegador no le queda espacio.",
+"{0} de 20 fotos"
+],
+[
+"PHOTOS",
+"Guardarla en este móvil",
+"Descargarla a mi dispositivo",
+"Enviada a tu dispositivo",
+"Descartar",
+"Tu móvil está lleno: 20 fotos. Esta aún puedes descargarla.",
+"La foto no ha salido. Inténtalo otra vez."
 ]
 ]
