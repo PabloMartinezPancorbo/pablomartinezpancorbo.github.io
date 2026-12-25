@@ -2727,5 +2727,13 @@
 [
 "livemap",
 "Dem Auto folgen"
+],
+[
+"drivemap",
+"Jemand steht im Weg",
+"Der Bus davor steht an der Haltestelle",
+"Ein Auto versperrt den Weg",
+"Lässt erst ein Auto vorbei",
+"Ganze Karte"
 ]
 ]

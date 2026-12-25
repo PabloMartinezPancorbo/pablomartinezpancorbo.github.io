@@ -2727,5 +2727,13 @@
 [
 "livemap",
 "Segui l'auto"
+],
+[
+"drivemap",
+"Qualcuno è in mezzo",
+"L'autobus davanti è alla fermata",
+"Un'auto blocca il passaggio",
+"Fa passare prima un'auto",
+"Mappa intera"
 ]
 ]
