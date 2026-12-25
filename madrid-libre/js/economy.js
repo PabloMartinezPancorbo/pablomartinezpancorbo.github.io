@@ -8,6 +8,7 @@ import { family, upkeep } from './kin.js';
 import { live, rentIn, premium as cover, fees } from './upkeep.js';
 import { Wheels, daily } from './ownership.js';
 import { Business, dayOf } from './business.js';
+import { workday } from './course.js';
 export const eur = n => (n < 0 ? '−€' : '€') + Math.abs(Math.round(n)).toLocaleString('en');
 export const hash = (a, b = 0) => { let t = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x6d2b79f5 | 0, 0xc2b2ae35); t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296 }; // two whole numbers in, 0..1 out
 export const blank = () => ({ v: 1, day: 1, t: 0, acc: 0, earned: 0, loan: null, homes: [], main: 0, cars: [], next: 1, biz: [], log: [], inv: blankInv() });
@@ -17,6 +18,7 @@ export function settle(S, cash) { // one day. Returns the cash left, the movemen
   const L = [], bad = []; S.day++; const put = (n, v) => { v = Math.round(v); if (v) L.push([S.day, n, v]) }, pay = (n, v) => { v = Math.round(v); if (v <= 0) return true; if (S.acc + cash < v) return false; const a = Math.min(S.acc, v); S.acc -= a; cash -= v - a; put(n, -v); return true };
   { const i = withhold(S.inv, interest(S.acc)); S.acc += i; put('Interest', i) }
   for (const [n, v] of month(S.inv, S.day)) if (v >= 0) { S.acc += v; put(n, v) } else if (!pay(n, -v)) { const d = -v - S.acc - cash; S.acc = cash = 0; S.loan ||= { left: 0, due: 0 }; S.loan.left += d; S.loan.due += Math.ceil(d / 12); put(n, v); bad.push(['tax', S]) } // the tax office lets you pay in instalments
+  { const [n, e] = workday(S); S.acc += n; put('Salary', n); if (e) bad.push([e, S]) }
   for (const b of S.biz) { const d = dayOf(b, S.day); b.rep = d.rep; b.last = Math.round(d.net); b.sum = (b.sum || 0) + b.last; if (d.net >= 0) { S.acc += b.last; put(b.n, b.last) } else if (!pay(b.n, -d.net)) { b.staff = 0; bad.push(['staff', b]) } }
   for (const h of S.homes) if (h.own && h.let) { const n = rentIn(h); S.inv.y.r += n; S.acc += n; put('Rent from tenants', n) }
   for (const h of S.homes) if (h.m2) { const k = live(h, S.day); if (k) bad.push(['broken', h, k]); const f = fees(h), i = cover(h)[h.ins || 0]; if (f) pay('Community and property tax', f); if (i && !pay('Home insurance', i)) { h.ins = 0; bad.push(['bare', h]) } if (h.bm > 1) h.bm = Math.max(1, h.bm * .985) }
@@ -34,6 +36,7 @@ export class Economy {
   day() {
     const G = this.G, S = this.S, r = settle(S, G.money), inc = r.L.reduce((a, l) => a + Math.max(0, l[2]), 0), out = r.L.reduce((a, l) => a - Math.min(0, l[2]), 0); G.money = Math.round(r.cash * 100) / 100; G.cash(0); let msg = inc || out ? ['Accounts of the day', `Income ${eur(inc)}, bills ${eur(out)}`] : null;
     for (const [k, h, w] of r.bad) if (k == 'broken') msg = this.prop.broke(h, w); for (const [k, h] of r.bad) if (k == 'late') msg = ['A bill is unpaid', 'Put money in the bank before tomorrow']; else if (k == 'tax') msg = ['You could not pay your taxes', 'The debt is added to your loan']; else if (k == 'staff') msg = [h.n, 'Your employees left: there was no money to pay them']; for (const [k, c] of r.bad) if (k == 'taken') { this.wheels.back(c, 1); msg = ['They have taken the vehicle back', 'Too many unpaid bills'] } else if (k == 'bare') msg = ['You are no longer insured', 'There was no money for the insurance']; else if (k == 'over') msg = ['The lease is over', 'Buy the vehicle or give it back']; for (const [k, h] of r.bad) if (k == 'lost') { this.prop.lose(h); msg = ['You have lost the home', 'Too many unpaid bills'] }
+    for (const [k] of r.bad) if (k == 'miss') msg = ['They miss you at work', 'Do a shift within three days or you will lose the job']; else if (k == 'sack') { G.path?.sacked(); msg = ['You have lost your job', 'They gave your place to somebody else'] }
     for (const [k, e, x] of r.bad) if (k == 'kin' && this.fam) msg = this.fam.news(e, x);
     this.save(); if (msg) this.note = [2.5, ...msg]
   }
