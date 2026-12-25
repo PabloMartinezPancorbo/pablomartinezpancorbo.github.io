@@ -3,10 +3,12 @@
 import * as T from 'three';
 import { inMayor } from './plazas.js';
 import { folk, bin } from './folk.js';
+import { loc, at } from './ramp.js';
 const V = () => new T.Vector3(), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0], wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 const POSES = ['idle', 'listen', 'talk', 'laugh', 'phone', 'text', 'photo'], WALK = 16, STILL = 9, ZONES = [
   { id: 'sol', x0: -962, x1: -776, z0: 230, z1: 304, fill: 1, inside: () => true, look: [[-813, 257], [-901, 262], [-908, 306]] },
   { id: 'mayor', x0: -1276, x1: -1146, z0: 388, z1: 484, fill: .6, inside: (x, z) => inMayor(x, z, -3.4), look: [[-1211, 435], [-1214, 393]] },
+  { id: 'moncloa', x0: -2210, x1: -2166, z0: -1725, z1: -1660, fill: .32, inside: (x, z) => { const [u, v] = loc(x, z); return u > -38.2 && u < -32.6 && v > -4 && v < 48 }, look: [at(-44, -40), at(-48, 10), at(-42, 40)] },
   { id: 'callao', x0: -1099, x1: -1055, z0: -86, z1: -26, fill: .5, inside: () => true, look: [[-1100, -69], [-1126, -108], [-1081, -128], [-1048, -85]] }];
 export class Crowd {
   constructor(G, data) { this.G = G; this.D = data; this.kinds = {}; this.A = []; this.real = []; this.spare = {}; this.t = 0; this.job = null; this.fr = new T.Frustum(); this.m4 = new T.Matrix4(); this.sp = new T.Sphere(V(), 1.2) }
