@@ -31,4 +31,4 @@ export const anyone = k => CAST.includes(k); // the generic figures that stand f
 // ---- people who walk out of sight are kept for a while and come back, which is cheaper than making new ones
 const spare = []; export const stash = o => { if (!o.folk || o.role || o.name || o.act || spare.length > 23) return bin(o); spare.push(o) };
 export const back = zone => { if (spare.length < 14) return null; const i = spare.findIndex(o => (o.zone || '') == (zone || '') && !o.sporty); return i < 0 ? (bin(spare.shift()), null) : spare.splice(i, 1)[0] };
-export function bin(o) { o.g?.traverse(m => { if (m.isSkinnedMesh) { m.skeleton.dispose(); if (o.look) m.material.dispose() } }) }
+export function bin(o) { o.g?.traverse(m => { if (m.isSkinnedMesh) { m.skeleton.dispose(); if (o.look) m.material.dispose() } else m.geometry?.dispose() }); o.kept = null } // bags, hats, glasses and skates belong to one person, and go with them

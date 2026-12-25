@@ -3,7 +3,7 @@ import * as T from 'three';
 import { kind, PAINT } from './cars.js';
 import { seat, ride } from './bikes.js';
 import { fly, rotors, floor } from './fly.js';
-import { folk, officer, stash, back } from './folk.js';
+import { folk, officer, stash, back, bin } from './folk.js';
 import { unequip } from './roll.js';
 import { pedal, harm } from './harm.js';
 import { drift } from './skate.js';
@@ -69,7 +69,7 @@ export class Vehicle {
     const W = this.G.world; W.py = this.y; const S = Math.sin(this.yaw), C = Math.cos(this.yaw), a = this.s.wz[0], h = (o, l) => W.gh(this.x + S * o + C * l, this.z + C * o - S * l), w = this.r * .8, F = (h(a, w) + h(a, -w)) / 2, R = (h(-a, w) + h(-a, -w)) / 2, k = dt ? Math.min(1, dt * 14) : 1; this.y += ((F + R) / 2 - this.y) * k; this.pit += (Math.atan2(R - F, a * 2) - this.pit) * k; this.rol += (Math.atan2(h(0, w) - h(0, -w), w * 2) - this.rol) * k; W.py = null;
     const g = this.g, f = this.v; g.position.set(this.x, this.y, this.z); g.rotation.set(this.pit, this.yaw, this.rol, 'YXZ'); this.lean = (this.lean || 0) + (cl(-(this.yr || 0) * f * .006, -.06, .06) - (this.lean || 0)) * Math.min(1, dt * 6); this.dive = (this.dive || 0) + (cl(-(this.acc || 0) * .0035, -.05, .05) - (this.dive || 0)) * Math.min(1, dt * 6); if (this.s.two) { const k = Math.abs(f) > .4 || this.rider ? cl(Math.atan((this.yr || 0) * f / 9.8), -.75, .75) : -.14; this.tl = (this.tl || 0) + (k - (this.tl || 0)) * (dt ? Math.min(1, dt * 7) : 1); this.b.rotation.set(this.dive * .5, 0, -this.tl) } else this.b.rotation.set(this.dive, 0, -this.lean); this.spin += f * dt / this.s.r; this.wheels.forEach((w, i) => { w.sp.rotation.x = this.spin; if (i < this.wheels.length / 2) w.st.rotation.y = this.st }); if (this.tail) this.tail.material = this.braking ? this.G.garage.brake : this.G.garage.rear
   }
-  dispose() { this.G.scene.remove(this.g); this.dead = true; this.scrap?.() }
+  dispose() { this.G.scene.remove(this.g); this.dead = true; if (this.rider && this.rider !== this.G.hero) { bin(this.rider); this.rider = null } this.scrap?.() }
 }
 export class Life { // spawns and runs everything that moves by itself
   constructor(G) { this.G = G; this.cars = []; this.peds = []; this.t = 0; this.col = new T.Color() }

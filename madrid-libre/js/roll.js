@@ -38,7 +38,7 @@ export function equip(O, kind, c) { // O is a figure from people.js; it keeps it
   unequip(O); const R = RIDE[kind], bits = []; if (kind == 'blades') for (const s of ['L', 'R']) { const f = O.feet[s], m = solid(bladeGeo(c, s == 'L' ? 1 : -1)); new T.Matrix4().copy(f.inv).multiply(new T.Matrix4().makeRotationY(s == 'L' ? .22 : -.22).setPosition(f.x, 0, f.z)).decompose(m.position, m.quaternion, m.scale); O.B[s + '_Foot'].add(m); bits.push(m) } else { const m = solid(boardGeo(kind, c)); O.g.add(m); bits.push(m) }
   O.glide = { k: kind, R, bits, off: 0, ph: Math.random(), a: 0, lean: 0, c: 0, col: c, push: 0, turn: 0, vy: 0 }; return O.glide
 }
-export function unequip(O) { if (!O.glide) return; for (const m of O.glide.bits) m.removeFromParent(); O.glide = null; O.body.position.copy(O.body0.p); O.body.quaternion.copy(O.body0.q) }
+export function unequip(O) { if (!O.glide) return; for (const m of O.glide.bits) { m.removeFromParent(); m.geometry.dispose() } O.glide = null; O.body.position.copy(O.body0.p); O.body.quaternion.copy(O.body0.q) }
 // ---- the pose. Speed v, S = { push: wants to go faster, turn: -1..1, vy: rising or falling }
 const q = new T.Quaternion(), q2 = new T.Quaternion(), q3 = new T.Quaternion(), qo = new T.Quaternion(), e = new T.Euler(), Y = V(0, 1, 0);
 const twist = (b, axis, a) => { if (!b) return; b.parent.getWorldQuaternion(q3); q.setFromAxisAngle(axis, a); b.quaternion.premultiply(q2.copy(q3).invert().multiply(q).multiply(q3)); b.updateMatrixWorld(true) };
