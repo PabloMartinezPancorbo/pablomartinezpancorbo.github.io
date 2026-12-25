@@ -2727,5 +2727,13 @@
 [
 "livemap",
 "Suivre la voiture"
+],
+[
+"drivemap",
+"Quelqu'un gêne le passage",
+"Le bus de devant est à son arrêt",
+"Une voiture bloque le passage",
+"Laisse d'abord passer une voiture",
+"Carte entière"
 ]
 ]

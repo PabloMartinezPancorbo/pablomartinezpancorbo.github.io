@@ -13,7 +13,7 @@ export class PathView {
   }
   get c() { const p = this.G.pl, c = p.car; return c?.s.ev && !this.G.room && (!p.pass || c.ride && c.route) ? c : null }
   get auto() { const c = this.c; return !!c && !!(c.auto || c.ride && this.G.pl.pass) }
-  get on() { return !!this.c && (this.auto || !this.flip) }
+  get on() { return !!this.c && !(this.G.wmap?.on && scr.touch && scr.h > scr.w) && (this.auto || !this.flip) }
   rect() { const up = scr.touch && scr.h > scr.w; if (this.auto && !up) { const w = Math.round(cl(scr.w * .35, 250, 420)); return [scr.w - w - 16, scr.h - Math.round(w * .6) - 16, w, Math.round(w * .6)] } const w = up ? scr.w - 154 : Math.round(cl(scr.w * .26, 200, 340)), h = Math.round(w * (up ? .5 : .42)); return [up ? 140 : Math.round((scr.w - w) / 2), up ? 152 : 10, w, h] }
   // ---------- the street around, worked out again every few metres
   build(x, z, dark) {

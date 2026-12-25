@@ -2727,5 +2727,13 @@
 [
 "livemap",
 "Seguir o carro"
+],
+[
+"drivemap",
+"Alguém está no caminho",
+"O autocarro da frente está na paragem",
+"Um carro bloqueia a passagem",
+"A deixar passar primeiro um carro",
+"Mapa completo"
 ]
 ]

@@ -2727,5 +2727,13 @@
 [
 "livemap",
 "Follow the car"
+],
+[
+"drivemap",
+"Someone is in the way",
+"The bus ahead is at its stop",
+"A car is blocking the way",
+"Letting a car go first",
+"Full map"
 ]
 ]
