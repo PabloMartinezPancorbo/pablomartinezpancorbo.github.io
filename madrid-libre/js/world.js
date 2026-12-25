@@ -1,4 +1,5 @@
 // The city: real terrain, building volumes, streets, crossings and street furniture, streamed from city.json into the GPU
+import { pad } from './pad.js';
 import * as T from 'three';
 import { buildArray, ground, stripeTex, leafTex, railTex, glowTex, rng } from './tex.js';
 import { casa, inSol } from './sol.js';
@@ -30,7 +31,7 @@ export class World {
   road(x, z) { if (!this.core(x, z, 0) && this.deep.floor(x, z, this.py) != null) return true; if (!this.core(x, z, 0)) return this.C?.road(x, z) || false; const i = (x - this.D.x0) | 0, j = (this.top + z) | 0; return i >= 0 && j >= 0 && i < this.mw && j < this.mh && this.mask[j * this.mw + i] > 0 }
   surface(x, z) { if (this.road(x, z)) return 'road'; if (this.over.size && this.over.has((x >> 1) * 65536 + (z >> 1))) return 'pave'; if (!this.core(x, z, 0)) return this.C?.surface(x, z) || 'pave'; const i = (x - this.D.x0) * this.ms | 0, j = (this.top + z) * this.ms | 0, w = this.map.width; if (i >= 0 && j >= 0 && i < w && j < this.map.height && this.lawn[j * w + i]) return 'grass'; return x > 395 && z > -20 - (x - 395) * .17 ? 'dirt' : 'pave' } // what is under the wheels; the paths of the Retiro are sand
   roof(x, z) { if (!this.core(x, z, 0)) return this.C ? this.C.roof(x, z) : -999; const i = (x - this.D.x0) * .5 | 0, j = (this.top + z) * .5 | 0, v = i >= 0 && j >= 0 && i < this.rw && j < this.rh ? this.roofs[j * this.rw + i] : 0; return v ? v / 1.1 - 80 : -999 }
-  gh(x, z) { if (!this.core(x, z, 0)) { const d = this.deep.floor(x, z, this.py); if (d != null) return d } if (!this.core(x, z, 0)) return this.hz(x, z) + (this.road(x, z) ? 0 : .14) + (z < -5150 && z > -5340 && x > 230 && x < 445 ? lift(x, z) : 0); const m = this.mask[((this.top + z) | 0) * this.mw + ((x - this.D.x0) | 0)]; return this.hz(x, z) + (m === 1 ? 0 : .14) } // 2: streets that lead out of the centre lie level with its pavements
+  gh(x, z) { if (x < -2050 && x > -2140 && z < -500 && z > -545) { const p = pad(this, x, z); if (p != null) return p } if (!this.core(x, z, 0)) { const d = this.deep.floor(x, z, this.py); if (d != null) return d } if (!this.core(x, z, 0)) return this.hz(x, z) + (this.road(x, z) ? 0 : .14) + (z < -5150 && z > -5340 && x > 230 && x < 445 ? lift(x, z) : 0); const m = this.mask[((this.top + z) | 0) * this.mw + ((x - this.D.x0) | 0)]; return this.hz(x, z) + (m === 1 ? 0 : .14) } // 2: streets that lead out of the centre lie level with its pavements
   async load(url, tick) {
     const D = this.D = await (await fetch(url)).json(); this.top = D.y0 + D.sy; const C = new City(this), cl = C.load('city/net.bin'); await tick('Raising the hills', .1);
     const h = await b64(D.H, Uint16Array); this.H = new Float32Array(h.length); for (let i = 0; i < h.length; i++) this.H[i] = h[i] / 100 - 100;
