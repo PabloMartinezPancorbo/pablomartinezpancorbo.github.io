@@ -2925,5 +2925,21 @@
 "Pintada na oficina de Leonardo ao mesmo tempo que a original. O fundo era preto até 2012, quando foi limpo e apareceu esta paisagem.",
 "Ninguém sabe ao certo quem é. A mão no peito pode ser o sinal de um juramento.",
 "Ver de perto"
+],
+[
+"PHOTOS",
+"Foto guardada",
+"O teu telemóvel está cheio: 20 fotos. Apaga uma para tirar outra.",
+"Não foi possível guardar a foto. O teu navegador já não tem espaço.",
+"{0} de 20 fotos"
+],
+[
+"PHOTOS",
+"Guardar neste telemóvel",
+"Transferir para o meu dispositivo",
+"Enviada para o teu dispositivo",
+"Descartar",
+"O teu telemóvel está cheio: 20 fotos. Ainda podes transferir esta.",
+"A foto não saiu. Tenta outra vez."
 ]
 ]
