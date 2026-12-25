@@ -48,7 +48,7 @@ export class Phone {
 
   // ---------- meeting, driving people, walking together
   start(k) { const G = this.G; k.g = G.snap(k.p); k.T = 480; this.task = k; G.setGoal({ x: k.g.x, z: k.g.z }); G.toast(k.c.n, 'Follow the yellow marker'); G.hint() }
-  text() { const k = this.task, m = this.mate; return k ? k.t == 'meet' ? `Meet ${k.c.n}: ${k.p.n}` : k.on ? `Take ${k.c.n} to ${k.to.n}` : `Pick up ${k.c.n}: ${k.p.n}` : m?.to ? `Go with ${m.c.n}: ${m.to.n}` : '' }
+  text() { const k = this.task, m = this.mate; return k ? k.t == 'meet' ? `Meet ${k.c.n}: ${k.p.n}` : k.on ? `Take ${k.c.n} to ${k.to.n}` : `Pick up ${k.c.n}: ${k.p.n}` : m?.to ? `Go with ${m.c.n}: ${m.to.n}` : this.G.tales?.text() || '' }
   body(c, x, z) { const G = this.G, k = G.people.src[c.k] ? c.k : pick(CAST), o = G.life.addPed(k, x, z, c.look || undefined); o.name = c.n; o.role = c.role; o.npc = 1; o.hp = 70; o.cash = 0; G.locals.adopt(o, c); return o }
   fail(why) { const G = this.G, k = this.task; if (!k) return; if (k.o && !k.o.gone) { k.o.stay = 0; k.o.npc = 0; k.o.mate = k.o.follow = 0 } if (k.on) this.mate = null; this.task = null; G.setGoal(null); G.toast(k.c.n, why); if (k.c.bond > 1) this.grow(k.c, -1); G.hint() }
   met() { const G = this.G, k = this.task, o = k.o; o.stay = 0; this.walk(o, k.c); if (k.t == 'ride') { k.on = 1; k.T = 600; k.g = G.snap(k.to); G.setGoal({ x: k.g.x, z: k.g.z }); G.street.say(o, 'You came! Thank you.', 4); G.toast('Take ' + k.c.n + ' to ' + k.to.n, 'Get into any vehicle and they will join you') } else { this.task = null; G.setGoal(null); this.grow(k.c); this.menu(k.c.partner ? 'There you are! Come here, give me a hug.' : 'You made it! It is good to see you.') } G.hint() }
@@ -67,7 +67,7 @@ export class Phone {
   caller() { const B = this.book; if (!B.length || (B.length < 8 && Math.random() < .35)) { const w = folk(this.G), k = w.k, n = !B.some(c => c.n == w.o.call) ? w.o.call : pick(NAMES[HEADS[k] == 'f' ? 'f' : 'm'].filter(n => !B.some(c => c.n == n))) || 'Alex'; return { n, k, look: w.look, role: pick(ROLES), bond: 0, new: 1 } } const P = this.partner; return P && Math.random() < .5 ? P : pick(B) }
 
   // ---------- together
-  options(p) { const m = this.mate; return m && !m.in && !m.o.gone && hyp(m.o, p) < 3 ? [{ k: 'E', t: 'With ' + m.c.n, f: () => this.menu() }] : [] }
+  options(p) { const m = this.mate; return m && !m.c.tmp && !m.in && !m.o.gone && hyp(m.o, p) < 3 ? [{ k: 'E', t: 'With ' + m.c.n, f: () => this.menu() }] : [] }
   menu(line) {
     const G = this.G, m = this.mate; if (!m) return; const c = m.c, o = m.o, D = m.done; if (this.task?.on) return G.street.ask(c.n, 'Shall we go? I am in a bit of a hurry.', [{ t: 'Of course' }]); const once = (k, t, s, f) => D.has(k) ? [] : [{ t, s, f: () => { D.add(k); f() } }], both = (pose, a, b, x = 8) => { G.hero.pose = pose; G.heroPose = 6; o.pose = pose; o.stay = 1; setTimeout(() => { o.stay = 0; o.pose = null }, 5500); this.grow(c); G.morale(x); G.toast(a, b) }, out = (cost, h, a, b, eat) => { if (!G.pay(cost)) return; G.fadeTo(() => { G.passTime(h); if (eat) G.food = Math.min(100, G.food + eat); this.grow(c); G.morale(14); G.toast(a, b) }) };
     G.street.ask(c.n, line || pick(['What shall we do?', 'I like walking around with you.', 'Madrid is better in company.']), [
