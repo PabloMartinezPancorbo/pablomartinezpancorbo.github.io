@@ -20,6 +20,6 @@ export function live(h, day) { // a day in a home: it wears, and now and then so
   h.wear = Math.min(100, (h.wear || 0) + (h.let ? .5 : .32)); h.f ||= {}; for (const k in h.f) { h.f[k]++; if (k == 'leak' && h.f[k] > 2) h.wear = Math.min(100, h.wear + 4); if (!h.own && h.f[k] > 1) delete h.f[k] } // an owner who lets sends somebody the next day
   if (hash(h.id, day * 31 + 7) >= .01 + (h.wear || 0) * .0003) return null; const L = Object.keys(TROUBLE).filter(k => !(k in h.f) && !(h.let && k == 'lock') && !(k == 'damp' && h.wear < 20)), k = L[hash(h.id, day * 31 + 8) * L.length | 0]; if (!k) return null; h.f[k] = 0; return k
 }
-export const rentIn = h => Object.values(h.f || {}).some(d => d > 2) ? Math.round(h.let / 2) : h.let; // tenants pay half while a repair is overdue
+export const rentIn = h => h.skip ? 0 : Object.values(h.f || {}).some(d => d > 2) ? Math.round(h.let / 2) : h.let; // tenants pay half while a repair is overdue
 export const paintCost = area => Math.round(14 + area * .55), painter = area => Math.round((area * 5.2 + 40) / 5) * 5; // paint for square metres of wall, and somebody to put it on
 export const styling = m2 => Math.round((260 + m2 * 19) / 10) * 10;
