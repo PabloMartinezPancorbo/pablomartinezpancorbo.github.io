@@ -1,4 +1,5 @@
 // Plays years of the economy without the game: node tools/eco_test.mjs
+import { PLOTS, paths } from '../js/plot.js';
 import assert from 'node:assert';
 import { blank, migrate, settle, hash, eur } from '../js/economy.js';
 import { homeAt, mortgage, AREAS } from '../js/property.js';
@@ -50,4 +51,7 @@ for (const how of ['home', 'clinic', 'public', 'abroad']) { let ok = 0; for (let
 // people: the same door and day give the same person and timetable, places are known at any hour, and memory fades, is shared and can be put right
 { let out = 0; for (let i = 1; i < 600; i++) { const n = nature(i * 77, i % 9 == 0); assert.deepEqual(n, nature(i * 77, i % 9 == 0)); for (let d = 1; d < 9; d++) { const L = plan(i * 77, n, d); assert.deepEqual(L, plan(i * 77, n, d)); for (let h = 0; h < 24; h++) { const q = now(L, h); assert(/^(home|work|away|cafe|shop|walk)$/.test(q.p) && q.since >= 0); if (h == 18 && d == 2 && q.p != 'home' && q.p != 'away') out++ } } const s = story(i, n, 5); assert(s.s >= 0 && s.s < 3 && LIVES[s.k]) } assert(out > 150);
   const n = nature(4), r = { sd: 4, n: 'A', h: [0, 0], m: [] }; r.n_ = { ...n, gossip: 1, mercy: 1 }; remember(r, 'rob', 1, 30); const a = opinion(r, 1, r.n_), me = { sd: 9, h: [50, 0], m: [] }; assert(tier(a) == 0 && opinion(r, 60, r.n_) > a && opinion(r, 900, r.n_) < -5); assert(hearsay([r], me, 1).v == 0 && hearsay([r], me, 2).v < -5 && hearsay([r], { ...me, h: [900, 0] }, 2).v == 0); assert(owes(r) == 30); remember(r, 'paid', 2, 30); remember(r, 'sorry', 2); assert(owes(r) == 0 && tier(opinion(r, 2, r.n_)) >= 2); for (let i = 0; i < 40; i++) remember(r, 'talk', 3 + i); assert(r.m.length <= 14 && r.m.some(q => q[0] == 'rob')); const D = {}; for (let i = 0; i < 200; i++) D[i] = { sd: i + 1, m: i < 3 ? [['car', 1, 0]] : [['talk', 1, 0]], l: 1 }; trim(D, 30); assert(Object.keys(D).length == 90 && D[0] && D[2]) }
+// stories: every way through every one reaches an end, nothing in them is unused, and what a choice says exists
+{ let ways = 0; for (const P of PLOTS) { const E = paths(P), ends = new Set(E.map(e => e[0])), used = new Set(['start']); assert(E.length && E.every(e => P[e[0]].e)); ways += E.length; for (const q of Object.values(P)) for (const n of q.o ? q.o.map(o => o[1]) : [q.n, q.x].filter(Boolean)) used.add(n);
+  for (const k in P) { if (typeof P[k] != 'object') continue; assert(used.has(k), 'unused ' + k); if (P[k].e) assert(ends.has(k), 'no way to ' + k) } } console.log('stories:', PLOTS.length, 'ways through them:', ways) }
 console.log('all right');
