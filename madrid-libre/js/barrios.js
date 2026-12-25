@@ -10,6 +10,7 @@ import './highrise.js';
 import { debod } from './debod.js';
 import { O as DEBOD } from './pad.js';
 import * as Mo from './moncloa.js';
+import './prado.js';
 import { SHOPS } from './shops.js';
 const P2 = Math.PI * 2, V = (...a) => new T.Vector3(...a), cyl = (a, b, h, y = 0, n = 24) => new T.CylinderGeometry(a, b, h, n).translate(0, y + h / 2, 0), box = (w, h, d, x = 0, y = 0, z = 0) => new T.BoxGeometry(w, h, d).translate(x, y + h / 2, z), bare = g => { g = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(g.attributes)) if (!/^(position|normal|color)$/.test(k)) g.deleteAttribute(k); return g }, tint = (g, c) => { g = bare(g); const k = new T.Color(c), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([k.r, k.g, k.b], i * 3); g.setAttribute('color', new T.BufferAttribute(a, 3)); return g }, bar = (a, b, r, n = 6) => { const d = V(...b).sub(V(...a)), L = d.length(); return new T.CylinderGeometry(r, r, L, n).translate(0, L / 2, 0).applyQuaternion(new T.Quaternion().setFromUnitVectors(V(0, 1, 0), d.normalize())).translate(...a) }, lathe = (p, n = 32) => new T.LatheGeometry(p.map(v => new T.Vector2(...v)), n);
 const cv = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t };
