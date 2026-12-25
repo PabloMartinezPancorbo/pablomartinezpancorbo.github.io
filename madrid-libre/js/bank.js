@@ -1,7 +1,8 @@
 // The bank: an account that pays interest and is out of reach of thieves, hospitals and fines, a card that pays when the cash runs out, and loans.
 import { eur, RATE } from './economy.js';
+import { wage } from './course.js';
 export const interest = a => a > 0 ? Math.min(150, a * .0006) : 0, TERM = 30;
-export const limit = S => S.loan ? 0 : Math.min(40000, Math.floor((300 + S.earned * .6 + S.homes.reduce((a, h) => a + (h.own ? Math.max(0, h.paid - (h.debt || 0)) * .25 : 0), 0) + S.biz.reduce((a, b) => a + b.paid * .3, 0)) / 100) * 100); // what they lend depends on what you have earned and own
+export const limit = S => S.loan ? 0 : Math.min(40000, Math.floor((300 + S.earned * .6 + wage(S.job) * 25 + (S.life?.ch || 0) * 1500 + S.homes.reduce((a, h) => a + (h.own ? Math.max(0, h.paid - (h.debt || 0)) * .25 : 0), 0) + S.biz.reduce((a, b) => a + b.paid * .3, 0)) / 100) * 100); // what they lend depends on what you have earned and own
 export const lend = (S, n) => { S.loan = { left: n, due: Math.ceil(n * (1 / TERM + RATE * 1.2)) }; S.acc += n };
 export class Bank {
   constructor(E) { this.E = E }
