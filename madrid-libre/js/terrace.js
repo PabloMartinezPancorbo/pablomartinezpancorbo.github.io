@@ -1,0 +1,9 @@
+// The raised ground of Moncloa: the terrace of the Air Force headquarters with its two flights of steps, and the platform over the second way into the interchange. Only heights, because the world needs them before anything is drawn. u and v as in ramp.js.
+import { loc, at } from './ramp.js';
+const EDGE = [[-12, -75], [50, -74], [75, -72.5], [100, -70], [125, -66.5], [151, -65.5]]; // where the pavement ends
+export const foot = v => { let i = 0; while (i < EDGE.length - 2 && v > EDGE[i + 1][0]) i++; const [a, b] = [EDGE[i], EDGE[i + 1]]; return a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, (v - a[0]) / (b[0] - a[0]))) }, WALL = 5.2, V0 = -7.6, V1 = 151, BACK = -131.6, STAIR = [[-6.6, 9.4], [60.6, 83]], N = 14, wall = v => foot(v) - WALL, top = W => W.hz(...at(-75, 72)) + 2.4;
+export const J = { u0: -32, u1: -25.8, u2: -16, u3: -11.6, v0: -65, v1: -43.4, v2: -31.2, n: 17 }, jtop = W => W.hz(...at(-32, -48)) + 3.1; // street front, head of the steps, back, end of the steps behind
+export function raised(W, x, z) {
+  if (x > -2290 && x < -2148 && z > -1706 && z < -1525) { const [u, v] = loc(x, z); if (v < V0 || v > V1 || u < BACK) return null; const w = wall(v); if (u < w) return top(W); for (const [a, b] of STAIR) if (v > a && v < b) { const f = foot((a + b) / 2), t = (f - u) / WALL * N; if (t > 0) { const g = W.hz(...at(f, (a + b) / 2)) + .1, T = top(W); return Math.max(W.hz(x, z) + .14, g + (T - g) * Math.min(N, Math.ceil(t)) / N) } } return null }
+  if (x > -2230 && x < -2183 && z > -1784 && z < -1734) { const [u, v] = loc(x, z); if (v < J.v0 || v > J.v2 || u < J.u0 || u > J.u3) return null; const T = jtop(W), g = W.hz(x, z) + .14, go = (t, n) => Math.max(g, g + (T - g) * Math.min(n, Math.ceil(t)) / n); if (v > J.v1 && u < J.u1) return go((u - J.u0) / (J.u1 - J.u0) * J.n, J.n); if (u > J.u2) return v < J.v1 ? go((J.u3 - u) / (J.u3 - J.u2) * 12, 12) : null; return T } return null
+}
