@@ -6,7 +6,7 @@ import { eur, hash } from './economy.js';
 import { FAULTS } from './faults.js';
 import { bill, mend } from './ownership.js';
 const $ = i => document.getElementById(i), cl = (v, a, b) => Math.min(b, Math.max(a, v)), hyp = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
-export const RANGE = { scooter: 250, moto: 320, micro: 270, hatch: 380, sedan: 540, estate: 500, coupe: 520, suv: 480, van: 360, sport: 600, taxi: 480, police: 560, ambulance: 420, truck: 420, bus: 400, heli: 420, skycar: 350, aerocab: 300, tiltwing: 600, podcar: 320 };
+export const RANGE = { gorrion: 340, cierzo: 680, terral: 560, vendaval: 480, scooter: 250, moto: 320, micro: 270, hatch: 380, sedan: 540, estate: 500, coupe: 520, suv: 480, van: 360, sport: 600, taxi: 480, police: 560, ambulance: 420, truck: 420, bus: 400, heli: 420, skycar: 350, aerocab: 300, tiltwing: 600, podcar: 320 };
 export const DRAIN = 10; // the clock of the game runs about 36 times faster than ours; the battery, ten times
 export const FAST = .05, SLOW = .025, LEAST = 100; // share of a full charge each second: 20 seconds at a plug, 40 over a wireless bay
 export const reach = (t, soh = 1) => Math.max(LEAST, (RANGE[t] || 400) * soh);
