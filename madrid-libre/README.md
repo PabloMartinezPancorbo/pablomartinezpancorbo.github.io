@@ -128,6 +128,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Cats | `cat.js` and `cat.json`: body, layered fur, coats and movement (sculpted by `tools/cat.py`); `strays.js` where they are and what they do |
 | Map at the wheel | `drivemap.js` the panel, and `guide()`, which finds the next corner on any line of points |
 | Electric cars and self-driving | `ev.js` the four bodies and their wheels, worked out from a few curves; `pilot.js` where the car goes and what it is about to do; `pathview.js` the screen and the blue way on the road |
+| Speed | `split.js` cuts the monuments, baked as one mesh per material for the whole city, into blocks of the map, so that only those in sight are drawn; on phones the shadows are redrawn every other picture |
 | Fronts | `facades.js`: ten more sheets of wall, the zones they belong to, glazed bays, mansards, set-back top floors and roof boxes; `tex.js` paints all the sheets and `world.js` puts them on the volumes |
 | Views from the towers | `highrise.js` lobbies and floors; `vista.js` the living city behind their windows |
 | Family | `kin.js` the ways, the times, the stories and trust, without graphics; `family.js` what you see and say; `child.js` and `child.json` the children (sculpted by `tools/child.py`) |
@@ -161,6 +162,8 @@ The code is written in English and translated when it reaches the screen. Add or
 ### Checking the economy
 
 `node --experimental-default-type=module tools/eco_test.mjs` plays years of rent, mortgages, loans and shops without the game, and fails if money can be made from nothing or a debt never ends.
+
+`python3 tools/drive_test.py` lets a self-driving car do eight real routes in a browser, and fails if it does not arrive, runs a red light or touches a person (needs Playwright).
 
 ### Data files and tools
 
