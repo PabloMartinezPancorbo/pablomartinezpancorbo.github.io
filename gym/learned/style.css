@@ -212,3 +212,26 @@ section.arcade-intro{padding-top:clamp(1.5rem,4.5vw,4rem);padding-bottom:clamp(2
 .science-integrity{border-left:4px solid var(--apple);background:#faf1e8;padding:clamp(.9rem,2.4vw,1.7rem);margin-top:2.2rem;color:#433832}.science-integrity h3{margin-bottom:.6rem;color:#8e344b}.science-integrity p{max-width:95ch;font-size:.95rem}.science-integrity a{color:#8e344b;font-weight:600;font-size:.86rem}
 @media(max-width:800px){.science-lanes,.science-case,.forensic-grid,.forensic-bottom{grid-template-columns:1fr}.science-lanes h3{min-height:0}.science-lanes article{padding:1rem}.level-diagram{height:6.3rem}}
 @media(max-width:480px){.scompare>div{grid-template-columns:minmax(0,1fr) 2.8rem 5.2rem;gap:.25rem}.scompare small{font-size:.65rem}.probe-controls button{font-size:.76rem}.forensic-head h3{font-size:1.5rem}}
+
+/* Narrative opening, game-specific entry and an inspectable network in depth. */
+.arcade-heading .hero-tagline{max-width:28ch!important;margin:1.1rem 0 .85rem!important;font:500 clamp(1.35rem,2.4vw,2.1rem)/1.18 Pixelify,sans-serif!important;color:var(--leaf)!important}
+.opening-story p{font-size:clamp(.95rem,1.3vw,1.09rem)!important}
+.opening-links{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:1rem}
+.opening-links a{font-size:.84rem;font-weight:500;color:#e3efce;text-underline-offset:.25em;padding:.35rem 0}
+#cartridge-reader{scroll-margin-top:1rem}
+.cartridge-links{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.85rem}
+.arcade-shell{transform-origin:50% 20%}
+@media(prefers-reduced-motion:no-preference){
+  .arcade-shell{animation:arcade-unfold .75s cubic-bezier(.15,.7,.2,1) both}
+  @keyframes arcade-unfold{from{transform:perspective(1300px) rotateX(7deg) translateY(10px);opacity:.88}to{transform:none;opacity:1}}
+}
+.brain-view-controls{display:flex;align-items:center;justify-content:space-between;gap:.8rem 1.2rem;flex-wrap:wrap;margin:0 0 1.1rem}
+.brain-view-switch{display:flex;gap:.35rem}
+.brain-view-switch button{font-size:.84rem;min-height:44px;border:1px solid #769f80;border-radius:4px;color:#d4e5cf;padding:.4rem .8rem}
+.brain-view-switch button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#152c20}
+.brain-orbit{display:flex;gap:.7rem;align-items:center;font-size:.84rem;color:#c5dbc4;max-width:100%}
+.brain-orbit input{width:clamp(100px,17vw,220px);accent-color:var(--leaf);min-height:44px}
+.brain-orbit output{min-width:3ch;text-align:right;font-variant-numeric:tabular-nums}
+.brain-orbit:has(input:disabled){opacity:.5}
+#brain-canvas{aspect-ratio:780/330}
+@media(max-width:640px){.opening-links{gap:.15rem .8rem}.brain-orbit{width:100%}.brain-orbit input{flex:1;min-width:0}.brain-view-switch button{font-size:.82rem}}
