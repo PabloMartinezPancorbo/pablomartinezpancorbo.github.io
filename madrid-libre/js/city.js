@@ -1,5 +1,6 @@
 // The rest of the city: 887 tiles of 800 m around the hand-finished centre, loaded near the camera and dropped behind it, with a light skyline and a coloured ground beyond them.
 import * as T from 'three';
+import { tileBudget } from './polish.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rng } from './tex.js';
 import { PAINT } from './cars.js';
@@ -76,7 +77,7 @@ export class City {
   }
   update(c, v) {
     if (this.W.G && !this.W.G.run && !this.pin && this.W.G.ready) this.pin = this.W.G.whereTo(); else if (this.W.G?.run && this.pin && !this.asking) this.pin = null; const q = this.W.q, R = this.R ||= q.hi ? 1500 : q.post ? 900 : 560, x = c.x, z = c.z; if ((this.fr = (this.fr | 0) + 1) % 12 == 1) { for (const [, i, j] of this.wanted(x + (v?.x || 0) * 3, z + (v?.z || 0) * 3, R)) { if (this.busy.size > 5) break; this.ask(i, j) } for (const t of [...this.on.values()]) if (this.dist(t.i, t.j, x, z) > R + 330 && !(this.pin && this.dist(t.i, t.j, this.pin.x, this.pin.z) < 300)) { this.drop(t); break } for (const t of [...this.busy.values()]) if (t !== this.cur && this.dist(t.i, t.j, x, z) > R + 500 && !(this.pin && this.dist(t.i, t.j, this.pin.x, this.pin.z) < 300)) this.busy.delete(t.id) }
-    if (this.busy.size) { let d = 1e9; for (const t of this.busy.values()) if (t.job) d = Math.min(d, this.dist(t.i, t.j, x, z)); this.work(d < 120 ? 14 : q.post ? 5 : 3.5, x, z) } this.skyline(c)
+    if (this.busy.size) { let d = 1e9; for (const t of this.busy.values()) if (t.job) d = Math.min(d, this.dist(t.i, t.j, x, z)); this.work(tileBudget(d < 120, q.post, this.W.G?.lag), x, z) } this.skyline(c)
   }
   // ---------- beyond the tiles
   mark() { const J = this.J, a = this.flag, [i0, , j0] = this.ti; a.fill(0); for (const t of this.on.values()) a[((t.j - j0) * this.nx + t.i - i0) * 4] = 255; if (this.ft) this.ft.needsUpdate = true; this.fx = null }
