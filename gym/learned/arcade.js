@@ -20,6 +20,15 @@
     if (scroll && innerWidth <= 640) document.getElementById('cartridge-reader').scrollIntoView({behavior: reduced.matches ? 'auto' : 'smooth', block:'start'});
   }
   cards.forEach(c => c.addEventListener('click', () => select(c.dataset.game, true)));
+  // A hub link selects the relevant experiment before the fragment scrolls.
+  function openJourney() {
+    const requested = new URLSearchParams(location.search).get('game');
+    if (!cards.some(c => c.dataset.game === requested)) return;
+    if (phase !== 'All games') phaseButtons.find(b => b.dataset.phase === 'All games')?.click();
+    select(requested);
+  }
+  openJourney();
+  window.addEventListener('popstate', openJourney);
   phaseButtons.forEach(b => b.addEventListener('click', () => {
     phase = b.dataset.phase;
     phaseButtons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
