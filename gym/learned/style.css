@@ -42,3 +42,62 @@ details{margin-top:1rem}summary{cursor:pointer;min-height:44px;display:flex;alig
 .end{background:var(--pine);color:var(--pale);text-align:center}.end h2{font-size:clamp(3rem,8vw,6.5rem);max-width:none}.end p{margin:1.1rem auto}.links a{margin:0 .9rem;display:inline-block}
 footer{background:var(--deep);color:#b9d3c6;padding:2rem var(--pad);font-size:.92rem}footer p{max-width:100ch;margin:0}
 @media (max-width:900px){.hero{grid-template-columns:1fr;gap:1.4rem}.intro p{margin:.9em 0 1em}#wall{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:.9rem .6rem}#wall b{font-size:.95rem}.inside,.split,.duo,.bars,.three{grid-template-columns:1fr}.eyesight{grid-template-columns:1fr}.drow{grid-template-columns:1fr;gap:0;padding-top:.5rem}.dtrack{height:1.8rem}}
+
+
+/* The story opens with a single arcade cabinet, then returns to the original Snake experiment. */
+.arcade-intro{color:var(--pale);background:radial-gradient(ellipse at 70% 0%,#2c6150 0,transparent 48%),var(--deep)}
+section.arcade-intro{padding-top:clamp(1.5rem,4.5vw,4rem);padding-bottom:clamp(2.5rem,5vw,4rem)}
+.arcade-heading,.arcade-shell,.arcade-caption,.cartridge-reader,.chapter-link{max-width:82rem;margin-left:auto;margin-right:auto}
+.arcade-heading{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1rem,5vw,5rem);align-items:end;margin-bottom:2.3rem}
+.arcade-heading h1{font-size:clamp(3.1rem,6.5vw,6.6rem);line-height:.9;max-width:19ch;text-wrap:initial;color:#f4f7df;letter-spacing:-.035em}
+.arcade-kicker{font:600 .78rem/1.3 Rubik,system-ui,sans-serif;letter-spacing:.15em;color:var(--lemon);margin:0 0 1rem}
+.arcade-heading p:not(.arcade-kicker){font-size:clamp(1rem,1.45vw,1.2rem);line-height:1.5;margin:0 0 .75em;color:#d9e8d7}
+.arcade-heading p:last-child{margin-bottom:0}
+.arcade-shell{background:#263a37;border:1px solid #587268;border-radius:20px 20px 48px 20px;box-shadow:0 14px 0 #0a1c18,0 24px 44px #0006,inset 0 2px 0 #82968b33;padding:clamp(.75rem,2vw,1.5rem);overflow:hidden}
+.marquee{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.15rem .2rem 1rem;flex-wrap:wrap;font:600 1rem/1.2 Pixelify,Rubik,sans-serif;letter-spacing:.07em;color:#dbebc6}
+.power-light{display:inline-block;width:10px;height:10px;background:var(--lemon);border-radius:50%;box-shadow:0 0 12px #ffe45c8c;margin-right:.4rem}
+.arcade-controls{display:flex;align-items:center;gap:.75rem;font:400 .78rem/1.2 Rubik,sans-serif;letter-spacing:0}
+#arcade-pause{font:500 .8rem Rubik,sans-serif;min-height:38px;padding:.4rem .65rem;border:1px solid #94b4a4;border-radius:4px;color:#f0f7e4}
+.phase-nav{display:flex;gap:.4rem;flex-wrap:wrap;padding:.8rem 0;border-top:1px solid #61786f}
+.phase-nav button{font-size:.8rem;min-height:40px;padding:.4rem .75rem;border:1px solid #799083;border-radius:4px;color:#e3e8cf}
+.phase-nav button[aria-pressed=true]{color:#152921;background:var(--leaf);border-color:var(--leaf);font-weight:600}
+#phase-description{margin:0 0 .9rem;font-size:.92rem;color:#e0e9d8;max-width:75ch;min-height:1.6em}
+.cabinet-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;background:#0a1919;border-radius:12px;padding:10px;box-shadow:inset 0 2px 12px #000b;align-items:stretch}
+.cabinet{position:relative;padding:5px 5px 7px;background:#172e2b;border:1px solid #435d53;border-radius:6px;text-align:left;min-width:0;display:flex;flex-direction:column;gap:.2rem;transition:border-color .16s,background .16s}
+.cabinet:hover{background:#203e34;border-color:#a6cb89}
+.cabinet[aria-pressed=true]{border:2px solid var(--lemon);padding:4px 4px 6px;background:#214236;box-shadow:0 0 0 1px #ffe45c55}
+.cabinet-screen{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:#101d20;overflow:hidden;border:1px solid #38504f;border-radius:3px;position:relative}
+.cabinet-screen svg,.cabinet-screen canvas{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.cabinet-screen svg{max-height:100%;background:#122426}
+.cabinet-screen canvas{position:absolute;inset:0;background:#101c23}
+.cabinet-screen canvas[hidden],.cabinet-screen svg[hidden],.cabinet[hidden],.cartridge[hidden]{display:none!important}
+.cabinet-name{font:600 clamp(.82rem,1.3vw,1.06rem)/1.15 Pixelify,Rubik,sans-serif;padding:.25rem .15rem 0;color:#f4f5d8}
+.cabinet-meta{display:flex;align-items:center;justify-content:space-between;gap:.2rem;font:400 .65rem/1.2 Rubik,sans-serif;color:#a8c4b6;padding:0 .15rem;flex-wrap:wrap;margin-top:auto}
+.demo-label{color:#b8bdaf;white-space:nowrap}
+.demo-label.is-live{color:var(--leaf);font-weight:600}
+.demo-label.is-live::before{content:"";display:inline-block;width:6px;height:6px;margin-right:4px;border-radius:50%;background:var(--leaf)}
+.console-strip{display:flex;align-items:center;gap:13px;padding:.9rem .35rem 0;justify-content:flex-end}
+.console-dpad{margin-right:auto;color:#101f20;text-shadow:0 2px #81918866;font-size:2.5rem;line-height:.8}
+.console-grille{display:block;width:56px;height:16px;background:repeating-linear-gradient(110deg,#0c1f1d 0 3px,transparent 3px 8px);opacity:.8}
+.console-round{width:23px;height:23px;border-radius:50%;background:#c65244;box-shadow:0 3px #101919,inset 0 2px #ef947d;transform:translateY(-1px)}
+.console-round.gold{background:#e2a748;box-shadow:0 3px #101919,inset 0 2px #ffe19a;transform:translateY(-8px)}
+.arcade-caption{font-size:.86rem;color:#a7c5b6;max-width:82rem;margin-top:1.55rem;margin-bottom:1.4rem}
+.cartridge-reader{border:1px solid #6c9681;border-radius:8px;background:#19372f;overflow:hidden}
+.cartridge{display:grid;grid-template-columns:1.05fr 1.3fr 1.2fr;gap:clamp(1rem,3vw,2.5rem);padding:clamp(1rem,2.7vw,2.2rem);align-items:start}
+.cartridge .type{font-size:.68rem;text-transform:uppercase;letter-spacing:.09em;font-weight:600;color:var(--leaf)}
+.cartridge h2{font-size:clamp(2rem,3.3vw,3rem);margin:.55rem 0;max-width:none}
+.cartridge h3{font:600 .87rem/1.25 Rubik,sans-serif;color:var(--leaf);margin:.25rem 0 .4rem}
+.cartridge p{font-size:.96rem;color:#e5ebd8;line-height:1.55;margin:0 0 1.05rem}
+.cartridge p:last-child{margin-bottom:0}
+.cartridge-result{border-left:1px solid #65806c;padding-left:clamp(1rem,2.5vw,2rem)}
+.cartridge-result p{color:#fff3b2}
+.cartridge a{color:var(--lemon);font-size:.9rem;font-weight:500}
+.play-link{display:inline-block;margin-top:.35rem;text-decoration:none;border:1px solid #b9de83;padding:.55rem .9rem;border-radius:4px}
+.play-link:hover{background:#315847}
+.chapter-link{display:block;text-align:center;margin-top:1.8rem;color:var(--leaf);font-weight:500}
+#snake-story{border-top:1px solid #739b72;background:linear-gradient(130deg,#183d34,#153b33 65%)}
+#snake-story .intro h2{font-size:clamp(2.8rem,5vw,4.9rem);max-width:none}
+.snake-kicker{margin-bottom:1.1rem}
+@media(max-width:1000px){.cabinet-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.arcade-heading{grid-template-columns:1fr 1fr}.cartridge{grid-template-columns:1fr 1.5fr}.cartridge-result{grid-column:1/-1;border-left:0;border-top:1px solid #65806c;padding:1rem 0 0}}
+@media(max-width:640px){.arcade-heading{grid-template-columns:1fr;gap:1.25rem;margin-bottom:1.4rem}.arcade-heading h1{font-size:clamp(3rem,11vw,4.5rem)}.cabinet-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px}.phase-nav button{font-size:.74rem;padding:.35rem .55rem}.cabinet-name{font-size:.96rem}.cabinet-meta{font-size:.69rem}.cartridge{grid-template-columns:1fr;gap:1.2rem}.cartridge-result{grid-column:auto}.arcade-shell{border-radius:12px 12px 28px 12px}.marquee{font-size:.9rem}.arcade-controls{gap:.5rem}.arcade-caption{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.cabinet{transition:none}}
