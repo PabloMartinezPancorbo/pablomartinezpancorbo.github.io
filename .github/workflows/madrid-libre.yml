@@ -1,8 +1,6 @@
 name: Madrid Libre plays itself
+# Started by hand. To run it on every update, add under `on:` a push to main with paths madrid-libre/**
 on:
-  push:
-    branches: [main]
-    paths: ['madrid-libre/**', '.github/workflows/madrid-libre.yml']
   workflow_dispatch:
 permissions:
   contents: read
