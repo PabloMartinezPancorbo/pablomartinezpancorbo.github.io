@@ -16,10 +16,13 @@ export const mood = v => v.l > 0 || v.c < 60 ? 'bad' : v.c < 420 ? 'thin' : v.c 
 export function live(r, n, day, H = {}) {
   const v = r.v, k = i => hash(r.sd * 7 + day, 900 + i); let e = null; const say = q => { e = q; v.e = [q, day] }, job = j => { r.j = j; n.job = j };
   if (v.z && !H.shop?.(v.z, r)) { v.z = 0; job('none'); say('shut') } if (v.h && !H.flat?.(v.h, r)) { v.h = 0; v.r = Math.round(12 + hash(r.sd, 64) * 9); say('out') }
-  const works = !/none|retired|study/.test(n.job), sick = r.out > day, two = v.b ? 1 : 0; v.c += pay(n) * (sick ? .7 : 1) - (v.o ? 7 : v.r) * (two ? .6 : 1) - LIVE * (two ? .88 : 1) - (v.c > 500 ? (v.c - 500) * .009 : 0) + (k(0) - .5) * 10;
+  const works = !/none|retired|study/.test(n.job), sick = r.out > day, two = v.b ? 1 : 0, income = v.z && H.wage ? H.wage(v.z, r) : pay(n) * (sick ? .7 : 1), charge = v.h && H.rent ? H.rent(v.h, r) : null, due = Number.isFinite(charge) ? Math.max(0, Math.round(charge)) : null;
+  const housing = due === null ? (v.o ? 7 : v.r) * (two ? .6 : 1) : Math.min(due, Math.max(0, Math.floor(v.c + income)));
+  v.rentPaid = due === null ? undefined : housing; v.c += income - housing - LIVE * (two ? .88 : 1) - (v.c > 500 ? (v.c - 500) * .009 : 0) + (k(0) - .5) * 10;
   if (e) { /* one thing a day */ } else if (works && !v.z && k(1) < .004) { job('none'); say('fired') } else if (n.job == 'none' && !v.z && k(1) < .05) { job(['shop', 'office', 'driver', 'night', 'remote'][k(2) * 5 | 0]); say('hired') } else if (k(3) < .016) { v.c -= 90 + k(4) * 220 | 0; if (v.c < 200) say('bill') }
   else if (!v.b && !n.old && k(5) < .012) { const m = H.mate?.(r); if (m?.v && !m.v.b) { v.b = m.id; v.bn = m.n; m.v.b = r.id; m.v.bn = r.n; m.v.e = ['love', day]; say('love') } } else if (v.b && k(5) < .0022) { H.split?.(v.b, r, day); v.b = 0; say('split') }
-  if (v.c < 0) { v.c = 0; if (!v.o) { v.l++; if (v.l == 3 && !e) say('late'); if (v.l == 14) { say('leave'); if (!v.h) r.gone = day + 4 } } } else if (v.l && v.c > 40) { v.l = Math.max(0, v.l - 2); v.c -= 20; if (!v.l && r.gone > day) r.gone = 0 }
+  if (due !== null) { v.c = Math.max(0, v.c); if (housing < due) { v.l++; if (v.l == 3 && !e) say('late'); if (v.l == 14) say('leave') } else if (v.l) v.l = Math.max(0, v.l - 1) }
+  else if (v.c < 0) { v.c = 0; if (!v.o) { v.l++; if (v.l == 3 && !e) say('late'); if (v.l == 14) { say('leave'); if (!v.h) r.gone = day + 4 } } } else if (v.l && v.c > 40) { v.l = Math.max(0, v.l - 2); v.c -= 20; if (!v.l && r.gone > day) r.gone = 0 }
   if (v.x && v.c > 380) { const q = Math.min(v.x, Math.round(v.c - 300)); v.c -= q; v.x -= q; v.paid = (v.paid || 0) + q; if (!v.x) say('back') } else if (!v.o && !v.h && !v.x && works && v.c > DOWN) { v.c -= DOWN - 300; v.o = 1; v.r = 0; say('bought') }
   v.c = Math.round(v.c * 100) / 100; v.d = day; return e }
 export function lend(r, eur) { const v = r.v; v.c += eur; v.x = (v.x || 0) + eur; v.l = 0; if (r.gone) r.gone = 0 }
