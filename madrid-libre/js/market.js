@@ -1,0 +1,20 @@
+// Where a shop's money comes from. Every neighbourhood has a purse: it fills when people there have work, your shops included, and empties when they lose it, and it decides how many come in and what they buy. The neighbours you know spend their own wages, and what they spend in your shop is counted coin by coin.
+// Rules only, no graphics, so that tools/eco_test.mjs can play years of it.
+const hash = (a, b = 0) => { let t = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x6d2b79f5 | 0, 0xc2b2ae35); t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296 }, cl = (v, a, b) => Math.max(a, Math.min(b, v));
+// what one customer leaves, in euros, and how much of a treat it is: 0 = bread, bought in any month; 1 = jewels, the first thing to be given up
+export const GOODS = { bakery: [4, .1], books: [15, .7], clothes: [32, .8], churros: [5, .5], fruit: [9, .05], shoes: [48, .7], bikes: [70, .8], gelato: [5, .6], jewels: [140, 1], music: [60, .9], market: [24, .05], accessories: [18, .8], hardware: [14, .3], cinema: [10, .7], falafel: [8, .4], flowers: [16, .8], hats: [26, .8], toys: [21, .7], cafe: [6, .5], hair: [20, .4], pizza: [14, .6], deli: [13, .3], paper: [6, .4], motos: [160, .8], gifts: [16, .8], ramen: [14, .6], laundry: [11, .1], tech: [75, .7], hotel: [80, .6], skate: [40, .8], bags: [38, .8], sports: [34, .7] };
+const WEEK = [.93, .92, .95, 1, 1.12, 1.26, .82]; // Monday to Sunday; adds up to seven
+export const POOR = .9, RICH = 1.1, key = s => { let h = 7; for (const c of s || '') h = Math.imul(h, 31) + c.codePointAt(0) | 0; return h };
+export const climate = (area, day) => { const k = key(area), t = day / 16 + hash(k, 5), i = Math.floor(t), f = t - i, u = f * f * (3 - 2 * f); return (hash(k, i) * (1 - u) + hash(k, i + 1) * u - .5) * .34 }; // good and bad months, which come and go slowly
+export const purse = (S, area, day = S.day) => cl(1 + climate(area, day) + (S.hood?.[area] || 0), .65, 1.4);
+export function hoods(S) { // one day: the wages you pay stay in the neighbourhood, and a shop with its shutter down takes something away
+  const H = S.hood ||= {}, W = {}; for (const b of S.biz) W[b.area] = (W[b.area] || 0) + (b.staff ? b.staff * .01 : -.05); for (const a of new Set([...Object.keys(H), ...Object.keys(W)])) { const v = (H[a] || 0) + (cl(W[a] || 0, -.15, .1) - (H[a] || 0)) * .14; if (!W[a] && Math.abs(v) < .003) delete H[a]; else H[a] = Math.round(v * 1e4) / 1e4 }
+}
+// what a neighbour has left to enjoy on a day like this. need is what everybody spends in any case, here or there
+export const need = 23, treat = (v, k) => Math.round(({ bad: 0, thin: 7, fine: 11, good: 19 })[v] * (.6 + k * .8) * 100) / 100;
+export const factors = (b, cat, day, x = {}) => { // what helps and what harms today, as multipliers
+  const [, luxury] = GOODS[cat] || [10, .5]; return { purse: (x.p ?? 1) ** (.35 + luxury * 1.2), week: day ? WEEK[(day - 1) % 7] : 1, rain: 1 - .3 * cl(x.rain || 0, 0, 1) * (/hotel|cinema/.test(cat) ? -.4 : 1), rivals: b.riv == null ? 1 : 1.08 - .055 * Math.min(4, b.riv) } };
+export function visit(cat, gross, till, w, own) { // money into people: how many bought, and how many left because nobody could serve them
+  const [t] = GOODS[cat] || [10], n = Math.round(gross / (t * till)) + (own?.n || 0), lost = w > 0 && w < 1 ? Math.round(n * (1 / w - 1) * .8) : 0; return { n, lost } }
+export const why = (f, d, b) => [f.purse < .93 ? 'poor' : f.purse > 1.07 ? 'rich' : '', f.rain < .92 ? 'rain' : '', b.riv > 2 ? 'rivals' : '', d.lost > d.n * .12 ? 'hands' : '', b.rep < .35 ? 'name' : b.rep > .75 ? 'loved' : ''].filter(Boolean);
+export const WHY = { poor: 'The neighbourhood is short of money and people buy less.', rich: 'People around here have work and feel like spending.', rain: 'The rain kept people at home.', rivals: 'Other shops like yours are very close.', hands: 'Some left because nobody could serve them. One more employee would help.', name: 'The shop does not have a good name yet.', loved: 'People speak well of the shop.' };

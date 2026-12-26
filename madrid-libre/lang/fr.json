@@ -3341,5 +3341,26 @@
 "Le bras robotisé",
 "Emballer un colis",
 "Trier les pièces par couleur"
+],
+[
+"market",
+"Le quartier manque d'argent et les gens achètent moins.",
+"Ici, les gens ont du travail et envie de dépenser.",
+"La pluie a retenu les gens chez eux.",
+"D'autres magasins comme le vôtre sont tout près.",
+"Certains sont partis car personne ne pouvait les servir. Un employé de plus aiderait.",
+"Le magasin n'a pas encore bonne réputation.",
+"Les gens disent du bien du magasin.",
+"Hier, {0} clients sont entrés.",
+"Qui vient, et pourquoi",
+"Clients ces derniers jours : {0}.",
+"Il n'a pas encore ouvert une journée entière avec vous.",
+"Argent dans le quartier : peu.",
+"Argent dans le quartier : beaucoup.",
+"Argent dans le quartier : comme d'habitude.",
+"Ce que vos connaissances ont dépensé ici",
+"Ça va ?",
+"Que s'est-il passé ?",
+"Doucement, prenez votre temps."
 ]
 ]
