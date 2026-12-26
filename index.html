@@ -17,7 +17,7 @@
     document.documentElement.classList.add('js');
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
   </script>
-  <link rel="stylesheet" href="assets/portfolio.css?v=13">
+  <link rel="stylesheet" href="assets/portfolio.css?v=14">
   <script defer src="assets/portfolio.js?v=7"></script>
   <script defer src="assets/knot.js?v=2"></script>
 </head>
@@ -443,10 +443,13 @@
           <span class="eyebrow out">Reinforcement learning</span><h3>Retro RL Gym</h3>
           <p>Play ten games in your browser, from Snake to chess, and watch agents learn them: lookup tables, DQN, PPO and a network that learns straight from the pixels.</p>
         </a>
-        <a href="madrid-libre/" data-category="games">
+        <div class="project" data-category="games">
+        <a href="madrid-libre/">
           <span class="eyebrow out">3D open world</span><h3>Madrid Libre</h3>
           <p>Live a day in Madrid at true scale, from Barajas to Vallecas: pick a career, ride the metro and buses, shop, explore interiors or fly over the rooftops. Built from open data on 300,000 building volumes and the real street network.</p>
         </a>
+          <a class="more" href="madrid-libre/making/">How it was built</a>
+        </div>
         <a href="LLM_architecture_explained.html" data-category="ai learning">
           <span class="eyebrow out">AI architecture</span><h3>Transformers at Work</h3>
           <p>Follow a sentence through a real transformer running in your browser, in 3D. Then see the same block in LLMs, BERT, vision transformers, diffusion models and GANs.</p>
