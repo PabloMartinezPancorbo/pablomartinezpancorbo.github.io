@@ -3313,5 +3313,19 @@
 "Sicherheitsberater",
 "Sicherheitschef",
 "Bewegung {0} von 3"
+],
+[
+"performance",
+"Leistungstest",
+"Steig aus, beende deine Schicht und geh zuerst nach draußen",
+"Es läuft mit voller Geschwindigkeit",
+"Der Prozessor ist die Grenze",
+"Der Grafikchip ist die Grenze",
+"Bilder pro Sekunde im Schnitt",
+"in den langsamsten Momenten",
+"Einstellung verwenden: {0}",
+"Ergebnisse kopieren",
+"Kopiert",
+"Füge es ein, wo du willst"
 ]
 ]
