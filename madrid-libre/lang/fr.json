@@ -3313,5 +3313,19 @@
 "Conseiller en sécurité",
 "Chef de la sécurité",
 "Mouvement {0} sur 3"
+],
+[
+"performance",
+"Test de performance",
+"Descendez de voiture, finissez votre service et sortez d'abord",
+"Tout tourne à pleine vitesse",
+"Le processeur est la limite",
+"La puce graphique est la limite",
+"images par seconde en moyenne",
+"aux moments les plus lents",
+"Utiliser le réglage : {0}",
+"Copier les résultats",
+"Copié",
+"Collez-le où vous voulez"
 ]
 ]

@@ -3313,5 +3313,19 @@
 "Asesor de seguridad",
 "Jefe de seguridad",
 "Movimiento {0} de 3"
+],
+[
+"performance",
+"Prueba de rendimiento",
+"Baja del coche, termina tu turno y sal a la calle primero",
+"Va a toda velocidad",
+"El límite es el procesador",
+"El límite es el chip gráfico",
+"imágenes por segundo de media",
+"en los momentos más lentos",
+"Usar el ajuste: {0}",
+"Copiar los resultados",
+"Copiado",
+"Pégalo donde quieras"
 ]
 ]

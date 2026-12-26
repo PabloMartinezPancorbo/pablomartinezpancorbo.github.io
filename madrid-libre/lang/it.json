@@ -3313,5 +3313,19 @@
 "Consulente per la sicurezza",
 "Capo della sicurezza",
 "Movimento {0} di 3"
+],
+[
+"performance",
+"Test delle prestazioni",
+"Scendi dall'auto, finisci il turno ed esci prima all'aperto",
+"Va alla massima velocità",
+"Il limite è il processore",
+"Il limite è il chip grafico",
+"immagini al secondo in media",
+"nei momenti più lenti",
+"Usa l'impostazione: {0}",
+"Copia i risultati",
+"Copiato",
+"Incollalo dove vuoi"
 ]
 ]
