@@ -170,6 +170,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Interiors | `rooms.js` the room itself, offices, police station; `house.js` flats with several rooms; `visit.js` the people who live in them, and police raids; `malls.js` shopping centres |
 | Shops | `shops.js` names, windows and prices (`SOLD`); `fitout.js` opens the right interior; `fit-food.js`, `fit-wear.js`, `fit-things.js` the 39 interiors; `kit.js` shared fittings; `stock.js` products and printed labels |
 | Screen, lessons, sound | `screen.js` upright or sideways, turning the page where phones refuse the lock; `teach.js`; `sound.js` synthesised audio |
+| Speed | `thin.js` draws only the repeated things in view, with coarser copies far away; `gauge.js` the performance test in the map menu, to run on a real phone |
 | Languages | `i18n.js` |
 
 ### Adding or changing text
@@ -181,6 +182,8 @@ The code is written in English and translated when it reaches the screen. Add or
 `node --experimental-default-type=module tools/g1_test.mjs PATH/mujoco.js` (from the npm package `@mujoco/mujoco` 4.2.0) makes the live robot stand, climb a slope, turn, take a push and get up from six falls.
 
 `node --experimental-default-type=module tools/eco_test.mjs` plays years of rent, mortgages, loans and shops without the game, and fails if money can be made from nothing or a debt never ends.
+
+`python3 tools/play_test.py` plays the whole game by itself: it walks and jumps in 36 places, goes in and out of 52 interiors, starts all 40 shifts, tries every vehicle and both robots, checks the saved game and fails if a place asks a phone for too many triangles. Name one part to run it alone (`walk rooms careers rides robots save load`).
 
 `python3 tools/drive_test.py` lets a self-driving car do eight real routes in a browser, and fails if it does not arrive, runs a red light or touches a person (needs Playwright).
 
