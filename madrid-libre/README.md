@@ -29,6 +29,7 @@ The whole city is open, about 23 x 25 km: Barajas, Vallecas, Ciudad Universitari
 - **Walk the whole train.** Every car is there, four or six depending on the line, joined by open gangways. The train bends at the joints when the tunnel curves.
 - **Skate.** Skateboards, longboards and roller blades, bought in the skate shop or seen under other people. Push, lean, roll downhill, and do tricks: ten of them, with points for chaining. Asphalt is quiet and fast, paving clacks, grass almost stops you.
 - **Carry things.** Small things go in the backpack, anything longer than a pair of shoes stays in the hands, and anything can be put down and picked up again.
+- **Drive from the driver’s seat.** Press V or the steering-wheel button to switch to a first-person 3D cockpit in enclosed road vehicles. Look around independently while driving. The wheel and hands turn with the actual steering, and the dashboard shows live speed, gear, battery and seat-belt state. The original chase camera and live rear-view HUD mirror are still available. The interior is an original generic design scaled to the car, not a reconstruction of any manufacturer’s cabin.
 - **Drive properly.** Real speed limits, a speed limiter, mirror, three headlight modes and a seat belt. Damage depends on speed, on what you hit and on the belt; bumps below 20 km/h do nothing. Police cars and ambulances have lights and a siren, and traffic pulls over for them.
 - **Get arrested.** Hands up, down on the knees, wrists behind the back, handcuffs. It works the same way when you are the officer.
 - **Mind the police.** Officers patrol on foot and by car. If they see you after you have knocked several people out or run them over, they treat you as dangerous: a warning first, and shots only if you keep moving, at the legs or at the tyres. Their cars follow without ramming, brake for people and never run anybody over.
@@ -54,8 +55,10 @@ The whole city is open, about 23 x 25 km: Barajas, Vallecas, Ciudad Universitari
 - **Go inside.** 39 kinds of shop, each with its own interior, stock and prices (all food is vegan), plus homes, offices, a police station with cells and two shopping centres.
 - **Ring at a stranger's door.** Flats have a hall, living room, separate kitchen, bathroom, bedroom and study. Whoever lives there is worried at first and calls the police if you ignore or threaten them. Kind words help; somebody single has a 30% chance of falling for you, decided once per home, and may ask you to stay the night. That shakes off one or two stars. With three or more, officers break the door in.
 - **Be driven.** Hail a taxi in the street as a passenger, or order a black Ubort (an invented app) that comes in under half a minute and costs less. Choose the destination on the map, then watch the city go by or skip the ride.
+- **Feel the city change.** Dawn and sunset have warmer light, cloud edges and atmospheric haze; rain and night change exposure and ambience. Parks have foliage and occasional bird calls, the plazas have a soft crowd bed, major roads have traffic rumble, transit rooms have mechanical ambience, and the airport has a distant aircraft bed. The synthesised ambience crossfades with distance, weather, the hour and being indoors or in a car.
 - **Mind the weather.** Now and then mist, drizzle or rain moves in. Wet ground has less grip for tyres and shoes, and sprinting on it can, rarely, put you on the floor.
 - **Start where you like.** On the title screen, carry on where you left off or pick a place: Puerta del Sol, Plaza Mayor, Cibeles, Plaza de Castilla, the airport and some thirty more.
+- **Walk among the locals.** In addition to existing queues and pedestrian avoidance, some anonymous, unscheduled pedestrians pause for brief face-to-face conversations without replacing schedules, followers, shop errands, emergency behaviour or crossing rules.
 - **Cross like a local.** People stay on the pavement and cross at zebras: at the lights they wait for the green man, elsewhere they raise a hand and wait until the cars stop. Drivers give way. Every crossing runs from kerb to kerb and is wider on wide streets; on main streets with lights they are painted the Madrid way, two rows of white squares behind a stop line, and side streets have plain white bars, with ribbed paving at both ends. None starts or ends in the road, lies on another one, or crosses a motorway.
 - **Find a home of your own.** Boards by the street doors say SE VENDE or SE ALQUILA. Visit the studio, flat or penthouse with a terrace, talk to the agent, and rent it, buy it or take out a mortgage. Prices follow the real price per square metre of each part of Madrid, divided by ten. You can let it to tenants or sell it later.
 - **Look after your money.** The bank keeps it safe, pays a little interest and lends according to what you earn. Every 24 hours you live, rent, mortgage, wages and income are settled. Miss too many bills and you lose the home.
@@ -91,6 +94,7 @@ On a phone, choose upright or sideways play on the title screen. The left thumb 
 | Z | In a police car or ambulance: lights, siren, off |
 | Q, O | Eat or heal, change outfit |
 | G, K, H | Seat belt, headlights, horn |
+| V | Switch between the driver’s seat and the exterior camera |
 | L, + and - | Speed limiter on or off, faster, slower |
 | J or C, N, M | Choose a life, drone, map |
 | P, U, Y | Call 112, open the phone, answer it |
@@ -181,6 +185,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Customers and crowds | `market.js` the purse of each neighbourhood, prices and what brings customers, without graphics; `flock.js` stepping aside, queues, shopping, running away, onlookers |
 | Speed | `thin.js` draws only the repeated things in view, with coarser copies far away; `gauge.js` the performance test in the map menu, to run on a real phone |
 | Presentation | `polish.js` camera damping, gait transitions, distance-driven footsteps, frame-time statistics and adaptive tile-building budgets |
+| Driving and city feel | `cockpit.js` player-only 3D cabin, `road-feel.js` axle contact, road grip and spring response, `city-feel.js` lighting profile, spatial audio mix and pedestrian interactions |
 | Languages | `i18n.js` |
 
 ### Adding or changing text
@@ -190,6 +195,8 @@ The code is written in English and translated when it reaches the screen. Add or
 ### Checking gameplay presentation
 
 `node --experimental-default-type=module tools/polish_test.mjs` checks camera clearance and resets, frame-rate-independent easing, footstep cadence and audio dispatch, frame-time reporting and streaming budgets. The map performance test also copies p95/p99 frame times and counts frames longer than 50/100 ms; repeat on the same device and quality setting for comparable measurements.
+
+`node --experimental-default-type=module tools/city_feel_test.mjs` checks handling, suspension, camera layout, weather lighting, location-aware audio and pedestrian interactions. With Three.js 0.170.0 available to Node, `node --experimental-default-type=module tools/cockpit_test.mjs` also builds actual cockpit geometry and checks first-person camera transforms, steering, visibility restoration and mode exclusion.
 
 ### Checking the economy
 

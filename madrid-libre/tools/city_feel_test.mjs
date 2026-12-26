@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import { roadGrip, steeringLock, axlePose, spring, bodyTargets, cabinLayout, wheelAngle, isCabinVehicle } from '../js/road-feel.js';
+import { atmosphereProfile, audioMix, pairChats, chatActive, chatPose, clearChat } from '../js/city-feel.js';
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
+assert.ok(roadGrip('road')>roadGrip('grass'));assert.ok(steeringLock(2.6,20,8.6,1)<steeringLock(2.6,5,8.6,1));assert.ok(steeringLock(2.6,15,8.6,.6)<steeringLock(2.6,15,8.6,1));
+const flat=axlePose(2,2,2,2,1.3,-1.5,.75);close(flat.y,2);close(flat.pitch,0);close(flat.roll,0);
+const hill=axlePose(3,3,1,1,2,-1,.85);close(hill.y,1+2/3);assert.ok(hill.pitch<0);
+assert.ok(axlePose(2,0,2,0,1,-1,.8).roll>0);
+const a=spring({x:0,v:0},1,.1,10);let b={x:0,v:0};for(let i=0;i<5;i++)b=spring(b,1,.02,10);close(a.x,b.x);close(a.v,b.v);
+const sport={L:4.4,W:2.2,h:1.17,m:1.35},saloon={L:4.62,W:1.83,h:1.45,m:1.4,g:[-1.72,-.95,.32,1.22]},truck={L:7.2,W:2.25,h:3.2,m:5};
+assert.ok(Math.abs(bodyTargets(sport,12,.5,5).lean)<Math.abs(bodyTargets(truck,12,.5,5).lean));
+for(const [s,t] of [[sport,'sport'],[saloon,'sedan'],[truck,'truck']]){const L=cabinLayout(s,t);assert.ok(L.eye.x>0&&L.eye.y<L.roof&&L.eye.z<L.wheel.z&&L.wheel.y<L.eye.y&&L.dashZ>L.eye.z)}
+close(wheelAngle(.6),-2.52);assert.equal(isCabinVehicle({s:{two:true},b:{},g:{}}),false);
+const noon=atmosphereProfile(12),gold=atmosphereProfile(18),rain=atmosphereProfile(18,1);assert.ok(gold.golden>noon.golden&&rain.golden<gold.golden);assert.ok(gold.exposure>=.82&&gold.exposure<=.95);
+const zones=[{id:'plaza',x:0,z:0,r:200},{id:'park',x:500,z:0,r:200},{id:'airport',x:1000,z:0,r:200}];
+const plaza=audioMix({x:0,hour:12},zones),park=audioMix({x:500,hour:12},zones),airport=audioMix({x:1000,hour:12},zones);
+assert.ok(plaza.voices>park.voices&&park.birds>plaza.birds&&airport.air>.09);
+assert.equal(audioMix({x:500,hour:2},zones).birds,0);assert.ok(audioMix({x:500,hour:12,rain:1},zones).birds<park.birds);assert.ok(audioMix({x:0,hour:12,enclosed:true},zones).voices<plaza.voices);assert.ok(audioMix({room:'platform'},zones).transit>.1);
+const p1={x:0,z:0,y:0,idle:3,v:0},p2={x:1.5,z:0,y:0,idle:2,v:0};
+assert.equal(pairChats([p1,p2],100,()=>true,()=>0),1);assert.ok(chatActive(p1,110));assert.notEqual(chatPose(p1,110),chatPose(p2,110));p2.zc={s:1};assert.equal(chatActive(p1,110),false);clearChat(p1,120);assert.equal(p2.chatPeer,null);assert.equal(pairChats([p1,p2],130,()=>true,()=>0),0);
+const queued={x:0,z:0,y:0,idle:3,v:0,q:{}},free={x:1.5,z:0,y:0,idle:2,v:0};assert.equal(pairChats([queued,free],200,()=>true,()=>0),0);
+const a1={x:0,z:0,y:0,idle:3,v:0},a2={x:1.5,z:0,y:0,idle:2,v:0};assert.equal(pairChats([a1,a2],100,()=>false,()=>0),0);
+console.log('Pass: steering/grip, asymmetric axles, suspension stability, cockpit dimensions, lighting, location audio, conversation lifecycle and queue exclusion.');
