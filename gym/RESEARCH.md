@@ -373,3 +373,9 @@ Research record: literature and source-code inspection on 2026-12-13, based on r
 - `gym/vale/questagent.js`: planner (quest stage → goal and action) + breadth-first route search over all rooms (screen edges, stairs, doorways, opened doors) + hand-off to the arena fighter. Walks past shielded knights and out-of-reach archers on the road, shields their arrows, steps fully into the boss room, follows room paths when the fighter gets stuck.
 - Result: 30/30 seeds finish the quest, mean 247 s of game time, mean 4 deaths. Arena agent unchanged at 29/30.
 - Bugs found by the agent: a stunned Warden still hurt on contact (its core is meant to be safe to strike); the Hall's knight before the boomerang made the hall a wall for 3-heart players (swapped for an archer); a new blocker spawning on the hero trapped them; my own swap had put the archer on a pillar (added a spawn-on-solid check).
+
+### Ember Vale: journey agent recheck (2026-12-22)
+- Recheck of the expanded game: every quest stage is still reachable, but the journey agent had dropped to 25/30 finished seeds and 5 of 11 test files failed.
+- Causes: circling a guarded knight forever; standing still while swapping between Frost Wand and boomerang; a bush between fighter and foe never cut; sidestepping into walls; detouring through a doorway mid-fight; starting the Frost Wand side quest from the gate or even the finale (bisected to 9e6526f); two brawl agents pushing head-on forever.
+- Fixes, agents only (game rules unchanged): break a knight standoff with a charged spin; back off while switching and prefer the tool in hand; cut bushes in fights; leave an optional fight after 6 s without damage; side quest only between the bow and the fortress gate; one agent yields after 40 frames nose to nose.
+- Result: 60/60 seeds, mean 369 s, 3.1 deaths; 10 of 11 test files pass. Open: journey-regression allows 12 room changes and one low-health start takes 13 (one death and walk back, not a loop).

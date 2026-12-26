@@ -105,7 +105,7 @@
           let k = x + ',' + y; while (prev.get(k) !== sx + ',' + sy && prev.get(k) !== null) k = prev.get(k);
           return k.split(',').map(Number);
         }
-        for (const [dx, dy] of DIRS) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS || prev.has(k) || !walkable(g, room, nx, ny)) continue; prev.set(k, x + ',' + y); q.push([nx, ny]); }
+        for (const [dx, dy] of DIRS) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS || prev.has(k) || !walkable(g, room, nx, ny)) continue; if ((nx === 0 || ny === 0 || nx === COLS - 1 || ny === ROWS - 1) && !(nx === ex && ny === ey)) continue; /* never detour through a doorway mid-fight */ prev.set(k, x + ',' + y); q.push([nx, ny]); }
       }
       return null;
     }
@@ -139,7 +139,9 @@
       const openChest = (room, id, x, y, label) => beside(room, x, y, 'talk', label);
       // Equipment-oriented profiles know about the optional coastal quest.
       // In races only treasure seekers take the detour; other racers stay focused.
-      if(P.items.bow&&!P.items.frostWand&&(!race||profileId==='treasure')){
+      // Its slot is after the bow and before the fortress: never turn back for it from the gate, the dungeon or the finale.
+      const coast=stage==='eye'&&(P.items.tideQuest||P.items.tidePearl||(!st.flags.gate&&here!=='over:2,-2'));
+      if(coast&&P.items.bow&&!P.items.frostWand&&(!race||profileId==='treasure')){
         if(P.items.tidePearl)return beside('over:-2,0',6,3,'talk','return the tide pearl to Oshara for the Frost Wand');
         if(!P.items.tideQuest)return beside('over:-2,0',6,3,'talk','learn the ice quest from Shaman Oshara');
         if(st.flags['clear:over:-2,1'])return openChest('over:-2,1','tide-pearl',7,8,'claim the earned tide pearl');
@@ -329,7 +331,12 @@
         const loot=Fight.pickup(g,race&&behind?{...profile,radius:Math.min(profile.radius,80),gem:Math.max(18,profile.gem-12)}:profile);
         if(loot){inp.dx=loot.dx;inp.dy=loot.dy;think('collect',loot.why,'none',loot.entity.item);return inp;}
       }
-      if (near.length || (shots && must) || (foes.length && must) || sword === 'charge' || sword === 'spin') {
+      // an optional fight where nobody has lost health for six seconds is going nowhere: walk on for a while
+      const tally = st.room + '|' + foes.length + '|' + hpSum + '|' + P.hp;
+      if (a.tally !== tally || !near.length && !a.leave) { a.tally = tally; a.idleFight = 0; } else a.idleFight++;
+      if (a.leave > 0) a.leave--;
+      if (a.idleFight > 360 && !must && sword === 'idle') { a.leave = 150; a.idleFight = 0; }
+      if ((near.length && !(a.leave > 0)) || (shots && must) || (foes.length && must) || sword === 'charge' || sword === 'spin') {
         const out = fight.act(g); a.thought = {...fight.thought, goal: 'fight', why: fight.thought.why}; a.held = {};
         // the fighter steers in straight lines; when walls stand between us, follow the room's paths instead
         const tgt = (near.length ? near : foes).slice().sort((x, y) => Math.hypot(cx(x) - px, cy(x) - py) - Math.hypot(cx(y) - px, cy(y) - py))[0];
@@ -346,7 +353,16 @@
             const stp = localStep(g, Math.floor(cx(tgt) / T), Math.floor(cy(tgt) / T));
             a.wp = stp ? {room: st.room, x: stp[0], y: stp[1], age: 0} : null;
           }
-          if (a.wp) { steer(g, out, a.wp.x * T + 8, a.wp.y * T + 8); a.thought.why += ' (taking the path round)'; }
+          if (a.wp) {
+            const bx = a.wp.x * T + 8 - px, by = a.wp.y * T + 8 - py;
+            steer(g, out, a.wp.x * T + 8, a.wp.y * T + 8); a.thought.why += ' (taking the path round)';
+            // the path round may lead through a bush: cut it, as on the road
+            if (g.tileIn(st.room, a.wp.x, a.wp.y) === 'b' && Math.hypot(bx, by) < 19) {
+              out.shield = false; out.dx = out.dy = 0;
+              if (face(g, out, Math.abs(bx) > Math.abs(by) ? (bx > 0 ? 'right' : 'left') : (by > 0 ? 'down' : 'up'))) { a.cutTick = !a.cutTick; out.attack = a.cutTick; }
+              a.thought = {...a.thought, state: 'cut', weapon: 'sword', why: 'a bush is in the way: cutting it'};
+            }
+          }
         }
         return stayInRoom(g,out);
       }
@@ -371,6 +387,12 @@
         const moved = a.last ? Math.hypot(P.x - a.last.x, P.y - a.last.y) : 1; a.last = {x: P.x, y: P.y};
         a.stuck = moved < 0.05 ? a.stuck + 1 : 0;
         if (a.stuck > 8) { if (inp.dx) inp.dy = (a.stuck >> 3) % 2 ? 1 : -1; else inp.dx = (a.stuck >> 3) % 2 ? 1 : -1; }
+        // two agents nose to nose: the one further left (or up) steps back and lets the other through
+        const peer = g.peerPositions ? g.peerPositions().find(p => Math.hypot(cx(p) - px, cy(p) - py) < 16) : null;
+        // (counted as time spent pushing in one spot; the corner nudge above keeps resetting a.stuck)
+        if (!peer || !a.pushAt || Math.hypot(px - a.pushAt[0], py - a.pushAt[1]) > 4) { a.pushAt = [px, py]; a.pushT = 0; } else a.pushT++;
+        if (peer && a.pushT > 40 && !(a.yield && a.yield.t > 0) && (cx(peer) - px || cy(peer) - py) > 0) a.yield = {t: 45, dx: -Math.sign(Math.round((cx(peer) - px) / 6)), dy: -Math.sign(Math.round((cy(peer) - py) / 6))};
+        if (a.yield && a.yield.t-- > 0) { inp.dx = a.yield.dx; inp.dy = a.yield.dy; think('yield', 'letting the other hero past'); return inp; }
         think('travel', `heading off to ${G.label}`); return inp;
       }
       // at the goal: line up on the tile, then act
