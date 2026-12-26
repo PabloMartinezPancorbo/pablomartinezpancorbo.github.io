@@ -17,8 +17,8 @@
     document.documentElement.classList.add('js');
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
   </script>
-  <link rel="stylesheet" href="assets/portfolio.css?v=15">
-  <script defer src="assets/portfolio.js?v=7"></script>
+  <link rel="stylesheet" href="assets/portfolio.css?v=16">
+  <script defer src="assets/portfolio.js?v=8"></script>
   <script defer src="assets/knot.js?v=2"></script>
 </head>
 <body>
@@ -439,6 +439,22 @@
         <button type="button" data-show="games" aria-pressed="false">Games</button>
       </div>
       <div class="collection">
+        <div class="project big" data-category="ai games">
+        <a href="https://pablomartinezpancorbo.github.io/fps-game/making/">
+          <img src="assets/projects/fps-arena.webp" width="1120" height="630" loading="lazy" decoding="async" alt="First-person view of a four-legged robot boss, with a blaster raised.">
+          <span class="eyebrow out">3D browser game</span><h3>FPS Arena</h3>
+          <p>Step into the small one’s eyes and shoot seven life-size bosses, right on the page. Then see how AI pilots, trained by reinforcement learning, did against their own teacher.</p>
+        </a>
+          <p class="pair"><a class="more" href="https://pablomartinezpancorbo.github.io/fps-game/making/" aria-label="Fight the bosses: FPS Arena">Fight the bosses</a><a class="more" href="https://pablomartinezpancorbo.github.io/fps-game/shoot-the-shooters.html" aria-label="Play the game: FPS Arena">Play the full game</a></p>
+        </div>
+        <div class="project big" data-category="learning">
+        <a href="https://pablomartinezpancorbo.github.io/investment-tooling/">
+          <img src="assets/projects/investiq.webp" width="1120" height="630" loading="lazy" decoding="async" alt="A landscape of ridges, one for each starting year. A few are red, where the money ran out.">
+          <span class="eyebrow out">Finance</span><h3>InvestIQ</h3>
+          <p>Would your money have lasted? Live your retirement through every market since 1871, under UK pension and tax rules, and find the smallest change that saves it.</p>
+        </a>
+          <p class="pair"><a class="more" href="https://pablomartinezpancorbo.github.io/investment-tooling/" aria-label="Live it through history: InvestIQ">Live it through history</a><a class="more" href="https://pablomartinezpancorbo.github.io/investment-tooling/lab.html" aria-label="Open the calculators: InvestIQ">Open the calculators</a></p>
+        </div>
         <div class="project" data-category="ai games">
         <a href="gym/learned/">
           <span class="eyebrow out">Reinforcement learning</span><h3>Retro RL Gym</h3>
@@ -453,13 +469,6 @@
         </a>
           <p class="pair"><a class="more" href="madrid-libre/" aria-label="Play the game: Madrid Libre">Play the game</a><a class="more" href="madrid-libre/making/" aria-label="Read the use case: Madrid Libre">Read the use case</a></p>
         </div>
-        <div class="project" data-category="ai games">
-        <a href="https://pablomartinezpancorbo.github.io/fps-game/making/">
-          <span class="eyebrow out">3D browser game</span><h3>FPS Arena</h3>
-          <p>Meet seven bosses at true scale in a shooter built for a phone’s browser. Then see how its AI pilots, trained by reinforcement learning, did against their own teacher.</p>
-        </a>
-          <p class="pair"><a class="more" href="https://pablomartinezpancorbo.github.io/fps-game/shoot-the-shooters.html" aria-label="Play the game: FPS Arena">Play the game</a><a class="more" href="https://pablomartinezpancorbo.github.io/fps-game/making/" aria-label="Read the use case: FPS Arena">Read the use case</a></p>
-        </div>
         <a href="LLM_architecture_explained.html" data-category="ai learning">
           <span class="eyebrow out">AI architecture</span><h3>Transformers at Work</h3>
           <p>Follow a sentence through a real transformer running in your browser, in 3D. Then see the same block in LLMs, BERT, vision transformers, diffusion models and GANs.</p>
@@ -471,10 +480,6 @@
         <a href="classical-ml-at-work.html" data-category="ai learning">
           <span class="eyebrow out">Machine learning</span><h3>Classical ML at Work</h3>
           <p>Train 12 algorithms in your browser. Follow the maths behind regression, clustering, decision trees, PCA and gradient boosting.</p>
-        </a>
-        <a href="https://pablomartinezpancorbo.github.io/investment-tooling/" data-category="learning">
-          <span class="eyebrow out">Finance</span><h3>InvestIQ</h3>
-          <p>Explore how fees, investment horizons and taxes affect a portfolio with interactive calculators and Monte Carlo simulations.</p>
         </a>
         <a href="IceCreamWorld_AWS_PMartinezPancorbo.html" data-category="cloud learning">
           <span class="eyebrow out">Cloud architecture</span><h3>AWS networking, illustrated</h3>
