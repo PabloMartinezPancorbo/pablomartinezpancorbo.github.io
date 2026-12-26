@@ -26,3 +26,5 @@ effort, with its source. Log every experiment you run, including negative result
   everything back until the end.
 - Never use a held-out test level to pick checkpoints or tune anything.
 - Everything here is public: keep private project names and internal code names off the site.
+- Never put AI session links (such as `claude.ai/code/session_…` or a `Claude-Session:` line)
+  in commit messages, pull request descriptions, comments or files. A `Co-authored-by` line is fine.
