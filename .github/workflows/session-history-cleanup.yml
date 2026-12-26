@@ -1,0 +1,146 @@
+name: One-time Git history privacy cleanup
+on:
+  push:
+    branches:
+      - maintenance/session-history-scrub-20261226
+    paths:
+      - .github/workflows/session-history-cleanup.yml
+permissions:
+  contents: write
+concurrency:
+  group: one-time-session-history-privacy-cleanup
+  cancel-in-progress: false
+jobs:
+  scrub:
+    if: github.repository == 'PabloMartinezPancorbo/pablomartinezpancorbo.github.io' && github.ref == 'refs/heads/maintenance/session-history-scrub-20261226'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Fetch, rewrite, validate and atomically update branch refs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/history-cleanup.git"
+          cd "$RUNNER_TEMP/history-cleanup.git"
+          git init --bare --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $auth"
+          unset auth GH_TOKEN
+          git fetch --quiet --no-tags origin '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
+          python3 - <<'PYTHON'
+          import os, re, subprocess, sys
+          
+          # Work only on branches. Any newly introduced tag must be evaluated separately.
+          TEMP = 'refs/heads/maintenance/session-history-scrub-20261226'
+          URL = re.compile(rb'https?://(?:www\.)?(?:claude\.ai/code/session_[A-Za-z0-9_-]+|chatgpt\.com/(?:c|share)/[A-Za-z0-9_-]+|chat\.openai\.com/(?:c|share)/[A-Za-z0-9_-]+|chatgpt\.com/codex/(?:tasks?|sessions?)/[A-Za-z0-9_-]+)')
+          TRAILER = re.compile(rb'(?m)^[ \t]*(?:Claude|ChatGPT|Codex)[- ]Session:[ \t]*' + URL.pattern + rb'[ \t]*\r?(?:\n|\Z)', re.I)
+          
+          def git(*args, data=None):
+              p = subprocess.run(['git', *args], input=data, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+              if p.returncode:
+                  print('Git operation failed:', args[0], p.stderr.decode('utf-8', 'replace'), file=sys.stderr, flush=True)
+                  raise SystemExit(p.returncode)
+              return p.stdout
+          
+          def refs_remote():
+              return {line.split(b'\t')[1].decode(): line.split(b'\t')[0].decode()
+                      for line in git('ls-remote', '--refs', '--heads', '--tags', 'origin').splitlines()}
+          
+          def refs_local():
+              return {line.split()[1].decode(): line.split()[0].decode()
+                      for line in git('for-each-ref', '--format=%(objectname) %(refname)', 'refs/heads', 'refs/tags').splitlines()}
+          
+          def unpack(raw):
+              head, sep, msg = raw.partition(b'\n\n')
+              assert sep, 'Invalid commit data'
+              fields = []
+              for line in head.split(b'\n'):
+                  if line.startswith(b' '):
+                      assert fields, 'Invalid continued commit header'
+                      fields[-1] += b'\n' + line
+                  else:
+                      fields.append(line)
+              return fields, msg
+          
+          def pack(fields, msg):
+              return b'\n'.join(fields) + b'\n\n' + msg
+          
+          def sanitize(msg):
+              return URL.sub(b'[private session URL removed]', TRAILER.sub(b'', msg))
+          
+          def field(fields, key):
+              return [v for v in fields if v.startswith(key + b' ')]
+          
+          snapshot = refs_local()
+          assert snapshot == refs_remote(), 'Remote refs changed during fetch; refusing to rewrite'
+          assert TEMP in snapshot, 'Maintenance branch not present'
+          assert snapshot[TEMP] == os.environ['GITHUB_SHA'], 'Maintenance head changed'
+          assert not any(r.startswith('refs/tags/') for r in snapshot), 'Tag found; abort to avoid altering tag objects without review'
+          heads = {r: sha for r, sha in snapshot.items() if r != TEMP}
+          assert 'refs/heads/main' in heads and heads, 'Missing main branch'
+          print(f'Preflight: {len(heads)} branches, no tags, current refs match snapshot.', flush=True)
+          old_order = git('rev-list', '--topo-order', '--reverse', *heads.values()).decode().splitlines()
+          new = {}
+          rewritten = direct = signed = 0
+          for oid in old_order:
+              raw = git('cat-file', 'commit', oid)
+              fields, msg = unpack(raw)
+              cleaned = sanitize(msg)
+              if cleaned != msg:
+                  direct += 1
+              updated = []
+              for v in fields:
+                  if v.startswith(b'parent '):
+                      p = v[7:].decode()
+                      assert p in new, 'Parent not visited'
+                      updated.append(b'parent ' + new[p].encode())
+                  else:
+                      updated.append(v)
+              if cleaned == msg and updated == fields:
+                  new[oid] = oid
+                  continue
+              # Signatures over changed commit bytes cannot remain valid. Preserve all other metadata.
+              filtered = [v for v in updated if not v.startswith((b'gpgsig ', b'gpgsig-sha256 ', b'mergetag '))]
+              signed += len(updated) - len(filtered)
+              expected = pack(filtered, cleaned)
+              new_oid = git('hash-object', '-t', 'commit', '-w', '--stdin', data=expected).decode().strip()
+              written = git('cat-file', 'commit', new_oid)
+              assert written == expected, 'Written commit bytes differ'
+              new_fields, new_msg = unpack(written)
+              for k in (b'tree', b'author', b'committer', b'encoding'):
+                  assert field(fields, k) == field(new_fields, k), 'Commit metadata changed'
+              assert field(updated, b'parent') == field(new_fields, b'parent'), 'Parent mapping changed'
+              assert new_msg == cleaned and not URL.search(new_msg), 'Message sanitization failed'
+              new[oid] = new_oid
+              rewritten += 1
+          
+          assert direct > 0, 'No session URLs found; refusing accidental rewrite'
+          assert len(set(new.values())) == len(new), 'Multiple commits collapsed; abort'
+          expected_heads = {r: new[sha] for r, sha in heads.items()}
+          for r, old in heads.items():
+              assert git('rev-parse', old + '^{tree}') == git('rev-parse', expected_heads[r] + '^{tree}'), 'Branch tree changed'
+          actual_order = git('rev-list', *expected_heads.values()).decode().splitlines()
+          assert set(actual_order) == set(new.values()), 'Reachability or commit topology changed'
+          for oid in actual_order:
+              _fields, msg = unpack(git('cat-file', 'commit', oid))
+              assert not URL.search(msg), 'Session URL still reachable'
+          changed = {r: sha for r, sha in expected_heads.items() if sha != heads[r]}
+          print(f'Verified {len(old_order)} commits: {direct} direct message changes, {rewritten} commits rewritten including descendants, {len(changed)} branches affected; {signed} invalidated signature/mergetag headers removed.', flush=True)
+          print('All branch trees, commit trees, original authors/committers/dates, ancestry, and message content except session links verified.', flush=True)
+          assert refs_remote() == snapshot, 'Remote refs changed since preflight; refusing force push'
+          # Single atomic update with per-ref leases; do not overwrite concurrent work.
+          leases = [f'--force-with-lease={r}:{snapshot[r]}' for r in changed] + [f'--force-with-lease={TEMP}:{snapshot[TEMP]}']
+          updates = [f'{sha}:{r}' for r, sha in changed.items()] + [f':{TEMP}']
+          if os.environ.get('SCRUB_TEST') == 'dry-run':
+              print('Dry-run only. No refs changed.', flush=True)
+              sys.exit(0)
+          git('push', '--atomic', *leases, 'origin', *updates)
+          print('Atomic push succeeded, including deletion of maintenance branch.', flush=True)
+          actual = refs_remote()
+          assert actual == expected_heads, 'Post-push ref verification failed (possibly concurrent branch activity)'
+          print(f'FINAL VERIFIED: {len(expected_heads)} branches, {len(actual_order)} commits, zero reachable session URLs. Main: {expected_heads["refs/heads/main"]}', flush=True)
+          PYTHON
