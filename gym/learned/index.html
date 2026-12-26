@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the agents learned | Retro RL Gym</title>
+<meta name="description" content="Twelve ages of the same neural network playing Snake live, and what a set of small reinforcement learning experiments got right and wrong.">
+<link rel="canonical" href="https://pablomartinezpancorbo.github.io/gym/learned/">
+<meta property="og:title" content="What the agents learned">
+<meta property="og:description" content="The same snake at twelve ages, playing live. For most of its life it looks like it’s learning nothing.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pablomartinezpancorbo.github.io/gym/learned/">
+<meta property="og:image" content="https://pablomartinezpancorbo.github.io/gym/learned/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#153b33">
+<link rel="icon" type="image/svg+xml" href="../../assets/mark.svg?v=2">
+<link rel="preload" as="font" type="font/woff2" href="fonts/pixelify-sans.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#inside">Skip the boards</a>
+<header><a href="../../">Pablo Martinez Pancorbo</a><a class="cta" href="../">Open the gym</a></header>
+<main>
+<section class="hero">
+  <div class="intro">
+    <h1>The same snake at twelve ages</h1>
+    <p>Each board is one neural network, saved at a different point in its training and playing live. It isn’t told the rules, only rewarded for nearing and eating apples. Find the age when it gets good.</p>
+    <button type="button" id="pause">Pause</button>
+  </div>
+  <div id="wall" role="group" aria-label="Twelve ages of the network. Choose one to look inside."></div>
+</section>
+
+<section id="inside" class="inside">
+  <div class="screen"><canvas id="big" width="240" height="240" role="img" aria-label="The chosen snake playing. The bright area is what the network can see."></canvas></div>
+  <div>
+    <h2 id="age">After 600,000 moves</h2>
+    <p id="fact" aria-live="polite"></p>
+    <p>The bright square is all it sees around its head, plus where the apple is, its own heading and its length. From that it scores four moves and takes the highest.</p>
+    <div id="moves" aria-hidden="true"><div><span>Up</span><b><i></i></b></div><div><span>Down</span><b><i></i></b></div><div><span>Left</span><b><i></i></b></div><div><span>Right</span><b><i></i></b></div></div>
+    <p class="now">Apples in this game: <strong id="now">0</strong></p>
+  </div>
+</section>
+
+<section class="pale">
+  <div class="wide">
+    <h2>For a third of its life, nothing seems to happen</h2>
+    <div class="duo"><p>After 150,000 moves this snake was still eating fewer than two apples a game. By 280,000 it was eating 22. Until then it had mostly learned one thing: don’t crash. So it went round in circles, safe and hungry.</p><p>A second snake, trained from a different random start, took off just as suddenly: from fewer than two apples at 220,000 moves to 18 at 250,000. Both even slipped back at 320,000 moves before improving again. A flat score doesn’t always mean nothing is being learned.</p></div>
+    <h3 id="ct">Apples per game, on games it had never seen</h3>
+    <p class="key"><span><i class="a"></i>Run one, the snake above</span><span><i class="b"></i>Run two</span></p>
+    <div id="takeoff" class="chart"></div>
+    <details><summary>See the numbers</summary><table id="table"></table></details>
+  </div>
+</section>
+
+<section class="tries">
+  <div class="wide split">
+    <div>
+      <h2>Winning once isn’t learning</h2>
+      <p>I watched an agent practise a level of Super Coin Picker, a platform game. In 285 attempts it reached the end once. Then it went back to falling in the same places.</p>
+      <p>While it practises, an agent tries random moves. Sometimes a lucky run gets through, but luck leaves nothing behind unless the network can repeat it. So a network now has to finish a level ten times out of ten before I count it as learned.</p>
+    </div>
+    <figure><div id="tries" role="img" aria-label="285 squares, one for each attempt. One is lit."></div><figcaption>285 attempts and one finish. Its place in the grid is only illustrative.</figcaption></figure>
+  </div>
+</section>
+
+<section class="pale">
+  <div class="wide">
+    <h2>Did it learn the game, or just the level?</h2>
+    <div class="duo"><p>In Lead for All, a run-and-gun game, agents train on levels 1 to 4. Level 5 is kept back as an exam. The first network got twice as far as random button presses in training. In the exam it was barely better.</p><p>A later version sees the whole screen and has more moves. It got about as far on the unseen level as the first one did on levels it knew. That’s progress, but it’s still a long way from finishing.</p></div>
+    <h3>How far it got through a level, on average</h3>
+    <p class="key"><span><i class="b"></i>Levels it trained on</span><span><i class="a"></i>A level it had never seen</span></p>
+    <div class="bars">
+      <div><h4>Random buttons</h4><p style="--v:11"><i class="b"></i>11%</p><p style="--v:4"><i class="a"></i>4%</p></div>
+      <div><h4>Simple rule written by hand</h4><p style="--v:22"><i class="b"></i>22%</p><p style="--v:11"><i class="a"></i>11%</p></div>
+      <div><h4>First network</h4><p style="--v:22"><i class="b"></i>22%</p><p style="--v:6"><i class="a"></i>6%</p></div>
+      <div><h4>Later network, whole screen</h4><p style="--v:27"><i class="b"></i>27%</p><p style="--v:21"><i class="a"></i>21%</p></div>
+    </div>
+    <p class="small">One training run for each network. The later network was tested separately, where random buttons scored 6% and the simple rule 10% on the unseen level.</p>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wide">
+    <h2>It can learn from the picture alone</h2>
+    <div class="duo"><p>Most of these agents get tidy numbers, such as where the ball is. This one only gets the screen, 24 pixels by 16, and the picture from a moment before. It had to work out for itself what a ball is.</p><p>Two such networks won 91% and 96% of test points. Two networks given exact positions won 95% each. The catch is the computing: about 25 minutes of training instead of 3.</p></div>
+    <div class="eyesight"><figure><canvas id="court" width="288" height="192" role="img" aria-label="A live game of Pong. The agent plays the right paddle."></canvas><figcaption>What you see. The agent is on the right.</figcaption></figure><figure><canvas id="eyes" width="24" height="16" role="img" aria-label="The same game as the network sees it: a coarse grid of lit pixels."></canvas><figcaption>What it sees. Yellow is now, green is a moment ago.</figcaption></figure></div>
+    <p class="ctl"><button type="button" id="pause2">Pause</button> <span id="score">Agent 0, computer 0</span></p>
+  </div>
+</section>
+
+<section class="pale">
+  <div class="wide">
+    <h2>There’s no best algorithm</h2>
+    <p class="lead">I tried four well-known upgrades to the same learner, first one by one and then together. In Pong, all four together learned twice as fast. In Lantern Maze, a chase through a maze, the same mix came last.</p>
+    <div class="split even">
+      <div><h3>Pong: moves needed to get good</h3><p class="small">Further left is better. “Good” means winning 85% of points in training.</p><div id="fast" class="dots"></div></div>
+      <div><h3>Lantern Maze: points per game</h3><p class="small">Further right is better. 200 test games for each dot.</p><div id="points" class="dots"></div></div>
+    </div>
+    <p class="small">Each dot is one training run, two for each version. The upgrades are n-step returns, prioritised replay, noisy networks and dueling heads, in that order.</p>
+  </div>
+</section>
+
+<section class="fooled">
+  <div class="wide split">
+    <div>
+      <h2>The score that fooled me</h2>
+      <p>In Lantern Maze I first picked winners by how much of the maze they ate. One network looked best. It dodged beautifully and ate 87%.</p>
+      <p>Then I counted finished mazes. In 400 test games it had finished none. It could only see what was close, so it never found the last few seeds. The networks that ate less knew the way, and did finish some.</p>
+    </div>
+    <table class="verdict"><thead><tr><th scope="col">What it sees</th><th scope="col">Eaten</th><th scope="col">Finished</th></tr></thead><tbody><tr><th scope="row">A window around it</th><td>87%</td><td class="zero">0%</td></tr><tr><th scope="row">Routes through the maze</th><td>81%</td><td>23%</td></tr></tbody><caption>Averages of two training runs each, 200 test games a run.</caption></table>
+  </div>
+</section>
+
+<section class="pale">
+  <div class="wide split">
+    <div><h2>How I try not to fool myself</h2><p>I direct this project, and AI coding agents write most of the code and run the experiments. That makes trying ideas quick, and makes it just as quick to believe a lucky result. These rules help.</p></div>
+    <ul class="rules">
+      <li><strong>Keep an exam back.</strong> Test levels are never used for training or for choosing which network to keep.</li>
+      <li><strong>Compare with something simple.</strong> Every network is measured against random moves and a rule written by hand. Sometimes the rule wins.</li>
+      <li><strong>Train more than once.</strong> The same recipe with another random start can end up far better or far worse.</li>
+      <li><strong>Write down the failures.</strong> Ideas that didn’t work stay in the log, so nobody tries them again by accident.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="open">
+  <div class="wide">
+    <h2>What they still can’t do</h2>
+    <div class="three">
+      <p><strong>Finish an unfamiliar platform level reliably.</strong> One Coin Picker network cleared a level it had never seen, ten times out of ten. A twin with a different random start got only 21% of the way.</p>
+      <p><strong>Hunt.</strong> In Lantern Maze the enemies can sometimes be eaten for big points. Agents grab the ones nearby, but none goes after them nearly as well as a simple hunting rule written by hand.</p>
+      <p><strong>Give strong proof.</strong> Most results here come from one or two training runs on small games. They’re good clues, not settled facts.</p>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <h2>Your turn</h2>
+  <p>Play the games yourself, or train an agent from nothing and watch it struggle.</p>
+  <p><a class="cta big" href="../">Open the gym</a></p>
+  <p class="links"><a href="https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/blob/main/gym/RESEARCH.md">Read the research log</a><a href="../../#projects">More of my projects</a></p>
+</section>
+</main>
+<footer><p>Snake network: 56 inputs, two layers of 64, trained by Double DQN for 600,000 moves on a 20 by 20 board with open edges. Each age was tested on the same 300 new games. The networks are saved as they were at that moment, not picked for being good. Figures are from December 2026.</p></footer>
+<script src="../core.js?v=1"></script><script src="../nn.js?v=3"></script><script src="../conv.js?v=1"></script><script src="../rl/pack.js"></script><script src="../../snake/engine.js?v=9"></script><script src="../pong/pong.js?v=3"></script><script src="../retro-art.js?v=1"></script><script src="wall.js"></script><script src="charts.js"></script><script src="page.js"></script>
+</body>
+</html>
