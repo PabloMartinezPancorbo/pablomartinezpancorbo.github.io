@@ -1,0 +1,127 @@
+'use strict';
+// Portfolio gallery. Reuses existing environments, game art and frozen checkpoints;
+// never trains a model or uses an evaluation level to choose weights.
+(() => {
+  const phases = {"All games":"Explore every environment. Select any cabinet to see the rules, agents and experimental takeaway.","Navigation":"The first question: can an agent navigate and survive with only a handful of actions?","Reaction":"Moving targets and enemies make timing, perception and the changing state of the world matter.","Planning":"Can an agent choose not just a move, but the board it wants to leave behind?","Action":"Physics, multiple actions, equipment and new levels test whether a policy really transfers.","Strategy":"Legal moves depend on the position and another agent’s choices. Search and self-play become valuable.","Multi-agent":"Several agents act in the same real-time world. Individual decisions must serve team objectives."};
+  const cards = [...document.querySelectorAll('.cabinet')];
+  const details = [...document.querySelectorAll('.cartridge')];
+  const phaseButtons = [...document.querySelectorAll('[data-phase]')];
+  const pause = document.getElementById('arcade-pause');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let running = !reduced.matches, selected = 'snake';
+  let phase = 'All games';
+  const updatePause = () => { pause.textContent = running ? 'Pause demos' : 'Play demos'; pause.setAttribute('aria-pressed', String(!running)); };
+  updatePause();
+  pause.addEventListener('click', () => { running = !running; updatePause(); });
+  function select(id, scroll = false) {
+    selected = id;
+    cards.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.game === id)));
+    details.forEach(d => { d.hidden = d.id !== 'cartridge-' + id; });
+    if (scroll && innerWidth <= 640) document.getElementById('cartridge-reader').scrollIntoView({behavior: reduced.matches ? 'auto' : 'smooth', block:'start'});
+  }
+  cards.forEach(c => c.addEventListener('click', () => select(c.dataset.game, true)));
+  phaseButtons.forEach(b => b.addEventListener('click', () => {
+    phase = b.dataset.phase;
+    phaseButtons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    document.getElementById('phase-description').textContent = phases[phase];
+    cards.forEach(c => { c.hidden = phase !== 'All games' && c.dataset.group !== phase; });
+    if (cards.find(c => c.dataset.game === selected)?.hidden) select(cards.find(c => !c.hidden).dataset.game);
+  }));
+  const json = async path => { const r = await fetch(path); if (!r.ok) throw Error(path); return r.json(); };
+  const bin = async path => { const r = await fetch(path); if (!r.ok) throw Error(path); return r.arrayBuffer(); };
+  const loadNet = async path => NN.MLP.fromJSON((await json(path)).net);
+  const demos = [];
+  let ready = 0, seen = false;
+  const status = document.getElementById('demo-status');
+  new IntersectionObserver(entries => { seen = entries[0].isIntersecting; }, {rootMargin:'100px'}).observe(document.getElementById('cabinet-grid'));
+  function mount(id, w, h, make, interval) {
+    const canvas = document.getElementById('demo-' + id);
+    Promise.resolve().then(make).then(player => {
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      player.draw(ctx);
+      canvas.hidden = false;
+      canvas.parentNode.querySelector('svg').setAttribute('hidden', '');
+      const label = document.querySelector('[data-demo="' + id + '"]');
+      label.textContent = 'Live'; label.classList.add('is-live');
+      demos.push({player, ctx, card: canvas.closest('.cabinet'), interval, last:0});
+      status.textContent = (++ready) + ' live / 14 games';
+    }).catch(err => console.warn('Arcade demo unavailable: ' + id, err));
+  }
+  function loop(t) {
+    if (running && seen && !document.hidden) for (const d of demos) {
+      if (d.card.hidden || t - d.last < d.interval) continue;
+      d.last = t;
+      try { d.player.tick(); d.player.draw(d.ctx); }
+      catch (err) { console.warn('Arcade demo stopped', err); d.card.hidden = false; d.interval = Infinity; const label=d.card.querySelector('.demo-label'); label.textContent='Stopped';label.classList.remove('is-live'); }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  mount('snake', 240, 240, async () => {
+    const [meta, buf] = await Promise.all([json('data/snake-7.json'), bin('data/snake.bin')]);
+    const nets = GymPack.unpack(buf, () => new NN.MLP(meta.sizes));
+    return new AgentWall.Player(nets[nets.length - 1], {
+      make: () => new Snake.SnakeEnv(Math.random, true),
+      actions: ['UP','DOWN','LEFT','RIGHT'], features: (e,f) => e.features(f),
+      draw: (c,e) => GymArt.snake(c,e.game,Snake.SIZE)
+    });
+  },85);
+  mount('maze', 180, 180, async () => new AgentWall.Player(await loadNet('../maze/network.json'), {
+    make: () => new Maze.NetMazeEnv(Maze.generate(7,7,Math.random),'bump'),
+    actions: Maze.ACTIONS, features: (e,f) => e.features(f),
+    draw: (c,e) => { GymArt.mazeFloor(c,e.maze); GymArt.mazeWalls(c,e.maze); GymArt.mazeActors(c,e.maze,e.pos); }
+  }),105);
+  mount('pong', 240, 160, async () => new AgentWall.Player(await loadNet('../pong/network.json'), {
+    make: () => new Pong.PongEnv(), actions: Pong.ACTIONS, features:(e,f)=>e.features(f),
+    draw:(c,e)=>GymArt.pong(c,Pong.W,Pong.H,Pong.PADDLE,e.left,e.right,e.ball.x,e.ball.y)
+  }),65);
+  mount('invaders', 204, 180, async () => new AgentWall.Player(await loadNet('../invaders/trained.json'), {
+    make: () => new Invaders.InvadersEnv(), actions: Invaders.ACTIONS, features: (e,f)=>e.features(f),
+    draw:(c,e)=>GymArt.invaders(c,e,Invaders.W,Invaders.H)
+  }),85);
+  mount('chase', 228, 204, async () => new AgentWall.Player(await loadNet('../chase/network.json'), {
+    make: () => new Chase.ChaseEnv({sense:'routesMove'}), actions: Chase.ACTIONS, features:(e,f)=>e.features(f),
+    draw:(c,e)=>{
+      const s=12;
+      c.fillStyle='#101e34';c.fillRect(0,0,c.canvas.width,c.canvas.height);
+      for(let y=0;y<Chase.H;y++) for(let x=0;x<Chase.W;x++) {
+        const i=y*Chase.W+x;
+        if(e.wall(x,y)){c.fillStyle='#435b86';c.fillRect(x*s,y*s,s,s);c.fillStyle='#243952';c.fillRect(x*s+2,y*s+2,s-4,s-4);}
+        else if(e.food[i]){c.fillStyle=e.food[i]===2?'#addfef':'#edd994';const r=e.food[i]===2?6:2;c.fillRect(x*s+(s-r)/2,y*s+(s-r)/2,r,r);}
+      }
+      e.wisps.forEach((g,i)=>{c.fillStyle=g.pale?'#85bde9':['#e981a8','#80c4e2','#d7a46b'][i];c.fillRect(g.x*s+2,g.y*s+2,8,8);c.fillStyle='#fff6dc';c.fillRect(g.x*s+3,g.y*s+4,2,2);c.fillRect(g.x*s+7,g.y*s+4,2,2);});
+      c.fillStyle='#ffe45c';c.fillRect(e.hero.x*s+2,e.hero.y*s+2,8,8);c.fillStyle='#f6f4d5';c.fillRect(e.hero.x*s+4,e.hero.y*s+3,3,3);
+    }
+  }),100);
+  mount('blocks', 240, 192, async () => {
+    const saved=await json('../blocks/network.json'), net=NN.MLP.fromJSON(saved.net), discount=saved.options.discount;
+    let e=new Blocks.BlocksEnv(), reset=false;
+    const colors=['#182a39','#74cce2','#f5dc76','#b885d3','#94d47a','#d9747d','#709ede','#e89d59'];
+    return {
+      tick(){
+        if(reset){e=new Blocks.BlocksEnv();reset=false;return;}
+        const options=e.afterstates();
+        if(!options.length){reset=true;return;}
+        let best=options[0], value=-Infinity;
+        for(const o of options){const v=o.reward+(o.done?0:discount*net.forward(o.features)[0]);if(v>value){value=v;best=o;}}
+        reset=e.step(best.action).done;
+      },
+      draw(c){
+        c.fillStyle='#101d2a';c.fillRect(0,0,240,192);
+        c.fillStyle='#263b50';c.fillRect(16,0,98,192);
+        for(let y=0;y<Blocks.H;y++) for(let x=0;x<Blocks.W;x++){
+          const v=e.board[y*Blocks.W+x];c.fillStyle=colors[v];c.fillRect(17+x*12,y*12,11,11);
+          if(v){c.fillStyle='#ffffff55';c.fillRect(18+x*12,y*12+1,9,2);}
+        }
+        c.fillStyle='#b9de83';c.font='12px monospace';c.fillText('LINES',132,22);
+        c.fillStyle='#f4f5d8';c.font='24px monospace';c.fillText(String(e.lines),132,49);
+        c.fillStyle='#b9de83';c.font='12px monospace';c.fillText('NEXT',132,84);
+        c.fillStyle=colors[Blocks.NAMES.indexOf(e.next)+1];
+        for(const [x,y] of Blocks.TURNS[e.next][0].cells)c.fillRect(132+x*12,95+y*12,11,11);
+      }
+    };
+  },240);
+})();
