@@ -231,6 +231,10 @@ Heights join two sources: the ground level of every building in the city's surve
 - Tested in a simulated browser, at phone and desktop sizes, more than on real phones.
 - Interiors are impressions, not surveys. Shops, characters and jobs are invented, and so are the brands, records, films, newspapers and magazines. Press kiosks stand where the pavement has room, not at their real addresses.
 
+## Licence
+
+All rights reserved, except for the open data and third-party material listed in [`LICENSE.md`](LICENSE.md), which keeps its own terms.
+
 ## Data and credits
 
 - Streets, crossings and traffic lights: (c) OpenStreetMap contributors, ODbL 1.0.
