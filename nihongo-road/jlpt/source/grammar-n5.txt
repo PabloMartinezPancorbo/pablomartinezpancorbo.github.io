@@ -1,0 +1,50 @@
+～は～です|X is Y|私[は]学生です。|わたしはがくせいです。|I am a student.|を,に,で|は points at the topic like a finger: “As for this…”|polite
+～も|also; too|妹[も]学生です。|いもうともがくせいです。|My little sister is a student too.|を,で,へ|も sounds like “more”: one more of the same.|any
+～の～|of; ’s|これは先生[の]本です。|これはせんせいのほんです。|This is the teacher’s book.|を,に,が|の is a knot that ties the owner to the thing.|any
+～か|question marker|これは何です[か]。|これはなんですか。|What is this?|よ,ね,の|か is the question mark you can hear.|polite
+～を|marks what the action is done to|毎朝パン[を]食べます。|まいあさパンをたべます。|I eat bread every morning.|が,に,で|を hands the thing over to the verb.|any
+～が|marks who or what does it|雨[が]降っています。|あめがふっています。|It is raining.|を,で,へ|が shines a spotlight: this one, nothing else.|any
+～に (time)|at; on|七時[に]起きます。|しちじにおきます。|I get up at seven.|を,が,へ|に is a pin stuck in the clock.|any
+～に (place)|in; at (where something is)|猫は部屋[に]います。|ねこはへやにいます。|The cat is in the room.|で,を,と|に is a pin on the map: it sits still there.|any
+～で (place)|at; in (where something happens)|図書館[で]勉強します。|としょかんでべんきょうします。|I study at the library.|に,を,へ|で is a stage: something is happening on it.|any
+～で (means)|by; with|電車[で]会社へ行きます。|でんしゃでかいしゃへいきます。|I go to work by train.|を,に,が|で is the tool in your hand.|any
+～へ|to; towards|来年日本[へ]行きます。|らいねんにほんへいきます。|I’m going to Japan next year.|を,で,が|へ is shaped like an arrowhead, showing direction.|any
+～と (with)|with; and|友達[と]映画を見ました。|ともだちとえいがをみました。|I watched a film with a friend.|を,で,へ|と holds two things together like tongs.|any
+～や～など|things like X and Y|机の上に本[や]ペンなどがあります。|つくえのうえにほんやペンなどがあります。|There are books, pens and so on on the desk.|を,は,に|や leaves the list open: “ya know, stuff like that”.|any
+～から～まで|from … to …|仕事は九時[から]五時までです。|しごとはくじからごじまでです。|Work is from nine to five.|より,だけ,など|から is where you start, まで is the mat you stop on.|any
+～があります|there is (things)|駅の前に銀行が[あります]。|えきのまえにぎんこうがあります。|There is a bank in front of the station.|います,です,します|Things just are: あります. Things that move themselves: います.|polite
+～がいます|there is (people, animals)|公園に子供が[います]。|こうえんにこどもがいます。|There are children in the park.|あります,です,なります|If it could walk away, use います.|polite
+～ません|do not|お酒は飲み[ません]。|おさけはのみません。|I don’t drink alcohol.|ました,ましょう,たい|The ん at the end is a closed door: no.|polite
+～ました|did|昨日、手紙を書き[ました]。|きのう、てがみをかきました。|I wrote a letter yesterday.|ます,ません,ましょう|た is the tail of the past.|polite
+～ませんか|won’t you…? (invitation)|一緒に昼ご飯を食べ[ませんか]。|いっしょにひるごはんをたべませんか。|Won’t you have lunch with me?|ました,ません,ています|Asking with “not” leaves an easy way to refuse, so it’s gentle.|polite
+～ましょう|let’s|少し休み[ましょう]。|すこしやすみましょう。|Let’s rest a little.|ました,ません,ましたか|ましょう: “ma, show” us the way, let’s go.|polite
+～たい|want to|日本で働き[たい]です。|にほんではたらきたいです。|I want to work in Japan.|ました,ません,ない|たい pulls like a tie: you’re drawn to it. For your own wishes.|polite with です
+～がほしい|want (a thing)|新しい靴が[ほしい]です。|あたらしいくつがほしいです。|I want new shoes.|たい,すき,じょうず|ほしい for things, たい for actions.|polite with です
+～てください|please do|ここに名前を書いて[ください]。|ここになまえをかいてください。|Please write your name here.|います,あります,みます|ください comes from “give me down”: a request.|polite
+～ています|be doing; be in a state|今、本を読んで[います]。|いま、ほんをよんでいます。|I’m reading a book now.|あります,ください,です|て + いる: you exist in the middle of it.|polite
+～てもいいです|may; it’s fine to|写真を撮って[もいいです]か。|しゃしんをとってもいいですか。|May I take a photo?|はいけません,ください,います|も is “even”: even if I do it, is it good?|polite
+～てはいけません|must not|ここで泳いで[はいけません]。|ここでおよいではいけません。|You must not swim here.|もいいです,ください,います|いけません: “it can’t go”. A red light.|firm; for rules
+～ないでください|please don’t|ここで写真を撮ら[ないでください]。|ここでしゃしんをとらないでください。|Please don’t take photos here.|なくてもいいです,ませんか,ましょう|ない (not) + ください (please).|polite
+～なければなりません|must|薬を飲ま[なければなりません]。|くすりをのまなければなりません。|I have to take medicine.|なくてもいいです,ないでください,ませんか|“If I don’t, it won’t do.” Two negatives push you to act.|polite
+～なくてもいいです|don’t have to|明日は来[なくてもいいです]。|あしたはこなくてもいいです。|You don’t have to come tomorrow.|なければなりません,てもいいです,てください|“Even not doing it is good.”|polite
+～てから|after doing|手を洗っ[てから]食べます。|てをあらってからたべます。|I eat after washing my hands.|たり,ながら,まえに|て finishes it, から starts from there.|any
+～まえに|before|寝る[まえに]歯を磨きます。|ねるまえにはをみがきます。|I brush my teeth before going to bed.|てから,あとで,ながら|前 is “in front”: this comes in front of that.|any
+～たあとで|after|仕事が終わった[あとで]、飲みに行きます。|しごとがおわったあとで、のみにいきます。|After work ends, we’ll go for a drink.|まえに,ながら,まで|後 is behind: you follow after it.|any
+～たことがあります|have done before|富士山に登った[ことがあります]。|ふじさんにのぼったことがあります。|I have climbed Mount Fuji.|ほうがいいです,ことができます,つもりです|こと is a thing in your memory box, and it’s there: あります.|polite
+～ことができます|can; be able to|漢字を読む[ことができます]。|かんじをよむことができます。|I can read kanji.|ことがあります,つもりです,ほうがいいです|できます: “it comes out”. The skill comes out of you.|polite
+～のが好きです|like doing|歌を歌う[のが]好きです。|うたをうたうのがすきです。|I like singing.|をが,には,とが|の wraps the action up as a thing you can like.|polite
+～のが上手です|be good at|父は料理を作るのが[上手]です。|ちちはりょうりをつくるのがじょうずです。|My father is good at cooking.|下手,好き,嫌い|上手: the upper hand. Use it for others, not yourself.|polite; praise for others
+～より|than|電車はバス[より]速いです。|でんしゃはバスよりはやいです。|The train is faster than the bus.|まで,から,ほど|より marks the loser of the comparison.|any
+～のほうが|is more (of the two)|夏より冬の[ほうが]好きです。|なつよりふゆのほうがすきです。|I like winter more than summer.|より,まで,だけ|方 is a side: you lean to that side.|any
+～がいちばん|the most|果物の中でりんごが[いちばん]好きです。|くだもののなかでりんごがいちばんすきです。|Of all fruit, I like apples the most.|もっと,あまり,ぜんぜん|一番 is number one.|any
+～たほうがいいです|had better|早く寝た[ほうがいいです]。|はやくねたほうがいいです。|You had better go to bed early.|ことがあります,ことができます,まえに|“The side where you did it is good.”|advice; soften for seniors
+～から (reason)|because; so|寒いです[から]、窓を閉めてください。|さむいですから、まどをしめてください。|It’s cold, so please close the window.|けど,まで,より|から is where the result comes from.|any
+～が (but)|but|この店は安いです[が]、おいしくないです。|このみせはやすいですが、おいしくないです。|This place is cheap, but it doesn’t taste good.|から,ので,まで|が trips you up mid-sentence: “but…”|polite
+～たり～たりします|do things like X and Y|休みの日は本を読んだり、映画を見[たり]します。|やすみのひはほんをよんだり、えいがをみたりします。|On days off I do things like read and watch films.|ながら,てから,たい|たり, たり: a tally of examples.|any
+～ながら|while|音楽を聞き[ながら]勉強します。|おんがくをききながらべんきょうします。|I study while listening to music.|てから,まえに,たり|Two things flow along together, side by side.|any
+あまり～ない|not very|この本は[あまり]面白くないです。|このほんはあまりおもしろくないです。|This book is not very interesting.|とても,いちばん,もっと|余り is what’s left over: not much there.|any
+もう～ました|already|宿題は[もう]しました。|しゅくだいはもうしました。|I’ve already done my homework.|まだ,あまり,いつも|もう closes the book: done.|any
+まだ～ていません|not yet|昼ご飯は[まだ]食べていません。|ひるごはんはまだたべていません。|I haven’t eaten lunch yet.|もう,よく,すぐ|まだ holds the door open: still waiting.|polite
+～くなります|become (い-adjectives)|だんだん暖か[く]なります。|だんだんあたたかくなります。|It gradually gets warmer.|い,な,に|い bends into く when it changes.|polite
+～になります|become (nouns, な-adjectives)|妹は医者[に]なりました。|いもうとはいしゃになりました。|My little sister became a doctor.|を,で,く|に is the place you arrive at.|polite
+～でしょう|probably|明日は雨[でしょう]。|あしたはあめでしょう。|It will probably rain tomorrow.|ください,ましょう,でした|The weather forecaster’s ending.|polite

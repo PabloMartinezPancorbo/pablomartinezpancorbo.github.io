@@ -1,0 +1,1165 @@
+{
+"sets": {
+"は/が": {
+"l": "n5",
+"pair": [
+"は",
+"が"
+],
+"use": [
+[
+"は",
+"The topic: something you both already have in mind."
+],
+[
+"が",
+"New information: the answer to who, what or which."
+]
+],
+"ex": [
+[
+"わたしは 学生です。",
+"I’m a student. (About me.)"
+],
+[
+"わたしが 行きます。",
+"I’ll go. (Me, not someone else.)"
+]
+],
+"trap": "だれは ✗. A question word can’t be a topic: だれが 来ましたか.",
+"qs": [
+[
+"「どれ（　）いいですか。」「これが いいです。」",
+"が",
+"は"
+],
+[
+"きょう（　）いい 天気ですね。",
+"は",
+"が"
+],
+[
+"あ、雨（　）ふって います。",
+"が",
+"は"
+]
+]
+},
+"に/で": {
+"l": "n5",
+"pair": [
+"に",
+"で"
+],
+"use": [
+[
+"に",
+"Where something is, or where you end up."
+],
+[
+"で",
+"Where the action happens."
+]
+],
+"ex": [
+[
+"へやに 本が あります。",
+"There’s a book in the room."
+],
+[
+"へやで 本を 読みます。",
+"I read in the room."
+]
+],
+"trap": "図書館に 勉強します ✗ → 図書館で. Studying is an action.",
+"qs": [
+[
+"駅の 前（　）友だちを 待ちます。",
+"で",
+"に"
+],
+[
+"姉は 東京（　）住んで います。",
+"に",
+"で"
+],
+[
+"レストラン（　）ばんごはんを 食べました。",
+"で",
+"に"
+]
+]
+},
+"あります/います": {
+"l": "n5",
+"pair": [
+"あります",
+"います"
+],
+"use": [
+[
+"あります",
+"Things, plants and events."
+],
+[
+"います",
+"People and animals."
+]
+],
+"ex": [
+[
+"庭に 木が あります。",
+"There’s a tree in the garden."
+],
+[
+"庭に 鳥が います。",
+"There’s a bird in the garden."
+]
+],
+"trap": "A bus with a driver still moves by itself, so people say バスが います too. A tree never います.",
+"qs": [
+[
+"公園に 大きい 木が（　）。",
+"あります",
+"います"
+],
+[
+"教室に 先生が（　）。",
+"います",
+"あります"
+],
+[
+"土曜日に パーティーが（　）。",
+"あります",
+"います"
+]
+]
+},
+"もう/まだ": {
+"l": "n5",
+"pair": [
+"もう",
+"まだ"
+],
+"use": [
+[
+"もう",
+"Already: it has happened."
+],
+[
+"まだ",
+"Still, or not yet."
+]
+],
+"ex": [
+[
+"もう 食べました。",
+"I’ve already eaten."
+],
+[
+"まだ 食べて いません。",
+"I haven’t eaten yet."
+]
+],
+"trap": "まだ 食べませんでした ✗ → まだ 食べて いません. It could still happen.",
+"qs": [
+[
+"「もう 終わりましたか。」「いいえ、（　）です。」",
+"まだ",
+"もう"
+],
+[
+"（　）十二時ですか。早いですね。",
+"もう",
+"まだ"
+],
+[
+"外は（　）明るいです。",
+"まだ",
+"もう"
+]
+]
+},
+"へ/を": {
+"l": "n5",
+"pair": [
+"へ",
+"を"
+],
+"use": [
+[
+"へ",
+"The direction you head in."
+],
+[
+"を",
+"The place you leave, cross or move along."
+]
+],
+"ex": [
+[
+"公園へ 行きます。",
+"I go to the park."
+],
+[
+"公園を 歩きます。",
+"I walk through the park."
+]
+],
+"trap": "電車から おります is heard, but the usual pair is 電車を おります and 電車に のります.",
+"qs": [
+[
+"橋（　）わたって ください。",
+"を",
+"へ"
+],
+[
+"あした 国（　）帰ります。",
+"へ",
+"を"
+],
+[
+"次の 駅で 電車（　）おります。",
+"を",
+"へ"
+]
+]
+},
+"ほしい/〜たい": {
+"l": "n5",
+"pair": [
+"ほしい",
+"〜たい"
+],
+"use": [
+[
+"ほしい",
+"You want a thing: noun + が."
+],
+[
+"〜たい",
+"You want to do something: verb + たい."
+]
+],
+"ex": [
+[
+"新しい くつが ほしいです。",
+"I want new shoes."
+],
+[
+"新しい くつを 買いたいです。",
+"I want to buy new shoes."
+]
+],
+"trap": "Both are about you. For someone else, say ほしがって います or 〜たがって います.",
+"qs": [
+[
+"水が（　）です。",
+"ほしい",
+"飲みたいの"
+],
+[
+"日本へ（　）です。",
+"行きたい",
+"行くほしい"
+],
+[
+"大きい 部屋が（　）です。",
+"ほしい",
+"たい"
+],
+[
+"おいしい すしを（　）です。",
+"食べたい",
+"ほしい"
+]
+],
+"why": "ほしい goes with a thing. たい goes on the end of a verb."
+},
+"から/まで": {
+"l": "n5",
+"pair": [
+"から",
+"まで"
+],
+"use": [
+[
+"から",
+"The starting point, in time or space."
+],
+[
+"まで",
+"The end point, in time or space."
+]
+],
+"ex": [
+[
+"九時から はたらきます。",
+"I work from nine."
+],
+[
+"五時まで はたらきます。",
+"I work until five."
+]
+],
+"trap": "You can use just one of them. 家から 学校まで puts the start first.",
+"qs": [
+[
+"銀行は 三時（　）です。その後は 閉まります。",
+"まで",
+"から"
+],
+[
+"きょう（　）夏休みです。八月三十一日に 終わります。",
+"から",
+"まで"
+],
+[
+"家から 駅（　）十分です。",
+"まで",
+"から"
+],
+[
+"東京（　）来ました。東京は 大きい 町です。",
+"から",
+"まで"
+]
+],
+"why": "から opens the stretch and まで closes it."
+},
+"わけだ/はずだ": {
+"l": "n3",
+"pair": [
+"わけだ",
+"はずだ"
+],
+"use": [
+[
+"わけだ",
+"So that’s why! It all makes sense now."
+],
+[
+"はずだ",
+"It should be so, because of what I know."
+]
+],
+"ex": [
+[
+"窓が 開いて いる。寒いわけだ。",
+"The window’s open. No wonder it’s cold."
+],
+[
+"鍵を かけたから、閉まって いるはずだ。",
+"I locked it, so it should be closed."
+]
+],
+"trap": "わけだ looks back at a fact you can see. はずだ is still a guess, so it can turn out wrong.",
+"qs": [
+[
+"十年も 住んでいるのか。道に 詳しい（　）。",
+"わけだ",
+"はずだ"
+],
+[
+"荷物は 昨日 送ったから、今日 着く（　）。",
+"はずだ",
+"わけだ"
+],
+[
+"電気が 消えて いる。だれも いない（　）。",
+"はずだ",
+"ことだ"
+]
+]
+},
+"ことにする/ことになる": {
+"l": "n3",
+"pair": [
+"ことにする",
+"ことになる"
+],
+"use": [
+[
+"ことにする",
+"You decide. The choice is yours."
+],
+[
+"ことになる",
+"It’s been decided. Someone or something settled it."
+]
+],
+"ex": [
+[
+"毎朝 走ることに した。",
+"I’ve decided to run every morning."
+],
+[
+"来月 転勤することに なった。",
+"It turns out I’m being transferred next month."
+]
+],
+"trap": "結婚することに なりました is polite even though you chose it: it sounds less like showing off.",
+"qs": [
+[
+"会社の 規則で、制服を 着る（　）。",
+"ことになった",
+"ことにした"
+],
+[
+"体に 悪いから、たばこを やめる（　）。",
+"ことにした",
+"ことになった"
+],
+[
+"大雨で、試合は 来週 行う（　）。",
+"ことになった",
+"ことにした"
+]
+]
+},
+"うちに/あいだに": {
+"l": "n3",
+"pair": [
+"うちに",
+"あいだに"
+],
+"use": [
+[
+"うちに",
+"Do it now, before things change."
+],
+[
+"あいだに",
+"Some time inside a set stretch."
+]
+],
+"ex": [
+[
+"温かい うちに 食べて ください。",
+"Eat it while it’s hot."
+],
+[
+"母が 寝て いる 間に、掃除を した。",
+"I cleaned while my mother was asleep."
+]
+],
+"trap": "With no clear end point (若い, 明るい, 忘れない), use うちに.",
+"qs": [
+[
+"忘れない（　）、メモして おこう。",
+"うちに",
+"間に"
+],
+[
+"八月十日から 十五日の（　）、一度 帰ります。",
+"間に",
+"うちに"
+],
+[
+"暗く ならない（　）帰ろう。",
+"うちに",
+"間に"
+]
+]
+},
+"〜ても/〜のに": {
+"l": "n3",
+"pair": [
+"〜ても",
+"〜のに"
+],
+"use": [
+[
+"〜ても",
+"Even if: it may or may not happen."
+],
+[
+"〜のに",
+"Even though: it did happen, and it’s annoying."
+]
+],
+"ex": [
+[
+"雨が 降っても 行きます。",
+"I’ll go even if it rains."
+],
+[
+"雨が 降って いるのに、出かけた。",
+"He went out even though it was raining."
+]
+],
+"trap": "のに can’t lead to a request: 寒いのに 窓を 開けて ください ✗ → 寒くても.",
+"qs": [
+[
+"もし 高（　）、買います。",
+"くても",
+"いのに"
+],
+[
+"約束した（　）、彼は 来なかった。",
+"のに",
+"ても"
+],
+[
+"何度 読ん（　）、分からない。",
+"でも",
+"だのに"
+]
+]
+},
+"〜ばかり/〜たばかり": {
+"l": "n3",
+"pair": [
+"〜ばかり",
+"〜たばかり"
+],
+"use": [
+[
+"〜ばかり",
+"Nothing but this, and too much of it."
+],
+[
+"〜たばかり",
+"Only just did it."
+]
+],
+"ex": [
+[
+"弟は ゲームばかり して いる。",
+"My brother does nothing but play games."
+],
+[
+"この 靴は 買ったばかりだ。",
+"I’ve only just bought these shoes."
+]
+],
+"trap": "Check what comes before it: a noun or 〜て means “nothing but”; a た form means “just now”.",
+"qs": [
+[
+"日本に 来た（　）で、何も 分からない。",
+"ばかり",
+"だけ"
+],
+[
+"甘い 物（　）食べて いると、体に 悪い。",
+"ばかり",
+"たばかり"
+],
+[
+"さっき 起きた（　）です。",
+"ばかり",
+"だけ"
+]
+]
+},
+"〜みたい/〜らしい": {
+"l": "n3",
+"pair": [
+"〜みたい",
+"〜らしい"
+],
+"use": [
+[
+"〜みたい",
+"How it strikes you. Casual."
+],
+[
+"〜らしい",
+"What you’ve heard, or typical of its kind."
+]
+],
+"ex": [
+[
+"だれか 来たみたいだ。",
+"It looks like someone’s here."
+],
+[
+"あの 店は 閉まるらしい。",
+"I hear that shop is closing."
+]
+],
+"trap": "子どもみたい: like a child (but isn’t). 子どもらしい: just as a child should be.",
+"qs": [
+[
+"今日は 春（　）暖かい 日だ。四月だからね。",
+"らしい",
+"みたいな"
+],
+[
+"彼は 大人なのに、子ども（　）だ。",
+"みたい",
+"らしい"
+],
+[
+"ニュースに よると、台風が 来る（　）。",
+"らしい",
+"つもりだ"
+]
+]
+},
+"〜によって/〜によると": {
+"l": "n3",
+"pair": [
+"〜によって",
+"〜によると"
+],
+"use": [
+[
+"〜によって",
+"It depends, or the means it’s done by."
+],
+[
+"〜によると",
+"According to: where you got the information."
+]
+],
+"ex": [
+[
+"人に よって 考え方が 違う。",
+"Ways of thinking differ from person to person."
+],
+[
+"天気予報に よると、明日は 雪だ。",
+"According to the forecast, it’ll snow tomorrow."
+]
+],
+"trap": "によると usually ends in そうだ or らしい: you’re passing it on.",
+"qs": [
+[
+"国（　）習慣が 違います。",
+"によって",
+"によると"
+],
+[
+"新聞（　）、事故が あったそうだ。",
+"によると",
+"によって"
+],
+[
+"この 橋は 有名な 建築家（　）建てられた。",
+"によって",
+"によると"
+],
+[
+"友だちの 話（　）、あの 店は 安いらしい。",
+"によると",
+"によって"
+]
+],
+"why": "によって: depending on, or by. によると: the source of the news."
+},
+"〜に対して/〜にとって": {
+"l": "n3",
+"pair": [
+"〜に対して",
+"〜にとって"
+],
+"use": [
+[
+"〜に対して",
+"Aimed at someone or something."
+],
+[
+"〜にとって",
+"Seen from someone’s point of view."
+]
+],
+"ex": [
+[
+"先生に 対して 失礼な ことを 言った。",
+"He said something rude to the teacher."
+],
+[
+"私に とって、家族は 一番 大切だ。",
+"To me, family matters most."
+]
+],
+"trap": "にとって is followed by a judgement (大切だ, 難しい), never by an action.",
+"qs": [
+[
+"留学生（　）、漢字は 難しい。",
+"にとって",
+"に対して"
+],
+[
+"お客様（　）、丁寧に 話して ください。",
+"に対して",
+"にとって"
+],
+[
+"質問（　）、はっきり 答えた。",
+"に対して",
+"にとって"
+],
+[
+"子ども（　）、遊びは 勉強だ。",
+"にとって",
+"に対して"
+]
+],
+"why": "に対して points at a target. にとって is a point of view."
+},
+"〜おかげで/〜せいで": {
+"l": "n3",
+"pair": [
+"〜おかげで",
+"〜せいで"
+],
+"use": [
+[
+"〜おかげで",
+"Thanks to: the result was good."
+],
+[
+"〜せいで",
+"The fault of: the result was bad."
+]
+],
+"ex": [
+[
+"先生の おかげで 合格した。",
+"Thanks to my teacher, I passed."
+],
+[
+"雨の せいで 試合が 中止に なった。",
+"The match was cancelled because of the rain."
+]
+],
+"trap": "おかげで with a bad result is sarcasm: 君の おかげで 遅れたよ.",
+"qs": [
+[
+"薬の（　）、元気に なった。",
+"おかげで",
+"せいで"
+],
+[
+"渋滞の（　）、会議に 遅れた。",
+"せいで",
+"おかげで"
+],
+[
+"友だちが 手伝って くれた（　）、早く 終わった。",
+"おかげで",
+"せいで"
+],
+[
+"寝不足の（　）、頭が 痛い。",
+"せいで",
+"おかげで"
+]
+],
+"why": "Same cause, opposite feeling."
+},
+"〜くらい/〜ほど": {
+"l": "n3",
+"pair": [
+"〜くらい",
+"〜ほど"
+],
+"use": [
+[
+"〜くらい",
+"A rough amount, or “at the very least”."
+],
+[
+"〜ほど",
+"A high degree, or “not as … as”."
+]
+],
+"ex": [
+[
+"挨拶くらい しなさい。",
+"You could at least say hello."
+],
+[
+"今年は 去年ほど 寒くない。",
+"It’s not as cold as last year."
+]
+],
+"trap": "ほど…ない makes the comparison: 去年くらい 寒くない ✗.",
+"qs": [
+[
+"東京は 大阪（　）暑くない。",
+"ほど",
+"くらい"
+],
+[
+"自分の 部屋（　）自分で 掃除しなさい。",
+"くらい",
+"ほど"
+],
+[
+"練習すれば する（　）、上手に なる。",
+"ほど",
+"くらい"
+],
+[
+"彼（　）親切な 人は いない。",
+"ほど",
+"だけ"
+]
+],
+"why": "くらい can make something small. ほど stretches it to the limit."
+},
+"〜べきだ/〜はずだ": {
+"l": "n3",
+"pair": [
+"〜べきだ",
+"〜はずだ"
+],
+"use": [
+[
+"〜べきだ",
+"Someone ought to do it: a duty."
+],
+[
+"〜はずだ",
+"It ought to be true: an expectation."
+]
+],
+"ex": [
+[
+"約束は 守るべきだ。",
+"You should keep promises."
+],
+[
+"彼は 約束を 守るはずだ。",
+"He should keep his promise. (I expect he will.)"
+]
+],
+"trap": "English “should” is both. Can you swap in “I expect”? Then it’s はずだ.",
+"qs": [
+[
+"悪い ことを したら、謝る（　）。",
+"べきだ",
+"はずだ"
+],
+[
+"五時に 出たから、もう 着いた（　）。",
+"はずだ",
+"べきだ"
+],
+[
+"学生は 勉強す（　）。",
+"べきだ",
+"はずだ"
+],
+[
+"説明書が ある（　）。箱の 中を 見て。",
+"はずだ",
+"べきだ"
+]
+],
+"why": "Duty or expectation: “should” splits in two."
+},
+"〜わけがない/〜わけにはいかない": {
+"l": "n3",
+"pair": [
+"〜わけがない",
+"〜わけにはいかない"
+],
+"use": [
+[
+"〜わけがない",
+"No way it’s true."
+],
+[
+"〜わけにはいかない",
+"I can’t, because it wouldn’t be right."
+]
+],
+"ex": [
+[
+"こんなに 高い 物が 売れるわけが ない。",
+"There’s no way something this expensive will sell."
+],
+[
+"明日は 試験だから、休むわけには いかない。",
+"There’s a test tomorrow, so I can’t very well take the day off."
+]
+],
+"trap": "わけにはいかない isn’t about ability. You could, but duty says no.",
+"qs": [
+[
+"あの 正直な 人が うそを つく（　）。",
+"わけがない",
+"わけにはいかない"
+],
+[
+"仕事だから、行かない（　）。",
+"わけにはいかない",
+"わけがない"
+],
+[
+"一日で 全部 覚えられる（　）。",
+"わけがない",
+"わけにはいかない"
+],
+[
+"借りた 本だから、なくす（　）。",
+"わけにはいかない",
+"わけがない"
+]
+],
+"why": "One says it’s impossible. The other says it’s not done."
+},
+"〜るところ/〜たところ": {
+"use": [
+[
+"〜るところ",
+"Just about to do it."
+],
+[
+"〜たところ",
+"Did it a moment ago."
+]
+],
+"ex": [
+[
+"今 出かける ところです。",
+"I'm just about to go out."
+],
+[
+"今 出かけた ところです。",
+"I've just gone out (left a moment ago)."
+]
+],
+"more": " And 〜ているところ: right in the middle of it."
+},
+"受身/使役": {
+"use": [
+[
+"受身",
+"〜られる: it happens to the subject, often unwanted."
+],
+[
+"使役",
+"〜させる: the subject makes or lets someone do it."
+]
+],
+"ex": [
+[
+"弟は 母に しかられました。",
+"My brother was scolded by our mother."
+],
+[
+"母は 弟に そうじを させました。",
+"Mum made my brother clean."
+]
+],
+"more": " Put together, 〜させられる: made to do it, unwillingly."
+},
+"〜ようだ/〜らしい/〜そうだ（伝聞）": {
+"use": [
+[
+"〜ようだ",
+"Your own guess, from what you see."
+],
+[
+"〜らしい",
+"What you’ve picked up from others."
+],
+[
+"〜そうだ",
+"Passing on exactly what you heard."
+]
+],
+"ex": [
+[
+"道が ぬれて いる。雨が ふった ようだ。",
+"The road's wet. It seems it rained."
+],
+[
+"あの 店は とても おいしいらしい。",
+"That restaurant is supposed to be very good."
+],
+[
+"天気よほうに よると、雨が ふるそうだ。",
+"According to the forecast, it's going to rain."
+]
+]
+},
+"〜てもいい/〜なくてもいい": {
+"use": [
+[
+"〜てもいい",
+"You may do it."
+],
+[
+"〜なくてもいい",
+"You don’t have to do it."
+]
+],
+"ex": [
+[
+"あした 来ても いいです。",
+"You may come tomorrow."
+],
+[
+"あした 来なくても いいです。",
+"You don't have to come tomorrow."
+]
+],
+"more": " 〜てはいけない is the opposite of the first: you must not."
+}
+},
+"pics": {
+"は/が": [
+"💬👉🧍",
+"❓👉🧍"
+],
+"に/で": [
+"📍🏠",
+"🏃🏠"
+],
+"あります/います": [
+"🌳📦",
+"🧍🐦"
+],
+"もう/まだ": [
+"✅",
+"⏳"
+],
+"へ/を": [
+"➡️🏞️",
+"🚶🏞️"
+],
+"ほしい/〜たい": [
+"👟💭",
+"🏃💭"
+],
+"から/まで": [
+"🚩➡️",
+"➡️🏁"
+],
+"あげる/くれる": [
+"🧍🎁➡️",
+"➡️🎁🙋"
+],
+"もらう/くれる": [
+"🙋🤲🎁",
+"👩🎁➡️🙋"
+],
+"ために/ように": [
+"🎯",
+"🌱"
+],
+"〜ておく/〜てしまう": [
+"🧳📋",
+"💔😣"
+],
+"〜そう（見た目）/〜そう（伝聞）": [
+"👀🍰",
+"👂📰"
+],
+"〜たら/〜と": [
+"1️⃣➡️2️⃣",
+"🔘💡"
+],
+"〜なら/〜ば": [
+"💬💡",
+"🔑🚪"
+],
+"〜ようにする/〜ようになる": [
+"💪",
+"🌱🌳"
+],
+"〜るところ/〜たところ": [
+"🏃🚪",
+"🚪✅"
+],
+"受身/使役": [
+"🙋⬅️👊",
+"🙋➡️🧹"
+],
+"わけだ/はずだ": [
+"💡",
+"🤔"
+],
+"ことにする/ことになる": [
+"🙋✅",
+"🏢📋"
+],
+"うちに/あいだに": [
+"🍲⏳",
+"📅📍"
+],
+"〜ても/〜のに": [
+"🌧️❓",
+"🌧️😠"
+],
+"〜ばかり/〜たばかり": [
+"🎮🎮🎮",
+"👟✨"
+],
+"〜みたい/〜らしい": [
+"👀",
+"👂"
+],
+"〜ている（状態）/〜てある": [
+"🚪",
+"🙋🚪"
+],
+"〜ことにする/〜ことになる": [
+"🙋✅",
+"🏢📋"
+],
+"〜ようだ/〜らしい/〜そうだ（伝聞）": [
+"👀",
+"👂",
+"📰"
+],
+"〜たばかり/〜たところ": [
+"👟✨",
+"🚪✅"
+],
+"〜てもいい/〜なくてもいい": [
+"👌",
+"🙅👌"
+],
+"〜はずだ/〜かもしれない": [
+"📐",
+"🎲"
+],
+"〜のに/〜ので": [
+"😠",
+"➡️"
+],
+"〜あいだ/〜あいだに": [
+"▬▬▬",
+"▬●▬"
+],
+"自動詞/他動詞": [
+"🚪💨",
+"🙋🚪"
+],
+"〜まで/〜までに": [
+"▬▬▬🏁",
+"●➡️🏁"
+],
+"〜によって/〜によると": [
+"🌍🔀",
+"📰"
+],
+"〜に対して/〜にとって": [
+"🎯",
+"👁️"
+],
+"〜おかげで/〜せいで": [
+"🌞🙏",
+"🌧️😣"
+],
+"〜くらい/〜ほど": [
+"🤏",
+"📈"
+],
+"〜べきだ/〜はずだ": [
+"⚖️",
+"🤔"
+],
+"〜わけがない/〜わけにはいかない": [
+"🚫",
+"🙇"
+]
+}
+}

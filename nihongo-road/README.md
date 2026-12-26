@@ -1,0 +1,30 @@
+# Nihongo Road
+
+Japanese, from kana to JLPT N3.
+
+[Open the app](https://pablomartinezpancorbo.github.io/nihongo-road/)
+
+Learn kana, N5 and N4 on a 3D walk along the Tokaido, the old road from Edo to Kyoto, then N3 on the Nakasendo, the mountain road back. Each station holds a small set of cards, and each barrier is a 20-question test. Study also has every word with search, all the grammar, and real-life documents and politeness scenes.
+
+## How it works
+
+- `jlpt/engine.js`: cards, review dates, questions and tests. Cards come back after 1, 3, 7, 14, 30, 60 and 120 days.
+- `jlpt/journey.js` and `journey.css`: the home screen, study sessions, stamp book and navigation.
+- `jlpt/data.js`: the words, kanji, grammar, sentences, memory hooks and scenes. Edit the notes in `jlpt/source`, then run `tools/build.py`.
+- `jlpt/world.js`: the 3D road, drawn with three.js (kept in `jlpt/vendor`).
+- The words, grammar, exams and games are in the HTML file. Edit a word there and the journey picks it up.
+
+Progress is saved in the browser only. Settings has a backup you can copy.
+
+- `jlpt/visual.js`: kanji that come apart, word pictures and sentence tiles. `tools/strokes.py` builds the stroke files.
+- `jlpt/listen.js` and `jlpt/sheets.js`: listening practice and the exam-day cheat sheets.
+
+- `jlpt/source/exam-n4.txt` and `exam-n3.txt`: the full mock exams. The right answer comes first in each line; `tools/build.py` mixes the options.
+
+- `jlpt/games.js`, `jlpt/exam.js` and `jlpt/play.js`: the eight games, the exam hall, and the sound and sparks they share. Their content is `jlpt/practice.json` and `jlpt/audio`, made by `tools/practice.js`.
+
+- `jlpt/pitch.js` and `jlpt/compare.js`: pitch accent (`jlpt/pitch.json`) and the side-by-side pages. Edit the comparisons in `jlpt/source/compare.json`.
+
+The app used to live at `Language_Learning_Sharing/JLPT_N5N4_Interactive_Cheatsheet_refined-1.html`. That address forwards here, and the earlier history is in that repository.
+
+There is no build step. Run the checks with `node --test tests/*.test.js`.

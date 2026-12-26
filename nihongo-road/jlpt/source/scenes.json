@@ -1,0 +1,1284 @@
+{
+ "docs": [
+  {
+   "id": "menu",
+   "lv": "n5",
+   "name": "A café menu",
+   "style": "menu",
+   "title": "きっさ さくら",
+   "lines": [
+    "コーヒー　　　四百円",
+    "こうちゃ　　　四百五十円",
+    "ケーキ　　　　五百円",
+    "ケーキセット　八百円",
+    "（のみものと　ケーキ）",
+    "★ごぜん十時まで　コーヒー　三百円"
+   ],
+   "en": "Coffee 400, tea 450, cake 500, cake set 800 (a drink and a cake). Until 10 a.m., coffee is 300 yen.",
+   "tip": "Read the ★ or ※ lines first. They hold the exceptions, and the question is almost always about one.",
+   "qs": [
+    {
+     "q": "ごぜん九時に　コーヒーを　のみます。いくらですか。",
+     "o": [
+      "三百円",
+      "四百円",
+      "八百円"
+     ],
+     "a": 0,
+     "why": "Before 10 a.m., the ★ line gives coffee for 300 yen."
+    },
+    {
+     "q": "こうちゃと　ケーキは　どれが　いちばん　やすいですか。",
+     "o": [
+      "ケーキセットで　八百円",
+      "べつべつで　九百五十円",
+      "べつべつで　九百円"
+     ],
+     "a": 0,
+     "why": "450 + 500 is 950. The set is a drink and a cake for 800."
+    }
+   ],
+   "parts": [
+    "Coffee, 400 yen",
+    "Tea, 450 yen",
+    "Cake, 500 yen",
+    "Cake set, 800 yen",
+    "What the set includes: a drink and a cake",
+    "★ A special price: coffee is 300 yen until 10 a.m."
+   ]
+  },
+  {
+   "id": "closed",
+   "lv": "n5",
+   "name": "A shop notice",
+   "style": "notice",
+   "title": "おしらせ",
+   "lines": [
+    "十二月三十一日から　一月三日まで　休みます。",
+    "一月四日は　ごご一時に　あけます。",
+    "さくら図書館"
+   ],
+   "en": "We are closed from 31 December to 3 January. On 4 January we open at 1 p.m. Sakura Library.",
+   "tip": "おしらせ means notice. から is the start and まで is the last day, and the last day is included.",
+   "qs": [
+    {
+     "q": "一月三日に　行くことが　できますか。",
+     "o": [
+      "はい、できます",
+      "いいえ、できません",
+      "ごごから　できます"
+     ],
+     "a": 1,
+     "why": "まで includes 3 January, so the library is still closed."
+    },
+    {
+     "q": "一月四日は　何時から　入れますか。",
+     "o": [
+      "午前九時",
+      "午後一時",
+      "午後四時"
+     ],
+     "a": 1,
+     "why": "ごご一時 is 1 p.m."
+    }
+   ],
+   "parts": [
+    "Closed days: 31 December to 3 January",
+    "Back open: 4 January, 1 p.m.",
+    "Who put the notice up: Sakura Library"
+   ]
+  },
+  {
+   "id": "time",
+   "lv": "n5",
+   "name": "A bus timetable",
+   "style": "table",
+   "title": "バスの　じこくひょう（空港行き）",
+   "lines": [
+    "　　　　　月〜金　　　土・日",
+    "7時　　10　40　　　　30",
+    "8時　　00　20　40　　00　30",
+    "9時　　15　45　　　　30"
+   ],
+   "en": "Bus timetable for the airport. Monday to Friday on the left, Saturday and Sunday on the right. The numbers are minutes.",
+   "tip": "Find your day first, then the hour, then the minutes. 行き after a place means “bound for”.",
+   "qs": [
+    {
+     "q": "日曜日、八時十分に　バス停に　来ました。次の　バスは　何時ですか。",
+     "o": [
+      "八時二十分",
+      "八時三十分",
+      "九時三十分"
+     ],
+     "a": 1,
+     "why": "Sunday is in the 土・日 column: 8:00 and 8:30."
+    },
+    {
+     "q": "「空港行き」は　どういう　意味ですか。",
+     "o": [
+      "空港から　来る",
+      "空港へ　行く",
+      "空港で　休む"
+     ],
+     "a": 1,
+     "why": "Place + 行き tells you where it’s going."
+    }
+   ],
+   "parts": [
+    "Which days: Monday to Friday, then weekends",
+    "7 o’clock: 7:10 and 7:40, weekends 7:30",
+    "8 o’clock: 8:00, 8:20, 8:40, weekends 8:00 and 8:30",
+    "9 o’clock: 9:15 and 9:45, weekends 9:30"
+   ]
+  },
+  {
+   "id": "memo",
+   "lv": "n5",
+   "name": "A note on the table",
+   "style": "note",
+   "title": "ケンへ",
+   "lines": [
+    "ちょっと　買い物に　行きます。",
+    "れいぞうこに　カレーが　あります。",
+    "あたためて　食べて　ください。",
+    "六時ごろ　帰ります。　母"
+   ],
+   "en": "Ken, I’m going shopping for a bit. There’s curry in the fridge. Please warm it up and eat it. I’ll be back around six. Mum",
+   "tip": "In notes, the name with へ is the reader, and the name at the end is the writer.",
+   "qs": [
+    {
+     "q": "だれが　書きましたか。",
+     "o": [
+      "ケン",
+      "お母さん",
+      "お父さん"
+     ],
+     "a": 1,
+     "why": "The writer signs at the end: 母."
+    },
+    {
+     "q": "ケンは　何を　しますか。",
+     "o": [
+      "買い物に　行く",
+      "カレーを　作る",
+      "カレーを　あたためる"
+     ],
+     "a": 2,
+     "why": "あたためて食べてください: warm it up and eat."
+    }
+   ],
+   "parts": [
+    "Where I am: out shopping",
+    "What there is: curry in the fridge",
+    "What to do: warm it up and eat it",
+    "When I’ll be back, and who wrote this: about six, Mum"
+   ]
+  },
+  {
+   "id": "email",
+   "lv": "n4",
+   "name": "An email to a teacher",
+   "style": "mail",
+   "title": "件名：レポートの提出について",
+   "lines": [
+    "山田先生",
+    "",
+    "日本語クラスのリーです。",
+    "レポートのことでメールをしました。",
+    "かぜをひいて、まだ終わっていません。",
+    "来週の月曜日に出してもよろしいでしょうか。",
+    "よろしくお願いいたします。",
+    "",
+    "リー"
+   ],
+   "en": "Subject: Handing in the report. Professor Yamada, this is Lee from the Japanese class. I’m writing about the report. I caught a cold and haven’t finished yet. Would it be all right to hand it in next Monday? Thank you. Lee",
+   "tip": "Japanese emails keep one order: who to, who I am, why I’m writing, the request, よろしくお願いいたします. The request sits near the end.",
+   "qs": [
+    {
+     "q": "リーさんは　何を　頼んでいますか。",
+     "o": [
+      "授業を休むこと",
+      "レポートを遅く出すこと",
+      "先生に会うこと"
+     ],
+     "a": 1,
+     "why": "来週の月曜日に出してもよろしいでしょうか asks to hand it in later."
+    },
+    {
+     "q": "友達なら、「よろしいでしょうか」は？",
+     "o": [
+      "いい？",
+      "よろしいです",
+      "いたします"
+     ],
+     "a": 0,
+     "why": "出してもいい？ is the same question to a friend."
+    }
+   ],
+   "parts": [
+    "Who it’s to: Professor Yamada",
+    "",
+    "Who’s writing: Lee, from the Japanese class",
+    "What it’s about: the report",
+    "The problem: a cold, so it isn’t finished",
+    "The request: may I hand it in next Monday?",
+    "The closing line. Nearly every polite email ends this way.",
+    "",
+    "The writer’s name again"
+   ]
+  },
+  {
+   "id": "trash",
+   "lv": "n4",
+   "name": "Rubbish collection rules",
+   "style": "table",
+   "title": "ごみの出し方",
+   "lines": [
+    "月・木　　燃えるごみ",
+    "水　　　　プラスチック",
+    "第二金曜日　ガラス・びん",
+    "※朝八時までに出してください。",
+    "※前の日の夜に出してはいけません。"
+   ],
+   "en": "How to put out rubbish. Mon and Thu: burnable. Wed: plastic. Second Friday: glass and bottles. Put it out by 8 a.m. Do not put it out the night before.",
+   "tip": "までに is a deadline (by). まで is a duration (until). ～てはいけません is a firm no.",
+   "qs": [
+    {
+     "q": "びんは　いつ　出しますか。",
+     "o": [
+      "毎週金曜日",
+      "月に一度の金曜日",
+      "水曜日"
+     ],
+     "a": 1,
+     "why": "第二金曜日 is the second Friday, so once a month."
+    },
+    {
+     "q": "木曜日の　燃えるごみは　いつ　出せますか。",
+     "o": [
+      "水曜日の夜",
+      "木曜日の朝七時",
+      "木曜日の昼"
+     ],
+     "a": 1,
+     "why": "By 8 a.m. on the day, and not the night before."
+    }
+   ],
+   "parts": [
+    "Monday and Thursday: burnable rubbish",
+    "Wednesday: plastic",
+    "Second Friday of the month: glass and bottles",
+    "※ marks a rule: by 8 a.m.",
+    "※ Another rule: not the night before"
+   ]
+  },
+  {
+   "id": "form",
+   "lv": "n4",
+   "name": "A membership form",
+   "style": "form",
+   "title": "図書カード申込書",
+   "lines": [
+    "氏名（ふりがな）　＿＿＿＿＿＿",
+    "生年月日　＿＿年＿＿月＿＿日",
+    "住所　〒＿＿＿＿＿＿＿＿＿＿",
+    "電話番号　＿＿＿＿＿＿",
+    "職業　□会社員　□学生　□その他",
+    "※住所がわかる物をお持ちください。"
+   ],
+   "en": "Library card application. Full name (with its reading), date of birth, address, phone number, occupation: company employee, student, other. Please bring something that shows your address.",
+   "tip": "Forms use stiff words: 氏名 is 名前, 生年月日 is 誕生日 with the year, 職業 is 仕事. お持ちください is a polite “please bring”.",
+   "qs": [
+    {
+     "q": "「氏名」には　何を　書きますか。",
+     "o": [
+      "名前",
+      "住所",
+      "仕事"
+     ],
+     "a": 0,
+     "why": "氏名 is the form word for your full name."
+    },
+    {
+     "q": "何を　持って行きますか。",
+     "o": [
+      "写真",
+      "お金",
+      "住所がわかる物"
+     ],
+     "a": 2,
+     "why": "The ※ line asks for proof of address."
+    }
+   ],
+   "parts": [
+    "Full name, with the reading in kana",
+    "Date of birth",
+    "Address. 〒 is where the postcode goes.",
+    "Phone number",
+    "Occupation: company employee, student, other",
+    "What to bring: something that shows your address"
+   ]
+  },
+  {
+   "id": "missed",
+   "lv": "n4",
+   "name": "A missed delivery slip",
+   "style": "form",
+   "title": "ご不在連絡票",
+   "lines": [
+    "リー　様",
+    "荷物をお届けにまいりましたが、お留守でした。",
+    "お届け日時：12月10日　14時20分",
+    "荷物は一週間お預かりします。",
+    "ご希望の日時をお電話でお知らせください。",
+    "さくら運送　電話 000-0000"
+   ],
+   "en": "Notice of absence. To Lee. We came to deliver your parcel but you were out. Delivery time: 10 December, 14:20. We will keep the parcel for a week. Please let us know by phone when you would like it. Sakura Transport.",
+   "tip": "Companies lower themselves (まいりました, お預かりします) and raise you (お留守, ご希望). Strip the politeness and it says: came, you were out, call us.",
+   "qs": [
+    {
+     "q": "リーさんは　何を　しなければ　なりませんか。",
+     "o": [
+      "店へ行く",
+      "電話をする",
+      "荷物を返す"
+     ],
+     "a": 1,
+     "why": "お電話でお知らせください: please tell us by phone."
+    },
+    {
+     "q": "荷物は　いつまで　ありますか。",
+     "o": [
+      "12月10日",
+      "12月17日ごろ",
+      "12月末"
+     ],
+     "a": 1,
+     "why": "一週間お預かりします: they keep it for a week."
+    }
+   ],
+   "parts": [
+    "Who it’s for: Lee",
+    "What happened: we came, you were out",
+    "When they came: 10 December, 14:20",
+    "What happens now: we’ll keep it for a week",
+    "What to do: phone with the day and time you want",
+    "Who came, and their number"
+   ]
+  },
+  {
+   "id": "meeting",
+   "lv": "n3",
+   "name": "A work email that moves a meeting",
+   "style": "mail",
+   "title": "件名：【日程変更】6月会議のご連絡",
+   "lines": [
+    "営業部のみなさま",
+    "",
+    "お疲れ様です。総務部の木村です。",
+    "15日（木）に予定していた会議ですが、部長の出張のため、20日（火）に変更になりました。",
+    "時間は変わらず、午後2時からです。",
+    "場所は、3階から5階の会議室に変わります。",
+    "ご都合の悪い方は、16日までに木村までご連絡ください。",
+    "",
+    "よろしくお願いいたします。",
+    "木村"
+   ],
+   "parts": [
+    "Who it’s to: everyone in sales",
+    "",
+    "The opening every work email uses, then who’s writing",
+    "The news: moved from Thursday 15 to Tuesday 20, because the manager is travelling",
+    "What stays the same: 2 p.m.",
+    "What else changes: third floor to fifth",
+    "Only for people who can’t come: tell Kimura by the 16th",
+    "",
+    "The closing line",
+    "The writer’s name"
+   ],
+   "en": "Subject: [Date change] June meeting. To everyone in sales. Hello, this is Kimura from General Affairs. The meeting planned for Thursday 15 has moved to Tuesday 20 because the manager is away on business. The time is still 2 p.m. The place changes from the third floor to the fifth-floor meeting room. If you can’t make it, please contact Kimura by the 16th. Thank you.",
+   "tip": "【　】 in a subject line gives the point first. In the body, look for に変更 and に変わります: the word before に is the new one. 変わらず means that part stays.",
+   "qs": [
+    {
+     "q": "会議は　いつ、どこで　ありますか。",
+     "o": [
+      "15日の2時、3階",
+      "20日の2時、5階",
+      "20日の2時、3階"
+     ],
+     "a": 1,
+     "why": "に変更 and に変わります both point to the new one: the 20th, fifth floor. Only the time stays."
+    },
+    {
+     "q": "木村さんに　連絡しなければ　ならないのは　どんな　人ですか。",
+     "o": [
+      "会議に出られない人",
+      "会議に出る人",
+      "営業部の全員"
+     ],
+     "a": 0,
+     "why": "ご都合の悪い方: people the date doesn’t suit."
+    }
+   ]
+  },
+  {
+   "id": "water",
+   "lv": "n3",
+   "name": "A notice in your block of flats",
+   "style": "notice",
+   "title": "断水のお知らせ",
+   "lines": [
+    "入居者各位",
+    "水道管の工事を行うため、下記の通り断水いたします。",
+    "日時　9月8日（月）　10時〜15時",
+    "対象　2階〜4階",
+    "※工事が終わった直後は、水が濁ることがあります。しばらく流してからお使いください。",
+    "※雨の場合は、翌日に延期します。",
+    "ご不便をおかけしますが、ご協力をお願いいたします。",
+    "さくらマンション管理人"
+   ],
+   "parts": [
+    "Who it’s to: all residents. 各位 is a written “to everyone”.",
+    "Why, and what: pipe work, so the water will be off “as written below”",
+    "When: Monday 8 September, 10:00 to 15:00",
+    "Which flats: floors two to four",
+    "Afterwards: the water may be cloudy, so let it run first",
+    "If it rains: put off to the next day",
+    "The apology that closes every notice like this",
+    "Who put it up: the building manager"
+   ],
+   "en": "Water will be cut off. To all residents. The water will be off as follows for work on the pipes. Monday 8 September, 10:00 to 15:00. Floors 2 to 4. The water may be cloudy just after the work, so let it run for a while before using it. If it rains, the work moves to the next day. We’re sorry for the trouble and thank you for your help. Sakura Mansion building manager.",
+   "tip": "下記の通り means “as below”: skip straight to the list. Official notices use the same three labels again and again: 日時 when, 対象 who it affects, 場所 where.",
+   "qs": [
+    {
+     "q": "8日が　雨だったら、どう　なりますか。",
+     "o": [
+      "断水は9日になる",
+      "断水は15時までになる",
+      "断水はなくなる"
+     ],
+     "a": 0,
+     "why": "翌日に延期: put off to the next day."
+    },
+    {
+     "q": "工事の　すぐ後、水を　使う　前に　何を　しますか。",
+     "o": [
+      "管理人に電話する",
+      "しばらく水を流す",
+      "翌日まで待つ"
+     ],
+     "a": 1,
+     "why": "しばらく流してから: only after letting it run."
+    }
+   ]
+  },
+  {
+   "id": "job",
+   "lv": "n3",
+   "name": "A part-time job advert",
+   "style": "table",
+   "title": "アルバイト募集！",
+   "lines": [
+    "仕事　　レストランのホールスタッフ",
+    "時給　　1,200円（22時以降は1,500円）",
+    "時間　　17時〜23時の間で4時間以上",
+    "資格　　18歳以上。未経験の方も歓迎！",
+    "待遇　　交通費支給、食事付き",
+    "応募　　お電話の後、履歴書を持って面接にお越しください。",
+    "※土日に働ける方、大歓迎"
+   ],
+   "parts": [
+    "The job: waiting tables",
+    "Hourly pay: 1,200 yen, or 1,500 from 22:00",
+    "Hours: at least four, somewhere between 17:00 and 23:00",
+    "Who can apply: 18 and over. No experience needed.",
+    "What you get: travel paid, and a meal",
+    "How to apply: phone, then come to an interview with your CV",
+    "A plus, not a must: can work weekends"
+   ],
+   "en": "Part-time staff wanted. Job: waiting staff in a restaurant. Pay: 1,200 yen an hour (1,500 from 22:00). Hours: four or more between 17:00 and 23:00. Requirements: 18 or over; beginners welcome. Benefits: travel costs paid, meal included. To apply, phone first, then come to an interview with your CV. People who can work weekends are especially welcome.",
+   "tip": "Learn the labels and you can read any advert: 時給 pay, 資格 who can apply, 待遇 what you get, 応募 how to apply. 歓迎 is a plus. 必要 or 〜に限る is a must.",
+   "qs": [
+    {
+     "q": "この　仕事に　応募できない　人は　だれですか。",
+     "o": [
+      "経験がない人",
+      "17歳の人",
+      "土日に働けない人"
+     ],
+     "a": 1,
+     "why": "18歳以上 is the only hard rule. 歓迎 only means it helps."
+    },
+    {
+     "q": "応募したい　人は　まず　何を　しますか。",
+     "o": [
+      "履歴書を送る",
+      "店へ行く",
+      "電話をする"
+     ],
+     "a": 2,
+     "why": "お電話の後: the interview comes after the call."
+    }
+   ]
+  },
+  {
+   "id": "clinic",
+   "lv": "n3",
+   "name": "A form at the doctor’s",
+   "style": "form",
+   "title": "問診票",
+   "lines": [
+    "氏名　＿＿＿＿＿＿　　年齢　＿＿歳",
+    "1. 今日はどうなさいましたか。　□熱　□せき　□頭痛　□腹痛　□その他",
+    "2. いつからですか。　＿＿日前から",
+    "3. 薬や食べ物でアレルギーが出たことがありますか。　□はい（＿＿＿）　□いいえ",
+    "4. 現在飲んでいる薬はありますか。　□はい（＿＿＿）　□いいえ",
+    "5. 妊娠中、または授乳中ですか。　□はい　□いいえ",
+    "※記入後、保険証と一緒に受付へお出しください。"
+   ],
+   "parts": [
+    "Name and age",
+    "What’s wrong: fever, cough, headache, stomach ache, other",
+    "Since when: ＿ days ago",
+    "Have you ever had an allergic reaction to medicine or food?",
+    "Are you taking any medicine now?",
+    "Are you pregnant or breastfeeding?",
+    "Next: hand it in at reception with your insurance card"
+   ],
+   "en": "Medical questionnaire. Name, age. 1. What’s the matter today? Fever, cough, headache, stomach ache, other. 2. Since when? 3. Have you ever had an allergic reaction to medicine or food? 4. Are you taking any medicine now? 5. Are you pregnant or breastfeeding? When you’ve filled it in, please hand it to reception with your insurance card.",
+   "tip": "どうなさいましたか is what every doctor and helpful shop assistant asks: “what’s the matter?” 〜たことがありますか asks if it has ever happened. 現在 asks about now.",
+   "qs": [
+    {
+     "q": "子どもの　ころ、薬で　アレルギーが　出ました。今は　元気です。3番は　どう　書きますか。",
+     "o": [
+      "「いいえ」",
+      "何も書かない",
+      "「はい」と薬の名前"
+     ],
+     "a": 2,
+     "why": "出たことがありますか asks about your whole life, not only today."
+    },
+    {
+     "q": "書いた　後、何を　しますか。",
+     "o": [
+      "受付に出す",
+      "医者に渡す",
+      "家に持って帰る"
+     ],
+     "a": 0,
+     "why": "記入後…受付へお出しください: after filling it in, give it to reception."
+    }
+   ]
+  },
+  {
+   "id": "pills",
+   "lv": "n3",
+   "name": "A medicine packet",
+   "style": "table",
+   "title": "内服薬",
+   "lines": [
+    "リー　アン　様",
+    "用法　1日3回　毎食後30分以内",
+    "用量　1回2錠　5日分",
+    "・眠くなることがあります。服用後の運転は避けてください。",
+    "・症状がよくなっても、最後まで飲み切ってください。",
+    "・飲み忘れた場合、2回分を一度に飲まないでください。",
+    "さくら薬局"
+   ],
+   "parts": [
+    "Whose medicine: An Lee",
+    "How to take it: three times a day, within 30 minutes after each meal",
+    "How much: two tablets each time, five days’ worth",
+    "Warning: may make you sleepy, so don’t drive after taking it",
+    "Important: finish it all, even if you feel better",
+    "If you miss one: never take two doses at once",
+    "Who gave it out: Sakura Pharmacy"
+   ],
+   "en": "Medicine to be swallowed. For An Lee. Three times a day, within 30 minutes after each meal. Two tablets each time, for five days. It may make you sleepy; avoid driving after taking it. Even if you feel better, finish the whole course. If you forget a dose, do not take two at once. Sakura Pharmacy.",
+   "tip": "用法 is how, 用量 is how much. 錠 counts tablets. 食後 after food, 食前 before food, 食間 between meals (not during!). This one is for reading practice: with real medicine, ask the pharmacist.",
+   "qs": [
+    {
+     "q": "一日に　何錠　飲みますか。",
+     "o": [
+      "2錠",
+      "6錠",
+      "3錠"
+     ],
+     "a": 1,
+     "why": "1日3回 × 1回2錠 = 6."
+    },
+    {
+     "q": "三日で　元気に　なりました。どう　しますか。",
+     "o": [
+      "薬をやめる",
+      "2回分を一度に飲む",
+      "五日間飲む"
+     ],
+     "a": 2,
+     "why": "よくなっても、最後まで: even if you’re better, to the end."
+    }
+   ]
+  },
+  {
+   "id": "reunion",
+   "lv": "n3",
+   "name": "A formal invitation",
+   "style": "notice",
+   "title": "同窓会のご案内",
+   "lines": [
+    "拝啓　桜の美しい季節となりました。皆様いかがお過ごしでしょうか。",
+    "さて、このたび、卒業10周年を記念して、同窓会を開くことになりました。",
+    "お忙しいこととは存じますが、ぜひご出席くださいますようお願い申し上げます。",
+    "敬具",
+    "　日時　5月17日（土）18時〜",
+    "　会場　ホテルさくら　2階",
+    "　会費　7,000円（当日お支払いください）",
+    "※同封のはがきで、4月25日までに出欠をお知らせください。",
+    "幹事　中村"
+   ],
+   "parts": [
+    "The opening: 拝啓, the season, then “how are you?” There’s no information here.",
+    "さて means the real message starts: a reunion, ten years after graduation",
+    "The request: please come, though I know you’re busy",
+    "The formal end. It always pairs with 拝啓.",
+    "When: Saturday 17 May, from 18:00",
+    "Where: Hotel Sakura, second floor",
+    "Cost: 7,000 yen, paid on the day",
+    "What to do: use the card in the envelope to say yes or no by 25 April",
+    "Who’s organising: Nakamura"
+   ],
+   "en": "A class reunion. Dear all, the lovely cherry blossom season is here. I hope you are all well. To mark ten years since we graduated, we are holding a reunion. I know you are busy, but I very much hope you can come. Yours faithfully. Saturday 17 May from 18:00, Hotel Sakura, second floor. 7,000 yen, to be paid on the day. Please use the enclosed card to tell us by 25 April whether you can come. Organiser: Nakamura.",
+   "tip": "Formal letters have a fixed shape: 拝啓, the season, さて, the message, 敬具, then the facts. In a test, jump to さて. 出欠 is 出席 and 欠席 in one word: coming or not.",
+   "qs": [
+    {
+     "q": "4月25日までに　何を　しなければ　なりませんか。",
+     "o": [
+      "7,000円を払う",
+      "行くかどうかをはがきで知らせる",
+      "ホテルに電話する"
+     ],
+     "a": 1,
+     "why": "出欠 is “coming or not”. The money is for the day itself."
+    },
+    {
+     "q": "本当に　伝えたい　ことは　どこから　始まりますか。",
+     "o": [
+      "「さて」の後",
+      "「拝啓」の後",
+      "「敬具」の後"
+     ],
+     "a": 0,
+     "why": "さて turns from greetings to the message."
+    }
+   ]
+  },
+  {
+   "id": "late",
+   "lv": "n3",
+   "name": "A shop says sorry",
+   "style": "mail",
+   "title": "件名：お届け遅れのお詫びとお知らせ",
+   "lines": [
+    "リー　アン　様",
+    "",
+    "この度は、さくらショップをご利用いただき、誠にありがとうございます。",
+    "ご注文いただいたコートですが、大雪の影響で、お届けが遅れております。",
+    "お届け予定日：1月12日 → 1月16日",
+    "お急ぎの場合は、無料でキャンセルを承ります。14日までにこのメールにご返信ください。",
+    "このままお待ちいただける場合、ご連絡は不要です。",
+    "ご迷惑をおかけし、大変申し訳ございません。",
+    "",
+    "さくらショップ"
+   ],
+   "parts": [
+    "Who it’s to: An Lee",
+    "",
+    "The thanks that opens every shop email",
+    "The problem: heavy snow, so your coat is late",
+    "The new date: 16 January, not 12",
+    "Your choice: cancel free by replying by the 14th",
+    "If you’re happy to wait: do nothing",
+    "The apology",
+    "",
+    "Who sent it"
+   ],
+   "en": "Subject: Apology and notice about a late delivery. To An Lee. Thank you very much for using Sakura Shop. The coat you ordered is late because of heavy snow. Expected delivery: 12 January, now 16 January. If you are in a hurry, you can cancel at no cost: please reply to this email by the 14th. If you are happy to wait, you don’t need to contact us. We are very sorry for the trouble. Sakura Shop.",
+   "tip": "Shop emails wrap one fact in thanks and apology. Hunt for the dates and for 場合, “if”: each 場合 is one choice. 不要 means not needed.",
+   "qs": [
+    {
+     "q": "コートを　待つ　人は　何を　しますか。",
+     "o": [
+      "メールに返信する",
+      "店に電話する",
+      "何もしなくていい"
+     ],
+     "a": 2,
+     "why": "ご連絡は不要です: no need to get in touch."
+    },
+    {
+     "q": "どうして　遅れましたか。",
+     "o": [
+      "雪がたくさん降ったから",
+      "注文が多かったから",
+      "住所が違ったから"
+     ],
+     "a": 0,
+     "why": "大雪の影響で: because of the heavy snow."
+    }
+   ]
+  },
+  {
+   "id": "train",
+   "lv": "n3",
+   "name": "A screen at the station",
+   "style": "screen",
+   "title": "運行情報",
+   "lines": [
+    "さくら線　　運転見合わせ",
+    "　原因 強風　再開見込み 18時ごろ",
+    "みどり線　　遅延（約20分）",
+    "　原因　車両点検",
+    "地下鉄　　　平常運転",
+    "振替輸送を行っています。切符・定期券をお持ちの方は、地下鉄をご利用いただけます。"
+   ],
+   "parts": [
+    "Sakura Line: not running",
+    "Why: strong wind. Expected to restart: about 18:00",
+    "Midori Line: about 20 minutes late",
+    "Why: a train is being checked",
+    "Underground: running as normal",
+    "Your way out: use your ticket or pass on the underground instead"
+   ],
+   "en": "Service information. Sakura Line: suspended because of strong wind, expected to restart around 18:00. Midori Line: about 20 minutes late because of a train inspection. Underground: normal service. Passengers with a ticket or pass can use the underground instead.",
+   "tip": "Four words cover most trouble: 運転見合わせ not running, 遅延 late, 再開 running again, 平常運転 all normal. 見合わせ sounds soft, but the train is not coming.",
+   "qs": [
+    {
+     "q": "今、動いて　いない　電車は　どれですか。",
+     "o": [
+      "みどり線",
+      "さくら線",
+      "地下鉄"
+     ],
+     "a": 1,
+     "why": "運転見合わせ means stopped. みどり線 is late but running."
+    },
+    {
+     "q": "さくら線の　定期券を　持って　いる　人は、今　どう　すれば　いいですか。",
+     "o": [
+      "新しい切符を買う",
+      "18時まで待つしかない",
+      "地下鉄に乗る"
+     ],
+     "a": 2,
+     "why": "振替輸送: your pass works on the underground for now."
+    }
+   ]
+  },
+  {
+   "id": "letter",
+   "lv": "n3",
+   "name": "A letter to the newspaper",
+   "style": "news",
+   "title": "スマホを置いてみたら",
+   "lines": [
+    "最近、家族で食事をしていても、みんなスマホを見ていることに気がついた。",
+    "そこで、夕食の間だけは、スマホを別の部屋に置くことにした。",
+    "初めは、子どもたちも不満そうだった。",
+    "ところが、一週間もすると、学校のことを自分から話すようになった。",
+    "確かに、スマホは便利だ。しかし、",
+    "目の前の人の話を聞く時間は、それ以上に大切なのではないだろうか。",
+    "（会社員・42歳）"
+   ],
+   "parts": [
+    "The start: something the writer noticed",
+    "そこで, “so”: what they decided to do",
+    "The trouble at first: the children weren’t happy",
+    "ところが, “but then”: the turn. They started talking.",
+    "確かに…しかし: the writer agrees with you first, then disagrees",
+    "The point of it all: のではないだろうか is a polite “I believe”",
+    "Who wrote it: an office worker, 42"
+   ],
+   "en": "What happened when we put our phones down. Lately I noticed that even when my family eats together, everyone is looking at a phone. So we decided to leave our phones in another room, just during dinner. At first the children seemed unhappy. But within a week they had started to talk about school without being asked. Phones are certainly useful. But isn’t time to listen to the person in front of you worth even more? (Office worker, 42)",
+   "tip": "Opinion pieces turn on small words: そこで so, ところが but then, 確かに…しかし yes…but. The view comes after しかし. 〜のではないだろうか looks like a question, but it is the writer’s opinion.",
+   "qs": [
+    {
+     "q": "この　人が　いちばん　言いたい　ことは　何ですか。",
+     "o": [
+      "目の前の人と話す時間が大切だ",
+      "スマホは便利だ",
+      "子どもはスマホを持たないほうがいい"
+     ],
+     "a": 0,
+     "why": "The opinion comes after しかし, with のではないだろうか."
+    },
+    {
+     "q": "子どもたちは　一週間後、どう　なりましたか。",
+     "o": [
+      "不満が増えた",
+      "学校のことを話すようになった",
+      "スマホを使わなくなった"
+     ],
+     "a": 1,
+     "why": "話すようになった: they came to talk. Phones were only put away at dinner."
+    }
+   ]
+  },
+  {
+   "id": "cv",
+   "lv": "n3",
+   "name": "Your CV",
+   "style": "form",
+   "title": "履歴書",
+   "lines": [
+    "氏名（ふりがな）　リー　アン　［写真］",
+    "学歴",
+    "2020年3月　さくら日本語学校　卒業",
+    "2024年3月　さくら大学　経済学部　卒業",
+    "職歴",
+    "2024年4月　みどり銀行　入社",
+    "　→　現在に至る",
+    "資格　日本語能力試験N3　合格　・　普通自動車免許",
+    "志望動機　貴社の海外での仕事に興味を持ち、語学力を生かしたいと考えたため。",
+    "以上"
+   ],
+   "parts": [
+    "Name with its reading, and a photo in the corner",
+    "Heading: schools",
+    "March 2020: finished at Sakura Japanese Language School",
+    "March 2024: graduated from Sakura University, Economics",
+    "Heading: jobs",
+    "April 2024: joined Midori Bank",
+    "“Up to the present”: still working there",
+    "Qualifications: passed JLPT N3, and a driving licence",
+    "Why this company: interested in its work abroad, and wants to use languages",
+    "“That is all”: always the last word on a CV"
+   ],
+   "en": "Curriculum vitae. Name: An Lee. Education: March 2020, finished at Sakura Japanese Language School; March 2024, graduated in Economics from Sakura University. Work: joined Midori Bank in April 2024, still there. Qualifications: passed JLPT N3; driving licence. Reason for applying: I am interested in your company’s work abroad and would like to use my language skills.",
+   "tip": "A CV drops です and ます and ends on nouns: 卒業, 入社, 合格. 貴社 is “your company” in writing; when you speak, say 御社（おんしゃ）. Finish with 以上.",
+   "qs": [
+    {
+     "q": "リーさんは　今、どこで　働いて　いますか。",
+     "o": [
+      "さくら大学",
+      "働いていない",
+      "みどり銀行"
+     ],
+     "a": 2,
+     "why": "現在に至る: up to now, so still at the bank."
+    },
+    {
+     "q": "面接で　話す　とき、「貴社」は　何と　言いますか。",
+     "o": [
+      "御社",
+      "弊社",
+      "会社様"
+     ],
+     "a": 0,
+     "why": "貴社 is for paper, 御社 for speech. 弊社 is your own company, humbly."
+    }
+   ]
+  }
+ ],
+ "polite": [
+  {
+   "id": "wait",
+   "lv": "n5",
+   "en": "Please wait a moment.",
+   "say": [
+    [
+     "ちょっと待って。",
+     "ちょっとまって。"
+    ],
+    [
+     "ちょっと待ってください。",
+     "ちょっとまってください。"
+    ],
+    [
+     "少々お待ちください。",
+     "しょうしょうおまちください。"
+    ]
+   ],
+   "note": "ちょっと grows up into 少々, and 待つ turns into お待ちください."
+  },
+  {
+   "id": "eat",
+   "lv": "n5",
+   "en": "Will you eat?",
+   "say": [
+    [
+     "食べる？",
+     "たべる？"
+    ],
+    [
+     "食べますか。",
+     "たべますか。"
+    ],
+    [
+     "召し上がりますか。",
+     "めしあがりますか。"
+    ]
+   ],
+   "note": "With customers and seniors, 食べる is replaced by a whole new verb: 召し上がる."
+  },
+  {
+   "id": "where",
+   "lv": "n5",
+   "en": "Where are you going?",
+   "say": [
+    [
+     "どこ行くの？",
+     "どこいくの？"
+    ],
+    [
+     "どこへ行きますか。",
+     "どこへいきますか。"
+    ],
+    [
+     "どちらへいらっしゃいますか。",
+     "どちらへいらっしゃいますか。"
+    ]
+   ],
+   "note": "どこ becomes どちら, and 行く becomes いらっしゃる. Friends drop the へ."
+  },
+  {
+   "id": "sorry",
+   "lv": "n5",
+   "en": "I’m sorry.",
+   "say": [
+    [
+     "ごめん。",
+     "ごめん。"
+    ],
+    [
+     "すみません。",
+     "すみません。"
+    ],
+    [
+     "申し訳ございません。",
+     "もうしわけございません。"
+    ]
+   ],
+   "note": "申し訳ございません means “I have no excuse”. ごめん to a customer would sound careless."
+  },
+  {
+   "id": "thanks",
+   "lv": "n5",
+   "en": "Thank you.",
+   "say": [
+    [
+     "ありがとう。",
+     "ありがとう。"
+    ],
+    [
+     "ありがとうございます。",
+     "ありがとうございます。"
+    ],
+    [
+     "誠にありがとうございます。",
+     "まことにありがとうございます。"
+    ]
+   ],
+   "note": "Longer is politer. 誠に is what shops and companies say."
+  },
+  {
+   "id": "know",
+   "lv": "n4",
+   "en": "Do you know Mr Tanaka?",
+   "say": [
+    [
+     "田中さん、知ってる？",
+     "たなかさん、しってる？"
+    ],
+    [
+     "田中さんを知っていますか。",
+     "たなかさんをしっていますか。"
+    ],
+    [
+     "田中様をご存じですか。",
+     "たなかさまをごぞんじですか。"
+    ]
+   ],
+   "note": "知っている becomes ご存じ, さん becomes 様, and friends drop the を."
+  },
+  {
+   "id": "ask",
+   "lv": "n4",
+   "en": "Could you write it here?",
+   "say": [
+    [
+     "ここに書いて。",
+     "ここにかいて。"
+    ],
+    [
+     "ここに書いてください。",
+     "ここにかいてください。"
+    ],
+    [
+     "こちらにお書きいただけますか。",
+     "こちらにおかきいただけますか。"
+    ]
+   ],
+   "note": "ここ becomes こちら. お + 書き + いただけますか asks for the favour humbly."
+  },
+  {
+   "id": "go",
+   "lv": "n4",
+   "en": "I’ll come at three.",
+   "say": [
+    [
+     "三時に行くよ。",
+     "さんじにいくよ。"
+    ],
+    [
+     "三時に行きます。",
+     "さんじにいきます。"
+    ],
+    [
+     "三時に伺います。",
+     "さんじにうかがいます。"
+    ]
+   ],
+   "note": "It’s about yourself, so you go down: 伺います. Never use いらっしゃる for yourself."
+  },
+  {
+   "id": "see",
+   "lv": "n4",
+   "en": "I read your email.",
+   "say": [
+    [
+     "メール見たよ。",
+     "メールみたよ。"
+    ],
+    [
+     "メールを見ました。",
+     "メールをみました。"
+    ],
+    [
+     "メールを拝見しました。",
+     "メールをはいけんしました。"
+    ]
+   ],
+   "note": "拝見 is “look with a bow”: humble, for things that belong to them."
+  },
+  {
+   "id": "help",
+   "lv": "n4",
+   "en": "Shall I help?",
+   "say": [
+    [
+     "手伝おうか。",
+     "てつだおうか。"
+    ],
+    [
+     "手伝いましょうか。",
+     "てつだいましょうか。"
+    ],
+    [
+     "お手伝いいたしましょうか。",
+     "おてつだいいたしましょうか。"
+    ]
+   ],
+   "note": "お + verb stem + いたします is the humble pattern for doing something for them."
+  },
+  {
+   "id": "invite",
+   "lv": "n3",
+   "en": "Won’t you join us for a meal?",
+   "say": [
+    [
+     "今度、ご飯行かない？",
+     "こんど、ごはんいかない？"
+    ],
+    [
+     "今度、お食事に行きませんか。",
+     "こんど、おしょくじにいきませんか。"
+    ],
+    [
+     "今度、お食事をご一緒にいかがでしょうか。",
+     "こんど、おしょくじをごいっしょにいかがでしょうか。"
+    ]
+   ],
+   "note": "ない？ → ませんか → いかがでしょうか. The more polite it is, the easier it is for them to say no."
+  },
+  {
+   "id": "refuse",
+   "lv": "n3",
+   "en": "Sorry, tomorrow is no good for me.",
+   "say": [
+    [
+     "ごめん、明日はちょっと…。",
+     "ごめん、あしたはちょっと…。"
+    ],
+    [
+     "すみません、明日は都合が悪いんです。",
+     "すみません、あしたはつごうがわるいんです。"
+    ],
+    [
+     "申し訳ございませんが、明日は都合がつきません。",
+     "もうしわけございませんが、あすはつごうがつきません。"
+    ]
+   ],
+   "note": "Nobody says いいえ. ちょっと… left hanging is already a no. In formal speech 明日 is read あす."
+  },
+  {
+   "id": "leave",
+   "lv": "n3",
+   "en": "Can I go home early today?",
+   "say": [
+    [
+     "今日、早く帰ってもいい？",
+     "きょう、はやくかえってもいい？"
+    ],
+    [
+     "今日、早く帰ってもいいですか。",
+     "きょう、はやくかえってもいいですか。"
+    ],
+    [
+     "本日、早めに帰らせていただけないでしょうか。",
+     "ほんじつ、はやめにかえらせていただけないでしょうか。"
+    ]
+   ],
+   "note": "〜させていただく: “receive your letting me”. It fits when you need someone’s permission. 今日 becomes 本日."
+  },
+  {
+   "id": "out",
+   "lv": "n3",
+   "en": "Sato isn’t here right now.",
+   "say": [
+    [
+     "佐藤さん、今いないよ。",
+     "さとうさん、いまいないよ。"
+    ],
+    [
+     "佐藤さんは今、出かけています。",
+     "さとうさんはいま、でかけています。"
+    ],
+    [
+     "佐藤はただいま外出しております。",
+     "さとうはただいまがいしゅつしております。"
+    ]
+   ],
+   "note": "To someone outside, your own colleague loses さん and takes the humble おります, even if Sato is your boss."
+  },
+  {
+   "id": "confirm",
+   "lv": "n3",
+   "en": "Have you looked at the document?",
+   "say": [
+    [
+     "資料、見た？",
+     "しりょう、みた？"
+    ],
+    [
+     "資料を見ましたか。",
+     "しりょうをみましたか。"
+    ],
+    [
+     "資料はご覧になりましたか。",
+     "しりょうはごらんになりましたか。"
+    ]
+   ],
+   "note": "ご覧になる raises the person who looks. 拝見する lowers you when you look. Never swap them."
+  },
+  {
+   "id": "disagree",
+   "lv": "n3",
+   "en": "I think that’s a bit different.",
+   "say": [
+    [
+     "それは違うと思う。",
+     "それはちがうとおもう。"
+    ],
+    [
+     "それは少し違うと思います。",
+     "それはすこしちがうとおもいます。"
+    ],
+    [
+     "おっしゃることは分かりますが、別の考え方もあるかと存じます。",
+     "おっしゃることはわかりますが、べつのかんがえかたもあるかとぞんじます。"
+    ]
+   ],
+   "note": "First show you listened (おっしゃることは分かりますが), then offer “another way to see it”. 存じます is humble 思います."
+  },
+  {
+   "id": "arrive",
+   "lv": "n3",
+   "en": "The customer has arrived.",
+   "say": [
+    [
+     "お客さん、来たよ。",
+     "おきゃくさん、きたよ。"
+    ],
+    [
+     "お客さんが来ました。",
+     "おきゃくさんがきました。"
+    ],
+    [
+     "お客様がお見えになりました。",
+     "おきゃくさまがおみえになりました。"
+    ]
+   ],
+   "note": "お見えになる is a respectful 来る. いらっしゃいました works too. 参りました would lower the customer."
+  },
+  {
+   "id": "gift",
+   "lv": "n3",
+   "en": "Thank you for the present. I’ll use it well.",
+   "say": [
+    [
+     "プレゼントありがとう。大事に使うね。",
+     "プレゼントありがとう。だいじにつかうね。"
+    ],
+    [
+     "プレゼントをありがとうございます。大事に使います。",
+     "プレゼントをありがとうございます。だいじにつかいます。"
+    ],
+    [
+     "結構な物を頂戴し、ありがとうございます。大切に使わせていただきます。",
+     "けっこうなものをちょうだいし、ありがとうございます。たいせつにつかわせていただきます。"
+    ]
+   ],
+   "note": "頂戴する is a very humble もらう. 結構な here means “splendid”, not “no thanks”."
+  },
+  {
+   "id": "tell",
+   "lv": "n3",
+   "en": "I’ll tell the manager.",
+   "say": [
+    [
+     "部長に言っとくね。",
+     "ぶちょうにいっとくね。"
+    ],
+    [
+     "部長に伝えておきます。",
+     "ぶちょうにつたえておきます。"
+    ],
+    [
+     "部長の田中に申し伝えます。",
+     "ぶちょうのたなかにもうしつたえます。"
+    ]
+   ],
+   "note": "〜ておく shrinks to 〜とく with friends. 申し伝える is for passing a message to someone on your own side."
+  },
+  {
+   "id": "seat",
+   "lv": "n3",
+   "en": "Please sit here and wait.",
+   "say": [
+    [
+     "ここに座って待ってて。",
+     "ここにすわってまってて。"
+    ],
+    [
+     "こちらに座って待っていてください。",
+     "こちらにすわってまっていてください。"
+    ],
+    [
+     "こちらにおかけになってお待ちください。",
+     "こちらにおかけになっておまちください。"
+    ]
+   ],
+   "note": "お + stem + になる raises them; お + stem + ください asks politely. ここ becomes こちら. お座りください is usually avoided: お座り is what you tell a dog."
+  }
+ ]
+}
