@@ -174,11 +174,16 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Moncloa, outside | `lens.js` the low bowed building of the interchange, its roof terrace, sunken court and hedge; `terrace.js` the heights; `garden.js` where the old cedars stand on the lawn, the concrete barrier and the taxi rank |
 | Trees | `pines.js` stone pines, Aleppo pines and cedars, grown limb by limb, with a light copy for far away, and where in Madrid each one stands; the broad-leaved trees of the streets are in `world.js` |
 | Speed | `thin.js` draws only the repeated things in view, with coarser copies far away; `gauge.js` the performance test in the map menu, to run on a real phone |
+| Presentation | `polish.js` camera damping, gait transitions, distance-driven footsteps, frame-time statistics and adaptive tile-building budgets |
 | Languages | `i18n.js` |
 
 ### Adding or changing text
 
 The code is written in English and translated when it reaches the screen. Add or change the sentence in `lang/en.json` and at the same place in the other 14 files, then run `python3 tools/lang_check.py`. Shop signs and menus inside the shops stay in Spanish on purpose. The translations have not been checked by native speakers.
+
+### Checking gameplay presentation
+
+`node --experimental-default-type=module tools/polish_test.mjs` checks camera clearance and resets, frame-rate-independent easing, footstep cadence and audio dispatch, frame-time reporting and streaming budgets. The map performance test also copies p95/p99 frame times and counts frames longer than 50/100 ms; repeat on the same device and quality setting for comparable measurements.
 
 ### Checking the economy
 
