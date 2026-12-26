@@ -158,6 +158,7 @@ li::marker { color:var(--teal) }
 .collection a { padding:1.65em 0; border-top:1px solid var(--line); font-size:.94em }
 .collection .project { border-top:1px solid var(--line); font-size:.94em }
 .collection .project a { display:block; border:0; padding:1.65em 0 0; font-size:1em }
+.collection .project .pair { display:flex; flex-wrap:wrap; column-gap:1.5em; margin:0 }
 .collection .project .more { display:inline-block; padding:.7em 0 1.65em; color:var(--teal); text-decoration:underline; text-underline-offset:.2em }
 .collection h3 { font-size:clamp(1.6rem,2.1vw,2.05rem); margin-top:.6em; letter-spacing:-.035em }
 #more-projects { margin-top:0 }

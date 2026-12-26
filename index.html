@@ -17,7 +17,7 @@
     document.documentElement.classList.add('js');
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
   </script>
-  <link rel="stylesheet" href="assets/portfolio.css?v=14">
+  <link rel="stylesheet" href="assets/portfolio.css?v=15">
   <script defer src="assets/portfolio.js?v=7"></script>
   <script defer src="assets/knot.js?v=2"></script>
 </head>
@@ -440,25 +440,25 @@
       </div>
       <div class="collection">
         <div class="project" data-category="ai games">
-        <a href="gym/">
+        <a href="gym/learned/">
           <span class="eyebrow out">Reinforcement learning</span><h3>Retro RL Gym</h3>
-          <p>Play ten games in your browser, from Snake to chess, and watch agents learn them: lookup tables, DQN, PPO and a network that learns straight from the pixels.</p>
+          <p>Play fourteen games in your browser, from Snake to chess, and watch agents learn them: lookup tables, DQN, PPO and a network that learns straight from the pixels.</p>
         </a>
-          <a class="more" href="gym/learned/">What the agents learned</a>
+          <p class="pair"><a class="more" href="gym/" aria-label="Play the games: Retro RL Gym">Play the games</a><a class="more" href="gym/learned/" aria-label="Read the use case: Retro RL Gym">Read the use case</a></p>
         </div>
         <div class="project" data-category="ai games">
         <a href="madrid-libre/making/">
           <span class="eyebrow out">3D open world</span><h3>Madrid Libre</h3>
           <p>See how I directed AI agents to rebuild all of Madrid as a playable 3D city, at true scale, from open data: 300,000 building volumes, the real streets and the metro.</p>
         </a>
-          <a class="more" href="madrid-libre/">Play the game</a>
+          <p class="pair"><a class="more" href="madrid-libre/" aria-label="Play the game: Madrid Libre">Play the game</a><a class="more" href="madrid-libre/making/" aria-label="Read the use case: Madrid Libre">Read the use case</a></p>
         </div>
         <div class="project" data-category="ai games">
         <a href="https://pablomartinezpancorbo.github.io/fps-game/making/">
           <span class="eyebrow out">3D browser game</span><h3>FPS Arena</h3>
           <p>Meet seven bosses at true scale in a shooter built for a phone’s browser. Then see how its AI pilots, trained by reinforcement learning, did against their own teacher.</p>
         </a>
-          <a class="more" href="https://pablomartinezpancorbo.github.io/fps-game/shoot-the-shooters.html">Play the game</a>
+          <p class="pair"><a class="more" href="https://pablomartinezpancorbo.github.io/fps-game/shoot-the-shooters.html" aria-label="Play the game: FPS Arena">Play the game</a><a class="more" href="https://pablomartinezpancorbo.github.io/fps-game/making/" aria-label="Read the use case: FPS Arena">Read the use case</a></p>
         </div>
         <a href="LLM_architecture_explained.html" data-category="ai learning">
           <span class="eyebrow out">AI architecture</span><h3>Transformers at Work</h3>
