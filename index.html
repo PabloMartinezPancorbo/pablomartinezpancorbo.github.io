@@ -17,8 +17,8 @@
     document.documentElement.classList.add('js');
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
   </script>
-  <link rel="stylesheet" href="assets/portfolio.css?v=16">
-  <script defer src="assets/portfolio.js?v=8"></script>
+  <link rel="stylesheet" href="assets/portfolio.css?v=17">
+  <script defer src="assets/portfolio.js?v=9"></script>
   <script defer src="assets/knot.js?v=2"></script>
 </head>
 <body>
@@ -439,17 +439,17 @@
         <button type="button" data-show="games" aria-pressed="false">Games</button>
       </div>
       <div class="collection">
-        <div class="project big" data-category="ai games">
+        <div class="project" data-category="ai games">
         <a href="https://pablomartinezpancorbo.github.io/fps-game/making/">
-          <img src="assets/projects/fps-arena.webp" width="1120" height="630" loading="lazy" decoding="async" alt="First-person view of a four-legged robot boss, with a blaster raised.">
+          <img src="assets/projects/fps-arena.webp" width="960" height="540" loading="lazy" decoding="async" alt="First-person view of a four-legged robot boss, with a blaster raised.">
           <span class="eyebrow out">3D browser game</span><h3>FPS Arena</h3>
           <p>Step into the small one’s eyes and shoot seven life-size bosses, right on the page. Then see how AI pilots, trained by reinforcement learning, did against their own teacher.</p>
         </a>
           <p class="pair"><a class="more" href="https://pablomartinezpancorbo.github.io/fps-game/making/" aria-label="Fight the bosses: FPS Arena">Fight the bosses</a><a class="more" href="https://pablomartinezpancorbo.github.io/fps-game/shoot-the-shooters.html" aria-label="Play the game: FPS Arena">Play the full game</a></p>
         </div>
-        <div class="project big" data-category="learning">
+        <div class="project" data-category="learning">
         <a href="https://pablomartinezpancorbo.github.io/investment-tooling/">
-          <img src="assets/projects/investiq.webp" width="1120" height="630" loading="lazy" decoding="async" alt="A landscape of ridges, one for each starting year. A few are red, where the money ran out.">
+          <img src="assets/projects/investiq.webp" width="960" height="540" loading="lazy" decoding="async" alt="A landscape of ridges, one for each starting year. A few are red, where the money ran out.">
           <span class="eyebrow out">Finance</span><h3>InvestIQ</h3>
           <p>Would your money have lasted? Live your retirement through every market since 1871, under UK pension and tax rules, and find the smallest change that saves it.</p>
         </a>
@@ -457,6 +457,7 @@
         </div>
         <div class="project" data-category="ai games">
         <a href="gym/learned/">
+          <img src="assets/projects/retro-rl-gym.webp" width="960" height="540" loading="lazy" decoding="async" alt="Eight small arcade screens, each running a different game, from Invaders to chess.">
           <span class="eyebrow out">Reinforcement learning</span><h3>Retro RL Gym</h3>
           <p>Play fourteen games in your browser, from Snake to chess, and watch agents learn them: lookup tables, DQN, PPO and a network that learns straight from the pixels.</p>
         </a>
@@ -464,53 +465,93 @@
         </div>
         <div class="project" data-category="ai games">
         <a href="madrid-libre/making/">
+          <img src="assets/projects/madrid-libre.webp" width="960" height="540" loading="lazy" decoding="async" alt="A 3D model of Madrid from the air, with the Paseo de la Castellana and its towers.">
           <span class="eyebrow out">3D open world</span><h3>Madrid Libre</h3>
           <p>See how I directed AI agents to rebuild all of Madrid as a playable 3D city, at true scale, from open data: 300,000 building volumes, the real streets and the metro.</p>
         </a>
           <p class="pair"><a class="more" href="madrid-libre/" aria-label="Play the game: Madrid Libre">Play the game</a><a class="more" href="madrid-libre/making/" aria-label="Read the use case: Madrid Libre">Read the use case</a></p>
         </div>
-        <a href="LLM_architecture_explained.html" data-category="ai learning">
+        <div class="project" data-category="ai learning">
+        <a href="LLM_architecture_explained.html">
+          <img src="assets/projects/transformers.webp" width="960" height="540" loading="lazy" decoding="async" alt="Six words as tiles in 3D, joined by arcs that show attention.">
           <span class="eyebrow out">AI architecture</span><h3>Transformers at Work</h3>
           <p>Follow a sentence through a real transformer running in your browser, in 3D. Then see the same block in LLMs, BERT, vision transformers, diffusion models and GANs.</p>
         </a>
-        <a href="neural-networks-at-work.html" data-category="ai learning">
+          <p class="pair"><a class="more" href="LLM_architecture_explained.html" aria-label="Follow the sentence: Transformers at Work">Follow the sentence</a></p>
+        </div>
+        <div class="project" data-category="ai learning">
+        <a href="neural-networks-at-work.html">
+          <img src="assets/projects/neural-networks.webp" width="960" height="540" loading="lazy" decoding="async" alt="A small neural network deciding on a loan, with its connections drawn.">
           <span class="eyebrow out">Deep learning</span><h3>Neural Networks at Work</h3>
           <p>Inspect the weights, attention and gradients in six working networks, from digit recognition to next-word prediction with a small transformer.</p>
         </a>
-        <a href="classical-ml-at-work.html" data-category="ai learning">
+          <p class="pair"><a class="more" href="neural-networks-at-work.html" aria-label="Run the networks: Neural Networks at Work">Run the networks</a></p>
+        </div>
+        <div class="project" data-category="ai learning">
+        <a href="classical-ml-at-work.html">
+          <img src="assets/projects/classical-ml.webp" width="960" height="540" loading="lazy" decoding="async" alt="A curved 3D surface with a ball rolling down to its lowest point.">
           <span class="eyebrow out">Machine learning</span><h3>Classical ML at Work</h3>
           <p>Train 12 algorithms in your browser. Follow the maths behind regression, clustering, decision trees, PCA and gradient boosting.</p>
         </a>
-        <a href="IceCreamWorld_AWS_PMartinezPancorbo.html" data-category="cloud learning">
+          <p class="pair"><a class="more" href="classical-ml-at-work.html" aria-label="Train the algorithms: Classical ML at Work">Train the algorithms</a></p>
+        </div>
+        <div class="project" data-category="cloud learning">
+        <a href="IceCreamWorld_AWS_PMartinezPancorbo.html">
+          <img src="assets/projects/aws-networking.webp" width="960" height="540" loading="lazy" decoding="async" alt="A cloud network drawn as an ice cream shop, with staff handling each request.">
           <span class="eyebrow out">Cloud architecture</span><h3>AWS networking, illustrated</h3>
           <p>Trace cloud networking concepts through a diagram of an ice cream shop.</p>
         </a>
-        <a href="https://pablomartinezpancorbo.github.io/Certifications/aws-quiz/" data-category="cloud learning">
+          <p class="pair"><a class="more" href="IceCreamWorld_AWS_PMartinezPancorbo.html" aria-label="Open the diagram: AWS networking, illustrated">Open the diagram</a></p>
+        </div>
+        <div class="project" data-category="cloud learning">
+        <a href="https://pablomartinezpancorbo.github.io/Certifications/aws-quiz/">
+          <img src="assets/projects/aws-security.webp" width="960" height="540" loading="lazy" decoding="async" alt="The study guide’s overview page, with a red banner.">
           <span class="eyebrow out">Cloud security</span><h3>AWS Security Specialty</h3>
           <p>Review security concepts through an interactive visual quiz.</p>
         </a>
-        <a href="https://pablomartinezpancorbo.github.io/Certifications/aws-sysops-quiz/" data-category="cloud learning">
+          <p class="pair"><a class="more" href="https://pablomartinezpancorbo.github.io/Certifications/aws-quiz/" aria-label="Start revising: AWS Security Specialty">Start revising</a></p>
+        </div>
+        <div class="project" data-category="cloud learning">
+        <a href="https://pablomartinezpancorbo.github.io/Certifications/aws-sysops-quiz/">
+          <img src="assets/projects/aws-sysops.webp" width="960" height="540" loading="lazy" decoding="async" alt="The study guide’s overview page, with an orange banner.">
           <span class="eyebrow out">Cloud operations</span><h3>AWS SysOps Associate</h3>
           <p>Test your understanding of day-to-day operations on AWS.</p>
         </a>
-        <a href="https://pablomartinezpancorbo.github.io/Certifications/aws-devops-quiz/" data-category="cloud learning">
+          <p class="pair"><a class="more" href="https://pablomartinezpancorbo.github.io/Certifications/aws-sysops-quiz/" aria-label="Start revising: AWS SysOps Associate">Start revising</a></p>
+        </div>
+        <div class="project" data-category="cloud learning">
+        <a href="https://pablomartinezpancorbo.github.io/Certifications/aws-devops-quiz/">
+          <img src="assets/projects/aws-devops.webp" width="960" height="540" loading="lazy" decoding="async" alt="The study guide’s overview page, with a purple banner.">
           <span class="eyebrow out">Cloud DevOps</span><h3>AWS DevOps Engineer Professional</h3>
           <p>Prepare for DOP-C02 with interactive revision guides, domain-based practice questions, timed mock exams and progress tracking.</p>
         </a>
-        <a href="https://pablomartinezpancorbo.github.io/Certifications/servicenow-csa-quiz/" data-category="cloud learning">
+          <p class="pair"><a class="more" href="https://pablomartinezpancorbo.github.io/Certifications/aws-devops-quiz/" aria-label="Start revising: AWS DevOps Engineer Professional">Start revising</a></p>
+        </div>
+        <div class="project" data-category="cloud learning">
+        <a href="https://pablomartinezpancorbo.github.io/Certifications/servicenow-csa-quiz/">
+          <img src="assets/projects/servicenow-csa.webp" width="960" height="540" loading="lazy" decoding="async" alt="The academy’s home page, with a lesson counter.">
           <span class="eyebrow out">Enterprise platforms</span><h3>ServiceNow CSA Visual Academy</h3>
           <p>Explore platform administration through visual lessons, interactive simulations and weighted certification practice exams.</p>
         </a>
-        <a href="https://pablomartinezpancorbo.github.io/Language_Learning_Sharing/JLPT_N5N4_Interactive_Cheatsheet_refined-1.html" data-category="learning">
+          <p class="pair"><a class="more" href="https://pablomartinezpancorbo.github.io/Certifications/servicenow-csa-quiz/" aria-label="Start learning: ServiceNow CSA Visual Academy">Start learning</a></p>
+        </div>
+        <div class="project" data-category="learning">
+        <a href="https://pablomartinezpancorbo.github.io/Language_Learning_Sharing/JLPT_N5N4_Interactive_Cheatsheet_refined-1.html">
+          <img src="assets/projects/jlpt.webp" width="960" height="540" loading="lazy" decoding="async" alt="The study guide’s home page, with buttons for each section.">
           <span class="eyebrow out">Japanese</span><h3>JLPT N5–N4 study guide</h3>
           <p>Compare grammar patterns and revise Japanese with an interactive reference.</p>
         </a>
-        <a href="DELE_A1_Practice.html?v=80-20261216" data-category="learning">
+          <p class="pair"><a class="more" href="https://pablomartinezpancorbo.github.io/Language_Learning_Sharing/JLPT_N5N4_Interactive_Cheatsheet_refined-1.html" aria-label="Open the guide: JLPT N5–N4 study guide">Open the guide</a></p>
+        </div>
+        <div class="project" data-category="learning">
+        <a href="DELE_A1_Practice.html?v=80-20261216">
+          <img src="assets/projects/dele-a1.webp" width="960" height="540" loading="lazy" decoding="async" alt="Spanish grammar shown as coloured word blocks and a clock.">
           <span class="eyebrow out">Spanish · Visual learning</span><h3>DELE A1 Visual Academy</h3>
           <p>Learn beginner Spanish through visual grammar guides and 80 interactive exercises across reading, listening, language use, writing and speaking, with practice and exam modes.</p>
         </a>
+          <p class="pair"><a class="more" href="DELE_A1_Practice.html?v=80-20261216" aria-label="Start practising: DELE A1 Visual Academy">Start practising</a></p>
+        </div>
       </div>
-      <button type="button" class="textlink down" id="more-projects" aria-expanded="false">View more projects</button>
       <span id="result-count" class="sr" role="status"></span>
     </section>
 
