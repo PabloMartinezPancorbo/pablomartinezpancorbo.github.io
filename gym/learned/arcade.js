@@ -41,6 +41,8 @@
   const loadNet = async path => NN.MLP.fromJSON((await json(path)).net);
   const demos = [];
   let ready = 0, seen = false;
+  const extended = new Map();
+  const updateStatus = () => {status.textContent=(ready+[...extended.values()].filter(x=>x.ready).length)+' live / 14 games';};
   const status = document.getElementById('demo-status');
   new IntersectionObserver(entries => { seen = entries[0].isIntersecting; }, {rootMargin:'100px'}).observe(document.getElementById('cabinet-grid'));
   function mount(id, w, h, make, interval) {
@@ -55,7 +57,7 @@
       const label = document.querySelector('[data-demo="' + id + '"]');
       label.textContent = 'Live'; label.classList.add('is-live');
       demos.push({player, ctx, card: canvas.closest('.cabinet'), interval, last:0});
-      status.textContent = (++ready) + ' live / 14 games';
+      ready++; updateStatus();
     }).catch(err => console.warn('Arcade demo unavailable: ' + id, err));
   }
   function loop(t) {
@@ -63,11 +65,63 @@
       if (d.card.hidden || t - d.last < d.interval) continue;
       d.last = t;
       try { d.player.tick(); d.player.draw(d.ctx); }
-      catch (err) { console.warn('Arcade demo stopped', err); d.interval = Infinity; d.ctx.canvas.hidden=true; d.card.querySelector('svg').removeAttribute('hidden'); const label=d.card.querySelector('.demo-label'); label.textContent='Preview';label.classList.remove('is-live'); status.textContent=(--ready)+' live / 14 games'; }
+      catch (err) { console.warn('Arcade demo stopped', err); d.interval = Infinity; d.ctx.canvas.hidden=true; d.card.querySelector('svg').removeAttribute('hidden'); const label=d.card.querySelector('.demo-label'); label.textContent='Preview';label.classList.remove('is-live'); ready--; updateStatus(); }
     }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
+
+  // The other eight cabinets run the actual game pages in spectator-only mode.
+  // Mount only visible tiles; pause on scroll, filtering, background tabs or the master toggle.
+  const extendedIds=['platformer','lead','vale','arena','checkers','chess','go','arcane'];
+  const sendState=e=>{
+    if(e.frame?.contentWindow)e.frame.contentWindow.postMessage({type:'gym-cabinet-state',active:running&&e.visible&&!e.card.hidden&&!document.hidden},location.origin);
+  };
+  function updateExtended(e){
+    const active=running&&e.visible&&!e.card.hidden&&!document.hidden;
+    if(active&&!e.frame&&!e.failed){
+      const frame=document.createElement('iframe');
+      frame.className='cabinet-live-frame';frame.title=e.card.querySelector('.cabinet-name').textContent+' actual gameplay';
+      frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.inert=true;
+      frame.setAttribute('allow',"autoplay 'none'");
+      const resize=()=>{const screen=e.card.querySelector('.cabinet-screen');frame.style.transform='scale('+screen.clientWidth/480+','+screen.clientHeight/270+')';};
+      e.resize=new ResizeObserver(resize);e.resize.observe(e.card.querySelector('.cabinet-screen'));
+      frame.addEventListener('load',()=>{resize();sendState(e);});
+      frame.src='../'+e.id+'/?cabinet=1';
+      e.frame=frame;e.card.querySelector('.cabinet-screen').append(frame);e.label.textContent='Loading…';
+    }
+    sendState(e);
+  }
+  const visibleObserver=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      const e=extended.get(entry.target.dataset.game);if(!e)continue;
+      e.visible=entry.isIntersecting;updateExtended(e);
+    }
+  },{rootMargin:'70px',threshold:.08});
+  for(const id of extendedIds){
+    const card=cards.find(c=>c.dataset.game===id),label=card.querySelector('.demo-label');
+    const e={id,card,label,visible:false,ready:false,frame:null,failed:false};
+    extended.set(id,e);visibleObserver.observe(card);
+  }
+  window.addEventListener('message',event=>{
+    if(event.origin!==location.origin)return;
+    const e=extended.get(event.data?.game);
+    if(!e||event.source!==e.frame?.contentWindow)return;
+    if(event.data.type==='gym-cabinet-ready'){
+      e.ready=true;e.frame.classList.add('is-ready');
+      e.card.querySelector('svg').setAttribute('hidden','');
+      e.label.textContent='Live';e.label.title=event.data.policy;e.label.classList.add('is-live');
+      updateStatus();sendState(e);
+    }else if(event.data.type==='gym-cabinet-error'){
+      e.failed=true;e.ready=false;e.resize?.disconnect();e.frame.remove();e.frame=null;
+      e.label.textContent='Unavailable';e.label.title='Actual game preview could not load; open game to play';
+      updateStatus();
+    }
+  });
+  const syncExtended=()=>extended.forEach(updateExtended);
+  pause.addEventListener('click',syncExtended);
+  phaseButtons.forEach(b=>b.addEventListener('click',syncExtended));
+  document.addEventListener('visibilitychange',syncExtended);
 
   mount('snake', 240, 240, async () => {
     const [meta, buf] = await Promise.all([json('data/snake-7.json'), bin('data/snake.bin')]);

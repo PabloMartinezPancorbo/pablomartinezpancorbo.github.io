@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#153b33">
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg?v=2">
 <link rel="preload" as="font" type="font/woff2" href="fonts/pixelify-sans.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#snake-story">Skip to the Snake experiment</a>
@@ -88,7 +88,7 @@
 </button></div>
     <div class="console-strip" aria-hidden="true"><span class="console-dpad">✚</span><span class="console-grille"></span><span class="console-round"></span><span class="console-round gold"></span></div>
   </div>
-  <p class="arcade-caption">Live cabinets use saved policies in the original game environments. Preview cabinets show original game artwork; open them to play or explore agents. Challenges are grouped by game mechanics, not exact release dates.</p>
+  <p class="arcade-caption">Live cabinets show real gameplay from the original engines. Neural checkpoints, search agents and scripted opponents are labelled in each game’s details. Extra cabinets load as you scroll; pause to stop the demos. Challenges are grouped by game mechanics, not exact release dates.</p>
   <div class="cartridge-reader" id="cartridge-reader" aria-label="Selected game details" tabindex="-1"><article class="cartridge" id="cartridge-snake" >
   <div class="cartridge-title"><span class="type">Spatial navigation / Grid survival</span><h2>Snake</h2><p>Eat apples, grow, and never collide with your own body.</p><a class="play-link" href="../../snake/">Play game <span aria-hidden="true">↗</span></a></div>
   <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Four cardinal moves; the body grows, changing reachable space. Local window, heading, length and apple direction (or a full-board view).</p><h3>Agents explored</h3><p>Tabular Q-learning; Double DQN with local or wider observations.</p></div>
@@ -385,6 +385,6 @@
 </main>
 <footer><p>Snake network: 56 inputs, two layers of 64, trained by Double DQN for 600,000 moves on a 20 by 20 board with open edges. Each age was tested on the same 300 new games. The networks are saved as they were at that moment, not picked for being good. Figures are from December 2026.</p></footer>
 <script src="../core.js?v=1"></script><script src="../nn.js?v=3"></script><script src="../conv.js?v=1"></script><script src="../rl/pack.js"></script><script src="../../snake/engine.js?v=9"></script><script src="../pong/pong.js?v=3"></script><script src="../retro-art.js?v=1"></script><script src="wall.js?v=2"></script><script src="charts.js"></script><script src="story.js?v=2"></script><script src="page.js?v=2"></script>
-<script src="../maze/maze.js"></script><script src="../invaders/invaders.js"></script><script src="../chase/chase.js"></script><script src="../blocks/blocks.js"></script><script src="arcade.js?v=3"></script>
+<script src="../maze/maze.js"></script><script src="../invaders/invaders.js"></script><script src="../chase/chase.js"></script><script src="../blocks/blocks.js"></script><script src="arcade.js?v=4"></script>
 </body>
 </html>

@@ -235,3 +235,9 @@ section.arcade-intro{padding-top:clamp(1.5rem,4.5vw,4rem);padding-bottom:clamp(2
 .brain-orbit:has(input:disabled){opacity:.5}
 #brain-canvas{aspect-ratio:780/330}
 @media(max-width:640px){.opening-links{gap:.15rem .8rem}.brain-orbit{width:100%}.brain-orbit input{flex:1;min-width:0}.brain-view-switch button{font-size:.82rem}}
+
+/* Real spectator frames from the original games. Hide until the game confirms it is running. */
+.cabinet-live-frame{position:absolute;inset:0;width:480px;height:270px;transform-origin:top left;border:0;pointer-events:none;opacity:0;background:#101c23}
+.cabinet-live-frame.is-ready{opacity:1}
+.cabinet-meta{gap:.15rem;flex-wrap:wrap}
+.demo-label{flex:none}
