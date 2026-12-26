@@ -3,10 +3,11 @@ import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { bare, tint, box, cv } from './castilla.js';
 import * as R from './ramp.js';
+import { CUT } from './terrace.js';
 const C = [[288, -4784], [292, -4857], [307, -5050], [318, -5157], [323.5, -5188], [368.5, -5344], [378.5, -5387], [381, -5418], [385, -5481], [388, -5517], [394.5, -5570], [427.5, -5728]], HW = 11.4, S0 = -4792, N0 = -5720, SM = -5050, NM = -5478, D0 = 5.9; // centre line from south to north, half width, ends, mouths, depth
 const cl = (v, a, b) => Math.max(a, Math.min(b, v)), sm = t => { t = cl(t, 0, 1); return t * t * (3 - 2 * t) };
 export const cx = z => { let i = 0; while (i < C.length - 2 && z < C[i + 1][1]) i++; const a = C[i], b = C[i + 1]; return a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) }, fall = z => D0 * Math.min(sm((-4842 - z) / 145), sm((z + 5658) / 145)), open = z => z > SM || z < NM;
-export const DIG = R.DIG + `float dcx(float z){${C.slice(0, -1).map((a, i) => `${i < C.length - 2 ? `if(z>${C[i + 1][1].toFixed(1)})` : ''}return ${a[0].toFixed(2)}+${((C[i + 1][0] - a[0]) / (C[i + 1][1] - a[1])).toFixed(6)}*(z+${(-a[1]).toFixed(1)});`).join('')}}bool dig(vec2 p){if(mdig(p))return true;if(p.y>${S0.toFixed(1)}||p.y<${N0.toFixed(1)}||p.x<270.||p.x>445.||(p.y<${SM.toFixed(1)}&&p.y>${NM.toFixed(1)}))return false;return abs(p.x-dcx(p.y))<${HW.toFixed(2)};}`; // ground that is cut away
+export const DIG = R.DIG + `float dcx(float z){${C.slice(0, -1).map((a, i) => `${i < C.length - 2 ? `if(z>${C[i + 1][1].toFixed(1)})` : ''}return ${a[0].toFixed(2)}+${((C[i + 1][0] - a[0]) / (C[i + 1][1] - a[1])).toFixed(6)}*(z+${(-a[1]).toFixed(1)});`).join('')}}${CUT}bool dig(vec2 p){if(mdig(p)||ldig(p))return true;if(p.y>${S0.toFixed(1)}||p.y<${N0.toFixed(1)}||p.x<270.||p.x>445.||(p.y<${SM.toFixed(1)}&&p.y>${NM.toFixed(1)}))return false;return abs(p.x-dcx(p.y))<${HW.toFixed(2)};}`; // ground that is cut away
 export class Deep {
   constructor(W) { this.W = W }
   in(x, z, m = 0) { return R.inside(x, z, m) || z < S0 && z > N0 && x > 270 && x < 445 && Math.abs(x - cx(z)) < HW + m }
