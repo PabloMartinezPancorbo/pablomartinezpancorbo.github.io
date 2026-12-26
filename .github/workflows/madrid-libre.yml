@@ -1,0 +1,20 @@
+name: Madrid Libre plays itself
+on:
+  push:
+    branches: [main]
+    paths: ['madrid-libre/**', '.github/workflows/madrid-libre.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: python3 madrid-libre/tools/lang_check.py
+      - run: node --experimental-default-type=module madrid-libre/tools/eco_test.mjs
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: python3 madrid-libre/tools/play_test.py
