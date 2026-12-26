@@ -14,7 +14,7 @@ function lens(W, x, z) {
   const [s, d] = sd(x, z); if (d < 23 || d > 63 || s < -31 || s > 30) return null; const Y = roof(W), g = W.hz(x, z) + .14, go = (t, n) => { t = Math.max(0, Math.min(1, t)); return g + (Y - g) * (n ? Math.min(n, Math.ceil(t * n)) / n : t) }, { up, ramp, east } = LENS; if (inLens(s, d)) return Y; const k = dug(s, d); if (k == 1) { const a = W.hz(...pt(-27.7, 28.6)) + .14, c = court(W), t = (d - 28.6) / 7.6; return t >= 1 ? c : a + (c - a) * Math.ceil(t * 11) / 11 } if (k) return court(W);
   if (d < 37) { if (s > up[0] && s < up[1] && d > up[2]) return go((d - up[2]) / 5, 16); if (s > ramp[0] && s < ramp[1] && d > ramp[2]) return go((d - ramp[2]) / 13); if (d > east[0] && s > east[1] && s < east[3]) return s < east[2] ? Y : go((east[3] - s) / 14, 22) } return null
 }
-export function raised(W, x, z) {
+export function raised(W, x, z) { if (Math.hypot(x + 2172.4, z + 1754.8) < 20.3) return W.hz(-2172.4, -1754.8) + .7; /* the round base of the building of the Fallen */
   if (x > -2290 && x < -2148 && z > -1706 && z < -1525) { const [u, v] = loc(x, z); if (v < V0 || v > V1 || u < BACK) return null; const w = wall(v); if (u < w) return top(W); for (const [a, b] of STAIR) if (v > a && v < b) { const f = foot((a + b) / 2), t = (f - u) / WALL * N; if (t > 0) { const g = W.hz(...at(f, (a + b) / 2)) + .1, T = top(W); return Math.max(W.hz(x, z) + .14, g + (T - g) * Math.min(N, Math.ceil(t)) / N) } } return null }
   if (z < -1740 && z > -1818 && x > -2244 && x < -2170) return lens(W, x, z); return null
 }
