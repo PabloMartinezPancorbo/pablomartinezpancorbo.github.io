@@ -26,7 +26,7 @@ export class Leap {
   up() { const G = this.G, p = G.pl; return !G.room && !G.deck && !p.car && (/kick|climb|mantle|vault|cat/.test(this.s) || p.y - G.world.gh(p.x, p.z) > 2.2) }
   // ---------- the button
   press() {
-    const G = this.G, p = G.pl; if (!G.run || p.car || p.down > 0 || G.street.on || G.cuffed || G.drv.ej) return; if (p.sk && !G.room) { if (p.y - G.world.gh(p.x, p.z) < .05) p.vy = 4.6; return }
+    const G = this.G, p = G.pl; if (!G.run || p.car || p.down > 0 || G.street.on || G.cuffed || G.drv.ej || G.bot?.jump()) return; if (p.sk && !G.room) { if (p.y - G.world.gh(p.x, p.z) < .05) p.vy = 4.6; return }
     if (this.s == 'climb') { if (this.slip > 0) { this.saved = 1; return } return this.letGo(1) } if (this.s == 'cat') return this.rise(); if (this.s == 'air') return this.again(); if (this.s || this.off > 0) return; if (this.land > .12) this.land = .12;
     { const n = (G.store.get().jmp || 0) + 1; if (n < 7) { G.store.set({ jmp: n }); if (n == 1) G.toast('Parkour', 'Run fast at a wall and press Jump to kick off it and grab higher'); if (n == 5) G.toast('Parkour', 'Press Jump again in the air for a somersault') } }
     const v = Math.max(p.v, this.fast), run = v > 4.3, w = this.ahead(run ? 2.6 : 1.05), H = this.able; if (w && w.face > .62) { const h = w.top - p.y; if (h <= 1.4) { const o = this.thin(w); if (o && w.d < (run ? 2.3 : 1.2)) return this.vault(w, o, run ? v : 0); if (w.d < 1.7) return this.over(w, .3) } else if (run) return this.kick(w, 1); else if (w.d < .95 && (h < this.hang + H * 1.05 || this.can(w, p.y))) return this.kick(w, 0) }
