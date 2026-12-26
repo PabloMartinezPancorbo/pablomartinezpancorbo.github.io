@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#153b33">
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg?v=2">
 <link rel="preload" as="font" type="font/woff2" href="fonts/pixelify-sans.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#snake-story">Skip to the Snake experiment</a>
@@ -23,8 +23,8 @@
 <main>
 <section class="arcade-intro" id="arcade">
   <div class="arcade-heading">
-    <div><p class="arcade-kicker">RETRO RL GYM • FIELD NOTES</p><h1>One snake.<br>Fourteen worlds.</h1></div>
-    <div><p>It began with Snake: a small board, four moves and a simple question. Could a machine learn to play from trial and error?</p><p>We gradually added games with different rules, observations, action spaces and degrees of freedom. Each new environment asks which kinds of agents work best — and where they fail.</p></div>
+    <div><p class="arcade-kicker">RETRO RL GYM • FIELD NOTES</p><h1>One snake.<br>Fourteen worlds.</h1><p class="hero-tagline">From learning to play, to understanding how machines learn.</p><nav class="opening-links" aria-label="Jump to a chapter"><a href="#snake-story">See Snake learn ↓</a><a href="#brain-console">Inside the neural network ↓</a><a href="#research-method">The experiments ↓</a></nav></div>
+    <div class="opening-story"><p>It began with Snake: a small board, four possible moves and a simple question. Could a machine learn to play through trial and error — through reinforcement learning?</p><p>I gradually introduced games with different rules, observations, action spaces and degrees of freedom. Each new environment posed a different challenge: which agent architectures work best, under what conditions, and where do they fail?</p><p>The objective evolved beyond achieving high scores. I stress-tested agents across environment variations, investigated failure modes and designed interventions that addressed underlying weaknesses rather than encouraging memorisation. What began as a simple Snake experiment became an interactive AI laboratory.</p></div>
   </div>
   <div class="arcade-shell">
     <div class="marquee"><div><span class="power-light" aria-hidden="true"></span> <strong>THE ARCADE LAB</strong></div><div class="arcade-controls"><span id="demo-status" role="status">14 games</span><button type="button" id="arcade-pause" aria-pressed="false">Pause demos</button></div></div>
@@ -89,75 +89,75 @@
     <div class="console-strip" aria-hidden="true"><span class="console-dpad">✚</span><span class="console-grille"></span><span class="console-round"></span><span class="console-round gold"></span></div>
   </div>
   <p class="arcade-caption">Live cabinets use saved policies in the original game environments. Preview cabinets show original game artwork; open them to play or explore agents. Challenges are grouped by game mechanics, not exact release dates.</p>
-  <div class="cartridge-reader" id="cartridge-reader" aria-label="Selected game details"><article class="cartridge" id="cartridge-snake" >
-  <div class="cartridge-title"><span class="type">Spatial navigation / Grid survival</span><h2>Snake</h2><p>Eat apples, grow, and never collide with your own body.</p><a class="play-link" href="../../snake/">Open game <span aria-hidden="true">↗</span></a></div>
+  <div class="cartridge-reader" id="cartridge-reader" aria-label="Selected game details" tabindex="-1"><article class="cartridge" id="cartridge-snake" >
+  <div class="cartridge-title"><span class="type">Spatial navigation / Grid survival</span><h2>Snake</h2><p>Eat apples, grow, and never collide with your own body.</p><a class="play-link" href="../../snake/">Play game <span aria-hidden="true">↗</span></a></div>
   <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Four cardinal moves; the body grows, changing reachable space. Local window, heading, length and apple direction (or a full-board view).</p><h3>Agents explored</h3><p>Tabular Q-learning; Double DQN with local or wider observations.</p></div>
   <div class="cartridge-result"><h3>What we learned</h3><p>The 600,000-move checkpoint averaged 56.3 apples over 300 test games. Earlier policies survived by circling.</p><a href="#snake-story">See the twelve training ages ↓</a></div>
 </article>
 <article class="cartridge" id="cartridge-maze" hidden>
-  <div class="cartridge-title"><span class="type">Spatial navigation / Unknown maps</span><h2>Maze runner</h2><p>Find the exit of a procedurally generated maze.</p><a class="play-link" href="../maze/">Open game <span aria-hidden="true">↗</span></a></div>
+  <div class="cartridge-title"><span class="type">Spatial navigation / Unknown maps</span><h2>Maze runner</h2><p>Find the exit of a procedurally generated maze.</p><a class="play-link" href="../maze/">Play game <span aria-hidden="true">↗</span></a></div>
   <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Four moves through corridors; local walls, visit history and exit direction. Each maze changes the route.</p><h3>Agents explored</h3><p>Tabular Q-learning and a neural Q-network; bump or deadly wall conditions.</p></div>
-  <div class="cartridge-result"><h3>What we learned</h3><p>The saved network escaped 98% of 7×7-room bump-wall test mazes; the lookup table escaped 3%.</p></div>
+  <div class="cartridge-result"><h3>What we learned</h3><p>The saved network escaped 98% of 7×7-room bump-wall test mazes; the lookup table escaped 3%.</p><div class="cartridge-links"><a href="#benchmarks" data-benchmark="maze">Explore evaluation results ↓</a></div></div>
 </article>
 <article class="cartridge" id="cartridge-pong" hidden>
-  <div class="cartridge-title"><span class="type">Real-time control / Timing &amp; vision</span><h2>Pixel Ping Pong</h2><p>Return the ball with a paddle and win the point.</p><a class="play-link" href="../pong/">Open game <span aria-hidden="true">↗</span></a></div>
+  <div class="cartridge-title"><span class="type">Real-time control / Timing &amp; vision</span><h2>Pixel Ping Pong</h2><p>Return the ball with a paddle and win the point.</p><a class="play-link" href="../pong/">Play game <span aria-hidden="true">↗</span></a></div>
   <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Up, stay or down; ball position and velocity, paddle position, or two low-resolution screen frames.</p><h3>Agents explored</h3><p>Tabular Q-learning, DQN, REINFORCE, A2C, PPO, DQN variants and pixel CNN.</p></div>
-  <div class="cartridge-result"><h3>What we learned</h3><p>The position-based DQN won 94.7% of test points. A pixel-based network achieved comparable results, with more compute.</p></div>
+  <div class="cartridge-result"><h3>What we learned</h3><p>The position-based DQN won 94.7% of test points. A pixel-based network achieved comparable results, with more compute.</p><div class="cartridge-links"><a href="#benchmarks" data-benchmark="pong">Explore evaluation results ↓</a></div></div>
 </article>
 <article class="cartridge" id="cartridge-invaders" hidden>
-  <div class="cartridge-title"><span class="type">Real-time control / Moving hazards</span><h2>Invaders</h2><p>Clear waves of enemies while dodging falling bombs.</p><a class="play-link" href="../invaders/">Open game <span aria-hidden="true">↗</span></a></div>
+  <div class="cartridge-title"><span class="type">Real-time control / Moving hazards</span><h2>Invaders</h2><p>Clear waves of enemies while dodging falling bombs.</p><a class="play-link" href="../invaders/">Play game <span aria-hidden="true">↗</span></a></div>
   <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Left, stay, right or fire; moving targets, projectile timing and 36 numeric features.</p><h3>Agents explored</h3><p>Random and hand-written baselines, lookup table and deep Q-network.</p></div>
-  <div class="cartridge-result"><h3>What we learned</h3><p>Reported average score: DQN 45.1, hand-written rule 33.13, lookup table 23.41, random 12.58.</p></div>
+  <div class="cartridge-result"><h3>What we learned</h3><p>Reported average score: DQN 45.1, hand-written rule 33.13, lookup table 23.41, random 12.58.</p><div class="cartridge-links"><a href="#benchmarks" data-benchmark="invaders">Explore evaluation results ↓</a></div></div>
 </article>
 <article class="cartridge" id="cartridge-chase" hidden>
-  <div class="cartridge-title"><span class="type">Real-time control / Chase &amp; explore</span><h2>Lantern Maze</h2><p>Collect every seed, avoid wisps, then hunt them when a lantern reverses the danger.</p><a class="play-link" href="../chase/">Open game <span aria-hidden="true">↗</span></a></div>
+  <div class="cartridge-title"><span class="type">Real-time control / Chase &amp; explore</span><h2>Lantern Maze</h2><p>Collect every seed, avoid wisps, then hunt them when a lantern reverses the danger.</p><a class="play-link" href="../chase/">Play game <span aria-hidden="true">↗</span></a></div>
   <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Four directions, moving adversaries and a temporary power state; local windows or route-distance features.</p><h3>Agents explored</h3><p>Lookup tables, DQN, policy gradients, Rainbow-style variants and alternative observation/reward designs.</p></div>
-  <div class="cartridge-result"><h3>What we learned</h3><p>A local-window agent ate 87% but cleared 0%; route-aware agents ate 81% and cleared 23% in the comparison below.</p></div>
+  <div class="cartridge-result"><h3>What we learned</h3><p>A local-window agent ate 87% but cleared 0%; route-aware agents ate 81% and cleared 23% in the comparison below.</p><div class="cartridge-links"><a href="#benchmarks" data-benchmark="chase">Explore evaluation results ↓</a><a href="#research-method">Investigate failure modes ↓</a></div></div>
 </article>
 <article class="cartridge" id="cartridge-blocks" hidden>
-  <div class="cartridge-title"><span class="type">Combinatorial optimisation / Placement search</span><h2>Brick Fall</h2><p>Place falling bricks to clear rows and keep the well open.</p><a class="play-link" href="../blocks/">Open game <span aria-hidden="true">↗</span></a></div>
+  <div class="cartridge-title"><span class="type">Combinatorial optimisation / Placement search</span><h2>Brick Fall</h2><p>Place falling bricks to clear rows and keep the well open.</p><a class="play-link" href="../blocks/">Play game <span aria-hidden="true">↗</span></a></div>
   <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Select a legal rotation and column; score the resulting board (holes, heights, rows and other features).</p><h3>Agents explored</h3><p>Tabular and neural afterstate learning; immediate reward plus predicted future value.</p></div>
-  <div class="cartridge-result"><h3>What we learned</h3><p>The saved neural model averaged 245.7 cleared rows over 20 test games, limited to 500 bricks each.</p></div>
+  <div class="cartridge-result"><h3>What we learned</h3><p>The saved neural model averaged 245.7 cleared rows over 20 test games, limited to 500 bricks each.</p><div class="cartridge-links"><a href="#benchmarks" data-benchmark="blocks">Explore evaluation results ↓</a></div></div>
 </article>
 <article class="cartridge" id="cartridge-platformer" hidden>
-  <div class="cartridge-title"><span class="type">Physics &amp; exploration / Physics &amp; transfer</span><h2>Super Coin Picker</h2><p>Jump across pits, avoid enemies, collect coins and reach the goal.</p><a class="play-link" href="../platformer/">Open game <span aria-hidden="true">↗</span></a></div>
+  <div class="cartridge-title"><span class="type">Physics &amp; exploration / Physics &amp; transfer</span><h2>Super Coin Picker</h2><p>Jump across pits, avoid enemies, collect coins and reach the goal.</p><a class="play-link" href="../platformer/">Play game <span aria-hidden="true">↗</span></a></div>
   <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Movement, jumping and timing in a side-scrolling world; local window or full-screen features.</p><h3>Agents explored</h3><p>Hand-written runner; DQN with partial/full-screen observations, CNN and curriculum experiments.</p></div>
-  <div class="cartridge-result"><h3>What we learned</h3><p>A full-screen model cleared its familiar course, but held-out courses exposed large differences across training seeds.</p></div>
+  <div class="cartridge-result"><h3>What we learned</h3><p>A full-screen model cleared its familiar course, but held-out courses exposed large differences across training seeds.</p><div class="cartridge-links"><a href="#benchmarks" data-benchmark="platformer">Explore evaluation results ↓</a><a href="#research-method">Investigate failure modes ↓</a></div></div>
 </article>
 <article class="cartridge" id="cartridge-lead" hidden>
-  <div class="cartridge-title"><span class="type">Physics &amp; exploration / Multiple objectives</span><h2>Lead for All</h2><p>Advance through five stages, avoid hazards and overcome bosses.</p><a class="play-link" href="../lead/">Open game <span aria-hidden="true">↗</span></a></div>
+  <div class="cartridge-title"><span class="type">Physics &amp; exploration / Multiple objectives</span><h2>Lead for All</h2><p>Advance through five stages, avoid hazards and overcome bosses.</p><a class="play-link" href="../lead/">Play game <span aria-hidden="true">↗</span></a></div>
   <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Movement, jumping, shooting and combinations; changing enemies, hazards and inventory.</p><h3>Agents explored</h3><p>Random and hand-written baselines; partial/full-screen DQN, multi-level and variation training.</p></div>
-  <div class="cartridge-result"><h3>What we learned</h3><p>The later full-screen network reached about 21% of the held-out stage in the reported comparison; it still did not finish.</p></div>
+  <div class="cartridge-result"><h3>What we learned</h3><p>The later full-screen network reached about 21% of the held-out stage in the reported comparison; it still did not finish.</p><div class="cartridge-links"><a href="#benchmarks" data-benchmark="lead">Explore evaluation results ↓</a><a href="#research-method">Investigate failure modes ↓</a></div></div>
 </article>
 <article class="cartridge" id="cartridge-vale" hidden>
-  <div class="cartridge-title"><span class="type">Physics &amp; exploration / Adventure &amp; tactics</span><h2>Ember Vale</h2><p>Explore, collect equipment and defeat enemies using weapons with different effects.</p><a class="play-link" href="../vale/">Open game <span aria-hidden="true">↗</span></a></div>
+  <div class="cartridge-title"><span class="type">Physics &amp; exploration / Adventure &amp; tactics</span><h2>Ember Vale</h2><p>Explore, collect equipment and defeat enemies using weapons with different effects.</p><a class="play-link" href="../vale/">Play game <span aria-hidden="true">↗</span></a></div>
   <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Eight-way motion, combat, weapon choice, resource management and quest objectives.</p><h3>Agents explored</h3><p>Scripted tactical agents: balanced, survival-first and treasure-seeking. Not a demonstrated trained RL policy.</p></div>
-  <div class="cartridge-result"><h3>What we learned</h3><p>An environment for comparing longer-horizon behaviour, not yet a controlled learned-policy benchmark.</p></div>
+  <div class="cartridge-result"><h3>Development status</h3><p>An environment for comparing longer-horizon behaviour, not yet a controlled learned-policy benchmark.</p><div class="cartridge-links"><a href="#build-story">See the development chronology ↓</a></div></div>
 </article>
 <article class="cartridge" id="cartridge-arena" hidden>
-  <div class="cartridge-title"><span class="type">Adversarial strategy / Turn-based teams</span><h2>Rune Arena</h2><p>Assemble a team and choose attacks, abilities and combat targets.</p><a class="play-link" href="../arena/">Open game <span aria-hidden="true">↗</span></a></div>
+  <div class="cartridge-title"><span class="type">Adversarial strategy / Turn-based teams</span><h2>Rune Arena</h2><p>Assemble a team and choose attacks, abilities and combat targets.</p><a class="play-link" href="../arena/">Play game <span aria-hidden="true">↗</span></a></div>
   <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Alternating turns, fighter selection, resources, status effects and a changing set of legal actions.</p><h3>Agents explored</h3><p>Tactics, random, UCT search, regret matching, DDQN, PPO, behaviour cloning, JEPA and decision-transformer-style agents; LLM options.</p></div>
-  <div class="cartridge-result"><h3>What we learned</h3><p>A tournament compares ten non-LLM policies on held-out team draws; UCT was highest-rated in the saved table, with uncertainty.</p></div>
+  <div class="cartridge-result"><h3>What we learned</h3><p>A tournament compares ten non-LLM policies on held-out team draws; UCT was highest-rated in the saved table, with uncertainty.</p><div class="cartridge-links"><a href="#benchmarks" data-benchmark="arena">Explore evaluation results ↓</a></div></div>
 </article>
 <article class="cartridge" id="cartridge-checkers" hidden>
-  <div class="cartridge-title"><span class="type">Adversarial strategy / Adversarial turns</span><h2>Checkers</h2><p>Force captures, promote kings and leave the opposing side without a legal move.</p><a class="play-link" href="../checkers/">Open game <span aria-hidden="true">↗</span></a></div>
+  <div class="cartridge-title"><span class="type">Adversarial strategy / Adversarial turns</span><h2>Checkers</h2><p>Force captures, promote kings and leave the opposing side without a legal move.</p><a class="play-link" href="../checkers/">Play game <span aria-hidden="true">↗</span></a></div>
   <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Variable legal moves, forced multi-jumps and alternating opponents.</p><h3>Agents explored</h3><p>Random, minimax, neural afterstate Monte Carlo and TD(0), and AlphaZero-inspired policy/value tree search.</p></div>
-  <div class="cartridge-result"><h3>What we learned</h3><p>Browser self-play and frozen benchmarks compare policies; no universal strength claim is made here.</p></div>
+  <div class="cartridge-result"><h3>What we learned</h3><p>Browser self-play and frozen benchmarks compare policies; no universal strength claim is made here.</p><div class="cartridge-links"><a href="#build-story">See the development chronology ↓</a></div></div>
 </article>
 <article class="cartridge" id="cartridge-chess" hidden>
-  <div class="cartridge-title"><span class="type">Adversarial strategy / Large action space</span><h2>Chess</h2><p>Checkmate an opponent while protecting the king.</p><a class="play-link" href="../chess/">Open game <span aria-hidden="true">↗</span></a></div>
+  <div class="cartridge-title"><span class="type">Adversarial strategy / Large action space</span><h2>Chess</h2><p>Checkmate an opponent while protecting the king.</p><a class="play-link" href="../chess/">Play game <span aria-hidden="true">↗</span></a></div>
   <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Variable legal actions, captures, promotions, castling and consequences many turns ahead.</p><h3>Agents explored</h3><p>Random, minimax, neural afterstate Monte Carlo and TD(0), and AlphaZero-inspired policy/value tree search.</p></div>
-  <div class="cartridge-result"><h3>What we learned</h3><p>The lab tests tactical positions, openings and endgames independently rather than claiming mastery.</p></div>
+  <div class="cartridge-result"><h3>What we learned</h3><p>The lab tests tactical positions, openings and endgames independently rather than claiming mastery.</p><div class="cartridge-links"><a href="#build-story">See the development chronology ↓</a></div></div>
 </article>
 <article class="cartridge" id="cartridge-go" hidden>
-  <div class="cartridge-title"><span class="type">Adversarial strategy / Territory &amp; search</span><h2>Go</h2><p>Surround territory, capture stones and decide when to pass.</p><a class="play-link" href="../go/">Open game <span aria-hidden="true">↗</span></a></div>
+  <div class="cartridge-title"><span class="type">Adversarial strategy / Territory &amp; search</span><h2>Go</h2><p>Surround territory, capture stones and decide when to pass.</p><a class="play-link" href="../go/">Play game <span aria-hidden="true">↗</span></a></div>
   <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Place on 9×9, 13×13 or 19×19 boards; legal options change after every turn.</p><h3>Agents explored</h3><p>Heuristic agents with candidate scores. Neural search is planned, not a trained result.</p></div>
-  <div class="cartridge-result"><h3>What we learned</h3><p>A prototype for much larger branching factors; no measured neural performance yet.</p></div>
+  <div class="cartridge-result"><h3>Development status</h3><p>A prototype for much larger branching factors; no measured neural performance yet.</p><div class="cartridge-links"><a href="#build-story">See the development chronology ↓</a></div></div>
 </article>
 <article class="cartridge" id="cartridge-arcane" hidden>
-  <div class="cartridge-title"><span class="type">Multi-agent coordination / Team coordination</span><h2>Arcane Frontiers</h2><p>Coordinate heroes and minions across three lanes, destroy towers and reach the enemy crystal.</p><a class="play-link" href="../arcane/">Open game <span aria-hidden="true">↗</span></a></div>
+  <div class="cartridge-title"><span class="type">Multi-agent coordination / Team coordination</span><h2>Arcane Frontiers</h2><p>Coordinate heroes and minions across three lanes, destroy towers and reach the enemy crystal.</p><a class="play-link" href="../arcane/">Play game <span aria-hidden="true">↗</span></a></div>
   <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Real-time movement, targeting, abilities, lane assignment and team size (3v3–5v5).</p><h3>Agents explored</h3><p>Rule-based, utility, behaviour-tree and Monte Carlo agents; experimental Q-learning, DDQN, PPO and multi-agent options exposed in the lab.</p></div>
-  <div class="cartridge-result"><h3>What we learned</h3><p>Multi-agent coordination is the next frontier. The interface offers experimental training, not evidence of a validated high-performing policy.</p></div>
+  <div class="cartridge-result"><h3>Development status</h3><p>Multi-agent coordination is the next frontier. The interface offers experimental training, not evidence of a validated high-performing policy.</p><div class="cartridge-links"><a href="#build-story">See the development chronology ↓</a></div></div>
 </article></div>
   <a class="chapter-link" href="#snake-story">Start where it all began <span aria-hidden="true">↓</span></a>
 </section>
@@ -200,11 +200,12 @@
   </div>
   <div class="brain-console" id="brain-console">
     <div class="brain-head"><div><p class="arcade-kicker">LIVE NETWORK TELEMETRY</p><h3>Inside this checkpoint</h3></div><p id="brain-state" class="brain-status">Waiting for first decision</p></div>
+    <div class="brain-view-controls" aria-label="Network visualisation controls"><div class="brain-view-switch" role="group" aria-label="Network layout"><button type="button" data-brain-view="3d" aria-pressed="true">3D network</button><button type="button" data-brain-view="flat" aria-pressed="false">Layer view</button></div><label class="brain-orbit" for="brain-angle">Rotate <input type="range" id="brain-angle" min="-40" max="40" value="24" step="1" aria-label="Rotate network in 3D"><output id="brain-angle-value" for="brain-angle">24°</output></label></div>
     <div class="brain-layer-labels"><span>Input <strong>56</strong></span><span>Hidden <strong>64</strong></span><span>Hidden <strong>64</strong></span><span>Q-values <strong>4</strong></span></div>
-    <canvas id="brain-canvas" width="780" height="250" role="img" aria-label="Actual sampled neuron activations and weighted connections from the selected Snake checkpoint."></canvas>
+    <canvas id="brain-canvas" width="780" height="330" role="img" aria-label="Rotatable 3D projection of actual sampled neuron activations and weighted connections from the selected Snake checkpoint."></canvas>
     <div class="brain-actions" aria-label="Actual predicted action values"><div>Up <strong data-q="0">—</strong></div><div>Down <strong data-q="1">—</strong></div><div>Left <strong data-q="2">—</strong></div><div>Right <strong data-q="3">—</strong></div></div>
     <p class="brain-legend"><span class="brain-positive">● Positive</span> <span class="brain-negative">● Negative</span> <span>Bright nodes = stronger activation</span></p>
-    <p class="small">Each dot is a fixed sample of the real network's units. Lines show the strongest sampled weights; their brightness follows the actual signal. The highlighted action has the largest Q-value (not a probability). Select any of the twelve ages above to see how the decision changes.</p>
+    <p class="small">Each dot represents a fixed sample of the real network's units. Lines show the strongest sampled weights; their brightness follows the actual activation and weight magnitude. The 3D positions are a visual layout, not learned geometry. The highlighted action has the largest Q-value (not a probability). Rotate the network or switch to the flat layer view; select any of the twelve ages above to compare decisions.</p>
     <button type="button" class="brain-pause" id="brain-pause">Pause checkpoint</button>
   </div>
 </section>
@@ -383,7 +384,7 @@
 </section>
 </main>
 <footer><p>Snake network: 56 inputs, two layers of 64, trained by Double DQN for 600,000 moves on a 20 by 20 board with open edges. Each age was tested on the same 300 new games. The networks are saved as they were at that moment, not picked for being good. Figures are from December 2026.</p></footer>
-<script src="../core.js?v=1"></script><script src="../nn.js?v=3"></script><script src="../conv.js?v=1"></script><script src="../rl/pack.js"></script><script src="../../snake/engine.js?v=9"></script><script src="../pong/pong.js?v=3"></script><script src="../retro-art.js?v=1"></script><script src="wall.js?v=2"></script><script src="charts.js"></script><script src="story.js?v=1"></script><script src="page.js?v=2"></script>
-<script src="../maze/maze.js"></script><script src="../invaders/invaders.js"></script><script src="../chase/chase.js"></script><script src="../blocks/blocks.js"></script><script src="arcade.js?v=2"></script>
+<script src="../core.js?v=1"></script><script src="../nn.js?v=3"></script><script src="../conv.js?v=1"></script><script src="../rl/pack.js"></script><script src="../../snake/engine.js?v=9"></script><script src="../pong/pong.js?v=3"></script><script src="../retro-art.js?v=1"></script><script src="wall.js?v=2"></script><script src="charts.js"></script><script src="story.js?v=2"></script><script src="page.js?v=2"></script>
+<script src="../maze/maze.js"></script><script src="../invaders/invaders.js"></script><script src="../chase/chase.js"></script><script src="../blocks/blocks.js"></script><script src="arcade.js?v=3"></script>
 </body>
 </html>
