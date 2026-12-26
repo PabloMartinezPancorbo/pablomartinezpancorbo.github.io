@@ -3341,5 +3341,26 @@
 "The robot arm",
 "Pack a parcel",
 "Sort the parts by colour"
+],
+[
+"market",
+"The neighbourhood is short of money and people buy less.",
+"People around here have work and feel like spending.",
+"The rain kept people at home.",
+"Other shops like yours are very close.",
+"Some left because nobody could serve them. One more employee would help.",
+"The shop does not have a good name yet.",
+"People speak well of the shop.",
+"Yesterday {0} customers came in.",
+"Who comes in, and why",
+"Customers in the last days: {0}.",
+"It has not opened a whole day with you yet.",
+"Money in the neighbourhood: little.",
+"Money in the neighbourhood: plenty.",
+"Money in the neighbourhood: as usual.",
+"What people you know have spent here",
+"Are you all right?",
+"What has happened?",
+"Easy, take your time."
 ]
 ]
