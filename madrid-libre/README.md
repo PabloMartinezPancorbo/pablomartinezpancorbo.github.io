@@ -173,6 +173,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Screen, lessons, sound | `screen.js` upright or sideways, turning the page where phones refuse the lock; `teach.js`; `sound.js` synthesised audio |
 | Moncloa, outside | `lens.js` the low bowed building of the interchange, its roof terrace, sunken court and hedge; `terrace.js` the heights; `garden.js` where the old cedars stand on the lawn, the concrete barrier and the taxi rank |
 | Trees | `pines.js` stone pines, Aleppo pines and cedars, grown limb by limb, with a light copy for far away, and where in Madrid each one stands; the broad-leaved trees of the streets are in `world.js` |
+| Solid walls | `seal.js` closes the gaps where a house sticks out past its neighbour; `tools/solid.js` walks around a place and compares what one can walk on with what is drawn |
 | Speed | `thin.js` draws only the repeated things in view, with coarser copies far away; `gauge.js` the performance test in the map menu, to run on a real phone |
 | Presentation | `polish.js` camera damping, gait transitions, distance-driven footsteps, frame-time statistics and adaptive tile-building budgets |
 | Languages | `i18n.js` |
@@ -191,7 +192,7 @@ The code is written in English and translated when it reaches the screen. Add or
 
 `node --experimental-default-type=module tools/eco_test.mjs` plays years of rent, mortgages, loans and shops without the game, and fails if money can be made from nothing or a debt never ends.
 
-`python3 tools/play_test.py` plays the whole game by itself: it walks and jumps in 36 places, goes in and out of 52 interiors, starts all 40 shifts, tries every vehicle and both robots, checks the saved game and fails if a place asks a phone for too many triangles. Name one part to run it alone (`walk rooms careers rides robots save load`).
+`python3 tools/play_test.py` plays the whole game by itself: it checks that walls are solid and the ground is where it looks in 12 places, walks and jumps in 36, goes in and out of 52 interiors, starts all 40 shifts, tries every vehicle and both robots, checks the saved game and fails if a place asks a phone for too many triangles. Name one part to run it alone (`walk rooms careers rides robots save load`).
 
 `python3 tools/drive_test.py` lets a self-driving car do eight real routes in a browser, and fails if it does not arrive, runs a red light or touches a person (needs Playwright).
 
