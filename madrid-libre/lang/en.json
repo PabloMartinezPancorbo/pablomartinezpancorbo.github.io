@@ -3327,5 +3327,19 @@
 "Copy the results",
 "Copied",
 "Paste it wherever you like"
+],
+[
+"packing",
+"Put the ring over a product and pick it up",
+"Take it over the box and let go",
+"The arm closes the box and loads it",
+"The arm is packing by itself",
+"Put it in the box",
+"Let it pack by itself",
+"Parcel packed",
+"It is inside the delivery robot",
+"The robot arm",
+"Pack a parcel",
+"Sort the parts by colour"
 ]
 ]
