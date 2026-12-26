@@ -61,18 +61,19 @@ const projects = Array.from(document.querySelectorAll('[data-category]'));
 const filters = document.querySelectorAll('[data-show]');
 const expand = document.getElementById('more-projects');
 const count = document.getElementById('result-count');
-const SHOWN = 6;   // projects shown before "View more"
+const SHOWN = 8;   // projects shown before "View more"
 function showProjects(category, all) {
   filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.show === category)));
   const matching = projects.filter(project => category === 'all' || project.dataset.category.split(' ').includes(category));
   const visible = all ? matching : matching.slice(0, SHOWN);
   projects.forEach(project => { project.hidden = !visible.includes(project); });
+  document.querySelector('.collection').classList.toggle('filtered', category !== 'all');
   count.textContent = visible.length + ' of ' + matching.length + ' projects shown';
   expand.hidden = category !== 'all' || matching.length <= SHOWN;
   expand.setAttribute('aria-expanded', String(all));
   expand.textContent = all ? 'View fewer projects' : 'View more projects';
 }
-// "All projects" goes back to the first six; the other filters show every match (each has only a few)
+// "All projects" goes back to the first eight; the other filters show every match (each has only a few)
 filters.forEach(filter => filter.addEventListener('click', () => {
   showProjects(filter.dataset.show, filter.dataset.show !== 'all');
 }));

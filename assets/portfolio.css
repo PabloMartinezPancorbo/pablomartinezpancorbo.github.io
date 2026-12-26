@@ -154,7 +154,10 @@ li::marker { color:var(--teal) }
 .filters button { padding:.54em 1.12em; color:var(--ink); border:1px solid var(--line); border-radius:2em; font-size:.88em; font-weight:700 }
 .filters button[aria-pressed=true] { background:var(--teal); color:var(--paper); border-color:var(--teal) }
 .filters button:hover { border-color:var(--teal) }
-.collection { column-gap:4% }
+.collection { column-gap:4%; grid-template-columns:repeat(6,minmax(0,1fr)) }
+.collection>* { grid-column:span 2 }
+.collection:not(.filtered)>.big { grid-column:span 3 }
+.collection .big img { display:block; width:100%; height:auto; border-radius:12px; margin-bottom:1.3em }
 .collection a { padding:1.65em 0; border-top:1px solid var(--line); font-size:.94em }
 .collection .project { border-top:1px solid var(--line); font-size:.94em }
 .collection .project a { display:block; border:0; padding:1.65em 0 0; font-size:1em }
@@ -272,6 +275,7 @@ footer .email { font-size:clamp(1rem,1.5vw,1.5rem); margin-bottom:.9em; color:#9
   .actions { gap:1.35em; font-size:.93rem }
   .actions .btn { padding:.95em 1.35em; gap:.8em }
   .collection { grid-template-columns:1fr 1fr }
+  .collection>*,.collection:not(.filtered)>.big { grid-column:auto }
   .feature { gap:5%; padding:2em }
 }
 @media(max-width:760px) {
@@ -327,6 +331,7 @@ footer .email { font-size:clamp(1rem,1.5vw,1.5rem); margin-bottom:.9em; color:#9
   body { font-size:10pt }
   .wrap { width:100% }
   nav,.actions,.socials,.mini,.figure,.filters,.js .filters,#menu,.js #menu,#more-projects,.js #more-projects:not([hidden]),.copy,.footlinks,.js .experiment,.js .rd-track input,.js .rd-tabs,.textlink,summary:after,.out:after { display:none }
+  .collection .big img { display:none }
   .block,.intro,.split,.feature,.collection,.highlights { display:block; padding:10pt 0; margin:0 }
   .aside { position:static; margin-bottom:12pt }
   h1,h1 span,.aside h2,h2,h3 { font-size:18pt; margin:.35em 0 }
