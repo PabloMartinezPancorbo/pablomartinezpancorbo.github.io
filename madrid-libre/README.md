@@ -4,6 +4,8 @@ An open-world game in a true-scale 3D Madrid, in the spirit of GTA: walk, drive,
 
 Play it: https://pablomartinezpancorbo.github.io/madrid-libre/
 
+How it was built: https://pablomartinezpancorbo.github.io/madrid-libre/making/ (`making/`; its city model is a light copy of the data in `city.json` and `city/`)
+
 The whole city is open, about 23 x 25 km: Barajas, Vallecas, Ciudad Universitaria, Casa de Campo, Villaverde, El Pardo and everything between them. The centre (3.6 x 2.6 km) is finished by hand; the rest is built from the same open data and loads around you as you move.
 
 ## What you can do
