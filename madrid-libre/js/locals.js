@@ -1,7 +1,8 @@
 // The people of the neighbourhood: they have a door, a job and a timetable, you meet them on their way, and they remember what you did. The rules are in soul.js, the way on foot in stroll.js.
 import { nature, plan, now, story, remember, opinion, strongest, hearsay, tier, trim, owes, hash, JOBS, LIVES, DEEDS } from './soul.js';
 import { begin, live, mood, lend, lose, employ, house, pay, NEWS, MOOD } from './fate.js';
-import { MAXSTAFF } from './business.js';
+import { MAXSTAFF, wage } from './business.js';
+import { rentDue } from './upkeep.js';
 import { Stroll } from './stroll.js';
 import { SHOPS, PORTAL } from './shops.js';
 import { folk } from './folk.js';
@@ -50,11 +51,11 @@ export class Locals {
   }
   // ---------- what the days do to them: the rules are in fate.js
   shop(id) { const b = this.G.eco.S.biz.find(b => b.id == id); return b?.staff ? { x: b.x, z: b.z, nx: b.nx, nz: b.nz, t: b.t } : null }
-  get H() { const S = this.G.eco.S; return { shop: (id, r) => { const b = S.biz.find(b => b.id == id); return b && Object.values(this.D).filter(q => q.v?.z == id).indexOf(r) < b.staff }, flat: (id, r) => S.homes.some(h => h.id == id && h.let && h.ten == r.id), split: (id, r, day) => { const q = this.D[id]; if (q?.v) { q.v.b = 0; q.v.e = ['split', day] } },
+  get H() { const S = this.G.eco.S; return { shop: (id, r) => { const b = S.biz.find(b => b.id == id); return b && Object.values(this.D).filter(q => q.v?.z == id).indexOf(r) < b.staff }, wage: id => { const b = S.biz.find(b => b.id == id); return b ? wage(b) : 0 }, rent: (id, r) => { const h = S.homes.find(h => h.id == id && h.ten == r.id); return h ? rentDue(h) : null }, flat: (id, r) => S.homes.some(h => h.id == id && h.let && h.ten == r.id), split: (id, r, day) => { const q = this.D[id]; if (q?.v) { q.v.b = 0; q.v.e = ['split', day] } },
     mate: r => { if (r.f || this.nat(r).old) return null; const L = [...Object.values(this.D), ...this.made.values()].filter(q => q !== r && q.look && !q.keep && !q.f && !q.gone && !q.v?.b && !q.mv && Math.hypot(q.h[0] - r.h[0], q.h[1] - r.h[1]) < 240 && Math.abs(q.h[0] - r.h[0]) > 1 && !this.nat(q).old), m = L[hash(r.sd, 77) * L.length | 0]; if (!m) return null; begin(m, this.nat(m), this.day); m.l = this.day; return this.D[m.id] = m } } }
   turn() {
     const G = this.G, day = this.fd = this.day, H = this.H; let top = null, any = 0; for (const r of Object.values(this.D)) { if (r.keep || !r.look || r.gone && r.gone <= day) continue; const n = this.nat(r), v = begin(r, n, day); v.d = Math.max(v.d, day - 40); while (v.d < day) { const e = live(r, n, v.d + 1, H); any = 1; if (e && NEWS[e][1] && (r.f || this.known(r) && (r.kn || /back|shut|out/.test(e)) && this.view(r) > 4)) top = !top || /leave|back|fired|late/.test(e) ? [r, e] : top } if (v.paid) { G.eco.gain(v.paid, r.n); v.paid = 0 } }
-    for (const h of G.eco.S.homes) if (h.ten) { const t = this.D[h.ten]; if (!h.let || t?.v?.h != h.id) { h.ten = 0; h.skip = 0; if (t?.mv) { t.gone ||= day + 1 } } else h.skip = t.v.l > 0 ? 1 : 0 } /* a tenant without money does not pay you either */ if (top && !G.eco.note) G.eco.note = [4, NEWS[top[1]][1].replace('{0}', top[0].n), 'You will find them in People, on your phone']; if (any) this.save() }
+    for (const h of G.eco.S.homes) if (h.ten) { const t = this.D[h.ten]; if (!h.let || t?.v?.h != h.id) { h.ten = 0; h.skip = 0; delete h.paidRent; if (t?.mv) { t.gone ||= day + 1 } } else { h.skip = t.v.l > 0 ? 1 : 0; if (t.v.d === day && Number.isFinite(t.v.rentPaid)) h.paidRent = t.v.rentPaid; else delete h.paidRent } } /* a tenant without money does not pay you either */ if (top && !G.eco.note) G.eco.note = [4, NEWS[top[1]][1].replace('{0}', top[0].n), 'You will find them in People, on your phone']; if (any) this.save() }
   money(o, line) { // how they are doing, and what you could do about it
     const G = this.G, r = o.soul, n = this.nat(r), v = begin(r, n, this.day), m = mood(v), S = G.eco.S, L = [], give = k => { this.did(o, k); G.eco.save(); G.snd.chime([660, 880, 1100]) }, hard = v.l > 0 || n.job == 'none' || m == 'bad'; r.kn = (r.kn || 0) | 4; if (v.x) return [`I have not forgotten the €${v.x} that I owe you. You will have them.`, L]; if (r.keep) return ['The shop pays the rent, and some months it even says thank you.', L];
     if (hard || m == 'thin') for (const q of [300, 1000]) L.push({ t: 'I can lend you some money', s: '€' + q, off: G.funds() < q, f: () => { if (!G.pay(q)) return; lend(r, q); G.eco.log(r.n, -q); give(hard ? 'saved' : 'help'); line('You would do that for me? I will pay you back, to the last cent.') } });
