@@ -12,6 +12,7 @@ import { start, family, child, moment, answer, STORIES } from '../js/kin.js';
 import { SHOPS } from '../js/shops.js';
 import { nature, plan, now, remember, opinion, tier, hearsay, owes, trim, story, LIVES } from '../js/soul.js';
 import { begin, live as passDay, mood, lend as help, employ, house, NEWS, MOOD } from '../js/fate.js';
+import { LADDER, grade, need, rank, paid, forks, choose, credit, enter, climb } from '../js/ladder.js';
 import { sign, shift, strike, wage, goals, advance, write, ending, CHAPTERS, DIARY } from '../js/course.js';
 import { TROUBLE, live, cost, parts, who, premium as cover, fees, buyCosts, condition, service, reform, renovate, rentIn } from '../js/upkeep.js';
 const door = (i, a = AREAS[i % AREAS.length]) => ({ x: a.x + (hash(i, 1) - .5) * 900, z: a.z + (hash(i, 2) - .5) * 900, y: 0, nx: 1, nz: 0 });
@@ -66,4 +67,6 @@ for (const how of ['home', 'clinic', 'public', 'abroad']) { let ok = 0; for (let
 // stories: every way through every one reaches an end, nothing in them is unused, and what a choice says exists
 { let ways = 0; for (const P of PLOTS) { const E = paths(P), ends = new Set(E.map(e => e[0])), used = new Set(['start']); assert(E.length && E.every(e => P[e[0]].e)); ways += E.length; for (const q of Object.values(P)) for (const n of q.o ? q.o.map(o => o[1]) : [q.n, q.x].filter(Boolean)) used.add(n);
   for (const k in P) { if (typeof P[k] != 'object') continue; assert(used.has(k), 'unused ' + k); if (P[k].e) assert(ends.has(k), 'no way to ' + k) } } console.log('stories:', PLOTS.length, 'ways through them:', ways) }
+// the ladder: every profession climbs six ranks through either speciality, pay never falls, and what one job taught counts in a related one
+{ for (const id in LADDER) for (const p of [0, 1]) { const L = { lv: {}, up: {} }, R = ['a', 'b', 'c'], seen = new Set(); let g = 0, pay = 0, n = 0; assert(LADDER[id].length == 2 && LADDER[id].every(q => q[1].length == 3)); while (g < 6 && n++ < 40) { const was = need(L, id), c = climb(L, id), h = grade(L, id); assert(h >= g && paid(L, id, 200) >= pay && h - g <= 1); if (was == 1) assert(h == g + 1); g = h; pay = paid(L, id, 200); seen.add(rank(L, id, R)); if (c.fork) { assert(forks(L, id) && choose(L, id, p) && !forks(L, id)) } } assert(g == 6 && seen.size == 6 && need(L, id) == 0); choose(L, id, 1 - p); assert(grade(L, id) == 3); choose(L, id, p); assert(grade(L, id) == 6) } const L = { lv: { student: 7 }, up: {} }; assert(!choose(L, 'robot', 0) && credit(L, 'robot') == 2 && credit(L, 'thief') == 0 && enter(L, 'robot') == 2 && grade(L, 'robot') == 2 && enter(L, 'robot') == 0); console.log('ladders:', Object.keys(LADDER).length * 2, 'ways to the top') }
 console.log('all right');

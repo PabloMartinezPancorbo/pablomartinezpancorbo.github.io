@@ -1,7 +1,7 @@
 // A whole life instead of loose errands: a contract with a salary and promotions, five chapters that need work, money, home and people at the same time, and a diary of what happened on the way.
 // The first half has no graphics, so that tools/eco_test.mjs can live it. Saved in S.job and S.life, inside the accounts of the life.
-export const WAGE = { courier: 45, police: 70, bus: 62, lawyer: 110, student: 30, medic: 80 }, RUNG = [0, 3, 7, 12, 20], RISE = [1, 1.2, 1.45, 1.75, 2.1], LV = ['New in the job', 'Settled in', 'Senior', 'Team leader', 'Head of the area']; // thieves sign nothing
-export const wage = j => j ? Math.round(WAGE[j.id] * RISE[j.w]) : 0, left = j => j.w < 4 ? RUNG[j.w + 1] - j.x : 0;
+export const WAGE = { courier: 45, police: 70, bus: 62, lawyer: 110, student: 30, medic: 80, robot: 95 }, RUNG = [0, 3, 7, 12, 20], RISE = [1, 1.2, 1.45, 1.75, 2.1]; // thieves sign nothing
+export const wage = j => j ? Math.round(WAGE[j.id] * RISE[j.w] * (j.g || 1)) : 0, left = j => j.w < 4 ? RUNG[j.w + 1] - j.x : 0;
 export const sign = (S, id) => { S.job = { id, w: 0, x: 0, d: S.day, n: S.day, s: 0 } };
 export function shift(S, id) { const j = S.job; if (!j || j.id != id) return 0; j.x++; j.d = S.day; j.m = 0; if (j.s && j.x % 4 == 0) j.s--; if (j.w < 4 && j.x >= RUNG[j.w + 1]) { j.w++; return 1 } return 0 }
 export function workday(S) { // once a day: [what they pay, news]
