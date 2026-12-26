@@ -57,15 +57,49 @@
   // Real neuron activations from the network already making the displayed Snake decision.
   // Show fixed representative neurons and the strongest edges between those neurons.
   // No random/fabricated values and no extra training. Brightness is an activation display scale.
+  // A cartridge can jump straight to its matching, independently scaled benchmark.
+  [...document.querySelectorAll('[data-benchmark]')].forEach(a=>a.addEventListener('click',()=>{
+    if(benchmarks.some(b=>b.id===a.dataset.benchmark)){
+      $('bench-select').value=a.dataset.benchmark;renderBenchmark();
+    }
+  }));
   const canvas=$('brain-canvas'), c=canvas.getContext('2d'), qcells=[...document.querySelectorAll('[data-q]')];
+  const viewButtons=[...document.querySelectorAll('[data-brain-view]')], angle=$('brain-angle'), angleValue=$('brain-angle-value');
+  let view='3d', lastPlayer=null;
   const sample=n=>Array.from({length:Math.min(n,14)},(_,i)=>Math.round(i*(n-1)/Math.max(1,Math.min(n,14)-1)));
+  function project(x,y,z,w,h){
+    const yaw=Number(angle.value)*Math.PI/180, pitch=7*Math.PI/180;
+    const rx=x*Math.cos(yaw)-z*Math.sin(yaw), rz=x*Math.sin(yaw)+z*Math.cos(yaw);
+    const ry=y*Math.cos(pitch)-rz*Math.sin(pitch), depth=y*Math.sin(pitch)+rz*Math.cos(pitch);
+    const scale=950/(950-depth);
+    return {x:w/2+rx*scale,y:h/2+ry*scale,z:depth,scale};
+  }
   function drawBrain(p){
+    lastPlayer=p;
     const acts=p.net.lastActs, sizes=p.net.sizes, W=p.net.W;
-    if(!acts||!W||!p.q){c.clearRect(0,0,canvas.width,canvas.height);$('brain-state').textContent='Waiting for first decision';qcells.forEach(cell=>{cell.textContent='—';cell.parentNode.classList.remove('on')});return;}
-    const w=canvas.width,h=canvas.height, xs=[w*.125,w*.375,w*.625,w*.875];
-    const indexes=sizes.map(sample), mags=acts.map(a=>Math.max(1e-8,...Array.from(a,x=>Math.abs(x))));
-    const coords=indexes.map((is,l)=>is.map((i,j)=>({i,x:xs[l],y:18+(h-36)*j/Math.max(1,is.length-1),a:acts[l][i]})));
+    const w=canvas.width,h=canvas.height;
     c.clearRect(0,0,w,h);c.fillStyle='#102622';c.fillRect(0,0,w,h);
+    if(!acts||!W||!p.q){$('brain-state').textContent='Waiting for first decision';qcells.forEach(cell=>{cell.textContent='—';cell.parentNode.classList.remove('on')});return;}
+    const indexes=sizes.map(sample), mags=acts.map(a=>Math.max(1e-8,...Array.from(a,x=>Math.abs(x))));
+    const layerX=l=>w*.76*(l/Math.max(1,sizes.length-1)-.5);
+    const coords=indexes.map((is,l)=>is.map((i,j)=>{
+      if(view==='flat')return {i,x:w/2+layerX(l),y:24+(h-48)*j/Math.max(1,is.length-1),a:acts[l][i],z:0,scale:1};
+      const cols=is.length>4?2:1, rows=Math.ceil(is.length/cols);
+      const y=rows>1?h*.46*(Math.floor(j/cols)/(rows-1)-.5):0;
+      const z=cols===1?0:(j%cols===0?-49:49);
+      return {i,a:acts[l][i],...project(layerX(l),y,z,w,h)};
+    }));
+    if(view==='3d'){
+      // Layer planes are visual guides, not part of the mathematical network.
+      for(let l=0;l<coords.length;l++){
+        const corners=[[-h*.28,-60],[-h*.28,60],[h*.28,60],[h*.28,-60]].map(([y,z])=>project(layerX(l),y,z,w,h));
+        c.beginPath();c.moveTo(corners[0].x,corners[0].y);
+        corners.slice(1).forEach(n=>c.lineTo(n.x,n.y));c.closePath();
+        c.fillStyle=l===coords.length-1?'#35403555':'#233e3655';c.fill();
+        c.strokeStyle=l===coords.length-1?'#a6bd6577':'#6aa68b66';c.lineWidth=1;c.stroke();
+      }
+    }
+    const edges=[];
     for(let l=0;l<coords.length-1;l++){
       let weightMax=1e-8;
       for(const src of coords[l])for(const dst of coords[l+1])weightMax=Math.max(weightMax,Math.abs(W[l][src.i*sizes[l+1]+dst.i]));
@@ -73,22 +107,35 @@
         const sources=coords[l].map(src=>({src,weight:W[l][src.i*sizes[l+1]+dst.i]})).sort((a,b)=>Math.abs(b.weight)-Math.abs(a.weight)).slice(0,4);
         for(const {src,weight} of sources){
           const signal=Math.min(1,Math.abs(src.a)/mags[l]), strength=Math.abs(weight)/weightMax;
-          c.globalAlpha=.10+.65*signal*strength;c.strokeStyle=weight>=0?'#84e4a6':'#f4a27c';c.lineWidth=.6+1.6*strength;
-          c.beginPath();c.moveTo(src.x,src.y);c.lineTo(dst.x,dst.y);c.stroke();
+          edges.push({src,dst,weight,signal,strength,z:(src.z+dst.z)/2});
         }
       }
     }
+    edges.sort((a,b)=>a.z-b.z).forEach(({src,dst,weight,signal,strength})=>{
+      c.globalAlpha=.10+.65*signal*strength;c.strokeStyle=weight>=0?'#84e4a6':'#f4a27c';c.lineWidth=.6+1.6*strength;
+      c.beginPath();c.moveTo(src.x,src.y);c.lineTo(dst.x,dst.y);c.stroke();
+    });
     c.globalAlpha=1;
-    coords.forEach((nodes,l)=>nodes.forEach(n=>{
-      const strength=Math.min(1,Math.abs(n.a)/mags[l]);
-      c.fillStyle='#203e35';c.beginPath();c.arc(n.x,n.y,6,0,Math.PI*2);c.fill();
-      c.globalAlpha=.16+.84*strength;c.fillStyle=n.a<0?'#ffb187':'#91e8aa';c.beginPath();c.arc(n.x,n.y,2+4*strength,0,Math.PI*2);c.fill();c.globalAlpha=1;
-      if(l===coords.length-1&&n.i===p.a){c.strokeStyle='#ffe45c';c.lineWidth=2;c.beginPath();c.arc(n.x,n.y,9,0,Math.PI*2);c.stroke();}
-    }));
+    coords.flatMap((nodes,l)=>nodes.map(n=>({...n,l}))).sort((a,b)=>a.z-b.z).forEach(n=>{
+      const strength=Math.min(1,Math.abs(n.a)/mags[n.l]), r=n.scale;
+      c.fillStyle='#203e35';c.beginPath();c.arc(n.x,n.y,6*r,0,Math.PI*2);c.fill();
+      c.globalAlpha=.16+.84*strength;c.fillStyle=n.a<0?'#ffb187':'#91e8aa';c.beginPath();c.arc(n.x,n.y,(2+4*strength)*r,0,Math.PI*2);c.fill();c.globalAlpha=1;
+      if(n.l===coords.length-1&&n.i===p.a){c.strokeStyle='#ffe45c';c.lineWidth=2;c.beginPath();c.arc(n.x,n.y,9*r,0,Math.PI*2);c.stroke();}
+    });
     const names=['UP','DOWN','LEFT','RIGHT'];
     $('brain-state').textContent='Last decision: '+names[p.a];
     qcells.forEach((cell,i)=>{cell.textContent=Number(p.q[i]).toFixed(3);cell.parentNode.classList.toggle('on',i===p.a)});
   }
+  viewButtons.forEach(b=>b.addEventListener('click',()=>{
+    view=b.dataset.brainView;
+    viewButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    angle.disabled=view==='flat';
+    if(lastPlayer)drawBrain(lastPlayer);
+  }));
+  angle.addEventListener('input',()=>{
+    angleValue.textContent=angle.value+'°';
+    if(lastPlayer&&view==='3d')drawBrain(lastPlayer);
+  });
   let controller=null;
   $('brain-pause').onclick=()=>{if(controller){controller.on=!controller.on;controller.say?.();window.StoryBrain.sync();}};
   window.StoryBrain={draw:drawBrain,bind:clock=>{controller=clock;window.StoryBrain.sync()},sync:()=>{if(controller)$('brain-pause').textContent=controller.on?'Pause checkpoint':'Play checkpoint'}};
