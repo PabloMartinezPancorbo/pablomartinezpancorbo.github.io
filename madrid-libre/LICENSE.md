@@ -30,6 +30,8 @@ The material below belongs to others or comes from open sources. It keeps its ow
 | Tree textures: ez-tree | `trees/` | MIT, text in `trees/LICENSE.txt` |
 | Planet: NASA Blue Marble and Black Marble, Natural Earth, GSHHG and WDBII, cloud map from three-globe / webgl-earth | `earth/` | terms of each source, credited in `README.md` |
 | Photographs of paintings in the public domain | `art/` | no rights claimed |
+| Light copies of the city data above | `making/data/` | the same terms as each source |
+| Typefaces: Ibarra Real Nova and Atkinson Hyperlegible | `making/fonts/` | SIL Open Font License 1.1, texts in that folder |
 | Three.js and MuJoCo | loaded from their published packages | MIT and Apache-2.0 |
 
 Names and logos, including those of Metro de Madrid, EMT, BiciMAD and Unitree, belong to their owners. They are used only to identify real places, services and products, and imply no affiliation. No rights to them are given here.
