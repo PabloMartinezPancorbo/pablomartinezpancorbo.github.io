@@ -69,5 +69,5 @@ export function examhall(kit) {
   }
   function look(E, list) { let i = 0; const next = () => { const x = list[i], st = stage('What I missed', 'exam'); kit.bar(i / list.length, `${i + 1} of ${list.length}`); const v = paint(st, x, { chosen: E.ans[x.id], on: () => { } }); v.bs.forEach((b, k) => { b.disabled = true; if (k === x.q.a) b.classList.add('yes'); else if (k === E.ans[x.id]) b.classList.add('no') }); st.append(explain(x, E.ans[x.id])); i++; st.append(btn('jj-go quiet', i < list.length ? 'Next' : 'Back to the exams', i < list.length ? next : () => { kit.close(); draw() })) }; next() }
   const openPaper = async id => { setLevel(id.slice(0, 2)); await draw(); const p = X?.papers.find(x => x.id === id); if (p) cover(p) };
-  return { draw, openPaper, halt };
+  return { draw, openPaper, halt, forget: () => { halt(); saved.set(null) } };
 }
