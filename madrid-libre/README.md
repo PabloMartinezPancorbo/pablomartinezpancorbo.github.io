@@ -170,6 +170,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Interiors | `rooms.js` the room itself, offices, police station; `house.js` flats with several rooms; `visit.js` the people who live in them, and police raids; `malls.js` shopping centres |
 | Shops | `shops.js` names, windows and prices (`SOLD`); `fitout.js` opens the right interior; `fit-food.js`, `fit-wear.js`, `fit-things.js` the 39 interiors; `kit.js` shared fittings; `stock.js` products and printed labels |
 | Screen, lessons, sound | `screen.js` upright or sideways, turning the page where phones refuse the lock; `teach.js`; `sound.js` synthesised audio |
+| Moncloa, outside | `lens.js` the low bowed building of the interchange, its roof terrace, sunken court and hedge; `terrace.js` the heights; `garden.js` the lawn with cedars, the concrete barrier and the taxi rank |
 | Speed | `thin.js` draws only the repeated things in view, with coarser copies far away; `gauge.js` the performance test in the map menu, to run on a real phone |
 | Languages | `i18n.js` |
 
