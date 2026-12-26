@@ -8,6 +8,9 @@ It also hosts Madrid Libre in `madrid-libre/`: an open-world 3D game with no rei
 learning. Read `madrid-libre/README.md` before changing it. Any new text must be added to all
 15 files in `madrid-libre/lang/`; check them with `python3 madrid-libre/tools/lang_check.py`.
 
+And Nihongo Road in `nihongo-road/`: a Japanese course from kana to JLPT N3. Its content is built
+from `nihongo-road/jlpt/source`; run `node --test nihongo-road/tests/*.test.js` after a change.
+
 ## Retro RL Gym research
 
 Before changing how an agent learns or is evaluated, read `gym/RESEARCH.md`. It holds:

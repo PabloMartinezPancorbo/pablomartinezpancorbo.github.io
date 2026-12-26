@@ -1,0 +1,12 @@
+# Credits
+
+- **Word levels and most word meanings:** Jonathan Waller's JLPT Resources (tanos.co.uk), [CC BY](https://creativecommons.org/licenses/by/3.0/), by way of [open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks) (MIT, Jamie Sinclair). Entries were cleaned, shortened and merged.
+- **Kanji readings and meanings:** [KANJIDIC](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), the Electronic Dictionary Research and Development Group, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), by way of [kanji-data](https://github.com/davidluzgouveia/kanji-data). Readings were trimmed to common ones and some meanings rewritten. The kanji entries in `jlpt/data.js` are shared under the same licence.
+- **3D drawing:** three.js (MIT).
+- **Grammar lessons, example sentences and memory hooks:** written for this app.
+
+There is no official JLPT word list. These levels are the usual estimates.
+- **Stroke drawings:** [KanjiVG](https://kanjivg.tagaini.net) by Ulrich Apel, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Coordinates were rounded and strokes grouped into parts. The files in `jlpt/strokes` are shared under the same licence.
+- **Full papers A and B, drills, listening stories:** written with AI for another study app of Pablo’s. They follow the JLPT’s format and are not official papers.
+- **Recorded voices:** made with ElevenLabs for the same app.
+- **Pitch accent:** [Kanjium](https://github.com/mifunetoshiro/kanjium) by Uros O. and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Only the first pattern of each word is kept. `jlpt/pitch.json` is shared under the same licence.

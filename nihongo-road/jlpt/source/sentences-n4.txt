@@ -1,0 +1,548 @@
+食事の前に手を洗う習慣があります。|しょくじのまえにてをあらうしゅうかんがあります。|I have a habit of washing my hands before meals.
+大事な会議があるので、早く出発します。|だいじなかいぎがあるので、はやくしゅっぱつします。|There’s an important meeting, so I’ll set off early.
+事故で交通が止まっています。|じこでこうつうがとまっています。|Traffic has stopped because of an accident.
+火事の原因はたばこでした。|かじのげんいんはたばこでした。|The cause of the fire was a cigarette.
+メールの返事がまだ来ません。|メールのへんじがまだきません。|I still haven’t had a reply to my email.
+あの紳士は歴史の先生です。|あのしんしはれきしのせんせいです。|That gentleman is a history teacher.
+遅れる場合は、必ず連絡してください。|おくれるばあいは、かならずれんらくしてください。|If you’re going to be late, be sure to get in touch.
+飛行場の駐車場は広いです。|ひこうじょうのちゅうしゃじょうはひろいです。|The airfield’s car park is large.
+会場の受付で名前を書きます。|かいじょうのうけつけでなまえをかきます。|You write your name at the venue’s reception desk.
+この国には資源が少ないです。|このくににはしげんがすくないです。|This country has few resources.
+赤ちゃんはお父さんに似ています。|あかちゃんはおとうさんににています。|The baby looks like its father.
+妻への贈り物に指輪を選びました。|つまへのおくりものにゆびわをえらびました。|I chose a ring as a present for my wife.
+忘れ物をしたので、家に戻ります。|わすれものをしたので、いえにもどります。|I’ve forgotten something, so I’m going back home.
+寺を見物してから、神社にも行きました。|てらをけんぶつしてから、じんじゃにもいきました。|After sightseeing at the temple, we went to the shrine too.
+この通りはトラックがたくさん通ります。|このとおりはトラックがたくさんとおります。|Lots of lorries go along this street.
+息子は電車で高校に通っています。|むすこはでんしゃでこうこうにかよっています。|My son commutes to high school by train.
+普通の電車は急行より遅いです。|ふつうのでんしゃはきゅうこうよりおそいです。|Local trains are slower than express trains.
+彼は会社を辞めて、仕事を失いました。|かれはかいしゃをやめて、しごとをうしないました。|He left the company and lost his job.
+五千円以下のプレゼントを探しています。|ごせんえんいかのプレゼントをさがしています。|I’m looking for a present for 5,000 yen or less.
+一週間以内に返してください。|いっしゅうかんいないにかえしてください。|Please return it within a week.
+日曜日以外は働いています。|にちようびいがいははたらいています。|I work every day except Sunday.
+十人以上集まれば、割合に安くなります。|じゅうにんいじょうあつまれば、わりあいにやすくなります。|If ten or more people gather, it gets relatively cheap.
+若い男性が荷物を運んでくれました。|わかいだんせいがにもつをはこんでくれました。|A young man carried my luggage for me.
+手術のあと、一か月入院しました。|しゅじゅつのあと、いっかげつにゅういんしました。|After the operation I was in hospital for a month.
+家の周りに木を植えました。|いえのまわりにきをうえました。|I planted trees around the house.
+家族みんなで祖父の誕生日を祝いました。|かぞくみんなでそふのたんじょうびをいわいました。|The whole family celebrated my grandfather’s birthday.
+順番に並んでください。|じゅんばんにならんでください。|Please line up in order.
+この町の産業は貿易です。|このまちのさんぎょうはぼうえきです。|This town’s industry is trade.
+大学を卒業したら、公務員になるつもりです。|だいがくをそつぎょうしたら、こうむいんになるつもりです。|When I graduate from university, I plan to become a civil servant.
+初めて着物を着ました。|はじめてきものをきました。|I wore a kimono for the first time.
+ここは女性に人気の場所です。|ここはじょせいににんきのばしょです。|This place is popular with women.
+事務所に電話をしましたが、留守でした。|じむしょにでんわをしましたが、るすでした。|I rang the office, but no one was in.
+将来の夢は小説を書くことです。|しょうらいのゆめはしょうせつをかくことです。|My dream for the future is to write a novel.
+皆さんの意見を聞かせてください。|みなさんのいけんをきかせてください。|Please let us hear your opinions.
+友達に今の彼を紹介しました。|ともだちにいまのかれをしょうかいしました。|I introduced my boyfriend to my friend.
+赤ん坊が笑っています。|あかんぼうがわらっています。|The baby is laughing.
+店員さんはとても親切でした。|てんいんさんはとてもしんせつでした。|The shop assistant was very kind.
+魚がきれいに焼けました。今度は肉を焼きます。|さかながきれいにやけました。こんどはにくをやきます。|The fish has cooked nicely. Next I’ll grill the meat.
+急いでください。もうすぐ特急が出ます。|いそいでください。もうすぐとっきゅうがでます。|Please hurry. The limited express leaves soon.
+社長から素晴らしい時計を頂きました。|しゃちょうからすばらしいとけいをいただきました。|I received a wonderful watch from the president.
+機械の状態を調べます。|きかいのじょうたいをしらべます。|I’ll check the state of the machine.
+旅行の計画が決まりました。|りょこうのけいかくがきまりました。|The travel plan has been decided.
+値段を見てから決めましょう。|ねだんをみてからきめましょう。|Let’s decide after looking at the price.
+このことは決して忘れません。|このことはけっしてわすれません。|I will never forget this.
+仕事の条件はそれほど悪くないです。|しごとのじょうけんはそれほどわるくないです。|The job’s conditions aren’t that bad.
+インターネットで情報を集めます。|インターネットでじょうほうをあつめます。|I gather information online.
+予習も復習も大切です。|よしゅうもふくしゅうもたいせつです。|Preparing for class and reviewing are both important.
+畳の部屋に布団を敷きます。|たたみのへやにふとんをしきます。|I lay out a futon in the tatami room.
+熱があって、食欲がありません。|ねつがあって、しょくよくがありません。|I have a fever and no appetite.
+文法は難しいですが、文学は面白いです。|ぶんぽうはむずかしいですが、ぶんがくはおもしろいです。|Grammar is difficult, but literature is interesting.
+絵に触らないでください。|えにさわらないでください。|Please don’t touch the pictures.
+息子は背が十センチ伸びました。|むすこはせがじゅっセンチのびました。|My son has grown ten centimetres.
+心配しないでください。もう安心です。|しんぱいしないでください。もうあんしんです。|Please don’t worry. It’s all right now.
+彼は熱心に研究しています。|かれはねっしんにけんきゅうしています。|He is researching enthusiastically.
+寝坊して、授業に間に合いませんでした。|ねぼうして、じゅぎょうにまにあいませんでした。|I overslept and didn’t make it to class in time.
+森や林の中は涼しいです。|もりやはやしのなかはすずしいです。|It’s cool in the woods and forests.
+図書館を利用する人が増えています。|としょかんをりようするひとがふえています。|More people are using the library.
+急に用事ができました。|きゅうにようじができました。|Something has suddenly come up.
+会議の用意はできましたか。|かいぎのよういはできましたか。|Is everything ready for the meeting?
+兄は新聞社に勤めています。|あにはしんぶんしゃにつとめています。|My older brother works for a newspaper.
+学生時代は毎日泳いでいました。|がくせいじだいはまいにちおよいでいました。|In my student days I swam every day.
+私の代わりに行ってもらえませんか。|わたしのかわりにいってもらえませんか。|Could you go in my place?
+彼の話を信じています。|かれのはなしをしんじています。|I believe what he says.
+医者に診察してもらいました。|いしゃにしんさつしてもらいました。|I was examined by a doctor.
+寒くて、手が震えています。|さむくて、てがふるえています。|It’s cold and my hands are shaking.
+寝室は二階で、会議室は三階です。|しんしつはにかいで、かいぎしつはさんがいです。|The bedroom is on the second floor and the meeting room on the third.
+この市の人口は二倍になりました。|このしのじんこうはにばいになりました。|This city’s population has doubled.
+人生はなかなか難しいです。|じんせいはなかなかむずかしいです。|Life is quite difficult.
+今日中に終わらせるのは無理です。|きょうじゅうにおわらせるのはむりです。|It’s impossible to finish it today.
+遅れた理由を説明してください。|おくれたりゆうをせつめいしてください。|Please explain why you were late.
+娘は人形で遊んでいます。|むすめはにんぎょうであそんでいます。|My daughter is playing with a doll.
+この学校は教育の水準が高いです。|このがっこうはきょういくのすいじゅんがたかいです。|This school’s standard of education is high.
+今度、一緒に食事をしましょう。|こんど、いっしょにしょくじをしましょう。|Let’s have a meal together some time.
+一度、北海道へ行ってみたいです。|いちど、ほっかいどうへいってみたいです。|I’d like to go to Hokkaido once.
+出かける支度をします。|でかけるしたくをします。|I get ready to go out.
+地震で水道が止まりました。|じしんですいどうがとまりました。|The water supply stopped because of the earthquake.
+学生の数は特に多くないです。|がくせいのかずはとくにおおくないです。|The number of students isn’t especially large.
+僕は数学が全然分かりません。|ぼくはすうがくがぜんぜんわかりません。|I don’t understand maths at all.
+鏡で自分の姿を見ました。|かがみでじぶんのすがたをみました。|I looked at myself in the mirror.
+趣味は何ですか。|しゅみはなんですか。|What are your hobbies?
+味噌のスープは美味しいです。|みそのスープはおいしいです。|Miso soup is delicious.
+日本の文化に興味があります。|にほんのぶんかにきょうみがあります。|I’m interested in Japanese culture.
+約束の時間を過ぎました。|やくそくのじかんをすぎました。|It’s past the time we agreed.
+今日は凄い風ですね。|きょうはすごいかぜですね。|The wind is incredible today.
+運動しないと太ります。|うんどうしないとふとります。|If you don’t exercise, you’ll put on weight.
+動物園で珍しい鳥を見ました。|どうぶつえんでめずらしいとりをみました。|I saw a rare bird at the zoo.
+古い時計がまた動きました。|ふるいとけいがまたうごきました。|The old clock started working again.
+電車で足を踏まれました。|でんしゃであしをふまれました。|Someone stepped on my foot on the train.
+薬を飲んだら、すっと楽になりました。|くすりをのんだら、すっとらくになりました。|I took medicine and felt better straight away.
+泥棒にお金を盗まれました。|どろぼうにおかねをぬすまれました。|A thief stole my money.
+新しい方法を試します。|あたらしいほうほうをためします。|I’ll try a new method.
+明日の試合に勝ちたいです。|あしたのしあいにかちたいです。|I want to win tomorrow’s match.
+日曜日は大抵、家にいます。|にちようびはたいてい、いえにいます。|I’m usually at home on Sundays.
+とうとう試験に受かりました。|とうとうしけんにうかりました。|At last I passed the exam.
+妹は大学で医学を勉強しています。|いもうとはだいがくでいがくをべんきょうしています。|My little sister studies medicine at university.
+ガソリンスタンドでガソリンを入れます。|ガソリンスタンドでガソリンをいれます。|I fill up with petrol at the petrol station.
+ベルが鳴ったら、教室に入ってください。|ベルがなったら、きょうしつにはいってください。|When the bell rings, please go into the classroom.
+祖母は昨日、退院しました。|そぼはきのう、たいいんしました。|My grandmother left hospital yesterday.
+しっかり食べてください。|しっかりたべてください。|Please eat properly.
+祖父は九十歳まで生きました。|そふはきゅうじゅっさいまでいきました。|My grandfather lived to ninety.
+床屋で髪を切りました。|とこやでかみをきりました。|I had my hair cut at the barber’s.
+デパートの屋上に庭があります。|デパートのおくじょうににわがあります。|There’s a garden on the department store’s roof.
+お湯が沸きました。|おゆがわきました。|The water has boiled.
+やはり彼は来ませんでした。|やはりかれはきませんでした。|As I expected, he didn’t come.
+美術館の展覧会は今週までです。|びじゅつかんのてんらんかいはこんしゅうまでです。|The exhibition at the art museum runs until this week.
+ステレオで音楽を聞きます。|ステレオでおんがくをききます。|I listen to music on the stereo.
+テキストの十ページを開いてください。|テキストのじゅっページをひらいてください。|Please open the textbook at page ten.
+木の枝を折らないでください。|きのえだをおらないでください。|Please don’t break the branches.
+ちょっとうかがいたいことがあります。|ちょっとうかがいたいことがあります。|There’s something I’d like to ask you. (humble)
+台所の道具をそろえました。|だいどころのどうぐをそろえました。|I got all the kitchen tools together.
+今日は体の具合が悪いです。|きょうはからだのぐあいがわるいです。|I don’t feel well today.
+隣の部屋から声が聞こえます。|となりのへやからこえがきこえます。|I can hear a voice from the next room.
+研究室で先生と相談しました。|けんきゅうしつでせんせいとそうだんしました。|I discussed it with my professor in the research office.
+弟は私のパソコンを壊しました。|おとうとはわたしのパソコンをこわしました。|My little brother broke my computer.
+父は怒ると怖いです。|ちちはおこるとこわいです。|My father is scary when he’s angry.
+オートバイに乗るときは気をつけて。|オートバイにのるときはきをつけて。|Be careful when you ride a motorbike.
+プレゼントより気持ちがうれしいです。|プレゼントよりきもちがうれしいです。|It’s the thought more than the present that makes me happy.
+あの人はお金持ちですが、親切です。|あのひとはおかねもちですが、しんせつです。|That person is rich but kind.
+もし雨なら、試合は中止です。|もしあめなら、しあいはちゅうしです。|If it rains, the match is off.
+紙の表に住所、裏に名前を書きます。|かみのおもてにじゅうしょ、うらになまえをかきます。|Write the address on the front of the paper and your name on the back.
+来年、この大学の試験を受けます。|らいねん、このだいがくのしけんをうけます。|I’ll take this university’s exam next year.
+大学生の生活は忙しいです。|だいがくせいのせいかつはいそがしいです。|A university student’s life is busy.
+この問題は非常に複雑です。|このもんだいはひじょうにふくざつです。|This problem is extremely complicated.
+先生のお宅に伺いました。|せんせいのおたくにうかがいました。|I visited my teacher’s home. (humble)
+駅前に人が集まっています。|えきまえにひとがあつまっています。|People are gathering in front of the station.
+弟は外国の切手を集めています。|おとうとはがいこくのきってをあつめています。|My little brother collects foreign stamps.
+このパンは柔らかいです。|このパンはやわらかいです。|This bread is soft.
+二つの値段を比べてください。|ふたつのねだんをくらべてください。|Please compare the two prices.
+次の駅で地下鉄に乗り換えます。|つぎのえきでちかてつにのりかえます。|I change to the underground at the next station.
+自転車は便利な乗り物です。|じてんしゃはべんりなのりものです。|A bicycle is a handy form of transport.
+宿題はほとんど終わりました。|しゅくだいはほとんどおわりました。|I’ve nearly finished my homework.
+皆様にお礼を申し上げます。|みなさまにおれいをもうしあげます。|I would like to thank you all. (humble)
+郊外に家を建てました。|こうがいにいえをたてました。|We built a house in the suburbs.
+ここで写真を撮ってはだめです。|ここでしゃしんをとってはだめです。|You can’t take photos here.
+身長と体重を書いてください。|しんちょうとたいじゅうをかいてください。|Please write your height and weight.
+身分を証明する物が必要です。|みぶんをしょうめいするものがひつようです。|You need something that proves your identity.
+学校の規則は厳しいです。|がっこうのきそくはきびしいです。|The school’s rules are strict.
+うん、いいよ。|うん、いいよ。|Yeah, sure. (casual)
+部屋の真ん中にテーブルがあります。|へやのまんなかにテーブルがあります。|There’s a table in the middle of the room.
+彼女は真面目な学生です。|かのじょはまじめながくせいです。|She is a serious student.
+ごみを拾って捨てました。|ごみをひろってすてました。|I picked up the rubbish and threw it away.
+アフリカには色々な動物がいます。|アフリカにはいろいろなどうぶつがいます。|There are all kinds of animals in Africa.
+犬の世話は楽しいです。|いぬのせわはたのしいです。|Looking after a dog is fun.
+試験で九十点を取りました。|しけんできゅうじゅってんをとりました。|I got ninety on the exam.
+一生懸命働いて、家を買いました。|いっしょうけんめいはたらいて、いえをかいました。|I worked very hard and bought a house.
+工業の町なので、工場が多いです。|こうぎょうのまちなので、こうじょうがおおいです。|It’s an industrial town, so there are many factories.
+彼と話す機会がありませんでした。|かれとはなすきかいがありませんでした。|I didn’t get a chance to talk to him.
+正月は家族と会います。|しょうがつはかぞくとあいます。|I see my family at New Year.
+正しい答えを選んでください。|ただしいこたえをえらんでください。|Please choose the correct answer.
+部長は今、いらっしゃいますか。|ぶちょうはいま、いらっしゃいますか。|Is the department manager in now? (respectful)
+両方とも買うことにしました。|りょうほうともかうことにしました。|I decided to buy both.
+雨が止みました。車を止めてください。|あめがやみました。くるまをとめてください。|The rain has stopped. Please stop the car.
+この通りに本屋が三軒あります。|このとおりにほんやがさんげんあります。|There are three bookshops on this street.
+レポートは明日までです。|レポートはあしたまでです。|The report is due tomorrow.
+寝台で眠りました。|しんだいでねむりました。|I slept in a bunk.
+秋になると、葉が赤くなります。|あきになると、はがあかくなります。|In autumn the leaves turn red.
+課長は出席しますが、部長は欠席です。|かちょうはしゅっせきしますが、ぶちょうはけっせきです。|The section chief will attend, but the department manager is absent.
+名字を片仮名で書いてください。|みょうじをかたかなでかいてください。|Please write your surname in katakana.
+好きな数字は何ですか。|すきなすうじはなんですか。|What’s your favourite number?
+ドアを開けました。すると、猫が入ってきました。|ドアをあけました。すると、ねこがはいってきました。|I opened the door. Then a cat came in.
+ガラスのコップが割れました。|ガラスのコップがわれました。|The glass broke.
+先生は厳しいですが、優しい人です。|せんせいはきびしいですが、やさしいひとです。|The teacher is strict, but a kind person.
+食料品の売り場は地下です。|しょくりょうひんのうりばはちかです。|The food department is in the basement.
+エスカレーターで下ります。|エスカレーターでおります。|I go down by escalator.
+絹の手袋は高いです。|きぬのてぶくろはたかいです。|Silk gloves are expensive.
+最近、近所に新しい店ができました。|さいきん、きんじょにあたらしいみせができました。|A new shop has opened in the neighbourhood recently.
+この映画はちっとも面白くないです。|このえいがはちっともおもしろくないです。|This film isn’t interesting at all.
+冷房が壊れて、暑いです。|れいぼうがこわれて、あついです。|The air conditioning has broken and it’s hot.
+地理の授業で世界の島を習いました。|ちりのじゅぎょうでせかいのしまをならいました。|We learned about the world’s islands in geography class.
+地震で家が揺れました。|じしんでいえがゆれました。|The house shook in the earthquake.
+棚から本が落ちました。|たなからほんがおちました。|A book fell from the shelf.
+できるだけ早く来てください。|できるだけはやくきてください。|Please come as soon as possible.
+漫画を読んで笑いました。|まんがをよんでわらいました。|I read a manga and laughed.
+悲しい話を聞いて、泣きました。|かなしいはなしをきいて、なきました。|I heard a sad story and cried.
+中学校の友達に久しぶりに会いました。|ちゅうがっこうのともだちにひさしぶりにあいました。|I met a friend from middle school for the first time in ages.
+はい、承知しました。|はい、しょうちしました。|Yes, certainly. (humble, at work)
+決まったら知らせてください。|きまったらしらせてください。|Please let me know when it’s decided.
+出かける前にガスを止めます。|でかけるまえにガスをとめます。|I turn off the gas before going out.
+家族の健康を祈りました。|かぞくのけんこうをいのりました。|I prayed for my family’s health.
+やっと名前を思い出しました。|やっとなまえをおもいだしました。|I finally remembered the name.
+この国はサッカーが盛んです。|このくにはサッカーがさかんです。|Football is popular in this country.
+アルバイトの経験があります。|アルバイトのけいけんがあります。|I have experience of part-time work.
+家内は今、買い物に行っています。|かないはいま、かいものにいっています。|My wife is out shopping now. (one’s own wife)
+私がご案内致します。|わたしがごあんないいたします。|I will show you the way. (humble)
+よく噛んで食べましょう。|よくかんでたべましょう。|Let’s chew our food well.
+日曜日に教会へ行きます。|にちようびにきょうかいへいきます。|I go to church on Sundays.
+浅い川で遊びます。|あさいかわであそびます。|We play in a shallow river.
+嘘をついてはいけません。|うそをついてはいけません。|You must not tell lies.
+旅行を楽しみにしています。|りょこうをたのしみにしています。|I’m looking forward to the trip.
+この店は安いです。それに、美味しいです。|このみせはやすいです。それに、おいしいです。|This place is cheap. What’s more, it’s good.
+母はパートで働いています。|はははパートではたらいています。|My mother works part time.
+テレビで放送された番組を見ました。|テレビでほうそうされたばんぐみをみました。|I watched a programme that was broadcast on TV.
+警察が泥棒を捕まえました。|けいさつがどろぼうをつかまえました。|The police caught the thief.
+好きな季節は春です。|すきなきせつははるです。|My favourite season is spring.
+運転手さんは丁寧に運転します。|うんてんしゅさんはていねいにうんてんします。|The driver drives carefully.
+帰りに本屋に寄りました。|かえりにほんやによりました。|I stopped at a bookshop on the way home.
+犬が庭から逃げました。|いぬがにわからにげました。|The dog escaped from the garden.
+今日は特別な日です。|きょうはとくべつなひです。|Today is a special day.
+駅で友達と別れました。|えきでともだちとわかれました。|I parted from my friend at the station.
+熱があります。だから、今日は休みます。|ねつがあります。だから、きょうはやすみます。|I have a fever. So I’m taking today off.
+残念ですが、行けません。|ざんねんですが、いけません。|I’m sorry, but I can’t go.
+車に注意してください。|くるまにちゅういしてください。|Watch out for cars.
+病院で注射をしました。|びょういんでちゅうしゃをしました。|I had an injection at the hospital.
+さっき電話がありました。|さっきでんわがありました。|There was a phone call a moment ago.
+下着を引き出しに入れます。|したぎをひきだしにいれます。|I put underwear in the drawer.
+プレゼントをきれいな紙で包みました。|プレゼントをきれいなかみでつつみました。|I wrapped the present in pretty paper.
+なるべく野菜を食べてください。|なるべくやさいをたべてください。|Please eat vegetables as much as you can.
+昼間は暖かいですが、夜は冷えます。|ひるまはあたたかいですが、よるはひえます。|It’s warm in the daytime, but it gets cold at night.
+昼休みにサンドイッチを食べました。|ひるやすみにサンドイッチをたべました。|I ate a sandwich in my lunch break.
+玄関に花を飾りました。|げんかんにはなをかざりました。|I decorated the entrance with flowers.
+ここは二階建ての家が多いです。|ここはにかいだてのいえがおおいです。|There are many two-storey houses here.
+みんなの前で歌うのは恥ずかしいです。|みんなのまえでうたうのははずかしいです。|Singing in front of everyone is embarrassing.
+高いビルの品物は値段も高いです。|たかいビルのしなものはねだんもたかいです。|Goods in tall buildings have high prices too.
+兄弟はよくけんかします。|きょうだいはよくけんかします。|Brothers often fight.
+試験が終わるまで頑張ります。|しけんがおわるまでがんばります。|I’ll do my best until the exam is over.
+ボールを投げてください。|ボールをなげてください。|Please throw the ball.
+車が故障して困りました。|くるまがこしょうしてこまりました。|My car broke down and I was stuck.
+熱い風呂に入ると、気分がいいです。|あついふろにはいると、きぶんがいいです。|I feel good when I take a hot bath.
+電話番号を間違えました。|でんわばんごうをまちがえました。|I got the phone number wrong.
+そんな話は聞いたことがありません。|そんなはなしはきいたことがありません。|I’ve never heard such a story.
+夏は毎日水泳をします。|なつはまいにちすいえいをします。|I swim every day in summer.
+今夜は星が光っています。|こんやはほしがひかっています。|The stars are shining tonight.
+お金が足りません。|おかねがたりません。|I don’t have enough money.
+体育館で式を行います。|たいいくかんでしきをおこないます。|The ceremony will be held in the gym.
+世界で一番高い山はどこですか。|せかいでいちばんたかいやまはどこですか。|Where is the highest mountain in the world?
+甘いぶどうを買いました。|あまいぶどうをかいました。|I bought sweet grapes.
+冷蔵庫の牛乳が無くなりました。|れいぞうこのぎゅうにゅうがなくなりました。|We’ve run out of milk in the fridge.
+旅行の準備をします。|りょこうのじゅんびをします。|I prepare for the trip.
+再来月、国へ帰ります。|さらいげつ、くにへかえります。|I’m going back to my country the month after next.
+六時に起こしてください。|ろくじにおこしてください。|Please wake me at six.
+運動して五キロ痩せました。|うんどうしてごキロやせました。|I exercised and lost five kilos.
+線を引いて、丸を書きます。|せんをひいて、まるをかきます。|Draw a line and then a circle.
+戦争のない世界を考えます。|せんそうのないせかいをかんがえます。|I think about a world without war.
+この薬は苦いです。|このくすりはにがいです。|This medicine is bitter.
+パパ、どこへ行くの。|パパ、どこへいくの。|Dad, where are you going? (child)
+夫は会社に、妻は大学に勤めています。|おっとはかいしゃに、つまはだいがくにつとめています。|The husband works at a company and the wife at a university.
+二人の関係はいいです。|ふたりのかんけいはいいです。|The two have a good relationship.
+空に白い雲があります。|そらにしろいくもがあります。|There are white clouds in the sky.
+坂の上から海が見えます。|さかのうえからうみがみえます。|You can see the sea from the top of the slope.
+今、駅に向かっています。|いま、えきにむかっています。|I’m on my way to the station now.
+弟は柔道を習っています。|おとうとはじゅうどうをならっています。|My little brother is learning judo.
+信号が青になったら、渡ってください。|しんごうがあおになったら、わたってください。|Cross when the light turns green.
+小学校の校長は女性です。|しょうがっこうのこうちょうはじょせいです。|The head of the primary school is a woman.
+昔、ここに美しい湖がありました。|むかし、ここにうつくしいみずうみがありました。|Long ago there was a beautiful lake here.
+お祭りで花火を見ました。|おまつりではなびをみました。|We watched fireworks at the festival.
+社長はゴルフをなさいます。|しゃちょうはゴルフをなさいます。|The president plays golf. (respectful)
+仕方がありません。待ちましょう。|しかたがありません。まちましょう。|It can’t be helped. Let’s wait.
+町がどんどん変わっていきます。|まちがどんどんかわっていきます。|The town keeps changing rapidly.
+適当な言葉を選びなさい。|てきとうなことばをえらびなさい。|Choose the appropriate word. (test instruction)
+誕生日に時計をもらいました。|たんじょうびにとけいをもらいました。|I got a watch for my birthday.
+台所からいい匂いがします。|だいどころからいいにおいがします。|There’s a nice smell from the kitchen.
+黒板の字をノートに写します。|こくばんのじをノートにうつします。|I copy the writing on the board into my notebook.
+彼の話は少しおかしいです。|かれのはなしはすこしおかしいです。|His story is a little odd.
+歯が痛いので、歯医者に行きます。|はがいたいので、はいしゃにいきます。|My tooth hurts, so I’m going to the dentist.
+変な音がします。|へんなおとがします。|There’s a strange noise.
+辞典で言葉の意味を調べます。|じてんでことばのいみをしらべます。|I look up the meaning of words in a dictionary.
+ご主人はお元気ですか。|ごしゅじんはおげんきですか。|How is your husband?
+計画を立てましょう。|けいかくをたてましょう。|Let’s make a plan.
+祖母は毎年お年玉をくれる。|そぼはまいとしおとしだまをくれる。|My grandmother gives me New Year’s money every year.
+大きな音に驚きました。|おおきなおとにおどろきました。|I was startled by a loud noise.
+電池を取り替えてください。|でんちをとりかえてください。|Please change the battery.
+もちろん、手伝います。|もちろん、てつだいます。|Of course I’ll help.
+野菜を塩で漬けます。|やさいをしおでつけます。|I pickle vegetables in salt.
+内から鍵がかかっています。|うちからかぎがかかっています。|It’s locked from the inside.
+スクリーンに写真を映します。|スクリーンにしゃしんをうつします。|I project photos onto the screen.
+夏休みも終わりです。|なつやすみもおわりです。|The summer holidays are over.
+電話またはメールで連絡してください。|でんわまたはメールでれんらくしてください。|Please contact us by phone or email.
+子供が転んでけがしました。|こどもがころんでけがしました。|The child fell and got hurt.
+学生のとき、下宿していました。|がくせいのとき、げしゅくしていました。|I lived in lodgings as a student.
+サラダとステーキをください。|サラダとステーキをください。|A salad and a steak, please.
+荷物を家まで届けます。|にもつをいえまでとどけます。|We deliver the parcel to your home.
+消しゴムを貸してください。|けしゴムをかしてください。|Please lend me a rubber.
+先生に挨拶をしました。|せんせいにあいさつをしました。|I greeted the teacher.
+確か、会議は三時からです。|たしか、かいぎはさんじからです。|If I remember right, the meeting is from three.
+父は商売をしています。|ちちはしょうばいをしています。|My father runs a business.
+来週の予定を教えてください。|らいしゅうのよていをおしえてください。|Please tell me your plans for next week.
+寒いのでオーバーを着ます。|さむいのでオーバーをきます。|It’s cold, so I’ll wear an overcoat.
+洗濯物が乾きました。|せんたくものがかわきました。|The washing has dried.
+庭に大きい石があります。|にわにおおきいいしがあります。|There’s a big stone in the garden.
+音楽に合わせて踊ります。|おんがくにあわせておどります。|We dance to the music.
+細かいお金がありません。|こまかいおかねがありません。|I don’t have any small change.
+壁に白い色を塗りました。|かべにしろいいろをぬりました。|I painted the wall white.
+この湖は深いです。|このみずうみはふかいです。|This lake is deep.
+お嬢さんはおいくつですか。|おじょうさんはおいくつですか。|How old is your daughter?
+まっすぐ進んでください。|まっすぐすすんでください。|Please go straight ahead.
+この雲は面白い形です。|このくもはおもしろいかたちです。|This cloud has an interesting shape.
+宿題をすっかり忘れていました。|しゅくだいをすっかりわすれていました。|I completely forgot my homework.
+田舎の両親にお土産を送ります。|いなかのりょうしんにおみやげをおくります。|I’ll send souvenirs to my parents in the country.
+姉はテレビのアナウンサーです。|あねはテレビのアナウンサーです。|My older sister is a TV announcer.
+一人暮らしは少し寂しいです。|ひとりぐらしはすこしさびしいです。|Living alone is a little lonely.
+母は三人の子供を育てました。|はははさんにんのこどもをそだてました。|My mother raised three children.
+卒業のお祝いにペンをもらいました。|そつぎょうのおいわいにペンをもらいました。|I got a pen as a graduation gift.
+子供を連れて公園に行きます。|こどもをつれてこうえんにいきます。|I take my child to the park.
+日本の技術は世界で有名です。|にほんのぎじゅつはせかいでゆうめいです。|Japanese technology is famous around the world.
+パンにジャムをつけます。|パンにジャムをつけます。|I put jam on bread.
+駅から遠くて不便です。|えきからとおくてふべんです。|It’s far from the station and inconvenient.
+新しい法律ができました。|あたらしいほうりつができました。|A new law has been made.
+私はその意見に反対です。|わたしはそのいけんにはんたいです。|I’m against that opinion.
+自由に使ってください。|じゆうにつかってください。|Please use it freely.
+父は今、出かけております。|ちちはいま、でかけております。|My father is out at the moment. (humble)
+海岸のホテルに泊まります。|かいがんのホテルにとまります。|We’ll stay at a hotel on the coast.
+窓からの景色がよろしいですね。|まどからのけしきがよろしいですね。|The view from the window is lovely, isn’t it? (formal)
+レジでおつりをもらいました。|レジでおつりをもらいました。|I got my change at the till.
+もう一度チェックします。|もういちどチェックします。|I’ll check once more.
+話は大体分かりました。|はなしはだいたいわかりました。|I understood most of it.
+日本語の会話を練習します。|にほんごのかいわをれんしゅうします。|I practise Japanese conversation.
+山の空気はきれいです。|やまのくうきはきれいです。|The mountain air is clean.
+この言葉の発音は難しいです。|このことばのはつおんはむずかしいです。|This word is hard to pronounce.
+昔はワープロで手紙を書きました。|むかしはワープロでてがみをかきました。|People used to write letters on word processors.
+母はとても喜びました。|はははとてもよろこびました。|My mother was very pleased.
+皆で歌を歌いました。|みんなでうたをうたいました。|We all sang a song.
+晩ご飯はごちそうでした。|ばんごはんはごちそうでした。|Dinner was a feast.
+日本の踊りを習っています。|にほんのおどりをならっています。|I’m learning Japanese dance.
+来月、新しいアパートに引っ越します。|らいげつ、あたらしいアパートにひっこします。|I’m moving to a new flat next month.
+庭に小鳥が来ます。|にわにことりがきます。|Little birds come to the garden.
+土曜日の都合はいかがですか。|どようびのつごうはいかがですか。|Would Saturday suit you?
+どうぞ、ご遠慮なく。|どうぞ、ごえんりょなく。|Please don’t hesitate.
+結婚式に招待されました。|けっこんしきにしょうたいされました。|I was invited to a wedding.
+去年、祖父が亡くなりました。|きょねん、そふがなくなりました。|My grandfather passed away last year.
+子供のころ、科学が好きでした。|こどものころ、かがくがすきでした。|I liked science as a child.
+もっとはっきり話してください。|もっとはっきりはなしてください。|Please speak more clearly.
+この本を先生に差し上げます。|このほんをせんせいにさしあげます。|I’ll give this book to the teacher. (humble)
+西洋の美術が好きです。|せいようのびじゅつがすきです。|I like Western art.
+古い旅館に泊まりました。|ふるいりょかんにとまりました。|We stayed at an old Japanese inn.
+机の上を片付けてください。|つくえのうえをかたづけてください。|Please tidy your desk.
+台風で木が倒れました。|たいふうできがたおれました。|A tree fell in the typhoon.
+二に三を足すと五です。|ににさんをたすとごです。|Two plus three is five.
+彼らはアメリカから来ました。|かれらはアメリカからきました。|They came from America.
+この工場は車を生産しています。|このこうじょうはくるまをせいさんしています。|This factory produces cars.
+息子におもちゃを買いました。|むすこにおもちゃをかいました。|I bought my son a toy.
+講堂で講義を聞きます。|こうどうでこうぎをききます。|I listen to a lecture in the hall.
+冬は早く日が暮れます。|ふゆははやくひがくれます。|The sun sets early in winter.
+川で魚を釣りました。|かわでさかなをつりました。|I caught a fish in the river.
+転んで頭を打ちました。|ころんであたまをうちました。|I fell and hit my head.
+図書館で本を借ります。|としょかんでほんをかります。|I borrow books from the library.
+あんな店には二度と行きません。|あんなみせにはにどといきません。|I’ll never go to a place like that again.
+遅れたことを謝りました。|おくれたことをあやまりました。|I apologised for being late.
+日本では米を作っています。|にほんではこめをつくっています。|They grow rice in Japan.
+仕事の邪魔をしないでください。|しごとのじゃまをしないでください。|Please don’t disturb my work.
+国際電話をかけます。|こくさいでんわをかけます。|I make an international call.
+部屋の隅に箱があります。|へやのすみにはこがあります。|There’s a box in the corner of the room.
+喉が渇きました。|のどがかわきました。|I’m thirsty.
+この犬は毛が長いです。|このいぬはけがながいです。|This dog has long fur.
+昨日はひどい雨でした。|きのうはひどいあめでした。|There was terrible rain yesterday.
+甘い物、例えばケーキが好きです。|あまいもの、たとえばケーキがすきです。|I like sweet things, cake for example.
+バスが中々来ません。|バスがなかなかきません。|The bus just won’t come.
+今日は随分寒いですね。|きょうはずいぶんさむいですね。|It’s awfully cold today.
+布団を押し入れに片付けます。|ふとんをおしいれにかたづけます。|I put the futon away in the cupboard.
+部屋の電灯をつけました。|へやのでんとうをつけました。|I turned on the light in the room.
+宿題を忘れて、先生に叱られました。|しゅくだいをわすれて、せんせいにしかられました。|I forgot my homework and the teacher told me off.
+夏はサンダルをはきます。|なつはサンダルをはきます。|I wear sandals in summer.
+大きい犬を見てびっくりしました。|おおきいいぬをみてびっくりしました。|I was surprised to see a big dog.
+うまい店を知っています。|うまいみせをしっています。|I know a good place to eat. (casual)
+予定を変えました。|よていをかえました。|I changed my plans.
+お湯を沸かしてお茶を入れます。|おゆをわかしておちゃをいれます。|I boil water and make tea.
+しばらく待ってください。|しばらくまってください。|Please wait a while.
+この席は空いていますか。|このせきはあいていますか。|Is this seat free?
+大学で経済を勉強しました。|だいがくでけいざいをべんきょうしました。|I studied economics at university.
+是非、遊びに来てください。|ぜひ、あそびにきてください。|Do come and visit.
+健康の為に歩いています。|けんこうのためにあるいています。|I walk for my health.
+先生は何時においでになりますか。|せんせいはなんじにおいでになりますか。|What time will the professor come? (respectful)
+天気が変わりました。|てんきがかわりました。|The weather has changed.
+用事が済んだら、帰ります。|ようじがすんだら、かえります。|I’ll go home when I’ve finished my errand.
+昼ご飯にハンバーグを食べました。|ひるごはんにハンバーグをたべました。|I had a hamburger steak for lunch.
+子供の遊びは面白いです。|こどものあそびはおもしろいです。|Children’s games are interesting.
+ここから山が見えます。|ここからやまがみえます。|You can see the mountains from here.
+時間は十分あります。|じかんはじゅうぶんあります。|There’s plenty of time.
+彼はきっと来ます。|かれはきっときます。|He’ll surely come.
+まず、手を洗ってください。|まず、てをあらってください。|First, please wash your hands.
+遠くに島が見えます。|とおくにしまがみえます。|I can see an island in the distance.
+いすの足が折れました。|いすのあしがおれました。|The leg of the chair broke.
+日本は石油を輸入して、車を輸出しています。|にほんはせきゆをゆにゅうして、くるまをゆしゅつしています。|Japan imports oil and exports cars.
+京都は昔の都です。|きょうとはむかしのみやこです。|Kyoto is the old capital.
+部長に伝えてください。|ぶちょうにつたえてください。|Please pass it on to the manager.
+雪の道は滑ります。|ゆきのみちはすべります。|Snowy roads are slippery.
+会社ではスーツを着ます。|かいしゃではスーツをきます。|I wear a suit at work.
+ここは危険です。安全な所へ行きましょう。|ここはきけんです。あんぜんなところへいきましょう。|It’s dangerous here. Let’s go somewhere safe.
+私の専門は政治です。|わたしのせんもんはせいじです。|My field is politics.
+そろそろ帰りましょう。|そろそろかえりましょう。|It’s about time we went home.
+妹に本をあげる。|いもうとにほんをあげる。|I’ll give my little sister a book. (casual)
+電車で騒がないでください。|でんしゃでさわがないでください。|Please don’t make noise on the train.
+警察官に道を尋ねました。|けいさつかんにみちをたずねました。|I asked a police officer the way.
+市民の声を聞く政治が必要です。|しみんのこえをきくせいじがひつようです。|We need politics that listens to citizens.
+書類をファックスで送ります。|しょるいをファックスでおくります。|I’ll send the documents by fax.
+昨日の試合は負けました。|きのうのしあいはまけました。|We lost yesterday’s match.
+いいアルバイトを見つけました。|いいアルバイトをみつけました。|I found a good part-time job.
+姉は高校生です。|あねはこうこうせいです。|My older sister is a high school student.
+そんなに急がないでください。|そんなにいそがないでください。|Please don’t hurry so much.
+腕の時計は父のです。|うでのとけいはちちのです。|The watch on my arm is my father’s.
+この文の訳を書いてください。|このぶんのやくをかいてください。|Please write a translation of this sentence.
+毎晩、日記を書きます。|まいばん、にっきをかきます。|I write in my diary every night.
+冬は暖房をつけます。|ふゆはだんぼうをつけます。|I turn on the heating in winter.
+新しい仕事に慣れました。|あたらしいしごとになれました。|I’ve got used to my new job.
+引っ越しを手伝ってください。|ひっこしをてつだってください。|Please help me move house.
+なるほど、よく分かりました。|なるほど、よくわかりました。|I see, that makes sense.
+先生が本をくださる。|せんせいがほんをくださる。|The teacher gives me a book. (respectful)
+お子さんは何歳ですか。|おこさんはなんさいですか。|How old is your child?
+窓から光が入ります。|まどからひかりがはいります。|Light comes in through the window.
+友達のお見舞いの花を買いました。|ともだちのおみまいのはなをかいました。|I bought flowers for visiting my friend in hospital.
+田中先生をご存じですか。|たなかせんせいをごぞんじですか。|Do you know Professor Tanaka? (respectful)
+川を船で下ります。|かわをふねでくだります。|We go down the river by boat.
+アジアの国を旅行しました。|アジアのくにをりょこうしました。|I travelled round Asian countries.
+先生に褒められて、嬉しいです。|せんせいにほめられて、うれしいです。|My teacher praised me and I’m happy.
+あ、雨です。|あ、あめです。|Oh, it’s raining.
+これは最も大切なことです。|これはもっともたいせつなことです。|This is the most important thing.
+この靴は足に合います。|このくつはあしにあいます。|These shoes fit my feet.
+最後の問題が一番難しかったです。|さいごのもんだいがいちばんむずかしかったです。|The last question was the hardest.
+カーテンを開けてください。|カーテンをあけてください。|Please open the curtains.
+昔の汽車は黒い煙を出しました。|むかしのきしゃはくろいけむりをだしました。|Old steam trains gave off black smoke.
+無くした鍵が見つかりました。|なくしたかぎがみつかりました。|The key I lost was found.
+どうぞ、召し上がってください。|どうぞ、めしあがってください。|Please, help yourself. (respectful)
+最初に名前を言ってください。|さいしょになまえをいってください。|Please say your name first.
+時計が直りました。|とけいがなおりました。|The watch has been fixed.
+雨が三日続いています。|あめがみっかつづいています。|It’s been raining for three days.
+先輩に仕事を教えてもらいました。|せんぱいにしごとをおしえてもらいました。|A senior colleague taught me the job.
+この国の人口は一億人です。|このくにのじんこうはいちおくにんです。|This country’s population is a hundred million.
+薬がよく効く点がいいです。|くすりがよくきくてんがいいです。|The good point is that the medicine works well.
+電気が点きました。|でんきがつきました。|The light came on.
+この間はありがとうございました。|このあいだはありがとうございました。|Thank you for the other day.
+彼は格好いいです。|かれはかっこういいです。|He’s good-looking.
+毎日練習を続けています。|まいにちれんしゅうをつづけています。|I keep practising every day.
+財布を落しました。|さいふをおとしました。|I dropped my wallet.
+お手紙を拝見しました。|おてがみをはいけんしました。|I have read your letter. (humble)
+皿が割れました。|さらがわれました。|The plate broke.
+背中が痛いです。|せなかがいたいです。|My back hurts.
+動物をいじめてはいけません。|どうぶつをいじめてはいけません。|You must not be cruel to animals.
+先生がおっしゃることは正しいです。|せんせいがおっしゃることはただしいです。|What the teacher says is right. (respectful)
+昨夜寝なかったので、眠いです。|ゆうべねなかったので、ねむいです。|I didn’t sleep last night, so I’m sleepy.
+雨で服が濡れました。|あめでふくがぬれました。|My clothes got wet in the rain.
+その店でアクセサリーを買いました。|そのみせでアクセサリーをかいました。|I bought some jewellery at that shop.
+首が痛くて、右を向けません。|くびがいたくて、みぎをむけません。|My neck hurts and I can’t look right.
+一度失敗しましたが、また試します。|いちどしっぱいしましたが、またためします。|I failed once, but I’ll try again.
+会社が東京に移りました。|かいしゃがとうきょうにうつりました。|The company moved to Tokyo.
+スーツケースは重いです。|スーツケースはおもいです。|The suitcase is heavy.
+父はひげがあります。|ちちはひげがあります。|My father has a beard.
+行きたいけれど、お金がありません。|いきたいけれど、おかねがありません。|I’d like to go, but I have no money.
+小さい舟で島へ行きます。|ちいさいふねでしまへいきます。|We go to the island in a small boat.
+コンサートの切符をもらいました。|コンサートのきっぷをもらいました。|I was given concert tickets.
+虫の声が聞こえます。|むしのこえがきこえます。|I can hear insects.
+コンピュータで仕事をします。|コンピュータでしごとをします。|I work on a computer.
+砂で靴が汚れました。|すなでくつがよごれました。|My shoes got dirty with sand.
+使い方は簡単です。|つかいかたはかんたんです。|It’s easy to use.
+今から参ります。|いまからまいります。|I’m coming now. (humble)
+このかばんは旅行の役に立つ。|このかばんはりょこうのやくにたつ。|This bag is useful for travel.
+今すぐ間に合う電車がありますか。|いますぐまにあうでんしゃがありますか。|Is there a train I can still make?
+庭の草を取ります。|にわのくさをとります。|I pull up the weeds in the garden.
+朝の電車は込みます。|あさのでんしゃはこみます。|Morning trains get crowded.
+この頃、よく雨が降ります。|このごろ、よくあめがふります。|It rains a lot these days.
+京都の友人を訪ねました。|きょうとのゆうじんをたずねました。|I visited a friend in Kyoto.
+頭を下げて、お礼を言いました。|あたまをさげて、おれいをいいました。|I bowed and said thank you.
+四月に花見をします。|しがつにはなみをします。|We go to see the cherry blossoms in April.
+会社へ行く途中でコーヒーを買いました。|かいしゃへいくとちゅうでコーヒーをかいました。|I bought a coffee on the way to work.
+看護婦さんが薬をくれました。|かんごふさんがくすりをくれました。|The nurse gave me medicine. (older word; now 看護師)
+昨日はよく眠りました。|きのうはよくねむりました。|I slept well yesterday.
+階段を上がってください。|かいだんをあがってください。|Please go up the stairs.
+この本は五つの言葉に翻訳されました。|このほんはいつつのことばにほんやくされました。|This book was translated into five languages.
+試験に受かったのは先生のお陰です。|しけんにうかったのはせんせいのおかげです。|It’s thanks to my teacher that I passed the exam.
+友達と競争しました。|ともだちときょうそうしました。|I raced my friend.
+白い糸で服を直します。|しろいいとでふくをなおします。|I mend clothes with white thread.
+姉はピアノを弾きます。|あねはピアノをひきます。|My older sister plays the piano.
+木綿のシャツは気持ちがいいです。|もめんのシャツはきもちがいいです。|Cotton shirts feel nice.
+好きなタイプはどんな人ですか。|すきなタイプはどんなひとですか。|What type of person do you like?
+電車ですりにあいました。|でんしゃですりにあいました。|I had my pocket picked on the train.
+これはアルコールの入った飲み物です。|これはアルコールのはいったのみものです。|This drink contains alcohol.
+新しいソフトを使います。|あたらしいソフトをつかいます。|I use new software.
+病気は大分よくなりました。|びょうきはだいぶよくなりました。|My illness has got a lot better.
+昔は電報で知らせました。|むかしはでんぽうでしらせました。|In the old days people sent news by telegram.
+これから出かけます。|これからでかけます。|I’m going out now.
+たまに映画を見ます。|たまにえいがをみます。|I watch a film once in a while.
+学校を出て、社会に出ます。|がっこうをでて、しゃかいにでます。|You leave school and go out into the world.
+電車に乗ったら、席を譲ります。|でんしゃにのったら、せきをゆずります。|I give up my seat on the train.
+祖母を駅で迎えます。|そぼをえきでむかえます。|I meet my grandmother at the station.
+お皿はここ、箸は二つ目の棚です。|おさらはここ、はしはふたつめのたなです。|The plates are here, and the chopsticks are on the second shelf.
+会社に残って仕事をします。|かいしゃにのこってしごとをします。|I stay behind at the office to work.|残る
+六歳以下の子供は無料です。|ろくさいいかのこどもはむりょうです。|Children aged six and under are free.|以下
+三日以内に返事をください。|みっかいないにへんじをください。|Please reply within three days.|以内
+日本人以外の学生も多いです。|にほんじんいがいのがくせいもおおいです。|There are also many students who aren’t Japanese.|以外
+この本は百ページ以上あります。|このほんはひゃくページいじょうあります。|This book has more than a hundred pages.|以上
+会社員の兄は駅員と話しました。|かいしゃいんのあにはえきいんとはなしました。|My brother, an office worker, spoke to the station attendant.|～員
+週末は庭で肉を焼く。|しゅうまつはにわでにくをやく。|We grill meat in the garden at weekends.|焼く
+江戸時代の地図を見ました。|えどじだいのちずをみました。|I saw a map from the Edo period.|時代
+二十代の人が多いです。電話代を払いました。|にじゅうだいのひとがおおいです。でんわだいをはらいました。|There are many people in their twenties. I paid the phone bill.|～代
+紙の代わりにパソコンを使います。|かみのかわりにパソコンをつかいます。|I use a computer instead of paper.|代わり
+旅行の支度はもうできました。|りょこうのしたくはもうできました。|I’m already packed for the trip.|支度
+果物、特にりんごが好きです。|くだもの、とくにりんごがすきです。|I like fruit, especially apples.|特に
+水曜日の会議のあと、送別会があります。|すいようびのかいぎのあと、そうべつかいがあります。|After Wednesday’s meeting there’s a farewell party.|～会
+明日、先生のお宅にうかがう。|あした、せんせいのおたくにうかがう。|I’ll visit my teacher’s home tomorrow. (humble)|うかがう
+本を読み始めました。|ほんをよみはじめました。|I started reading a book.|～始める
+この問題は非常に難しいです。|このもんだいはひじょうにむずかしいです。|This question is extremely difficult.|非常に
+来年、国へ帰るつもりです。|らいねん、くにへかえるつもりです。|I intend to go home next year.|つもり
+昔、近所の人に世話になりました。|むかし、きんじょのひとにせわになりました。|Long ago the neighbours took care of me.|世話
+先生は研究室にいらっしゃる。|せんせいはけんきゅうしつにいらっしゃる。|The professor is in his office. (respectful)|いらっしゃる
+この時計はスイス製です。|このとけいはスイスせいです。|This watch is Swiss-made.|～製
+もうすぐ雨が止む。|もうすぐあめがやむ。|The rain will stop soon.|止む
+たばこを止めることにしました。|たばこをやめることにしました。|I decided to give up smoking.|止める
+妹は医学部の学生です。|いもうとはいがくぶのがくせいです。|My little sister is a medical student.|～学部
+秋になると、葉が落る。|あきになると、はがおちる。|Leaves fall in autumn.|落る
+彼は有名な小説家です。|かれはゆうめいなしょうせつかです。|He is a famous novelist.|～家
+私が説明を致します。|わたしがせつめいをいたします。|I will explain. (humble)|致す
+週末は音楽を楽しみます。|しゅうまつはおんがくをたのしみます。|I enjoy music at weekends.|楽む
+来年の旅行が楽しみです。|らいねんのりょこうがたのしみです。|I’m looking forward to next year’s trip.|楽しみ
+十階建てのビルが見えます。|じゅっかいだてのビルがみえます。|You can see a ten-storey building.|建て
+弟とけんかする。|おとうととけんかする。|I fight with my little brother.|けんかする
+新宿区に住んでいます。|しんじゅくくにすんでいます。|I live in Shinjuku ward.|～区
+山田君、ちょっと来て。|やまだくん、ちょっときて。|Yamada, come here a moment. (to a younger man)|～君
+先生は今、食事をなさる。|せんせいはいま、しょくじをなさる。|The teacher is having his meal now. (respectful)|なさる
+姉に古い服をもらう。|あねにふるいふくをもらう。|I get old clothes from my sister.|もらう
+結婚式は日曜日です。|けっこんしきはにちようびです。|The wedding is on Sunday.|～式
+この牛乳は変な味がします。|このぎゅうにゅうはへんなあじがします。|This milk tastes strange.|変
+鍵は内からかけます。|かぎはうちからかけます。|You lock it from the inside.|内
+黒または青のペンで書いてください。|くろまたはあおのペンでかいてください。|Please write in black or blue pen.|または
+スキーで足をけがする。|スキーであしをけがする。|I hurt my leg skiing.|けがする
+永田町で会議がありました。|ながたちょうでかいぎがありました。|There was a meeting in Nagatacho.|～町
+彼はもう家にいるはずです。|かれはもういえにいるはずです。|He should be home by now.|はず
+私は東京におる。|わたしはとうきょうにおる。|I am in Tokyo. (humble)|おる
+百円のおつりです。|ひゃくえんのおつりです。|Here’s 100 yen change.|おつり
+答えをチェックする。|こたえをチェックする。|I check the answers.|チェックする
+皆が笑いました。|みながわらいました。|Everyone laughed.|皆
+遠慮しないで食べてください。|えんりょしないでたべてください。|Please eat, don’t hold back.|遠慮
+国際空港は町から遠いです。|こくさいくうこうはまちからとおいです。|The international airport is far from town.|国際
+雨が降り続けています。|あめがふりつづけています。|It keeps raining.|～続ける
+大きい音にびっくりする。|おおきいおとにびっくりする。|I’m startled by a loud noise.|びっくりする
+漢字はこう書きます。|かんじはこうかきます。|You write the kanji like this.|こう
+社長は三時においでになる。|しゃちょうはさんじにおいでになる。|The president will come at three. (respectful)|おいでになる
+机の引き出しに鍵があります。|つくえのひきだしにかぎがあります。|The key is in the desk drawer.|引き出し
+この木はとても堅い。|このきはとてもかたい。|This wood is very hard.|堅
+坂を下ると、海があります。|さかをくだると、うみがあります。|Go down the slope and there’s the sea.|下る
+日本で最も長い川です。|にほんでもっともながいかわです。|It’s the longest river in Japan.|最も
+田中様、お久しぶりです。|たなかさま、おひさしぶりです。|Mr Tanaka, it’s been a while. (very polite)|～様,久しぶり
+お客様、こちらへどうぞ。|おきゃくさま、こちらへどうぞ。|This way please, sir or madam. (to a customer)|様
+暑い日が続く。|あついひがつづく。|The hot days continue.|続く
+この会社の売り上げは三億円です。|このかいしゃのうりあげはさんおくえんです。|This company’s sales are 300 million yen.|億
+弱い人をいじめるな。|よわいひとをいじめるな。|Don’t pick on weaker people. (strong)|いじめる
+駅まで十分程かかります。|えきまでじゅっぷんほどかかります。|It takes about ten minutes to the station.|程
+安いけれど、美味しいです。|やすいけれど、おいしいです。|It’s cheap, but it’s good.|けれど
+前から二番目の席です。|まえからにばんめのせきです。|It’s the second seat from the front.|～目
+すりに注意してください。|すりにちゅういしてください。|Beware of pickpockets.|すり
+お皿が二つに割れる。|おさらがふたつにわれる。|The plate breaks in two.|割れる
+人口が二倍になりました。値段は倍です。|じんこうがにばいになりました。ねだんはばいです。|The population doubled. The price is double.|倍
+池の周りを歩きました。|いけのまわりをあるきました。|I walked around the pond.|周り
+父は来週、入院します。|ちちはらいしゅう、にゅういんします。|My father goes into hospital next week.|入院
+昼休みは十二時からです。|ひるやすみはじゅうにじからです。|The lunch break starts at twelve.|昼休み
+水泳は体にいいです。|すいえいはからだにいいです。|Swimming is good for you.|水泳
+ぶどうからワインを作ります。|ぶどうからワインをつくります。|Wine is made from grapes.|ぶどう
+四月に大学に入学します。|しがつにだいがくににゅうがくします。|I start university in April.|入学
+帰りにパンを買って来ます。|かえりにパンをかってきます。|I’ll get some bread on my way back.|帰り
+この文の訳は難しいです。|このぶんのやくはむずかしいです。|This sentence is hard to translate.|訳
+失敗しても大丈夫です。|しっぱいしてもだいじょうぶです。|It’s all right to fail.|失敗

@@ -1,0 +1,1484 @@
+[
+{
+"id": "n5a",
+"lv": "n5",
+"type": "pic",
+"place": "🏪",
+"q": "女の人は 何を 買いますか。",
+"en": "What does the woman buy?",
+"lines": [
+[
+"m",
+"いらっしゃいませ。"
+],
+[
+"f",
+"すみません、りんごを 三つと、牛乳を ください。"
+],
+[
+"m",
+"パンは いかがですか。"
+],
+[
+"f",
+"パンは いいです。"
+]
+],
+"o": [
+"🍎🍎🍎 🥛",
+"🍎🍎 🥛 🍞",
+"🍎🍎🍎 🍞",
+"🥛 🍞"
+],
+"a": 0,
+"why": "三つ is three. パンはいいです means “no bread, thanks”, not “bread is good”."
+},
+{
+"id": "n5b",
+"lv": "n5",
+"type": "pic",
+"place": "🚉",
+"q": "二人は 何時に 会いますか。",
+"en": "What time will they meet?",
+"lines": [
+[
+"f",
+"明日、何時に 会いますか。"
+],
+[
+"m",
+"二時は どうですか。"
+],
+[
+"f",
+"すみません、二時は ちょっと…。"
+],
+[
+"m",
+"じゃあ、三時半は？"
+],
+[
+"f",
+"はい、大丈夫です。"
+]
+],
+"o": [
+"🕑",
+"🕝",
+"🕒",
+"🕞"
+],
+"a": 3,
+"why": "ちょっと… is a soft no. The last plan wins: 三時半."
+},
+{
+"id": "n5c",
+"lv": "n5",
+"type": "pic",
+"place": "🏠",
+"q": "男の人は はじめに 何を しますか。",
+"en": "What does the man do first?",
+"lines": [
+[
+"m",
+"ご飯を 食べる 前に、シャワーを 浴びます。"
+],
+[
+"f",
+"宿題は？"
+],
+[
+"m",
+"宿題は ご飯の 後で します。"
+]
+],
+"o": [
+"🍚",
+"🚿",
+"📝",
+"🛏️"
+],
+"a": 1,
+"why": "食べる前に puts the shower before the meal. Homework comes last."
+},
+{
+"id": "n5d",
+"lv": "n5",
+"type": "pic",
+"place": "🛣️",
+"q": "銀行は どこですか。",
+"en": "Where is the bank?",
+"lines": [
+[
+"f",
+"すみません、銀行は どこですか。"
+],
+[
+"m",
+"この道を まっすぐ 行って、二つ目の 角を 右に 曲がってください。"
+],
+[
+"f",
+"右ですね。ありがとうございます。"
+]
+],
+"o": [
+"⬆️ ⬅️",
+"⬆️ ➡️",
+"⬅️ ⬆️",
+"⬇️ ➡️"
+],
+"a": 1,
+"why": "まっすぐ is straight on, then 右 is right."
+},
+{
+"id": "n5e",
+"lv": "n5",
+"type": "pic",
+"place": "☁️",
+"q": "明日の 天気は どうですか。",
+"en": "What will the weather be tomorrow?",
+"lines": [
+[
+"m",
+"今日は 雨ですね。"
+],
+[
+"f",
+"ええ。でも、明日は 晴れますよ。あさっては 雪です。"
+],
+[
+"m",
+"よかった。"
+]
+],
+"o": [
+"🌧️",
+"🌞",
+"⛄",
+"🌬️"
+],
+"a": 1,
+"why": "Three days, three kinds of weather. Listen for 明日."
+},
+{
+"id": "n5f",
+"lv": "n5",
+"type": "say",
+"place": "🧑‍🍳🍜🧑",
+"q": "食べる 前に、何と 言いますか。",
+"en": "You are about to eat. What do you say?",
+"o": [
+"いただきます。",
+"ごちそうさま。",
+"いってきます。"
+],
+"a": 0,
+"why": "いただきます before, ごちそうさま after. いってきます is for leaving home."
+},
+{
+"id": "n5g",
+"lv": "n5",
+"type": "say",
+"place": "🧑📷👫",
+"q": "写真を 撮ってもらいたいです。何と 言いますか。",
+"en": "You want someone to take your photo. What do you say?",
+"o": [
+"写真を 撮ってください。",
+"写真を 撮りましょうか。",
+"写真を 撮りました。"
+],
+"a": 0,
+"why": "てください asks them to do it. ましょうか offers to do it yourself."
+},
+{
+"id": "n5h",
+"lv": "n5",
+"type": "say",
+"place": "🏠🚪🙋",
+"q": "友達の 家に 入ります。何と 言いますか。",
+"en": "You enter a friend’s house. What do you say?",
+"o": [
+"おじゃまします。",
+"ただいま。",
+"いらっしゃい。"
+],
+"a": 0,
+"why": "ただいま is for your own home. いらっしゃい is what your friend says."
+},
+{
+"id": "n5i",
+"lv": "n5",
+"type": "reply",
+"place": "👋",
+"lines": [
+[
+"f",
+"お元気ですか。"
+]
+],
+"o": [
+"はい、おかげさまで。",
+"はい、どうぞ。",
+"いいえ、ちがいます。"
+],
+"a": 0,
+"en": "“How are you?”",
+"why": "おかげさまで: I’m well, thanks to you."
+},
+{
+"id": "n5j",
+"lv": "n5",
+"type": "reply",
+"place": "🕐",
+"lines": [
+[
+"m",
+"もう 昼ご飯を 食べましたか。"
+]
+],
+"o": [
+"いいえ、まだです。",
+"はい、食べます。",
+"いいえ、食べません。"
+],
+"a": 0,
+"en": "“Have you had lunch yet?”",
+"why": "もう…ましたか is answered with はい、もう食べました or いいえ、まだです."
+},
+{
+"id": "n5k",
+"lv": "n5",
+"type": "pic",
+"place": "🏫",
+"q": "どの人が 田中さんですか。",
+"en": "Which one is Tanaka?",
+"lines": [
+[
+"f",
+"田中さんは どの人ですか。"
+],
+[
+"m",
+"あの、めがねを かけている 人です。"
+],
+[
+"f",
+"帽子の 人ですか。"
+],
+[
+"m",
+"いいえ、帽子は かぶっていません。"
+]
+],
+"o": [
+"👓🎩",
+"👓",
+"🎩",
+"☂️👓"
+],
+"a": 1,
+"why": "Glasses yes (かけている), hat no (かぶっていません)."
+},
+{
+"id": "n5l",
+"lv": "n5",
+"type": "pic",
+"place": "🚌",
+"q": "女の人は 何で 会社へ 行きますか。",
+"en": "How does the woman get to work?",
+"lines": [
+[
+"m",
+"毎日 バスで 会社へ 行きますか。"
+],
+[
+"f",
+"いいえ、前は バスでしたが、今は 自転車で 行きます。"
+]
+],
+"o": [
+"🚌",
+"🚗",
+"🚲",
+"🚆"
+],
+"a": 2,
+"why": "前は is the past, 今は is now. The test loves this switch."
+},
+{
+"id": "n4a",
+"lv": "n4",
+"type": "pic",
+"place": "🏢",
+"q": "女の人は この後 まず 何を しますか。",
+"en": "What will the woman do first?",
+"lines": [
+[
+"m",
+"山田さん、会議の 資料、コピーして おいてくれる？"
+],
+[
+"f",
+"はい。会議室の 予約も しましょうか。"
+],
+[
+"m",
+"それは もう 済んだから いいよ。あ、その前に、部長に 電話して くれる？"
+],
+[
+"f",
+"はい、分かりました。"
+]
+],
+"o": [
+"🖨️",
+"📅",
+"📞",
+"🗣️"
+],
+"a": 2,
+"why": "その前に jumps the queue: the phone call comes before the copies."
+},
+{
+"id": "n4b",
+"lv": "n4",
+"type": "pic",
+"place": "🧳",
+"q": "男の人は 何を 持って 行きますか。",
+"en": "What will the man take?",
+"lines": [
+[
+"f",
+"明日の 旅行、傘は 要らないと 思うよ。"
+],
+[
+"m",
+"そう？ じゃあ、置いていく。カメラは？"
+],
+[
+"f",
+"私が 持っていくから 大丈夫。でも、寒いかもしれないから、セーターは あったほうが いいよ。"
+],
+[
+"m",
+"分かった。"
+]
+],
+"o": [
+"☂️",
+"📷",
+"🧥",
+"📷 🧥"
+],
+"a": 2,
+"why": "No umbrella (要らない), she brings the camera, so only the sweater."
+},
+{
+"id": "n4c",
+"lv": "n4",
+"type": "pic",
+"place": "🏥",
+"q": "男の人は いつ 薬を 飲みますか。",
+"en": "When does the man take the medicine?",
+"lines": [
+[
+"f",
+"この薬は 一日に 二回、朝と 夜に 飲んでください。"
+],
+[
+"m",
+"食べる 前ですか。"
+],
+[
+"f",
+"いいえ、食べた 後です。昼は 飲まなくても いいですよ。"
+]
+],
+"o": [
+"🌅🍚💊  🌙🍚💊",
+"🌅💊🍚  🌙💊🍚",
+"🌅🍚💊  🕛🍚💊  🌙🍚💊",
+"🌙🍚💊"
+],
+"a": 0,
+"why": "Twice (朝と夜), after eating (食べた後), and not at midday."
+},
+{
+"id": "n4d",
+"lv": "n4",
+"type": "pic",
+"place": "🍽️",
+"q": "どうして 店を 変えますか。",
+"en": "Why do they change restaurants?",
+"lines": [
+[
+"m",
+"駅前の 店、予約した？"
+],
+[
+"f",
+"それが、味は いいんだけど、もう いっぱいで。"
+],
+[
+"m",
+"値段も 高いしね。"
+],
+[
+"f",
+"値段は いいんだけど、席が ないなら 仕方がないよ。別の 店に しよう。"
+]
+],
+"o": [
+"😋✕",
+"💴⬆️",
+"🪑✕",
+"📍✕"
+],
+"a": 2,
+"why": "いっぱい means full. The price is a distractor: 値段はいいんだけど."
+},
+{
+"id": "n4e",
+"lv": "n4",
+"type": "say",
+"place": "🧑‍💼🚪🏢",
+"q": "先に 会社を 出ます。何と 言いますか。",
+"en": "You leave the office before the others. What do you say?",
+"o": [
+"お先に 失礼します。",
+"お帰りなさい。",
+"お大事に。"
+],
+"a": 0,
+"why": "お先に失礼します: excuse me for going first. お大事に is for someone who is ill."
+},
+{
+"id": "n4f",
+"lv": "n4",
+"type": "say",
+"place": "🧑‍🏫📖🙋",
+"q": "先生に 本を 借りたいです。何と 言いますか。",
+"en": "You want to borrow a book from your teacher. What do you say?",
+"o": [
+"この本を 貸していただけませんか。",
+"この本を 借りてください。",
+"この本を お貸ししましょうか。"
+],
+"a": 0,
+"why": "貸す is lend (they do it), 借りる is borrow (you do it)."
+},
+{
+"id": "n4g",
+"lv": "n4",
+"type": "say",
+"place": "🧓🧳🙋",
+"q": "お年寄りが 重い 荷物を 持っています。何と 言いますか。",
+"en": "An elderly person has heavy luggage. What do you say?",
+"o": [
+"お持ちしましょうか。",
+"お持ちですか。",
+"持ってくれませんか。"
+],
+"a": 0,
+"why": "お持ちしましょうか offers humbly. お持ちですか asks whether they have it."
+},
+{
+"id": "n4h",
+"lv": "n4",
+"type": "reply",
+"place": "🙇",
+"lines": [
+[
+"m",
+"遅くなって、すみません。"
+]
+],
+"o": [
+"いいえ、私も 今 来た ところです。",
+"はい、早かったですね。",
+"どういたしまして。"
+],
+"a": 0,
+"en": "“Sorry I’m late.”",
+"why": "今来たところ: I’ve only just got here. どういたしまして answers thanks, not sorry."
+},
+{
+"id": "n4i",
+"lv": "n4",
+"type": "reply",
+"place": "🪟",
+"lines": [
+[
+"f",
+"窓を 開けても いいですか。"
+]
+],
+"o": [
+"ええ、どうぞ。",
+"ええ、開けましたよ。",
+"いいえ、開いています。"
+],
+"a": 0,
+"en": "“May I open the window?”",
+"why": "Permission is given with どうぞ."
+},
+{
+"id": "n4j",
+"lv": "n4",
+"type": "reply",
+"place": "🎁",
+"lines": [
+[
+"m",
+"これ、旅行の お土産です。"
+]
+],
+"o": [
+"わあ、ありがとうございます。",
+"よく いらっしゃいました。",
+"お土産を 買いましたか。"
+],
+"a": 0,
+"en": "“Here’s a souvenir from my trip.”",
+"why": "Thank them. The other two change the speaker."
+},
+{
+"id": "n3a",
+"lv": "n3",
+"type": "pic",
+"place": "🏢",
+"q": "男の人は 明日までに 何を しなければ なりませんか。",
+"en": "What must the man do by tomorrow?",
+"lines": [
+[
+"f",
+"この 報告書なんだけど、グラフが 分かりにくいから、直して もらえる？"
+],
+[
+"m",
+"はい。文章も 短く したほうが いいでしょうか。"
+],
+[
+"f",
+"文章は このままで いいよ。それと、写真は 来週で かまわないから。"
+],
+[
+"m",
+"では、明日までに 直します。"
+]
+],
+"o": [
+"📊",
+"📝",
+"📷",
+"📊 📝"
+],
+"a": 0,
+"why": "このままでいい leaves the text alone, and 来週でかまわない puts the photos off."
+},
+{
+"id": "n3b",
+"lv": "n3",
+"type": "pic",
+"place": "🏠",
+"q": "二人は 週末 何を する ことに しましたか。",
+"en": "What did they decide to do at the weekend?",
+"lines": [
+[
+"m",
+"週末、山に 行こうと 思ってたんだけど、雨らしいよ。"
+],
+[
+"f",
+"じゃあ、映画は？"
+],
+[
+"m",
+"見たいのは もう 終わっちゃったんだよね。"
+],
+[
+"f",
+"それなら、うちで 料理でも しない？"
+],
+[
+"m",
+"いいね。じゃ、買い物は 任せて。"
+]
+],
+"o": [
+"⛰️",
+"🎬",
+"🍳",
+"🛍️"
+],
+"a": 2,
+"why": "The mountain and the film are each knocked out. いいね accepts cooking; shopping is only part of it."
+},
+{
+"id": "n3c",
+"lv": "n3",
+"type": "pic",
+"place": "📺",
+"q": "この町で 増えている 問題は 何ですか。",
+"en": "Which problem is growing in this town?",
+"lines": [
+[
+"f",
+"この町では、事故は 警察の 努力の おかげで 減ってきました。"
+],
+[
+"f",
+"一方で、最近 問題に なっているのが、ごみの 量です。"
+],
+[
+"f",
+"観光客が 増えたことが 原因だと 言われています。"
+]
+],
+"o": [
+"🚗💥",
+"🗑️",
+"👮",
+"🧳👥"
+],
+"a": 1,
+"why": "一方で signals the turn. Tourists are the cause, not the problem asked about."
+},
+{
+"id": "n3d",
+"lv": "n3",
+"type": "say",
+"place": "📞🏢",
+"q": "電話の 相手が 探している 人は 今 いません。何と 言いますか。",
+"en": "The person the caller wants is out. What do you say?",
+"o": [
+"申し訳ございません。ただいま 席を 外しております。",
+"申し訳ございません。いらっしゃいません。",
+"すみません、いないです。"
+],
+"a": 0,
+"why": "Lower your own colleague: 席を外しております. いらっしゃいません would honour your own side."
+},
+{
+"id": "n3e",
+"lv": "n3",
+"type": "say",
+"place": "🙋🧑‍💼📅",
+"q": "明日 休みたいです。上司に 何と 言いますか。",
+"en": "You want tomorrow off. What do you say to your boss?",
+"o": [
+"明日、休ませて いただけないでしょうか。",
+"明日、休んで いただけないでしょうか。",
+"明日、休んだら どうですか。"
+],
+"a": 0,
+"why": "休ませて: let ME rest. 休んでいただけ would ask the boss to rest."
+},
+{
+"id": "n3f",
+"lv": "n3",
+"type": "reply",
+"place": "🥡",
+"lines": [
+[
+"f",
+"よかったら、これ、召し上がってください。"
+]
+],
+"o": [
+"では、遠慮なく いただきます。",
+"はい、召し上がります。",
+"いいえ、いただきました。"
+],
+"a": 0,
+"en": "“Please have some of this, if you like.”",
+"why": "You answer humbly: いただきます. Never use 召し上がる for yourself."
+},
+{
+"id": "n3g",
+"lv": "n3",
+"type": "reply",
+"place": "😮‍💨",
+"lines": [
+[
+"m",
+"昨日の 試合、もう少しで 勝てた ところだったのに。"
+]
+],
+"o": [
+"惜しかったね。",
+"おめでとう。",
+"勝って よかったね。"
+],
+"a": 0,
+"en": "“We were so close to winning yesterday.”",
+"why": "もう少しで…ところだったのに: nearly, but no. 惜しい is “so close”."
+},
+{
+"id": "n3h",
+"lv": "n3",
+"type": "reply",
+"place": "🗂️",
+"lines": [
+[
+"f",
+"その 書類、急がなくても いいですよ。"
+]
+],
+"o": [
+"分かりました。来週までに 出します。",
+"はい、すぐに 急ぎます。",
+"もう 急ぎましたか。"
+],
+"a": 0,
+"en": "“There’s no rush with those papers.”",
+"why": "No need to hurry, so a relaxed date fits."
+},
+{
+"id": "n4k",
+"lv": "n4",
+"type": "pic",
+"place": "🏫",
+"q": "学生は 何曜日に レポートを 出しますか。",
+"en": "When will the student hand in the report?",
+"lines": [
+[
+"m",
+"先生、レポートは 金曜日までですね。"
+],
+[
+"f",
+"ええ。でも、金曜日は 学校が 休みに なったので、木曜日に 出してください。"
+],
+[
+"m",
+"はい、分かりました。"
+]
+],
+"o": [
+"木",
+"金",
+"水",
+"土"
+],
+"why": "The school is closed on Friday, so it moves to Thursday.",
+"a": 0
+},
+{
+"id": "n4l",
+"lv": "n4",
+"type": "pic",
+"place": "🛒",
+"q": "男の人は 何を 買って 帰りますか。",
+"en": "What will the man buy on the way home?",
+"lines": [
+[
+"f",
+"もしもし、帰りに 卵を 買ってきて くれる？"
+],
+[
+"m",
+"いいよ。牛乳は？"
+],
+[
+"f",
+"牛乳は まだ あるから いい。あ、パンも お願い。"
+]
+],
+"o": [
+"🥚🍞",
+"🥚🥛",
+"🥛🍞",
+"🥚🥛🍞"
+],
+"why": "まだあるからいい means there’s no need for milk.",
+"a": 0
+},
+{
+"id": "n4m",
+"lv": "n4",
+"type": "pic",
+"place": "🎬",
+"q": "二人は どうして 映画を 見ませんでしたか。",
+"en": "Why didn’t they see the film?",
+"lines": [
+[
+"f",
+"昨日の 映画、どうだった？"
+],
+[
+"m",
+"それが、見られなかったんだ。"
+],
+[
+"f",
+"電車が 遅れたの？"
+],
+[
+"m",
+"ううん、チケットが もう 全部 売れて しまって いて。"
+]
+],
+"o": [
+"🎫✕",
+"🚆⏰",
+"🤒",
+"🌧️"
+],
+"why": "全部売れてしまっていて: sold out. The late train was only her guess.",
+"a": 0
+},
+{
+"id": "n4n",
+"lv": "n4",
+"type": "pic",
+"place": "🏠",
+"q": "女の人の 新しい 部屋は どれですか。",
+"en": "Which is the woman’s new room?",
+"lines": [
+[
+"m",
+"新しい 部屋は どう？"
+],
+[
+"f",
+"駅からは 遠く なったけど、前より 広くて 静かだよ。"
+],
+[
+"m",
+"家賃は？"
+],
+[
+"f",
+"前と 同じ。"
+]
+],
+"o": [
+"🏠↔️ 🤫 🚉…遠",
+"🏠↔️ 🔊 🚉近",
+"🏠🤏 🤫 🚉近",
+"🏠🤏 🔊 🚉…遠"
+],
+"why": "遠い, 広い, 静か. The rent hasn’t changed.",
+"a": 0
+},
+{
+"id": "n4o",
+"lv": "n4",
+"type": "say",
+"place": "🤒🛏️🙋",
+"q": "友達が 病気です。何と 言いますか。",
+"en": "Your friend is ill. What do you say?",
+"o": [
+"お大事に。",
+"お元気で。",
+"お先に。"
+],
+"why": "お大事に: take care, get well. お元気で is for a long goodbye.",
+"a": 0
+},
+{
+"id": "n4p",
+"lv": "n4",
+"type": "say",
+"place": "🍽️🙋🧑‍🍳",
+"q": "店で 水が ほしいです。何と 言いますか。",
+"en": "You’d like some water in a restaurant. What do you say?",
+"o": [
+"すみません、お水を いただけますか。",
+"すみません、お水を あげますか。",
+"すみません、お水は いかがですか。"
+],
+"why": "いただけますか: could I have. いかがですか is the waiter’s line.",
+"a": 0
+},
+{
+"id": "n4q",
+"lv": "n4",
+"type": "say",
+"place": "🚉🙋🧑",
+"q": "知らない 人に 道を 聞きたいです。何と 言いますか。",
+"en": "You want to ask a stranger the way. What do you say?",
+"o": [
+"ちょっと お聞きしたいんですが。",
+"ちょっと 聞いて あげますが。",
+"ちょっと お話しに なりますか。"
+],
+"why": "お聞きしたいんですが is humble and leaves the rest open.",
+"a": 0
+},
+{
+"id": "n4r",
+"lv": "n4",
+"type": "reply",
+"place": "🧳",
+"en": "“I’m off to Osaka tomorrow.”",
+"lines": [
+[
+"m",
+"明日から 大阪へ 出張なんです。"
+]
+],
+"o": [
+"そうですか。気を つけて。",
+"いらっしゃいませ。",
+"どこへ 行きますか。"
+],
+"why": "He already said where. Wish him a safe trip.",
+"a": 0
+},
+{
+"id": "n4s",
+"lv": "n4",
+"type": "reply",
+"place": "📞",
+"en": "“Is Mr Tanaka there?”",
+"lines": [
+[
+"f",
+"もしもし、田中さん いらっしゃいますか。"
+]
+],
+"o": [
+"はい、少々 お待ちください。",
+"はい、田中さんは 元気です。",
+"いいえ、私は 行きません。"
+],
+"why": "いらっしゃいますか asks if he’s in, not if he’ll go.",
+"a": 0
+},
+{
+"id": "n4t",
+"lv": "n4",
+"type": "reply",
+"place": "😫",
+"en": "“I’ve had no time to sleep this week.”",
+"lines": [
+[
+"m",
+"今週は 忙しくて、寝る 時間も なかったよ。"
+]
+],
+"o": [
+"それは 大変だったね。",
+"それは よかったね。",
+"早く 起きたね。"
+],
+"why": "Show sympathy: 大変だったね.",
+"a": 0
+},
+{
+"id": "n3i",
+"lv": "n3",
+"type": "pic",
+"place": "🏥",
+"q": "患者は 次に いつ 来ますか。",
+"en": "When will the patient come next?",
+"lines": [
+[
+"f",
+"薬は 一週間分 出しておきますね。"
+],
+[
+"m",
+"では、来週の 今日、また 来れば いいですか。"
+],
+[
+"f",
+"来週は 休診なので、薬が 終わる 前の 日に 来てください。"
+],
+[
+"m",
+"分かりました。六日後ですね。"
+]
+],
+"o": [
+"6日後",
+"7日後",
+"明日",
+"2週間後"
+],
+"why": "A week’s medicine, and come the day before it runs out: six days.",
+"a": 0
+},
+{
+"id": "n3j",
+"lv": "n3",
+"type": "pic",
+"place": "🏪",
+"q": "店長は 何が 一番 問題だと 言っていますか。",
+"en": "What does the manager say is the biggest problem?",
+"lines": [
+[
+"f",
+"最近、お客さんが 減りましたね。値段の せいでしょうか。"
+],
+[
+"m",
+"いや、値段は 他の 店と 変わらないよ。味も 評判が いい。"
+],
+[
+"f",
+"じゃあ、場所ですか。"
+],
+[
+"m",
+"それより、待つ 時間が 長すぎるんだ。"
+]
+],
+"o": [
+"⏳",
+"💴",
+"😋",
+"📍"
+],
+"why": "それより moves past every guess to the real answer: the wait.",
+"a": 0
+},
+{
+"id": "n3k",
+"lv": "n3",
+"type": "pic",
+"place": "📻",
+"q": "男の人は 何について 話していますか。",
+"en": "What is the man talking about?",
+"lines": [
+[
+"m",
+"朝、五分 早く 起きて、窓を 開けてみてください。"
+],
+[
+"m",
+"外の 空気を 吸って、体を 伸ばすだけで、頭が すっきりします。"
+],
+[
+"m",
+"高い 道具も 時間も いりません。今日から 始めてみませんか。"
+]
+],
+"o": [
+"朝の 簡単な 習慣",
+"窓の 掃除",
+"運動の 道具",
+"天気予報"
+],
+"why": "Nothing is named outright. All three lines describe one easy morning habit.",
+"a": 0
+},
+{
+"id": "n3l",
+"lv": "n3",
+"type": "pic",
+"place": "🎓",
+"q": "女の人は 留学について どう 思っていますか。",
+"en": "What does the woman think about studying abroad?",
+"lines": [
+[
+"m",
+"留学、行くことに したの？"
+],
+[
+"f",
+"うん。お金の ことは 心配だけど、今 行かなかったら、きっと 後悔すると 思って。"
+],
+[
+"m",
+"言葉は 大丈夫？"
+],
+[
+"f",
+"不安だけど、それは 行けば 何とか なるよ。"
+]
+],
+"o": [
+"不安だが 行きたい",
+"お金が ないので やめる",
+"言葉が できるまで 待つ",
+"もう 後悔している"
+],
+"why": "心配だけど, 不安だけど: the feeling after けど is the one that counts.",
+"a": 0
+},
+{
+"id": "n3m",
+"lv": "n3",
+"type": "say",
+"place": "🧑‍🏫🚪🙋",
+"q": "先生の 部屋を 出ます。何と 言いますか。",
+"en": "You are leaving your teacher’s office. What do you say?",
+"o": [
+"では、失礼いたします。",
+"では、お帰りなさい。",
+"では、失礼ですね。"
+],
+"why": "失礼いたします works when you enter, leave and hang up.",
+"a": 0
+},
+{
+"id": "n3n",
+"lv": "n3",
+"type": "say",
+"place": "🖨️🙋🧑‍💼",
+"q": "コピー機の 使い方が 分かりません。何と 言いますか。",
+"en": "You don’t know how to use the copier. What do you say?",
+"o": [
+"使い方を 教えて いただけませんか。",
+"使い方を 教えて さしあげましょうか。",
+"使い方を お教えしました。"
+],
+"why": "いただけませんか asks. さしあげましょうか offers.",
+"a": 0
+},
+{
+"id": "n3o",
+"lv": "n3",
+"type": "say",
+"place": "🎁🙇🙋",
+"q": "お世話に なった人に お土産を 渡します。何と 言いますか。",
+"en": "You give a present to someone who helped you. What do you say?",
+"o": [
+"ほんの 気持ちですが、どうぞ。",
+"つまらないですね、どうぞ。",
+"いただきます、どうぞ。"
+],
+"why": "ほんの気持ちですが: just a small token.",
+"a": 0
+},
+{
+"id": "n3p",
+"lv": "n3",
+"type": "reply",
+"place": "📅",
+"en": "“Would you mind moving the meeting to three?”",
+"lines": [
+[
+"m",
+"会議を 三時に 変更しても かまいませんか。"
+]
+],
+"o": [
+"ええ、問題ありません。",
+"ええ、変更しましたか。",
+"いいえ、かまいます。"
+],
+"why": "かまいませんか is answered with 問題ありません or かまいません.",
+"a": 0
+},
+{
+"id": "n3q",
+"lv": "n3",
+"type": "reply",
+"place": "🍺",
+"en": "“If only I hadn’t drunk so much yesterday.”",
+"lines": [
+[
+"f",
+"昨日、あんなに 飲まなければ よかった。"
+]
+],
+"o": [
+"頭、痛いの？",
+"もっと 飲もうよ。",
+"飲まなくて よかったね。"
+],
+"why": "なければよかった is regret: she did drink.",
+"a": 0
+},
+{
+"id": "n3r",
+"lv": "n3",
+"type": "reply",
+"place": "🚃",
+"en": "“The trains seem to have stopped.”",
+"lines": [
+[
+"m",
+"電車、止まっているみたいですよ。"
+]
+],
+"o": [
+"じゃあ、バスで 行くしかないですね。",
+"じゃあ、電車で 行きましょう。",
+"よく 止まりましたね。"
+],
+"why": "しかない: the only choice left.",
+"a": 0
+},
+{
+"id": "n3s",
+"lv": "n3",
+"type": "reply",
+"place": "📝",
+"en": "“You might as well take a break.”",
+"lines": [
+[
+"f",
+"そんなに 無理しないで、少し 休んだら？"
+]
+],
+"o": [
+"そうだね。そうするよ。",
+"うん、休まなかったよ。",
+"無理だったらね。"
+],
+"why": "〜たら？ is a gentle suggestion. Accept it with そうする.",
+"a": 0
+},
+{
+"id": "n3t",
+"lv": "n3",
+"type": "reply",
+"place": "🧑‍💼",
+"en": "“Is it all right if I leave this to you?”",
+"lines": [
+[
+"m",
+"この 仕事、お願いしても いいかな。"
+]
+],
+"o": [
+"はい、任せてください。",
+"はい、お願いしました。",
+"いいえ、任せました。"
+],
+"why": "任せてください: leave it to me.",
+"a": 0
+},
+{
+"id": "n4u",
+"lv": "n4",
+"type": "pic",
+"place": "🏨",
+"q": "女の人は 何時に ロビーへ 来ますか。",
+"en": "What time will the woman come to the lobby?",
+"lines": [
+[
+"m",
+"バスは 九時に 出ます。十五分前に ロビーに 来て ください。"
+],
+[
+"f",
+"八時四十五分ですね。分かりました。"
+]
+],
+"o": [
+"🕘 8:45",
+"🕘 9:00",
+"🕘 9:15",
+"🕘 8:15"
+],
+"a": 0,
+"why": "十五分前: fifteen minutes before nine."
+},
+{
+"id": "n4v",
+"lv": "n4",
+"type": "pic",
+"place": "🎒",
+"q": "子どもは あした 何を 持って 行きますか。",
+"en": "What will the child take tomorrow?",
+"lines": [
+[
+"f",
+"あしたは 遠足ね。お弁当は 作って あげる。"
+],
+[
+"m",
+"飲み物は？"
+],
+[
+"f",
+"学校で くれるって。でも、雨が 降りそうだから、かさを 持って いきなさい。"
+]
+],
+"o": [
+"🍱☂️",
+"🍱🥤",
+"🥤☂️",
+"🍱🥤☂️"
+],
+"a": 0,
+"why": "くれるって: the school gives drinks out, so none is needed."
+},
+{
+"id": "n4w",
+"lv": "n4",
+"type": "pic",
+"place": "🚏",
+"q": "二人は 何で 美術館へ 行きますか。",
+"en": "How will the two go to the museum?",
+"lines": [
+[
+"f",
+"美術館まで バスで 行く？"
+],
+[
+"m",
+"今日は 道が こんでいるよ。地下鉄の ほうが 早いと 思う。"
+],
+[
+"f",
+"歩くのは？"
+],
+[
+"m",
+"遠すぎるよ。"
+],
+[
+"f",
+"じゃあ、そうしよう。"
+]
+],
+"o": [
+"🚇",
+"🚌",
+"🚶",
+"🚕"
+],
+"a": 0,
+"why": "そうしよう agrees with his idea, the underground."
+},
+{
+"id": "n4x",
+"lv": "n4",
+"type": "pic",
+"place": "📚",
+"q": "女の人は これから まず 何を しますか。",
+"en": "What will the woman do first?",
+"lines": [
+[
+"m",
+"会議の 前に、資料を コピーして くれる？"
+],
+[
+"f",
+"はい。いすも 並べましょうか。"
+],
+[
+"m",
+"それは ぼくが やるよ。あ、その 前に、田中さんに 電話して。"
+],
+[
+"f",
+"分かりました。"
+]
+],
+"o": [
+"📞",
+"🖨️",
+"🪑",
+"📄"
+],
+"a": 0,
+"why": "その前に moves the phone call to the front of the line."
+},
+{
+"id": "n4y",
+"lv": "n4",
+"type": "say",
+"place": "🚪🥶🙋",
+"q": "部屋が 寒いです。何と 言いますか。",
+"en": "The room is cold. What do you say?",
+"o": [
+"まどを しめても いいですか。",
+"まどを しめて あげましたか。",
+"まどが しまって いますか。"
+],
+"a": 0,
+"why": "〜てもいいですか asks permission for something you will do."
+},
+{
+"id": "n4z",
+"lv": "n4",
+"type": "say",
+"place": "🍜🙋🧑",
+"q": "友達に 新しい 店の ラーメンを すすめます。何と 言いますか。",
+"en": "You recommend a new ramen shop to a friend. What do you say?",
+"o": [
+"一度 食べて みたら？",
+"一度 食べて しまった？",
+"一度 食べて おいた？"
+],
+"a": 0,
+"why": "〜てみたら？: why not try it?"
+},
+{
+"id": "n4za",
+"lv": "n4",
+"type": "say",
+"place": "📷🙋🧑",
+"q": "知らない 人に 写真を とって もらいたいです。何と 言いますか。",
+"en": "You want a stranger to take your photo. What do you say?",
+"o": [
+"写真を とって いただけませんか。",
+"写真を とっても いいですか。",
+"写真を とりましょうか。"
+],
+"a": 0,
+"why": "とっていただけませんか asks them to do it. The other two are about you taking it."
+},
+{
+"id": "n4zb",
+"lv": "n4",
+"type": "reply",
+"place": "🎬",
+"q": "",
+"en": "“Have you seen this film yet?”",
+"lines": [
+[
+"f",
+"この 映画、もう 見ましたか。"
+]
+],
+"o": [
+"いいえ、まだです。",
+"はい、まだです。",
+"いいえ、もう 見ました。"
+],
+"a": 0,
+"why": "もう…か takes はい、もう or いいえ、まだ."
+},
+{
+"id": "n4zc",
+"lv": "n4",
+"type": "reply",
+"place": "🍰",
+"q": "",
+"en": "“Help yourself.”",
+"lines": [
+[
+"f",
+"ケーキ、どうぞ。えんりょしないで ください。"
+]
+],
+"o": [
+"では、いただきます。",
+"では、しつれいですね。",
+"はい、えんりょします。"
+],
+"a": 0,
+"why": "遠慮しないで: don’t hold back."
+},
+{
+"id": "n4zd",
+"lv": "n4",
+"type": "reply",
+"place": "⏰",
+"q": "",
+"en": "“Sorry to have kept you waiting.”",
+"lines": [
+[
+"m",
+"おそく なって すみません。"
+]
+],
+"o": [
+"いいえ、わたしも 今 来た ところです。",
+"はい、早かったですね。",
+"いいえ、どういたしまして。"
+],
+"a": 0,
+"why": "今来たところ: I’ve only just arrived. どういたしまして answers thanks."
+}
+]

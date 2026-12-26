@@ -1,0 +1,52 @@
+～たら|if; when|駅に着い[たら]、電話してください。|えきについたら、でんわしてください。|When you get to the station, please call me.|まま,ながら,ても|た is done first, then ら: “once that’s done…”|any
+～ば|if|安けれ[ば]買います。|やすければかいます。|If it’s cheap, I’ll buy it.|ても,のに,たり|ば is a bar you must clear for the result to happen.|any
+～と (natural result)|whenever; if|このボタンを押す[と]、ドアが開きます。|このボタンをおすと、ドアがあきます。|When you press this button, the door opens.|ても,のに,ながら|と clicks two things together: one always brings the other.|any
+～なら|if it’s … you mean|京都へ行く[なら]、春がいいですよ。|きょうとへいくなら、はるがいいですよ。|If you’re going to Kyoto, spring is good.|ても,まま,のに|なら picks up what someone just said and gives advice.|any
+～ても|even if|雨が降っ[ても]、行きます。|あめがふっても、いきます。|Even if it rains, I’ll go.|たら,ながら,てから|も is “even”: nothing changes the plan.|any
+～のに|although; even though|薬を飲んだ[のに]、治りません。|くすりをのんだのに、なおりません。|Even though I took medicine, I’m not getting better.|ので,から,なら|のに carries a sigh: “…and yet!”|any; shows disappointment
+～ので|because; so|頭が痛い[ので]、帰ってもいいですか。|あたまがいたいので、かえってもいいですか。|I have a headache, so may I go home?|のに,ても,なら|ので is a softer から: good for excuses.|soft and polite
+～し|and what’s more|この部屋は広い[し]、駅からも近いです。|このへやはひろいし、えきからもちかいです。|This room is big, and it’s near the station too.|のに,ても,なら|し stacks reasons one on another.|any
+～そうです (looks)|looks like|このケーキはおいし[そうです]。|このケーキはおいしそうです。|This cake looks delicious.|つもりです,ままです,ばかりです|Your eyes decide before your mouth does.|polite
+～そうです (hearsay)|I hear that|天気予報によると、明日は雪だ[そうです]。|てんきよほうによると、あしたはゆきだそうです。|According to the forecast, it will snow tomorrow.|つもりです,ところです,ままです|The whole sentence stays complete, then そうです passes it on.|polite
+～ようです|it seems|電気が消えています。誰もいない[ようです]。|でんきがきえています。だれもいないようです。|The lights are off. It seems nobody is there.|つもりです,ところです,ことです|よう is “appearance”: you judge from the clues.|polite
+～らしい|apparently; typical of|あの店は来月閉まる[らしい]。|あのみせはらいげつしまるらしい。|Apparently that shop is closing next month.|つもり,たい,ほしい|らしい keeps its distance: it’s what people say.|casual
+～かもしれません|might|道が混んでいるので、遅れる[かもしれません]。|みちがこんでいるので、おくれるかもしれません。|The roads are busy, so I might be late.|つもりです,ところです,はずがありません|“Can’t even know whether”: fifty-fifty.|polite
+～はずです|should be; I’m sure|荷物は今日届く[はずです]。|にもつはきょうとどくはずです。|The parcel should arrive today.|かもしれません,つもりです,ことにします|はず comes from a notch where a bowstring fits: it all adds up.|polite
+～つもりです|intend to|来年、留学する[つもりです]。|らいねん、りゅうがくするつもりです。|I intend to study abroad next year.|はずです,ようです,そうです|つもり piles up in your head until it’s a plan.|polite
+～(よ)うと思います|I think I’ll|週末は家で休も[うと思います]。|しゅうまつはいえでやすもうとおもいます。|I think I’ll rest at home this weekend.|たことがあります,てしまいます,なければなりません|“Let’s” said to yourself, then と思います.|polite
+～ことにします|decide to|毎日三十分歩く[ことにしました]。|まいにちさんじゅっぷんあるくことにしました。|I decided to walk for thirty minutes every day.|ことになりました,ことがありました,はずでした|する: you made the decision.|polite
+～ことになります|it’s been decided that|四月から大阪で働く[ことになりました]。|しがつからおおさかではたらくことになりました。|It’s been decided that I’ll work in Osaka from April.|ことにしました,ことができました,つもりでした|なる: it happened to you. Sounds modest at work.|polite; modest
+～ようになります|come to; reach the point of|日本語が話せる[ようになりました]。|にほんごがはなせるようになりました。|I’ve become able to speak Japanese.|ようにしました,ことにしました,つもりでした|A slow change, like a plant growing.|polite
+～ようにします|make sure to; try to|毎日野菜を食べる[ようにしています]。|まいにちやさいをたべるようにしています。|I try to eat vegetables every day.|ようになっています,そうになっています,かもしれません|する: you steer the habit.|polite
+～ために|in order to; for|家を買う[ために]、貯金しています。|いえをかうために、ちょきんしています。|I’m saving money in order to buy a house.|ながら,ても,たら|ため is your aim: a target you chose.|any
+～ように (so that)|so that|忘れない[ように]、メモします。|わすれないように、メモします。|I write it down so that I won’t forget.|ので,のに,ながら|Use it with things you can’t fully control, like not forgetting.|any
+～てしまいます|end up doing; finish completely|電車に傘を忘れて[しまいました]。|でんしゃにかさをわすれてしまいました。|I ended up leaving my umbrella on the train.|おきました,みました,ありました|しまう is “put away”: it’s gone, no taking it back.|polite; regret or completion
+～ておきます|do in advance|旅行の前に、ホテルを予約して[おきます]。|りょこうのまえに、ホテルをよやくしておきます。|I’ll book the hotel before the trip.|しまいます,みます,います|置く is “put”: you place it ready for later.|polite
+～てみます|try and see|この服を着て[みて]もいいですか。|このふくをきてみてもいいですか。|May I try these clothes on?|しまって,おいて,あって|見る: do it and see.|any
+～てあります|has been done (and left so)|壁に地図が貼って[あります]。|かべにちずがはってあります。|There’s a map put up on the wall.|います,おきます,みます|Someone did it on purpose, and the result is still there.|polite
+～てあげます|do for someone|友達に写真を見せて[あげました]。|ともだちにしゃしんをみせてあげました。|I showed my friend the photos.|くれました,もらいました,ありました|上げる lifts the favour up and away from you.|friends; never to a senior
+～てくれます|someone does for me|兄が駅まで送って[くれました]。|あにがえきまでおくってくれました。|My older brother took me to the station.|あげました,もらいました,おきました|くれる comes towards you: a gift.|any
+～てもらいます|have someone do|先生に作文を直して[もらいました]。|せんせいにさくぶんをなおしてもらいました。|I had my teacher correct my essay.|くれました,あげました,おきました|もらう is receive: you hold out your hands.|any
+～ていただけませんか|could you please…?|もう一度説明して[いただけませんか]。|もういちどせつめいしていただけませんか。|Could you please explain once more?|くださいませ,あげませんか,おきませんか|いただく lifts the favour above your head: very respectful.|very polite; to seniors
+～られる (can)|can do|辛い物が食べ[られます]か。|からいものがたべられますか。|Can you eat spicy food?|させます,たいです,すぎます|え-sound or られる: the verb stretches because you’re able.|any
+～(ら)れる (passive)|be done to|弟にケーキを食べ[られました]。|おとうとにケーキをたべられました。|My little brother ate my cake (and I’m not happy).|させました,てあげました,たがりました|You stand still, and the action hits you.|any
+～(さ)せる|make or let someone do|母は子供に野菜を食べ[させます]。|はははこどもにやさいをたべさせます。|The mother makes her child eat vegetables.|られます,たがります,すぎます|させる hands the job to someone else.|to juniors only
+～させてください|please let me|私に払わ[せてください]。|わたしにはらわせてください。|Please let me pay.|れてください,ないでください,なければなりません|“Make me do it, please”: asking for permission humbly.|polite; humble
+～すぎます|too much|昨日、食べ[すぎました]。|きのう、たべすぎました。|I ate too much yesterday.|やすかったです,にくかったです,はじめました|過ぎる is “go past”: past the limit.|any
+～やすい|easy to|この辞書は使い[やすい]です。|このじしょはつかいやすいです。|This dictionary is easy to use.|にくい,すぎる,たがる|安い is cheap: it costs you little effort.|any
+～にくい|hard to|この字は小さくて読み[にくい]です。|このじはちいさくてよみにくいです。|These letters are small and hard to read.|やすい,たい,すぎる|にくい is 憎い, “hateful”: it fights back.|any
+～はじめます|start doing|急に雨が降り[はじめました]。|きゅうにあめがふりはじめました。|It suddenly started to rain.|おわりました,すぎました,つづけました|始める joins straight onto the verb.|any
+～たところです|have just done|今、家に着いた[ところです]。|いま、いえについたところです。|I’ve just got home.|つもりです,はずです,ためです|ところ is a spot on the timeline: you’re standing right after it.|polite
+～たばかりです|only just did|先月結婚した[ばかりです]。|せんげつけっこんしたばかりです。|I only got married last month.|つもりです,ことです,ほうです|ばかり is “nothing but”: nothing else has happened since.|polite
+～まま|leaving as it is|窓を開けた[まま]寝ました。|まどをあけたままねました。|I slept with the window left open.|ながら,ために,のに|Like “mama” left it: untouched.|any
+～かどうか|whether or not|彼が来る[かどうか]分かりません。|かれがくるかどうかわかりません。|I don’t know whether he’ll come.|のに,ために,ながら|か … どうか: “yes, or how about it?”|any
+～と言っていました|said that|田中さんは明日休む[と]言っていました。|たなかさんはあしたやすむといっていました。|Tanaka said he’ll be off tomorrow.|を,が,で|と is the closing quotation mark.|polite; passing on messages
+～ばかり|nothing but|弟はゲーム[ばかり]しています。|おとうとはゲームばかりしています。|My little brother does nothing but play games.|しか,ほど,より|ばかり sounds like a scolding: that’s all you do!|often critical
+～しか～ない|only; no more than|財布に百円[しか]ありません。|さいふにひゃくえんしかありません。|I only have 100 yen in my wallet.|だけ,ほど,まで|しか always walks with ない, and always feels too little.|any
+～ほど～ない|not as … as|今年は去年[ほど]寒くないです。|ことしはきょねんほどさむくないです。|This year isn’t as cold as last year.|より,しか,ばかり|ほど is a height mark: you don’t reach it.|any
+お～になります|do (honouring them)|社長はもうお帰り[になりました]。|しゃちょうはもうおかえりになりました。|The company president has already gone home.|しました,いたしました,いただきました|The boss doesn’t “do”: it “comes to be”.|respectful; about seniors
+お～します|do (humbly, for you)|荷物をお持ち[します]。|にもつをおもちします。|I’ll carry your luggage.|になります,なさいます,くださいます|お shows respect to them, and します is little you.|humble; about yourself
+いらっしゃいます|be; come; go (respectful)|田中先生は[いらっしゃいます]か。|たなかせんせいはいらっしゃいますか。|Is Professor Tanaka in?|おります,まいります,いたします|Shops shout いらっしゃいませ: you, the guest, are honoured.|respectful; about them
+まいります|go; come (humble)|明日、十時にそちらへ[まいります]。|あした、じゅうじにそちらへまいります。|I’ll come to you at ten tomorrow.|いらっしゃいます,めしあがります,おっしゃいます|参る is also used for visiting a shrine: you go with your head low.|humble; about yourself
+めしあがります|eat; drink (respectful)|どうぞ、[めしあがって]ください。|どうぞ、めしあがってください。|Please, help yourself.|いただいて,まいって,おって|Food goes up (上がる) to someone important.|respectful; about them
+もうします|say; be called (humble)|はじめまして。田中と[申します]。|はじめまして。たなかともうします。|How do you do? My name is Tanaka.|おっしゃいます,いらっしゃいます,召し上がります|The first line of every business meeting.|humble; about yourself

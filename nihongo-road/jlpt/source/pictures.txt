@@ -1,0 +1,437 @@
+💧 water
+🌊 sea,ocean,wave
+🔥 fire,burn,fire (accident)
+🌳 tree,wood
+🌲 forest,woods,grove
+⛰️ mountain,hill,mound
+🏞️ river,stream,valley
+🌞 sun,sunny,sunshine,sunny weather
+🌙 moon,night,tonight,evening,late evening
+⭐ star
+☁️ cloud,cloudy
+🌧️ rain
+❄️ snow
+🌬️ wind,blow
+🌪️ typhoon,storm
+⚡ electricity,thunder,lightning
+🌸 flower,cherry blossoms,spring,cherry blossom viewing
+🌻 summer
+🍁 autumn,fall (season)
+⛄ winter
+🌱 grass,plant,grow
+🍃 leaf
+🪨 stone,rock
+🏖️ sand,beach,coast,seashore,summer vacation
+🏝️ island
+🌍 world,earth
+🌏 asia
+🗾 japan,country
+🏙️ city,town,capital
+🏡 house,home,household
+🏠 inside,one's house
+🏢 company,building,office,corporation
+🏭 factory,industry
+🏫 school,primary school,elementary school,middle school,high school
+🎓 university,college,graduation,graduate,university student
+🧑‍🎓 student,pupil
+🧑‍🏫 teacher,professor
+🏥 hospital,hospitalization
+🧑‍⚕️ doctor,nurse
+🏦 bank
+🏤 post office
+🏪 shop,store,convenience store
+🏬 department store
+🛒 supermarket,shopping
+🏨 hotel,inn
+⛩️ shrine
+🛕 temple
+⛪ church
+🏛️ museum,history
+📚 library,literature
+🏟️ stadium,venue,place of meeting
+🅿️ parking lot,car park
+🚉 station
+✈️ airplane,airport,flight
+🚕 taxi
+🚌 bus
+🚆 train,limited express,express
+🚇 subway,underground
+🚲 bicycle
+🏍️ motorcycle,motorbike
+🚗 car,automobile,drive,driving,vehicle
+🚢 ship,boat
+⛵ small boat,sail
+🚦 traffic light,traffic signal,traffic
+🛣️ road,street,way,avenue
+🌉 bridge
+🪜 stairs,step,climb,ladder
+🛗 elevator,lift
+🚪 door,entrance,exit,open,entrance hall
+🪟 window
+🔑 key,lock
+🛋️ sofa,room,living
+🍽️ dining hall,plate,restaurant,meal,dish
+🛏️ bed,bedroom,sleep,go to bed,lie down
+🛁 bath,bathe
+🚿 shower,wash
+🚽 toilet,lavatory,restroom
+🪑 chair,seat,sit
+🗄️ drawer,shelf
+📖 book,read,textbook,text
+📓 notebook,diary
+📕 dictionary
+📰 newspaper
+🗞️ magazine,news,report
+✉️ letter,envelope,reply
+📮 postbox,post
+📇 postcard
+💌 invitation
+✏️ pencil,write
+🖊️ pen,ballpoint pen,fountain pen
+📄 paper,document,page
+✂️ cut,scissors
+📏 ruler,length
+📐 mathematics,arithmetic
+🔢 number,figure
+📝 essay,composition,exam,examination,test,homework,memo
+💯 perfect,score
+🗓️ calendar,plan,schedule
+📅 day,date,week
+⏰ time,hour,o'clock,wake,get up
+⌚ watch,clock
+⏳ wait,while,period
+🕛 noon,midday
+🌅 morning,dawn,this morning
+🌇 dusk,sunset
+📱 mobile phone,cell phone
+☎️ telephone,phone
+💻 computer,personal computer
+📺 television,tv
+📻 radio
+📷 camera,photograph,photo
+🎬 movie,film
+🎵 music,song,sound
+🎤 sing,singer
+🎹 piano
+🎸 guitar
+🎨 art,drawing,picture,painting,paint
+🎭 play (theatre),theater,actor
+💃 dance
+🏊 swim,swimming,pool
+🏃 run,hurry
+🚶 walk,stroll,go on foot
+🤸 exercise,sports,physical exercise
+🥋 judo
+⚽ football,soccer,ball,match,game
+🎾 tennis
+⛷️ ski,slide
+🏆 win,victory,prize
+🏳️ lose,defeat
+🎮 play,toy
+🎁 present,gift,give
+🎉 party,festival,celebrate,celebration,congratulations
+🎂 birthday,cake
+🎆 fireworks
+👶 baby,infant,be born,birth
+🧒 child,boy
+👧 girl,daughter
+👦 son
+👨 man,male,father,husband
+👩 woman,female,mother,wife
+👴 grandfather,old man,old person
+👵 grandmother,old woman
+👪 family,parents,parent
+👫 friend,couple,together
+👬 brother,siblings
+👭 sister
+🧑 person,human being,human,adult
+👥 people,group,crowd,members
+👮 police,policeman,police officer
+👷 work,labour,construction
+🧑‍💼 company employee,businessman,manager,section chief,department head
+👑 king
+🕵️ investigate,search,look for,thief,robber
+🧑‍🍳 cook,cooking,cuisine
+🧑‍🌾 farmer,agriculture
+🧑‍🔬 science,research,scientist
+👀 see,look,look at,watch,eye
+👁️ sight
+👂 ear,hear,listen,ask
+👃 nose,smell
+👄 mouth,lip
+🦷 tooth,teeth,dentist
+👅 tongue,taste,flavor
+🖐️ hand,finger
+💪 arm,strength,power,strong
+🦵 leg
+🦶 foot
+🧠 brain,memory,head,think,remember
+❤️ heart,love,like
+💔 broken heart
+🩸 blood
+🦴 bone
+💇 hair,barber
+🧔 beard,moustache
+😀 face,smile,laugh,happy,glad,joy
+😢 cry,sad,tears
+😠 angry,anger,get angry
+😨 scary,fear,frightening,afraid
+😲 surprised,be surprised,astonished
+😳 embarrassed,shy,shame
+😴 sleepy,oversleep
+😫 tired,be tired
+🤒 fever,cold (illness),sick,ill,illness,a cold
+🤕 injury,hurt,pain,painful,injured
+🤔 consider,question,doubt,wonder
+😌 relief,rest,peace,relax,calm
+😟 worry,anxiety,concern
+😋 delicious,tasty
+🤢 awful,bad-tasting
+🥱 boring
+🥰 dear,cute,pretty
+🙇 apologize,apology,bow,sorry
+🙏 please,thanks,gratitude,pray,thank
+👍 good,ok,agreement,fine
+👎 bad,no good
+👋 greeting,goodbye,part,hello
+🤝 promise,meet,agree,cooperation,shake hands
+🗣️ speak,say,talk,conversation,tell,speech,language
+💬 word,words,opinion,comment
+📢 announce,announcement,notice,broadcast,announcer
+🤫 quiet,silence,silent,secret
+🔊 loud,noisy,voice
+🍚 rice,cooked rice,boiled rice,meal (rice)
+🍞 bread
+🥪 sandwich
+🍜 noodles
+🍛 curry
+🍔 hamburger
+🥩 meat,beef,steak
+🐖 pig,pork
+🐓 chicken
+🥗 salad,vegetable
+🥕 carrot
+🍎 apple,fruit
+🍇 grapes
+🍊 orange
+🍓 strawberry
+🍬 candy,sweet,sweets
+🍫 chocolate
+🍰 dessert
+🧂 salt,salty
+🧈 butter
+🥚 egg
+🥛 milk
+☕ coffee
+🍵 tea,green tea
+🍺 beer
+🍶 sake,alcohol
+🍷 wine
+🥤 drink,juice,beverage
+🍴 eat,food
+🥢 chopsticks
+🥄 spoon
+🔪 knife,kitchen knife
+🍳 kitchen,fry,bake,roast
+🌶️ spicy,hot (spicy)
+🍋 sour
+🥵 hot,hot (weather),heat
+🥶 cold,cold (weather)
+♨️ hot spring,hot water,boil
+👕 clothes,shirt,t-shirt,wear
+👔 necktie,business shirt,suit
+👖 trousers,pants
+👗 dress,skirt
+🧥 coat,overcoat,jacket,sweater
+👘 kimono
+🧦 socks
+👟 shoes
+🩴 sandals,slippers
+🎩 hat,cap
+🧤 gloves
+👓 glasses
+💍 ring,marriage,marry
+👜 bag,handbag
+🧳 suitcase,luggage,baggage,travel,trip,journey
+👛 wallet,purse
+☂️ umbrella
+💰 money,rich,rich person,wealth,savings
+💴 yen,pay,price,cost,fee,expense
+💳 card
+🧾 receipt,change (money)
+🏷️ sale,cheap,discount
+💎 jewel,treasure,expensive
+📦 box,parcel,package
+🗑️ garbage,trash,rubbish,throw away
+🧹 clean,cleaning,sweep,tidy
+🧺 laundry,washing
+🧼 soap
+🪥 brush,toothbrush
+🪞 mirror
+💊 medicine
+💉 injection
+🩺 medical examination
+🚬 cigarette,tobacco,smoke,smoking
+🔨 tool,make,build,repair,fix
+⚙️ machine,engine
+🔧 mechanic,mend
+💡 idea,light,electric light,invent
+🔦 torch
+🕯️ candle
+🧯 extinguish,put out
+🧊 ice,cool
+🌡️ temperature
+🧲 pull
+🫸 push
+✋ stop,halt
+🚫 forbidden,prohibition,no smoking
+⚠️ danger,dangerous,caution,warning,attention
+🚧 construction work
+💥 accident,explosion,collide,break,collision
+🌋 volcano,earthquake
+🆘 help,rescue,save
+⚖️ law,compare,balance,judge
+🗳️ election,politics,vote
+🪖 war,army,soldier
+🏴 enemy
+🐕 dog
+🐈 cat
+🐦 bird
+🐟 fish
+🐎 horse
+🐄 cow
+🐘 elephant
+🐒 monkey
+🐅 tiger
+🐛 insect,bug
+🐾 animal,zoo
+🔴 red
+🔵 blue
+🟡 yellow
+🟢 green
+⚫ black,dark
+⚪ white
+🟤 brown
+🌈 color,colour
+⬆️ up,above,on,rise,go up,top
+⬇️ down,below,under,go down,descend
+➡️ right,forward,next
+⬅️ left,back
+↔️ wide,width,both sides
+🔄 return,exchange,turn,go round,change,repeat
+🔙 go back,go home,come home
+🔝 best,most,highest,first
+🔚 end,finish,be over
+🏁 goal,arrive
+🆕 new
+🏚️ old
+🐘🐜 size
+🐘 big,large
+🐜 small,little
+🦒 tall,high,neck
+📉 decrease,decline,few,lessen
+📈 increase,develop,progress
+🐢 slow,late,slowly
+🐇 fast,quick,early,soon
+🪶 light (weight)
+🏋️ heavy,weight
+📍 place,location,here,spot
+🗺️ map,direction,area,region
+🧭 north,south,east,west,guide
+🚻 man and woman
+🔗 connect,connection,relation,relationship
+🧩 problem,solve,answer,solution
+✅ correct,right (correct),success
+❌ wrong,mistake,different,error
+❓ what,why,how,which,who
+🔍 find,look up,check,discover
+📊 result,statistics
+📋 list,rule,regulations,application
+📜 history (document),contract
+📤 send,submit,hand in
+📥 receive,get
+🚚 carry,transport,deliver,move (house)
+🛍️ buy,sell,goods,customer
+🧑‍🤝‍🧑 introduce,companion
+💤 nap
+🎣 fishing,catch
+🔔 bell,ring
+🎧 listening
+🧶 thread,string,yarn,cotton
+🧵 needle,sew,silk
+🪡 stitch
+🪴 garden
+🚰 water supply,tap
+⛽ petrol,gasoline,gas
+🛢️ oil,petroleum
+🏗️ architecture,be built
+🔭 distance,far,distant
+🏘️ near,neighbourhood,vicinity,village
+👣 follow,footstep
+🥇 number one,champion
+🎯 aim,purpose,target
+🧗 challenge,try,effort
+🛡️ protect,defend,safety,safe
+👼 god,angel
+👻 ghost,dead
+⚰️ die,death,pass away
+🧬 life (living),living thing,live
+🎒 commute,attend
+🧑‍⚖️ trial,court
+💼 job,business,employment
+📎 attach,stick
+🪢 tie,bind,knot
+👐 spread,both
+🫂 hug,hold
+🧍 stand
+🛐 worship
+🕳️ hole,deep
+🫧 bubble
+🪣 pour,bucket,fill
+🎡 amusement park,amusement
+🎪 event
+🧑‍💻 write a program,typing
+🥅 net
+🏹 arrow,shoot
+🪙 coin
+🌀 confusion,confused,lost
+🐣 begin,start,beginning
+🔁 continue,again,always,every time
+🔂 once,one time
+⏸️ pause,break time
+⏭️ skip,pass
+🤏 a little,thin,narrow,short
+🧱 wall,thick,hard
+☁️ soft
+🫥 disappear,vanish
+🫵 you
+🙋 i,me,self,myself,oneself
+🧑‍🦯 miss
+🙅 refuse,decline,dislike,hate
+🙆 allow,permit,permission
+🤲 borrow,lend
+👏 praise,applaud
+🦸 hero,brave
+🤓 serious,diligent,study
+🥳 enjoy,fun,pleasant,enjoyable
+🧘 patience,endure
+🎲 chance,luck
+🍀 happiness,fortune
+🔒 shut,close,closed
+🪵 lumber
+🌾 field,crop,harvest
+🫱 touch
+🤾 throw
+🪃 come back
+🏷️ name,label,name (family)
+🔆 bright
+🧽 dirty,polluted,wipe
+✨ beautiful,shine,sparkling
+🌫️ fog
+🪐 universe,space
+🇺🇸 america
+🇬🇧 english,england,english language
+🌐 international,foreign,foreign country,abroad
+🛂 passport
+🧑‍🚀 pilot
+🎴 tradition,culture
