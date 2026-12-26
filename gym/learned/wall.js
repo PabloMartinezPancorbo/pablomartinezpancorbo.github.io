@@ -16,9 +16,9 @@
     draw(c) { c.imageSmoothingEnabled = false; this.o.draw(c, this.env, this); }
   }
   // Runs players at a steady pace while they are on screen.
-  function run(el, players, ms, after) {
+  function run(el, players, ms, after, targets = []) {
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, s = {on: !calm, seen: false, ms}; let last = 0;
-    new IntersectionObserver(e => { s.seen = e[e.length - 1].isIntersecting; }, {rootMargin: '80px'}).observe(el);
+    const visible = new Set(), observer = new IntersectionObserver(entries => { for (const e of entries) { if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target); } s.seen = visible.size > 0; }, {rootMargin: '80px'}); [el, ...targets].filter(Boolean).forEach(target => observer.observe(target));
     const loop = t => { if (s.on && s.seen && t - last >= s.ms) { last = t; for (const p of players()) p.tick(); after(); } requestAnimationFrame(loop); };
     after(); requestAnimationFrame(loop); return s;
   }
@@ -28,9 +28,9 @@
       c.width = c.height = o.size; b.type = 'button'; t.innerHTML = o.label(o.stages[i], i); b.append(c, t); b.onclick = () => pick(i); el.append(b);
       return {p, b, x: c.getContext('2d'), c};
     });
-    const pick = i => { boards.forEach((b, j) => b.b.setAttribute('aria-pressed', j === i)); wall.picked = i; wall.player = boards[i].p; o.onPick(i, boards[i].p); };
+    const pick = i => { boards.forEach((b, j) => b.b.setAttribute('aria-pressed', j === i)); wall.picked = i; wall.player = boards[i].p; o.onPick(i, boards[i].p); if (o.onTick) o.onTick(wall.player); };
     const wall = {pick, boards};
-    wall.clock = run(el, () => boards.map(b => b.p), o.ms || 70, () => { for (const b of boards) b.p.draw(b.x); if (wall.player && o.onTick) o.onTick(wall.player); });
+    wall.clock = run(el, () => boards.map(b => b.p), o.ms || 70, () => { for (const b of boards) b.p.draw(b.x); if (wall.player && o.onTick) o.onTick(wall.player); }, o.inspect ? [o.inspect] : []);
     return wall;
   }
   root.AgentWall = {mount, run, Player};

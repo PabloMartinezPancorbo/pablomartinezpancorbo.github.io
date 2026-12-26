@@ -2,7 +2,7 @@
 // Portfolio gallery. Reuses existing environments, game art and frozen checkpoints;
 // never trains a model or uses an evaluation level to choose weights.
 (() => {
-  const phases = {"All games":"Explore every environment. Select any cabinet to see the rules, agents and experimental takeaway.","Navigation":"The first question: can an agent navigate and survive with only a handful of actions?","Reaction":"Moving targets and enemies make timing, perception and the changing state of the world matter.","Planning":"Can an agent choose not just a move, but the board it wants to leave behind?","Action":"Physics, multiple actions, equipment and new levels test whether a policy really transfers.","Strategy":"Legal moves depend on the position and another agent’s choices. Search and self-play become valuable.","Multi-agent":"Several agents act in the same real-time world. Individual decisions must serve team objectives."};
+  const phases = {"All games":"Explore all environments. These are overlapping game challenges, not mutually exclusive agent architectures. Select any cabinet to inspect the rules, agents and takeaway.","Spatial navigation":"Can an agent navigate unfamiliar spaces, avoid obstacles and survive with only a handful of actions?","Real-time control":"Moving targets and enemies make perception, timing and rapid decisions matter.","Combinatorial optimisation":"Can an agent evaluate the consequences of candidate placements before choosing one?","Physics & exploration":"Physics, movement, equipment and changing objectives test whether a policy can transfer between environments.","Adversarial strategy":"Legal moves and outcomes depend on an opponent. Search, anticipation and self-play become valuable.","Multi-agent coordination":"Several agents act in the same world. Individual decisions need to serve collective objectives."};
   const cards = [...document.querySelectorAll('.cabinet')];
   const details = [...document.querySelectorAll('.cartridge')];
   const phaseButtons = [...document.querySelectorAll('[data-phase]')];
@@ -54,7 +54,7 @@
       if (d.card.hidden || t - d.last < d.interval) continue;
       d.last = t;
       try { d.player.tick(); d.player.draw(d.ctx); }
-      catch (err) { console.warn('Arcade demo stopped', err); d.card.hidden = false; d.interval = Infinity; const label=d.card.querySelector('.demo-label'); label.textContent='Stopped';label.classList.remove('is-live'); }
+      catch (err) { console.warn('Arcade demo stopped', err); d.interval = Infinity; d.ctx.canvas.hidden=true; d.card.querySelector('svg').removeAttribute('hidden'); const label=d.card.querySelector('.demo-label'); label.textContent='Preview';label.classList.remove('is-live'); status.textContent=(--ready)+' live / 14 games'; }
     }
     requestAnimationFrame(loop);
   }
