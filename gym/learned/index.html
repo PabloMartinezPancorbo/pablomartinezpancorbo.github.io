@@ -385,5 +385,10 @@
 <footer><p>Snake network: 56 inputs, two layers of 64, trained by Double DQN for 600,000 moves on a 20 by 20 board with open edges. Each age was tested on the same 300 new games. The networks are saved as they were at that moment, not picked for being good. Figures are from December 2026.</p></footer>
 <script src="../core.js?v=1"></script><script src="../nn.js?v=3"></script><script src="../conv.js?v=1"></script><script src="../rl/pack.js"></script><script src="../../snake/engine.js?v=9"></script><script src="../pong/pong.js?v=3"></script><script src="../retro-art.js?v=1"></script><script src="wall.js?v=2"></script><script src="charts.js"></script><script src="story.js?v=3"></script><script src="page.js?v=2"></script>
 <script src="../maze/maze.js"></script><script src="../invaders/invaders.js"></script><script src="../chase/chase.js"></script><script src="../blocks/blocks.js"></script><script src="arcade.js?v=4"></script>
+<script src="../ui/retro-seams.js?v=1"></script>
+<script>
+  RetroSeams.create({sections: document.querySelectorAll('main > section'), effects: {'snake-story': 'snake', 'build-story': 'bricks'}});
+  RetroSeams.jumps('main a[href^="#"]');
+</script>
 </body>
 </html>
