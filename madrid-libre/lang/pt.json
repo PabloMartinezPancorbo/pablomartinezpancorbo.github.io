@@ -3313,5 +3313,19 @@
 "Consultor de segurança",
 "Chefe de segurança",
 "Movimento {0} de 3"
+],
+[
+"performance",
+"Teste de desempenho",
+"Saia do carro, termine o turno e vá primeiro para a rua",
+"Corre à velocidade máxima",
+"O limite é o processador",
+"O limite é o chip gráfico",
+"imagens por segundo em média",
+"nos momentos mais lentos",
+"Usar a definição: {0}",
+"Copiar os resultados",
+"Copiado",
+"Cole-o onde quiser"
 ]
 ]
