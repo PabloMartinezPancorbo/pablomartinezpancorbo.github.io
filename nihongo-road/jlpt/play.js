@@ -1,11 +1,11 @@
 // Things the games and the exam hall share: the practice file, recorded voices, small sounds and sparks.
 export function playkit({ el, btn, show, close, sheet, say, voiceOf, calm, icon, soundOn }) {
   let data = null, clip = null, ctx = null; const base = new URL('./', import.meta.url);
-  const load = () => data ||= fetch(new URL('practice.json?v=4', base)).then(r => { if (!r.ok) throw Error(r.status); return r.json() }).catch(e => { data = null; throw e });
+  const load = () => data ||= fetch(new URL('practice.json?v=5', base)).then(r => { if (!r.ok) throw Error(r.status); return r.json() }).catch(e => { data = null; throw e });
   const hush = () => { if (clip) { clip.onended = clip.onerror = null; clip.pause(); clip = null } window.speechSynthesis?.cancel() };
   // plays a recording; if there is none, or it can't load, the phone's Japanese voice reads the lines
   const clean = t => String(t).replace(/<[^>]*>/g, '').replace(/[\s　]+/g, '');
-  function speak(lines, rate, live) { return new Promise(done => { const v = voiceOf(); if (!v) return done(false); let i = 0; const next = () => { if (!live() || i >= lines.length) return done(true); const m = lines[i++].match(/^(男|女|子|店の人|先生|A|B)[:：]\s*(.*)/), u = new SpeechSynthesisUtterance(clean(m ? m[2] : lines[i - 1])); u.lang = 'ja-JP'; u.voice = v; u.rate = rate; u.pitch = m ? /男|A/.test(m[1]) ? .75 : m[1] === '子' ? 1.7 : 1.2 : 1; u.onend = u.onerror = next; speechSynthesis.speak(u) }; next() }) }
+  function speak(lines, rate, live) { return new Promise(done => { const v = voiceOf(); if (!v) return done(false); let i = 0; const next = () => { if (!live() || i >= lines.length) return done(true); const m = lines[i++].match(/^(男|女|妻|子|店の人|先生|A|B)[:：]\s*(.*)/), u = new SpeechSynthesisUtterance(clean(m ? m[2] : lines[i - 1])); u.lang = 'ja-JP'; u.voice = v; u.rate = rate; u.pitch = m ? /男|A/.test(m[1]) ? .75 : m[1] === '子' ? 1.7 : 1.2 : 1; u.onend = u.onerror = next; speechSynthesis.speak(u) }; next() }) }
   let turn = 0; const stop = () => { turn++; hush() };
   function sound({ mp3, lines = [], slow, onTime }) { hush(); const me = ++turn, live = () => me === turn, rate = slow ? .75 : 1; if (!mp3) return speak(lines, rate * .9, live);
     return new Promise(done => { const a = clip = new Audio(new URL(`audio/${mp3}.mp3`, base)); a.playbackRate = rate; a.preservesPitch = true; a.ontimeupdate = () => live() && a.duration && onTime?.(a.currentTime / a.duration); let fell = false; const back = () => { if (fell) return; fell = true; if (live()) speak(lines, rate * .9, live).then(done); else done(false) }; a.onended = () => { onTime?.(1); done(live()) }; a.onerror = back; a.play().catch(e => e.name === 'NotAllowedError' ? done(null) : back()) }) }
