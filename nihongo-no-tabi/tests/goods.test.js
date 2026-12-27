@@ -1,8 +1,8 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { createRequire } from 'node:module';
-import { OUTFIT, HAT, DYE, SHOE, SWORD, BAG, CHARM, FOOD, SCROLL, hat, hair, scabbard, hilt, blade, scroll } from '../jlpt/gear.js'; import { maskNames, maskParts, shell } from '../jlpt/masks.js'; import { kit, merge } from '../jlpt/landmarks.js';
+import { TONE, OUTFIT, HAT, DYE, SHOE, SWORD, BAG, CHARM, FOOD, SCROLL, hat, hair, scabbard, hilt, blade, scroll } from '../jlpt/gear.js'; import { maskNames, maskParts, shell } from '../jlpt/masks.js'; import { kit, merge } from '../jlpt/landmarks.js';
 const G = createRequire(import.meta.url)('../jlpt/goods.js'), draw = f => { const k = kit(3); f(k); const p = merge(k.parts).attributes.position; assert.ok(p.array.every(Number.isFinite)); return p.count / 3 };
 test('every item on sale has a shop, a price, three languages and something to draw', () => {
-  const art = { mask: Object.fromEntries(maskNames.map(m => [m, 1])), outfit: OUTFIT, hat: HAT, dye: DYE, shoes: SHOE, sword: SWORD, bag: BAG, charm: CHARM, food: FOOD, trick: SCROLL }, ids = new Set();
+  const art = { skin: TONE, mask: Object.fromEntries(maskNames.map(m => [m, 1])), outfit: OUTFIT, hat: HAT, dye: DYE, shoes: SHOE, sword: SWORD, bag: BAG, charm: CHARM, food: FOOD, trick: SCROLL }, ids = new Set();
   for (const g of G.GOODS) { assert.ok(!ids.has(g.id), g.id); ids.add(g.id); assert.ok(art[g.slot]?.[g.id] || g.slot === 'hair', g.id); assert.match(g.kana, /^[\u3040-\u30ff ]+$/, g.id); assert.ok(g.en && g.es && g.jp, g.id); assert.ok(g.shop === 'start' || g.shop === 'prize' || G.SHOPS.some(s => s.id === g.shop && s.tier <= g.tier), g.id); assert.ok(g.prize || g.shop === 'start' || g.price > 0, g.id); assert.doesNotMatch(G.romaji(g.kana), /[^a-z .,!?-]/, g.id) }
   assert.ok(G.GOODS.filter(g => g.slot === 'mask' && g.shop === 'start').length >= 8); for (const s of G.SHOPS) assert.ok(G.GOODS.some(g => g.shop === s.id && g.tier === s.tier), s.id);
 });
