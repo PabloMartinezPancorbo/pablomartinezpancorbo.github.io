@@ -1,9 +1,10 @@
 // El Camino: the home screen, study sessions, the stamp book, the DELE practice and the navigation.
-import * as J from './engine.js?v=10';
+import * as J from './engine.js?v=12';
+import { grade, tierOf, POWERS } from './premios.js?v=12';
 import { LANGS, t as tr, use, guess } from './i18n.js';
-import { hall } from './hall.js?v=10';
+import { hall } from './hall.js?v=12';
 import { result } from './exams.js';
-import { intro, tour } from './tour.js?v=10';
+import { intro, tour } from './tour.js?v=12';
 
 const KEY = 'espanol-camino', calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }, btn = (cls, text, go) => { const b = el('button', cls, text); b.type = 'button'; if (go) b.onclick = go; return b };
@@ -34,12 +35,14 @@ document.body.append(nav);
 function open(id) { for (const [k, p] of Object.entries(pages)) p.classList.toggle('on', k === id); for (const b of nav.children) b.dataset.tab === id ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); ({ camino: draw, vida: () => Life.then(l => l.page(pages.vida)), study: drawStudy, dele: drawDele, more: drawMore })[id](); scrollTo(0, 0); if (id === 'camino') W?.size() }
 
 // ---------- the road
-pages.camino.innerHTML = `<div class="road" id="road"><canvas aria-label="${tr('Your character walking through Madrid. Drag to look around.')}" role="img"></canvas><p class="loading" id="loading">${tr('Walking into Madrid…')}</p><div class="top"><div class="where"><b id="place" lang="es"></b><span id="topic" aria-live="polite"></span></div><button type="button" class="goal" id="goal"></button></div><div class="bars" aria-hidden="true"><i></i><i></i><p><small></small><b lang="es"></b></p></div><div class="bubble" id="bubble" hidden><p lang="es"></p></div><button type="button" class="step prev" aria-label="${tr('Look back along the road')}">${icon('left')}</button><button type="button" class="step next" aria-label="${tr('Look ahead along the road')}">${icon('right')}</button></div><div class="cards"><section class="card" id="next"></section><section class="card" id="local" hidden></section><section class="card" id="levels"></section><section class="card wide" id="book"></section><section class="card wide" id="stats"></section></div>`;
+pages.camino.innerHTML = `<div class="road" id="road"><canvas aria-label="${tr('Your character walking through Madrid. Drag to look around.')}" role="img"></canvas><p class="loading" id="loading">${tr('Walking into Madrid…')}</p><div class="top"><div class="where"><b id="place" lang="es"></b><span id="topic" aria-live="polite"></span></div><button type="button" class="goal" id="goal"></button></div><div class="bars" aria-hidden="true"><i></i><i></i><p><small></small><b lang="es"></b></p></div><div class="bubble" id="bubble" hidden><p lang="es"></p></div><button type="button" class="step prev" aria-label="${tr('Look back along the road')}">${icon('left')}</button><button type="button" class="step next" aria-label="${tr('Look ahead along the road')}">${icon('right')}</button></div><div class="cards"><section class="card" id="me" hidden></section><section class="card" id="next"></section><section class="card" id="local" hidden></section><section class="card" id="levels"></section><section class="card wide" id="book"></section><section class="card wide" id="stats"></section></div>`;
 let W = null, look = null, beside = -1, life_ = null; const living = () => !!life_?.live;
 // Vida real: loaded after the road's own code, so that it never holds up the first view
 let audio = null; const chime = fs => { if (!P.sound) return; try { audio ||= new AudioContext(); audio.resume(); fs.forEach((f, i) => { const o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime + i * .11; o.frequency.value = f; o.type = 'triangle'; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.13, at + .012); g.gain.exponentialRampToValueAtTime(.0005, at + .28); o.connect(g).connect(audio.destination); o.start(at); o.stop(at + .3) }) } catch { } };
-const Life = import('./sim.js?v=11').then(m => m.life({ el, btn, es, say, hush, icon, calm, chime, voice: () => !!voice, P: () => P, place: i => deck.stops[i].place, earn: (id, n, xp) => { P.life[id] = Math.max(P.life[id] || 0, n); J.earn(P, xp, today()); save() }, done: () => { const v = pages.vida.classList.contains('on'); if (v) life_.page(pages.vida); else { beside = -1; draw() } } })).then(l => life_ = l); Life.catch(e => console.error(e));
-const spot = () => J.here(P, deck);
+const Life = import('./sim.js?v=12').then(m => m.life({ el, btn, es, say, hush, icon, calm, chime, voice: () => !!voice, P: () => P, place: i => deck.stops[i].place, earn: (id, n, xp) => { P.life[id] = Math.max(P.life[id] || 0, n); J.earn(P, xp, today()); save() }, done: () => { const v = pages.vida.classList.contains('on'); if (v) life_.page(pages.vida); else { beside = -1; draw() } } })).then(l => life_ = l);
+// what you wear, the shops and the duels
+const Bazaar = Promise.all([Life, import('./bazar.js?v=12')]).then(([l, m]) => m.bazaar({ el, btn, es, show: t => show(t), close: () => close(), say, chime, calm, icon, P: () => P, save, L: l.L, who, changed: redress, stamps: () => deck.stops.filter(s => J.learned(P, s) === s.cards.length).length, points: () => J.total(P), earn: xp => { J.earn(P, xp, today()); save() }, question: n => { const all = deck.cards.filter(c => c.level === deck.regions[n].id), q = J.question(all[Math.random() * all.length | 0], 2, deck, { kind: undefined, typing: false }); q.askText = tr(q.ask); return q } })); Bazaar.catch(x => console.error(x)); Life.catch(e => console.error(e));
+const spot = () => J.here(P, deck), who = () => P.kit.wear.ropa || P.walker, power = () => tierOf(P) ? [tierOf(P), POWERS[tierOf(P)][2]] : null, outfit = () => who() + Object.values(P.kit.wear).join() + tierOf(P), redress = () => W?.setWalker(who(), { ...P.kit.wear }, power());
 function place() {
   const s = deck.stops[look ?? spot().stop];
   $('#place').textContent = s.place; $('#topic').textContent = `${s.level.toUpperCase()} · ${s.n + 1}/8 · ${s.topic}`;
@@ -49,17 +52,17 @@ function place() {
 { const lookAt = d => { const i = Math.max(0, Math.min(deck.stops.length - 1, (look ?? spot().stop) + d)); look = i === spot().stop ? null : i; W?.peek(look); place() };
   $('.step.prev').onclick = () => lookAt(-1); $('.step.next').onclick = () => lookAt(1); }
 // a picture stands in until the 3D scene is ready: the last thing seen here, or the opening view of Sol
-const SNAP = 'espanol-camino-view-10', road = $('#road');
-{ let snap = null; try { snap = JSON.parse(localStorage.getItem(SNAP)) } catch { } const at = J.walked(P, deck); if (snap && Math.abs(snap.at - at) < .6 && snap.who === P.walker) road.style.backgroundImage = `url(${snap.src})`; else if (at < .6) road.style.backgroundImage = `url(${new URL('./3d/sol.webp?v=10', import.meta.url)})`; else road.classList.add('plain') }
+const SNAP = 'espanol-camino-view-12', road = $('#road');
+{ let snap = null; try { snap = JSON.parse(localStorage.getItem(SNAP)) } catch { } const at = J.walked(P, deck); if (snap && Math.abs(snap.at - at) < .6 && snap.who === outfit()) road.style.backgroundImage = `url(${snap.src})`; else if (at < .6) road.style.backgroundImage = `url(${new URL('./3d/sol.webp?v=12', import.meta.url)})`; else road.classList.add('plain') }
 // on the walk to the next stop the picture goes wide, like a film, and names the place ahead
 let filming = false; const film = () => { const on = W.walking && look == null && !calm; if (on === filming) return; filming = on; if (on) { const s = deck.stops[Math.round(W.at)]; $('.bars small').textContent = `${s.level.toUpperCase()} · ${s.n + 1}/8`; $('.bars b').textContent = s.place } road.classList.toggle('cine', on) };
-const keepView = () => { try { localStorage.setItem(SNAP, JSON.stringify({ at: J.walked(P, deck), who: P.walker, src: W.picture() })) } catch { } };
+const keepView = () => { try { localStorage.setItem(SNAP, JSON.stringify({ at: J.walked(P, deck), who: outfit(), src: W.picture() })) } catch { } };
 const TOUR = 'espanol-camino-tour', toured = () => { try { return localStorage.getItem(TOUR) } catch { return '1' } };
 let arrived; const arriving = new Promise(r => arrived = r);
 (async () => {
   const cv = $('#road canvas');
   try {
-    const { world } = await import('./road.js?v=10'); W = world(cv, deck.stops, { calm, walker: P.walker }); window.EV = W;
+    const { world } = await import('./road.js?v=12'); W = world(cv, deck.stops, { calm, walker: who(), wear: P.kit.wear, power: power() }); window.EV = W;
     W.go(J.walked(P, deck), true); W.size(); new ResizeObserver(() => W.size()).observe(cv);
     let lastT = performance.now(), still = 0; const loop = t => { const dt = Math.min(.05, (t - lastT) / 1000); lastT = t; if (!document.hidden && pages.camino.classList.contains('on') && sheet.hidden && W.ready && !window.evHold && !living()) { W.frame(dt); film(); if (look == null && !W.walking && !W.drag) { if ((still += dt) > 2 && still < 90) { still = 99; keepView() } } else still = 0 } requestAnimationFrame(loop) };
     await W.load(); W.frame(0); road.classList.add('live'); $('#loading').hidden = true; requestAnimationFrame(loop); document.documentElement.dataset.road = 'ready';
@@ -83,6 +86,7 @@ function draw() {
     else if (fresh.length) { const k = J.learned(P, stop), m = el('div', 'meter'); m.innerHTML = `<i style="width:${k / stop.cards.length * 100}%"></i>`; box.append(el('h2', '', `${stop.place}: ${k}/${stop.cards.length}`), m, btn('go' + (due.length ? ' quiet' : ''), tr('Learn {n} new cards', { n: fresh.length }), () => lesson(fresh))) }
     if (!h.gate && !h.done) box.append(btn('link', tr('Know {level} already? Take a 20-question check', { level: h.region.name }), () => exam(h.region)));
   }
+  { const me = $('#me'); me.hidden = !begun; if (begun) Bazaar.then(b => b.strip(me)).catch(() => me.hidden = true) }
   const lv = $('#levels'); lv.innerHTML = ''; lv.append(el('h2', '', tr('Your five levels')));
   for (const r of deck.regions) { const all = deck.stops.slice(r.from, r.to + 1), total = all.reduce((n, s) => n + s.cards.length, 0), got = all.reduce((n, s) => n + J.learned(P, s), 0), row = el('div', 'level' + (r.id === h.region.id ? ' now' : '')); row.innerHTML = `<b>${r.name}</b><div><span>${r.title} · ${r.landmark}</span><div class="meter"><i style="width:${got / total * 100}%"></i></div></div><em>${P.gates.includes(r.id) ? '✓' : Math.round(got / total * 100) + '%'}</em>`; lv.append(row) }
   const book = $('#book'); book.innerHTML = ''; book.append(el('h2', '', tr('Stamp book')), el('p', '', tr('Learn every card at a stop to earn its stamp. It turns gold once they all stick. Tap one to see its cards.')));
@@ -113,8 +117,8 @@ function face(c) {
   else { const g = deck.stops[c.stop].grammar; f.append(el('div', 'ask', tr('Grammar')), el('div', 'title', g.title), el('p', 'why', g.why)); const t = el('div', 'table'); for (const [a, b] of g.table) t.append(es('b', '', a), es('span', '', b)); f.append(t, es('button', 'example', c.es), el('div', 'mean small', c.en)); $('.example', f).onclick = () => say(c.es) }
   return f;
 }
-function stopSheet(s) {
-  const st = show(s.place), p = el('div', 'panel'); p.append(es('h2', '', s.place), el('p', '', `${s.topic} · ${J.learned(P, s)}/${s.cards.length}`));
+function stopSheet(s) { const got = s.cards.filter(id => P.cards[id]);
+  const st = show(s.place), p = el('div', 'panel'); p.append(es('h2', '', s.place), el('p', '', `${s.topic} · ${J.learned(P, s)}/${s.cards.length} · ${'★'.repeat(P.stars[s.i] || 0)}${'☆'.repeat(3 - (P.stars[s.i] || 0))}`)); if (got.length === s.cards.length && (P.stars[s.i] || 0) < 3) p.append(btn('go', `★★★ ${life_?.L('Play this stop again for three stars') || ''}`, () => run({ ids: J.shuffle(got), star: s.i })));
   const g = el('div', 'list'); for (const id of s.cards) { const c = deck.byId[id], x = P.cards[id], b = btn((x ? 'met' : '') + (x && x[0] >= J.KNOWN ? ' known' : ''), '', () => { const v = show(c.es); v.append(face(c), btn('go quiet', tr('Back to {place}', { place: s.place }), () => stopSheet(s))) }); b.append(el('i', '', c.type === 'word' ? c.pic : '✏️'), es('b', '', c.type === 'word' ? c.es : s.grammar.title), el('small', '', c.en)); g.append(b) } p.append(g); if (life_) p.append(life_.fact(s.i)); st.append(p);
 }
 
@@ -123,7 +127,7 @@ function lesson(ids) {
   let i = 0; const step = () => { const st = show(tr('New cards')); bar(i / (ids.length * 2), `${i + 1}/${ids.length}`); const c = deck.byId[ids[i]], b = btn('go', i < ids.length - 1 ? tr('Next') : tr('Try them'), () => { i++; i < ids.length ? step() : run({ ids, first: true }) }); st.append(face(c), b); b.focus({ preventScroll: true }); if (P.sound) say(c.es) }; step();
 }
 function practise() { const ids = Object.entries(P.cards).filter(([id]) => deck.byId[id]).sort((a, b) => (b[1][3] + 1) / (b[1][2] + 2) - (a[1][3] + 1) / (a[1][2] + 2)).slice(0, 15).map(x => x[0]); if (ids.length) run({ ids }) }
-function run({ ids, first }) {
+function run({ ids, first, star }) {
   const d = today(), missed = new Set(), scored = new Set(); let queue = ids.map(id => [id, 0]), done = 0, right = 0, asked = 0, xp = 0; const need = ids.length;
   const next = () => {
     if (!queue.length) return finish(); const [id] = queue.shift(), c = deck.byId[id], q = J.question(c, first ? 0 : P.cards[id]?.[0] || 1, deck, { voice: !!voice && P.sound, typing: P.typing });
@@ -132,7 +136,7 @@ function run({ ids, first }) {
       if (!scored.has(id) && (ok || !first)) { scored.add(id); J.answer(P, id, ok || first, d) } save(); // in a review only the first try counts
     }, next);
   };
-  const finish = () => { const s = first && deck.stops[deck.byId[ids[0]].stop], full = s && J.learned(P, s) === s.cards.length; end({ seal: full ? s : null, title: full ? tr('{place} stamped', { place: s.place }) : first ? tr('New cards learned: {n}', { n: ids.length }) : tr('Review done'), lines: [tr('Right answers: {n} of {m}', { n: right, m: asked }) + ` · +${xp}`, first ? tr('Back to the road to see how far you walked.') : missed.size ? tr('Cards coming back sooner: {n}', { n: missed.size }) : tr('Every card moves further out.')] }) };
+  const finish = () => { const n = grade(missed.size, need); if (star != null) P.stars[star] = Math.max(P.stars[star] || 0, n); else if (first) { const q = deck.stops[deck.byId[ids[0]].stop]; P.stars[q.i] = Math.max(P.stars[q.i] || 0, n) } J.earn(P, n * 5, d); save(); const s = first && deck.stops[deck.byId[ids[0]].stop], full = s && J.learned(P, s) === s.cards.length; end({ stars: n, seal: full ? s : null, title: full ? tr('{place} stamped', { place: s.place }) : first ? tr('New cards learned: {n}', { n: ids.length }) : tr('Review done'), lines: [tr('Right answers: {n} of {m}', { n: right, m: asked }) + ` · +${xp}`, first ? tr('Back to the road to see how far you walked.') : missed.size ? tr('Cards coming back sooner: {n}', { n: missed.size }) : tr('Every card moves further out.')] }) };
   next();
 }
 function ask(q, k, text, on, then, lives) {
@@ -159,10 +163,10 @@ function exam(r) {
   const passed = () => { const n = pass(r); J.earn(P, 150, d); save(); end({ seal: deck.stops[r.to], title: tr('You passed {level}!', { level: r.name }), lines: [tr('Right answers: {n} of {m}', { n: qs.length - wrong, m: qs.length }) + ' · +150', n ? tr('Skipped cards to review, about 15 a day: {n}', { n }) : tr('The road goes on to the next level.')] }) };
   next();
 }
-function end({ seal, title, lines, again }) {
+function end({ seal, title, lines, again, stars }) {
   const st = show(title), e = el('div', 'end'); $('.bar', sheet).style.visibility = 'hidden';
   if (seal) { const s = el('div', 'seal'); s.append(es('span', '', seal.place)); e.append(s); if (!calm) for (let i = 0; i < 24; i++) { const c = el('i', 'confetti'); c.style.cssText = `left:${(i * 41) % 100}%;background:${['#ffd36b', '#d94f3d', '#2f7a5c', '#2f62a8'][i % 4]};animation-delay:${(i % 8) * 60}ms`; e.append(c) } }
-  e.append(el('h2', '', title)); for (const l of lines) e.append(el('p', '', l)); const b = btn('go', tr('Back to the road'), close); e.append(b); if (again) e.append(btn('go quiet', tr('Try again'), again)); st.append(e); b.focus({ preventScroll: true });
+  if (stars) { const w = el('div', 'stars big', '★'.repeat(stars) + '☆'.repeat(3 - stars)); w.setAttribute('role', 'img'); w.setAttribute('aria-label', `${stars}/3`); e.append(w); chime([784, 988, 1175].slice(0, stars)) } e.append(el('h2', '', title)); for (const l of lines) e.append(el('p', '', l)); const b = btn('go', tr('Back to the road'), close); e.append(b); if (again) e.append(btn('go quiet', tr('Try again'), again)); st.append(e); b.focus({ preventScroll: true });
 }
 
 // ---------- starting out
@@ -175,7 +179,7 @@ function welcome() {
 // changing language starts the page again, so every card and label is rebuilt in it
 function langPick() { const s = el('select', 'search'); s.setAttribute('aria-label', tr('Your language')); for (const [k, name] of LANGS) { const o = el('option', '', name); o.value = k; o.selected = k === P.lang; s.append(o) } s.onchange = () => { P.lang = s.value; store.set(J.pack(P)); try { sessionStorage.setItem('ev-open', sheet.hidden ? 'more' : 'welcome') } catch { } location.reload() }; return s }
 const showTour = () => { try { localStorage.setItem(TOUR, '1') } catch { } tour({ el, btn, world: W }) };
-function walkerPick() { const w = el('div', 'pick row'); for (const [v, t] of [['f1', 'Lucía'], ['hero', 'Mateo']]) { const b = btn('', t, () => { P.walker = v; store.set(J.pack(P)); W?.setWalker(v); for (const x of w.children) x.setAttribute('aria-pressed', x === b) }); b.setAttribute('aria-pressed', P.walker === v); w.append(b) } return w }
+function walkerPick() { const w = el('div', 'pick row'); for (const [v, t] of [['f1', 'Lucía'], ['hero', 'Mateo']]) { const b = btn('', t, () => { P.walker = v; delete P.kit.wear.ropa; store.set(J.pack(P)); redress(); for (const x of w.children) x.setAttribute('aria-pressed', x === b) }); b.setAttribute('aria-pressed', P.walker === v); w.append(b) } return w }
 
 // ---------- study: every word and grammar point
 function drawStudy() {
