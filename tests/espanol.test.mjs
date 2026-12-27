@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import * as J from '../espanol/engine.js';
+import * as J from '../espanol-visual/engine.js';
 const deck = J.makeDeck();
 const learn = (p, level) => { for (const c of deck.cards) if (c.level === level) J.answer(p, c.id, true, 100) };
 
@@ -31,4 +31,4 @@ test('the level exam has 20 questions', () => { for (const r of deck.regions) as
 test('a backup restores, and junk is refused', () => {
   const p = J.fresh(); learn(p, 'a1'); J.earn(p, 50, 20800); assert.deepEqual(J.unpack(J.pack(p), deck), p); assert.equal(J.unpack('{"v":2}', deck), null);
 });
-test('the 80 original A1 exercises are all there', () => { const b = JSON.parse(fs.readFileSync(new URL('../espanol/dele-a1.json', import.meta.url))); assert.equal(b.length, 80) });
+test('the 80 original A1 exercises are all there', () => { const b = JSON.parse(fs.readFileSync(new URL('../espanol-visual/dele-a1.json', import.meta.url))); assert.equal(b.length, 80) });

@@ -1,7 +1,7 @@
 // Builds the small data files Español Visual needs from Madrid Libre and the old DELE page.
 // Run from the repository root: node tools/espanol_assets.mjs
 import fs from 'node:fs'; import zlib from 'node:zlib';
-const M = 'madrid-libre/', read = f => JSON.parse(fs.readFileSync(M + f, 'utf8')), out = (f, o) => { fs.writeFileSync('espanol/' + f, JSON.stringify(o)); console.log(f, Math.round(fs.statSync('espanol/' + f).size / 1024), 'KB') };
+const M = 'madrid-libre/', read = f => JSON.parse(fs.readFileSync(M + f, 'utf8')), out = (f, o) => { fs.writeFileSync('espanol-visual/' + f, JSON.stringify(o)); console.log(f, Math.round(fs.statSync('espanol-visual/' + f).size / 1024), 'KB') };
 
 // characters (Microsoft Rocketbox, MIT): the walkers and the guides, with the few movements used here
 const a = read('people.json'), b = read('people2.json'), pick = (o, ks) => Object.fromEntries(ks.map(k => [k, o[k]]));
@@ -24,6 +24,6 @@ const ground = { sol: hz(-880, 290), mayor: hz(-1211, 435), cibeles: hz(0, 0), a
 out('monuments.json', { pal, ground, horse: read('car.json').horse });
 
 // the 80 original DELE A1 exercises, carried over unchanged from the old page
-const src = fs.existsSync('espanol/clasico.html') ? 'espanol/clasico.html' : 'DELE_A1_Practice.html';
+const src = fs.existsSync('espanol-visual/clasico.html') ? 'espanol-visual/clasico.html' : 'espanol-visual/clasico.html';
 const bank = JSON.parse(fs.readFileSync(src, 'utf8').match(/const BANK=(\[[\s\S]*?\]);\s*\n?\s*(?:const|let|var|function|")/)[1]);
 out('dele-a1.json', bank); console.log(bank.length, 'exercises', pal.length, 'palace walls', ground);

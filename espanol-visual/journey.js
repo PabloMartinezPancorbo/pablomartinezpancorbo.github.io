@@ -174,7 +174,7 @@ async function drawDele() {
   if (!bank) return box.append(el('p', '', 'The exercises couldn’t load. Check your connection and open this tab again.'));
   box.append(el('p', '', 'Original, unofficial exercises. Writing and speaking are for self-assessment or a teacher.'));
   for (const [id, name, pic] of SKILLS) { const all = bank.map((x, i) => [x, i]).filter(([x]) => x.domain === id); if (!all.length) continue; const done = all.filter(([, i]) => P.dele[i] != null).length, b = btn('skill', '', () => drill(all)); b.append(el('i', '', pic), el('b', '', name), el('small', '', `${done} of ${all.length} done`)); box.append(b) }
-  const a = el('a', 'link', 'Open the classic page, with exam mode'); a.href = 'espanol/clasico.html'; const o = el('a', 'link', 'Official exam structure (Instituto Cervantes)'); o.href = 'https://examenes.cervantes.es/es/dele/examenes/a1'; box.append(a, o);
+  const a = el('a', 'link', 'Open the classic page, with exam mode'); a.href = 'clasico.html'; const o = el('a', 'link', 'Official exam structure (Instituto Cervantes)'); o.href = 'https://examenes.cervantes.es/es/dele/examenes/a1'; box.append(a, o);
 }
 function drill(all) {
   const queue = [...all.filter(([, i]) => P.dele[i] !== 1), ...all.filter(([, i]) => P.dele[i] === 1)].slice(0, 10); let n = 0, right = 0;
