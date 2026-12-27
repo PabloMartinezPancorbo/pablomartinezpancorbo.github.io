@@ -12,6 +12,10 @@ for l in open(src / 'sounds.txt', encoding='utf-8'):
     if l == '@kun': cur = None
     elif l.startswith('@'): s, pic, word, who = l[1:].split('|'); sounds.append([s, pic, word, who]); cur = s
     elif l: k, t = l.split(' ', 1); assert k not in story, k; story[k] = [cur or '', t]
+for l in open(src / 'kanji-n2.txt', encoding='utf-8'):
+    l = l.rstrip('\n')
+    if l.startswith('@'): sounds.append(l[1:].split('|'))
+    elif l: k, x = l.split(' ', 1); s, _, _, t = x.split('|'); assert k not in story, k; story[k] = ['' if s == '~' else s, t]
 parts = {l.split(' ')[0]: l.rstrip('\n').split(' ', 2)[1:] for l in open(src / 'parts.txt', encoding='utf-8') if l.strip()}
 see = dict(l.rstrip('\n').split(' ', 1) for l in open(src / 'parts-see.txt', encoding='utf-8')); art = {}
 for l in open(src / 'parts-art.txt', encoding='utf-8'): k, colour, paths = l.rstrip('\n').split(' ', 2); art[k] = [colour, paths]

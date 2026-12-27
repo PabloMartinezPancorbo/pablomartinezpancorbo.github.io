@@ -1184,3 +1184,338 @@
 弱まる The two limp bows (弓) droop: weaken.
 弱める You loosen the bows (弓): weaken it.
 枠 A wooden (木) edge, nine (九) by ten (十): a frame.
+～器 Look for the four mouths 口: four dishes on a table.
+～系 A thread 糸 with a hook on top: everything hangs from one system.
+～圏 A roll of land inside a fence 囗.
+～条 A long thin branch: one line of the law.
+～沿い Water 氵 on one side of you all the way.
+～艘 “So” many boats, counted one by one.
+～帳 A long 長 cloth 巾 folded up into a book.
+～遣い Send words out on the road ⻌, but mind how.
+～振り A hand 扌 swings back after all this time.
+～遍 Walk the road ⻌ all the way round, once more.
+～弁 A lid on your lunch box and an accent on your tongue.
+あいまい “I my” … well, it’s hard to say. Vague.
+扇ぐ “A! Oh, good, a breeze!”
+呆れる A mouth 口 open over a tree 木: I’m speechless.
+あくび “Ah, Cub, he” yawned.
+飽くまで Until まで you’re sick of it 飽く: to the bitter end.
+憧れる A child 童 at heart 忄, longing for something.
+あちらこちら あちら there, こちら here: both.
+あぶる “A bull” turning slowly over the fire.
+あふれる “Ah, who” left the tap on? It’s flooding.
+怪しい A heart 忄 and a hand 又 in the dirt: suspicious.
+粗い Rice 米 that hasn’t been polished: coarse.
+粗筋 The coarse 粗い muscles of the story: just an outline.
+あれこれ That あれ and this これ: this and that.
+慌ただしい A heart 忄 gone wild 荒: hectic.
+いきなり “Icky, Nari!” It landed on me all of a sudden.
+いちいち One, one: one by one, every single time.
+いってきます Go いって and come きます: I’ll be back.
+いってまいります The same, on its best behaviour: まいります is humble.
+威張る Stretch 張る your chest out and boast.
+嫌がる A woman 女 with two things in her hands she doesn’t want.
+いよいよ “Ee, yo! Ee, yo!” The drums get louder: any moment now.
+煎る “Ee, Ru!” The beans jump in the hot pan.
+炒る Fire 火 and few 少 drops of oil: roast it dry.
+飢える Food 飠 that’s only a table 几: nothing on it. Starving.
+うどん Fat white noodles. “Ooh, done!”
+うなずく “Oo, nah, zoo? Cool.” You nod along.
+恨み A heart 忄 that has stopped 艮 on one thing: a grudge.
+恨む The heart 忄 that won’t move on 艮.
+羨む A sheep 羊 and drooling water: you want what they’ve got.
+うろうろ “Uh, row … uh, row …” going round in circles.
+うんと “Oon-to” the top: a great deal.
+ええと “Eh, toe … let me see …”
+応ずる A heart 心 under a roof 广 answers: I’ll respond.
+おおざっぱ “Oh, zap, pah!” Done, roughly.
+おかけください かける is to sit on the edge: please do.
+おかげさまで I stand in your shade かげ: thanks to you.
+おかず “Oh, cars, oo!” The dish next to the rice.
+おかまいなく かまう is to fuss, なく is not.
+怠る Your heart 心 lies under a stand 台: neglect.
+惜しい The heart 忄 thinks of long ago 昔: what a pity.
+お邪魔します 邪魔 is a nuisance. Excuse me for being one.
+脅かす Three strong 力 men over your flesh 月: a threat.
+驚かす Respect 敬 the horse 馬, or it’ll surprise you.
+おはよう 早い is early: “It’s early!”
+おまちどおさま 待ち遠しい, a long wait: sorry!
+おめでたい Your eyes め want to come out出: such good news.
+おやつ やつ was eight o’clock, old time: our three in the afternoon.
+恩恵 Two hearts 心 below: kindness you can’t repay.
+却って It goes 去 away from what you wanted: on the contrary.
+拡充 A hand 扌 makes it wide 広, then fills it.
+拡張 A hand 扌 makes it wide 広 and stretches it 張.
+かけざん かける is ×, さん is sums.
+かしこまりました You kneel, respectful: “Certainly.”
+かじる “Car, jiggle!” A mouse is gnawing the wires.
+塊 A lump of earth 土 with a ghost in it.
+括弧 A hand 扌 holds the words in, like brackets.
+兼ねる One hand holding two bundles of grain 禾: two jobs at once.
+釜 Father 父 stands over the metal 金 rice pot.
+剃刀 A sword 刀 for your chin.
+からかう “Car or cow?” he teases.
+かるた From Portuguese “carta”: cards.
+瓦 It even looks like a curved roof tile.
+冠 Something for the head 元, placed by a hand 寸 under a cover 冖.
+飢饉 Food 飠 twice, and none of it there.
+基礎 A basket on earth 土, and a stone 石: foundations.
+きっかけ “Kick, car, keh!” One kick and the engine starts.
+ぎっしり “Gi-sshh!” The case is so full it groans shut.
+基盤 The earth 土 under everything, on a dish 皿.
+斬る A cart 車 and an axe 斤: one clean cut.
+釘 Metal 金 plus 丁, which looks like a nail.
+櫛 Wood 木 with joints like bamboo 竹: the teeth of a comb.
+くしゃみ “K’SHAA! … me.” A sneeze.
+屑 A roof 尸 over small 小 bits of flesh 月: scraps.
+崩す Two moons 月 under a mountain 山: it tips and falls.
+崩れる The mountain 山 comes down on the two moons 月.
+砕く Stone 石 broken into nine 九 and ten 十 pieces.
+砕ける The stone 石 breaks by itself.
+くたびれる “Coo, tabby, rest.” The cat is worn out.
+くだらない It doesn’t come down 下る to anything: rubbish.
+唇 It trembles 震 above the mouth 口: a lip.
+くっつく “Coots, coo”: two birds stuck side by side.
+くっつける Glue the coots together: attach.
+くどい “Coo, doe, ee …” on and on and on.
+悔やむ The heart 忄 says it every 毎 day: regret.
+くるむ “Coo, room for one more in the blanket.”
+くれぐれも “Clay, clay, mo’ clay”: again and again, please.
+系統 Threads 糸 in both kanji: one line runs through it.
+削る A knife 刂 shaves a little off, the size of the moon 月.
+桁 Wood 木 where you go 行 across: a beam, then a column of numbers.
+謙虚 Words 言 with two hands full and nothing to boast about.
+謙遜 Words 言 from a grandchild 孫 on the road ⻌: humble.
+顕微鏡 A mirror 鏡 for tiny things you see clearly.
+こうして こう this way, して doing: like this.
+焦がす A bird 隹 over the fire 灬: you burnt it.
+焦げる The bird 隹 burns by itself over the fire 灬.
+こしらえる “Co-she, Rah, eh?” They put it together somehow.
+ごちそうさま You ran 走 about for my meal: thank you.
+こちらこそ こそ puts all the weight on こちら: me!
+こっそり “Cosso-ri …” said in a whisper, on tiptoe.
+こないだ この間, said fast.
+ごめんください A gentler ごめん, called at the front door.
+堪える Earth 土 piled up to hold the flood back.
+紺 Thread 糸 dyed a sweet 甘 dark blue.
+こんばんは 今 this, 晩 evening: how is it?
+催促 A person 亻 at your foot 足: hurry up!
+裁縫 Clothes 衣 to cut, thread 糸 to sew.
+遡る Upside down 逆 on the road ⻌: back to the source.
+囁く Three ears 耳 by one mouth 口: a whisper.
+匙 It has a spoon 匕 inside it.
+撮影 A hand 扌 catches the most 最 and the shadow.
+さっさと “Sassa!” The broom goes fast.
+錆 Metal 金 gone blue 青-green: rust.
+錆びる The metal 金 turns while you’re not looking.
+妨げる A woman 女 stands in the way 方.
+さようなら “If it must be so …” Goodbye.
+騒がしい A horse 馬 with an insect 虫 in its ear: what a racket.
+さわやか “Sah, what a yak-ka!” Even the yak smells fresh.
+しいんと The silence says “shiiin”.
+敷く You spread it out in every direction 方.
+茂る Grass 艹 grown over the halberd 戈.
+しつこい “Sheets, coy!” They cling and won’t let go.
+しっぽ “Ship-po!” The tail wags behind the ship.
+しつれいしました 失礼, I lost 失 my manners 礼. Past tense.
+縛る Thread 糸 round and round: tied up.
+しびれる “She be real” still: her foot’s gone to sleep.
+しぼむ “She, boom!” The balloon goes, then shrivels.
+絞る Thread 糸 crossed 交 and twisted: wring it out.
+縞 Thread 糸 running high 高 to low: stripes.
+しみじみ It soaks しみる in twice: you feel it deeply.
+しめた “She met a” hundred-yen coin on the floor. Got it!
+しゃがむ “Sha! Gum!” You squat to look at your shoe.
+しゃっくり “Shak! Koo! Ri!” Hic.
+しゃぶる “Shabby Ru” still sucks his thumb.
+じゃんけん “Jan, ken, pon!” Rock, paper, scissors.
+修繕 Make it good 善 again with thread 糸.
+循環 Go 彳 round in a ring, like blood.
+しょうがない There’s no しょう, no way to do it.
+汁 Water 氵 and ten 十 good things in it: soup.
+芯 The heart 心 of the plant 艹: its core.
+ずうっと ずっと, stretched as long as it feels.
+隙 A hill 阝 with light through a crack between two small 小 stones.
+杉 A tree 木 with three straight strokes 彡: a cedar.
+鈴 Metal 金 that gives orders 令: ding!
+すっきり “Sue’s key, Ri!” Found it. What a relief.
+すまない It isn’t settled 済む: I’m sorry.
+ずらす “Zoo, Russ”: move it along a bit.
+ずらり “Zoo-rah-ri”: animals lined up as far as you can see.
+狡い An animal 犭 crossing 交 you: sly.
+せっせと “Set, set, set”: working without a stop.
+ぜひとも 是非 with と and も to push it: do come!
+迫る White 白 headlights on the road ⻌, getting closer.
+せめて “Say, met” halfway? At least that.
+栓 All 全 of the wood 木 in the hole: a stopper.
+そういえば If いえば you say it そう that way … that reminds me.
+騒々しい Noise 騒, and noise again.
+そうっと “Sooo … t’” said while closing a door on a sleeping baby.
+属する Under one roof 尸 with the insects 虫: you belong.
+そそっかしい “So so, crash!” Careless again.
+そのころ その that, ころ time: in those days.
+そのため その that, ため because of: hence.
+剃る The little brother 弟 with a knife 刂: he’s learning to shave.
+それなのに それ that, なのに and yet.
+それなら それ that, なら if: in that case.
+それはいけませんね いけません, that won’t do: oh dear.
+逸れる A rabbit 免 off on another road ⻌.
+第～ Bamboo 竹 over a younger brother’s 弟 body: number two, and so on.
+滝 Water 氵 in the shape of a dragon 竜.
+蓄える Livestock 畜 under grass 艹: put by for winter.
+ただいま ただいま, “just now” … I’m home.
+但し A person 亻 at dawn 旦: “Yes, but …”
+たちまち “Touch it, much?” It’s gone in an instant.
+ためらう “Tah, me, Ra … oh …” She can’t decide.
+だらしない “Dah! Rush, Nai!” His shirt is hanging out.
+たんす “Tan Sue” keeps her clothes in it.
+誓う Words 言 you’d break 折 your arm for: a vow.
+ちぎる “Chi! Give, Ru!” You tear the bread in two.
+縮む Thread 糸 and an inn 宿: the jumper came back smaller.
+縮める Thread 糸: this time you shrink it.
+縮れる Thread 糸 after the wash: all crinkled.
+ついで “T’, sweet, eh?” While you’re at it, get milk.
+綱 Thread 糸 as strong as a hill: a rope.
+繋がり Thread 糸 at the bottom ties the cart 車 on: a connection.
+潰す Water 氵 and something precious 貴: squashed.
+潰れる Water 氵 got into the shop. It went under.
+つまずく Your つま, toes, meet the step.
+躓く A foot 足 meets a problem 質: you trip.
+爪 It looks like three claws.
+艶 Rich 豊 colour 色: a shine.
+吊る A mouth 口 of a hook, and a cloth 巾 hanging from it.
+吊す Hang the cloth 巾 up.
+凸凹 Look at the shapes: a bump, then a dent.
+でたらめ Throw the dice and say whatever 目 comes out 出.
+どういたしまして “What did I do?” Nothing at all.
+峠 A mountain 山 where up 上 turns to down 下.
+どうせ “Dough, say?” It’ll never rise anyway.
+尖る Small 小 at the top, big 大 at the bottom: a point.
+どきどき Your heart: doki, doki.
+とっくに “Tock!” That was ages ago.
+どっと “Dot, dot, DOT-to!” They all pour in at once.
+整う Bundled, tapped 攵 and made correct 正: ready.
+ともかく “Tom, a car, coo!” Never mind that now.
+丼 A well with something in the middle: your bowl.
+慰める An officer’s heart 心 bends down to comfort you.
+為す Something being done, sparks 灬 flying.
+謎謎 Words 言 that lose you 迷, twice over: a riddle.
+懐かしい A heart 忄 tucked in your clothes 衣: sweet old memories.
+撫でる A hand 扌 over nothing 無, very lightly.
+斜め What’s left 余 in the ladle 斗 tips to one side.
+なにしろ なに what, しろ ever you do: anyhow.
+倣う A person 亻 lets go 放 of his own way and copies.
+なんとなく なん what, となく not exactly: somehow.
+なんとも なん and とも: there’s nothing I can say.
+匂う Something wrapped 勹 with a spoon 匕: smell that!
+にこにこ “Niko-niko”: the sound of a smile.
+濁る Water 氵 with an insect 虫 in it: murky.
+虹 An insect 虫, once a dragon, arched like craft 工 work in the sky.
+睨む Your eye 目, and a child 児 who’s been caught.
+俄 A person 亻 and me 我: suddenly, there you are.
+縫う Thread 糸 that meets itself: sewing.
+ねじ “Neh, Jee!” It won’t turn.
+捩る A hand 扌 gives it a twist.
+狙い An animal 犭 crouching: it has you in its sights.
+狙う The animal 犭 takes aim.
+のこぎり “No co-gi, ri, ri, ri”: the sound of sawing.
+糊 Rice 米 and old 古 water: that’s how glue was made.
+のろのろ “No row, no row”: the boat hardly moves.
+俳句 A person 亻 who is not 非 wordy: seventeen beats.
+這う On the road ⻌, saying 言 “ow, my knees”.
+剥がす A knife 刂 lifts the sticker’s edge.
+ばからしい ばか is a fool, らしい is just like one.
+秤 Grain 禾 made level 平: scales.
+はきはき “Hacky-hacky”: every word clipped and clear.
+はじめまして 初めて, for the first time: nice to meet you.
+斜 The ladle 斗 tips over.
+鉢 Metal 金 and a book 本: a very heavy bowl.
+甚だしい Something sweet 甘 taken to an extreme.
+ばね “Bah, neh!” It bounces off your nose.
+跳ねる A foot 足 and an omen 兆: jump!
+はめる “Ham, eh, Ru?” She fits it into the roll.
+ぴかぴか Pika, pika: sparkling like lightning.
+卑怯 A heart 忄 that goes 去 when things get hard: a coward.
+肘 The flesh 月 a hand’s 寸 length from your wrist.
+ぴたり “Pita, Ri?” It fits the plate exactly.
+ひとまず ひと one, まず first: first things first.
+瞳 A child 童 in your eye 目: your own reflection.
+ひとりでに ひとり alone: the door opened by itself.
+捻る A hand 扌 and a thought 念: turn it over.
+響き A sound 音 from home 郷 that carries.
+響く The sound 音 goes on after the bell.
+膨らます The flesh 月 of a drum: blow it up.
+膨らむ The flesh 月 of a drum, swelling.
+塞がる Cold 寒 earth 土 in the hole: blocked.
+塞ぐ Fill it with earth 土.
+ふざける “Fuzzy, Ken, Ru!” They’re fooling about with a wig.
+無沙汰 無 no, news: “I’m sorry I haven’t written.”
+襖 The clothes 衤 of the inner room 奥: a paper door.
+附属 A hill 阝 with something attached 付.
+蓋 Grass 艹 over a dish 皿: a lid.
+ぶつぶつ “Boots, boots …” he grumbles, looking for them.
+麓 A deer in the woods 林, down where the mountain starts.
+ぶらさげる ぶらぶら is swinging, 下げる is to lower: hang it.
+ふわふわ “Foo-wa, foo-wa”: like a cloud.
+凹む The shape has a dent in it.
+へそ “Heh, so” that’s your belly button.
+隔てる A hill 阝 between you and me.
+箒 Bamboo 竹 over a hand holding a brush: a broom.
+坊さん He looks after one side 方 of the temple’s earth 土.
+坊や The same 坊 as a monk’s: little boys had shaved heads too.
+坊っちゃん 坊 with ちゃん: somebody’s darling son.
+朗らか Good 良 and the moon 月: a bright, cheerful night.
+保健 Keep 保 people 亻 healthy 健.
+彫る Three strokes 彡 of the chisel: carve.
+ぼろ “Boro-boro”: it falls to rags.
+盆 Divide 分 the food on a dish 皿 for the ancestors.
+ほんの～ “Hon, no more”: just a tiny bit.
+まあまあ “Mah, mah”: so-so.
+枕 A tree 木 trunk under your head: a hard pillow.
+まごまご A grandchild, まご, lost in the station. Twice.
+摩擦 Two hands rubbing.
+またぐ “Matta, goo!” She steps over it.
+跨ぐ A foot 足 steps right across.
+まぶた ま is the eye, ふた is a lid.
+稀 Hope 希 for grain 禾 in a bad year: rare.
+岬 A mountain 山 that points out like a shell 甲 into the sea.
+みじめ “Me, Jimmy?” All wet and miserable.
+惨めな A heart 忄 torn in three: miserable.
+みっともない You can’t even look みる at it: shameful.
+醜い Wine 酉 and a ghost: an ugly morning after.
+矛盾 A spear 矛 that pierces anything, a shield nothing can pierce.
+紫 Thread 糸 below: dyed purple, and it stops 止 you.
+姪 A woman 女 who arrives 至 at your door: your niece.
+銘々 Metal 金 with a name 名 on it, one for each.
+恵まれる Ten 十 fields and a heart 心: blessed.
+巡る A river 川 on the road ⻌, going round.
+めちゃくちゃ “Metcha-kutcha”: it even sounds like a mess.
+めっきり “Meh, key, Ri!” It’s got noticeably colder.
+めでたい Worth your eyes め: a happy event.
+めまい Your eyes め dance 舞い: dizzy.
+儲かる A person 亻 who is trusted 信: the money comes in.
+儲ける The person 亻 brings in the money.
+潜る Water 氵 over your husband’s 夫 head: he dives.
+もしかしたら もし if … maybe, just maybe.
+もたれる “Mota, Reh!” Lean on me.
+餅 Food 飠 you pound side by side: rice cake.
+揉む A hand 扌 that makes stiff shoulders soft 柔.
+催し A person 亻 under a mountain 山 of jobs: the party planner.
+盛る Heap it up until it becomes 成 a mountain on the dish 皿.
+やかましい “Yack, a mash!” The neighbours are noisy.
+やかん “Yak on” the stove: the kettle whistles.
+やたらに “Yah, tarra!” He shouts it at everyone.
+やっつける “Yats! Take that!” Finish him off.
+やっぱり やはり, with a little jump: I knew it.
+やむをえない You can’t get えない it to stop やむ.
+悠々 A heart 心 below, in no hurry at all.
+緩い Thread 糸 with slack in it: loose.
+漸く Water 氵 cutting 斬 through rock: at long last.
+よこす “Yo, Cos! Send it over here.”
+蘇る Grass 艹 over a fish 魚 and grain 禾: back to life.
+慶ぶ A deer, a heart 心 and slow steps 夂: a gift for a happy day.
+欄 Wood 木 by the gate 門: a fence, then a column.
+煉瓦 A roof tile 瓦 fired 火 hard.
+ろうそく “Row, sock!” He lights his way to the washing.
+我～ 我 is “I”, ready with a halberd 戈: ours!
+詫びる Words 言 at someone’s house: I’m sorry.
