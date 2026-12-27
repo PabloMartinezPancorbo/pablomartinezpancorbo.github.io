@@ -132,6 +132,7 @@ goshikidama|charm|kotto|4|700|五色の玉|ごしきの たま|Orbs of five colo
 tamasagashi|charm|kotto|5|900|玉さがし鏡|たまさがし かがみ|Orb-finding mirror|Espejo buscador de orbes
 hanafuda|charm|omocha|5|300|花札|はなふだ|Flower cards|Cartas de flores
 manhoru|charm|omocha|5|350|マンホールカード|マンホール カード|Manhole cover cards|Cartas de tapas de alcantarilla
+sumaho|charm|omocha|5|1200|携帯電話|けいたい でんわ|Mobile phone, with apps in Japanese|Teléfono móvil, con apps en japonés
 gemuki|charm|omocha|5|800|携帯ゲーム機|けいたい ゲームき|Pocket game console|Consola de bolsillo
 figyua|charm|omocha|5|650|侍フィギュア|さむらい フィギュア|Samurai figurine|Figura de samurái
 shikidama|charm|omocha|6|900|式神カプセル|しきがみ カプセル|Paper-spirit capsule|Cápsula de espíritu de papel

@@ -1,16 +1,16 @@
 // The road in 3D: a swordsman walks it, and each stop has its own landmark, light and weather.
 import * as T from './vendor/three.module.min.js';
-import { landmark, roofGeo, blob, kit, merge } from './landmarks.js?v=5';
-import { ronin } from './ronin.js?v=11';
+import { landmark, roofGeo, blob, kit, merge } from './landmarks.js?v=6';
+import { ronin } from './ronin.js?v=12';
 import { FOLK, WALL, bigFolk } from './people.js?v=5';
 import { TALL, signSheet, signQuads } from './signs.js?v=1';
-import { ACTS, castOf } from './actors.js?v=4';
+import { ACTS, castOf } from './actors.js?v=5';
 import { painter } from './paint.js?v=4';
-import { greatDragon, stormCloud, wisps, globe, jewel } from './dragon.js?v=3';
+import { greatDragon, stormCloud, wisps, globe, jewel } from './dragon.js?v=4';
 import { ROOM, VEHICLE, inside, LAND, SEA, TOWN } from './rooms.js?v=1';
-import { MANNER } from './foes.js?v=1';
+import { MANNER } from './foes.js?v=2';
 import { flames, fireworks } from './glow.js?v=1';
-import { roomLight } from './masks.js?v=5';
+import { roomLight } from './masks.js?v=6';
 const GAP = 60, clamp = T.MathUtils.clamp, mix = T.MathUtils.lerp, soft = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x) }, col = (a, b, t) => new T.Color(a).lerp(new T.Color(b), t);
 const roadX = z => Math.sin(z * .0092) * 9 + Math.sin(z * .0036 + 1.4) * 14, V = (...a) => new T.Vector3(...a);
 
@@ -121,7 +121,7 @@ gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}` })); sky.renderOrde
     const world = (x, y, z) => g.localToWorld(V(x, y, z)); w.puff = (x, y, z) => { if (!calm) { const v = world(x, y, z); puff(v.x, v.y, v.z, 1) } }; w.steam = (x, y, z) => { if (!calm) { const v = world(x, y, z); for (let i = 0; i < 3; i++) puff(v.x + (i - 1) * .25, v.y + i * .2, v.z, .55, '#f4f6ff') } };
     if (name === 'kaji' && !calm) { const n = 60, a = new Float32Array(n * 3), b = new T.BufferGeometry(); for (let i = 0; i < n; i++) { const q = i * 2.4, r = 1 + (i * 7 % 10) * .28; a.set([Math.cos(q) * r, 1.4 + (i * 3 % 7) * .42, Math.sin(q) * r * .8], i * 3) } b.setAttribute('position', new T.BufferAttribute(a, 3)); const m = new T.Points(b, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { age: { value: 9 }, px: U.px }, vertexShader: 'uniform float age,px;varying float o;void main(){vec3 p=position*age+vec3(0.,-4.6*age*age,0.);vec4 v=modelViewMatrix*vec4(p,1.);o=1.-smoothstep(.25,.62,age);gl_PointSize=px*70./max(1.,-v.z);gl_Position=projectionMatrix*v;}', fragmentShader: 'varying float o;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(mix(vec3(1.,.45,.08),vec3(1.,.95,.7),1.-d),(1.-smoothstep(.3,1.,d))*o);}' })); m.frustumCulled = false; m.position.set(0, .8, .15); g.add(m); w.sparks = () => { m.material.uniforms.age.value = 0; m.rotation.y += 1.3 }; w.age = dt => { m.material.uniforms.age.value += dt } }
     return { g, def, name, P: P2, w } };
-  const acts = new Map(), eraAt = s => leg.era ? mix(leg.era[0], leg.era[1], s / Math.max(1, END)) : 0, actUp = s => { if (s < 0 || s > END || acts.has(s)) return false; const l = []; for (const n of castOf(s + (leg.base || 0), at(s)[1], blocked(s), wetAt(s), eraAt(s), cityAt(s))) { const a = makeAct(n), d = a.def, tight = /lock|pass|frog|bridge|barrier|task|train|boat/.test(blocked(s)), z = -s * GAP + (d.z || (d.wide ? -8.6 : -7)); a.s = s; a.near = tight ? -15 : -4; if (d.crowd) { a.g.position.set(roadX(z - 14) + 2.5, 0, -s * GAP - (tight ? 15 : 9)); a.g.rotation.y = Math.atan2(roadX(z) - roadX(z - 30), 30) } else if (d.roof) { const z2 = -s * GAP - 5; a.g.position.set(roadX(z2) - 5.6, 0, z2); a.g.rotation.y = Math.atan2(roadX(z2) - roadX(z2 - 22), 22) } else if (!d.walks) { a.g.position.set(roadX(z) + d.x + (d.wide ? .9 : 0), d.x > 8 ? lie(roadX(z) + d.x, z) : 0, z); a.g.rotation.y = d.turn || 0 } scene.add(a.g); l.push(a) } acts.set(s, l); return true };
+  const acts = new Map(), eraAt = s => leg.era ? mix(leg.era[0], leg.era[1], s / Math.max(1, END)) : 0, actUp = s => { if (s < 0 || s > END || acts.has(s)) return false; const l = []; for (const n of castOf(s + (leg.base || 0), at(s)[1], blocked(s), wetAt(s), eraAt(s), cityAt(s), meiji(s))) { const a = makeAct(n), d = a.def; a.id = n; const tight = /lock|pass|frog|bridge|barrier|task|train|boat/.test(blocked(s)), z = -s * GAP + (d.z || (d.wide ? -8.6 : -7)); a.s = s; a.near = tight ? -15 : -4; if (d.crowd) { a.g.position.set(roadX(z - 14) + 2.5, 0, -s * GAP - (tight ? 15 : 9)); a.g.rotation.y = Math.atan2(roadX(z) - roadX(z - 30), 30) } else if (d.roof) { const z2 = -s * GAP - 5; a.g.position.set(roadX(z2) - 5.6, 0, z2); a.g.rotation.y = Math.atan2(roadX(z2) - roadX(z2 - 22), 22) } else if (!d.walks) { a.g.position.set(roadX(z) + d.x + (d.wide ? .9 : 0), d.x > 8 ? lie(roadX(z) + d.x, z) : 0, z); a.g.rotation.y = d.turn || 0 } scene.add(a.g); l.push(a) } acts.set(s, l); return true };
   const actTick = (dt, t) => { for (const [s, l] of acts) for (const a of l) { if (a.def.walks) { const v = a.def.walks, span = 42 + a.near, u = (t * v + s * 13) % (span * 2), back = u > span, q = back ? span * 2 - u : u, z = -s * GAP + a.near - span + q, turn = Math.min(1, Math.min(u % span, span - u % span) / (v * .35)); a.g.position.set(roadX(z) + 2.25, 0, z); a.g.rotation.y = Math.atan2(roadX(z + 1) - roadX(z - 1), 2) + (back ? Math.PI : 0) + (1 - soft(turn)) * (u % span < span / 2 ? -1 : 1) * Math.PI / 2 } a.def.tick(a.P, t + s * 3.7, a.w); a.w.age?.(dt); { const clear = guest && !guest.act && !guest.room; if (clear || a.shy) { a.shy = clear; for (const o of Object.values(a.P)) if (o.isObject3D) { o.getWorldPosition(aim); o.visible = !clear || !(aim.z > guest.z - .8 && Math.abs(aim.x - man.position.x) < 4.2) } } } if (power && s <= S.at + 1.5) for (const o of Object.values(a.P)) { const B = o.userData.own?.bend.value; if (!B) continue; if (power === 3) B.x = .85 + Math.sin(t * .9 + s) * .08; else { B.x = power === 1 ? -.16 : .25; o.rotation.z += Math.sin(t * 34 + s) * (power === 1 ? .025 : .01) } } } };
   const wallUp = s => { const kind = blocked(s); if (!kind || walls.has(s)) return; const z = wallZ(s), G = new T.Group(), open = !!trail.open?.(s), w = { G, kind, z, s, t: +open, to: +open, bits: [], doors: [] }, put = (f, x, y, zz, k = 1, ry = 0) => { const o = drawn(f); o.position.set(x, y, zz); o.scale.setScalar(k); o.rotation.y = ry; G.add(o); return o }; G.position.set(roadX(z), 0, z); G.rotation.y = Math.atan2(roadX(z + 1) - roadX(z - 1), 2);
     if (kind === 'bush') { if (!open) for (const [x, zz, k] of [[-3.3, .2, 1.1], [-2.0, -.1, 1.25], [-.68, .25, 1.15], [.68, -.1, 1.25], [2.0, .2, 1.15], [3.3, 0, 1.2]]) { const o = put(WALL.bush, x, 0, zz, k, x * 2.1); w.bits.push({ o, x, z: zz, k }) } }
@@ -282,6 +282,9 @@ gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}` })); sky.renderOrde
     bow: (g2, end2) => later(1.9, u => { const k = soft(u / .22) * (1 - soft((u - .75) / .25)); if (g2.o.userData.own) g2.o.userData.own.bend.value.x = k * .85; if (g2.big) g2.o.position.y = -k * .5 }, end2)
   };
   S.fall = (then, kind) => { const g2 = guest; if (!g2 || calm) return then?.(); g2.adv = g2.tilt = g2.up = 0; g2.gone = true; slowmo = 0; (FALL2[kind || MANNER[g2.who]?.fall] || FALL2.bow)(g2, () => then?.()) };
+  S.casts = s => (acts.get(s) || []).map(a => a.id); // who is about at a stop
+  // a picture of what the camera sees right now
+  S.photo = () => { S.dirty = 1; S.frame(0); return canvas.toDataURL('image/jpeg', .92) };
   // the divine form flies: one fist ahead, the cape streaming behind
   let flyTo = 0, flyK = 0; S.fly = on => { flyTo = on ? 1 : 0; still = 0; S.dirty = 1; if (on) poof(man.position.x, .2, man.position.z, .9, '#fff6d8') }; S.flying = () => flyTo === 1;
   S.gem = n => { const j = gems.find(q => q.userData.n === n); if (!j) return; poof(j.position.x, .2, j.position.z, .4, '#ffe9a0'); scrap(j); gems.splice(gems.indexOf(j), 1) };

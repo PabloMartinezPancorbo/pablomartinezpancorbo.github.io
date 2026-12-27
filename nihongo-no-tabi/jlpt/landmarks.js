@@ -2,7 +2,7 @@
 // Every builder draws near the origin, facing +z, about six metres wide. `fx` holds how much a point sways in the wind, and how much it glows.
 import * as T from './vendor/three.module.min.js';
 import { REAL } from './monuments.js?v=3';
-import { NOW } from './modern.js?v=1';
+import { NOW } from './modern.js?v=2';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z), lerp = T.MathUtils.lerp;
 const INK = '#2a2547', WOOD = '#8a5a3c', DARK = '#4a3040', RED = '#d8402f', GOLD = '#f0b63c', PAPER = '#fff2d6', STONE = '#8f93ab', TILE = '#343a78', WHITE = '#fbf6ee', LEAF = '#3f7a68', PINE = '#2f5a5c', EARTH = '#8d7a68';
 
