@@ -87,6 +87,16 @@ import hashlib
 for x in out['listening']:  # answers are shown in a mixed order
     r = x['o'][x['a']]; x['o'] = sorted(x['o'], key=lambda y: hashlib.md5((x['id'] + y).encode()).hexdigest()); x['a'] = x['o'].index(r)
 
+def talks():  # longer listening: who, picture, line and English, then questions with the lines that answer them, then words to catch
+    out = []
+    for l in open(root / 'jlpt/source/talks.txt', encoding='utf-8'):
+        l = l.rstrip('\n'); k, x = l[:2].strip(), l[2:].split('|')
+        if k == '#': out.append(dict(zip(('id', 'lv', 'place', 'ja', 'en'), x), lines=[], qs=[], words=[]))
+        elif k in ('m', 'f'): out[-1]['lines'].append([k, *x]); assert len(x) == 3, l
+        elif k == '?': a, b = map(int, x[0].split('-')); o = x[2].split(';'); r = o[0]; o.sort(key=lambda y: hashlib.md5((x[1] + y).encode()).hexdigest()); out[-1]['qs'].append({'q': x[1], 'o': o, 'a': o.index(r), 'why': x[3], 'at': [a - 1, b]})
+        elif k == '!': out[-1]['words'].append(x); assert len(x) == 3, l
+    return out
+out['talks'] = talks()
 out['sheets'] = json.load(open(root / 'jlpt/source/sheets.json', encoding='utf-8'))
 def exam(path):  # the right answer is written first; the options are then put in a fixed, mixed order
     import hashlib; secs, passage = [], ''
