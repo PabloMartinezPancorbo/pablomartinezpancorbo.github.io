@@ -3,7 +3,7 @@ import * as J from './engine.js';
 import { LANGS, t as tr, use, guess } from './i18n.js';
 import { hall } from './hall.js';
 import { result } from './exams.js';
-import { intro, tour } from './tour.js';
+import { intro, tour } from './tour.js?v=7';
 
 const KEY = 'espanol-camino', calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }, btn = (cls, text, go) => { const b = el('button', cls, text); b.type = 'button'; if (go) b.onclick = go; return b };
@@ -34,7 +34,7 @@ document.body.append(nav);
 function open(id) { for (const [k, p] of Object.entries(pages)) p.classList.toggle('on', k === id); for (const b of nav.children) b.dataset.tab === id ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); ({ camino: draw, study: drawStudy, dele: drawDele, more: drawMore })[id](); scrollTo(0, 0); if (id === 'camino') W?.size() }
 
 // ---------- the road
-pages.camino.innerHTML = `<div class="road" id="road"><canvas aria-label="${tr('Your character walking through Madrid. Drag to look around.')}" role="img"></canvas><p class="loading" id="loading">${tr('Walking into Madrid…')}</p><div class="top"><div class="where"><b id="place" lang="es"></b><span id="topic" aria-live="polite"></span></div><button type="button" class="goal" id="goal"></button></div><div class="bubble" id="bubble" hidden><p lang="es"></p></div><button type="button" class="step prev" aria-label="${tr('Look back along the road')}">${icon('left')}</button><button type="button" class="step next" aria-label="${tr('Look ahead along the road')}">${icon('right')}</button></div><div class="cards"><section class="card" id="next"></section><section class="card" id="levels"></section><section class="card wide" id="book"></section><section class="card wide" id="stats"></section></div>`;
+pages.camino.innerHTML = `<div class="road" id="road"><canvas aria-label="${tr('Your character walking through Madrid. Drag to look around.')}" role="img"></canvas><p class="loading" id="loading">${tr('Walking into Madrid…')}</p><div class="top"><div class="where"><b id="place" lang="es"></b><span id="topic" aria-live="polite"></span></div><button type="button" class="goal" id="goal"></button></div><div class="bars" aria-hidden="true"><i></i><i></i><p><small></small><b lang="es"></b></p></div><div class="bubble" id="bubble" hidden><p lang="es"></p></div><button type="button" class="step prev" aria-label="${tr('Look back along the road')}">${icon('left')}</button><button type="button" class="step next" aria-label="${tr('Look ahead along the road')}">${icon('right')}</button></div><div class="cards"><section class="card" id="next"></section><section class="card" id="levels"></section><section class="card wide" id="book"></section><section class="card wide" id="stats"></section></div>`;
 let W = null, look = null;
 const spot = () => J.here(P, deck);
 function place() {
@@ -46,17 +46,19 @@ function place() {
 { const lookAt = d => { const i = Math.max(0, Math.min(deck.stops.length - 1, (look ?? spot().stop) + d)); look = i === spot().stop ? null : i; W?.peek(look); place() };
   $('.step.prev').onclick = () => lookAt(-1); $('.step.next').onclick = () => lookAt(1); }
 // a picture stands in until the 3D scene is ready: the last thing seen here, or the opening view of Sol
-const SNAP = 'espanol-camino-view', road = $('#road');
-{ let snap = null; try { snap = JSON.parse(localStorage.getItem(SNAP)) } catch { } const at = J.walked(P, deck); if (snap && Math.abs(snap.at - at) < .6 && snap.who === P.walker) road.style.backgroundImage = `url(${snap.src})`; else if (at < .6) road.style.backgroundImage = `url(${new URL('./3d/sol.webp', import.meta.url)})`; else road.classList.add('plain') }
+const SNAP = 'espanol-camino-view-7', road = $('#road');
+{ let snap = null; try { snap = JSON.parse(localStorage.getItem(SNAP)) } catch { } const at = J.walked(P, deck); if (snap && Math.abs(snap.at - at) < .6 && snap.who === P.walker) road.style.backgroundImage = `url(${snap.src})`; else if (at < .6) road.style.backgroundImage = `url(${new URL('./3d/sol.webp?v=7', import.meta.url)})`; else road.classList.add('plain') }
+// on the walk to the next stop the picture goes wide, like a film, and names the place ahead
+let filming = false; const film = () => { const on = W.walking && look == null && !calm; if (on === filming) return; filming = on; if (on) { const s = deck.stops[Math.round(W.at)]; $('.bars small').textContent = `${s.level.toUpperCase()} · ${s.n + 1}/8`; $('.bars b').textContent = s.place } road.classList.toggle('cine', on) };
 const keepView = () => { try { localStorage.setItem(SNAP, JSON.stringify({ at: J.walked(P, deck), who: P.walker, src: W.picture() })) } catch { } };
 const TOUR = 'espanol-camino-tour', toured = () => { try { return localStorage.getItem(TOUR) } catch { return '1' } };
 let arrived; const arriving = new Promise(r => arrived = r);
 (async () => {
   const cv = $('#road canvas');
   try {
-    const { world } = await import('./road.js'); W = world(cv, deck.stops, { calm, walker: P.walker }); window.EV = W;
+    const { world } = await import('./road.js?v=7'); W = world(cv, deck.stops, { calm, walker: P.walker }); window.EV = W;
     W.go(J.walked(P, deck), true); W.size(); new ResizeObserver(() => W.size()).observe(cv);
-    let lastT = performance.now(), still = 0; const loop = t => { const dt = Math.min(.05, (t - lastT) / 1000); lastT = t; if (!document.hidden && pages.camino.classList.contains('on') && sheet.hidden && W.ready && !window.evHold) { W.frame(dt); if (look == null && !W.walking && !W.drag) { if ((still += dt) > 2 && still < 90) { still = 99; keepView() } } else still = 0 } requestAnimationFrame(loop) };
+    let lastT = performance.now(), still = 0; const loop = t => { const dt = Math.min(.05, (t - lastT) / 1000); lastT = t; if (!document.hidden && pages.camino.classList.contains('on') && sheet.hidden && W.ready && !window.evHold) { W.frame(dt); film(); if (look == null && !W.walking && !W.drag) { if ((still += dt) > 2 && still < 90) { still = 99; keepView() } } else still = 0 } requestAnimationFrame(loop) };
     await W.load(); W.frame(0); road.classList.add('live'); $('#loading').hidden = true; requestAnimationFrame(loop); document.documentElement.dataset.road = 'ready';
   } catch (e) { console.error(e); $('#loading').textContent = tr('The 3D road couldn’t load on this device. Your lessons still work.'); road.classList.add('plain'); document.documentElement.dataset.road = 'failed: ' + e.message }
   arrived();
@@ -231,4 +233,4 @@ open('camino');
 let to = null;
 try { to = sessionStorage.getItem('ev-open'); sessionStorage.removeItem('ev-open'); if (to === 'more') open('more'); else if (to === 'welcome') welcome() } catch { }
 // back from a language change there is no opening; otherwise it plays, and a first visit goes on to the tour
-if (to) $('#intro')?.remove(); else intro(arriving, !begun).then(() => { if (!begun && !toured() && sheet.hidden && pages.camino.classList.contains('on')) showTour() });
+if (to) $('#intro')?.remove(); else intro(arriving, !begun, () => W?.reveal?.()).then(() => { if (!begun && !toured() && sheet.hidden && pages.camino.classList.contains('on')) showTour() });

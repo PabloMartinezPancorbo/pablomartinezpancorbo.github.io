@@ -2,10 +2,10 @@
 import { t } from './i18n.js';
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = ms => new Promise(r => setTimeout(r, ms));
-export async function intro(ready, first) { // plays until the road is ready; a tap skips it
+export async function intro(ready, first, lift) { // plays until the road is ready; a tap skips it
   const box = document.querySelector('#intro'); if (!box) return;
   const tap = new Promise(r => box.addEventListener('pointerdown', r, { once: true })), least = first && !calm ? Math.max(0, 2600 - performance.now()) : 0;
-  await Promise.race([tap, Promise.all([ready, wait(least)]), wait(7000)]); box.classList.add('out'); setTimeout(() => box.remove(), calm ? 0 : 650); await wait(calm ? 0 : 450);
+  await Promise.race([tap, Promise.all([ready, wait(least)]), wait(7000)]); box.classList.add('out'); lift?.(); setTimeout(() => box.remove(), calm ? 0 : 650); await wait(calm ? 0 : 450);
 }
 
 const STEPS = [
