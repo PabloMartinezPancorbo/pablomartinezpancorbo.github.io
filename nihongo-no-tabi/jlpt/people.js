@@ -2,7 +2,10 @@
 const PI = Math.PI, INK = '#1b1830', GOLD = '#e8b040', SKIN = ['#e3ab87', '#f6cfb2'], WHITE = ['#e9e4dc', '#fffdf6'], WOOD = ['#6a4028', '#a8744a'], RED = ['#a8261c', '#e0432c'], STRAW = ['#c9974a', '#f6d793'], STONE = ['#6d6a72', '#a5a09c'];
 
 // a grown person in a kimono (or a suit), with a face, hands and feet
+// a stoop or a bow: everything above the waist turns forward together, so the head and hands stay on the body
+export function stoop(parts, waist, a) { const S2 = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x) }; for (const g of parts) { const p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i++) { const y = p.getY(i), z = p.getZ(i), t = a * S2((y - waist + .14) / .34), c = Math.cos(t), s = Math.sin(t); p.setY(i, waist + (y - waist) * c - z * s); p.setZ(i, (y - waist) * s + z * c); const b = n.getY(i), d = n.getZ(i); n.setY(i, b * c - d * s); n.setZ(i, b * s + d * c) } } }
 export function person(k, o = {}) {
+  if (o.lean) { const n = k.parts.length; person(k, { ...o, lean: 0 }); return stoop(k.parts.slice(n), (o.y || 0) + .95 * (o.k || 1), o.lean) }
   const s = o.k || 1, skin = o.skin || SKIN, robe = o.robe || ['#33407e', '#5669b4'], y0 = o.y || 0, P = (x, y, z) => [x * s, y0 + y * s, z * s], lean = o.lean || 0, D = lean * .3;
   // feet, robe, sash, collar
   for (const a of [-1, 1]) { k.blob(.09 * s, o.feet || skin, { p: P(a * .11, .06, .05), k: [.85, .6, 1.5], rough: .02 }); k.box(.14 * s, .03 * s, .28 * s, o.sole || STRAW[0], { p: P(a * .11, .015, .05) }) }
@@ -25,7 +28,7 @@ export const at = (k, x, z, turn, draw, y = 0, s = 1) => { const n = k.parts.len
 const stick = (k, x, h, z = .42) => k.tube([[x, 0, z], [x + .01, h * .5, z], [x, h, z - .02]], .028, WOOD, { n: 5 });
 const flame = (k, x, y, z, r, c) => { for (let i = 0; i < 4; i++) k.blob(r * (1 - i * .2), c, { p: [x, y + i * r * .8, z], d: 1, glow: 1, sway: .06 + i * .05 }) };
 export const FOLK = {
-  obaa: k => { person(k, { k: .84, lean: .5, robe: ['#5a4a6a', '#8f7aa4'], obi: '#c9a45a', hair: '#cfd0dc', style: 'bun', smile: 1, old: 1, hold: 1, pattern: '#b8a4d0' }); stick(k, .31, 1.05, .52) },
+  obaa: k => { person(k, { k: .84, lean: .5, robe: ['#5a4a6a', '#8f7aa4'], obi: '#c9a45a', hair: '#cfd0dc', style: 'bun', smile: 1, old: 1, hold: 1, pattern: '#b8a4d0' }); stick(k, .31, .9, .42) },
   nou: k => { person(k, { robe: ['#3f5a6a', '#6f93a4'], obi: '#e8dcc0', skin: ['#b87a52', '#dca278'], hair: INK, hat: 'straw', smile: 1, hold: 1 }); stick(k, .36, 1.75); for (let i = 0; i < 4; i++) k.box(.03, .2, .03, STONE, { p: [.24 + i * .08, 1.66, .4] }); k.box(.32, .04, .04, STONE, { p: [.36, 1.77, .4] }) },
   ko: k => { person(k, { k: .66, robe: ['#c8502a', '#f0905a'], obi: '#fff2c8', hair: INK, blush: 1, wave: 1, pattern: '#fff2c8' }); k.tube([[-.24, .66, .24], [-.3, 1.0, .26]], .012, WOOD, { n: 3 }); for (let i = 0; i < 6; i++) k.blob(.06, ['#e8402c', '#f4c23a', '#3a7ae8'][i % 3], { p: [-.3 + Math.cos(i * 1.047) * .1, 1.06 + Math.sin(i * 1.047) * .1, .28], k: [1, 1, .3], d: 1, sway: .03 }) },
   ryo: k => { person(k, { robe: ['#1d3a5c', '#3f6a98'], obi: '#f4efe4', skin: ['#a8683f', '#cf9063'], hair: INK, hat: 'cloth', hold: 1 }); k.tube([[.36, .5, .46], [.4, 1.6, .5], [.5, 2.9, .9]], .02, ['#8a6a3a', '#d8b878'], { n: 10 }); for (let i = 0; i < 2; i++) k.blob(.11, ['#7a9ab8', '#d8e8f4'], { p: [-.34, .74 - i * .22, .3], k: [.45, 1.5, .8], rough: .02 }).cone(.07, .1, '#7a9ab8', { p: [-.34, .55 - i * .22, .3], k: [.4, 1, 1], n: 6 }) },
