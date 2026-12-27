@@ -1,9 +1,10 @@
 // The dressing room: the traveller on a turntable, and small pictures of everything on sale.
 import * as T from './vendor/three.module.min.js';
 import { kit, merge } from './landmarks.js?v=4';
-import { painter } from './paint.js?v=2';
-import { ronin } from './ronin.js?v=6';
+import { painter } from './paint.js?v=3';
+import { ronin } from './ronin.js?v=7';
 import { buildMask, roomLight } from './masks.js?v=4';
+import { jewel } from './dragon.js?v=1';
 import { SHOE, BAG, CHARM, FOOD, hat, hair, scroll, blade, scabbard } from './gear.js?v=4';
 export function studio(calm) {
   const canvas = document.createElement('canvas'), ren = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true }), scene = new T.Scene(), small = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .05, 60), { U, paint, inkLine, steps } = painter(); ren.outputColorSpace = T.SRGBColorSpace; const env = roomLight(ren), mat = paint({ vertexColors: true, side: T.DoubleSide }, true), ink = inkLine(.0075), inkS = inkLine(.008); U.lamps.value = .8;
@@ -25,7 +26,7 @@ export function studio(calm) {
     else if (g.slot === 'outfit') { const m = ronin(mat, inkS, { ...look, outfit: g.id, bag: '', charm: '' }, env2); m.root.rotation.y = Math.PI + .5; G.add(m.root); G.add(...m.scarf); m.update(.016, 1, false, true); m.scarf.forEach(s => s.visible = false); done.push(() => m.dispose()); aim = [0, .98, 0]; from = [0, 1.3, -5] }
     else if (g.slot === 'hair' || g.slot === 'dye') { put(k => { k.ball(.155, '#f0c3a4', { p: [0, .16, -.01], k: [.94, 1.1, 1] }); hair(k, g.slot === 'hair' ? g.id : look.hair, g.slot === 'dye' ? g.id : look.dye) }); G.rotation.y = Math.PI + .7; aim = [0, .02, 0]; from = [0, .25, -2.1] }
     else if (g.slot === 'hat') { put(k => hat(k, g.id)); aim = [0, .1, 0]; from = [.6, 1.1, -3] } else if (g.slot === 'shoes') { put(k => SHOE[g.id](k)); G.rotation.y = -.95; G.scale.setScalar(2.9); aim = [0, .05, 0]; from = [0, .9, -2.9] } else if (g.slot === 'sword') { put(k => blade(k, g.id)); G.children.forEach(m => { m.position.set(0, .09, .45); m.rotation.x = .3 }); const n = G.children.length; put(k => scabbard(k, g.id)); G.children.slice(n).forEach(m => { m.position.set(.1, -.1, -.3); m.rotation.x = .3 }); aim = [0, 0, 0]; from = [-2.7, .5, -.4] }
-    else if (g.slot === 'bag') { put(BAG[g.id]); aim = [0, 0, 0]; from = [.8, .5, 2] } else if (g.slot === 'charm') { put(CHARM[g.id]); from = [.4, .35, -3.1] } else if (g.slot === 'trick') { put(k => scroll(k, g.id)); from = [.5, .5, -2.9] } else { put(FOOD[g.id]); aim = [0, -.05, 0]; from = [.4, 1.5, -2.6] }
+    else if (g.slot === 'bag') { put(BAG[g.id]); aim = [0, 0, 0]; from = [.8, .5, 2] } else if (g.slot === 'charm') { put(CHARM[g.id]); from = [.4, .35, -3.1] } else if (g.slot === 'gem') { put(k => jewel(k, +g.id.at(-1) - 1)); aim = [0, .3, 0]; from = [.3, .75, -1.9]; G.rotation.y = Math.PI } else if (g.slot === 'trick') { put(k => scroll(k, g.id)); from = [.5, .5, -2.9] } else { put(FOOD[g.id]); aim = [0, -.05, 0]; from = [.4, 1.5, -2.6] }
     small.add(G); c.position.set(...from); c.lookAt(...aim); r2.render(small, c); small.remove(G); done.forEach(f => f()); const url = can2.toDataURL('image/webp', .9); pics.set(key, url); return url };
   const dead = S.dead; S.dead = () => { dead(); r2?.dispose(); r2?.forceContextLoss() }; return S;
 }
