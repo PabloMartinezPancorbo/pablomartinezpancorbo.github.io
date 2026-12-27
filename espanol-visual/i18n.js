@@ -1,5 +1,5 @@
 // The learner's own language. English is written into the app; every other language is a file in i18n/, loaded when chosen.
-export const LANGS = [['en', 'English']];
+export const LANGS = [['en', 'English'], ['fr', 'Français'], ['de', 'Deutsch'], ['it', 'Italiano'], ['pt', 'Português'], ['ru', 'Русский'], ['ar', 'العربية'], ['zh', '中文'], ['ja', '日本語']];
 let ui = {}; export let lang = 'en';
 export const guess = () => { for (const l of navigator.languages || []) { const k = l.slice(0, 2).toLowerCase(); if (LANGS.some(x => x[0] === k)) return k } return 'en' };
 export const t = (s, v) => { let o = ui[s] ?? s; if (v) for (const k in v) o = o.replaceAll(`{${k}}`, v[k]); return o };

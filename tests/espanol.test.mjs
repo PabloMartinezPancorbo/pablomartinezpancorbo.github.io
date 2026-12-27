@@ -45,3 +45,14 @@ test('every level has one full exam that can be passed or failed', async () => {
   assert.equal(result({ read: 25, write: 25, listen: 15, speak: 14 }).pass, false);
   assert.equal(result({ read: 25, write: 25, listen: 25 }).pass, false);
 });
+
+test('every language covers the whole course and every label', async () => {
+  const { LANGS, apply } = await import('../espanol-visual/i18n.js'), en = Object.keys((await import('../espanol-visual/i18n/fr.js')).default.ui);
+  assert.equal(LANGS.length, 9);
+  for (const [code] of LANGS.slice(1)) {
+    const L = (await import(`../espanol-visual/i18n/${code}.js`)).default, d = (await import('../espanol-visual/engine.js')).makeDeck(); apply(L, d);
+    assert.deepEqual(Object.keys(L.ui), en, code); assert.deepEqual([L.words.length, L.gaps.length, L.topics.length, L.grammar.length, L.levels.length], [400, 120, 40, 40, 5], code);
+    for (const c of d.cards) assert.ok(c.en, `${code} ${c.id}`);
+    for (const [k, v] of Object.entries(L.ui)) assert.deepEqual((v.match(/\{\w+\}/g) || []).sort(), (k.match(/\{\w+\}/g) || []).sort(), `${code}: ${k}`);
+  }
+});
