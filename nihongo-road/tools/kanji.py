@@ -15,6 +15,14 @@ for l in open(src / 'sounds.txt', encoding='utf-8'):
 parts = {l.split(' ')[0]: l.rstrip('\n').split(' ', 2)[1:] for l in open(src / 'parts.txt', encoding='utf-8') if l.strip()}
 see = dict(l.rstrip('\n').split(' ', 1) for l in open(src / 'parts-see.txt', encoding='utf-8')); art = {}
 for l in open(src / 'parts-art.txt', encoding='utf-8'): k, colour, paths = l.rstrip('\n').split(' ', 2); art[k] = [colour, paths]
+# the second set is drawn on a 100 by 100 square that the strokes are centred in; @x,y,r is a circle and a leading ! means filled
+TINT = dict(p='#ffe0c6', g='#d9efc9', z='#e3e4ec', b='#f1e0c6', s='#dde3ee', t='#ecdcc8', y='#ffeab0', r='#ffd6cf', v='#e4e0fb', w='#cfe8f8', u='#f4f2ec', o='#ffd2a6')
+def eyes(paths):  # dots are drawn thicker, so they go in a piece of their own
+    out, dots = [], []
+    for p in paths.split('|'): dots += re.findall(r'M[-\d. ]+h1(?=M|$)', p); p = re.sub(r'M[-\d. ]+h1(?=M|$)', '', p); out += [p] if p not in ('', '!') else []
+    return '|'.join(out + ([''.join(dots)] if dots else []))
+circle = lambda m: 'M{0} {1}a{2} {2} 0 1 0 .1 0Z'.format(*[float(x) if '.' in x else int(x) for x in (m[1], str(float(m[2]) - float(m[3])), m[3])])
+for l in open(src / 'parts-art-more.txt', encoding='utf-8'): k, tint, paths = l.rstrip('\n').split(' ', 2); art[k] = [TINT[tint], eyes(re.sub(r'@(-?[\d.]+),(-?[\d.]+),([\d.]+)', circle, paths)), 1]
 made = {k: list(dict.fromkeys(u[0] for u in strokes[k] if u[0] in parts)) for k in story}; out = {}
 for p in see:
     where = [k for k in story if p in made[k] and k != p]; own = strokes.get(p); pool = [k for k in strokes if any(u[0] == p for u in strokes[k])]
