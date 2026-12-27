@@ -4,6 +4,7 @@
 - Palace walls in `3d/cibeles.bin` come from building data by Ayuntamiento de Madrid and Dirección General del Catastro, via the Madrid Interactive Atlas by Daniel Almazán, under the terms of each source.
 - Monuments, scenery, and the rooms, bus, cars and bicycles of “Vida real” are built from `../madrid-libre/`, used here by its owner. See `../madrid-libre/LICENSE.md`.
 - The passages by Cervantes, Quevedo and García Lorca are in the public domain in Spain. Their translations and versions in present-day Spanish were written for this app (Letras).
+- The stadium in `lugares.js` follows `../madrid-libre/js/bernabeu.js`. The comedians Pico and Pala and their sketches, the shops, the players and the celebrities were invented for this app.
 - 3D: three.js (MIT).
 
 ```

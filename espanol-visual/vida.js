@@ -1,7 +1,7 @@
 // More of Vida real: shopping and eating, getting about, trouble, friends, work from the first job to closing a deal, and a night of reading.
 // Written like the scenes in life.js. In the cast, n is the name shown, with the place the person has come from.
-import { e, F, pick, one, num, euros, tag } from './life.js?v=13';
-import { GENTE, AUTORES, PASAJES } from './letras.js?v=13';
+import { e, F, pick, one, num, euros, tag } from './life.js?v=14';
+import { GENTE, AUTORES, PASAJES } from './letras.js?v=14';
 
 const SEAT = [['biz', [-4.08, -.12, .9], 1.57, 'sit']];
 export const MORE = [

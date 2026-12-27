@@ -1,6 +1,6 @@
 // Rewards: stars, titles, coins, power, and everything the shops sell. No page code here.
 // Coins are never stored: they are worked out from the study record, less the price of what you own.
-import { e, F } from './life.js?v=13';
+import { e, F } from './life.js?v=14';
 
 // ---------- titles by stars, and the power that wakes with each level passed
 export const TITLES = [[0, 'Turista', e`Tourist`], [5, 'Caminante', e`Walker`], [15, 'Aprendiz', e`Apprentice`], [30, 'Estudiante', e`Student`], [50, 'Intérprete', e`Interpreter`], [75, 'Cronista de la Villa', e`Chronicler of the city`], [105, 'Guía de Madrid', e`Guide to Madrid`], [140, 'Gato de honor', e`Honorary “cat”: a true Madrilenian`], [175, 'Pluma de oro', e`Golden pen`], [215, 'Alma de Madrid', e`Soul of Madrid`], [250, 'Leyenda', e`Legend`]];
