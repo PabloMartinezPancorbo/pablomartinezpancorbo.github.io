@@ -11,6 +11,9 @@ learning. Read `madrid-libre/README.md` before changing it. Any new text must be
 And Nihongo Road in `nihongo-road/`: a Japanese course from kana to JLPT N3. Its content is built
 from `nihongo-road/jlpt/source`; run `node --test nihongo-road/tests/*.test.js` after a change.
 
+And Ice Cream World in `ice-cream-world/`: a 3D ice cream factory that explains AWS networking. Read its
+`README.md` first; run `node ice-cream-world/tests/sim.test.mjs` after changing `js/sim.js`.
+
 ## Retro RL Gym research
 
 Before changing how an agent learns or is evaluated, read `gym/RESEARCH.md`. It holds:
