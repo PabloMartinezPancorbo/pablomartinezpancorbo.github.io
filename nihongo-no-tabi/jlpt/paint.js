@@ -1,5 +1,9 @@
 // The look of a woodblock print: flat steps of shade, a thin rim of light, ink outlines, moving cloth and glowing lamps.
 import * as T from './vendor/three.module.min.js';
+// Haze as in ink paintings: far things pale but keep their outline. Only at the very edge of the world do they melt into the sky.
+T.ShaderChunk.fog_fragment = `#ifdef USE_FOG
+	float fogFactor=smoothstep(fogNear,fogFar,vFogDepth)*.8;fogFactor+=(1.-fogFactor)*smoothstep(300.,425.,vFogDepth);gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,fogFactor);
+#endif`;
 const soft = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x) };
 export function painter() {
   const U = { t: { value: 0 }, wind: { value: 1 }, lamps: { value: .6 }, rim: { value: new T.Color('#ffd9b8') }, light: { value: new T.Color('#fff') }, px: { value: 1 } };

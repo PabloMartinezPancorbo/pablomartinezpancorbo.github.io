@@ -9,6 +9,7 @@ kasa|1|笠屋|かさや|Hat maker|Sombrerería
 gofuku|1|呉服屋|ごふくや|Kimono shop|Tienda de kimonos
 men|1|面屋|めんや|Mask carver|Tallador de máscaras
 kami|1|髪結い床|かみゆいどこ|Hairdresser|Peluquería
+hoju|1|宝珠堂|ほうじゅどう|Wish jewels|Joyas de los deseos
 kaji|1|刀鍛冶|かたなかじ|Swordsmith|Forja de espadas
 nin|2|忍具屋|にんぐや|Ninja supplies|Artículos ninja
 kotto|3|骨董屋|こっとうや|Curiosities|Antigüedades
@@ -141,6 +142,13 @@ kawarimi|trick|nin|2|500|分身丸太の巻物|ぶんしん まるたの まき�
 shurikentrick|trick|nin|3|450|手裏剣投げの巻物|しゅりけん なげの まきもの|Scroll: throwing stars|Pergamino: lanzar estrellas
 fukyu|trick|nin|3|800|渦玉の巻物|うずだまの まきもの|Scroll: whirling orb|Pergamino: orbe giratorio
 ryujin|trick|nin|6|1600|水龍の巻物|すいりゅうの まきもの|Scroll: water dragon|Pergamino: dragón de agua
+hoju1|gem|hoju|1|250|赤い宝珠|あかい ほうじゅ|Red wish jewel|Joya roja de los deseos
+hoju2|gem|hoju|1|300|橙色の宝珠|だいだいいろの ほうじゅ|Orange wish jewel|Joya naranja de los deseos
+hoju3|gem|hoju|2|400|黄色い宝珠|きいろい ほうじゅ|Yellow wish jewel|Joya amarilla de los deseos
+hoju4|gem|hoju|3|500|緑の宝珠|みどりの ほうじゅ|Green wish jewel|Joya verde de los deseos
+hoju5|gem|hoju|4|650|水色の宝珠|みずいろの ほうじゅ|Pale blue wish jewel|Joya celeste de los deseos
+hoju6|gem|hoju|5|800|青い宝珠|あおい ほうじゅ|Blue wish jewel|Joya azul de los deseos
+hoju7|gem|hoju|6|1000|紫の宝珠|むらさきの ほうじゅ|Purple wish jewel|Joya morada de los deseos
 mizunomi|food|chaya|0|5|水|みず|Water|Agua
 ryokucha|food|chaya|0|10|緑茶|りょくちゃ|Green tea|Té verde
 onigiri|food|chaya|0|12|おにぎり|おにぎり|Rice ball|Bola de arroz
@@ -172,7 +180,9 @@ kinsoba|food|chaya|7|*|金箔そば|きんぱく そば|Gold leaf soba|Soba con 
   const earned = (points, stamps, gates, k) => Math.floor(points / 2) + stamps * 30 + gates * 250 + k.bonus, purse = (points, stamps, gates, k) => Math.max(0, earned(points, stamps, gates, k) - k.spent);
   const has = (k, g, tier) => g.shop === 'start' || (g.prize ? tier >= g.tier : k.own.includes(g.id)), open = (g, tier) => g.shop !== 'start' && !g.prize && tier >= g.tier;
   const worn = k => ({ ...NONE, ...k.wear }), stage = tier => tier < 2 ? 0 : tier < 3 ? 1 : tier < 7 ? 2 : 3;
-  function buy(k, id, coins, tier) { const g = byId[id]; if (g?.slot === 'food' && g.prize && tier >= g.tier && !k.meal) { k.meal = id; return true } if (!g || !open(g, tier) || coins < g.price || (g.slot !== 'food' && has(k, g, tier)) || (g.slot === 'food' && k.meal)) return false; k.spent += g.price; if (g.slot === 'food') k.meal = id; else { k.own.push(id); k.wear[g.slot] = id } return true }
+  function buy(k, id, coins, tier) { const g = byId[id]; if (g?.slot === 'food' && g.prize && tier >= g.tier && !k.meal) { k.meal = id; return true } if (!g || !open(g, tier) || coins < g.price || (g.slot !== 'food' && has(k, g, tier)) || (g.slot === 'food' && k.meal)) return false; k.spent += g.price; if (g.slot === 'food') k.meal = id; else { k.own.push(id); if (g.slot !== 'gem') k.wear[g.slot] = id } return true }
+  // the seven jewels: which are his, and letting them go once the wishes are made
+  const gems = k => goods.filter(g => g.slot === 'gem').map(g => k.own.includes(g.id)), spendGems = k => { k.own = k.own.filter(id => byId[id].slot !== 'gem') };
   // a meal pays off after the next lesson or review: twice its price, or 60 for a golden one
   const digest = k => { const g = byId[k.meal]; if (!g) return 0; const n = g.prize ? 60 : g.price * 2; k.bonus += n; k.eaten++; k.meal = ''; return n };
 
@@ -183,6 +193,6 @@ kinsoba|food|chaya|7|*|金箔そば|きんぱく そば|Gold leaf soba|Soba con 
   const PART = { は: 'wa', へ: 'e', を: 'o', が: 'ga', に: 'ni', の: 'no' }, KEEP = /^(この|その|あの|どの|.*もの|.*おに|かに)$/;
   const romaji = t => t.split(' ').map(w => { const [, a, b] = w.match(/^(.*?)([。、！？…「」]*)$/); let x; if (/^(こんにち|こんばん|では$)/.test(a)) x = sound(a.slice(0, -1)) + 'wa'; else if (a.length > 1 && PART[a.at(-1)] && !KEEP.test(a)) x = sound(a.slice(0, -1)) + ' ' + PART[a.at(-1)]; else x = sound(a).replace(/^(kore|are|sore|doko|kocchi)(wa|ga)?(nan|dou|doko)/, (m, p, q, r) => p + (q ? ' ' + q : '') + ' ' + r).replace(/^koreha/, 'kore wa ').replace(/(\w)desu(ka|ne|yo)?$/, (m, p, q) => p + ' desu' + (q ? ' ' + q : '')).replace(/^desu(ka|ne|yo)$/, 'desu $1').replace(/masu(ka|ne|yo)$/, 'masu $1').replace(/masen(ka)$/, 'masen $1'); return x + sound(b) }).join(' ').replace(/  +/g, ' ').replace(/ ([.,!?])/g, '$1');
   const KN = '〇一二三四五六七八九'; function kanjiNumber(n) { if (!n) return KN[0]; let o = ''; for (const [v, u] of [[10000, '万'], [1000, '千'], [100, '百'], [10, '十'], [1, '']]) { const d = Math.floor(n / v); n %= v; if (d) o += (d === 1 && v > 1 && v < 10000 ? '' : d > 9 ? kanjiNumber(d) : KN[d]) + u } return o }
-  const api = { SHOPS: shops, GOODS: goods, SLOTS, TALK, LINES, byId, fresh, read, earned, purse, has, open, worn, stage, buy, digest, romaji, kanjiNumber };
+  const api = { SHOPS: shops, GOODS: goods, SLOTS, TALK, LINES, byId, fresh, read, earned, purse, has, open, worn, stage, buy, gems, spendGems, digest, romaji, kanjiNumber };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Goods = api;
 })(typeof window === 'object' ? window : globalThis);
