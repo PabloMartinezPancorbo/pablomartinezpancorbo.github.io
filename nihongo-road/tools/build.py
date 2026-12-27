@@ -21,6 +21,7 @@ for lv in LEVELS:
     rows = []
     for r in csv.DictReader(open(anki / f'src/{lv}.csv', encoding='utf-8')):
         e, k, m = r['expression'].strip(), r['reading'].strip(), r['meaning'].strip()
+        e = {'終る': '終わる', '曲る': '曲がる', '代る': '代わる'}.get(e, e)  # today’s spelling
         if e in SKIP or not m: continue
         e = re.split(r'[;、]', e)[0].strip(); e = re.sub(r'\s*\((?:かん|する|マーケット|タイム)\)', '', e)
         if '(' in e or (e.startswith('～') and not han.search(e)): continue  # endings are taught as grammar
