@@ -30,3 +30,5 @@ The app used to live at `Language_Learning_Sharing/JLPT_N5N4_Interactive_Cheatsh
 - `jlpt/library.js`: the kanji library. Its stories, parts and drawings are `sounds.txt`, `parts-see.txt`, `parts-art.txt` and `parts-art-more.txt` in `jlpt/source`; `tools/kanji.py` turns them into `jlpt/kanji.json`.
 
 There is no build step. Run the checks with `node --test tests/*.test.js`.
+
+- `jlpt/motion.js`: the moving pictures. Each grammar pattern has a small scene that acts out its meaning (`moves.txt`: a kind of scene, then its cast), about 590 words act out theirs (`deeds.txt`), and the verb lift shows how each form is made. Scenes play twice, rest on the frame that shows the idea, and stay still if the device asks for less motion.

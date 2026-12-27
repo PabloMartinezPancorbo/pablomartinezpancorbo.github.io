@@ -16,6 +16,7 @@ The goal: everything a learner needs for each JLPT level, taught in context, wit
 | Older, shorter papers | 6 | 2 | | |
 | Listening scenes with pictures | 12 | 30 | 20 | |
 | Kanji to take apart, build and write | all | all | all | all |
+| Grammar patterns with a moving picture | all | all | all | all |
 | Kanji with a story for the sound | all | all | all | all |
 | Cheat sheet for exam day | done | done | done | done |
 

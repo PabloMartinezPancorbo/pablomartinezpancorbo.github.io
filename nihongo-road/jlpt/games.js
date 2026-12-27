@@ -1,16 +1,16 @@
 // The games. The words, sentences and recordings come from the practice file and from the app's own cards.
 const I_ROW = { う: 'い', く: 'き', ぐ: 'ぎ', す: 'し', つ: 'ち', ぬ: 'に', ぶ: 'び', む: 'み', る: 'り' }, A_ROW = { う: 'わ', く: 'か', ぐ: 'が', す: 'さ', つ: 'た', ぬ: 'な', ぶ: 'ば', む: 'ま', る: 'ら' }, E_ROW = { う: 'え', く: 'け', ぐ: 'げ', す: 'せ', つ: 'て', ぬ: 'ね', ぶ: 'べ', む: 'め', る: 'れ' }, O_ROW = { う: 'お', く: 'こ', ぐ: 'ご', す: 'そ', つ: 'と', ぬ: 'の', ぶ: 'ぼ', む: 'も', る: 'ろ' }, TE = { う: 'って', つ: 'って', る: 'って', む: 'んで', ぶ: 'んで', ぬ: 'んで', く: 'いて', ぐ: 'いで', す: 'して' };
-const GODAN_RU = /(帰|返|入|走|知|切|要|減|滑|喋|しゃべ|すべ|限|蹴|焦|参|握|茂|照|散|湿|混じ|交じ|蘇|練|ひね|陥|覆|遮|かじ|いじ)る$/;
+const GODAN_RU = /(帰|返|入|走|知|切|要|減|滑|喋|しゃべ|すべ|限|蹴|焦|参|握|茂|照|散|湿|混じ|交じ|蘇|練|ひね|陥|覆|遮|かじ|いじ|捻|捩|ねじ|煎|炒|斬|ちぎ|まじ|弄)る$/;
 export const verbType = (jp, kana = jp) => /(する|来る|くる)$/.test(jp) ? 'g3' : !/る$/.test(jp) || GODAN_RU.test(jp) ? 'g1' : /[いきぎしじちにひびぴみりえけげせぜてでねへべぺめれ]る$/.test(kana) ? 'g2' : 'g1';
 export function conjugate(jp, type = verbType(jp)) {
   const last = jp.slice(-1), stem = jp.slice(0, -1); let f;
   if (type === 'g3') { const pre = jp.replace(/(する|来る|くる)$/, ''), k = /来る$/.test(jp), K = (a, b) => pre + (k ? '来' + a : b); f = /(来る|くる)$/.test(jp) ? { masu: K('ます', 'きます'), nai: K('ない', 'こない'), te: K('て', 'きて'), pot: K('られる', 'こられる'), vol: K('よう', 'こよう'), ba: K('れば', 'くれば'), pass: K('られる', 'こられる'), caus: K('させる', 'こさせる'), imp: K('い', 'こい') } : { masu: pre + 'します', nai: pre + 'しない', te: pre + 'して', pot: pre + 'できる', vol: pre + 'しよう', ba: pre + 'すれば', pass: pre + 'される', caus: pre + 'させる', imp: pre + 'しろ' } }
-  else if (type === 'g2') f = { masu: stem + 'ます', nai: stem + 'ない', te: stem + 'て', pot: stem + 'られる', vol: stem + 'よう', ba: stem + 'れば', pass: stem + 'られる', caus: stem + 'させる', imp: stem + 'ろ' };
-  else f = { masu: stem + I_ROW[last] + 'ます', nai: jp === 'ある' ? 'ない' : stem + A_ROW[last] + 'ない', te: stem + (/(行く|いく)$/.test(jp) ? 'って' : TE[last]), pot: stem + E_ROW[last] + 'る', vol: stem + O_ROW[last] + 'う', ba: stem + E_ROW[last] + 'ば', pass: stem + A_ROW[last] + 'れる', caus: stem + A_ROW[last] + 'せる', imp: stem + E_ROW[last] };
+  else if (type === 'g2') f = { masu: stem + 'ます', nai: stem + 'ない', te: stem + 'て', pot: stem + 'られる', vol: stem + 'よう', ba: stem + 'れば', pass: stem + 'られる', caus: stem + 'させる', imp: jp === 'くれる' ? 'くれ' : stem + 'ろ' };
+  else f = { masu: stem + I_ROW[last] + 'ます', nai: /^(ある|有る|在る)$/.test(jp) ? 'ない' : stem + A_ROW[last] + 'ない', te: stem + (/(行く|いく)$/.test(jp) ? 'って' : /[問請乞]う$/.test(jp) ? 'うて' : TE[last]), pot: stem + E_ROW[last] + 'る', vol: stem + O_ROW[last] + 'う', ba: stem + E_ROW[last] + 'ば', pass: stem + A_ROW[last] + 'れる', caus: stem + A_ROW[last] + 'せる', imp: stem + E_ROW[last] };
   const s = f.masu.slice(0, -2); return { ...f, masen: s + 'ません', mashita: s + 'ました', tai: s + 'たい', nagara: s + 'ながら', ta: f.te.replace(/て$/, 'た').replace(/で$/, 'だ'), nakatta: f.nai.slice(0, -1) + 'かった', teiru: f.te + 'いる', tara: f.te.replace(/て$/, 'た').replace(/で$/, 'だ') + 'ら', capas: f.caus.slice(0, -1) + 'られる' };
 }
 export const FORMS = { n5: { masu: 'Polite: ます', masen: 'Polite, not: ません', mashita: 'Polite, past: ました', nai: 'Not: ない', te: 'て form', ta: 'Past: た', tai: 'Want to: たい' }, n4: { pot: 'Can do', vol: 'Let’s, I’ll', ba: 'If: ば', tara: 'If, when: たら', pass: 'Is done to: passive', caus: 'Make or let do: causative', imp: 'An order', nakatta: 'Didn’t', teiru: 'Doing now: ている', nagara: 'While doing' } }; FORMS.n3 = { ...FORMS.n4, capas: 'Made to do: causative passive' }; FORMS.n2 = FORMS.n3;
-const STILL = /^(ある|有る|居る|死ぬ|亡くなる|続く|届く|過ぎる|見つかる|決まる|変わる|起こる|生まれる|落ちる|倒れる|切れる|汚れる|折れる|破れる|いる|できる|出来る|分かる|わかる|要る|見える|聞こえる|降る|晴れる|曇る|違う|足りる|似る|開く|閉まる|始まる|終わる|消える|止まる|壊れる|割れる|増える|減る|かかる|掛かる|くれる|くださる|いらっしゃる|おっしゃる|なさる|ござる|空く|すく|咲く|鳴る|沸く|渇く|乾く)/;
+export const STILL = /^(ある|有る|在る|居る|死ぬ|亡くなる|続く|届く|過ぎる|見つかる|決まる|変わる|起こる|生まれる|落ちる|倒れる|切れる|汚れる|折れる|破れる|いる|できる|出来る|分かる|わかる|要る|見える|聞こえる|降る|晴れる|曇る|違う|足りる|似る|開く|閉まる|始まる|終わる|消える|止まる|壊れる|割れる|増える|減る|かかる|掛かる|くれる|くださる|いらっしゃる|おっしゃる|なさる|ござる|空く|すく|咲く|鳴る|沸く|渇く|乾く)/;
 
 export const GAMES = [
   { id: 'forge', k: '鍛', name: 'Conjugation Forge', about: 'Strike each verb into the right form.' },
@@ -51,7 +51,7 @@ export function games(kit) {
     forge(X, lv) {
       const kana = new Map(words(lv).map(c => [c.jp, c.readings[0]])), rank = { n5: 0, n4: 1, n3: 2, n2: 3 }, seen = new Set(), verbs = [];
       for (const [jp, furi, en, type, l] of X.verbs) if (rank[l] <= rank[lv] && !seen.has(jp)) { seen.add(jp); verbs.push({ jp, furi, en, type, mine: l === lv }) }
-      for (const c of words(lv)) if (/^to /.test(c.en) && !/intrans|v\.i\.|\(vi\)/i.test(c.en) && /[うくぐすつぬぶむる]$/.test(c.jp) && !seen.has(c.jp)) { seen.add(c.jp); verbs.push({ jp: c.jp, furi: kana.get(c.jp), en: short(c), type: verbType(c.jp, c.readings[0]), mine: true }) }
+      for (const c of words(lv)) if (/^to /.test(c.en) && !/intrans|v\.i\.|\(vi\)/i.test(c.en) && /[うくぐすつぬぶむる]$/.test(c.jp) && !/ずる$/.test(c.jp) && !seen.has(c.jp)) { seen.add(c.jp); verbs.push({ jp: c.jp, furi: kana.get(c.jp), en: short(c), type: verbType(c.jp, c.readings[0]), mine: true }) }
       const pool = verbs.filter(v => !STILL.test(v.jp) && !/intrans|v\.i\./i.test(v.en)), own = pool.filter(v => v.mine), forms = Object.keys(FORMS[lv]); let heat = 0;
       run('forge', lv, 10, (st, s) => {
         const v = mix(Math.random() < .75 && own.length > 12 ? own : pool)[0], f = mix(forms)[0], all = conjugate(v.jp, v.type), right = all[f], other = conjugate(v.jp, v.type === 'g1' ? 'g2' : 'g1'), wrong = mix([...(v.type !== 'g3' && /る$/.test(v.jp) ? [other[f]] : []), ...mix(Object.keys({ ...FORMS.n5, ...FORMS[lv] })).map(k => all[k])]).filter(x => x !== right && !/undefined/.test(x));

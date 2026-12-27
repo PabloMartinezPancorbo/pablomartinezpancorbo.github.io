@@ -60,6 +60,13 @@ for l in open(root / 'jlpt/source/visuals.txt', encoding='utf-8'):
     l = l.strip()
     if l in LEVELS: lv, n = l, 0
     elif l: out['grammar'][lv][n].append(l); n += 1
+lv = None
+for l in open(root / 'jlpt/source/moves.txt', encoding='utf-8'):  # the moving picture for each pattern, in the same order: a kind from jlpt/motion.js, then its cast
+    l = l.strip()
+    if l in LEVELS: lv, n = l, 0
+    elif l: out['grammar'][lv][n].append(l); n += 1
+assert all(len(x) == 10 for lv in LEVELS for x in out['grammar'][lv]), [(lv, x[0], len(x)) for lv in LEVELS for x in out['grammar'][lv] if len(x) != 10][:4]
+out['deeds'] = {w: l.split(' ')[0] for l in open(root / 'jlpt/source/deeds.txt', encoding='utf-8') if l.strip() for w in l.split()[1:]}  # words that act out their meaning
 out['listening'] = json.load(open(root / 'jlpt/source/listening.json', encoding='utf-8'))
 for x in out['listening']:  # pictures are shown in a mixed order
     if x['type'] == 'pic': import hashlib; r = x['o'][x['a']]; x['o'] = sorted(x['o'], key=lambda y: hashlib.md5((x['id'] + y).encode()).hexdigest()); x['a'] = x['o'].index(r)

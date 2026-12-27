@@ -83,3 +83,14 @@ test('every kanji has a sound story, known parts and pages that link both ways',
 test('notes survive a backup', () => { const p = J.fresh(); p.notes = { 'c:上': 'up <b>', 'c:x': 'no', 'c:下': 5 }; assert.deepEqual(J.unpack(J.pack(p), D).notes, { 'c:上': 'up <b>' }) });
 test('N2 words have a sentence, and add nothing to easier cards', () => { const w = D.cards.filter(c => c.type === 'word' && /^n2/.test(c.region)); assert.ok(w.length > 1700); for (const c of w) { assert.ok(c.seen[0].s && c.seen[0].t, c.jp); } assert.deepEqual(D.byId['c:早'].readings, ['はやい', 'はや']); assert.equal(D.cards.filter(c => c.type === 'kanji' && /^n2/.test(c.region)).length, 348) });
 test('the cheat sheet covers every level', () => { const s = require('../jlpt/data.js').sheets; for (const l of ['n5', 'n4', 'n3', 'n2']) { assert.ok(s.plan[l].length > 3, l); assert.ok(s.traps[l].length > 5, l) } });
+test('every grammar pattern has a moving picture with a full cast, and acting words are in the deck', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '../jlpt/motion.js'), 'utf8'), kinds = {}; for (const m of src.matchAll(/^  (\w+): \['[^\n]+?', \((\{[^}]*\}), ([^)]*)\)/gm)) kinds[m[1]] = m[3].split(',').map(x => x.trim());
+  assert.ok(Object.keys(kinds).length > 80); for (const c of D.cards) if (c.type === 'grammar') { const [k, ...cast] = c.move.split(' '), want = kinds[k]; assert.ok(want, c.jp + ' ' + k); const optional = { burst: 1, little: 1, can: 1, many: 1, same: 1 }[k] || 0; if (!want.some(x => x.startsWith('...'))) { assert.ok(cast.length <= want.length && cast.length >= want.length - optional, `${c.jp}: ${c.move}`) } }
+  const { deeds } = require('../jlpt/data.js'); assert.ok(Object.keys(deeds).filter(w => D.byId['w:' + w]).length > 500); assert.equal(D.byId['w:葬式'] && deeds['葬式'], undefined);
+});
+test('verbs change form correctly, and the odd ones too', async () => {
+  const { conjugate: f, verbType: t } = await import('../jlpt/games.js'), { isVerb } = await import('../jlpt/motion.js').catch(() => ({}));
+  const is = (v, kana, k, want) => assert.equal(f(v, t(v, kana))[k], want, `${v} ${k}`);
+  is('ある', 'ある', 'nai', 'ない'); is('有る', 'ある', 'nai', 'ない'); is('問う', 'とう', 'te', '問うて'); is('行く', 'いく', 'ta', '行った'); is('買う', 'かう', 'nai', '買わない'); is('捻る', 'ひねる', 'masu', '捻ります'); is('煮える', 'にえる', 'masu', '煮えます'); is('照る', 'てる', 'te', '照って'); is('来る', 'くる', 'nai', '来ない'); is('帰る', 'かえる', 'pot', '帰れる'); is('食べる', 'たべる', 'imp', '食べろ');
+  if (isVerb) { const v = D.cards.filter(isVerb); assert.ok(v.length > 800); for (const c of v) for (const x of Object.values(f(c.jp, t(c.jp, c.readings[0])))) assert.ok(!/undefined/.test(x), c.jp); assert.ok(!v.some(c => /ずる$/.test(c.jp))) }
+});
