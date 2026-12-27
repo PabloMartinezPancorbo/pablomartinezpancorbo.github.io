@@ -9,6 +9,8 @@ const cast = { anim: { ...pick(a.anim, ['walk', 'fwalk', 'run', 'idle', 'sit']),
 for (const k of ['hero', 'f1', 'f2', 'biz']) { cast[k] = a[k]; if (a.tone?.[k]) cast.tone[k] = a.tone[k] }
 write(TMP + 'cast.json', JSON.stringify(cast)); // for the bake only
 const { sit, ...moves } = cast.anim; write('espanol-visual/3d/anim.bin', gz(JSON.stringify(moves))); for (const k of ['hero', 'f1', 'f2', 'biz']) write(`espanol-visual/3d/${k}.bin`, gz(Buffer.from(a[k], 'base64')));
+// for the scenes of Vida real: the people who serve you there, and how one sits, listens and phones
+write('espanol-visual/3d/anim2.bin', gz(JSON.stringify({ sit, ...pick(b.anim, ['listen', 'phone']) }))); for (const [o, k] of [[a, 'm2'], [a, 'm3'], [a, 'f3'], [b, 'm4'], [b, 'f5']]) write(`espanol-visual/3d/${k}.bin`, gz(Buffer.from(o[k], 'base64')));
 
 // ground heights and the walls of the Palacio de Cibeles, decoded as madrid-libre/js/world.js does
 const D = read('city.json'), un = (s, C) => { const u = zlib.gunzipSync(Buffer.from(s, 'base64')); return new C(u.buffer.slice(u.byteOffset, u.byteOffset + u.length)) };

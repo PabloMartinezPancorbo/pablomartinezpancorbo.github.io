@@ -3,7 +3,7 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 
-const file = async name => { const r = await fetch(new URL(`./3d/${name}?v=8`, import.meta.url)); if (!r.ok) throw new Error(name + ' ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))) };
+const file = async name => { const r = await fetch(new URL(`./3d/${name}?v=9`, import.meta.url)); if (!r.ok) throw new Error(name + ' ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))) };
 
 export async function monument(name) {
   const buf = await (await file(name + '.bin')).arrayBuffer(), len = new DataView(buf).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, len))), base = 4 + len, view = (A, [at, n]) => new A(buf, base + at, n), g = new T.Group();
@@ -23,9 +23,9 @@ export async function monument(name) {
   return g;
 }
 
-// the walker and the guides: idle, walk, run and talk, blended
-export async function cast() {
-  const src = {}, clips = {}, busy = {}, L = new GLTFLoader(), j = await (await file('anim.bin')).json();
+// the walker and the guides: idle, walk, run and talk, blended; `more` names files with further movements
+export async function cast(more = []) {
+  const src = {}, clips = {}, busy = {}, L = new GLTFLoader(), j = Object.assign({}, ...await Promise.all(['anim.bin', ...more].map(async f => (await file(f)).json())));
   for (const k in j) { const a = j[k], tr = []; for (const n in a.tr) { const [bone, p] = n.split('|'), nm = bone.replace(/ /g, '_'), v = Float32Array.from(a.tr[n]), w = p === 'q' ? 4 : 3, c = v.length / w, t = Array.from({ length: c }, (_, i) => i / Math.max(1, c - 1) * a.T); if (p === 'p') for (let i = 0; i < v.length; i += 3) v[i] = v[i + 2] = 0; tr.push(p === 'q' ? new T.QuaternionKeyframeTrack(nm + '.quaternion', t, v) : new T.VectorKeyframeTrack(nm + '.position', t, v)) } clips[k] = new T.AnimationClip(k, a.T, tr) }
   return {
     length: n => clips[n].duration,
@@ -34,7 +34,7 @@ export async function cast() {
       const o = new T.Group(), g = clone(src[k]), mx = new T.AnimationMixer(g), act = {}, wt = {}, stride = k[0] === 'f' ? ['fwalk', 1.21] : ['walk', 1.02]; o.add(g);
       const get = n => act[n] ||= (() => { const x = mx.clipAction(clips[n]); x.play(); x.time = Math.random() * clips[n].duration; wt[n] = 0; return x })(); let begun = false;
       return { g: o, pose(n, time) { for (const a in act) act[a].setEffectiveWeight(0); const x = get(n); x.enabled = true; x.setEffectiveWeight(1); x.timeScale = 1; x.time = time; mx.update(0) }, animate(dt, speed, pose) {
-        const run = T.MathUtils.smoothstep(speed, 2.4, 3.6), go = Math.min(1, speed / .5), want = pose === 'talk' ? { talk: 1 } : { idle: 1 - go, [stride[0]]: go * (1 - run), run: go * run }, ease = begun ? 1 - Math.exp(-dt * 9) : 1; begun = true;
+        const run = T.MathUtils.smoothstep(speed, 2.4, 3.6), go = Math.min(1, speed / .5), want = clips[pose] && pose !== 'idle' ? { [pose]: 1 } : { idle: 1 - go, [stride[0]]: go * (1 - run), run: go * run }, ease = begun ? 1 - Math.exp(-dt * 9) : 1; begun = true;
         for (const n in want) if (want[n] > 0) get(n); for (const n in act) { wt[n] += ((want[n] || 0) - wt[n]) * ease; act[n].enabled = wt[n] > .004; act[n].setEffectiveWeight(wt[n] > .004 ? wt[n] : 0) }
         if (act[stride[0]]) act[stride[0]].timeScale = Math.max(.6, speed / stride[1]); if (act.run) act.run.timeScale = Math.max(.7, speed / 2.87); mx.update(dt);
       } };

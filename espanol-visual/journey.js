@@ -1,14 +1,14 @@
 // El Camino: the home screen, study sessions, the stamp book, the DELE practice and the navigation.
-import * as J from './engine.js';
+import * as J from './engine.js?v=9';
 import { LANGS, t as tr, use, guess } from './i18n.js';
-import { hall } from './hall.js';
+import { hall } from './hall.js?v=9';
 import { result } from './exams.js';
-import { intro, tour } from './tour.js?v=8';
+import { intro, tour } from './tour.js?v=9';
 
 const KEY = 'espanol-camino', calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }, btn = (cls, text, go) => { const b = el('button', cls, text); b.type = 'button'; if (go) b.onclick = go; return b };
 const es = (tag, cls, text) => { const e = el(tag, cls, text); e.lang = 'es'; return e };
-const I = { road: 'M12 21c5-5.5 7-8.6 7-11.5A7 7 0 0 0 5 9.5C5 12.4 7 15.5 12 21zM12 12a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2z', book: 'M4 5.5C6.5 4 9.5 4 12 5.8 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 .3C9.5 17.500 6.5 17.500 4 19zM12 5.8v13.5', exam: 'M7 3h8l4 4v14H7zM15 3v4h4M10 13l1.700 1.700L15.5 11M10 18h6', more: 'M4 7h16M4 12h16M4 17h10', left: 'M15 5l-7 7 7 7', right: 'M9 5l7 7-7 7', x: 'M6 6l12 12M18 6L6 18', say: 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11' };
+const I = { road: 'M12 21c5-5.5 7-8.6 7-11.5A7 7 0 0 0 5 9.5C5 12.4 7 15.5 12 21zM12 12a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2z', book: 'M4 5.5C6.5 4 9.5 4 12 5.8 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 .3C9.5 17.500 6.5 17.500 4 19zM12 5.8v13.5', exam: 'M7 3h8l4 4v14H7zM15 3v4h4M10 13l1.700 1.700L15.5 11M10 18h6', more: 'M4 7h16M4 12h16M4 17h10', left: 'M15 5l-7 7 7 7', talk: 'M4 5h11v8H9l-3 3v-3H4zM18 9h2v8h-2v3l-3-3h-4', right: 'M9 5l7 7-7 7', x: 'M6 6l12 12M18 6L6 18', say: 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11' };
 const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`;
 const deck = J.makeDeck(), today = () => J.dayOf();
 
@@ -20,34 +20,37 @@ const save = () => { begun = true; store.set(J.pack(P)) };
 
 // ---------- voice
 let voice = null; const findVoice = () => { const all = window.speechSynthesis?.getVoices() || []; voice = all.find(v => /^es[-_]ES/i.test(v.lang)) || all.find(v => /^es/i.test(v.lang)) || null }; findVoice(); window.speechSynthesis?.addEventListener?.('voiceschanged', findVoice);
-const say = (t, rate = .9) => { if (!window.speechSynthesis || !t) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'es-ES'; if (voice) u.voice = voice; u.rate = rate; speechSynthesis.cancel(); speechSynthesis.speak(u) };
+const say = (t, rate = .9, pitch = 1) => { if (!window.speechSynthesis || !t) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'es-ES'; if (voice) u.voice = voice; u.rate = rate; u.pitch = pitch; speechSynthesis.cancel(); speechSynthesis.speak(u) };
 // a recording for the exams: each line in turn, with a lower voice for the second speaker; resolves when it ends or is cut off
 const speak = async text => { speechSynthesis.cancel(); for (const l of text.split(/\n(?=[AB]: )/)) { const ok = await new Promise(r => { const u = new SpeechSynthesisUtterance(l.replace(/^[AB]: /, '')); u.lang = 'es-ES'; if (voice) u.voice = voice; u.rate = .92; u.pitch = l[0] === 'B' ? .7 : 1.1; u.onend = () => r(true); u.onerror = () => r(false); speak.now = u; speechSynthesis.speak(u) }); if (!ok) return; await new Promise(r => setTimeout(r, 300)) } };
 const hush = () => window.speechSynthesis?.cancel();
 const sayButton = (t, big) => { const b = btn('say' + (big ? ' big' : ''), '', () => say(t)); b.innerHTML = icon('say'); b.setAttribute('aria-label', tr('Play the Spanish')); return b };
 
 // ---------- frame
-const main = $('#main'), pages = {}; for (const id of ['camino', 'study', 'dele', 'more']) { pages[id] = el('section', 'page'); pages[id].id = id; main.append(pages[id]) }
+const main = $('#main'), pages = {}; for (const id of ['camino', 'vida', 'study', 'dele', 'more']) { pages[id] = el('section', 'page'); pages[id].id = id; main.append(pages[id]) }
 const nav = el('nav', 'nav'); nav.setAttribute('aria-label', 'Main');
-for (const [id, name, ic] of [['camino', 'Camino', 'road'], ['study', tr('Study'), 'book'], ['dele', tr('Exams'), 'exam'], ['more', tr('More'), 'more']]) { const b = btn('', '', () => open(id)); b.innerHTML = icon(ic) + `<span>${name}</span>`; b.dataset.tab = id; nav.append(b) }
+for (const [id, name, ic] of [['camino', 'Camino', 'road'], ['vida', 'Vida real', 'talk'], ['study', tr('Study'), 'book'], ['dele', tr('Exams'), 'exam'], ['more', tr('More'), 'more']]) { const b = btn('', '', () => open(id)); b.innerHTML = icon(ic) + `<span>${name}</span>`; b.dataset.tab = id; nav.append(b) }
 document.body.append(nav);
-function open(id) { for (const [k, p] of Object.entries(pages)) p.classList.toggle('on', k === id); for (const b of nav.children) b.dataset.tab === id ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); ({ camino: draw, study: drawStudy, dele: drawDele, more: drawMore })[id](); scrollTo(0, 0); if (id === 'camino') W?.size() }
+function open(id) { for (const [k, p] of Object.entries(pages)) p.classList.toggle('on', k === id); for (const b of nav.children) b.dataset.tab === id ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); ({ camino: draw, vida: () => Life.then(l => l.page(pages.vida)), study: drawStudy, dele: drawDele, more: drawMore })[id](); scrollTo(0, 0); if (id === 'camino') W?.size() }
 
 // ---------- the road
-pages.camino.innerHTML = `<div class="road" id="road"><canvas aria-label="${tr('Your character walking through Madrid. Drag to look around.')}" role="img"></canvas><p class="loading" id="loading">${tr('Walking into Madrid…')}</p><div class="top"><div class="where"><b id="place" lang="es"></b><span id="topic" aria-live="polite"></span></div><button type="button" class="goal" id="goal"></button></div><div class="bars" aria-hidden="true"><i></i><i></i><p><small></small><b lang="es"></b></p></div><div class="bubble" id="bubble" hidden><p lang="es"></p></div><button type="button" class="step prev" aria-label="${tr('Look back along the road')}">${icon('left')}</button><button type="button" class="step next" aria-label="${tr('Look ahead along the road')}">${icon('right')}</button></div><div class="cards"><section class="card" id="next"></section><section class="card" id="levels"></section><section class="card wide" id="book"></section><section class="card wide" id="stats"></section></div>`;
-let W = null, look = null;
+pages.camino.innerHTML = `<div class="road" id="road"><canvas aria-label="${tr('Your character walking through Madrid. Drag to look around.')}" role="img"></canvas><p class="loading" id="loading">${tr('Walking into Madrid…')}</p><div class="top"><div class="where"><b id="place" lang="es"></b><span id="topic" aria-live="polite"></span></div><button type="button" class="goal" id="goal"></button></div><div class="bars" aria-hidden="true"><i></i><i></i><p><small></small><b lang="es"></b></p></div><div class="bubble" id="bubble" hidden><p lang="es"></p></div><button type="button" class="step prev" aria-label="${tr('Look back along the road')}">${icon('left')}</button><button type="button" class="step next" aria-label="${tr('Look ahead along the road')}">${icon('right')}</button></div><div class="cards"><section class="card" id="next"></section><section class="card" id="local" hidden></section><section class="card" id="levels"></section><section class="card wide" id="book"></section><section class="card wide" id="stats"></section></div>`;
+let W = null, look = null, beside = -1, life_ = null; const living = () => !!life_?.live;
+// Vida real: loaded after the road's own code, so that it never holds up the first view
+let audio = null; const chime = fs => { if (!P.sound) return; try { audio ||= new AudioContext(); audio.resume(); fs.forEach((f, i) => { const o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime + i * .11; o.frequency.value = f; o.type = 'triangle'; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.13, at + .012); g.gain.exponentialRampToValueAtTime(.0005, at + .28); o.connect(g).connect(audio.destination); o.start(at); o.stop(at + .3) }) } catch { } };
+const Life = import('./sim.js?v=9').then(m => m.life({ el, btn, es, say, hush, icon, calm, chime, voice: () => !!voice, P: () => P, place: i => deck.stops[i].place, earn: (id, n, xp) => { P.life[id] = Math.max(P.life[id] || 0, n); J.earn(P, xp, today()); save() }, done: () => { const v = pages.vida.classList.contains('on'); if (v) life_.page(pages.vida); else { beside = -1; draw() } } })).then(l => life_ = l); Life.catch(e => console.error(e));
 const spot = () => J.here(P, deck);
 function place() {
   const s = deck.stops[look ?? spot().stop];
   $('#place').textContent = s.place; $('#topic').textContent = `${s.level.toUpperCase()} · ${s.n + 1}/8 · ${s.topic}`;
   $('.step.prev').disabled = s.i <= 0; $('.step.next').disabled = s.i >= deck.stops.length - 1;
-  const bubble = $('#bubble'); bubble.hidden = false; const p = $('p', bubble); p.textContent = s.line; $('button', bubble)?.remove(); bubble.append(sayButton(s.line));
+  const bubble = $('#bubble'); bubble.hidden = false; const p = $('p', bubble); p.textContent = s.line; $('button', bubble)?.remove(); bubble.append(sayButton(s.line)); if (beside !== s.i) { beside = s.i; Life.then(l => { if (beside !== s.i) return; const c = $('#local'); c.hidden = false; l.beside(c, s.i) }) }
 }
 { const lookAt = d => { const i = Math.max(0, Math.min(deck.stops.length - 1, (look ?? spot().stop) + d)); look = i === spot().stop ? null : i; W?.peek(look); place() };
   $('.step.prev').onclick = () => lookAt(-1); $('.step.next').onclick = () => lookAt(1); }
 // a picture stands in until the 3D scene is ready: the last thing seen here, or the opening view of Sol
-const SNAP = 'espanol-camino-view-8', road = $('#road');
-{ let snap = null; try { snap = JSON.parse(localStorage.getItem(SNAP)) } catch { } const at = J.walked(P, deck); if (snap && Math.abs(snap.at - at) < .6 && snap.who === P.walker) road.style.backgroundImage = `url(${snap.src})`; else if (at < .6) road.style.backgroundImage = `url(${new URL('./3d/sol.webp?v=8', import.meta.url)})`; else road.classList.add('plain') }
+const SNAP = 'espanol-camino-view-9', road = $('#road');
+{ let snap = null; try { snap = JSON.parse(localStorage.getItem(SNAP)) } catch { } const at = J.walked(P, deck); if (snap && Math.abs(snap.at - at) < .6 && snap.who === P.walker) road.style.backgroundImage = `url(${snap.src})`; else if (at < .6) road.style.backgroundImage = `url(${new URL('./3d/sol.webp?v=9', import.meta.url)})`; else road.classList.add('plain') }
 // on the walk to the next stop the picture goes wide, like a film, and names the place ahead
 let filming = false; const film = () => { const on = W.walking && look == null && !calm; if (on === filming) return; filming = on; if (on) { const s = deck.stops[Math.round(W.at)]; $('.bars small').textContent = `${s.level.toUpperCase()} · ${s.n + 1}/8`; $('.bars b').textContent = s.place } road.classList.toggle('cine', on) };
 const keepView = () => { try { localStorage.setItem(SNAP, JSON.stringify({ at: J.walked(P, deck), who: P.walker, src: W.picture() })) } catch { } };
@@ -56,9 +59,9 @@ let arrived; const arriving = new Promise(r => arrived = r);
 (async () => {
   const cv = $('#road canvas');
   try {
-    const { world } = await import('./road.js?v=8'); W = world(cv, deck.stops, { calm, walker: P.walker }); window.EV = W;
+    const { world } = await import('./road.js?v=9'); W = world(cv, deck.stops, { calm, walker: P.walker }); window.EV = W;
     W.go(J.walked(P, deck), true); W.size(); new ResizeObserver(() => W.size()).observe(cv);
-    let lastT = performance.now(), still = 0; const loop = t => { const dt = Math.min(.05, (t - lastT) / 1000); lastT = t; if (!document.hidden && pages.camino.classList.contains('on') && sheet.hidden && W.ready && !window.evHold) { W.frame(dt); film(); if (look == null && !W.walking && !W.drag) { if ((still += dt) > 2 && still < 90) { still = 99; keepView() } } else still = 0 } requestAnimationFrame(loop) };
+    let lastT = performance.now(), still = 0; const loop = t => { const dt = Math.min(.05, (t - lastT) / 1000); lastT = t; if (!document.hidden && pages.camino.classList.contains('on') && sheet.hidden && W.ready && !window.evHold && !living()) { W.frame(dt); film(); if (look == null && !W.walking && !W.drag) { if ((still += dt) > 2 && still < 90) { still = 99; keepView() } } else still = 0 } requestAnimationFrame(loop) };
     await W.load(); W.frame(0); road.classList.add('live'); $('#loading').hidden = true; requestAnimationFrame(loop); document.documentElement.dataset.road = 'ready';
   } catch (e) { console.error(e); $('#loading').textContent = tr('The 3D road couldn’t load on this device. Your lessons still work.'); road.classList.add('plain'); document.documentElement.dataset.road = 'failed: ' + e.message }
   arrived();
@@ -112,7 +115,7 @@ function face(c) {
 }
 function stopSheet(s) {
   const st = show(s.place), p = el('div', 'panel'); p.append(es('h2', '', s.place), el('p', '', `${s.topic} · ${J.learned(P, s)}/${s.cards.length}`));
-  const g = el('div', 'list'); for (const id of s.cards) { const c = deck.byId[id], x = P.cards[id], b = btn((x ? 'met' : '') + (x && x[0] >= J.KNOWN ? ' known' : ''), '', () => { const v = show(c.es); v.append(face(c), btn('go quiet', tr('Back to {place}', { place: s.place }), () => stopSheet(s))) }); b.append(el('i', '', c.type === 'word' ? c.pic : '✏️'), es('b', '', c.type === 'word' ? c.es : s.grammar.title), el('small', '', c.en)); g.append(b) } p.append(g); st.append(p);
+  const g = el('div', 'list'); for (const id of s.cards) { const c = deck.byId[id], x = P.cards[id], b = btn((x ? 'met' : '') + (x && x[0] >= J.KNOWN ? ' known' : ''), '', () => { const v = show(c.es); v.append(face(c), btn('go quiet', tr('Back to {place}', { place: s.place }), () => stopSheet(s))) }); b.append(el('i', '', c.type === 'word' ? c.pic : '✏️'), es('b', '', c.type === 'word' ? c.es : s.grammar.title), el('small', '', c.en)); g.append(b) } p.append(g); if (life_) p.append(life_.fact(s.i)); st.append(p);
 }
 
 // ---------- sessions
