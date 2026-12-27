@@ -149,6 +149,7 @@ function gateQuiz(deck, regionId, grammar, rnd = Math.random) { // 20 questions 
 const pack = p => JSON.stringify(p);
 function unpack(text, deck) {
   let p; try { p = JSON.parse(text) } catch { return null } if (!p || p.v !== 1 || typeof p.cards !== 'object' || typeof p.days !== 'object' || !Array.isArray(p.gates)) return null;
+  for (const m of [p.cards, p.notes]) if (m) for (const [was, now] of [['w:終る', 'w:終わる'], ['w:曲る', 'w:曲がる'], ['w:代る', 'w:代わる']]) if (m[was]) { m[now] ||= m[was]; delete m[was] } // spellings brought up to date
   const o = fresh(), int = x => Number.isInteger(x) && x >= 0; for (const [id, c] of Object.entries(p.cards || {})) if (deck.byId[id] && Array.isArray(c) && c.length === 4 && c.every(int) && c[0] < STEPS.length) o.cards[id] = c.slice();
   for (const [d, x] of Object.entries(p.days || {})) if (/^\d{4,6}$/.test(d) && int(x)) o.days[d] = x; o.gates = REGIONS.map(r => r.id).filter(x => p.gates.includes(x)); if ([50, 100, 200].includes(p.goal)) o.goal = p.goal; o.typing = p.typing !== false; o.sound = p.sound !== false; if (Array.isArray(p.scenes)) o.scenes = p.scenes.filter(x => /^[dplc]:[a-z0-9]+$/.test(x));
   if (['n5', 'n4', 'n3', 'n2', 'n1'].includes(p.lv)) o.lv = p.lv; if (/^\d{4}-\d\d-\d\d$/.test(p.exam)) o.exam = p.exam; for (const [k, x] of Object.entries(p.play || {})) if (/^[a-z]+:n[12345]$/.test(k) && int(x)) o.play[k] = x;

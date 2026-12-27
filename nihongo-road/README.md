@@ -31,4 +31,6 @@ The app used to live at `Language_Learning_Sharing/JLPT_N5N4_Interactive_Cheatsh
 
 There is no build step. Run the checks with `node --test tests/*.test.js`.
 
+- `jlpt/fx.js`: the big effects in the games (the forge hammer, fireworks, the katana, ink, lanterns and the finales for a perfect run). They stay off when the phone asks for less motion.
+
 - `jlpt/motion.js`: the moving pictures. Each grammar pattern has a small scene that acts out its meaning (`moves.txt`: a kind of scene, then its cast), about 590 words act out theirs (`deeds.txt`), and the verb lift shows how each form is made. Scenes play twice, rest on the frame that shows the idea, and stay still if the device asks for less motion.
