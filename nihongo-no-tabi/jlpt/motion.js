@@ -1,5 +1,5 @@
 // Moving pictures: a small theatre that acts out each grammar pattern, words that act out their meaning, and the verb lift.
-import { conjugate, verbType, STILL } from './games.js?v=9';
+import { conjugate, verbType, STILL } from './games.js?v=10';
 const T = 4600, HOLD = .86; // one showing, and the frame it rests on
 
 // Each scene is [what the movement means, how to play it]. x runs from 0 to 100 across the stage, y from 0 to 100 down it.
