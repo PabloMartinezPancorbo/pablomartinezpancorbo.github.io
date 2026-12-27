@@ -32,3 +32,16 @@ test('a backup restores, and junk is refused', () => {
   const p = J.fresh(); learn(p, 'a1'); J.earn(p, 50, 20800); assert.deepEqual(J.unpack(J.pack(p), deck), p); assert.equal(J.unpack('{"v":2}', deck), null);
 });
 test('the 80 original A1 exercises are all there', () => { const b = JSON.parse(fs.readFileSync(new URL('../espanol-visual/dele-a1.json', import.meta.url))); assert.equal(b.length, 80) });
+
+test('every level has one full exam that can be passed or failed', async () => {
+  const { EXAMS, PAPERS, points, result } = await import('../espanol-visual/exams.js');
+  assert.deepEqual(Object.keys(EXAMS), ['a1', 'a2', 'b1', 'b2', 'c1']);
+  for (const e of Object.values(EXAMS)) {
+    assert.deepEqual(PAPERS.map(([k]) => e[k].length), [25, 20, 2, 3]);
+    for (const q of [...e.read, ...e.listen]) { assert.equal(new Set(q.options).size, 3, q.q); assert.ok(q.why, q.q) }
+    assert.equal(points(e, 'read', 25), 25); assert.equal(points(e, 'write', 8), 25); assert.equal(points(e, 'speak', 12), 25);
+  }
+  assert.equal(result({ read: 20, write: 10, listen: 15, speak: 15 }).pass, true);
+  assert.equal(result({ read: 25, write: 25, listen: 15, speak: 14 }).pass, false);
+  assert.equal(result({ read: 25, write: 25, listen: 25 }).pass, false);
+});
