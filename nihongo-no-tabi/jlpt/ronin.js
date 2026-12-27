@@ -1,9 +1,9 @@
 // The traveller: a wandering swordsman in a straw hat, built from soft shapes on a small skeleton. He faces -z.
 import * as T from './vendor/three.module.min.js';
-import { kit, merge } from './landmarks.js?v=5';
-import { buildMask } from './masks.js?v=5';
+import { kit, merge } from './landmarks.js?v=6';
+import { buildMask } from './masks.js?v=6';
 import { wardrobe, TAIL } from './cloth.js?v=1';
-import { OUTFIT, SHOE, SWORD, BAG, CHARM, hat, hair, scabbard, hilt, blade as bladeOf, TONE, setSkin } from './gear.js?v=5';
+import { OUTFIT, SHOE, SWORD, BAG, CHARM, hat, hair, scabbard, hilt, blade as bladeOf, TONE, setSkin } from './gear.js?v=6';
 const PI = Math.PI, clamp = T.MathUtils.clamp, ease = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x) }, bump = (x, a, b, c, d) => ease((x - a) / (b - a)) * (1 - ease((x - c) / (d - c)));
 // look: what he wears, by id (see goods.js). env: something for the mask's lacquer to reflect.
 export function ronin(mat, ink, look = {}, env = null, fine = false) {
