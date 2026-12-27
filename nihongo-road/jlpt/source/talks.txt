@@ -1,0 +1,174 @@
+# n5park|n5|🏞️|こうえんの 日|A day in the park
+f 📱☀️|もしもし、けんさん。あした、いい 天気ですね。|Hello, Ken? The weather’s going to be nice tomorrow, isn’t it?
+m 🏞️❓|そうですね。いっしょに 公園へ 行きませんか。|It is. Shall we go to the park together?
+f 😊👍|いいですね。何時に 会いますか。|Lovely. What time shall we meet?
+m 🕙❓|十時は どうですか。|How about ten?
+f 🛒🕙|すみません、十時は 買い物に 行きます。十一時は どうですか。|Sorry, I’m going shopping at ten. How about eleven?
+m 🤝👍|はい、十一時に 駅の 前で 会いましょう。|All right, let’s meet in front of the station at eleven.
+f 🍙🙋‍♀️|じゃあ、私は おにぎりを 作ります。|Then I’ll make rice balls.
+m 🍵🙋‍♂️|ありがとう。ぼくは お茶を 買います。|Thanks. I’ll buy some tea.
+f 🐕❓|犬も いっしょに 行っても いいですか。|Can my dog come too?
+m 🐕🎾|もちろん！ ボールも 持って いきます。|Of course! I’ll bring a ball as well.
+f 👋|じゃあ、また あした。|See you tomorrow, then.
+? 5-6|二人は 何時に 会いますか。|十一時;十時;十二時|Ten is the first idea, but she’s shopping. They end on 十一時.
+? 6-6|どこで 会いますか。|駅の 前;公園の 中;店の 前|駅の 前で 会いましょう.
+? 7-10|男の人は 何を しますか。|お茶を 買う;おにぎりを 作る;買い物に 行く|ぼくは お茶を 買います. She makes the rice balls.
+! もちろん|もちろん|of course
+! 持って いく|もっていく|take along
+# n5hotel|n5|🏨|ホテルで|At the hotel
+f 🏨🙇‍♀️|いらっしゃいませ。お名前を おねがいします。|Welcome. May I have your name, please?
+m 🪪🙋‍♂️|田中です。二日 とまります。|Tanaka. I’m staying two nights.
+f 🔑🚪|田中さんですね。お部屋は 五階の 五〇三です。これが かぎです。|Mr Tanaka. Your room is 503, on the fifth floor. This is your key.
+m 🛗❓|ありがとうございます。エレベーターは どこですか。|Thank you. Where’s the lift?
+f 👉🛗|あちらです。トイレの 右に あります。|Over there, to the right of the toilets.
+m 🍳❓|あさごはんは 何時からですか。|What time is breakfast from?
+f 🍳🍽️|七時から 九時までです。一階の レストランで 食べて ください。|From seven to nine. Please have it in the restaurant on the ground floor.
+m 🏊❓|プールは ありますか。|Is there a pool?
+f 🙅‍♀️♨️|プールは ありません。でも、大きい おふろが 八階に あります。|There’s no pool, but there’s a big bath on the eighth floor.
+m 😊♨️|いいですね。今 入っても いいですか。|Nice. Can I go in now?
+f 🧹♨️|今は そうじを しています。四時からです。|It’s being cleaned now. It opens at four.
+? 3-3|男の人の 部屋は 何階ですか。|五階;一階;八階|五階の 五〇三. The restaurant is on 一階 and the bath on 八階.
+? 7-7|どこで あさごはんを 食べますか。|一階の レストラン;部屋;八階|一階の レストランで.
+? 9-11|男の人は 今、おふろに 入る ことが できますか。|いいえ、四時から;はい、今から;いいえ、おふろは ない|今は そうじを しています。四時からです.
+! とまる|とまる|stay the night
+! そうじ|そうじ|cleaning
+# n4lost|n4|🚉|忘れ物センター|The lost property office
+m 😰🚃|すみません、電車に かばんを 忘れて しまいました。|Excuse me, I’ve left my bag on the train.
+f 🎒❓|どんな かばんですか。|What kind of bag is it?
+m 🎒⚫|黒くて、あまり 大きくない かばんです。|It’s black, and not very big.
+f 🕗🚃|何時ごろの 電車でしたか。|About what time was the train?
+m 🕗➡️|八時に 上野を 出た 電車です。いちばん 前に 乗って いました。|The one that left Ueno at eight. I was right at the front.
+f 📦❓|中に 何が 入って いましたか。|What was in it?
+m 🎒👀|本と かさと、友だちへの プレゼントです。さいふは ポケットに あります。|A book, an umbrella and a present for a friend. My wallet’s in my pocket.
+f 📞⏳|少し お待ちください。今、電話で 聞いて みます。……黒い かばんが 一つ、横浜駅に とどいて いるそうです。|One moment, please. I’ll ring and ask … They say a black bag has been handed in at Yokohama station.
+m 😮💨🙏|ああ、よかった！ ここまで 送って もらえますか。|Oh, thank goodness! Could you have it sent here?
+f 🙅‍♀️📦|すみませんが、送る ことは できないんです。横浜駅まで 取りに 行って いただけますか。|I’m sorry, we can’t send things. Could you go and get it at Yokohama?
+m 💼💦|これから 仕事なので、終わったら 行きます。何時まで 開いて いますか。|I’ve got work now, so I’ll go when I finish. How late are they open?
+f 🪪👜|夜八時までです。名前が わかる ものを 持って いって ください。|Until eight in the evening. Please take something with your name on it.
+? 7-7|かばんに 入って いなかった 物は どれですか。|さいふ;本;プレゼント|さいふは ポケットに あります.
+? 9-10|男の人は かばんを どう しますか。|自分で 取りに 行く;ここに 送って もらう;友だちに たのむ|送る ことは できない, so he has to go himself.
+? 11-12|男の人は いつ 横浜駅へ 行きますか。|仕事の 後;今 すぐ;あしたの 朝|これから 仕事なので、終わったら 行きます.
+! とどく|とどく|arrive; be handed in
+! 取りに 行く|とりにいく|go and get
+# n4cooking|n4|🍳|はじめての カレー|A first curry
+m 📱🍛|お母さん、カレーの 作り方を 教えて。友だちが 来るんだ。|Mum, tell me how to make curry. I’ve got friends coming.
+f 🛒📝|いいよ。まず、材料は あるの？|Sure. First, have you got everything you need?
+m 🥩🥔|肉と じゃがいもと たまねぎを 買ったよ。|I’ve bought meat, potatoes and onions.
+f 🥕❓|にんじんは？|What about carrots?
+m 🙅‍♂️🥕|友だちが きらいだから、入れない ことに した。|My friend hates them, so I decided to leave them out.
+f 🔪🧅|そう。じゃあ、最初に たまねぎを よく いためて。茶色く なるまでね。|I see. Then first fry the onions well, until they go brown.
+m ⏲️❓|どのくらい かかる？|How long does that take?
+f ⏲️🔟|十分ぐらい。それから 肉と じゃがいもを 入れて、水を 入れるの。|About ten minutes. Then you put in the meat and potatoes, and add water.
+m 🍛🟫|カレーの ルーも いっしょに 入れるんだね。|And the curry roux goes in with it.
+f ✋🟫|まだ だめ。じゃがいもが やわらかく なってから。早く 入れると、こげやすいよ。|Not yet. Only when the potatoes are soft. If you put it in too soon, it burns easily.
+m 😅🔥|あぶなかった。火は 強い ほうが いい？|That was close. Should the heat be high?
+f 🔥⬇️|水が あつく なったら、弱く して。あ、ごはんを たくのを 忘れないでね。|Turn it down once the water’s hot. Oh, and don’t forget to cook the rice.
+m 😱🍚|あっ！ 忘れてた。今から やるよ！|Oh! I forgot. I’ll do it right now!
+? 4-5|どうして にんじんを 入れませんか。|友だちが きらいだから;買うのを 忘れたから;高かったから|友だちが きらいだから、入れない ことに した.
+? 9-10|ルーは いつ 入れますか。|じゃがいもが やわらかく なってから;肉と いっしょに;いちばん 最初に|まだ だめ. He nearly puts it in too soon.
+? 12-13|息子は この 後 すぐ 何を しますか。|ごはんを たく;たまねぎを 切る;友だちに 電話する|今から やるよ is about the rice.
+! いためる|いためる|fry in a pan
+! こげる|こげる|burn, of food
+# n3move|n3|📦|引っ越しの 日|Moving day
+f 📦🚚|おはようございます。青空引っ越しセンターです。今日は よろしくお願いします。|Good morning, we’re from Aozora Removals. We’re all yours today.
+m 😓📚|お願いします。実は、まだ 本の 箱が できて いなくて。|Thank you. The thing is, the boxes of books aren’t ready yet.
+f 📦💪|大丈夫ですよ。大きい 家具から 運びますから、その間に お願いします。ただ、本は 小さい 箱に 入れて くださいね。|That’s fine. We’ll start with the big furniture, so please do them in the meantime. But put books in small boxes, please.
+m 📦❓|大きい 箱の ほうが、一度に 運べて 楽じゃ ないですか。|Isn’t it easier with big boxes, all in one go?
+f 📚⚖️|重く なりすぎて、底が 抜ける ことが あるんです。|They get so heavy that the bottom can fall out.
+m 😮💡|なるほど。あの、この 棚は 置いて いく つもりなんですが、処分も お願いできますか。|I see. Um, I meant to leave this shelf behind. Could you get rid of it too?
+f 💴📝|はい、二千円 いただければ。市に 頼めば 五百円ですが、取りに 来るのは 来週に なります。|Yes, for two thousand yen. The city does it for five hundred, but they won’t come until next week.
+m 🔑📅|部屋の かぎを 今日 返すので、来週では 困ります。お願いします。|I’m giving back the key today, so next week’s no good. Please take it.
+f 🚚🕐|分かりました。新しい お宅には 一時ごろ 着く 予定です。電車で 先に 行かれますか。|Certainly. We should reach your new place about one. Are you going ahead by train?
+m 🚃🌿|ええ。植木だけは 自分で 持って いきます。倒れると いけないので。|Yes. I’ll take just the plant myself. I don’t want it to fall over.
+f 🌧️⚠️|雨の 予報ですから、お気を つけて。遅れそうなら、お電話します。|They’ve forecast rain, so do be careful. We’ll ring if we’re running late.
+? 3-5|本は どうして 小さい 箱に 入れますか。|重すぎると 箱が こわれるから;小さい ほうが 安いから;家具の 間に 入るから|重く なりすぎて、底が 抜ける.
+? 6-8|男の人は 棚を どう しますか。|引っ越しの 会社に 頼む;市に 頼む;新しい 家へ 運ぶ|The city is cheaper, but 来週では 困ります.
+? 9-10|男の人が 自分で 運ぶ 物は 何ですか。|植木;本;部屋の かぎ|植木だけは 自分で.
+! 処分|しょぶん|getting rid of
+! 底が 抜ける|そこがぬける|the bottom falls out
+# n3radio|n3|📻|ラジオの 相談|A radio phone-in
+f 📻🎙️|こんばんは。「夜の 相談室」です。今日は、大学生の 男性からです。どうぞ。|Good evening, this is “Night Advice”. Today we have a university student. Go ahead.
+m 📱😟|はい。アルバイトを やめたいんですが、なかなか 言えなくて。|Hello. I want to give up my part-time job, but I can’t bring myself to say so.
+f 😣❓|仕事が 大変なんですか。|Is the work hard?
+m ☕😊|いえ、喫茶店なんですが、仕事は 楽しいし、店長も いい 人です。|No, it’s a café. I enjoy it, and the manager’s nice.
+f 🤔❓|では、どうして？|Then why?
+m 🎓📚|来年 留学したくて、その 勉強の 時間が 足りないんです。でも、人が 少ない 店なので、やめると 迷惑を かけると 思うと…。|I want to study abroad next year, and I haven’t enough time to prepare. But they’re short of people, and when I think of the trouble I’d cause …
+f 💬💡|その 気持ちを、そのまま 店長に 話した ことは ありますか。|Have you ever told the manager just that?
+m 🙅‍♂️💬|ありません。|No.
+f 🗓️🤝|やめるか、続けるかの 二つだけでは ないと 思いますよ。たとえば、週に 四日を 一日に するとか、新しい 人が 決まるまでに するとか。|I don’t think it’s just a choice of leaving or staying. You could go from four days a week to one, say, or stay until they find somebody.
+m 😮✨|ああ、減らす ことは 考えて いませんでした。|Oh, I hadn’t thought of doing less.
+f 📅👉|いい 店長さんなら、急に やめられるより、早く 相談される ほうが うれしい はずです。今週中に 話して みて ください。|If the manager’s nice, being asked early will be far better than having you leave all of a sudden. Talk to them this week.
+m 🙏😌|はい。ありがとうございます。気持ちが 楽に なりました。|I will. Thank you. I feel better already.
+? 4-6|男の人は どうして アルバイトを やめたいですか。|勉強の 時間が ほしいから;仕事が つらいから;店長が きびしいから|留学の 勉強の 時間が 足りない. The work and the boss are both fine.
+? 9-10|女の人の 話で、男の人が 初めて 気が ついた ことは 何ですか。|働く 日を 減らせる こと;もっと 働ける こと;店を かわれる こと|減らす ことは 考えて いませんでした.
+? 11-11|女の人は、男の人に 何を 勧めましたか。|早く 店長と 話す こと;すぐに やめる こと;留学を やめる こと|今週中に 話して みて ください.
+! 迷惑を かける|めいわくをかける|cause trouble
+! 気持ちが 楽に なる|きもちがらくになる|feel relieved
+# n2tour|n2|🏭|しょうゆ工場の見学|A tour of a soy sauce works
+f 🏭👋|本日は、当工場へようこそ。創業は1848年、170年以上、同じ場所でしょうゆを造っております。|Welcome to our works. We were founded in 1848, and have made soy sauce on this spot for over 170 years.
+f 🪵🛢️|まず、こちらの木のおけをご覧ください。高さは約二メートル。中には、百年以上使っているものもございます。|First, please look at these wooden vats. They’re about two metres tall, and some have been in use for more than a century.
+m 🤔🪣|金属の入れ物のほうが、清潔で長持ちするんじゃないですか。|Wouldn’t metal be cleaner, and last longer?
+f 🦠🪵|よくいただくご質問です。実は、木の表面には目に見えない菌がすみついていて、それが味を作ってくれるんです。金属には、すむ場所がありません。|We’re often asked that. In fact, microbes too small to see live in the surface of the wood, and it’s they who make the taste. Metal gives them nowhere to live.
+m 😮🏠|では、おけを新しくすると、味が変わってしまうんですね。|So a new vat would change the taste.
+f 🪵➕|そのとおりです。ですから、古くなっても、板を一枚ずつ取り替えて使い続けます。全部を一度に新しくすることはありません。|Exactly. So as they age we replace the boards one at a time and go on using them. We never renew a whole vat at once.
+m ⏳❓|出来上がるまで、どのくらいかかるんですか。|How long does it take to make?
+f 🌸☀️🍁❄️|四季を一回りさせて、およそ一年です。温度を上げれば半年でも造れますが、うちでは自然に任せています。|About a year: once round the seasons. With heating you could do it in six months, but we leave it to nature.
+m 👷🛢️|おけを作れる職人さんは、まだいらっしゃるんですか。|Are there still craftsmen who can make the vats?
+f 😟👴|そこが一番の悩みでした。全国に一社だけになった時期もあります。それで、うちの社員が作り方を習いに行き、今では自分たちで作っております。|That was our biggest worry. At one time there was only one firm left in the country. So our own staff went to learn how, and now we make them ourselves.
+f 🍦👉|では、最後に売店へご案内します。しょうゆ味のアイスクリーム、意外に合いますよ。|Now, let me take you to the shop. Soy sauce ice cream: it goes better than you’d think.
+? 3-4|木のおけを使う理由は何ですか。|味を作る菌がすめるから;清潔に保てるから;金属より安いから;長く使えるから|菌がすみついていて、それが味を作って. Clean and long-lasting is what the visitor says of metal.
+? 5-6|古くなったおけは、どうしますか。|板を少しずつ替えて使う;全部を新しくする;金属の物に替える;すぐに捨てる|板を一枚ずつ取り替えて.
+? 9-10|職人が減った問題を、どう解決しましたか。|社員が作り方を覚えた;外国の会社に頼んだ;おけを使うのをやめた;全国から職人を集めた|社員が作り方を習いに行き、今では自分たちで.
+! 創業|そうぎょう|founding of a business
+! 自然に任せる|しぜんにまかせる|leave it to nature
+# n2shift|n2|🏢|働く時間を選ぶ|Choosing your hours
+m 🏢📋|部長、来月から始まる「時差出勤」ですが、うちの部はどうしましょうか。|About the staggered hours that start next month: what shall our department do?
+f 🕖🕙|七時から十時の間なら、いつ来てもいいという決まりよね。みんなの希望は聞いた？|The rule is that you can come in any time between seven and ten, isn’t it? Have you asked what people want?
+m 👩‍👧🌅|はい。早く来て早く帰りたいという人が、思ったより多くて。特に、お子さんのいる人ですね。|Yes. More people than I expected want to come early and leave early, especially those with children.
+f 📞😟|そうすると、夕方の電話はだれが受けるの？　お客様からの電話は、四時以降が一番多いでしょう。|In that case, who answers the phone in the late afternoon? Most customers ring after four.
+m 📅🔄|当番制にしようかと思ったんですが、それでは自由に選べることになりませんよね。|I thought of a rota, but then nobody’s really free to choose.
+f 🤔💻|電話そのものを減らせないかしら。同じ質問が多いんでしょう？|Could we cut down the calls themselves? A lot of them ask the same thing, don’t they?
+m 📊📞|調べてみたところ、六割が納品日の確認でした。|I looked into it: sixty per cent were checking a delivery date.
+f 🌐✅|それなら、ホームページで見られるようにすればいいじゃない。|Then why don’t we let them see it on the website?
+m 🛠️⏳|できますが、準備に二か月はかかるそうです。|We can, but I’m told it’ll take at least two months.
+f 🗓️👉|じゃあ、それまでの間だけ当番にしましょう。期間が決まっていれば、みんなも納得すると思う。|Then let’s have a rota just until then. If people know when it ends, I think they’ll accept it.
+m 📝🙇‍♂️|分かりました。当番の案を作って、明日お見せします。|Understood. I’ll draw one up and show you tomorrow.
+? 3-4|早く帰る人が増えると、何が問題になりますか。|夕方の電話に出る人が足りなくなる;朝の会議ができなくなる;子どもを迎えに行けなくなる;納品が遅れる|お客様からの電話は、四時以降が一番多い.
+? 6-8|電話を減らすために、何をしますか。|納品日をサイトで見られるようにする;電話の時間を短くする;メールだけで受け付ける;新しい社員を雇う|六割が納品日の確認, so put the dates on the website.
+? 9-11|男の人は、この後まず何をしますか。|当番の案を作る;ホームページを直す;みんなの希望を聞く;お客様に電話する|当番の案を作って、明日お見せします. The website takes two months.
+! 時差出勤|じさしゅっきん|staggered working hours
+! 当番制|とうばんせい|a rota
+# n1lecture|n1|🎓|忘れることの役割|What forgetting is for
+f 🎓🧠|えー、今日は、記憶ではなく、忘却についてお話しします。忘れることは、とかく脳の失敗のように見なされがちです。|Today I’d like to talk not about memory but about forgetting. We tend to regard forgetting as a failure of the brain.
+f 📚♾️|では、もし、見聞きしたことをほとんど忘れられないとしたら、どうなるでしょうか。実際に、そうした人の記録が残っています。|But what if you could forget almost nothing you saw or heard? There are, in fact, records of such people.
+f 🙂😐🙁|ある男性は、人の顔を見分けるのが苦手だったといいます。表情や光の具合が違うだけで、会うたびに別の顔に見えてしまうからです。|One man, it’s said, was bad at recognising faces. A change of expression or of light was enough to make it look like a different face each time.
+f 🔍🌫️|細部があまりに鮮明なために、共通点が見えなくなってしまうのです。|The details were so sharp that he could no longer see what they had in common.
+m ✋❓|先生、それは、忘れるからこそ考えられる、ということでしょうか。|Professor, do you mean that it’s because we forget that we can think?
+f 👏💡|ええ、まさにそこです。細かい違いを捨てて、初めて「同じ人だ」と分かる。抽象とは、いわば上手な忘却なんですね。|Yes, that’s it exactly. Only when we throw away the small differences can we tell “it’s the same person”. Abstraction is, so to speak, forgetting done well.
+f 😴🗑️|近年の研究でも、睡眠中の脳は、昼間の記憶をただ保存しているのではなく、むしろ要らないつながりを弱めているらしいことが分かってきました。|Recent research, too, suggests that a sleeping brain isn’t simply saving the day’s memories, but rather weakening the connections it doesn’t need.
+m 📖😅|では、試験の前は、寝たほうがいいんですね。|So before an exam we’d better sleep.
+f 😄🌙|一夜漬けよりはね。ただし、覚えていないことは、整理のしようもありませんよ。|Better than cramming all night, yes. But mind you, what you’ve never learnt can’t be tidied up either.
+f 📵🗄️|さて、問題は現代です。私たちは、忘れない機械をポケットに入れて歩いている。記録が残ることと、考えが深まることとは、別の話です。|Now, the trouble is the present day. We walk about with a machine that never forgets in our pockets. That a record remains is one thing; that thought deepens is another.
+f ✍️📝|来週までに、この一週間で忘れてよかったと思うことを一つ、書いてきてください。もちろん、忘れていなければ、の話ですが。|By next week, write about one thing from this week you’re glad you forgot. If, of course, you haven’t forgotten it.
+? 3-4|ほとんど忘れられない男性は、何に困りましたか。|同じ人の顔だと分からないこと;人の名前を思い出せないこと;時間が分からなくなること;細かい違いに気づかないこと|細部があまりに鮮明なために、共通点が見えなくなって.
+? 6-7|先生の考えに合っているものはどれですか。|忘れることが、考えることを助けている。;忘れることは、脳の失敗である。;眠ると、すべての記憶が保存される。;細かい違いを覚えるほど、考えが深まる。|抽象とは、いわば上手な忘却. The “failure” is the common view she starts from.
+? 10-10|先生は、現代のどんな点を問題だと言っていますか。|記録があることを、考えたことと混同しやすい点;機械の記録が消えてしまう点;学生が寝る時間を惜しむ点;忘れる人が増えている点|記録が残ることと、考えが深まることとは、別の話.
+! 忘却|ぼうきゃく|oblivion; forgetting
+! 一夜漬け|いちやづけ|cramming overnight
+# n1debate|n1|📺|駅前の大木|The old tree by the station
+f 📺🌳|今夜は、駅前の樹齢二百年の木を切るかどうかについて伺います。まず、市の担当の方。|Tonight we’re asking whether the two-hundred-year-old tree by the station should be felled. First, the city.
+m 🚌⚠️|はい。私どもも、好きで切るわけではありません。道が狭く、バスの事故が五年で八件起きているんです。|Yes. It isn’t that we want to cut it down. The road is narrow, and there have been eight bus accidents in five years.
+f 🌳👵|住民の間では、反対の署名が三千人分集まったそうですね。|I hear that residents have collected three thousand signatures against it.
+m 📝🙇‍♂️|承知しております。ただ、署名された方の多くは、事故の件をご存じなかった。説明が足りなかったのは、こちらの落ち度です。|We’re aware of that. But many of those who signed didn’t know about the accidents. That we hadn’t explained enough is our fault.
+f 🌱🚚|木を別の場所に移すという案はなかったんですか。|Wasn’t there a plan to move the tree somewhere else?
+m 💴🩺|検討はしました。費用もさることながら、専門家によれば、この年齢の木は、移せば十中八九、枯れてしまうそうです。|We looked into it. Never mind the cost, experts say that a tree this old would almost certainly die if moved.
+f 🚏↔️|では、木を残して、バス停のほうを動かすのはどうでしょう。|Then how about leaving the tree, and moving the bus stop?
+m 🤔🚶|実は、先週、高校生からも同じ提案がありましてね。駅から百メートル離れますが、車道を広げずに済む。目からうろこでした。|As a matter of fact, some high-school students suggested the same thing last week. It’d be a hundred metres from the station, but we needn’t widen the road. It opened our eyes.
+f 👴🦽|お年寄りには、百メートルでも負担ではありませんか。|Isn’t even a hundred metres hard on the elderly?
+m 🪑☂️|おっしゃるとおりです。ですから、屋根とベンチのある歩道を整える費用を、今、計算しているところです。結論を急ぐつもりはありません。|You’re quite right. So we’re now working out the cost of a covered walkway with benches. We don’t mean to rush to a decision.
+f 📺🍃|切るか残すかの二者択一ではなくなってきたようです。来月の説明会の様子も、番組でお伝えします。|It seems it’s no longer a simple choice between felling and keeping. We’ll report on next month’s public meeting as well.
+? 2-2|市が木を切ることを考えたのは、なぜですか。|事故が続いているから;木が枯れかけているから;住民が望んでいるから;移す費用が安いから|バスの事故が五年で八件.
+? 5-6|木を移す案について、市はどう考えていますか。|費用の面でも、木のためにも難しい;費用さえあれば実行したい;専門家が賛成している;まだ調べていない|費用もさることながら … 十中八九、枯れてしまう.
+? 7-10|市は今、何をしていますか。|バス停を移した場合の費用を計算している;木を切る準備をしている;署名を集めている;道を広げる工事をしている|屋根とベンチのある歩道を整える費用を、今、計算している. The bus stop would move, and the tree would stay.
+! 十中八九|じっちゅうはっく|nine times out of ten
+! 目からうろこ|めからうろこ|an eye-opener

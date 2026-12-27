@@ -1,6 +1,6 @@
 // The Tokaido journey: the home screen, study sessions, the stamp book and the app's navigation.
 import { visuals } from './visual.js?v=8';
-import { listening } from './listen.js?v=4';
+import { listening } from './listen.js?v=5';
 import { sheets } from './sheets.js?v=3';
 import { playkit } from './play.js?v=5';
 import { games } from './games.js?v=7';
