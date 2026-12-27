@@ -1,0 +1,34 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+import * as J from '../espanol/engine.js';
+const deck = J.makeDeck();
+const learn = (p, level) => { for (const c of deck.cards) if (c.level === level) J.answer(p, c.id, true, 100) };
+
+test('five levels of eight stops, every card unique and on a stop', () => {
+  assert.equal(deck.regions.map(r => r.id).join(), 'a1,a2,b1,b2,c1'); assert.equal(deck.stops.length, 40);
+  assert.equal(new Set(deck.cards.map(c => c.id)).size, deck.cards.length); assert.equal(deck.cards.length, 520);
+});
+test('every question has four different options with one right answer', () => {
+  for (const c of deck.cards) for (const kind of c.type === 'gap' ? [undefined] : ['mean', 'see', 'pick', 'hear']) {
+    const q = J.question(c, 2, deck, { kind }); assert.equal(new Set(q.options).size, 4, c.id); assert.equal(q.options.filter(o => J.check(q, o)).length, 1, c.id);
+  }
+});
+test('the road stops at each level exam until it is passed', () => {
+  const p = J.fresh(); assert.equal(J.here(p, deck).stop, 0); assert.equal(J.walked(p, deck), 0); learn(p, 'a1');
+  assert.deepEqual([J.here(p, deck).gate, J.here(p, deck).stop], [true, 7]); J.passGate(p, deck, 'a1', 100); assert.equal(J.here(p, deck).stop, 8);
+});
+test('skipping ahead schedules the skipped cards about 15 a day', () => {
+  const p = J.fresh(), n = J.passGate(p, deck, 'a1', 100); assert.equal(n, 104); assert.equal(J.due(p, deck, 101).length, 15);
+});
+test('cards come back further apart when right and sooner when wrong', () => {
+  const p = J.fresh(); assert.equal(J.answer(p, 'w:hola', true, 100)[1], 101); assert.equal(J.answer(p, 'w:hola', true, 101)[1], 104); assert.equal(J.answer(p, 'w:hola', false, 104)[1], 105);
+});
+test('typing forgives accents and articles but not ñ', () => {
+  const q = w => J.question(deck.byId['w:' + w], 3, deck, { kind: 'type' });
+  assert.ok(J.check(q('adiós'), 'adios')); assert.ok(J.slip(q('adiós'), 'adios')); assert.ok(J.check(q('la madre'), 'madre')); assert.ok(!J.check(q('la madre'), 'el madre'));
+  assert.ok(!J.check(q('mañana'), 'manana'));
+});
+test('the level exam has 20 questions', () => { for (const r of deck.regions) assert.equal(J.gateQuiz(deck, r.id).length, 20) });
+test('a backup restores, and junk is refused', () => {
+  const p = J.fresh(); learn(p, 'a1'); J.earn(p, 50, 20800); assert.deepEqual(J.unpack(J.pack(p), deck), p); assert.equal(J.unpack('{"v":2}', deck), null);
+});
+test('the 80 original A1 exercises are all there', () => { const b = JSON.parse(fs.readFileSync(new URL('../espanol/dele-a1.json', import.meta.url))); assert.equal(b.length, 80) });
