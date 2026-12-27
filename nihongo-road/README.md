@@ -12,6 +12,9 @@ Learn kana, N5 and N4 on a 3D walk along the Tokaido, the old road from Edo to K
 - `jlpt/journey.js` and `journey.css`: the home screen, study sessions, stamp book and navigation.
 - `jlpt/data.js`: the words, kanji, grammar, sentences, memory hooks and scenes. Edit the notes in `jlpt/source`, then run `tools/build.py`.
 - `jlpt/world.js`: the 3D road, drawn with three.js (kept in `jlpt/vendor`).
+- `jlpt/ronin.js`: the traveller, his walk, scarf and sword.
+- `jlpt/landmarks.js`: the landmark at each stop, built from simple shapes.
+- `jlpt/source/stops.txt`: what each of the 281 stops shows: landmark, light and weather, and its line in Japanese and English. Run `tools/build.py` after a change.
 - The words, grammar, exams and games are in the HTML file. Edit a word there and the journey picks it up.
 
 Progress is saved in the browser only. Settings has a backup you can copy.

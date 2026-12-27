@@ -1,0 +1,286 @@
+# One line for each stop of the journey, in order: landmark light|Japanese|English
+# The Tokaido
+bridge dawn|五街道の起点|The five great roads all begin at this bridge.
+nori sea|品川海苔|Seaweed was grown on poles in Shinagawa’s shallow bay.
+daruma gold|川崎大師のだるま|Daruma dolls are sold outside the great temple, Kawasaki Daishi.
+turtle dusk|浦島伝説|A local legend says the fisherman Urashima came home here from the Dragon Palace.
+rice day|程ヶ谷の坂|Fields, and the first real slope after Edo.
+teahouse gold|最初の泊まり|Many walkers from Edo spent their first night at Totsuka.
+bell mist|遊行寺|Yugyō-ji, the head temple of the dancing monks of the Ji sect.
+tanabata wist|七夕まつり|Hiratsuka is known for its streamers at the Star Festival.
+stormpine rain|虎御前の雨|The “tears of Tora”: rain that falls here in early summer.
+castle dusk|小田原城|Odawara Castle guarded the road below the mountains.
+barrier mist|箱根の関|The strictest checkpoint on the road, high above Lake Ashi.
+torii:stone dawn|三嶋大社|Travellers thanked the gods at Mishima’s great shrine for a safe crossing.
+fish night|沼津の干物|Fish split and dried in the sea wind.
+crane gold|原の富士|From Hara, Fuji fills the sky.
+teafield day|左富士|At Yoshiwara the road bends, and Fuji appears on the left.
+kamakura snight|蒲原夜之雪|Hiroshige drew Kanbara in deep night snow, though it hardly ever snows here.
+ebi sea|桜えび|Pink sakura shrimp dry in the sun by Yui’s shore.
+temple dusk|清見寺|Seiken-ji looks out over the bay from its hill.
+ferry gold|三保の松原|Across the bay is Miho’s pine beach, where an angel left her robe of feathers.
+bamboo day|駿河竹細工|Fine bamboo work is a craft of old Fuchū, now Shizuoka.
+thatch dawn|とろろ汁|A thatched inn at Mariko still serves grated yam soup.
+ivy mist|蔦の細道|The narrow ivy path over Utsunoya Pass is in the Tales of Ise.
+wisteria wist|藤枝の藤|Wisteria: the first kanji of the town’s name, and its flower.
+porters day|大井川の川越し|No bridge was allowed. Porters carried travellers over the Ōi River.
+teafield gold|金谷の茶|Tea fields cover the hills above Kanaya.
+nightstone night|夜泣き石|The “stone that cries at night”, from an old mountain legend.
+castle day|掛川城|Kakegawa’s wooden keep was rebuilt in the 1990s, the old way.
+teahouse sea|出茶屋|Fukuroi is halfway to Kyoto. Hiroshige drew its roadside tea stall.
+ferry dusk|天竜川の渡し|Two boats waited on the sandbanks of the Tenryū River.
+kite day|浜松まつり|Giant kites fight in the wind above Hamamatsu every May.
+nets dawn|浜名湖|Fishing nets and calm water where the lake meets the sea.
+barrier sea|新居関所|The only old barrier house on the Tokaido still standing.
+stormsea storm|遠州灘|From Shirasuka the open Pacific comes into view.
+teahouse mist|柏餅|A teahouse here sold rice cakes wrapped in oak leaves.
+firework fire|手筒花火|At Yoshida, men hold roaring fireworks in their arms.
+stormpine gold|御油の松並木|Hundreds of old pines still line the road at Goyu.
+lanterns night|赤坂の旅籠|Lively inns, with lamps burning late.
+kabuto day|藤川宿|Lords’ processions passed here with spears and boxes.
+castle sakura|岡崎城|Tokugawa Ieyasu was born in Okazaki Castle.
+iris day|八橋のかきつばた|The irises of Yatsuhashi, from a poem in the Tales of Ise.
+cloth gold|有松・鳴海絞り|Cotton tied by hand and dyed in thousands of patterns.
+torii:sea dusk|熱田の浜の鳥居|From the shrine town of Atsuta, a ferry crossed the bay.
+torii:sea dawn|七里の渡し|The ferry landed at Kuwana beside this gate, the way to Ise.
+fan storm|三重川の風|Hiroshige drew the wind here snatching a traveller’s hat.
+buddha day|石薬師寺|A Medicine Buddha, said to be carved into standing rock.
+stormbamboo rain|庄野白雨|Hiroshige’s sudden shower is one of his best-loved prints.
+castle snow|亀山雪晴|A clear morning after snow, below Kameyama Castle.
+kura dusk|関宿の町並み|Seki still has its long street of old wooden houses.
+rocks maple|筆捨山|A painter threw his brush away here: the view was too hard.
+oni rain|鈴鹿の鬼|In Suzuka Pass, legend says, a general beat a demon.
+drum day|水口曳山祭|Tall floats and fast drums fill Minakuchi each April.
+kura gold|石部宿|“Leave Kyoto, stay at Ishibe”: a day’s walk from the capital.
+rice day|うばがもち|Kusatsu’s sweet: little rice cakes under smooth bean paste.
+boats:sail dusk|琵琶湖の帆|Sails on Lake Biwa, one day from Kyoto.
+bridge gold|三条大橋|The great bridge at Sanjō: the end of the Tokaido.
+# The Nakasendo, from Kyoto back to Edo
+oni gold|大津絵の鬼|Ōtsu’s folk prints: a demon dressed as a monk.
+boats:sail dawn|矢橋の渡し|Boats crossed Lake Biwa to save half a day’s walk.
+firefly night|守山のほたる|Moriyama has long been known for its fireflies.
+rice gold|近江米|Wide rice fields on the plain of Ōmi.
+cloth day|近江上布|Fine hemp cloth was woven around Echigawa.
+torii:stone dusk|多賀大社の一の鳥居|The great stone gate on the way to Taga Shrine.
+umbrella rain|鳥居本の合羽|The town made oiled paper raincoats for walkers.
+stonelamps mist|蓮華寺|Hundreds of warriors are remembered at Renge-ji, in Banba.
+water day|醒井の梅花藻|Tiny white flowers bloom in Samegai’s spring water.
+teahouse maple|伊吹もぐさ|Moxa from Mount Ibuki was Kashiwabara’s famous medicine.
+lanterns mist|寝物語の里|Two inns stood so close on the border that guests talked through the wall.
+banners storm|関ヶ原の戦い|In 1600, one day of battle here decided who ruled Japan.
+torii:red maple|南宮大社|Its god of metal is honoured by smiths.
+kura day|赤坂宿|A river port where marble was shipped from the hills.
+persimmon gold|美江寺|Persimmons ripen across the plain of Mino.
+ukai night|長良川の鵜飼|Cormorants fish by firelight on the Nagara River.
+umbrella day|岐阜和傘|Kanō’s craft: umbrellas of bamboo and oiled paper.
+castle dawn|犬山城|Across the river from Unuma stands one of Japan’s oldest keeps.
+ferry storm|太田の渡し|The Kiso River crossing was one of the road’s hard places.
+kiln fire|美濃焼|Mino’s kilns have fired tea bowls for centuries.
+temple maple|願興寺|An old hall that the people of Mitake rebuilt themselves.
+cedar mist|細久手宿|One small inn keeps its lamp lit in the hills.
+cedar rain|大湫の大杉|A giant cedar stood here for over a thousand years, until 2020.
+rope maple|恵那峡|Cliffs and green water near Ōi.
+chestnut gold|栗きんとん|Nakatsugawa’s autumn sweet, made of chestnuts and sugar.
+steps rain|落合の石畳|Old paving stones climb through the forest from Ochiai.
+mill gold|馬籠の水車|A water wheel turns beside Magome’s steep stone street.
+lanterns night|妻籠宿|Tsumago hides its wires, and looks as it did in Edo days.
+rope mist|木曽の桟|Wooden paths once hung along the cliffs of the Kiso valley.
+cedar day|木曽ひのき|Cypress so precious that cutting one could cost your life.
+water dawn|須原の水舟|Spring water runs into hollowed logs along the street.
+rocks maple|寝覚の床|White granite by the river, where Urashima is said to have woken.
+barrier maple|福島関所|One of the four great barriers of Japan.
+horse gold|木曽馬|Small, strong Kiso horses, and the home of Yoshinaka the warrior.
+comb wist|お六櫛|Fine wooden combs, cut by hand in Yabuhara.
+lacquer dusk|木曽漆器|Red and black lacquer from Narai, the longest post town on the road.
+onsen snight|贄川の関所|A small barrier in the snow, and hot water not far off.
+soba gold|本山そば|Motoyama says that soba noodles were first cut here.
+moonfield night|洗馬の月|Hiroshige drew a full moon over the willows of Seba.
+salt day|塩の道の終点|“Salt’s end”: salt from two seas met at Shiojiri.
+pillars fire|御柱祭|Men ride huge logs downhill for the Suwa shrines.
+cedar snow|和田峠|The highest pass on the road, over 1,500 metres.
+bridge mist|長久保宿|A quiet stop below the great pass.
+stormpine mist|笠取峠の松並木|Old pines on the pass where the wind takes your hat.
+horse night|望月の駒|Horses from Mochizuki were sent to the emperor at the full moon.
+rice dusk|八幡宿|Rice fields, and a shrine to the god of warriors.
+carp sea|佐久鯉|Carp raised in the cold water of Saku.
+temple dawn|岩村田の龍雲寺|A Zen temple tied to the warlord Takeda Shingen.
+castle mist|小諸の穴城|Nearby Komoro Castle was built below its own town.
+fork dusk|追分の分去れ|Two roads part here. Friends looked back once more.
+volcano fire|浅間山|The volcano Asama smokes above Kutsukake.
+birch mist|軽井沢|Cool woods and morning mist, long loved in summer.
+cedar maple|碓氷峠|Steep crimson woods on the way down from Usui Pass.
+rocks storm|妙義山|The jagged rocks of Mount Myōgi.
+banners day|安政遠足|Samurai raced from Annaka to the pass in 1855: Japan’s first marathon.
+bridge maple|板鼻宿|Long waits here when the river was high.
+daruma gold|高崎だるま|Most of Japan’s daruma dolls are made in Takasaki.
+boats:sail dusk|倉賀野河岸|Rice went from here to Edo by river boat.
+silk day|新町の絹|One of the first silk-waste mills in Japan stood here.
+float night|本庄まつり|Tall floats with dolls on top, pulled by the whole town.
+kura day|深谷の煉瓦|Bricks from Fukaya built Tokyo Station.
+fan fire|熊谷うちわ祭|Twelve floats and hot drums, in one of Japan’s hottest towns.
+hina sakura|鴻巣びな|Kōnosu has made dolls for the Girls’ Festival for centuries.
+safflower gold|桶川の紅花|Safflower, for red dye and lipstick.
+mikoshi dusk|上尾の神輿|Portable shrines, shaken through the summer streets.
+torii:red gold|氷川神社|A path of two kilometres leads to Hikawa Shrine.
+eel day|浦和のうなぎ|Grilled eel fed tired walkers at Urawa.
+cloth day|蕨の機織り|Cotton cloth was woven in Warabi.
+hackberry wist|縁切榎|A tree that is said to cut unhappy ties.
+bridge night|日本橋|Back at the bridge where you began.
+# Bashō's Narrow Road
+basho night|芭蕉庵|Bashō sold his hut in Fukagawa and set out in spring 1689.
+fish dawn|矢立の初め|At Senju he wrote the first poem of the journey.
+senbei day|草加せんべい|Rice crackers, grilled over charcoal.
+wisteria wist|牛島の藤|Kasukabe’s wisteria is said to be over 1,200 years old.
+reeds gold|渡良瀬の葦原|Reeds as far as you can see, near Mamada.
+smoke mist|室の八島|A shrine that old poems always link with smoke.
+nikko gold|日光東照宮|Gold leaf and carved beasts among the cedars.
+falls day|裏見の滝|A waterfall you could once walk behind.
+horse day|那須野の馬|A farmer lent Bashō his horse to cross the plain.
+ayu sea|黒羽の鮎|Sweetfish in the clear Naka River.
+redbridge maple|雲巌寺|A red bridge leads to a Zen temple in the hills.
+sessho fire|殺生石|The “killing stone”: a nine-tailed fox, they say, turned into rock.
+willow rain|遊行柳|The willow that Saigyō and Bashō both wrote about.
+barrier mist|白河の関|Past this barrier, the north begins.
+rice day|田植え歌|Bashō heard rice-planting songs and called them the start of poetry.
+peony sakura|須賀川の牡丹|A garden of thousands of peonies.
+iris rain|安積山の花かつみ|Bashō searched here all day for a flower nobody knew.
+chrysanth maple|二本松の菊人形|Life-size dolls dressed in chrysanthemums.
+nightstone mist|文知摺石|A stone once used to print cloth with ferns.
+onsen storm|飯坂温泉|Bashō had a miserable night here: rain, fleas and a leak.
+peach sakura|桑折の桃|Orchards of peach blossom in April.
+castle snow|白石城|The white castle of the Katakura lords, who served Sendai.
+twinpine gold|武隈の松|A pine with two trunks from one root.
+bridge dusk|名取川|The river of many old love poems.
+tanabata wist|仙台七夕|Bamboo and bright paper streamers fill Sendai in August.
+poemstone day|壺の碑|A stone from the year 762. Bashō wept to read it.
+salt dusk|塩竈の藻塩|Salt was boiled from seaweed for the gods.
+isles dawn|松島|Pines on some 260 islands in one bay.
+boats:sail sea|石巻の港|A busy harbour, where Bashō arrived by mistake.
+kura day|登米の町並み|Old white storehouses by the Kitakami River.
+mochi snow|一関の餅|A town with hundreds of ways to eat rice cakes.
+gold rain|中尊寺金色堂|A golden hall, safe from the rain since 1124.
+kokeshi snow|鳴子こけし|Wooden dolls that squeak when you turn the head.
+barrier rain|尿前の関|The guards were suspicious. Then came fleas, and a horse.
+safflower gold|尾花沢の紅花|Red dye flowers. A rich friend let Bashō rest here.
+cliff day|立石寺|“Stillness”: cicadas sinking into the rock, in his poem.
+soba gold|大石田のそば|Buckwheat noodles, served in a long wooden box.
+float fire|新庄まつり|Floats that act out old legends, under lanterns.
+boats:river storm|最上川|“Gathering the rains of early summer”, the river ran fast.
+pagoda:5 snow|羽黒山五重塔|A five-storey pagoda alone among giant cedars.
+moonfield snight|月山|He climbed to 1,984 metres and saw the moon.
+tengu fire|湯殿山|A holy place that nobody may describe.
+castle sea|鶴岡|A castle town with sacred mountains behind it.
+kura dusk|酒田の山居倉庫|Black rice stores behind a row of tall trees.
+isles rain|象潟|Once a bay of islands. An earthquake in 1804 raised it to dry land.
+onsen dusk|温海温泉|Hot springs by a cold sea.
+barrier storm|鼠ヶ関|A barrier where a mountain meets the sea.
+salmon day|村上の鮭|Salmon hang in rows under the eaves, drying in the wind.
+sake snight|新潟の酒|Snow water and good rice make fine sake.
+torii:red mist|弥彦神社|A shrine at the foot of a holy mountain.
+milkyway night|天の河|“Rough sea”: the Milky Way stretches over Sado Island.
+castle sakura|高田の夜桜|Near Naoetsu, thousands of lit cherry trees round a moat.
+yukiguni snow|高田の雁木|Covered walks keep the snow off the street.
+jade sea|糸魚川のヒスイ|Jade has been found on this shore since ancient times.
+stormsea storm|親不知|Between cliff and waves, even parent and child could not look back.
+bushclover night|萩と月|Two women shared his inn: bush clover and the moon.
+bridge maple|黒部|Forty-eight river mouths, and no good bridge.
+wisteria wist|担籠の藤|Wisteria by the bay, known from the oldest poems.
+kenrokuen snow|兼六園の雪吊り|Ropes hold up the pines under heavy snow.
+helmet storm|実盛の兜|A cricket sings under the helmet of an old warrior.
+rocks maple|那谷寺|White cliffs with caves, among red maples.
+onsen maple|山中温泉|Bashō loved these baths, and stayed over a week.
+fox mist|大聖寺|He and his friend Sora, now parted, slept here one night apart.
+zen snow|永平寺|Dōgen’s Zen temple, silent under old cedars.
+paperfan day|越前和紙|Echizen has made fine paper for 1,500 years.
+torii:red night|氣比神宮|A great red gate, on the night of the harvest moon.
+shells dusk|種の浜|Tiny pink shells on an autumn beach.
+boats:river gold|水の都・大垣|The end of the Narrow Road: a boat, and a parting.
+# The eighty-eight temples of Shikoku
+gate:red sakura|一番札所|Pilgrims put on white robes here and begin.
+cedar day|長命杉|A cedar that Kōbō Daishi is said to have planted.
+well gold|黄金の井戸|See your face in the golden well, and you’ll live to ninety-two.
+kannon mist|三十三観音|Thirty-three small Kannon stand in a quiet corridor.
+rakan maple|五百羅漢|Rows of wooden disciples, each with a different face.
+onsen dusk|安楽寺の薬湯|The temple has offered pilgrims a healing bath for centuries.
+gate:dragon gold|竜宮門|A red and white gate like the Dragon Palace.
+gate:old dawn|熊谷寺の仁王門|A great gate of 1687, standing alone in the fields.
+sleeping mist|涅槃仏|A reclining Buddha, shown to the public only rarely.
+steps:333 day|三百三十三段|Climb 333 steps to the hall.
+wisteria wist|五色の藤|Wisteria in five colours gives the temple its name.
+cedar fire|焼山寺|“Burning mountain”: the legend of a serpent of fire.
+hands gold|しあわせ観音|Kannon stands between two great praying hands.
+rockgarden day|流水岩の庭|The rock underfoot looks like flowing water.
+pagoda:stone dusk|七重塔の跡|The base stone of a lost seven-storey pagoda.
+gate:old rain|観音寺の鐘楼門|A bell hangs over the gate, right on the street.
+well night|面影の井戸|A well said to have been dug in a single night.
+mothertree sakura|恩山寺|Daishi met his mother here after many years.
+bell mist|関所寺|A barrier for the heart: only the honest may pass.
+crane snow|鶴林寺|Two cranes are said to have guarded a tiny golden Buddha.
+dragon mist|太龍寺|A dragon on the ceiling, and a cable car over the valley.
+well dawn|白水の井戸|Milk-white water once cured every illness, they say.
+turtle dusk|日和佐のウミガメ|Sea turtles come ashore near this temple.
+lighthouse storm|室戸岬|Young Kūkai trained in a cave by this wild cape.
+boats:ferry storm|楫取地蔵|A Jizō who took the helm in a storm.
+whale sea|室戸の鯨|A town that lived by whaling.
+steps gold|まっ縦の坂|A slope so steep they call it “straight up”.
+holestone day|穴の開いた石|People with bad ears offer stones with holes.
+moss mist|土佐の苔寺|A garden of moss, and a roof of thin wooden tiles.
+torii:stone gold|土佐神社|The great Tosa Shrine stands right next door.
+pagoda:5 maple|竹林寺|A tall wooden pagoda, on a hill of wisdom.
+isles sea|禅師峰寺|Strange rocks above the open Pacific.
+helmet dusk|長宗我部元親|The warlord of Tosa is remembered here.
+rice gold|五穀の種|Daishi is said to have sown five grains from China.
+falls day|清瀧寺|A clear waterfall, and the home of Tosa paper.
+pagoda:3 sea|青龍寺|Daishi threw a holy tool from China, and it landed here.
+ceiling dusk|天井絵|575 paintings on the ceiling, given by ordinary people.
+turtle storm|足摺岬|The southern cape: camellias, cliffs and a big stone turtle.
+turtle maple|赤亀の鐘|A red turtle carried this bell up from the Dragon Palace.
+frog rain|裏関所|The temple furthest from number one: halfway round.
+fox gold|稲荷の鳥居|You enter this temple through a shrine gate.
+ox day|牛に引かれて|Daishi rode here on a cow. The bell tower wears thatch.
+strongstone day|石を抱く娘|A girl who carried a great rock, and vanished.
+sandal mist|百年に一度の大草鞋|Giant straw sandals, replaced once in a hundred years.
+cliff mist|岩屋寺|A hall under a cliff, and a ladder up to a cave.
+juniper day|千年のイブキ|A juniper about a thousand years old.
+oni fire|地獄の途と極楽の途|Walk through hell, or through paradise. It’s your choice.
+bamboo dawn|杖の淵|Daishi struck the ground with his staff, and water came.
+kannon dusk|空也上人像|A saint whose words come out as six tiny Buddhas.
+ceiling gold|繁多寺|Quiet halls above the city, with a painted ceiling.
+lanterns night|石手寺|Lanterns, incense and a stone from a newborn’s hand.
+temple storm|一夜建立の御堂|A hall built in one night, after a shipwreck.
+crossstone mist|キリシタン灯籠|A stone lantern that may have hidden a Christian prayer.
+bell dusk|近見二郎|A stolen bell that cried, “I want to go home!”
+gate:old sea|南光坊|The only one of the eighty-eight called “bō”.
+stormpine day|不忘の松|A pine to remember the taming of a wild river.
+dogcart gold|犬の引く車|A dog pulled a boy here in a box cart, and he walked home.
+kite dawn|阿坊仙人|A hermit who turned into a cloud and flew away.
+hands day|握手修行大師|Shake hands with Daishi, but make only one wish.
+azalea sakura|石鎚山の石楠花|Pink rhododendrons below the highest peak in western Japan.
+kannon gold|子安大師|A modern hall, where parents pray for their children.
+well day|宝寿寺|Prayers here are for a safe birth.
+holestone gold|成就石|Close your eyes, walk, and put your staff through the hole.
+falls mist|御滝不動|If your coin sticks to the wet rock, your wish comes true.
+pond sakura|三角の池|A three-cornered pond, and Issa’s mountain cherry.
+ropeway snow|雲辺寺|“Beside the clouds”, at 911 metres: the highest temple.
+camphor gold|大興寺の楠|A giant camphor tree, and two fierce old guardians.
+coin dusk|銭形砂絵|A huge coin drawn in the sand below the hill.
+torii:red gold|一寺二霊場|Two temples share a single gate.
+pagoda:5 dawn|本山寺|A pagoda by the river, with stone horses near.
+steps:540 mist|弥谷寺|540 steps, up to Buddhas cut into the cliff.
+sleepstone gold|西行の昼寝石|The poet Saigyō took naps on this stone.
+angel dawn|捨身ヶ嶽|The boy Kūkai leapt from a cliff, and angels caught him.
+rabbit night|甲山寺|Daishi built a great pond nearby in three months.
+pagoda:5 gold|善通寺|Kōbō Daishi was born here.
+rosary dusk|願かけの大数珠|Pull the giant beads, and make your wish.
+kannon dawn|二百五十五体の観音|255 bronze Kannon line the way in.
+isles dusk|瀬戸大橋|The great bridge over the Inland Sea is in view.
+torii:triple maple|三輪鳥居|A rare red gate with three arches.
+stormpine gold|讃岐国分寺|Tall pines on the site of an ancient temple.
+tengu wist|崇徳天皇と天狗|A tengu guards the grave of an exiled emperor.
+oni maple|牛鬼|The ox demon of Negoro, beaten by an archer.
+smoke dusk|地獄の釜の音|Put your head in the little shrine, and hear hell’s cauldron.
+tanuki maple|屋島の狸|Tasaburō, a tanuki who takes human form in the tales.
+ropeway gold|八栗寺|Five sharp peaks, and a cable car to the hall.
+pagoda:5 sea|海女の玉取り|A diver gave her life to win back a jewel from the dragon.
+drum gold|静御前|The dancer Shizuka became a nun here.
+staffs sakura|結願の寺|Pilgrims leave their staffs here. The circle is complete.
