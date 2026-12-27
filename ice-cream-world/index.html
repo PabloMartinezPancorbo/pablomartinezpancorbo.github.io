@@ -16,6 +16,22 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--straw);color:#fff;text-align:center;padding:24px;z-index:9;transition:opacity .6s,visibility .6s}#load h1{font-size:clamp(44px,12vw,84px);line-height:.98;margin:0;color:#fff}#load p{margin:0;font-weight:700;color:var(--choc)}#load img{width:min(62vw,300px);height:auto;background:var(--van);border-radius:32px;padding:22px}#load h1{position:absolute;opacity:0}.gone{opacity:0;visibility:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#route{height:100%;overflow:auto;background:var(--van);padding:clamp(12px,4vw,36px);border-top:10px solid var(--straw)}
+#route .paper{max-width:680px;margin:auto}
+#route img{float:right;width:clamp(66px,18vw,104px);margin:0 0 8px 14px}
+#route h1{margin:0;font-size:clamp(29px,6vw,46px);line-height:1.12}
+#route p{margin:6px 0 12px}
+#route .actions{display:flex;flex-wrap:wrap;gap:6px 18px;clear:both}
+#route a{color:var(--teal);font-weight:700;text-underline-offset:3px;padding:8px 0}
+#route .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0 20px}
+#route button{min-height:44px;background:white;border:1px solid var(--line);border-radius:16px;font-weight:800;padding:6px 2px}
+#route button[aria-pressed=true]{color:white;background:var(--berry);border-color:var(--berry)}
+#route strong{font-size:21px}
+#route ol{padding-left:30px}
+#route li::marker{font-weight:bold;color:var(--berry)}
+#route details{background:white;border-radius:14px;padding:0 14px 1px;margin:8px 0}
+#route summary{cursor:pointer;font-weight:800;padding:12px 0}
+#route details p:last-child{background:var(--mint);padding:12px;border-radius:10px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -48,7 +64,69 @@ dl{margin:4px 0 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4
 <button id="talk" class="big" hidden>Talk</button><div id="pad" aria-hidden="true"><i></i></div>
 <section id="sheet"><button id="fold" aria-expanded="true" aria-label="Hide panel"></button><div id="body"></div><nav aria-label="Sections"><button data-tab="orders">Orders</button><button data-tab="control">Control room</button><button data-tab="repairs">Repairs</button><button data-tab="walk">Walk</button><button data-tab="guide">Guide</button></nav></section>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/loaders/GLTFLoader.js":"./lib/GLTFLoader.js","three/addons/utils/SkeletonUtils.js":"./lib/SkeletonUtils.js","three/addons/utils/BufferGeometryUtils.js":"./lib/BufferGeometryUtils.js"}}</script>
-<script>addEventListener('error',e=>{const l=document.querySelector('#load:not(.gone) p');if(l&&e.message)l.textContent='This device couldn’t start the 3D city. A recent browser with WebGL 2 is needed.'})</script>
-<script type="module" src="js/app.js"></script>
+<template id="walkthrough">
+  <main id="route">
+    <div class="paper">
+      <img src="img/logo.webp" alt="Ice Cream World">
+      <h1>Follow an order</h1>
+      <p id="notice">The 3D city couldn’t start. You can still trace each order through the AWS network here.</p>
+      <div class="actions"><a href="../IceCreamWorld_AWS_PMartinezPancorbo.html">Open the diagram</a>
+        <a href="./">Retry 3D</a><a href="../#projects">Projects</a></div>
+      <section hidden>
+        <div class="choices" role="group" aria-label="Choose an order"></div>
+        <div aria-live="polite" aria-atomic="true">
+          <strong id="receipt"></strong>
+          <p id="reason"></p>
+        </div>
+        <ol></ol>
+      </section>
+    </div>
+  </main>
+</template>
+<script type="module">
+async function walkthrough(error) {
+  console.warn('3D startup failed. Opening the order walkthrough.', error)
+  const route = document.querySelector('#walkthrough').content.firstElementChild
+  document.body.replaceChildren(route)
+  const find = selector => route.querySelector(selector)
+  try {
+    const { ORDERS, simulate, NAMES } = await import('./js/sim.js')
+    const memory = {}
+    function trace(key) {
+      const result = simulate({}, key, memory)
+      for (const button of find('.choices').children)
+        button.setAttribute('aria-pressed', String(button.value === key))
+      find('#receipt').textContent = [ORDERS[key].name, result.status + ' ' + NAMES[result.status]].join(' · ')
+      find('#reason').textContent = (result.ok ? result.sees + ' ' : '') + result.why +
+        (key === 'menu' && !result.hit ? ' Choose Menu again to try the cache.' : '')
+      find('ol').replaceChildren(...result.hops.map((hop, index) => {
+        const item = document.createElement('li')
+        const step = document.createElement('details')
+        step.open = index === 0
+        for (const [tag, text] of [['summary', hop.title], ['p', hop.shop], ['p', hop.net]]) {
+          const line = document.createElement(tag)
+          line.textContent = text
+          step.append(line)
+        }
+        item.append(step)
+        return item
+      }))
+    }
+    for (const [key, order] of Object.entries(ORDERS)) {
+      const button = document.createElement('button')
+      button.value = key
+      button.textContent = order.name
+      button.onclick = () => trace(key)
+      find('.choices').append(button)
+    }
+    trace('scoop')
+    find('section').hidden = false
+  } catch (failure) {
+    console.error(failure)
+    find('#notice').textContent = 'The simulator couldn’t load. Open the original diagram or try again.'
+  }
+}
+import('./js/app.js').catch(walkthrough)
+</script>
 </body>
 </html>
