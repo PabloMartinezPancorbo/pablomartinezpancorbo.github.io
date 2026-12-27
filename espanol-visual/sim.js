@@ -1,25 +1,28 @@
 // Vida real, the player: it runs a script from life.js on the stage of stage.js. You listen, answer, build sentences, point at things,
 // use the ticket machine and count out your money. Also the page that lists the scenes, the traditions and the stories.
-import { SCENES, YEAR, FACTS, season, euros, tag, cents, e } from './life.js?v=9';
-import { shuffle } from './engine.js?v=9';
+import { SCENES as FIRST, YEAR, FACTS, season, euros, tag, cents, e } from './life.js?v=10';
+import { MORE } from './vida.js?v=10';
+import { GENTE, AUTORES, PASAJES } from './letras.js?v=10';
+import { shuffle } from './engine.js?v=10';
 import { t, lang } from './i18n.js';
 
+const SCENES = [...FIRST, ...MORE], GROUPS = ['En la ciudad', 'Comer y comprar', 'Cuando algo va mal', 'La gente', 'El trabajo', 'Letras'], OLD = { metro: 0, bus: 0, bici: 0, coche: 0, ropa: 1, bar: 1 };
 let dict = {}; const L = s => { if (s == null) return ''; if (typeof s === 'string') return dict[s] ?? s; let o = dict[s.k] ?? s.k; for (const k in s.v || {}) o = o.replaceAll(`{${k}}`, typeof s.v[k] === 'object' ? L(s.v[k]) : s.v[k]); return o };
 const words = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ ]/g, ' ').split(/\s+/).filter(Boolean), alike = (a, b) => { const A = words(a), B = words(b), n = B.filter(w => A.includes(w)).length; return n / Math.max(A.length, B.length, 1) };
 const MODE = 'espanol-vida', MODES = [['help', e`With help`, e`Spanish with translations`], ['es', e`Spanish only`, e`Translations if you tap for them`], ['ear', e`By ear`, e`No text: listen, as in the street`]];
 const BANK = { 50: '#e0a35c', 20: '#8fb3dc', 10: '#e4a08c', 5: '#c3cbbf' };
 
 export async function life(kit) {
-  const { el, btn, es, say, hush, icon, calm } = kit; if (lang !== 'en') try { dict = await fetch(new URL(`./i18n/life/${lang}.json?v=9`, import.meta.url)).then(r => r.json()) } catch (x) { console.error(x) }
+  const { el, btn, es, say, hush, icon, calm } = kit; if (lang !== 'en') try { dict = await fetch(new URL(`./i18n/life/${lang}.json?v=10`, import.meta.url)).then(r => r.json()) } catch (x) { console.error(x) }
   const best = id => kit.P().life?.[id] || 0, stars = n => '★'.repeat(n) + '☆'.repeat(3 - n); let mode = 'help'; try { mode = localStorage.getItem(MODE) || 'help' } catch { }
   let live = null;
 
   // ---------- one scene
   async function open(id) {
     const sc = SCENES.find(s => s.id === id), box = el('div', 'life'), back = document.activeElement; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', sc.es); document.body.append(box); document.body.style.overflow = 'hidden';
-    const view = el('div', 'view'), cv = el('canvas'), marks = el('div', 'marks'), top = el('div', 'ltop'), x = btn('x', '', () => shut()), goal = el('div', 'goalbar'), deck = el('div', 'deck'); x.innerHTML = icon('x'); x.setAttribute('aria-label', t('Close')); goal.setAttribute('aria-live', 'polite'); goal.hidden = true; view.style.backgroundImage = `url(${new URL(`./3d/v-${id}.webp?v=9`, import.meta.url)})`; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', sc.es);
+    const view = el('div', 'view'), cv = el('canvas'), marks = el('div', 'marks'), top = el('div', 'ltop'), x = btn('x', '', () => shut()), goal = el('div', 'goalbar'), deck = el('div', 'deck'); x.innerHTML = icon('x'); x.setAttribute('aria-label', t('Close')); goal.setAttribute('aria-live', 'polite'); goal.hidden = true; view.style.backgroundImage = `url(${new URL(`./3d/v-${id}.webp?v=10`, import.meta.url)})`; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', sc.es);
     const names = btn('names', '🔎', () => label()); names.setAttribute('aria-label', L(e`What’s this called?`)); names.title = L(e`What’s this called?`); names.hidden = true; const meter = el('div', 'meter'), fill = el('i'); fill.style.width = 0; meter.append(fill); top.append(x, meter, names); view.append(cv, marks, top, goal); box.append(view, deck);
-    let X = null, raf = 0, last = 0, bad = 0, steps = 0, turn = 0, quit, over = false, keys = null, timers = new Set(); const gone = new Promise((_, r) => quit = r); gone.catch(() => { }); const phrases = [], TOTAL = { metro: 13, ropa: 17, bar: 15, bus: 17, bici: 17, coche: 17 }[id];
+    let X = null, raf = 0, last = 0, bad = 0, steps = 0, turn = 0, quit, over = false, keys = null, timers = new Set(); const gone = new Promise((_, r) => quit = r); gone.catch(() => { }); const phrases = [], called = {}, TOTAL = sc.n || { metro: 13, ropa: 17, bar: 15, bus: 17, bici: 17, coche: 17 }[id];
     const wait = ms => Promise.race([gone, new Promise(r => { const k = setTimeout(() => { timers.delete(k); r() }, calm ? Math.min(ms, 300) : ms); timers.add(k) })]), until = f => Promise.race([gone, new Promise(f)]);
     function shut() { if (over) return; over = true; hush(); ear?.abort?.(); quit('quit'); for (const k of timers) clearTimeout(k); cancelAnimationFrame(raf); obs?.disconnect(); X?.end(); removeEventListener('keydown', onkey, true); box.remove(); document.body.style.overflow = ''; live = null; kit.done(); if (back?.isConnected) back.focus({ preventScroll: true }) }
     const onkey = ev => { if (ev.key === 'Escape') { ev.preventDefault(); return shut() } if (ev.key === 'Tab') { const f = [...box.querySelectorAll('button:not(:disabled),select')].filter(b => b.offsetParent); if (!f.length) return; const i = f.indexOf(document.activeElement); if (ev.shiftKey ? i <= 0 : i === f.length - 1 || i < 0) { ev.preventDefault(); f[ev.shiftKey ? f.length - 1 : 0].focus() } return } keys?.(ev) }; addEventListener('keydown', onkey, true);
@@ -37,12 +40,12 @@ export async function life(kit) {
     const aimAt = s => { goal.hidden = !s; goal.textContent = s ? L(s) : '' }, clean = () => { turn++; deck.innerHTML = ''; keys = null; unpin(); names.hidden = true; ear?.abort?.() }, step = () => { steps++; fill.style.width = Math.min(97, steps / TOTAL * 100) + '%' };
     const NAMES = { marisa: 'Marisa', guarda: 'Seguridad', alba: 'Alba', paco: 'Paco', conductor: 'Conductor', senora: 'Señora', dani: 'Dani', marta: 'Marta' };
     function bubble(who, text, en, { hide = false, player = false } = {}) { // what somebody says, with as much help as was asked for
-      const b = el('div', 'says' + (player ? ' me' : '')), head = el('div', 'by', player ? L(e`You`) : who ? NAMES[who] : '📢'), p = es('p', '', text), tr = el('p', 'tr', L(en)), tools = el('div', 'tools'), quiet = !kit.voice(), covered = (hide || mode === 'ear') && !quiet && !player; b.append(head, p, tr, tools);
+      const b = el('div', 'says' + (player ? ' me' : '')), head = el('div', 'by', player ? L(e`You`) : who ? called[who] || sc.cast[who]?.n || NAMES[who] : '📢'), p = es('p', '', text), tr = el('p', 'tr', L(en)), tools = el('div', 'tools'), quiet = !kit.voice(), covered = (hide || mode === 'ear') && !quiet && !player; b.append(head, p, tr, tools);
       tr.hidden = !en || mode !== 'help' || covered; const again = btn('mini', '', () => who ? said(who, text) : say(text, .95)); again.innerHTML = icon('say'); again.setAttribute('aria-label', t('Play the Spanish')); const slow = btn('mini', '🐢', () => who ? said(who, text, .6) : say(text, .6)); slow.setAttribute('aria-label', L(e`Slowly`)); if (!player) tools.append(again, slow);
       const open_ = btn('mini txt', L(e`Show the text`), () => { p.hidden = false; open_.remove(); if (en && tr.hidden) tools.append(tl) }), tl = btn('mini txt', L(e`Translate`), () => { tr.hidden = false; tl.remove() }); if (covered) { p.hidden = true; tools.append(open_) } else if (en && tr.hidden && !player) tools.append(tl);
       deck.append(b); return { show() { p.hidden = false; open_.remove(); tr.hidden = !en; tl.remove() } };
     }
-    const next = (text = L(e`Continue`)) => until(r => { const b = btn('go', text, r); deck.append(b); b.focus({ preventScroll: true }); if (X && sc.things.some(th => (th[3] || 'start') === X.spot || !th[3])) names.hidden = false });
+    const next = (text = L(e`Continue`)) => until(r => { const b = btn('go', text, () => { b.remove(); names.hidden = true; r() }); deck.append(b); b.focus({ preventScroll: true }); if (X && sc.things.some(th => (th[3] || 'start') === X.spot || !th[3])) names.hidden = false });
     const oops = () => { bad++; navigator.vibrate?.(60) };
     // choices, by tap, number key or voice. right: index. Resolves with the index chosen once it is right.
     function choose(list, right, wrong) {
@@ -58,7 +61,7 @@ export async function life(kit) {
       wait, cam: k => { clean(); aimAt(null); return Promise.race([gone, X.cam(k)]) }, act: (k, ...a) => Promise.race([gone, Promise.resolve(X.act(k, ...a))]), put: async (...a) => { X.put(...a) }, drinks: () => X.act('drinks'),
       async brief(en) { clean(); aimAt(null); const c = el('div', 'says'); c.append(el('div', 'by', L(e`Your mission`)), el('p', 'mission', L(en))); deck.append(c); await next(L(e`Let’s go`)); deck.querySelectorAll('button').forEach(b => b.remove()); step() },
       async line(who, text, en) { clean(); aimAt(null); bubble(who, text, en); said(who, text); await next(); step() },
-      async ask({ who, es: text, en, goal: want, ok, no, re }) {
+      async ask({ who, es: text, en, goal: want, ok, no, re = ['¿Perdón? ¿Cómo dice?', e`Pardon? What did you say?`] }) {
         clean(); aimAt(want); if (text) { bubble(who, text, en); said(who, text) } const order = shuffle([0, 1, 2].slice(0, no.length + 1)), list = order.map(i => i ? no[i - 1] : ok[0]);
         let tell = null; const now = turn; await choose(list, order.indexOf(0), i => { tell?.remove(); mine(list[i]); wait(Math.min(1500, list[i].length * 55)).then(() => { if (turn === now) { tell?.remove(); tell = el('div', 'again'); const p = es('p', '', re[0]), q = el('p', 'tr', L(re[1])); q.hidden = mode === 'ear'; tell.append(p, q); deck.prepend(tell); if (who) said(who, re[0]) } }).catch(() => { }) }); await reply(ok);
       },
@@ -71,14 +74,19 @@ export async function life(kit) {
       async tap(want, spots, [who, wrong, wen] = []) {
         clean(); aimAt(want); const note = el('div', 'hintline', L(e`Tap the right spot. Drag to look around.`)); deck.append(note); await until(done => { spots.forEach(([name, at, right], i) => { const here = name === 'aquí', b = btn('spot' + (here ? ' ring' : ''), here ? '' : name, () => { if (right) { for (const p of pins) p.b.disabled = true; b.classList.add('yes'); if (!here) say(name, .95); done() } else { oops(); b.disabled = true; b.classList.add('no'); if (who) { deck.innerHTML = ''; bubble(who, wrong, wen, { hide: false }); deck.append(note); said(who, wrong) } } }); b.lang = 'es'; b.setAttribute('aria-label', here ? `${L(e`Spot`)} ${i + 1}` : name); pin(b, at) }); place(); keys = ev => { const n = +ev.key; if (n >= 1 && n <= pins.length) pins[n - 1].b.click() } }); step(); await wait(700); unpin();
       },
-      async hear({ who, es: text, en, q, opts, right }) {
-        clean(); aimAt(q); const b = bubble(who, text, en, { hide: true }); who ? said(who, text) : say(text, .95); await chooseQuiet(opts, right, () => b.show()); b.show(); step(); await next();
+      name: (who, s) => { called[who] = s },
+      async quiz(q, opts, right) { clean(); aimAt(q); await chooseQuiet(opts, right, () => { }); step(); await wait(700) },
+      async read(p) { // a page of a book: listen, look words up, read it aloud
+        clean(); aimAt(e`Listen, then read it aloud.`); const c = leaf(p, () => mode === 'help'); deck.append(c); say(verse(p), .85); mic([verse(p)], () => { kit.chime([988, 1318]); c.classList.add('yes') }); phrases.push([p[3].filter(Boolean).slice(0, 2).join(' '), null]); step(); await next();
+      },
+      async hear({ who, es: text, en, q, opts, right, note }) {
+        clean(); aimAt(q); const b = bubble(who, text, en, { hide: true }); who ? said(who, text) : say(text, .95); await chooseQuiet(opts, right, () => b.show()); b.show(); if (note) deck.append(Object.assign(el('div', 'again tip'), { textContent: L(note) })); step(); await next();
       },
       heard: o => G.hear(o),
-      async free({ who, es: text, en, goal: want, opts, bad: off = [] }) {
-        clean(); aimAt(want); if (text) { bubble(who, text, en); said(who, text) } const all = shuffle([...opts.map(o => [o, 1]), ...off.map(o => [o, 0])]), o = el('div', 'opts'); deck.append(o); let tell = null;
+      async free({ who, es: text, en, goal: want, opts, bad: off = [], got: tellUs, keep }) {
+        clean(); aimAt(want); if (text) { bubble(who, text, en); said(who, text) } const all = (keep ? a => a : shuffle)([...opts.map(o => [o, 1]), ...off.map(o => [o, 0])]), o = el('div', 'opts'); deck.append(o); let tell = null;
         const got = await until(done => { const bs = all.map(([c, good]) => { const b = es('button', '', c[0]); b.type = 'button'; b.onclick = () => { if (!good) { oops(); b.disabled = true; b.classList.add('no'); tell?.remove(); tell = el('div', 'again'); tell.append(el('p', '', L(c[1]))); deck.append(tell); return } for (const x_ of bs) x_.disabled = true; b.classList.add('yes'); done(c) }; o.append(b); return b }); keys = ev => { const n = +ev.key; if (n >= 1 && n <= bs.length) bs[n - 1].click() } });
-        if (/^[🪪🚇]/u.test(got[0])) { step(); return wait(500) } await reply([got[0], got[1]]); if (got[2]) await G.line(who, got[2], got[3]);
+        tellUs?.(opts.indexOf(got)); if (/^[🪪🚇]/u.test(got[0])) { step(); return wait(500) } await reply([got[0], got[1]]); if (got[2]) await G.line(who, got[2], got[3]);
       },
       async stop(name, mineIs) { // the voice on the bus: press the button only for your stop
         clean(); aimAt(e`Listen. Press the button before your stop, not earlier.`); const text = `Próxima parada: ${name}.`; const b = bubble(null, text, null, { hide: true }); say(text, .95, 1.15); const row = el('div', 'opts'); deck.append(row);
@@ -124,7 +132,7 @@ export async function life(kit) {
     // ---------- from the first card to the last
     try {
       const c = el('div', 'says intro'); c.append(el('div', 'by', `${sc.level} · ${kit.place(sc.stop)}`), es('h2', '', `${sc.pic} ${sc.es}`), el('p', '', L(sc.en))); const w = el('div', 'modes'); for (const [k, a, b] of MODES) { const q = btn('', L(a), () => { mode = k; try { localStorage.setItem(MODE, k) } catch { } for (const y of w.children) y.setAttribute('aria-pressed', y === q) }); q.append(el('small', '', L(b))); q.setAttribute('aria-pressed', k === mode); w.append(q) } c.append(w); deck.append(c);
-      const start = btn('go', L(e`Getting the scene ready…`)); start.disabled = true; deck.append(start); const { stage } = await import('./stage.js?v=9'); X = live.X = await Promise.race([gone, stage(cv, sc, { calm })]); if (over) return X.end(); obs = new ResizeObserver(() => X.size()); obs.observe(cv); last = performance.now(); X.frame(0); view.classList.add('on'); raf = requestAnimationFrame(loop);
+      const start = btn('go', L(e`Getting the scene ready…`)); start.disabled = true; deck.append(start); const { stage } = await import('./stage.js?v=10'); X = live.X = await Promise.race([gone, stage(cv, sc, { calm })]); if (over) return X.end(); obs = new ResizeObserver(() => X.size()); obs.observe(cv); last = performance.now(); X.frame(0); view.classList.add('on'); raf = requestAnimationFrame(loop);
       start.disabled = false; start.textContent = L(e`Step inside`); start.focus({ preventScroll: true }); await until(r => start.onclick = r); say(' ');
       await sc.play(G); await wait(500); clean(); aimAt(null); fill.style.width = '100%'; const n = bad < 1 ? 3 : bad <= 3 ? 2 : 1, was = best(id), gain = 20 + n * 10; kit.earn(id, n, gain); kit.chime([784, 988, 1175, 1568]);
       const z = el('div', 'says finale'); if (!calm) for (let i = 0; i < 24; i++) { const f = el('i', 'confetti'); f.style.cssText = `left:${(i * 41) % 100}%;background:${['#ffd36b', '#d94f3d', '#2f7a5c', '#2f62a8'][i % 4]};animation-delay:${(i % 8) * 60}ms`; z.append(f) }
@@ -133,13 +141,19 @@ export async function life(kit) {
   }
 
   // ---------- the page, and the card beside the road
-  const picture = id => { const i = el('img'); i.src = new URL(`./3d/v-${id}.webp?v=9`, import.meta.url); i.alt = ''; i.loading = 'lazy'; i.width = 480; i.height = 300; return i };
+  const picture = id => { const i = el('img'); i.src = new URL(`./3d/v-${id}.webp?v=10`, import.meta.url); i.alt = ''; i.loading = 'lazy'; i.width = 480; i.height = 300; return i };
   function sceneCard(s) { const b = btn('scene', '', () => open(s.id)); const w = el('div'); w.append(es('b', '', s.es), el('small', '', L(s.en)), el('em', '', `${s.level} · ${stars(best(s.id))}`)); b.append(picture(s.id), w); return b }
   const story = (pic, title, text, en, when) => { const c = el('div', 'story'); const h = el('div', 'sh'); h.append(el('i', '', pic), es('b', '', title)); if (when) h.append(el('em', '', when)); const p = es('p', '', text), tr = el('p', 'tr', L(en)); tr.hidden = mode !== 'help'; const row = el('div', 'tools'), a = btn('mini', '', () => say(text, .92)); a.innerHTML = icon('say'); a.setAttribute('aria-label', t('Play the Spanish')); row.append(a); if (tr.hidden) { const q = btn('mini txt', L(e`Translate`), () => { tr.hidden = false; q.remove() }); row.append(q) } c.append(h, p, tr, row); return c };
+  const verse = p => p[3].filter(Boolean).join(' ');
+  function leaf(p, open) { // one passage, set like a page: tap a line to hear it
+    const c = el('div', 'leaf'), a = AUTORES[p[0]], v = el('div', 'verse'), row = el('div', 'tools'), now = es('p', 'today', p[4]), tr = el('p', 'tr', L(p[5])); c.append(es('div', 'by', `${a[3]} ${a[1]} · ${p[1]} (${p[2]})`));
+    for (const s of p[3]) { if (!s) { v.append(el('i', 'gap')); continue } const b = es('button', '', s); b.type = 'button'; b.onclick = () => say(s, .8); v.append(b) }
+    const all = btn('mini', '', () => say(verse(p), .85)); all.innerHTML = icon('say'); all.setAttribute('aria-label', t('Play the Spanish')); const m = btn('mini txt', L(e`In today’s Spanish`), () => { now.hidden = false; m.remove() }), q = btn('mini txt', L(e`Translate`), () => { tr.hidden = false; q.remove() }); now.hidden = true; tr.hidden = !open(); row.append(all, m); if (tr.hidden) row.append(q); const words = el('p', 'gloss'); p[8].forEach(([w, en], i) => { if (i) words.append(' · '); words.append(es('b', '', w), ' ', L(en)) }); c.append(v, words, tr, now, row); return c;
+  }
   function page(root) {
-    root.innerHTML = ''; const a = el('div', 'card wide'); a.append(es('h2', '', 'Vida real'), el('p', '', L(e`Six places in Madrid where you do the talking. Each visit brings a new mission, and things don’t always go to plan.`))); const g = el('div', 'scenes'); for (const s of SCENES) g.append(sceneCard(s)); a.append(g);
+    root.innerHTML = ''; const a = el('div', 'card wide'); a.append(es('h2', '', 'Vida real'), el('p', '', L(e`Places in Madrid where you do the talking. Each visit brings a new mission, and things don’t always go to plan.`))); GROUPS.forEach((name, k) => { const g = el('div', 'scenes'); for (const s of SCENES) if ((s.g ?? OLD[s.id]) === k) g.append(sceneCard(s)); a.append(es('h3', 'gh', name), g) });
     const now = season(), y = YEAR.find(q => q[0] === now.id), b = el('div', 'card wide'); b.append(el('h2', '', now.on ? L(e`Happening now in Madrid`) : L(e`Coming up in Madrid`)), story(y[1], y[2], y[5], y[6], now.on ? '' : L({ k: e`in {n} days`, v: { n: now.days } })));
-    const c = el('div', 'card wide'), d = el('details'); d.append(el('summary', '', L(e`Traditions through the year`))); for (const q of YEAR) d.append(story(q[1], q[2], q[5], q[6])); const f = el('details'); f.append(el('summary', '', L(e`A story for every stop`))); FACTS.forEach(([s, en], i) => f.append(story('📍', kit.place(i), s, en))); c.append(d, f, el('p', 'note', L(e`Prices and fares are from December 2026. Shops, people and car-hire terms are invented.`))); root.append(a, b, c);
+    const c = el('div', 'card wide'), d = el('details'); d.append(el('summary', '', L(e`Traditions through the year`))); for (const q of YEAR) d.append(story(q[1], q[2], q[5], q[6])); const f = el('details'); f.append(el('summary', '', L(e`A story for every stop`))); FACTS.forEach(([s, en], i) => f.append(story('📍', kit.place(i), s, en))); const h = el('details'); h.append(el('summary', '', L(e`Cervantes, Quevedo and Lorca, page by page`))); for (const p of PASAJES) h.append(leaf(p, () => mode === 'help')); const w = el('details'); w.append(el('summary', '', L(e`How people talk around Spain`))); for (const [n, city, job, text, en, , note] of Object.values(GENTE).flat()) { const s = story('🗣️', `${n} · ${city} · ${job}`, text, en); s.append(el('p', 'tr', L(note))); w.append(s) } c.append(h, w, d, f, el('p', 'note', L(e`Prices and fares are from December 2026. Shops, people and car-hire terms are invented.`))); root.append(a, b, c);
   }
   function beside(root, i) { root.innerHTML = ''; root.append(el('h2', '', L(e`Did you know?`)), story('📍', kit.place(i), ...FACTS[i])); const s = SCENES.find(q => q.stop === i); if (s) root.append(el('h3', '', L(e`Try it for real`)), sceneCard(s)); else { const now = season(); if (now.on && !i) { const y = YEAR.find(q => q[0] === now.id); root.append(el('h3', '', L(e`Happening now in Madrid`)), story(y[1], y[2], y[5], y[6])) } } }
   return { open, page, beside, get live() { return live }, fact: i => story('📍', kit.place(i), ...FACTS[i]) };

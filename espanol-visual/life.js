@@ -2,10 +2,10 @@
 // No drawing here. Whatever the learner reads in their own language is marked e`…`; tools/espanol_life.mjs collects those texts in order
 // and the files in i18n/life hold them in the other languages.
 export const e = (s, ...v) => String.raw(s, ...v), F = (k, v) => ({ k, v });
-let R = Math.random; export const dice = f => R = f; const pick = a => a[R() * a.length | 0], one = n => R() * n | 0;
+let R = Math.random; export const dice = f => R = f; export const pick = a => a[R() * a.length | 0], one = n => R() * n | 0;
 export const cents = v => Math.round(v * 100);
 const N = ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte', 'veintiuno', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco', 'veintiséis', 'veintisiete', 'veintiocho', 'veintinueve'], T = ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'];
-const num = n => n < 30 ? N[n] : T[n / 10 | 0] + (n % 10 ? ' y ' + N[n % 10] : '');
+export const num = n => n < 30 ? N[n] : T[n / 10 | 0] + (n % 10 ? ' y ' + N[n % 10] : '');
 export const euros = v => { const c = cents(v), a = c / 100 | 0, b = c % 100, m = num(a).replace(/uno$/, 'un').replace(/veintiun$/, 'veintiún'); return a ? `${m} euro${a > 1 ? 's' : ''}${b ? ' con ' + num(b) : ''}` : `${num(b)} céntimos` };
 export const tag = v => v.toFixed(2).replace('.', ',') + ' €';
 
