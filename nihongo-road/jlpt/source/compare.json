@@ -1613,6 +1613,414 @@
 "次第"
 ]
 ]
+},
+"〜や否や/〜そばから": {
+"l": "n1",
+"pair": [
+"〜や否や",
+"〜そばから"
+],
+"use": [
+[
+"〜や否や",
+"The instant, once."
+],
+[
+"〜そばから",
+"Again and again, as fast as you do it."
+]
+],
+"ex": [
+[
+"ベルが鳴るや否や、飛び出した。",
+"The instant the bell rang he shot out."
+],
+[
+"覚えたそばから忘れる。",
+"I forget things as fast as I learn them."
+]
+],
+"why": "や否や is one moment in a story. そばから is a habit, and a tiresome one.",
+"trap": "や否や takes the plain form; そばから often takes た.",
+"qs": [
+[
+"電車が 着く（　）、客が 降りてきた。",
+"や否や",
+"そばから"
+],
+[
+"片付ける（　）、子どもが 散らかす。",
+"そばから",
+"や否やに"
+],
+[
+"立ち上がる（　）、彼は 倒れた。",
+"や否や",
+"そばからは"
+],
+[
+"もうけた（　）使ってしまうので、金が たまらない。",
+"そばから",
+"や否や"
+]
+]
+},
+"〜はおろか/〜もさることながら": {
+"l": "n1",
+"pair": [
+"〜はおろか",
+"〜もさることながら"
+],
+"use": [
+[
+"〜はおろか",
+"Let alone."
+],
+[
+"〜もさることながら",
+"Of course; but this even more."
+]
+],
+"ex": [
+[
+"漢字はおろか、かなも読めない。",
+"He can’t read kana, let alone kanji."
+],
+[
+"味もさることながら、器も美しい。",
+"The taste is fine, and the dish even finer."
+]
+],
+"why": "はおろか looks down: even the easy thing fails. もさることながら looks up: praise on praise.",
+"trap": "はおろか is nearly always followed by さえ, も and a “not”.",
+"qs": [
+[
+"旅行（　）、散歩に 行く 時間も ない。",
+"はおろか",
+"もさることながら"
+],
+[
+"演技（　）、歌も 見事だ。",
+"もさることながら",
+"はおろか"
+],
+[
+"彼は 泳ぐこと（　）、水に 入ることも できない。",
+"はおろか",
+"もさることながら"
+],
+[
+"値段（　）、質が 大切だ。",
+"もさることながら",
+"はおろか"
+]
+]
+},
+"〜を余儀なくされる/〜を余儀なくさせる": {
+"l": "n1",
+"pair": [
+"〜を余儀なくされる",
+"〜を余儀なくさせる"
+],
+"use": [
+[
+"〜を余儀なくされる",
+"I’m the one who’s forced."
+],
+[
+"〜を余儀なくさせる",
+"It’s what does the forcing."
+]
+],
+"ex": [
+[
+"選手は引退を余儀なくされた。",
+"The player was forced to retire."
+],
+[
+"けがが引退を余儀なくさせた。",
+"Injury forced the retirement."
+]
+],
+"why": "Ask who the subject is: the victim takes される, the cause takes させる.",
+"trap": "A person as subject almost always means される.",
+"qs": [
+[
+"住民は 避難を 余儀なく（　）。",
+"された",
+"させた"
+],
+[
+"大雨が 試合の 中止を 余儀なく（　）。",
+"させた",
+"された"
+],
+[
+"会社は 計画の 変更を 余儀なく（　）。",
+"された",
+"させた"
+],
+[
+"不景気が 閉店を 余儀なく（　）。",
+"させた",
+"された"
+]
+]
+},
+"〜にたえる/〜にたえない": {
+"l": "n1",
+"pair": [
+"〜にたえる",
+"〜にたえない"
+],
+"use": [
+[
+"〜にたえる",
+"Good enough to stand up to it."
+],
+[
+"〜にたえない",
+"Too awful, or too moving, to bear."
+]
+],
+"ex": [
+[
+"鑑賞にたえる作品だ。",
+"It’s a work worth looking at."
+],
+[
+"見るにたえない事故だった。",
+"The accident was unbearable to see."
+]
+],
+"why": "たえる is to stand the strain. The work passes the test; your eyes can’t bear the sight.",
+"trap": "感謝にたえない is the happy one: “I can’t thank you enough”.",
+"qs": [
+[
+"大人の 読書に（　）本だ。",
+"たえる",
+"たえない"
+],
+[
+"聞くに（　）悪口だ。",
+"たえない",
+"たえる"
+],
+[
+"皆様の ご支援、感謝に（　）。",
+"たえません",
+"たえます"
+],
+[
+"長年の 使用に（　）家具を 作る。",
+"たえる",
+"たえない"
+]
+]
+},
+"〜ならでは/〜あっての": {
+"l": "n1",
+"pair": [
+"〜ならでは",
+"〜あっての"
+],
+"use": [
+[
+"〜ならでは",
+"Only here, only them."
+],
+[
+"〜あっての",
+"Only thanks to."
+]
+],
+"ex": [
+[
+"京都ならではの味だ。",
+"It’s a taste only Kyoto has."
+],
+[
+"お客様あっての店だ。",
+"Without customers there’d be no shop."
+]
+],
+"why": "ならでは praises what’s special. あっての says what it rests on.",
+"trap": "Both are followed by a noun, but ならではの can stand alone at the end: 彼ならではだ.",
+"qs": [
+[
+"この 風景は 北国（　）ものだ。",
+"ならではの",
+"あっての"
+],
+[
+"命（　）物種だ。",
+"あっての",
+"ならではの"
+],
+[
+"手作り（　）温かさが ある。",
+"ならではの",
+"あっての"
+],
+[
+"皆さんの 協力（　）成功です。",
+"あっての",
+"ならではの"
+]
+]
+},
+"〜とあって/〜とあれば": {
+"l": "n1",
+"pair": [
+"〜とあって",
+"〜とあれば"
+],
+"use": [
+[
+"〜とあって",
+"Because it is so."
+],
+[
+"〜とあれば",
+"If it is so."
+]
+],
+"ex": [
+[
+"連休とあって、道が混んでいる。",
+"It’s a holiday weekend, so the roads are full."
+],
+[
+"君の頼みとあれば、断れない。",
+"If it’s you asking, I can’t refuse."
+]
+],
+"why": "とあって reports a fact and what came of it. とあれば is a condition, with a promise after it.",
+"trap": "とあって is a news word: it isn’t used for your own plans.",
+"qs": [
+[
+"人気歌手が 来る（　）、大勢の 人が 集まった。",
+"とあって",
+"とあれば"
+],
+[
+"子どもの ため（　）、何でも する。",
+"とあれば",
+"とあって"
+],
+[
+"初めての 雪（　）、子どもたちは 大喜びだ。",
+"とあって",
+"とあれば"
+],
+[
+"必要（　）、すぐに 参ります。",
+"とあれば",
+"とあって"
+]
+]
+},
+"〜までだ/〜までもない": {
+"l": "n1",
+"pair": [
+"〜までだ",
+"〜までもない"
+],
+"use": [
+[
+"〜までだ",
+"I’ll simply do that."
+],
+[
+"〜までもない",
+"There’s no need to."
+]
+],
+"ex": [
+[
+"だめなら、やり直すまでだ。",
+"If it fails, I’ll simply start again."
+],
+[
+"言うまでもない。",
+"It goes without saying."
+]
+],
+"why": "までだ: as far as that, and that’s all. までもない: you needn’t even go as far as that.",
+"trap": "たまでだ (past) is “I only did it because …”: 聞かれたから答えたまでだ.",
+"qs": [
+[
+"電車が ないなら、歩く（　）。",
+"までだ",
+"までもない"
+],
+[
+"簡単だから、辞書を 引く（　）。",
+"までもない",
+"までだ"
+],
+[
+"聞かれたので、答えた（　）。",
+"までだ",
+"までもない"
+],
+[
+"子どもでも 分かる。説明する（　）。",
+"までもない",
+"までだ"
+]
+]
+},
+"〜んがために/〜んばかりに": {
+"l": "n1",
+"pair": [
+"〜んがために",
+"〜んばかりに"
+],
+"use": [
+[
+"〜んがために",
+"In order to, at any price."
+],
+[
+"〜んばかりに",
+"As if about to."
+]
+],
+"ex": [
+[
+"生きんがために、国を出た。",
+"They left their country in order to live."
+],
+[
+"泣かんばかりに頼んだ。",
+"He begged, almost in tears."
+]
+],
+"why": "んがために has a goal in front of it. んばかりに has something that nearly happens.",
+"trap": "する becomes せんがために and せんばかりに.",
+"qs": [
+[
+"勝た（　）、毎日 練習した。",
+"んがために",
+"んばかりに"
+],
+[
+"飛び上がら（　）喜んだ。",
+"んばかりに",
+"んがために"
+],
+[
+"夢を 実現せ（　）、働いている。",
+"んがために",
+"んばかりに"
+],
+[
+"出て行けと 言わ（　）、にらんだ。",
+"んばかりに",
+"んがために"
+]
+]
 }
 },
 "pics": {
@@ -1820,6 +2228,38 @@
 "〜あげく/〜末に": [
 "😩",
 "🏁"
+],
+"〜や否や/〜そばから": [
+"⚡",
+"🔁"
+],
+"〜はおろか/〜もさることながら": [
+"📉",
+"🌟"
+],
+"〜を余儀なくされる/〜を余儀なくさせる": [
+"🙇⬅️",
+"🌀➡️"
+],
+"〜にたえる/〜にたえない": [
+"✅",
+"🙈"
+],
+"〜ならでは/〜あっての": [
+"⛩️✨",
+"🧱🏠"
+],
+"〜とあって/〜とあれば": [
+"🎌➡️🚗",
+"❓➡️💪"
+],
+"〜までだ/〜までもない": [
+"💪",
+"🙅"
+],
+"〜んがために/〜んばかりに": [
+"🏆",
+"😢"
 ]
 },
 "kanji": [
@@ -2038,6 +2478,206 @@
 "自己<u>しょうかい</u>を する。",
 "紹介",
 "招介"
+]
+]
+},
+{
+"l": "n1",
+"set": [
+"遺",
+"遣"
+],
+"why": "遺 has 貴, a treasure left behind. 遣 is sent on its way: the same road ⻌, a different load.",
+"qs": [
+[
+"京都には 多くの <u>いさん</u>が ある。",
+"遺産",
+"遣産"
+],
+[
+"記者を 海外に <u>はけん</u>する。",
+"派遣",
+"派遺"
+]
+]
+},
+{
+"l": "n1",
+"set": [
+"隠",
+"穏"
+],
+"why": "阝 a hill to hide behind: 隠. 禾 grain, and a calm harvest: 穏.",
+"qs": [
+[
+"宝を <u>かく</u>す。",
+"隠",
+"穏"
+],
+[
+"<u>おだ</u>やかな 海。",
+"穏",
+"隠"
+]
+]
+},
+{
+"l": "n1",
+"set": [
+"壊",
+"懐"
+],
+"why": "土 earth falls down: 壊. 忄 the heart remembers: 懐.",
+"qs": [
+[
+"台風で 橋が <u>こわ</u>れた。",
+"壊",
+"懐"
+],
+[
+"<u>なつ</u>かしい 写真。",
+"懐",
+"壊"
+]
+]
+},
+{
+"l": "n1",
+"set": [
+"獲",
+"穫"
+],
+"why": "犭 an animal is caught: 獲. 禾 grain is brought in: 穫.",
+"qs": [
+[
+"米を <u>しゅうかく</u>する。",
+"収穫",
+"収獲"
+],
+[
+"優勝して 賞金を <u>かくとく</u>した。",
+"獲得",
+"穫得"
+]
+]
+},
+{
+"l": "n1",
+"set": [
+"徹",
+"撤"
+],
+"why": "彳 goes all the way through: 徹. 扌 a hand takes it away: 撤.",
+"qs": [
+[
+"<u>てつや</u>で 働いた。",
+"徹夜",
+"撤夜"
+],
+[
+"古い 看板を <u>てっきょ</u>する。",
+"撤去",
+"徹去"
+]
+]
+},
+{
+"l": "n1",
+"set": [
+"墜",
+"堕"
+],
+"why": "墜 a troop falls to earth: a crash. 堕 slides down into bad ways: 堕落.",
+"qs": [
+[
+"飛行機が <u>ついらく</u>した。",
+"墜落",
+"堕落"
+],
+[
+"<u>だらく</u>した 生活。",
+"堕落",
+"墜落"
+]
+]
+},
+{
+"l": "n1",
+"set": [
+"衝",
+"衡"
+],
+"why": "重 something heavy in the street: 衝, a collision. 衡 keeps a big 大 load level: balance.",
+"qs": [
+[
+"車と 車が <u>しょうとつ</u>した。",
+"衝突",
+"衡突"
+],
+[
+"体の <u>へいこう</u>を 保つ。",
+"平衡",
+"平衝"
+]
+]
+},
+{
+"l": "n1",
+"set": [
+"網",
+"綱"
+],
+"why": "亡 what’s lost is caught in it: 網, a net. 岡 as strong as a hill: 綱, a rope.",
+"qs": [
+[
+"魚を <u>あみ</u>で 取る。",
+"網",
+"綱"
+],
+[
+"<u>よこづな</u>が 優勝した。",
+"横綱",
+"横網"
+]
+]
+},
+{
+"l": "n1",
+"set": [
+"措",
+"惜"
+],
+"why": "扌 a hand sets it in place: 措. 忄 the heart won’t let go: 惜.",
+"qs": [
+[
+"必要な <u>そち</u>を 取る。",
+"措置",
+"惜置"
+],
+[
+"<u>お</u>しい 負け方だった。",
+"惜",
+"措"
+]
+]
+},
+{
+"l": "n1",
+"set": [
+"遂",
+"逐"
+],
+"why": "遂 gets there in the end: 完遂. 逐 chases a pig 豕 along the road, one after another: 逐一.",
+"qs": [
+[
+"任務を <u>すいこう</u>する。",
+"遂行",
+"逐行"
+],
+[
+"状況を <u>ちくいち</u> 報告する。",
+"逐一",
+"遂一"
 ]
 ]
 }
