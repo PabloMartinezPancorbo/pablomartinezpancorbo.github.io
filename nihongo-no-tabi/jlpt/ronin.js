@@ -32,7 +32,7 @@ export function ronin(mat, ink, look = {}, env = null, fine = false) {
   const knot = bone(torso, .05, .6, .18), W = new T.Vector3(), d = new T.Vector3(), side = new T.Vector3(), up = new T.Vector3(0, 1, 0);
   const R = { root, scarf: strips.map(s => s.mesh), phase: 0, walk: 0, cut: 9, idle: 0, head };
   R.update = (dt, t, walking, calm, wind = 0) => {
-    R.walk += ((walking ? 1 : 0) - R.walk) * (1 - Math.exp(-dt * 6)); R.phase += dt * 7.2 * (walking ? 1 : R.walk); R.cut += dt; R.idle += walking ? -R.idle : dt; const w = R.walk, f = R.phase, c = R.cut, q = 1 - w;
+    R.walk += ((walking ? 1 : 0) - R.walk) * (1 - Math.exp(-dt * 6)); R.phase += dt * 8.6 * (walking ? 1 : R.walk); R.cut += dt; R.idle += walking ? -R.idle : dt; const w = R.walk, f = R.phase, c = R.cut, q = 1 - w;
     const br = calm ? 0 : Math.sin(t * 1.7), low = bump(c, 0, .22, .9, 1.5), arm = bump(c, 0, .2, 1.05, 1.5), sw = ease((c - .3) / .16) * (1 - ease((c - .95) / .3)), hatK = calm ? 0 : bump(R.idle % 11, 5, 5.7, 7.6, 8.4) * q * (1 - arm);
     hips.position.y = .86 + lift  + w * (.022 * Math.cos(f * 2) - .02) - low * .13 + br * .004 * q; hips.position.x = w * Math.sin(f) * .02 + q * .012; hips.rotation.set(-w * .07 - low * .18, w * Math.sin(f) * .1 - sw * .5 + arm * .35 * (1 - sw), w * Math.sin(f) * .025 + q * .02);
     torso.rotation.set(-w * .06 + br * .012 * q - low * .12, -w * Math.sin(f) * .2 - sw * .75 + arm * .3 * (1 - sw), -q * .015); torso.scale.y = 1 + br * .008 * q; head.rotation.set(w * .06 + low * .2 - hatK * .1, w * Math.sin(f) * .1 + sw * .9 + (calm ? -.25 : Math.sin(t * .33) * .28 * q * (1 - arm)) - hatK * .3, 0); cap.rotation.z = calm ? 0 : Math.sin(t * 2.3 + f) * .012 + w * Math.sin(f) * .02;
