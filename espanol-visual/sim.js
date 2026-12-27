@@ -13,7 +13,7 @@ const MODE = 'espanol-vida', MODES = [['help', e`With help`, e`Spanish with tran
 const BANK = { 50: '#e0a35c', 20: '#8fb3dc', 10: '#e4a08c', 5: '#c3cbbf' };
 
 export async function life(kit) {
-  const { el, btn, es, say, hush, icon, calm } = kit; if (lang !== 'en') try { dict = await fetch(new URL(`./i18n/life/${lang}.json?v=10`, import.meta.url)).then(r => r.json()) } catch (x) { console.error(x) }
+  const { el, btn, es, say, hush, icon, calm } = kit; if (lang !== 'en') try { dict = await fetch(new URL(`./i18n/life/${lang}.json?v=11`, import.meta.url)).then(r => r.json()) } catch (x) { console.error(x) }
   const best = id => kit.P().life?.[id] || 0, stars = n => '★'.repeat(n) + '☆'.repeat(3 - n); let mode = 'help'; try { mode = localStorage.getItem(MODE) || 'help' } catch { }
   let live = null;
 

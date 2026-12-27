@@ -3,6 +3,7 @@
 - Walkers, guides, the people of “Vida real”, their animations and the horse (in `3d/`, and the walker in the opening film) come from Microsoft Rocketbox, under the MIT licence below.
 - Palace walls in `3d/cibeles.bin` come from building data by Ayuntamiento de Madrid and Dirección General del Catastro, via the Madrid Interactive Atlas by Daniel Almazán, under the terms of each source.
 - Monuments, scenery, and the rooms, bus, cars and bicycles of “Vida real” are built from `../madrid-libre/`, used here by its owner. See `../madrid-libre/LICENSE.md`.
+- The passages by Cervantes, Quevedo and García Lorca are in the public domain in Spain. Their translations and versions in present-day Spanish were written for this app (Letras).
 - 3D: three.js (MIT).
 
 ```
