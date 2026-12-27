@@ -139,7 +139,22 @@ export default {
   "How do you say this?": "これは何と言う？",
   "What did you hear?": "何が聞こえた？",
   "Type it in Spanish": "スペイン語で入力",
-  "Choose what fits": "合うものを選ぶ"
+  "Choose what fits": "合うものを選ぶ",
+  "Look around": "見回してみよう",
+  "Drag the scene left or right. Double-tap to face forward again.": "画面を左右にドラッグします。ダブルタップでまた前を向きます。",
+  "See what’s ahead": "先を見てみよう",
+  "The arrows show other stops along the road. Your walker stays where you are.": "矢印で道のほかの停留所が見られます。キャラクターは今の場所に残ります。",
+  "Listen": "聞いてみよう",
+  "Tap a speaker to hear the Spanish out loud.": "スピーカーを押すとスペイン語が聞けます。",
+  "Your daily goal": "1日の目標",
+  "The ring fills with today’s points. The number is your days in a row. Tap it to change your goal.": "輪は今日のポイントでいっぱいになります。数字は連続日数です。押すと目標を変えられます。",
+  "Keep walking": "歩き続けよう",
+  "This button is always your next step. Every card you learn moves your walker along.": "このボタンがいつも次の一歩です。カードを覚えるたびにキャラクターが進みます。",
+  "Everything else": "そのほか",
+  "Study has every word, Exams has a full exam per level, and More has your language, sound and this tour.": "「学習」にはすべての単語、「試験」にはレベルごとの総合試験、「その他」には言語、音、この案内があります。",
+  "Let’s walk!": "出発！",
+  "Skip": "スキップ",
+  "Show me the controls": "操作方法を見る"
  },
  "levels": [
   "はじめの一歩",

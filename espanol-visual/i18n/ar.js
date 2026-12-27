@@ -139,7 +139,22 @@ export default {
   "How do you say this?": "كيف تقول هذا؟",
   "What did you hear?": "ماذا سمعت؟",
   "Type it in Spanish": "اكتبها بالإسبانية",
-  "Choose what fits": "اختر المناسب"
+  "Choose what fits": "اختر المناسب",
+  "Look around": "انظر حولك",
+  "Drag the scene left or right. Double-tap to face forward again.": "اسحب المشهد يمينًا أو يسارًا. اضغط مرتين للنظر إلى الأمام من جديد.",
+  "See what’s ahead": "اكتشف ما ينتظرك",
+  "The arrows show other stops along the road. Your walker stays where you are.": "تعرض الأسهم محطات أخرى على الطريق. تبقى شخصيتك في مكانها.",
+  "Listen": "استمع",
+  "Tap a speaker to hear the Spanish out loud.": "اضغط على مكبر الصوت لتسمع الإسبانية.",
+  "Your daily goal": "هدفك اليومي",
+  "The ring fills with today’s points. The number is your days in a row. Tap it to change your goal.": "تمتلئ الحلقة بنقاط اليوم. الرقم هو عدد أيامك المتتالية. اضغط عليها لتغيير هدفك.",
+  "Keep walking": "واصل المشي",
+  "This button is always your next step. Every card you learn moves your walker along.": "هذا الزر هو دائمًا خطوتك التالية. كل بطاقة تتعلمها تحرّك شخصيتك إلى الأمام.",
+  "Everything else": "كل ما تبقى",
+  "Study has every word, Exams has a full exam per level, and More has your language, sound and this tour.": "في «الدراسة» كل الكلمات، وفي «الامتحانات» امتحان كامل لكل مستوى، وفي «المزيد» اللغة والصوت وهذه الجولة.",
+  "Let’s walk!": "هيا نمشِ!",
+  "Skip": "تخطٍّ",
+  "Show me the controls": "أرني طريقة التحكم"
  },
  "levels": [
   "الخطوات الأولى",

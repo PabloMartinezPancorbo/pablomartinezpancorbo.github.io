@@ -139,7 +139,22 @@ export default {
   "How do you say this?": "Wie sagt man das?",
   "What did you hear?": "Was hast du gehört?",
   "Type it in Spanish": "Schreib es auf Spanisch",
-  "Choose what fits": "Wähle, was passt"
+  "Choose what fits": "Wähle, was passt",
+  "Look around": "Sieh dich um",
+  "Drag the scene left or right. Double-tap to face forward again.": "Zieh die Szene nach links oder rechts. Tippe doppelt, um wieder nach vorn zu schauen.",
+  "See what’s ahead": "Schau voraus",
+  "The arrows show other stops along the road. Your walker stays where you are.": "Die Pfeile zeigen andere Stationen am Weg. Deine Figur bleibt, wo du bist.",
+  "Listen": "Hör zu",
+  "Tap a speaker to hear the Spanish out loud.": "Tippe auf einen Lautsprecher, um das Spanische zu hören.",
+  "Your daily goal": "Dein Tagesziel",
+  "The ring fills with today’s points. The number is your days in a row. Tap it to change your goal.": "Der Ring füllt sich mit den Punkten von heute. Die Zahl zeigt deine Tage in Folge. Tippe darauf, um das Ziel zu ändern.",
+  "Keep walking": "Geh weiter",
+  "This button is always your next step. Every card you learn moves your walker along.": "Dieser Knopf ist immer dein nächster Schritt. Mit jeder gelernten Karte geht deine Figur weiter.",
+  "Everything else": "Alles andere",
+  "Study has every word, Exams has a full exam per level, and More has your language, sound and this tour.": "Unter Lernen findest du alle Wörter, unter Prüfungen eine komplette Prüfung pro Stufe und unter Mehr Sprache, Ton und diese Tour.",
+  "Let’s walk!": "Los geht’s!",
+  "Skip": "Überspringen",
+  "Show me the controls": "Zeig mir die Bedienung"
  },
  "levels": [
   "Erste Schritte",

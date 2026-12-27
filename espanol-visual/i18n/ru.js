@@ -139,7 +139,22 @@ export default {
   "How do you say this?": "Как это сказать?",
   "What did you hear?": "Что ты услышал?",
   "Type it in Spanish": "Напиши по-испански",
-  "Choose what fits": "Выбери подходящее"
+  "Choose what fits": "Выбери подходящее",
+  "Look around": "Осмотрись",
+  "Drag the scene left or right. Double-tap to face forward again.": "Проведи по сцене влево или вправо. Нажми дважды, чтобы снова смотреть вперёд.",
+  "See what’s ahead": "Посмотри, что впереди",
+  "The arrows show other stops along the road. Your walker stays where you are.": "Стрелки показывают другие остановки на дороге. Персонаж остаётся на месте.",
+  "Listen": "Слушай",
+  "Tap a speaker to hear the Spanish out loud.": "Нажми на динамик, чтобы услышать испанскую речь.",
+  "Your daily goal": "Цель на день",
+  "The ring fills with today’s points. The number is your days in a row. Tap it to change your goal.": "Кольцо заполняется очками за сегодня. Число показывает, сколько дней подряд ты занимаешься. Нажми, чтобы изменить цель.",
+  "Keep walking": "Иди дальше",
+  "This button is always your next step. Every card you learn moves your walker along.": "Эта кнопка — всегда твой следующий шаг. С каждой выученной карточкой персонаж идёт вперёд.",
+  "Everything else": "Всё остальное",
+  "Study has every word, Exams has a full exam per level, and More has your language, sound and this tour.": "«Учёба» — все слова, «Экзамены» — полный экзамен на каждый уровень, «Ещё» — язык, звук и эта подсказка.",
+  "Let’s walk!": "В путь!",
+  "Skip": "Пропустить",
+  "Show me the controls": "Показать управление"
  },
  "levels": [
   "Первые шаги",

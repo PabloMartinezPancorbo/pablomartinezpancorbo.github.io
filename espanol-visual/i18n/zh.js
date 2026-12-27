@@ -139,7 +139,22 @@ export default {
   "How do you say this?": "这个怎么说？",
   "What did you hear?": "你听到了什么？",
   "Type it in Spanish": "用西班牙语输入",
-  "Choose what fits": "选择合适的"
+  "Choose what fits": "选择合适的",
+  "Look around": "环顾四周",
+  "Drag the scene left or right. Double-tap to face forward again.": "左右拖动画面。双击可重新朝前看。",
+  "See what’s ahead": "看看前方",
+  "The arrows show other stops along the road. Your walker stays where you are.": "箭头可查看路上的其他站点，你的角色会留在原地。",
+  "Listen": "听一听",
+  "Tap a speaker to hear the Spanish out loud.": "点按扬声器，听西班牙语发音。",
+  "Your daily goal": "每日目标",
+  "The ring fills with today’s points. The number is your days in a row. Tap it to change your goal.": "圆环显示今天的积分，数字是连续学习的天数。点按可更改目标。",
+  "Keep walking": "继续前行",
+  "This button is always your next step. Every card you learn moves your walker along.": "这个按钮永远是你的下一步。每学会一张卡片，角色就会前进。",
+  "Everything else": "其他功能",
+  "Study has every word, Exams has a full exam per level, and More has your language, sound and this tour.": "“学习”里有所有单词，“考试”里每个级别有一套完整考试，“更多”里有语言、声音和本教程。",
+  "Let’s walk!": "出发！",
+  "Skip": "跳过",
+  "Show me the controls": "查看操作说明"
  },
  "levels": [
   "第一步",

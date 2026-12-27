@@ -3,6 +3,7 @@ import * as J from './engine.js';
 import { LANGS, t as tr, use, guess } from './i18n.js';
 import { hall } from './hall.js';
 import { result } from './exams.js';
+import { intro, tour } from './tour.js';
 
 const KEY = 'espanol-camino', calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }, btn = (cls, text, go) => { const b = el('button', cls, text); b.type = 'button'; if (go) b.onclick = go; return b };
@@ -48,6 +49,8 @@ function place() {
 const SNAP = 'espanol-camino-view', road = $('#road');
 { let snap = null; try { snap = JSON.parse(localStorage.getItem(SNAP)) } catch { } const at = J.walked(P, deck); if (snap && Math.abs(snap.at - at) < .6 && snap.who === P.walker) road.style.backgroundImage = `url(${snap.src})`; else if (at < .6) road.style.backgroundImage = `url(${new URL('./3d/sol.webp', import.meta.url)})`; else road.classList.add('plain') }
 const keepView = () => { try { localStorage.setItem(SNAP, JSON.stringify({ at: J.walked(P, deck), who: P.walker, src: W.picture() })) } catch { } };
+const TOUR = 'espanol-camino-tour', toured = () => { try { return localStorage.getItem(TOUR) } catch { return '1' } };
+let arrived; const arriving = new Promise(r => arrived = r);
 (async () => {
   const cv = $('#road canvas');
   try {
@@ -56,6 +59,7 @@ const keepView = () => { try { localStorage.setItem(SNAP, JSON.stringify({ at: J
     let lastT = performance.now(), still = 0; const loop = t => { const dt = Math.min(.05, (t - lastT) / 1000); lastT = t; if (!document.hidden && pages.camino.classList.contains('on') && sheet.hidden && W.ready && !window.evHold) { W.frame(dt); if (look == null && !W.walking && !W.drag) { if ((still += dt) > 2 && still < 90) { still = 99; keepView() } } else still = 0 } requestAnimationFrame(loop) };
     await W.load(); W.frame(0); road.classList.add('live'); $('#loading').hidden = true; requestAnimationFrame(loop); document.documentElement.dataset.road = 'ready';
   } catch (e) { console.error(e); $('#loading').textContent = tr('The 3D road couldn’t load on this device. Your lessons still work.'); road.classList.add('plain'); document.documentElement.dataset.road = 'failed: ' + e.message }
+  arrived();
   let from = null, at = 0; cv.addEventListener('pointerdown', e => { from = e.clientX; at = W?.drag || 0; cv.setPointerCapture(e.pointerId) }); cv.addEventListener('pointermove', e => { if (from != null && W) W.drag = Math.max(-.9, Math.min(.9, at + (e.clientX - from) * .006)) }); for (const k of ['pointerup', 'pointercancel']) cv.addEventListener(k, () => from = null); cv.addEventListener('dblclick', () => W && (W.drag = 0));
 })();
 
@@ -164,7 +168,8 @@ function welcome() {
   deck.regions.slice(0, 4).forEach((r, i) => add(tr('I know {level}', { level: r.name }), tr('{level} check, then start {next}', { level: r.name, next: deck.regions[i + 1].name }), () => { save(); exam(r) })); p.append(w); st.append(p);
 }
 // changing language starts the page again, so every card and label is rebuilt in it
-function langPick() { const s = el('select', 'search'); s.setAttribute('aria-label', tr('Your language')); for (const [k, name] of LANGS) { const o = el('option', '', name); o.value = k; o.selected = k === P.lang; s.append(o) } s.onchange = () => { P.lang = s.value; store.set(J.pack(P)); try { sessionStorage.setItem('ev-open', begun ? 'more' : 'welcome') } catch { } location.reload() }; return s }
+function langPick() { const s = el('select', 'search'); s.setAttribute('aria-label', tr('Your language')); for (const [k, name] of LANGS) { const o = el('option', '', name); o.value = k; o.selected = k === P.lang; s.append(o) } s.onchange = () => { P.lang = s.value; store.set(J.pack(P)); try { sessionStorage.setItem('ev-open', sheet.hidden ? 'more' : 'welcome') } catch { } location.reload() }; return s }
+const showTour = () => { try { localStorage.setItem(TOUR, '1') } catch { } tour({ el, btn, world: W }) };
 function walkerPick() { const w = el('div', 'pick row'); for (const [v, t] of [['f1', 'Lucía'], ['hero', 'Mateo']]) { const b = btn('', t, () => { P.walker = v; store.set(J.pack(P)); W?.setWalker(v); for (const x of w.children) x.setAttribute('aria-pressed', x === b) }); b.setAttribute('aria-pressed', P.walker === v); w.append(b) } return w }
 
 // ---------- study: every word and grammar point
@@ -214,6 +219,7 @@ function drawMore() {
   p.append(el('h2', '', tr('Settings')), el('h3', '', tr('Your language')), langPick(), el('h3', '', tr('Walker')), walkerPick());
   opt(tr('Daily goal'), [[50, '50'], [100, '100'], [200, '200']], P.goal, v => P.goal = v); opt(tr('Type answers for cards you know well'), [[true, tr('On')], [false, tr('Off')]], P.typing, v => P.typing = v); opt(tr('Sound'), [[true, tr('On')], [false, tr('Off')]], P.sound, v => P.sound = v);
   if (!voice) p.append(el('p', '', tr('No Spanish voice was found on this device, so listening questions are off.')));
+  p.append(btn('go quiet', tr('Show me the controls'), () => { open('camino'); showTour() }));
   p.append(el('h3', '', tr('Backup')), el('p', '', tr('Progress is saved in this browser only. Copy this text to keep it safe, or paste a backup and tap Restore.'))); const t = el('textarea'), msg = el('p'); t.value = J.pack(P); t.setAttribute('aria-label', 'Backup text'); msg.setAttribute('role', 'status');
   p.append(t, btn('go', tr('Copy backup'), async () => { t.value = J.pack(P); try { await navigator.clipboard.writeText(t.value); msg.textContent = tr('Copied.') } catch { t.select(); msg.textContent = tr('Your browser blocked copying, so the text is selected for you to copy.') } }), btn('go quiet', tr('Restore from this text'), () => { const n = J.unpack(t.value, deck); if (!n) { msg.textContent = tr('That isn’t a complete backup. Nothing was changed.'); return } n.lang ||= P.lang; const other = n.lang !== P.lang; P = n; save(); if (other) return location.reload(); W?.go(J.walked(P, deck), true); msg.textContent = tr('Cards restored: {n}', { n: Object.keys(P.cards).length }) }), msg);
   let sure = false; const erase = btn('link red', tr('Erase my progress'), () => { if (!sure) { sure = true; erase.textContent = tr('Tap again to erase everything on this device'); return } P = { ...J.fresh(), lang: P.lang }; store.set(null); try { localStorage.removeItem('espanol-camino-exam') } catch { } begun = false; look = null; W?.go(0, true); open('camino') }); p.append(erase);
@@ -222,4 +228,7 @@ function drawMore() {
 const H = hall({ el, btn, es, show, close, bar, sheet, icon, hush, speak, sayButton, voice: () => voice, P: () => P, record(id, k, got, xp) {
   const m = P.exams[id] ||= {}; m[k] = Math.max(m[k] ?? 0, got); J.earn(P, xp, today()); if (result(m).pass && !P.gates.includes(id)) pass(deck.regions.find(r => r.id === id)); save() } });
 open('camino');
-try { const to = sessionStorage.getItem('ev-open'); sessionStorage.removeItem('ev-open'); if (to === 'more') open('more'); else if (to === 'welcome') welcome() } catch { }
+let to = null;
+try { to = sessionStorage.getItem('ev-open'); sessionStorage.removeItem('ev-open'); if (to === 'more') open('more'); else if (to === 'welcome') welcome() } catch { }
+// back from a language change there is no opening; otherwise it plays, and a first visit goes on to the tour
+if (to) $('#intro')?.remove(); else intro(arriving, !begun).then(() => { if (!begun && !toured() && sheet.hidden && pages.camino.classList.contains('on')) showTour() });

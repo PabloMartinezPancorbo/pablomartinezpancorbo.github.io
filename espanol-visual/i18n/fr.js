@@ -139,7 +139,22 @@ export default {
   "How do you say this?": "Comment dit-on ça ?",
   "What did you hear?": "Qu’as-tu entendu ?",
   "Type it in Spanish": "Écris-le en espagnol",
-  "Choose what fits": "Choisis ce qui convient"
+  "Choose what fits": "Choisis ce qui convient",
+  "Look around": "Regarde autour de toi",
+  "Drag the scene left or right. Double-tap to face forward again.": "Fais glisser la scène à gauche ou à droite. Touche deux fois pour regarder de nouveau devant.",
+  "See what’s ahead": "Vois ce qui t’attend",
+  "The arrows show other stops along the road. Your walker stays where you are.": "Les flèches montrent d’autres étapes de la route. Ton personnage reste où tu es.",
+  "Listen": "Écoute",
+  "Tap a speaker to hear the Spanish out loud.": "Touche un haut-parleur pour entendre l’espagnol.",
+  "Your daily goal": "Ton objectif du jour",
+  "The ring fills with today’s points. The number is your days in a row. Tap it to change your goal.": "L’anneau se remplit avec les points du jour. Le nombre indique tes jours d’affilée. Touche-le pour changer d’objectif.",
+  "Keep walking": "Continue à marcher",
+  "This button is always your next step. Every card you learn moves your walker along.": "Ce bouton est toujours ta prochaine étape. Chaque carte apprise fait avancer ton personnage.",
+  "Everything else": "Tout le reste",
+  "Study has every word, Exams has a full exam per level, and More has your language, sound and this tour.": "Étudier contient tous les mots, Examens un examen complet par niveau, et Plus ta langue, le son et cette visite.",
+  "Let’s walk!": "En route !",
+  "Skip": "Passer",
+  "Show me the controls": "Montre-moi les commandes"
  },
  "levels": [
   "Premiers pas",
