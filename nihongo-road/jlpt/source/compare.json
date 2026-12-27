@@ -1001,6 +1001,618 @@
 ]
 ],
 "more": " 〜てはいけない is the opposite of the first: you must not."
+},
+"〜かねる/〜かねない": {
+"l": "n2",
+"pair": [
+"〜かねる",
+"〜かねない"
+],
+"use": [
+[
+"〜かねる",
+"I can’t, politely."
+],
+[
+"〜かねない",
+"It might well happen, and it’s bad."
+]
+],
+"ex": [
+[
+"お答えしかねます。",
+"I’m afraid I can’t answer that."
+],
+[
+"事故を起こしかねない。",
+"That could easily cause an accident."
+]
+],
+"why": "かねる already means can’t. Add ない and you get “can’t say it won’t”.",
+"trap": "The one with ない is the one that can happen.",
+"qs": [
+[
+"申し訳ございませんが、返品には 応じ（　）。",
+"かねます",
+"かねません"
+],
+[
+"そんな 言い方を したら、けんかに なり（　）。",
+"かねない",
+"かねる"
+],
+[
+"無理を すると、体を 壊し（　）。",
+"かねない",
+"かねます"
+],
+[
+"私の 口からは 申し上げ（　）。",
+"かねます",
+"かねません"
+]
+]
+},
+"〜からには/〜ばかりに": {
+"l": "n2",
+"pair": [
+"〜からには",
+"〜ばかりに"
+],
+"use": [
+[
+"〜からには",
+"Now that it’s so, I must."
+],
+[
+"〜ばかりに",
+"Just because of that, it went wrong."
+]
+],
+"ex": [
+[
+"約束したからには、守ろう。",
+"Now that we’ve promised, let’s keep it."
+],
+[
+"うそをついたばかりに、友達を失った。",
+"Just because I lied, I lost a friend."
+]
+],
+"why": "からには looks forward with resolve. ばかりに looks back with regret.",
+"trap": "After からには expect つもりだ, なければならない, よう. After ばかりに, always something bad.",
+"qs": [
+[
+"始めた（　）、最後まで やります。",
+"からには",
+"ばかりに"
+],
+[
+"一本 電車に 遅れた（　）、試験を 受けられなかった。",
+"ばかりに",
+"からには"
+],
+[
+"日本に 来た（　）、富士山に 登りたい。",
+"からには",
+"ばかりに"
+],
+[
+"鍵を 忘れた（　）、外で 三時間も 待った。",
+"ばかりに",
+"からには"
+]
+]
+},
+"〜にかかわらず/〜にもかかわらず": {
+"l": "n2",
+"pair": [
+"〜にかかわらず",
+"〜にもかかわらず"
+],
+"use": [
+[
+"〜にかかわらず",
+"It makes no difference."
+],
+[
+"〜にもかかわらず",
+"In spite of it."
+]
+],
+"ex": [
+[
+"晴雨にかかわらず行います。",
+"We go ahead, rain or shine."
+],
+[
+"雨にもかかわらず、大勢来た。",
+"Lots came in spite of the rain."
+]
+],
+"why": "にかかわらず leaves it open: whichever it is. にもかかわらず has a fact in front of it, and a surprise after.",
+"trap": "One も changes “regardless of” into “despite”.",
+"qs": [
+[
+"経験の 有無（　）、応募できます。",
+"にかかわらず",
+"にもかかわらず"
+],
+[
+"熱が ある（　）、彼は 会社へ 行った。",
+"にもかかわらず",
+"にかかわらず"
+],
+[
+"金額の 多少（　）、寄付を お願いします。",
+"にかかわらず",
+"にもかかわらず"
+],
+[
+"努力した（　）、失敗した。",
+"にもかかわらず",
+"にかかわらず"
+]
+]
+},
+"〜一方だ/〜反面": {
+"l": "n2",
+"pair": [
+"〜一方だ",
+"〜反面"
+],
+"use": [
+[
+"〜一方だ",
+"Keeps going one way."
+],
+[
+"〜反面",
+"One thing has two sides."
+]
+],
+"ex": [
+[
+"物価は上がる一方だ。",
+"Prices just keep rising."
+],
+[
+"便利な反面、危険もある。",
+"It’s handy, but it has its dangers."
+]
+],
+"why": "一方だ ends a sentence and shows a trend. 反面 sits in the middle and turns the coin over.",
+"trap": "一方で (with で) can also contrast, and then it can be about two different things. 反面 is always one thing.",
+"qs": [
+[
+"人口は 減る（　）。",
+"一方だ",
+"反面だ"
+],
+[
+"この 仕事は 給料が いい（　）、休みが 少ない。",
+"反面",
+"一方だ"
+],
+[
+"病気は 悪くなる（　）。",
+"一方だ",
+"反面だ"
+],
+[
+"都会の 生活は 便利な（　）、疲れやすい。",
+"反面",
+"一方だ"
+]
+]
+},
+"〜どころか/〜どころではない": {
+"l": "n2",
+"pair": [
+"〜どころか",
+"〜どころではない"
+],
+"use": [
+[
+"〜どころか",
+"Far from that: the opposite, or worse."
+],
+[
+"〜どころではない",
+"No time or room for it."
+]
+],
+"ex": [
+[
+"休むどころか、寝る時間もない。",
+"Far from resting, I don’t even have time to sleep."
+],
+[
+"忙しくて、旅行どころではない。",
+"I’m too busy to think of a trip."
+]
+],
+"why": "どころか links to something more extreme. どころではない closes the door.",
+"trap": "どころか needs a second half.",
+"qs": [
+[
+"貯金（　）、借金が ある。",
+"どころか",
+"どころではない"
+],
+[
+"地震で、勉強（　）。",
+"どころではなかった",
+"どころかだった"
+],
+[
+"彼は 英語（　）、フランス語も 話せる。",
+"どころか",
+"どころではなく"
+],
+[
+"頭が 痛くて、テレビを 見る（　）。",
+"どころではない",
+"どころかない"
+]
+]
+},
+"〜次第/〜次第で": {
+"l": "n2",
+"pair": [
+"〜次第",
+"〜次第で"
+],
+"use": [
+[
+"〜次第",
+"As soon as."
+],
+[
+"〜次第で",
+"It depends on."
+]
+],
+"ex": [
+[
+"決まり次第、連絡します。",
+"I’ll be in touch as soon as it’s decided."
+],
+[
+"努力次第で、結果が変わる。",
+"The result changes with your effort."
+]
+],
+"why": "Verb stem + 次第 is time. Noun + 次第で is what decides it.",
+"trap": "After 次第 (as soon as) comes a plan or a request, never something already done.",
+"qs": [
+[
+"届き（　）、お知らせします。",
+"次第",
+"次第で"
+],
+[
+"天気（　）、予定を 変えます。",
+"次第で",
+"次第"
+],
+[
+"分かり（　）、お電話ください。",
+"次第",
+"次第で"
+],
+[
+"考え方（　）、楽しくも なる。",
+"次第で",
+"次第"
+]
+]
+},
+"〜ものだ/〜ことだ": {
+"l": "n2",
+"pair": [
+"〜ものだ",
+"〜ことだ"
+],
+"use": [
+[
+"〜ものだ",
+"That’s how things are; used to."
+],
+[
+"〜ことだ",
+"My advice: do it."
+]
+],
+"ex": [
+[
+"子どもはよく動くものだ。",
+"Children will run about."
+],
+[
+"やせたければ、歩くことだ。",
+"If you want to lose weight, walk."
+]
+],
+"why": "ものだ speaks for everyone. ことだ speaks to you.",
+"trap": "ことだ to someone above you sounds bossy.",
+"qs": [
+[
+"年を 取ると、忘れやすくなる（　）。",
+"ものだ",
+"ことだ"
+],
+[
+"上手に なりたければ、毎日 練習する（　）。",
+"ことだ",
+"ものだった"
+],
+[
+"学生の ころは、よく 朝まで 話した（　）。",
+"ものだ",
+"ことだ"
+],
+[
+"風邪の 時は、ゆっくり 休む（　）よ。",
+"ことだ",
+"ものだった"
+]
+]
+},
+"〜つつ/〜つつある": {
+"l": "n2",
+"pair": [
+"〜つつ",
+"〜つつある"
+],
+"use": [
+[
+"〜つつ",
+"While; although (written)."
+],
+[
+"〜つつある",
+"In the middle of changing."
+]
+],
+"ex": [
+[
+"悪いと知りつつ、食べた。",
+"I ate it, though I knew better."
+],
+[
+"町は変わりつつある。",
+"The town is changing."
+]
+],
+"why": "つつ joins two things. つつある ends the sentence: it’s under way.",
+"trap": "つつある needs a verb of change: 増える, 変わる, 消える. Not 食べる.",
+"qs": [
+[
+"失礼と 思い（　）、質問した。",
+"つつ",
+"つつあり"
+],
+[
+"景気は 回復し（　）。",
+"つつある",
+"つつ"
+],
+[
+"日が 沈み（　）。",
+"つつある",
+"つつだ"
+],
+[
+"危ないと 知り（　）、近づいた。",
+"つつ",
+"つつあって"
+]
+]
+},
+"〜にしては/〜わりに": {
+"l": "n2",
+"pair": [
+"〜にしては",
+"〜わりに"
+],
+"use": [
+[
+"〜にしては",
+"For a …: surprising."
+],
+[
+"〜わりに",
+"Compared with what you’d expect."
+]
+],
+"ex": [
+[
+"子どもにしては、背が高い。",
+"He’s tall for a child."
+],
+[
+"値段のわりに、おいしい。",
+"It’s good for the price."
+]
+],
+"why": "にしては takes a clear fact: ten years old, first time. わりに also takes a scale: price, age, height.",
+"trap": "年齢にしては ✗. 年齢のわりに ○: a scale needs わりに.",
+"qs": [
+[
+"初めて（　）、上手だ。",
+"にしては",
+"のわりで"
+],
+[
+"彼は 年の（　）、若く 見える。",
+"わりに",
+"にしては"
+],
+[
+"この 店は 安い（　）、サービスが いい。",
+"わりに",
+"にして"
+],
+[
+"十月（　）、暑い。",
+"にしては",
+"にして"
+]
+]
+},
+"〜を問わず/〜を除いて": {
+"l": "n2",
+"pair": [
+"〜を問わず",
+"〜を除いて"
+],
+"use": [
+[
+"〜を問わず",
+"It doesn’t matter which."
+],
+[
+"〜を除いて",
+"All except this."
+]
+],
+"ex": [
+[
+"男女を問わず参加できる。",
+"Men and women can both join."
+],
+[
+"日曜を除いて毎日開いている。",
+"Open every day but Sunday."
+]
+],
+"why": "問わず, “not asking”: everyone in. 除いて, “taking out”: one is left out.",
+"trap": "を問わず likes opposites and ranges: 昼夜, 男女, 年齢.",
+"qs": [
+[
+"昼夜（　）、車が 走っている。",
+"を問わず",
+"を除いて"
+],
+[
+"一人（　）、全員が 賛成した。",
+"を除いて",
+"を問わず"
+],
+[
+"年齢（　）、楽しめる 映画だ。",
+"を問わず",
+"を除いて"
+],
+[
+"この 部屋（　）、どこでも 使えます。",
+"を除いて",
+"を問わず"
+]
+]
+},
+"〜に限る/〜に限らず": {
+"l": "n2",
+"pair": [
+"〜に限る",
+"〜に限らず"
+],
+"use": [
+[
+"〜に限る",
+"Nothing beats it."
+],
+[
+"〜に限らず",
+"Not only."
+]
+],
+"ex": [
+[
+"夏は冷たいビールに限る。",
+"In summer, nothing beats a cold beer."
+],
+[
+"夏に限らず、一年中人気だ。",
+"It’s popular all year, not only in summer."
+]
+],
+"why": "に限る at the end of a sentence is praise. に限らず in the middle opens it up.",
+"trap": "On a sign, に限る can also mean “limited to”: 会員に限る, members only.",
+"qs": [
+[
+"疲れた 時は、寝る（　）。",
+"に限る",
+"に限らず"
+],
+[
+"子ども（　）、大人も 楽しめる。",
+"に限らず",
+"に限り"
+],
+[
+"旅行は 春（　）。",
+"に限る",
+"に限らず"
+],
+[
+"日本（　）、どの 国でも 同じだ。",
+"に限らず",
+"に限って"
+]
+]
+},
+"〜あげく/〜末に": {
+"l": "n2",
+"pair": [
+"〜あげく",
+"〜末に"
+],
+"use": [
+[
+"〜あげく",
+"After all that, a bad end."
+],
+[
+"〜末に",
+"After all that, at last."
+]
+],
+"ex": [
+[
+"迷ったあげく、買えなかった。",
+"I dithered and ended up without it."
+],
+[
+"話し合った末に、結婚した。",
+"After long talks, they married."
+]
+],
+"why": "Both follow a long effort. あげく sighs; 末に just reports, good or bad.",
+"trap": "If the result is happy, あげく is wrong.",
+"qs": [
+[
+"長い 努力の（　）、ついに 成功した。",
+"末に",
+"あげくに"
+],
+[
+"さんざん 待たされた（　）、断られた。",
+"あげく",
+"次第"
+],
+[
+"よく 考えた（　）、留学を 決めた。",
+"末に",
+"とたんに"
+],
+[
+"けんかの（　）、二人は 別れてしまった。",
+"あげく",
+"次第"
+]
+]
 }
 },
 "pics": {
@@ -1160,6 +1772,274 @@
 "〜わけがない/〜わけにはいかない": [
 "🚫",
 "🙇"
+],
+"〜かねる/〜かねない": [
+"🙇🚫",
+"⚠️💥"
+],
+"〜からには/〜ばかりに": [
+"💪➡️",
+"😞⬅️"
+],
+"〜にかかわらず/〜にもかかわらず": [
+"☀️=🌧️",
+"🌧️❗"
+],
+"〜一方だ/〜反面": [
+"📈",
+"🪙"
+],
+"〜どころか/〜どころではない": [
+"📉📉",
+"🚫✈️"
+],
+"〜次第/〜次第で": [
+"⏱️",
+"🎚️"
+],
+"〜ものだ/〜ことだ": [
+"🌍",
+"👉🫵"
+],
+"〜つつ/〜つつある": [
+"↔️",
+"⏳"
+],
+"〜にしては/〜わりに": [
+"🧒📏",
+"💴😋"
+],
+"〜を問わず/〜を除いて": [
+"👨👩✅",
+"📅❌"
+],
+"〜に限る/〜に限らず": [
+"🥇",
+"🌐"
+],
+"〜あげく/〜末に": [
+"😩",
+"🏁"
+]
+},
+"kanji": [
+{
+"l": "n2",
+"set": [
+"複",
+"復",
+"腹"
+],
+"why": "Same right side (复, ふく). 衤 clothes have layers: 複. 彳 goes back along the road: 復. 月 is flesh: 腹, the belly.",
+"qs": [
+[
+"書類を <u>ふくしゃ</u>する。",
+"複写",
+"復写",
+"腹写"
+],
+[
+"昨日の 授業を <u>ふくしゅう</u>する。",
+"復習",
+"複習",
+"腹習"
+],
+[
+"食べすぎて、<u>はら</u>が 痛い。",
+"腹",
+"複",
+"復"
+]
+]
+},
+{
+"l": "n2",
+"set": [
+"倒",
+"到",
+"致"
+],
+"why": "到 arrives (至). Add a person 亻 and he falls over: 倒. 致 has 攵, a hand that brings about: 一致.",
+"qs": [
+[
+"台風で 木が <u>たお</u>れた。",
+"倒",
+"到",
+"致"
+],
+[
+"十時に 空港に <u>とうちゃく</u>した。",
+"到着",
+"倒着",
+"致着"
+],
+[
+"意見が <u>いっち</u>した。",
+"一致",
+"一到",
+"一倒"
+]
+]
+},
+{
+"l": "n2",
+"set": [
+"導",
+"道"
+],
+"why": "道 is the road. Add a hand 寸 to lead you along it: 導.",
+"qs": [
+[
+"新しい 機械を <u>どうにゅう</u>する。",
+"導入",
+"道入"
+],
+[
+"<u>ほどう</u>を 歩く。",
+"歩道",
+"歩導"
+]
+]
+},
+{
+"l": "n2",
+"set": [
+"編",
+"偏"
+],
+"why": "糸 thread knits: 編. 亻, a person leaning to one side: 偏.",
+"qs": [
+[
+"セーターを <u>あ</u>む。",
+"編",
+"偏"
+],
+[
+"栄養が <u>かたよ</u>る。",
+"偏",
+"編"
+]
+]
+},
+{
+"l": "n2",
+"set": [
+"緑",
+"録"
+],
+"why": "糸 thread dyed green: 緑. 金 metal keeps the record: 録.",
+"qs": [
+[
+"会議を <u>ろくおん</u>する。",
+"録音",
+"緑音"
+],
+[
+"<u>みどり</u>の 多い 町。",
+"緑",
+"録"
+]
+]
+},
+{
+"l": "n2",
+"set": [
+"底",
+"低"
+],
+"why": "广 a building has a bottom: 底. 亻 a short person is low: 低.",
+"qs": [
+[
+"海の <u>そこ</u>を 見る。",
+"底",
+"低"
+],
+[
+"気温が <u>ひく</u>い。",
+"低",
+"底"
+]
+]
+},
+{
+"l": "n2",
+"set": [
+"燥",
+"操"
+],
+"why": "火 fire dries: 燥. 扌 hands handle: 操.",
+"qs": [
+[
+"空気が <u>かんそう</u>する。",
+"乾燥",
+"乾操"
+],
+[
+"毎朝 <u>たいそう</u>を する。",
+"体操",
+"体燥"
+]
+]
+},
+{
+"l": "n2",
+"set": [
+"域",
+"城"
+],
+"why": "Both have 土 earth. 城 has 成 and makes a castle. 域 has 或, land inside a border.",
+"qs": [
+[
+"<u>ちいき</u>の 人と 話す。",
+"地域",
+"地城"
+],
+[
+"大阪<u>じょう</u>を 見る。",
+"城",
+"域"
+]
+]
+},
+{
+"l": "n2",
+"set": [
+"講",
+"構"
+],
+"why": "言 words make a lecture: 講. 木 wood makes a frame: 構.",
+"qs": [
+[
+"大学で <u>こうえん</u>を 聞く。",
+"講演",
+"構演"
+],
+[
+"文の <u>こうぞう</u>を 調べる。",
+"構造",
+"講造"
+]
+]
+},
+{
+"l": "n2",
+"set": [
+"招",
+"紹"
+],
+"why": "扌 a hand waves you in: 招. 糸 a thread links two people: 紹.",
+"qs": [
+[
+"友達を <u>しょうたい</u>する。",
+"招待",
+"紹待"
+],
+[
+"自己<u>しょうかい</u>を する。",
+"紹介",
+"招介"
+]
 ]
 }
+]
 }

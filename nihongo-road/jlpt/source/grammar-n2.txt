@@ -73,3 +73,31 @@
 ～に限る|nothing beats|暑い日は冷たい麦茶[に限る]。|あついひはつめたいむぎちゃにかぎる。|On a hot day, nothing beats cold barley tea.|にすぎない,に相違ない,に反する|Limit the list to one.|neutral
 ～てからというもの|ever since (a big change)|猫を飼っ[てからというもの]、毎日が楽しい。|ねこをかってからというもの、まいにちがたのしい。|Ever since I got a cat, every day has been fun.|たあげくに,たとたんに,てまでも|It’s become a whole different thing.|written lean
 ～てしょうがない|can’t stand how; so very|結果が気になっ[てしょうがない]。|けっかがきになってしょうがない。|I’m dying to know the result.|てからでない,てはじめてだ,てまでない|No way (仕様) to stop the feeling.|casual
+～以上は|now that; since|引き受けた[以上は]、最後までやります。|ひきうけたいじょうは、さいごまでやります。|Now that I’ve taken it on, I’ll see it through.|ばかりに,あげく,くせに|以上 is “above this line”. You’ve crossed the line: no going back.|firm
+～かと思うと|no sooner … than|晴れた[かと思うと]、また雨が降り出した。|はれたかとおもうと、またあめがふりだした。|No sooner had it cleared up than it started raining again.|ばかりに,からには,わりに|You think 思う “it’s sunny” and it has already changed. Never about your own acts.|neutral
+～からこそ|precisely because|あなただ[からこそ]、頼むのです。|あなただからこそ、たのむのです。|It’s precisely because it’s you that I’m asking.|からすると,からして,からには|から because + こそ the spotlight: this reason and no other.|neutral; emphatic
+～ないことには|unless|実物を見[ないことには]、買えない。|じつぶつをみないことには、かえない。|I can’t buy it unless I see the real thing.|ないばかりか,ないわりに,ないかぎりで|No first step, no second step: ない … ない.|neutral
+～ながらも|although|狭い[ながらも]、居心地のいい部屋だ。|せまいながらも、いごこちのいいへやだ。|It’s small, but it’s a cosy room.|からには,ものなら,ついでに|ながら is two at once: small, and nice all the same.|formal; writing
+～に限らず|not only|この店は若者[に限らず]、お年寄りにも人気だ。|このみせはわかものにかぎらず、おとしよりにもにんきだ。|This place is popular not only with the young but with the elderly.|に反して,に際して,に先立って|限る to limit, ず not: no limit there.|formal
+～にかけては|when it comes to|料理[にかけては]、彼女が一番だ。|りょうりにかけては、かのじょがいちばんだ。|When it comes to cooking, she’s the best.|に応じて,につれて,に際して|Hang (かける) the medal on this one subject.|neutral; praise
+～にわたって|over; throughout|会議は三日間[にわたって]行われた。|かいぎはみっかかんにわたっておこなわれた。|The conference went on over three days.|に限って,に応じて,に沿って|渡る is to cross. It crosses all three days.|formal
+～のみならず|not only (formal)|国内[のみならず]、海外でも有名だ。|こくないのみならず、かいがいでもゆうめいだ。|It’s famous not only at home but abroad.|に反して,をめぐって,にしては|のみ is only, ならず is isn’t. だけでなく in a suit.|formal; writing
+～はともかく|leaving aside|見た目[はともかく]、味はいい。|みためはともかく、あじはいい。|Never mind how it looks, it tastes good.|をはじめ,に加えて,に伴って|ともかく: put that one on the shelf for now.|neutral
+～はもとより|of course …, and also|彼は英語[はもとより]、中国語も話せる。|かれはえいごはもとより、ちゅうごくごもはなせる。|He speaks Chinese, not to mention English.|に反して,に限って,をめぐって|元より, from the root: that part goes without saying.|formal
+～べく|in order to (formal)|夢をかなえる[べく]、毎日努力している。|ゆめをかなえるべく、まいにちどりょくしている。|I work hard every day to make my dream come true.|わりに,あげく,ものの|べき is what you ought to do; べく is doing it to get there. する gives すべく.|formal; writing
+～も構わず|without caring about|人目[も構わず]、泣き出した。|ひとめもかまわず、なきだした。|She burst into tears, not caring who saw.|に先立って,に基づいて,に応じて|構う is to mind. She doesn’t.|neutral
+～ものがある|there’s something … about it|彼の歌には、心を打つ[ものがある]。|かれのうたには、こころをうつものがある。|There’s something moving about his singing.|ところだ,ほかない,ばかりだ|A thing もの is there ある that you can’t quite name.|formal
+～を契機に|taking … as a turning point|入院[を契機に]、たばこをやめた。|にゅういんをけいきに、たばこをやめた。|My stay in hospital made me give up smoking.|を問わず,をこめて,をめぐって|契機 is きっかけ in formal clothes.|formal
+～を除いて|except for|日曜日[を除いて]、毎日営業しています。|にちようびをのぞいて、まいにちえいぎょうしています。|We’re open every day except Sunday.|をこめて,をきっかけに,に沿って|除く is to remove: 掃除 removes the dust, this removes Sunday.|neutral
+～をもって|as of; with (formal)|本日[をもって]、閉店いたします。|ほんじつをもって、へいてんいたします。|We are closing for good as of today.|をめぐって,にしては,に限らず|持って, holding today’s date in your hand, they close the door.|very formal; notices
+～かのように|as if|彼は何もなかった[かのように]笑っている。|かれはなにもなかったかのようにわらっている。|He’s smiling as if nothing had happened.|だけあって,ばかりに,からには|か “is it?” + のように “like”. It isn’t, but it looks it.|neutral
+～ずにはすまない|can’t get away without|皿を割ったのだから、謝ら[ずにはすまない]。|さらをわったのだから、あやまらずにはすまない。|I broke the plate, so I’ll have to apologise.|つつある,かねない,に限らない|済む is to be over. Without the apology, it’s never over.|formal
+～てまで|even going as far as|借金し[てまで]、旅行に行きたくない。|しゃっきんしてまで、りょこうにいきたくない。|I don’t want to travel if it means borrowing money.|てから,ては,てこそ|まで, as far as that? Too far.|neutral
+～といえば|speaking of|日本[といえば]、桜ですね。|にほんといえば、さくらですね。|Speaking of Japan: cherry blossom.|というより,といっても,というのに|If you say X, my head says Y.|neutral
+～とかで|something about … (I heard)|熱がある[とかで]、彼は今日休みだ。|ねつがあるとかで、かれはきょうやすみだ。|He’s off today. Something about a fever.|くせに,わりに,かぎり|とか: you only half heard the reason.|casual
+～ところを|when; at a time when (polite)|お忙しい[ところを]、ありがとうございます。|おいそがしいところを、ありがとうございます。|Thank you for giving me your time when you’re so busy.|ものなら,うちに,あげく|You walk into their busy ところ, their moment, and bow.|formal
+～にしても|even if; granted that|冗談[にしても]、言いすぎだ。|じょうだんにしても、いいすぎだ。|Even as a joke, that’s going too far.|に加えて,に応じて,をもとに|にして も: even taking it that way.|neutral
+～に越したことはない|it’s best to|準備は早い[に越したことはない]。|じゅんびははやいにこしたことはない。|The earlier you prepare, the better.|に限らない,にすぎない,にほかならない|越す is to pass. Nothing passes it, so nothing beats it.|neutral
+～わけにもいかない|can’t very well|先輩の頼みだから、断る[わけにもいかない]。|せんぱいのたのみだから、ことわるわけにもいかない。|It’s a request from a senior colleague. I can’t very well refuse.|にすぎない,に限る,ことになる|わけにはいかない with a shrug: も, neither way is easy.|neutral
+～ぬきには|not without|彼の協力[ぬきには]、成功しない。|かれのきょうりょくぬきには、せいこうしない。|We can’t succeed without his help.|をめぐって,に応じて,をもとに|抜く, pull it out, and the whole thing falls: always with a “not”.|formal
+～だけあって|as you’d expect from|プロ[だけあって]、歌がうまい。|プロだけあって、うたがうまい。|She sings beautifully, as you’d expect from a professional.|にしては,くせに,ながらも|だけ, just as much as it says on the label.|neutral; praise

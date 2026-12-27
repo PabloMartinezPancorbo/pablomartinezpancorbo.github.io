@@ -34,7 +34,7 @@ test('every word can be typed one letter at a time', () => {
 
 test('every kanji has a memory hook', () => { for (const c of D.cards) if (c.type === 'kanji') assert.ok(c.hook, c.jp) });
 test('grammar lessons are complete, with one right answer', () => {
-  const g = D.cards.filter(c => c.type === 'grammar'); assert.equal(g.length, 248);
+  const g = D.cards.filter(c => c.type === 'grammar'); assert.equal(g.length, 300);
   for (const c of g) { const q = J.question(c, 2, D, {}); assert.equal(q.kind, 'gap', c.jp); assert.equal(new Set(q.options).size, 4, c.jp); assert.ok(q.options.includes(q.right)); assert.ok(J.check(q, q.right)); assert.ok(c.translation && c.hook && c.tone && c.kana, c.jp); assert.ok(!/[一-龯]/.test(c.kana), c.jp) }
 });
 test('words and kanji have clean readings and meanings', () => { for (const c of D.cards) if (c.type === 'word' || c.type === 'kanji') { assert.ok(c.en && c.readings.length, c.jp); for (const r of c.readings) assert.match(r, /^[ぁ-ヶー～]+$/, c.jp + ' ' + r) } });
@@ -48,7 +48,7 @@ test('example sentences really contain the word', () => {
 
 test('every word from N5 to N2 has a sentence and a memory hook', () => { for (const c of D.cards) if (c.type === 'word') { assert.ok(c.seen.length, c.jp); assert.ok(c.hook && !/undefined/.test(c.hook), c.jp) } });
 test('scenes have one right answer, and finished ones survive a backup', () => {
-  const s = require('../jlpt/data.js').scenes; for (const d of s.docs) { assert.equal(d.parts.length, d.lines.length, d.id); d.lines.forEach((l, i) => assert.equal(!!l, !!d.parts[i], d.id)) } for (const lv of ['n5', 'n4', 'n3']) assert.ok(s.docs.some(d => d.lv === lv) && s.polite.some(p => p.lv === lv)); assert.equal(new Set([...s.docs, ...s.polite].map(x => x.id)).size, s.docs.length + s.polite.length); for (const d of s.docs) for (const q of d.qs) { assert.equal(new Set(q.o).size, 3); assert.ok(q.o[q.a]) } for (const p of s.polite) assert.equal(new Set(p.say.map(x => x[0])).size, 3);
+  const s = require('../jlpt/data.js').scenes; for (const d of s.docs) { assert.equal(d.parts.length, d.lines.length, d.id); d.lines.forEach((l, i) => assert.equal(!!l, !!d.parts[i], d.id)) } for (const lv of ['n5', 'n4', 'n3', 'n2']) assert.ok(s.docs.some(d => d.lv === lv) && s.polite.some(p => p.lv === lv)); assert.equal(new Set([...s.docs, ...s.polite].map(x => x.id)).size, s.docs.length + s.polite.length); for (const d of s.docs) for (const q of d.qs) { assert.equal(new Set(q.o).size, 3); assert.ok(q.o[q.a]) } for (const p of s.polite) assert.equal(new Set(p.say.map(x => x[0])).size, 3);
   const p = J.fresh(); p.scenes = ['d:menu']; assert.deepEqual(J.unpack(J.pack(p), D).scenes, ['d:menu']); delete p.scenes; assert.deepEqual(J.unpack(J.pack(p), D).scenes, []);
 });
 
@@ -64,7 +64,7 @@ test('every kanji in the app has stroke drawings, and listening scenes are sound
 });
 test('a picture question has four different pictures to choose from', () => { const c = D.byId['w:学校']; const old = D.cards.map(x => [x, x.pic]); D.cards.forEach((x, i) => { if (x.type === 'word') x.pic = 'p' + i % 40 }); const q = J.question(c, 2, D, { kind: 'see' }); assert.equal(q.options.length, 4); assert.ok(J.check(q, c.jp)); old.forEach(([x, p]) => { x.pic = p }) });
 
-for (const [name, n] of [['examN3', 74], ['examN4', 57]]) test(name + ' is sound', () => { const E = require('../jlpt/data.js')[name], q = E.flatMap(s => s.mondai).flatMap(m => m.qs); assert.equal(q.length, n); const spread = [0, 0, 0, 0]; for (const x of q) { assert.equal(new Set(x.opts).size, 4, x.q); assert.ok(x.opts[x.ans] && x.ex, x.q); spread[x.ans]++ } assert.ok(Math.min(...spread) > 6, spread.join()) });
+for (const [name, n] of [['examN3', 74], ['examN4', 57], ['examN2', 87]]) test(name + ' is sound', () => { const E = require('../jlpt/data.js')[name], q = E.flatMap(s => s.mondai).flatMap(m => m.qs); assert.equal(q.length, n); const spread = [0, 0, 0, 0]; for (const x of q) { assert.equal(new Set(x.opts).size, 4, x.q); assert.ok(x.opts[x.ans] && x.ex, x.q); spread[x.ans]++ } assert.ok(Math.min(...spread) > 6, spread.join()) });
 
 test('verbs take the right forms', async () => { const { conjugate: c, verbType } = await import('../jlpt/games.js');
   const is = (jp, kana, o) => { const f = c(jp, verbType(jp, kana)); for (const [k, v] of Object.entries(o)) assert.equal(f[k], v, jp + ' ' + k) };
@@ -94,3 +94,4 @@ test('verbs change form correctly, and the odd ones too', async () => {
   is('ある', 'ある', 'nai', 'ない'); is('有る', 'ある', 'nai', 'ない'); is('問う', 'とう', 'te', '問うて'); is('行く', 'いく', 'ta', '行った'); is('買う', 'かう', 'nai', '買わない'); is('捻る', 'ひねる', 'masu', '捻ります'); is('煮える', 'にえる', 'masu', '煮えます'); is('照る', 'てる', 'te', '照って'); is('来る', 'くる', 'nai', '来ない'); is('帰る', 'かえる', 'pot', '帰れる'); is('食べる', 'たべる', 'imp', '食べろ');
   if (isVerb) { const v = D.cards.filter(isVerb); assert.ok(v.length > 800); for (const c of v) for (const x of Object.values(f(c.jp, t(c.jp, c.readings[0])))) assert.ok(!/undefined/.test(x), c.jp); assert.ok(!v.some(c => /ずる$/.test(c.jp))) }
 });
+test('the N2 paper has two sessions, and its spoken scenes have speakers', () => { const E = require('../jlpt/data.js').examN2; assert.deepEqual(E.map(s => s.mondai.map(m => m.qs.length)), [[5, 5, 3, 7, 5, 5], [12, 5, 5, 5, 9, 2, 3, 2], [6, 5, 3]]); for (const m of E[2].mondai) for (const q of m.qs) { assert.ok(!/／/.test(q.passage), q.q); assert.match(q.passage, /(^|\n)(男|女)：/) } const ab = E[1].mondai[5].qs[0].passage.split('\n'); assert.equal(ab.length, 2); assert.ok(ab[0][0] === 'A' && ab[1][0] === 'B') });

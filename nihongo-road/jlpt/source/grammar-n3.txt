@@ -69,3 +69,27 @@
 ～一方で|on the other hand|仕事は大変な[一方で]、楽しいこともある。|しごとはたいへんないっぽうで、たのしいこともある。|The work is hard, but on the other hand there are fun parts.|せいで,たびに,ついでに|One side (一方), then turn to the other.|neutral; essays
 お～ください|please (honouring them)|こちらで少々お待ち[ください]。|こちらでしょうしょうおまちください。|Please wait here for a moment.|します,いたします,いただきます|お + stem + ください: the shop assistant’s “please”.|respectful; to customers
 ～させていただきます|allow me to|本日は休ま[せていただきます]。|ほんじつはやすませていただきます。|We will be closed today, with your kind permission.|てくださいます,れていらっしゃいます,てさしあげます|“I receive the favour of being allowed.” Shop notices love it.|very humble; business
+～はずがない|can’t be; impossible|正直な彼がうそをつく[はずがない]。|しょうじきなかれがうそをつくはずがない。|He’s honest. He can’t be lying.|はずだった,ところだ,ばかりだ|はず is what fits. This doesn’t fit at all: ない.|neutral
+～くらい|at least; to the extent that|自分の部屋[くらい]、自分で片付けなさい。|じぶんのへやくらい、じぶんでかたづけなさい。|Tidy your own room, at least.|ばかり,について,において|A small thing. “Cool, right? At least do this.”|neutral
+～ところに|just when|出かけようとした[ところに]、友達が来た。|でかけようとしたところに、ともだちがきた。|Just as I was going out, a friend came.|ように,うちに,ために|ところ is a point on a line. At that very point, in walks a friend.|neutral
+～としたら|supposing that|一億円もらえる[としたら]、何を買いますか。|いちおくえんもらえるとしたら、なにをかいますか。|If you were given a hundred million yen, what would you buy?|としては,とおりに,というより|と する, “let’s take it that…”, plus たら, if.|neutral
+～向き|suited to|この山は初心者[向き]だ。|このやまはしょしんしゃむきだ。|This mountain suits beginners.|気味,おき,がち|向く is to face. It faces them, so it suits them. 向け is made for them on purpose.|neutral
+～まるで～ようだ|just like|今日は暖かくて、まるで春の[ようだ]。|きょうはあたたかくて、まるではるのようだ。|It’s so warm today, it’s just like spring.|はずだ,ところだ,ことだ|まるで is まる, a full circle: the whole way like it.|neutral
+～ことにしている|make it a rule to|寝る前に日記を書く[ことにしている]。|ねるまえににっきをかくことにしている。|I make a point of writing my diary before bed.|ことがある,ことになった,ようになる|ことにする is to decide. している: the decision is still going.|neutral
+～(よ)うとする|try to; be about to|立ち[上がろうとした]が、足が動かなかった。|たちあがろうとしたが、あしがうごかなかった。|I tried to stand up, but my legs wouldn’t move.|上がってみた,上がったまま,上がりそうな|“Let’s” (よう) said to yourself, then you do (する)… and it may stop there.|neutral
+～ようがない|there’s no way to|住所が分からないので、送り[ようがない]。|じゅうしょがわからないので、おくりようがない。|I don’t know the address, so there’s no way to send it.|かけだ,がちだ,っぱなしだ|よう is a way of doing. No way.|neutral
+～ことか|how very!; how many times!|何度注意した[ことか]。|なんどちゅういしたことか。|How many times I’ve warned you!|ものの,べきか,ところか|何度, どんなに … ことか. A question that wants no answer, only a sigh.|neutral; emotional
+～なんて|the idea that…! (surprise)|彼が結婚する[なんて]、信じられない。|かれがけっこんするなんて、しんじられない。|Him, getting married! I can’t believe it.|ために,ように,うちに|“Nun, tay!” Somebody just said the unbelievable.|casual
+～とか|things like|休みの日は、映画[とか]音楽とかを楽しみます。|やすみのひは、えいがとかおんがくとかをたのしみます。|On days off I enjoy films, music, things like that.|さえ,だけ,ほど|と “and” + か “or”: loose examples. や is its tidy big brother.|casual
+～ずつ|each; at a time|薬を一日三回、一つ[ずつ]飲む。|くすりをいちにちさんかい、ひとつずつのむ。|Take the medicine three times a day, one at a time.|おき,しか,ごと|“Zoots, zoots”: one zoots out of the box at a time.|neutral
+～までもない|no need to go as far as|電話で済むから、行く[までもない]。|でんわですむから、いくまでもない。|A phone call will do. There’s no need to go.|ほどだ,べきだ,ところだ|まで is “as far as”. You don’t have to go as far as that.|neutral
+～ばかりだ|only gets more and more|物の値段は上がる[ばかりだ]。|もののねだんはあがるばかりだ。|Prices just keep rising.|かけだ,おきだ,ことだ|ばかり is nothing but. Nothing but up, or nothing but down.|neutral
+～てならない|can’t help feeling|母のことが心配[でならない]。|ははのことがしんぱいでならない。|I can’t help worrying about my mother.|であるべきだ,でもかまわない,ではいけない|ならない, it won’t do anything else. Only for feelings.|formal
+～かわりに|in return for; instead of|日本語を教えてもらう[かわりに]、英語を教える。|にほんごをおしえてもらうかわりに、えいごをおしえる。|In return for Japanese lessons, I teach English.|うちに,たびに,ついでに|かわる is to swap. This for that.|neutral
+～っけ|…, was it? (trying to remember)|会議は何時からでした[っけ]。|かいぎはなんじからでしたっけ。|What time was the meeting again?|かな,もの,こと|“Kay… it was here somewhere.” You knew this once.|casual
+～ことから|from the fact that|富士山が見える[ことから]、この名前が付いた。|ふじさんがみえることから、このなまえがついた。|It got this name because you can see Mt Fuji from it.|ものなら,くせに,わりに|こと a fact, から from. From a fact comes a name, or a conclusion.|formal; writing
+～上で|after (doing properly)|よく考えた[上で]、返事をします。|よくかんがえたうえで、へんじをします。|I’ll answer after thinking it over.|とたん,まま,くせに|上 on top of it: the thinking goes down first, the answer stands on it.|formal
+～限り|as long as|体が動く[限り]、働きたい。|からだがうごくかぎり、はたらきたい。|I want to work as long as my body lets me.|たびに,くせに,ついでに|限る is to limit. Up to that limit, no change.|neutral
+～というのは|what … means is|「就活」[というのは]、就職活動のことだ。|「しゅうかつ」というのは、しゅうしょくかつどうのことだ。|“Shūkatsu” means job hunting.|によると,にとって,に対して|という “called”, の “the thing”. The thing called X is…|neutral
+～ないことはない|it’s not that … not|辛い料理も、食べられ[ないことはない]。|からいりょうりも、たべられないことはない。|I can eat spicy food, if I have to.|ないところだ,ないばかりだ,ないためだ|Two ない cancel out, but only halfway: yes… sort of.|neutral
+～べきではない|should not|人の悪口を言う[べきではない]。|ひとのわるぐちをいうべきではない。|You shouldn’t speak ill of people.|ほどではない,だけではない,からではない|べき is “ought”. This one is “ought not”.|firm
