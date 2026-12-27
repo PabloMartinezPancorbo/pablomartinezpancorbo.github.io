@@ -1,7 +1,7 @@
 // The stage of Vida real: one of Madrid Libre's rooms, its people, and a camera that stands where you stand.
 import * as T from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { cast, monument } from './load.js?v=10';
+import { cast, monument } from './load.js?v=12';
 
 const ease = x => x * x * (3 - 2 * x), turn = a => Math.atan2(Math.sin(a), Math.cos(a)); let troupe = null;
 export async function stage(cv, scene, { calm = false } = {}) {

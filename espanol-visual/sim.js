@@ -1,9 +1,11 @@
 // Vida real, the player: it runs a script from life.js on the stage of stage.js. You listen, answer, build sentences, point at things,
 // use the ticket machine and count out your money. Also the page that lists the scenes, the traditions and the stories.
-import { SCENES as FIRST, YEAR, FACTS, season, euros, tag, cents, e } from './life.js?v=10';
-import { MORE } from './vida.js?v=10';
-import { GENTE, AUTORES, PASAJES } from './letras.js?v=10';
-import { shuffle } from './engine.js?v=10';
+import { SCENES as FIRST, YEAR, FACTS, season, euros, tag, cents, e } from './life.js?v=12';
+import { MORE } from './vida.js?v=12';
+import { GENTE, AUTORES, PASAJES } from './letras.js?v=12';
+import { salon, JUEGOS } from './mesa.js?v=12';
+import { shuffle } from './engine.js?v=12';
+const _again = e`Play this stop again for three stars`;
 import { t, lang } from './i18n.js';
 
 const SCENES = [...FIRST, ...MORE], GROUPS = ['En la ciudad', 'Comer y comprar', 'Cuando algo va mal', 'La gente', 'El trabajo', 'Letras'], OLD = { metro: 0, bus: 0, bici: 0, coche: 0, ropa: 1, bar: 1 };
@@ -13,14 +15,14 @@ const MODE = 'espanol-vida', MODES = [['help', e`With help`, e`Spanish with tran
 const BANK = { 50: '#e0a35c', 20: '#8fb3dc', 10: '#e4a08c', 5: '#c3cbbf' };
 
 export async function life(kit) {
-  const { el, btn, es, say, hush, icon, calm } = kit; if (lang !== 'en') try { dict = await fetch(new URL(`./i18n/life/${lang}.json?v=10`, import.meta.url)).then(r => r.json()) } catch (x) { console.error(x) }
+  const { el, btn, es, say, hush, icon, calm } = kit; if (lang !== 'en') try { dict = await fetch(new URL(`./i18n/life/${lang}.json?v=12`, import.meta.url)).then(r => r.json()) } catch (x) { console.error(x) }
   const best = id => kit.P().life?.[id] || 0, stars = n => '★'.repeat(n) + '☆'.repeat(3 - n); let mode = 'help'; try { mode = localStorage.getItem(MODE) || 'help' } catch { }
   let live = null;
 
   // ---------- one scene
   async function open(id) {
     const sc = SCENES.find(s => s.id === id), box = el('div', 'life'), back = document.activeElement; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', sc.es); document.body.append(box); document.body.style.overflow = 'hidden';
-    const view = el('div', 'view'), cv = el('canvas'), marks = el('div', 'marks'), top = el('div', 'ltop'), x = btn('x', '', () => shut()), goal = el('div', 'goalbar'), deck = el('div', 'deck'); x.innerHTML = icon('x'); x.setAttribute('aria-label', t('Close')); goal.setAttribute('aria-live', 'polite'); goal.hidden = true; view.style.backgroundImage = `url(${new URL(`./3d/v-${id}.webp?v=10`, import.meta.url)})`; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', sc.es);
+    const view = el('div', 'view'), cv = el('canvas'), marks = el('div', 'marks'), top = el('div', 'ltop'), x = btn('x', '', () => shut()), goal = el('div', 'goalbar'), deck = el('div', 'deck'); x.innerHTML = icon('x'); x.setAttribute('aria-label', t('Close')); goal.setAttribute('aria-live', 'polite'); goal.hidden = true; view.style.backgroundImage = `url(${new URL(`./3d/v-${id}.webp?v=12`, import.meta.url)})`; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', sc.es);
     const names = btn('names', '🔎', () => label()); names.setAttribute('aria-label', L(e`What’s this called?`)); names.title = L(e`What’s this called?`); names.hidden = true; const meter = el('div', 'meter'), fill = el('i'); fill.style.width = 0; meter.append(fill); top.append(x, meter, names); view.append(cv, marks, top, goal); box.append(view, deck);
     let X = null, raf = 0, last = 0, bad = 0, steps = 0, turn = 0, quit, over = false, keys = null, timers = new Set(); const gone = new Promise((_, r) => quit = r); gone.catch(() => { }); const phrases = [], called = {}, TOTAL = sc.n || { metro: 13, ropa: 17, bar: 15, bus: 17, bici: 17, coche: 17 }[id];
     const wait = ms => Promise.race([gone, new Promise(r => { const k = setTimeout(() => { timers.delete(k); r() }, calm ? Math.min(ms, 300) : ms); timers.add(k) })]), until = f => Promise.race([gone, new Promise(f)]);
@@ -36,7 +38,7 @@ export async function life(kit) {
 
     // ---------- pieces of the talk
     const said = (who, text, rate) => { const c = sc.cast[who]; X.talk(who, true); say(text, rate || (mode === 'help' ? .92 : 1), c?.voice || 1); const ms = Math.max(900, text.length * 62); const k = setTimeout(() => { timers.delete(k); if (!over) X.talk(who, false) }, ms); timers.add(k); return ms };
-    const mine = text => { say(text, .95, kit.P().walker === 'hero' ? .85 : 1.2); return Math.max(1100, text.length * 58) };
+    const mine = text => { say(text, .95, (kit.P().kit.wear.ropa || kit.P().walker)[0] === 'f' ? 1.2 : .85); return Math.max(1100, text.length * 58) };
     const aimAt = s => { goal.hidden = !s; goal.textContent = s ? L(s) : '' }, clean = () => { turn++; deck.innerHTML = ''; keys = null; unpin(); names.hidden = true; ear?.abort?.() }, step = () => { steps++; fill.style.width = Math.min(97, steps / TOTAL * 100) + '%' };
     const NAMES = { marisa: 'Marisa', guarda: 'Seguridad', alba: 'Alba', paco: 'Paco', conductor: 'Conductor', senora: 'Señora', dani: 'Dani', marta: 'Marta' };
     function bubble(who, text, en, { hide = false, player = false } = {}) { // what somebody says, with as much help as was asked for
@@ -132,7 +134,7 @@ export async function life(kit) {
     // ---------- from the first card to the last
     try {
       const c = el('div', 'says intro'); c.append(el('div', 'by', `${sc.level} · ${kit.place(sc.stop)}`), es('h2', '', `${sc.pic} ${sc.es}`), el('p', '', L(sc.en))); const w = el('div', 'modes'); for (const [k, a, b] of MODES) { const q = btn('', L(a), () => { mode = k; try { localStorage.setItem(MODE, k) } catch { } for (const y of w.children) y.setAttribute('aria-pressed', y === q) }); q.append(el('small', '', L(b))); q.setAttribute('aria-pressed', k === mode); w.append(q) } c.append(w); deck.append(c);
-      const start = btn('go', L(e`Getting the scene ready…`)); start.disabled = true; deck.append(start); const { stage } = await import('./stage.js?v=10'); X = live.X = await Promise.race([gone, stage(cv, sc, { calm })]); if (over) return X.end(); obs = new ResizeObserver(() => X.size()); obs.observe(cv); last = performance.now(); X.frame(0); view.classList.add('on'); raf = requestAnimationFrame(loop);
+      const start = btn('go', L(e`Getting the scene ready…`)); start.disabled = true; deck.append(start); const { stage } = await import('./stage.js?v=12'); X = live.X = await Promise.race([gone, stage(cv, sc, { calm })]); if (over) return X.end(); obs = new ResizeObserver(() => X.size()); obs.observe(cv); last = performance.now(); X.frame(0); view.classList.add('on'); raf = requestAnimationFrame(loop);
       start.disabled = false; start.textContent = L(e`Step inside`); start.focus({ preventScroll: true }); await until(r => start.onclick = r); say(' ');
       await sc.play(G); await wait(500); clean(); aimAt(null); fill.style.width = '100%'; const n = bad < 1 ? 3 : bad <= 3 ? 2 : 1, was = best(id), gain = 20 + n * 10; kit.earn(id, n, gain); kit.chime([784, 988, 1175, 1568]);
       const z = el('div', 'says finale'); if (!calm) for (let i = 0; i < 24; i++) { const f = el('i', 'confetti'); f.style.cssText = `left:${(i * 41) % 100}%;background:${['#ffd36b', '#d94f3d', '#2f7a5c', '#2f62a8'][i % 4]};animation-delay:${(i % 8) * 60}ms`; z.append(f) }
@@ -140,8 +142,9 @@ export async function life(kit) {
     } catch (x_) { if (x_ === 'quit') return; console.error(x_); if (over) return; clean(); const c = el('div', 'says'); c.append(el('p', '', L(e`This scene couldn’t load. Check your connection and try again.`))); deck.append(c, btn('go', t('Close'), shut)) }
   }
 
+  const Mesa = salon({ el, btn, es, say, chime: kit.chime, calm, P: kit.P, save: kit.save, L, icon, earn: xp => kit.points(xp), done: kit.done });
   // ---------- the page, and the card beside the road
-  const picture = id => { const i = el('img'); i.src = new URL(`./3d/v-${id}.webp?v=10`, import.meta.url); i.alt = ''; i.loading = 'lazy'; i.width = 480; i.height = 300; return i };
+  const picture = id => { const i = el('img'); i.src = new URL(`./3d/v-${id}.webp?v=12`, import.meta.url); i.alt = ''; i.loading = 'lazy'; i.width = 480; i.height = 300; return i };
   function sceneCard(s) { const b = btn('scene', '', () => open(s.id)); const w = el('div'); w.append(es('b', '', s.es), el('small', '', L(s.en)), el('em', '', `${s.level} · ${stars(best(s.id))}`)); b.append(picture(s.id), w); return b }
   const story = (pic, title, text, en, when) => { const c = el('div', 'story'); const h = el('div', 'sh'); h.append(el('i', '', pic), es('b', '', title)); if (when) h.append(el('em', '', when)); const p = es('p', '', text), tr = el('p', 'tr', L(en)); tr.hidden = mode !== 'help'; const row = el('div', 'tools'), a = btn('mini', '', () => say(text, .92)); a.innerHTML = icon('say'); a.setAttribute('aria-label', t('Play the Spanish')); row.append(a); if (tr.hidden) { const q = btn('mini txt', L(e`Translate`), () => { tr.hidden = false; q.remove() }); row.append(q) } c.append(h, p, tr, row); return c };
   const verse = p => p[3].filter(Boolean).join(' ');
@@ -151,10 +154,10 @@ export async function life(kit) {
     const all = btn('mini', '', () => say(verse(p), .85)); all.innerHTML = icon('say'); all.setAttribute('aria-label', t('Play the Spanish')); const m = btn('mini txt', L(e`In today’s Spanish`), () => { now.hidden = false; m.remove() }), q = btn('mini txt', L(e`Translate`), () => { tr.hidden = false; q.remove() }); now.hidden = true; tr.hidden = !open(); row.append(all, m); if (tr.hidden) row.append(q); const words = el('p', 'gloss'); p[8].forEach(([w, en], i) => { if (i) words.append(' · '); words.append(es('b', '', w), ' ', L(en)) }); c.append(v, words, tr, now, row); return c;
   }
   function page(root) {
-    root.innerHTML = ''; const a = el('div', 'card wide'); a.append(es('h2', '', 'Vida real'), el('p', '', L(e`Places in Madrid where you do the talking. Each visit brings a new mission, and things don’t always go to plan.`))); GROUPS.forEach((name, k) => { const g = el('div', 'scenes'); for (const s of SCENES) if ((s.g ?? OLD[s.id]) === k) g.append(sceneCard(s)); a.append(es('h3', 'gh', name), g) });
+    root.innerHTML = ''; const a = el('div', 'card wide'); a.append(es('h2', '', 'Vida real'), el('p', '', L(e`Places in Madrid where you do the talking. Each visit brings a new mission, and things don’t always go to plan.`))); GROUPS.forEach((name, k) => { const g = el('div', 'scenes'); for (const s of SCENES) if ((s.g ?? OLD[s.id]) === k) g.append(sceneCard(s)); a.append(es('h3', 'gh', name), g) }); { const g = el('div', 'scenes'); for (const id in JUEGOS) g.append(Mesa.card(id)); a.append(es('h3', 'gh', 'Juegos de mesa y de calle'), g) }
     const now = season(), y = YEAR.find(q => q[0] === now.id), b = el('div', 'card wide'); b.append(el('h2', '', now.on ? L(e`Happening now in Madrid`) : L(e`Coming up in Madrid`)), story(y[1], y[2], y[5], y[6], now.on ? '' : L({ k: e`in {n} days`, v: { n: now.days } })));
     const c = el('div', 'card wide'), d = el('details'); d.append(el('summary', '', L(e`Traditions through the year`))); for (const q of YEAR) d.append(story(q[1], q[2], q[5], q[6])); const f = el('details'); f.append(el('summary', '', L(e`A story for every stop`))); FACTS.forEach(([s, en], i) => f.append(story('📍', kit.place(i), s, en))); const h = el('details'); h.append(el('summary', '', L(e`Cervantes, Quevedo and Lorca, page by page`))); for (const p of PASAJES) h.append(leaf(p, () => mode === 'help')); const w = el('details'); w.append(el('summary', '', L(e`How people talk around Spain`))); for (const [n, city, job, text, en, , note] of Object.values(GENTE).flat()) { const s = story('🗣️', `${n} · ${city} · ${job}`, text, en); s.append(el('p', 'tr', L(note))); w.append(s) } c.append(h, w, d, f, el('p', 'note', L(e`Prices and fares are from December 2026. Shops, people and car-hire terms are invented.`))); root.append(a, b, c);
   }
   function beside(root, i) { root.innerHTML = ''; root.append(el('h2', '', L(e`Did you know?`)), story('📍', kit.place(i), ...FACTS[i])); const s = SCENES.find(q => q.stop === i); if (s) root.append(el('h3', '', L(e`Try it for real`)), sceneCard(s)); else { const now = season(); if (now.on && !i) { const y = YEAR.find(q => q[0] === now.id); root.append(el('h3', '', L(e`Happening now in Madrid`)), story(y[1], y[2], y[5], y[6])) } } }
-  return { open, page, beside, get live() { return live }, fact: i => story('📍', kit.place(i), ...FACTS[i]) };
+  return { L, open, page, beside, get live() { return live }, fact: i => story('📍', kit.place(i), ...FACTS[i]) };
 }

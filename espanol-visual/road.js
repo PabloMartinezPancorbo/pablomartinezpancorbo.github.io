@@ -1,7 +1,8 @@
 // El Camino in 3D: a road through a stylised Madrid. The characters and the monuments are Madrid Libre's own,
 // prepared ahead of time by tools/espanol_bake.py so that a phone only has to download and draw them.
 import * as T from 'three';
-import { cast, monument } from './load.js?v=10';
+import { cast, monument } from './load.js?v=12';
+import { dress as wearing, aura } from './ropa.js?v=12';
 
 export const GAP = 34; // metres between two stops
 export const roadX = z => Math.sin(z * .0125) * 7 + Math.sin(z * .0047 + 1.3) * 9;
@@ -34,7 +35,7 @@ const DAY = [
   { at: 39, top: '#060c28', mid: '#15245a', haze: '#3b4580', sun: '#a9c2ff', power: 1.6, from: [.5, .8, .4], up: '#6f86d6', down: '#3c3a5c', fill: .9, night: 1 },
 ].map(k => ({ ...k, ...Object.fromEntries(['top', 'mid', 'haze', 'sun', 'up', 'down'].map(c => [c, new T.Color(k[c])])), from: new T.Vector3(...k.from).normalize() }));
 
-export function world(cv, stops, { calm = false, walker = 'f1', onStop = () => { } } = {}) {
+export function world(cv, stops, { calm = false, walker = 'f1', wear = {}, power = null, onStop = () => { } } = {}) {
   const ren = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }), scene = new T.Scene(), cam = new T.PerspectiveCamera(52, 1, .3, 1500);
   ren.outputColorSpace = T.SRGBColorSpace; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.05; ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap;
   const N = stops.length, LEN = (N - 1) * GAP, mat = (color, o = {}) => new T.MeshStandardMaterial({ color, roughness: .85, ...o }), dummy = new T.Object3D(), glows = []; // glows: what lights up as night falls
@@ -102,7 +103,7 @@ vec2 g=vec2(atan(v.x,-v.z)*70.,v.y*90.);vec2 id=floor(g);float st=step(.972,h2(i
   const S = { at: 0, look: null, walking: false, ready: false, dirty: true, drag: 0, monuments: {}, tick: 0, lit: null };
   let people = null, me = null, guides = [], pos = 0, view = 0, speed = 0, last = -1, tier = (navigator.deviceMemory || 8) < 4 ? 1 : 2, slow = 0, count = 0; const asked = {}, parts = {};
   const dress = k => { const p = people.make(k); p.g.traverse(o => { if (o.isMesh) o.castShadow = true }); scene.add(p.g); return p };
-  S.setWalker = async k => { walker = k; if (!people) return; await people.load(k); if (walker !== k) return; if (me) scene.remove(me.g); me = dress(k); S.faced = false; S.dirty = true };
+  S.setWalker = async (k, w = wear, p = power) => { walker = k; wear = w; power = p; if (!people) return; await people.load(k); if (walker !== k) return; if (me) scene.remove(me.g); me = dress(k); wearing(me, wear, k); if (power) { me.aura = aura(...power); me.g.add(me.aura) } S.faced = false; S.dirty = true };
   const once = (key, f) => asked[key] ||= f().then(() => S.dirty = true, e => { delete asked[key]; throw e }), part = k => parts[k] ||= monument(k).then(adopt).catch(e => { delete parts[k]; throw e });
   const landmark = i => once('s' + i, async () => { const { z, side } = spot(i); if (!side && i !== 39) return; const g = await part('s' + i), b = new T.Box3().setFromObject(g), turn = side ? .56 : 0, off = NEAR[i]?.[0] ?? (side ? 4.4 + b.max.z * Math.cos(turn) * .92 + (b.max.x - b.min.x) / 2 * Math.sin(turn) : 0); g.position.set(roadX(z) + side * off, .06, z); g.rotation.y = side ? -side * (Math.PI / 2 - turn) * (NEAR[i] ? .55 : 1) + lean(z) : lean(z); await ren.compileAsync?.(g, cam, scene); g.userData.at = i; face_(i, g); scene.add(g); S.monuments['s' + i] = g });
   const block = b => once('b' + b, async () => { const d = Math.floor(b / 4); blocks[b] = []; await Promise.all(lots[b].map(async (list, v) => { if (list.length) blocks[b].push(...inst(await part(`h${d}${v}`), list)) })) });
@@ -142,7 +143,7 @@ vec2 g=vec2(atan(v.x,-v.z)*70.,v.y*90.);vec2 id=floor(g);float st=step(.972,h2(i
     { const s = 76 / 2048, cx = Math.round((vx - Math.sin(yaw) * 14) / s) * s, cz = Math.round((vz - Math.cos(yaw) * 16) / s) * s; sun.target.position.set(cx, 0, cz); sun.position.set(cx, 0, cz).addScaledVector(now.from, 95); sun.target.updateMatrixWorld() }
     if (me) {
       const x = roadX(mz) - .5; me.g.position.set(x, .03, mz); const rev = S.walking && left < 0;
-      const want = heading(mz) + (rev ? Math.PI : 0), d = Math.atan2(Math.sin(want - me.g.rotation.y), Math.cos(want - me.g.rotation.y)); me.g.rotation.y += calm || !S.faced ? d : d * (1 - Math.exp(-dt * 8)); S.faced = true; me.animate(dt, S.walking && !calm ? speed : 0, null);
+      const want = heading(mz) + (rev ? Math.PI : 0), d = Math.atan2(Math.sin(want - me.g.rotation.y), Math.cos(want - me.g.rotation.y)); me.g.rotation.y += calm || !S.faced ? d : d * (1 - Math.exp(-dt * 8)); S.faced = true; me.animate(dt, S.walking && !calm ? speed : 0, null); me.aura?.userData.tick(dt);
       const here = T.MathUtils.clamp(Math.round(view), 0, N - 1);
       // two guides share the stops, odd and even, so neither is ever moved while in plain sight
       guides.forEach((g, i) => { const at = i + 2 * Math.round((view - i) / 2); g.g.visible = at >= 0 && at < N; if (!g.g.visible) return; const z = -at * GAP - 2.6, k = SIDE[at] || 1; g.g.position.set(roadX(z) + k * 1.75, .03, z); g.g.rotation.y = -k * .55; g.animate(dt, 0, Math.abs(pos - at) < .6 ? 'talk' : 'idle') });
