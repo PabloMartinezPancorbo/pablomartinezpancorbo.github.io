@@ -98,6 +98,7 @@ def talks():  # longer listening: who, picture, line and English, then questions
         elif k == '!': out[-1]['words'].append(x); assert len(x) == 3, l
     return out
 out['talks'] = talks()
+out['examTags'] = {a: [] if b == '-' else [x.strip().split(' ', 1) for x in b.split(';')] for a, b in (l.rstrip('\n').split('|') for l in open(root / 'jlpt/source/exam-tags.txt', encoding='utf-8') if l.strip() and l[0] != '#')}  # corrections to which cards an exam question tests
 out['stops'] = [[*a.split(' '), b, c] for a, b, c in (l.rstrip('\n').split('|') for l in open(root / 'jlpt/source/stops.txt', encoding='utf-8') if l[0] != '#')]  # landmark, light, what it is in Japanese and in English
 out['sheets'] = json.load(open(root / 'jlpt/source/sheets.json', encoding='utf-8'))
 def exam(path):  # the right answer is written first; the options are then put in a fixed, mixed order
