@@ -1,7 +1,7 @@
 // The games room: tutorials first, then brisca, tute, parchís and petanca against somebody from Madrid. They talk while they play,
 // and now and then they ask you something about the game. Stars depend on winning and on understanding.
-import * as J from './juegos.js?v=12';
-import { e } from './life.js?v=12';
+import * as J from './juegos.js?v=13';
+import { e } from './life.js?v=13';
 const NS = 'http://www.w3.org/2000/svg', COL = { oros: '#e2a21c', copas: '#c8281f', espadas: '#1f5aa8', bastos: '#2f7a3a' };
 // ---------- the Spanish deck, drawn here
 const PALO = {
@@ -86,6 +86,6 @@ export function salon(kit) {
     }
     await G.wait(500); G.finish(g.fin === 0);
   }
-  const petanca = async G => (await import('./petanca.js?v=12')).petanca(G, kit);
+  const petanca = async G => (await import('./petanca.js?v=13')).petanca(G, kit);
   return S;
 }

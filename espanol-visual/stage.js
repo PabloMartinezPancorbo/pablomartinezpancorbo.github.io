@@ -1,7 +1,10 @@
 // The stage of Vida real: one of Madrid Libre's rooms, its people, and a camera that stands where you stand.
 import * as T from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { cast, monument } from './load.js?v=12';
+import { cast, monument } from './load.js?v=13';
+
+import { flag, panel } from './bandera.js?v=13';
+import { SETS } from './ciudades.js?v=13';
 
 const ease = x => x * x * (3 - 2 * x), turn = a => Math.atan2(Math.sin(a), Math.cos(a)); let troupe = null;
 export async function stage(cv, scene, { calm = false } = {}) {
@@ -12,8 +15,11 @@ export async function stage(cv, scene, { calm = false } = {}) {
   const adopt = g => { g.traverse(o => { if (!o.isMesh) return; const m = o.material; o.receiveShadow = true; o.castShadow = !m.transparent && !m.isMeshBasicMaterial; if (m.name === 'lit') m.toneMapped = false }); return g };
 
   // ---------- the set
-  const room = new T.Group(); S.add(room); const jobs = scene.room === 'calle' ? [] : [monument('r-' + (scene.room === 'taxi' ? 'cabina' : scene.room)).then(g => { room.add(adopt(g)); return g })], act = {}, moving = []; let street = null, speed = 0, leaves = [], shift = 0;
-  if (out) {
+  const room = new T.Group(); S.add(room); const jobs = scene.room === 'calle' || scene.sets ? [] : [monument('r-' + (scene.room === 'taxi' ? 'cabina' : scene.room)).then(g => { room.add(adopt(g)); return g })], act = {}, moving = [], all = []; let street = null, speed = 0, leaves = [], shift = 0;
+  // a trip: every place is built around the same spot, and one is shown at a time
+  const sets = {}; let place = null; for (const [k, o] of scene.sets || []) { const g = SETS[k](o); g.visible = false; S.add(g); sets[k] = g } const show = k => { place = k; for (const q in sets) sets[q].visible = q === k; const inn = k === 'atocha' || k === 'tren'; S.background.set(inn ? '#cfe2ef' : k === 'sevilla' ? '#8fc4f2' : '#a9cdf0'); if (S.fog) S.fog.far = k === 'tren' ? 400 : 170; for (const o of all) if (o.set) o.p.g.visible = o.set === k };
+  if (scene.sets) { key.position.set(-14, 26, 16); S.fog = new T.Fog('#cfe0f0', 60, 170); act.set = async k => show(k); act.speed = async v => { sets.tren.userData.speed = v }; act.screen = async (a, b) => sets.tren.userData.screen(a, b) }
+  else if (out) {
     const M = new T.Matrix4(), leaf = bus && monument('r-hoja').then(adopt), HINGE = [[4.12, 1, 1.0035], [5.28, -1, 1.0035], [-.64, 1, 1.1246], [.66, -1, 1.1246]]; // as in the game's coach.js
     if (bus) jobs.push(leaf.then(l => { leaves = HINGE.map(([z, d, w]) => { const g = l.clone(); g.matrixAutoUpdate = false; room.add(g); const o = { g, k: 0, to: 0, set() { const a = 1.5 * o.k, y = d > 0 ? a : Math.PI - a; g.matrix.copy(M.makeRotationY(y).scale(new T.Vector3(1, 1, w)).setPosition(-1.255 + .05 * o.k, 0, z)); g.matrixWorldNeedsUpdate = true } }; o.set(); return o }) }));
     // the street rolls by on a loop: houses on both sides, trees and lamps, road and pavement
@@ -37,9 +43,10 @@ export async function stage(cv, scene, { calm = false } = {}) {
   if (scene.room === 'bici') { let blob = null; act.flat = async () => { blob = new T.Mesh(new T.CylinderGeometry(.11, .13, .02, 20), new T.MeshStandardMaterial({ color: '#141414', roughness: .9 })); blob.position.set(-.14, .012, 1.98); blob.scale.set(.5, 1, 1.5); blob.rotation.y = .5; room.add(blob) }; act.fixed = async () => { if (blob) blob.visible = false } }
 
   // ---------- the people
-  troupe ||= cast(['anim2.bin']); const P = await troupe.catch(x => { troupe = null; throw x }), who = {}, all = []; const enter = async (name, k, at, yaw, pose, rides, mood) => { await P.load(k); const p = P.make(k); p.g.traverse(o => { if (o.isMesh) o.castShadow = true }); p.g.position.set(...at); p.g.rotation.y = yaw; (rides ? room : S).add(p.g); const o = { p, yaw, home: yaw, pose: pose || 'idle', rest: pose || 'idle', mood, at, to: null }; all.push(o); if (name) who[name] = o };
-  await Promise.all([...jobs, ...Object.entries(scene.cast).map(([n, c]) => enter(n, c.k, c.at, c.yaw, c.pose, c.rides, c.mood))]);
-  const later = (async () => { for (const [k, at, yaw, pose, rides] of scene.extra || []) await enter(null, k, at, yaw, pose, rides) })().catch(() => { });
+  troupe ||= cast(['anim2.bin']); const P = await troupe.catch(x => { troupe = null; throw x }), who = {}; const enter = async (name, k, at, yaw, pose, rides, mood, set) => { await P.load(k); const p = P.make(k); p.g.traverse(o => { if (o.isMesh) o.castShadow = true }); p.g.position.set(...at); p.g.rotation.y = yaw; (rides ? room : S).add(p.g); const o = { p, yaw, home: yaw, pose: pose || 'idle', rest: pose || 'idle', mood, at, set, to: null }; if (set) p.g.visible = set === place; all.push(o); if (name) who[name] = o };
+  await Promise.all([...jobs, ...Object.entries(scene.cast).map(([n, c]) => enter(n, c.k, c.at, c.yaw, c.pose, c.rides, c.mood, c.set))]);
+  for (const [x, z] of scene.flags || []) room.add(flag(x, z)); if (scene.panel) room.add(panel(...scene.panel));
+  const later = (async () => { for (const [k, at, yaw, pose, rides, set] of scene.extra || []) await enter(null, k, at, yaw, pose, rides, null, set) })().catch(() => { });
 
   // ---------- where you stand and look
   const eye = new T.Vector3(), aim = new T.Vector3(), a0 = [new T.Vector3(), new T.Vector3()], a1 = [new T.Vector3(), new T.Vector3()], V = new T.Vector3(); let t = 1, span = 1, arrive = null, spot = '', clock = 0, dead = false, lookX = 0, lookY = 0;
@@ -52,11 +59,11 @@ export async function stage(cv, scene, { calm = false } = {}) {
   X.frame = dt => {
     if (dead) return; clock += dt; if (t < 1) { t = Math.min(1, t + dt / span); const k = ease(t); eye.lerpVectors(a0[0], a1[0], k); eye.y += Math.abs(Math.sin(t * span * 5)) * .018 * Math.min(1, a0[0].distanceTo(a1[0])); aim.lerpVectors(a0[1], a1[1], k); if (t === 1) { arrive?.(); arrive = null } }
     for (let i = moving.length; i--;) { const m = moving[i]; m.t = Math.min(1, m.t + dt / m.s); m.set(m.from + (m.to - m.from) * ease(m.t)); if (m.t === 1) { moving.splice(i, 1); m.done() } }
-    if (street) { shift += ((speed || 0) - shift) * Math.min(1, dt * 1.1); street.position.z = -((-street.position.z + shift * dt) % 72); for (const l of leaves) if (Math.abs(l.k - l.to) > .001) { l.k += Math.sign(l.to - l.k) * Math.min(dt * 1.5, Math.abs(l.to - l.k)); l.set() } }
+    sets.tren?.visible && sets.tren.userData.tick(dt); if (street) { shift += ((speed || 0) - shift) * Math.min(1, dt * 1.1); street.position.z = -((-street.position.z + shift * dt) % 72); for (const l of leaves) if (Math.abs(l.k - l.to) > .001) { l.k += Math.sign(l.to - l.k) * Math.min(dt * 1.5, Math.abs(l.to - l.k)); l.set() } }
     for (const o of all) { let v = 0; const g = o.p.g, base = o.rides ? room : null; if (o.to) { const dx = o.to.x - g.position.x, dz = o.to.z - g.position.z, d = Math.hypot(dx, dz); if (d < .06) o.to = null; else { v = 1.5; g.position.x += dx / d * Math.min(d, v * dt); g.position.z += dz / d * Math.min(d, v * dt); o.yaw = Math.atan2(dx, dz) } } else if (Object.values(who).includes(o) && o.rest !== 'sit') { g.getWorldPosition(V); const w = Math.atan2(eye.x - V.x, eye.z - V.z); o.yaw = Math.abs(turn(w - o.home)) < 1.5 ? w : o.home } else o.yaw = o.home; g.rotation.y += turn(o.yaw - g.rotation.y) * (calm ? 1 : Math.min(1, dt * 6)); o.p.animate(dt, v, v ? null : o.pose) }
-    lookX += (X.drag[0] - lookX) * Math.min(1, dt * 10); lookY += (X.drag[1] - lookY) * Math.min(1, dt * 10); cam.position.copy(eye); const sway = calm ? 0 : 1, jolt = street ? Math.min(1, shift / 7) : 0; cam.position.y += (Math.sin(clock * 1.3) * .006 + Math.sin(clock * 9) * .004 * jolt) * sway; cam.position.x += Math.sin(clock * .8) * .008 * sway; cam.lookAt(aim); cam.rotation.order = 'YXZ'; cam.rotation.y += lookX; cam.rotation.x += lookY; if (!out) key.target.position.copy(aim).setY(.5); cam.updateMatrixWorld(); ren.render(S, cam);
+    lookX += (X.drag[0] - lookX) * Math.min(1, dt * 10); lookY += (X.drag[1] - lookY) * Math.min(1, dt * 10); cam.position.copy(eye); const sway = calm ? 0 : 1, jolt = place === 'tren' ? Math.min(1, sets.tren.userData.speed / 30) * .5 : street ? Math.min(1, shift / 7) : 0; cam.position.y += (Math.sin(clock * 1.3) * .006 + Math.sin(clock * 9) * .004 * jolt) * sway; cam.position.x += Math.sin(clock * .8) * .008 * sway; cam.lookAt(aim); cam.rotation.order = 'YXZ'; cam.rotation.y += lookX; cam.rotation.x += lookY; if (!out) key.target.position.copy(aim).setY(.5); cam.updateMatrixWorld(); ren.render(S, cam);
   };
   X.info = () => ({ calls: ren.info.render.calls, triangles: ren.info.render.triangles });
   X.end = () => { dead = true; arrive?.(); for (const m of moving) m.done(); env.dispose(); pm.dispose(); S.traverse(o => { if (o.isMesh && !o.isSkinnedMesh) { o.geometry.dispose(); for (const k of ['map', 'emissiveMap']) o.material[k]?.dispose(); o.material.dispose() } }); ren.dispose(); ren.forceContextLoss() };
-  X.size(); X.cam('start', 0); await ren.compileAsync?.(S, cam); return X;
+  if (scene.sets) show(scene.sets[0][0]); X.size(); X.cam('start', 0); await ren.compileAsync?.(S, cam); return X;
 }

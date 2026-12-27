@@ -1,7 +1,7 @@
 // The exam hall: one full exam per level in four timed papers, which can be sat in any order and picked up again.
 import { EXAMS, PAPERS, PAIRS, NEED, points, result } from './exams.js';
 import { t } from './i18n.js';
-import { shuffle } from './engine.js?v=12';
+import { shuffle } from './engine.js?v=13';
 
 const STORE = 'espanol-camino-exam';
 export function hall(kit) {
