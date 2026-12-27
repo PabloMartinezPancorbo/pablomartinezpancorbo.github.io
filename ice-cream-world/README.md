@@ -10,6 +10,7 @@ It follows the plan of the original diagram, `IceCreamWorld_AWS_PMartinezPancorb
 | --- | --- |
 | `js/sim.js` | The network: settings, hops, addresses, error codes and the ten repairs. No graphics |
 | `js/world.js` | The factory, on the diagram's coordinates, its people, fences, gates and checkpoints |
+| `js/kitchens.js` | The three makers at work (the EC2 cook, the ECS line of four machines, the Lambda rack and robot) and the security group's cord |
 | `js/city.js` | The solarpunk city around it |
 | `js/app.js` | Camera, touch, the journey of an order, the control room, repairs and walking |
 | `js/talk.js` | What the staff say, and the guide |
@@ -23,6 +24,8 @@ After changing `js/sim.js`, run `node ice-cream-world/tests/sim.test.mjs`.
 ## Where it departs from the diagram
 
 - The cheat sheet: static IPs and extreme performance belong to the Network Load Balancer. The Gateway Load Balancer is for firewalls and other inspection appliances.
+- The four ECS machines are four containers in one task. A busy day adds whole lines, not single machines.
+- The cord is one security group on every kitchen's network interface, with one gap. It isn't the border of the subnet.
 - The load balancer invokes Lambda through the Lambda service, not through the subnet, so those orders travel in a tube.
 - The internet gateway translates addresses and filters nothing.
 - Added: DNS, a NAT gateway, a supplier and a second Availability Zone.
@@ -56,3 +59,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Camera
+
+The camera never enters a building or looks at the factory from behind. `limits()` in `js/app.js` sets how far it can turn, tilt, zoom and slide, and `W.box` lists what it must stay out of: `[x0, x1, z0, z1, top, bottom]`. A box with a bottom hangs in the air, so people walk under it. Anything tall you add needs a box.
