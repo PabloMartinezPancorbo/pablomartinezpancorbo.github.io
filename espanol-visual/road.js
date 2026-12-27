@@ -1,8 +1,9 @@
 // El Camino in 3D: a road through a stylised Madrid. The characters and the monuments are Madrid Libre's own,
 // prepared ahead of time by tools/espanol_bake.py so that a phone only has to download and draw them.
 import * as T from 'three';
-import { cast, monument } from './load.js?v=12';
-import { dress as wearing, aura } from './ropa.js?v=12';
+import { cast, monument } from './load.js?v=13';
+import { flag } from './bandera.js?v=13';
+import { dress as wearing, aura } from './ropa.js?v=13';
 
 export const GAP = 34; // metres between two stops
 export const roadX = z => Math.sin(z * .0125) * 7 + Math.sin(z * .0047 + 1.3) * 9;
@@ -94,7 +95,7 @@ vec2 g=vec2(atan(v.x,-v.z)*70.,v.y*90.);vec2 id=floor(g);float st=step(.972,h2(i
   const base = mat('#cfc4b2', { roughness: .9 }), post = mat('#1d2226', { metalness: .5, roughness: .45 }), faces = {}, face = s => new T.MeshBasicMaterial({ map: plaque(s), toneMapped: false, fog: false });
   for (const s of stops) {
     let z = -s.i * GAP - 7; const side = SIDE[s.i] || 1, g = new T.Group(), W = 4.2, H = 2.45, add = (geo, m, x, y, q = 0) => { const o = new T.Mesh(geo, m); o.position.set(x, y, q); o.castShadow = true; g.add(o); return o }; add(new T.BoxGeometry(W + .5, .5, .7), base, 0, .25); add(new T.BoxGeometry(W + .2, H + .2, .2), post, 0, .5 + H / 2 + .1, -.12); add(new T.BoxGeometry(W + .46, .14, .4), base, 0, H + .77, -.08); const b = faces[s.i] = add(new T.PlaneGeometry(W, H), post, 0, .6 + H / 2, .0); b.castShadow = false;
-    const wide = !SIDE[s.i] || s.i === 16; if (wide) z -= 5; g.position.set(roadX(z) + side * (wide ? 5 : 6.1), .08, z); g.rotation.y = -side * .34 + lean(z); g.scale.setScalar(.8); scene.add(g);
+    const wide = !SIDE[s.i] || s.i === 16; if (wide) z -= 5; g.position.set(roadX(z) + side * (wide ? 5 : 6.1), .08, z); g.rotation.y = -side * .34 + lean(z); g.scale.setScalar(.8); scene.add(g); if ([0, 6, 24, 33].includes(s.i)) g.add(flag(-side * (W / 2 + .75), -.1, 4.6)); // these stops have something to tell about Europe
     if (s.n === 7 && s.i < N - 1) { const gz = -s.i * GAP - GAP * .5, gate = new T.Group(), stone = mat('#efe3cb'), red = mat('#8e2a22'), put2 = (geo, m, x, y, q = 0) => { const o = new T.Mesh(geo, m); o.position.set(x, y, q); o.castShadow = o.receiveShadow = true; gate.add(o) }; for (const k of [-1, 1]) { put2(new T.BoxGeometry(1.3, .8, 1.3), stone, k * 4.6, .4); put2(new T.BoxGeometry(.95, 6.2, .95), stone, k * 4.6, 3.8); put2(new T.BoxGeometry(1.4, .35, 1.4), stone, k * 4.6, 7); put2(new T.SphereGeometry(.5, 16, 12), stone, k * 4.6, 7.6) } put2(new T.BoxGeometry(8.4, 2, .3), red, 0, 5.9);
       const name = canvas(1024, 240, (x, w, h) => { x.fillStyle = '#8e2a22'; x.fillRect(0, 0, w, h); x.strokeStyle = '#ffd68a'; x.lineWidth = 12; x.strokeRect(16, 16, w - 32, h - 32); x.fillStyle = '#fff4dc'; x.font = `900 138px ${HEAVY}`; x.textAlign = 'center'; x.textBaseline = 'middle'; thick(x, `EXAMEN ${s.level.toUpperCase()}`, w / 2, h / 2 + 6, w - 90, 138) }), fm = new T.MeshBasicMaterial({ map: name, toneMapped: false }); for (const k of [0, Math.PI]) { const f = new T.Mesh(new T.PlaneGeometry(8.4, 1.97), fm); f.position.set(0, 5.9, k ? -.16 : .16); f.rotation.y = k; gate.add(f) } gate.position.set(roadX(gz), 0, gz); gate.rotation.y = lean(gz); scene.add(gate) }
   }
