@@ -3,13 +3,13 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 
-const file = async name => { const r = await fetch(new URL(`./3d/${name}`, import.meta.url)); if (!r.ok) throw new Error(name + ' ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))) };
+const file = async name => { const r = await fetch(new URL(`./3d/${name}?v=7`, import.meta.url)); if (!r.ok) throw new Error(name + ' ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))) };
 
 export async function monument(name) {
   const buf = await (await file(name + '.bin')).arrayBuffer(), len = new DataView(buf).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, len))), base = 4 + len, view = (A, [at, n]) => new A(buf, base + at, n), g = new T.Group();
   const pics = await Promise.all(H.pics.map(p => createImageBitmap(new Blob([view(Uint8Array, p)], { type: 'image/webp' }), { imageOrientation: 'flipY', premultiplyAlpha: 'none' })));
   const tex = d => { const t = new T.Texture(pics[d.i]); t.flipY = false; t.colorSpace = T.SRGBColorSpace; [t.wrapS, t.wrapT] = d.wrap; t.repeat.fromArray(d.repeat); t.anisotropy = 8; t.needsUpdate = true; return t };
-  const mats = H.mats.map(d => { const o = { color: d.color, side: d.side, transparent: !!d.tr, opacity: d.op, depthWrite: d.dw, vertexColors: !!d.vc }; if (d.map) o.map = tex(d.map); if (d.po) Object.assign(o, { polygonOffset: true, polygonOffsetFactor: d.po[0], polygonOffsetUnits: d.po[1] }); if (d.basic) return new T.MeshBasicMaterial(o); Object.assign(o, { roughness: d.rough, metalness: d.metal, flatShading: !!d.flat }); if (d.em) { o.emissive = d.em[0]; o.emissiveIntensity = d.em[1]; if (d.emap) o.emissiveMap = tex(d.emap) } return new T.MeshStandardMaterial(o) });
+  const mats = H.mats.map(d => { const o = { color: d.color, side: d.side, transparent: !!d.tr, opacity: d.op, depthWrite: d.dw, vertexColors: !!d.vc, alphaTest: d.at || 0 }; if (d.map) o.map = tex(d.map); if (d.po) Object.assign(o, { polygonOffset: true, polygonOffsetFactor: d.po[0], polygonOffsetUnits: d.po[1] }); if (d.basic) return new T.MeshBasicMaterial(o); Object.assign(o, { roughness: d.rough, metalness: d.metal, flatShading: !!d.flat }); if (d.em) { o.emissive = d.em[0]; o.emissiveIntensity = d.em[1]; if (d.emap) o.emissiveMap = tex(d.emap) } const m = new T.MeshStandardMaterial(o); if (d.glow != null) m.userData.glow = d.glow; if (d.name) m.name = d.name; return m });
   const sum = a => { for (let i = 1; i < a.length; i++) a[i] += a[i - 1]; return a };
   for (const e of H.parts) {
     const n = e.n, geo = new T.BufferGeometry(), p = sum(view(Uint16Array, e.p)), r = view(Int8Array, e.r), P = new Float32Array(n * 3), R = new Int8Array(n * 4), k = [0, 1, 2, 3, 4].map(c => (e.hi[c] - e.lo[c]) / 65535);
