@@ -5,9 +5,9 @@ const PI = Math.PI, INK = '#141232', V = p => new T.Vector3(...p), C3 = c => new
 const BACK = ['#0f2a66', '#1d4a9c', '#2f6cc4'], BELLY = ['#e9c878', '#c89a44'], MANE = [['#c2321c', '#ff8a34'], ['#e2552a', '#ffc45a'], ['#a82418', '#f26a2c']], HORN = ['#8a6a4a', '#fff0cc'], GOLD = ['#c8902a', '#ffe08a'];
 
 // a body swept along a line: scales on the back, broad plates on the belly, a sawtooth of fins on the spine
-function body(k, pts, R, rows = 250, ring = 22) {
-  const curve = new T.CatmullRomCurve3(pts.map(V)), pos = [], col = [], nor = [], P = [], fr = []; let up = new T.Vector3(0, 0, 1);
-  for (let i = 0; i <= rows; i++) { const u = i / rows, c = curve.getPointAt(u), t = curve.getTangentAt(u), s = new T.Vector3().crossVectors(up, t).normalize(); up = new T.Vector3().crossVectors(t, s).normalize(); fr.push([c, t, s, up.clone()]); const r = R(u); P.push(Array.from({ length: ring }, (_, j) => { const a = j / ring * PI * 2, d = new T.Vector3().addScaledVector(s, Math.sin(a)).addScaledVector(up, -Math.cos(a)); return [new T.Vector3().copy(c).addScaledVector(d, r * (Math.cos(a) > .55 ? .93 : 1)), d] })) }
+function body(k, pts, R, rows = 440, ring = 22) {
+  const curve = new T.CatmullRomCurve3(pts.map(V)), pos = [], col = [], nor = [], P = [], fr = []; let up = new T.Vector3(0, .8, -1);
+  for (let i = 0; i <= rows; i++) { const u = i / rows, c = curve.getPointAt(u), t = curve.getTangentAt(u), want = new T.Vector3(0, .8, -1); want.addScaledVector(t, -want.dot(t)); if (want.length() > .25) up.lerp(want.normalize(), .12); const s = new T.Vector3().crossVectors(up, t).normalize(); up = new T.Vector3().crossVectors(t, s).normalize(); fr.push([c, t, s, up.clone()]); const r = R(u); P.push(Array.from({ length: ring }, (_, j) => { const a = j / ring * PI * 2, d = new T.Vector3().addScaledVector(s, Math.sin(a)).addScaledVector(up, -Math.cos(a)); return [new T.Vector3().copy(c).addScaledVector(d, r * (Math.cos(a) > .55 ? .93 : 1)), d] })) }
   const B = BACK.map(C3), Y = BELLY.map(C3), q = new T.Color(); // j = 0 is the belly, half way round is the spine
   for (let i = 0; i < rows; i++) for (let j = 0; j < ring; j++) { const a = P[i][j], b = P[i][(j + 1) % ring], c = P[i + 1][j], d = P[i + 1][(j + 1) % ring], m = Math.cos((j + .5) / ring * PI * 2), belly = m > .55; if (belly) q.copy(Y[0]).lerp(Y[1], i % 5 === 0 ? 1 : (i % 5) * .08); else { const z = (i + (j % 2 ? 1 : 0)) % 3; q.copy(B[z === 0 ? 0 : z === 1 ? 1 : 2]).lerp(B[0], Math.max(0, -m - .3) * .5) } for (const x of [a, b, c, b, d, c]) { pos.push(x[0].x, x[0].y, x[0].z); nor.push(x[1].x, x[1].y, x[1].z); col.push(q.r, q.g, q.b) } }
   const g = new T.BufferGeometry(), n = pos.length / 3, fx = new Float32Array(n * 2); for (let i = 0; i < n; i++) fx[i * 2] = .1, fx[i * 2 + 1] = .3; g.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(nor), 3)); g.setAttribute('color', new T.BufferAttribute(new Float32Array(col), 3)); g.setAttribute('fx', new T.BufferAttribute(fx, 2)); k.parts.push(g);
@@ -39,15 +39,49 @@ function head(k) {
   k.blob(.16, ['#ffe08a', '#fffbe0'], { p: [0, .82, .55], k: [1, .9, .8], glow: .6 });
 }
 // a hand with three claws, as Japanese dragons have
-function limb(k, a, b, c, jewel) { k.tube([a, b, c], .36, [BACK[0], BACK[2]], { n: 18 }); k.blob(.5, [BACK[0], BACK[2]], { p: b, rough: .05 }); k.blob(.42, [BACK[1], BACK[2]], { p: c, k: [1, .8, 1], rough: .05 }); for (let i = 0; i < 4; i++) { const t = (i - 1) * .62, back = i === 3, x = c[0] + (back ? 0 : Math.sin(t) * .5), z = c[2] + (back ? -.45 : Math.cos(t) * .5); k.tube([c, [x, c[1] + .1, z], [x + (back ? 0 : Math.sin(t) * .32), c[1] - .35, z + (back ? -.3 : Math.cos(t) * .32)]], .14, [BACK[1], BACK[2]], { n: 9 }); k.cone(.12, .5, ['#fff0c8', '#6a5a4a'], { p: [x + (back ? 0 : Math.sin(t) * .4), c[1] - .6, z + (back ? -.38 : Math.cos(t) * .42)], r: [PI - .3 * Math.cos(t), 0, .3 * Math.sin(t)], n: 7 }) } for (let i = 0; i < 4; i++) k.tube([[b[0], b[1] + .2, b[2] - .2], [b[0] * 1.12, b[1] + .5 + i * .16, b[2] - .7], [b[0] * 1.16, b[1] + .35 + i * .25, b[2] - 1.3]], .09, MANE[i % 3], { n: 9, sway: .12 }); if (jewel) { k.ball(.46, ['#7ad8ff', '#ffffff'], { p: [c[0], c[1] - .72, c[2] + .3], glow: 1 }); for (let i = 0; i < 5; i++) k.cone(.16, .7, ['#ff7a2a', '#ffe08a'], { p: [c[0] + (i - 2) * .22, c[1] - .28 - Math.abs(i - 2) * .16, c[2] + .1], r: [0, 0, (2 - i) * .3], n: 6, glow: 1, sway: .06 }) } }
+function limb(k, a, b, c, fat = 1) {
+  k.tube([a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + .14, (a[2] + b[2]) / 2], b], .44 * fat, [BACK[0], BACK[2]], { n: 14 }); k.tube([b, [(b[0] + c[0]) / 2, (b[1] + c[1]) / 2, (b[2] + c[2]) / 2], c], .33 * fat, [BACK[0], BACK[2]], { n: 14 }); k.blob(.6 * fat, [BACK[0], BACK[2]], { p: a, rough: .05 }); k.blob(.45 * fat, [BACK[0], BACK[2]], { p: b, rough: .05 }); k.blob(.42 * fat, [BACK[1], BACK[2]], { p: c, k: [1, .8, 1], rough: .05 });
+  for (let i = 0; i < 4; i++) { const t = (i - 1) * .62, back = i === 3, x = c[0] + (back ? 0 : Math.sin(t) * .5), z = c[2] + (back ? -.45 : Math.cos(t) * .5); k.tube([c, [x, c[1] + .1, z], [x + (back ? 0 : Math.sin(t) * .32), c[1] - .35, z + (back ? -.3 : Math.cos(t) * .32)]], .14, [BACK[1], BACK[2]], { n: 9 }); k.cone(.12, .5, ['#fff0c8', '#6a5a4a'], { p: [x + (back ? 0 : Math.sin(t) * .4), c[1] - .6, z + (back ? -.38 : Math.cos(t) * .42)], r: [PI - .3 * Math.cos(t), 0, .3 * Math.sin(t)], n: 7 }) }
+  const o = Math.sign(b[0] || 1); for (let i = 0; i < 4; i++) k.tube([[b[0], b[1] + .2, b[2] - .2], [b[0] + o * .3, b[1] + .5 + i * .16, b[2] - .7], [b[0] + o * .4, b[1] + .35 + i * .25, b[2] - 1.3]], .09, MANE[i % 3], { n: 9, sway: .12 });
+}
 
-// thirteen units tall: about six times the traveller. Faces +z
+// fourteen units tall above the clouds, with as much tail again below them. Faces +z. Arms and legs grow in pairs, each pair from one place on the body and at one height
 export function greatDragon(k) {
-  const pts = [[2.2, -2.2, -4.2], [3.1, .4, -3.4], [2.9, 2.5, -.9], [.4, 3.5, .7], [-2.5, 4.3, -.3], [-3.0, 6.0, -2.6], [-.6, 7.3, -3.9], [2.2, 8.3, -2.5], [2.3, 10.0, -.3], [.7, 11.0, .6], [-.1, 11.1, 2.1]], R = u => u < .12 ? .7 + u * 2 : u > .8 ? .94 - (u - .8) * 1.1 : .94;
-  const b = body(k, pts, R); graft(k, head, new T.Matrix4().compose(new T.Vector3(-.25, 10.75, 2.9), new T.Quaternion().setFromEuler(new T.Euler(.42, -.06, 0)), new T.Vector3(1.24, 1.24, 1.24)));
-  limb(k, [1.5, 9.4, -.4], [2.9, 8.5, 1.3], [2.2, 7.5, 2.7], true); limb(k, [-1.6, 7.0, -3.2], [-3.4, 7.4, -.6], [-3.2, 6.6, 1.2]); limb(k, [-1.7, 4.0, .4], [-3.1, 2.9, 1.7], [-2.5, 1.9, 2.8]); limb(k, [2.2, 2.9, .2], [3.7, 2.0, 1.2], [3.5, 1.0, 2.4]);
-  // storm clouds he rides on
-  for (let i = 0; i < 40; i++) { const a = i * 2.4, r = 1.4 + (i % 8) * .5; k.blob(.75 + (i % 4) * .22, ['#6a6f9c', '#e8e6fa'], { p: [Math.cos(a) * r, .1 + (i % 5) * .22, -1.8 + Math.sin(a) * r * .8], k: [1.25, .72, 1], d: 2, rough: .1, sway: .06 }) } for (const [x, y, z, s] of [[-3.4, 5.0, -1.4, 1], [3.2, 7.4, -2.6, 1.1], [2.9, 3.6, -1.8, .8], [-2.0, 8.4, -3.8, .9]]) for (let i = 0; i < 6; i++) k.blob(.5 * s, ['#8a8fbc', '#f4f2ff'], { p: [x + Math.cos(i * 1.2) * .75 * s, y + Math.sin(i * 1.9) * .22, z + Math.sin(i * 1.2) * .5], k: [1.3, .65, 1], d: 2, rough: .1, sway: .1 });
+  const pts = [[-1.2, -27, -3], [1.8, -24, -4.2], [-1.8, -20, -3.2], [2.2, -16, -4.4], [-2.2, -12, -3.2], [2.6, -8.2, -4.2], [-2.4, -4.6, -3.4], [1.9, -1.6, -3.6], [1.0, .7, -1.6], [0, 2.4, -.5], [-.3, 4.0, -.5], [-2.3, 5.1, -1.9], [-1.7, 6.3, -4.0], [1.5, 6.9, -4.1], [2.4, 7.5, -2.0], [.5, 8.3, -.5], [0, 9.6, 0], [-.1, 10.8, .8], [-.1, 11.1, 2.1]];
+  const R = u => u < .45 ? .1 + .84 * (u / .45) ** .8 : u > .88 ? .94 - (u - .88) * 1.9 : .94; body(k, pts, R);
+  // the tail ends in a plume of flame
+  for (let i = 0; i < 11; i++) { const a = i / 11 * PI * 2; k.tube([[-1.2, -26.6, -3], [-1.5 + Math.cos(a) * .5, -27.8, -2.8 + Math.sin(a) * .5], [-1.9 + Math.cos(a) * .35, -29.6 - (i % 3) * .4, -2.4 + Math.sin(a) * .3]], .16, MANE[i % 3], { n: 9, sway: .16 }) }
+  graft(k, head, new T.Matrix4().compose(new T.Vector3(-.15, 10.75, 2.9), new T.Quaternion().setFromEuler(new T.Euler(.42, -.03, 0)), new T.Vector3(1.24, 1.24, 1.24)));
+  for (const s of [-1, 1]) { limb(k, [s * .75, 9.0, -.1], [s * 2.35, 8.3, .9], [s * 2.1, 7.5, 2.5]); limb(k, [s * .75, 3.1, -.3], [s * 2.5, 2.7, .9], [s * 2.3, 1.5, 1.9], 1.12) }
+  k.ball(.46, ['#7ad8ff', '#ffffff'], { p: [2.1, 6.78, 2.8], glow: 1 }); for (let i = 0; i < 5; i++) k.cone(.16, .7, ['#ff7a2a', '#ffe08a'], { p: [2.1 + (i - 2) * .22, 7.22 - Math.abs(i - 2) * .16, 2.6], r: [0, 0, (2 - i) * .3], n: 6, glow: 1, sway: .06 });
+}
+// the storm clouds he rises from. They stay when he leaves
+export function stormCloud(k) { for (let i = 0; i < 46; i++) { const a = i * 2.4, r = 1.4 + (i % 8) * .56; k.blob(.75 + (i % 4) * .22, ['#6a6f9c', '#e8e6fa'], { p: [Math.cos(a) * r, .1 + (i % 5) * .22, -1.8 + Math.sin(a) * r * .8], k: [1.25, .72, 1], d: 2, rough: .1, sway: .06 }) } }
+export function wisps(k) { for (const [x, y, z, s] of [[-3.8, 5.0, -2.4, 1], [3.9, 6.4, -3.6, 1.1], [3.4, 4.4, -2.8, .8], [-3.4, 8.4, -4.2, .9]]) for (let i = 0; i < 6; i++) k.blob(.5 * s, ['#8a8fbc', '#f4f2ff'], { p: [x + Math.cos(i * 1.2) * .75 * s, y + Math.sin(i * 1.9) * .22, z + Math.sin(i * 1.2) * .5], k: [1.3, .65, 1], d: 2, rough: .1, sway: .1 }) }
+
+// the world, with its lands: where the seven jewels come down
+const LAND = `....................................
+.......####......##....#####........
+..####.####....#####################
+.###########...####################.
+...#######.....###################..
+...######......##.###############...
+....####......#.#..##############...
+....###......#####..###.#####.##....
+......##....#########..##..##.......
+.......####..#######...#...###......
+........####..#####.........####....
+........#####..####.........##.##...
+........####...###...........####...
+........###....##.............####..
+........##......#..............##...
+........#...........................
+....................................
+.######.###########################.`.split('\n');
+export function globe() {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'), q = g.createLinearGradient(0, 0, 0, 512); q.addColorStop(0, '#0d2a78'); q.addColorStop(.5, '#1a58b8'); q.addColorStop(1, '#0d2a78'); g.fillStyle = q; g.fillRect(0, 0, 1024, 512); const w = 1024 / 36, h = 512 / 18; let r = 7; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647;
+  for (const [col, k] of [['#f4e6b0', 1.02], ['#4f9a56', .86], ['#7cc06a', .5]]) { g.fillStyle = col; r = 7; LAND.forEach((l, y) => [...l].forEach((ch, x) => { if (ch !== '#') return; g.beginPath(); for (let i = 0; i < 3; i++) g.ellipse((x + .2 + rnd() * .6) * w, (y + .2 + rnd() * .6) * h, w * .62 * k, h * .66 * k, 0, 0, 7); g.fill() })) }
+  g.fillStyle = '#ffffffcc'; for (let i = 0; i < 90; i++) { g.beginPath(); g.ellipse(rnd() * 1024, 60 + rnd() * 392, 20 + rnd() * 46, 3 + rnd() * 6, 0, 0, 7); g.fill() } const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
 }
 
 // the seven jewels: drops of coloured crystal in a small flame, on a lotus. No two have the same colour

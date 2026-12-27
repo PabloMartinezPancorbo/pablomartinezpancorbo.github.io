@@ -1,0 +1,20 @@
+// Light made by people before electricity: open flames, sparks, and fireworks over the river.
+import * as T from './vendor/three.module.min.js';
+// flames: a list of [x, y, z, size]. One quad each, turned to the reader, with the fire painted in the shader
+export function flames(list, U) {
+  const q = new T.PlaneGeometry(1, 1.7).translate(0, .72, 0), g = new T.InstancedBufferGeometry(); g.index = q.index; g.setAttribute('position', q.attributes.position); g.setAttribute('uv', q.attributes.uv); g.setAttribute('at', new T.InstancedBufferAttribute(new Float32Array(list.flat()), 4)); g.instanceCount = list.length;
+  const m = new T.Mesh(g, new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: { t: U.t }, vertexShader: 'attribute vec4 at;varying vec2 u;varying float s;void main(){u=uv;s=at.x*3.7+at.z*1.3;vec4 v=modelViewMatrix*vec4(at.xyz,1.);v.xy+=position.xy*at.w;gl_Position=projectionMatrix*v;}', fragmentShader: `uniform float t;varying vec2 u;varying float s;float h(vec2 p){return fract(sin(dot(p,vec2(12.7,78.2)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+void main(){vec2 p=vec2(u.x*2.-1.,u.y);float k=n(vec2(p.x*2.4+s,p.y*2.6-t*3.1+s))*.65+n(vec2(p.x*5.+s,p.y*5.-t*5.2))*.35;p.x+=(k-.5)*.9*p.y;float w=.62*sqrt(max(0.,p.y+.04))*(1.-p.y)*1.9,d=w-abs(p.x)-(k-.35)*.5*p.y;if(d<.0)discard;vec3 c=mix(vec3(.86,.14,.04),vec3(1.,.5,.08),smoothstep(.02,.08,d));c=mix(c,vec3(1.,.84,.3),smoothstep(.16,.2,d));c=mix(c,vec3(1.,.98,.82),smoothstep(.3,.34,d));gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}` })); m.frustumCulled = false; m.renderOrder = 2; return m;
+}
+// a festival sky: shells climb, burst into chrysanthemums and willows, and fall. at(): where the sky is just now; on: 0 to 1
+export function fireworks(U) {
+  const SH = 7, N = 170, n = SH * N, a = new Float32Array(n * 3), b = new Float32Array(n * 2); let r = 9; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) { const s = Math.floor(i / N), j = i % N, y = 1 - 2 * (j + .5) / N, q = Math.sqrt(1 - y * y), f = j * 2.39996, ring = j % 3 ? 1 : .55; a.set([Math.cos(f) * q * ring, y * ring, Math.sin(f) * q * ring], i * 3); b.set([s, rnd()], i * 2) }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(a, 3)); g.setAttribute('k', new T.BufferAttribute(b, 2)); const u = { t: U.t, px: U.px, at: { value: new T.Vector3() }, on: { value: 0 } };
+  const m = new T.Points(g, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: u, vertexShader: `attribute vec2 k;uniform float t,px,on;uniform vec3 at;varying vec3 c;varying float o;float h(float n){return fract(sin(n*91.7)*4375.5);}
+vec3 hue(float x){return x<.2?vec3(1.,.32,.22):x<.4?vec3(1.,.78,.3):x<.6?vec3(.4,.75,1.):x<.8?vec3(.95,.5,1.):vec3(.5,1.,.55);}
+void main(){float T0=4.6,e=t/T0+k.x*.37,i=floor(e),f=fract(e)*T0,s=k.x*13.+i*7.;vec3 p=at+vec3((h(s)-.5)*62.,14.+h(s+1.)*15.,-(h(s+2.))*24.);float R=6.+h(s+3.)*6.,willow=step(.7,h(s+4.));
+if(f<1.1){float q=f/1.1;p.y=mix(at.y,p.y,1.-(1.-q)*(1.-q));p.x+=sin(f*30.)*.08;o=step(k.y,.06)*(1.-q*.6);c=vec3(1.,.8,.45);}
+else{float q=f-1.1,d=1.-exp(-q*2.6);p+=position*R*d*(1.-willow*.25);p.y-=(1.1+willow*2.2)*q*q;o=(1.-smoothstep(1.5+willow,2.6+willow*.8,q+k.y*.5))*(.65+.35*step(.4,fract(k.y*7.+t*6.)));c=mix(mix(vec3(1.),hue(h(s+5.)),smoothstep(0.,.35,q)),mix(hue(h(s+6.)),vec3(1.,.7,.3),willow),smoothstep(.7,1.5,q));}
+vec4 v=viewMatrix*vec4(p,1.);gl_PointSize=px*(150.+90.*step(f,1.1))/max(1.,-v.z)*5.2;o*=on;gl_Position=projectionMatrix*v;}`, fragmentShader: 'varying vec3 c;varying float o;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(mix(c,vec3(1.),pow(max(0.,1.-d),5.)),pow(max(0.,1.-d),1.7)*o);\n#include <colorspace_fragment>\n}' })); m.frustumCulled = false; m.renderOrder = 1; m.visible = false; m.userData.u = u; return m;
+}
