@@ -1,5 +1,5 @@
 """Plays the game by itself and fails if anything breaks: walking into things all over the city, every interior, every shift of every career, every vehicle, the robots, saving, and how much each place asks of a phone.
-    pip install playwright && playwright install chromium && python3 tools/play_test.py [solid walk rooms careers rides crowds robots save load]
+    pip install playwright && playwright install chromium && python3 tools/play_test.py [opening solid walk rooms careers rides crowds robots save load]
 Set THREE_DIR to a copy of three@0.170.0 (and MUJOCO_DIR to one of @mujoco/mujoco@4.2.0) if the machine cannot reach the CDN."""
 import functools, http.server, os, sys, threading, time
 from playwright.sync_api import sync_playwright
@@ -13,6 +13,47 @@ BASE = """window.T_ = (() => { const w = ms => new Promise(r => setTimeout(r, ms
   return { w, bad, run, ok, go, until, inside, out, rnd, P } })();"""
 SOLID = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'solid.js'), encoding='utf-8').read()
 TESTS = {
+    'opening': """const { run, P, bad } = T_, el = id => document.getElementById(id),
+      pick = i => el('opts').children[i].click(),
+      here = () => { const g = G.goal; P.x = g.x; P.z = g.z; P.y = G.world.gh(P.x, P.z); G.step(.04, false) },
+      saved = () => JSON.parse(localStorage.getItem('madrid-libre'));
+      await run(.4);
+      if (G.from.at?.n !== 'Puerta del Sol') bad.push('unexpected first spawn');
+      el('jobs').click(); pick(2);
+      if (G.hasJob()) bad.push('free roam started a job');
+      el('jobs').click(); pick(0);
+      if (!G.hasJob() || el('delivery').hidden) bad.push('no instructions');
+      const { firstWalk } = await import('./js/first-walk.js');
+      const path = firstWalk(0, P.x, P.z);
+      if (!path) bad.push('no walking route from Sol');
+      for (let i = 1; i < (path?.length || 0); i++) {
+        const [x,z] = path[i-1], dx = path[i][0]-x, dz = path[i][1]-z;
+        const steps = Math.ceil(Math.hypot(dx,dz)*3);
+        for (let k = 0; k <= steps; k++) {
+          const a = x+dx*k/steps, b = z+dz*k/steps, q = {x:a,z:b};
+          G.world.collide(q,.34,G.world.gh(a,b)+.55);
+          if (Math.hypot(q.x-a,q.z-b) > .05) { bad.push('obstacle on segment '+i); break }
+        }
+      }
+      G.setGoal({x: P.x, z: P.z}); await run(.5);
+      if (G.store.get().firstDelivery !== 1) bad.push('a different goal counted as pickup');
+      el('delivery').click(); pick(1);
+      if (G.hasJob() || saved().firstDelivery) bad.push('cancel did not clear the checkpoint');
+      el('jobs').click(); pick(0);
+      here(); await run(.5);
+      if (saved().firstDelivery !== 2 || !el('timer').hidden) bad.push('pickup not saved or timed');
+      const balance = G.money, count = G.found.size;
+      here(); await run(.5);
+      if (G.job !== 1 || G.hasJob() || saved().firstDelivery || G.money !== balance + 120 + 50 * (G.found.size - count))
+        bad.push('wrong payout or final checkpoint');
+      el('jobs').click(); pick(0); pick(0); el('jobs').click();
+      if (!G.career.on || G.career.id !== 'robot' || !G.goal) bad.push('lab handoff failed');
+      G.career.stop(); G.career.set(null); el('jobs').click(); pick(1);
+      here(); await run(.3);
+      if (el('timer').hidden) bad.push('later timed job has no clock');
+      G.career.set('robot'); await run(.3);
+      if (!el('timer').hidden) bad.push('abandoned timer still ticking');
+      return [bad, 'free roam, route, cancel, checkpoint, payout, lab and clock']""",
     'solid': SOLID + """;const { go, run } = T_, bad = []; let n = 0; for (const [name, x, z] of [['Plaza Mayor', -1180, 390], ['Callao', -1000, -180], ['Moncloa', -2150, -1760], ['Princesa', -2080, -1640], ['Chamberí', -800, -1500], ['Hortaleza', 4400, -6120], ['Lavapiés', -670, 1160], ['Salamanca', 900, -900], ['Usera', -1100, 3600], ['Tetuán', -430, -4570], ['Vallecas', 2500, 3500], ['Castilla', 335, -5230]]) { await go(x, z); await run(1); const o = await AUD(x, z, 35), c = +o[0].split(' ')[1]; n += c || 0; if (!c) bad.push(name + ': ' + o[0]); for (const l of o) if (/^BREACH|^float .*d(99|0[.][5-9])/.test(l)) bad.push(name + ': ' + l) } return [bad, n + ' half metres walked, 12 places']""",
     'walk': """const { P, run, go, ok, rnd } = T_, bad = [], W = G.world; const { PLACES } = await import('./js/landmarks.js'), L = PLACES.filter(p => p.x != null); let n = 0, m = 0; for (let i = 0; i < L.length; i += 2) { const p = L[i]; await go(p.x + rnd() * 30 - 15, p.z + rnd() * 30 - 15); let x = P.x, z = P.z; for (let k = 0; k < 14; k++) { G.view.yaw = P.yaw = rnd() * 6.3; G.auto = { x: 0 }; if (k % 3 == 1) G.leap.press?.(); await run(1.3); if (G.room) break; if (!ok()) { bad.push(p.n + ': position lost'); break } const g = W.gh(P.x, P.z); if (P.y < g - 1.6 && !W.deep.floor(P.x, P.z, P.y + 1)) bad.push(p.n + ': under the ground, ' + (g - P.y).toFixed(1) + ' m at ' + [P.x, P.z].map(v => v.toFixed(0))); const d = Math.hypot(P.x - x, P.z - z); m += d; if (d > 40) bad.push(p.n + ': jumped ' + d.toFixed(0) + ' m'); x = P.x; z = P.z } G.auto = null; if (G.room) await T_.out(); n++ } return [bad, n + ' places, ' + (m | 0) + ' m walked']""",
     'rooms': """const { inside, out, go, run } = T_, bad = []; const { SHOPS } = await import('./js/shops.js'); let n = 0; const seen = new Set(); await go(-1000, -85); const D = G.world.shopsNear(-1000, -85, 1500).filter(s => s.t < 41 && s.d > 5 && !seen.has(SHOPS[s.t][5]) && seen.add(SHOPS[s.t][5])); for (const s of D) { const e = await inside('store', { t: s.t, seed: s.x + s.z | 0, door: s }) || await out(); if (e) bad.push(SHOPS[s.t][0] + ': ' + e); n++ } for (const [name, kind] of G.doorsAll()) { const d = G.doorOf(name); if (!d) { bad.push(name + ': no door'); continue } const e = await inside(kind, { door: d, title: d.o?.title }) || await out(); if (e) bad.push(name + ': ' + e); n++ } return [[...bad, ...T_.bad], n + ' interiors']""",
@@ -31,7 +72,7 @@ def main():
     sv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); sv.handle_error = lambda *a: None; threading.Thread(target=sv.serve_forever, daemon=True).start()
     three, mj, wrong, seen = os.environ.get('THREE_DIR'), os.environ.get('MUJOCO_DIR'), 0, []
     with sync_playwright() as p:
-        b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+        b = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'), args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
         for name in [a for a in sys.argv[1:] if a in TESTS] or TESTS: # a clean page for each, so that one failure does not hide another
             t, pg = time.time(), b.new_page(viewport={'width': 480, 'height': 270}); pg.set_default_timeout(0)
             if three: pg.route('**/three@0.170.0/**', lambda r: r.fulfill(path=os.path.join(three, r.request.url.split('three@0.170.0/')[1]), content_type='text/javascript'))

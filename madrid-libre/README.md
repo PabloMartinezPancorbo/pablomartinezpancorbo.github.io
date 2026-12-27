@@ -74,7 +74,9 @@ The whole city is open, about 23 x 25 km: Barajas, Vallecas, Ciudad Universitari
 - **Have children.** With a partner, at a fertility clinic with a donor, by adoption, or by surrogacy abroad (its contracts are void in Spain, and the game says so and shows the legal work that follows). Adoption goes through the Community of Madrid: an interview, a wait nobody can measure, and a child of any age with a history that is told before you decide. A pregnancy lasts nine days (one day is a month) and birth leave is paid for 19 weeks, or 32 for a parent alone. Children live in your main home, sleep, play and grow. Once a day something happens, and how you answer decides whether they come to trust you. Nothing in the game can hurt a child or take one away.
 - **Read the paper.** 160 press kiosks on busy pavements sell newspapers, magazines, maps, water and vegan sweets.
 
-A short lesson in moving runs at every start, and one in driving at the first car.
+New lives start at Puerta del Sol unless you choose another location. Use **First day in Madrid** (J) to take Paca’s untimed €120 delivery to Sol from Plaza Mayor, pick a career, or wander. The first errand checkpoints at pickup and resumes on reload. Its yellow line follows a walking route between the squares, switching to street stops in a vehicle. The distance shown is straight-line distance. Tap the objective or press J to review or cancel it. Afterwards Paca suggests the robotics lab or another errand. Later timed jobs keep their deadlines.
+
+Movement help runs for new players. The driving lesson remembers completion or skipping for each life. Replay the relevant lesson from the map on foot or at the wheel.
 
 ## Controls
 
@@ -110,7 +112,7 @@ No build step: plain ES modules, with Three.js 0.170.0 loaded from a CDN. Serve 
 python3 -m http.server 8000
 ```
 
-Progress is kept in the browser's local storage, and picture quality is chosen in the map menu.
+Progress is kept in this browser’s local storage. A persistent warning appears if it cannot save. Keep the tab open if this happens and check site storage permissions and free space. A failed graphics-setting save cancels the reload. Choose picture quality in the map menu.
 
 ## Code
 
@@ -191,6 +193,12 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 ### Adding or changing text
 
 The code is written in English and translated when it reaches the screen. Add or change the sentence in `lang/en.json` and at the same place in the other 14 files, then run `python3 tools/lang_check.py`. Shop signs and menus inside the shops stay in Spanish on purpose. The translations have not been checked by native speakers.
+
+### Checking the opening and saved lives
+
+Run `node tools/checkpoint_test.mjs` and, with Three.js 0.170.0 installed, `node tools/lives_test.mjs`. These simulate quota failures, check that later writes recover, and switch between independent saves.
+
+`python3 tools/play_test.py opening` checks the street geometry at intervals of at most 34 cm along the introductory route, then places the character at the stops to test the checkpoint, reward and career handoff. Set `CHROMIUM_PATH` to use an existing Chromium executable. For a manual check, start a new life, walk to Plaza Mayor, reload after collecting the order and return to Sol. Check the mission button, phone and backpack in both orientations.
 
 ### Checking gameplay presentation
 

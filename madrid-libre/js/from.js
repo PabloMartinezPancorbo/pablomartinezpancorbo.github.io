@@ -10,7 +10,7 @@ export const FROM = [
 const SQ = new Set(['Puerta del Sol', 'Plaza Mayor', 'Plaza de Callao', 'Plaza de España', 'Palacio Real', 'Templo de Debod', 'Estanque del Retiro', 'Museo del Prado', 'Cerro del Tío Pío', 'Casa de Campo']); // on foot in the square itself; the others from the pavement of the nearest street
 export class From {
   constructor(G, places, saved) { // saved: [x, z, yaw] of the last visit, if there was one
-    this.G = G; this.P = places; this.last = saved || null; this.at = null; this.show(); onLang(() => this.show()); $('frb').onclick = () => this.open(); $('frx').onclick = () => $('from').close();
+    this.G = G; this.P = places; this.last = saved || null; this.at = this.last ? null : places.find(p => p.n == 'Puerta del Sol'); this.show(); onLang(() => this.show()); $('frb').onclick = () => this.open(); $('frx').onclick = () => $('from').close();
   }
   near() { const [x, z] = this.last; let b = null, d = 1e9; for (const p of this.P) { const e = Math.hypot(p.x - x, p.z - z); if (e < d) { d = e; b = p } } const r = this.G.net.nearest(x, z), s = r && r.d < 90 && r.e.name; return s && s != b.n ? s + (d < 2500 ? ' · ' + b.n : '') : b.n }
   show() { const tr = this.G.tr; $('frb').hidden = false; $('frk').textContent = tr('Start from'); $('frv').textContent = this.at ? this.at.n : this.last ? tr('Where you left off') : 'Puerta de Alcalá'; if ($('from').open) this.open() }
