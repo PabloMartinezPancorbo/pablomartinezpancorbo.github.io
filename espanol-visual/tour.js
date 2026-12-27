@@ -1,4 +1,4 @@
-// The opening animation (its drawing is in index.html, so it shows before any script) and the tour of the controls.
+// The opening animation (a film made by tools/espanol_opening.py; index.html starts it before any other script) and the tour of the controls.
 import { t } from './i18n.js';
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = ms => new Promise(r => setTimeout(r, ms));
