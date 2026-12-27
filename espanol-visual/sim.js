@@ -3,6 +3,7 @@
 import { SCENES as FIRST, YEAR, FACTS, season, euros, tag, cents, e } from './life.js?v=12';
 import { MORE } from './vida.js?v=12';
 import { GENTE, AUTORES, PASAJES } from './letras.js?v=12';
+import { salon, JUEGOS } from './mesa.js?v=12';
 import { shuffle } from './engine.js?v=12';
 const _again = e`Play this stop again for three stars`;
 import { t, lang } from './i18n.js';
@@ -141,6 +142,7 @@ export async function life(kit) {
     } catch (x_) { if (x_ === 'quit') return; console.error(x_); if (over) return; clean(); const c = el('div', 'says'); c.append(el('p', '', L(e`This scene couldn’t load. Check your connection and try again.`))); deck.append(c, btn('go', t('Close'), shut)) }
   }
 
+  const Mesa = salon({ el, btn, es, say, chime: kit.chime, calm, P: kit.P, save: kit.save, L, icon, earn: xp => kit.points(xp), done: kit.done });
   // ---------- the page, and the card beside the road
   const picture = id => { const i = el('img'); i.src = new URL(`./3d/v-${id}.webp?v=12`, import.meta.url); i.alt = ''; i.loading = 'lazy'; i.width = 480; i.height = 300; return i };
   function sceneCard(s) { const b = btn('scene', '', () => open(s.id)); const w = el('div'); w.append(es('b', '', s.es), el('small', '', L(s.en)), el('em', '', `${s.level} · ${stars(best(s.id))}`)); b.append(picture(s.id), w); return b }
@@ -152,7 +154,7 @@ export async function life(kit) {
     const all = btn('mini', '', () => say(verse(p), .85)); all.innerHTML = icon('say'); all.setAttribute('aria-label', t('Play the Spanish')); const m = btn('mini txt', L(e`In today’s Spanish`), () => { now.hidden = false; m.remove() }), q = btn('mini txt', L(e`Translate`), () => { tr.hidden = false; q.remove() }); now.hidden = true; tr.hidden = !open(); row.append(all, m); if (tr.hidden) row.append(q); const words = el('p', 'gloss'); p[8].forEach(([w, en], i) => { if (i) words.append(' · '); words.append(es('b', '', w), ' ', L(en)) }); c.append(v, words, tr, now, row); return c;
   }
   function page(root) {
-    root.innerHTML = ''; const a = el('div', 'card wide'); a.append(es('h2', '', 'Vida real'), el('p', '', L(e`Places in Madrid where you do the talking. Each visit brings a new mission, and things don’t always go to plan.`))); GROUPS.forEach((name, k) => { const g = el('div', 'scenes'); for (const s of SCENES) if ((s.g ?? OLD[s.id]) === k) g.append(sceneCard(s)); a.append(es('h3', 'gh', name), g) });
+    root.innerHTML = ''; const a = el('div', 'card wide'); a.append(es('h2', '', 'Vida real'), el('p', '', L(e`Places in Madrid where you do the talking. Each visit brings a new mission, and things don’t always go to plan.`))); GROUPS.forEach((name, k) => { const g = el('div', 'scenes'); for (const s of SCENES) if ((s.g ?? OLD[s.id]) === k) g.append(sceneCard(s)); a.append(es('h3', 'gh', name), g) }); { const g = el('div', 'scenes'); for (const id in JUEGOS) g.append(Mesa.card(id)); a.append(es('h3', 'gh', 'Juegos de mesa y de calle'), g) }
     const now = season(), y = YEAR.find(q => q[0] === now.id), b = el('div', 'card wide'); b.append(el('h2', '', now.on ? L(e`Happening now in Madrid`) : L(e`Coming up in Madrid`)), story(y[1], y[2], y[5], y[6], now.on ? '' : L({ k: e`in {n} days`, v: { n: now.days } })));
     const c = el('div', 'card wide'), d = el('details'); d.append(el('summary', '', L(e`Traditions through the year`))); for (const q of YEAR) d.append(story(q[1], q[2], q[5], q[6])); const f = el('details'); f.append(el('summary', '', L(e`A story for every stop`))); FACTS.forEach(([s, en], i) => f.append(story('📍', kit.place(i), s, en))); const h = el('details'); h.append(el('summary', '', L(e`Cervantes, Quevedo and Lorca, page by page`))); for (const p of PASAJES) h.append(leaf(p, () => mode === 'help')); const w = el('details'); w.append(el('summary', '', L(e`How people talk around Spain`))); for (const [n, city, job, text, en, , note] of Object.values(GENTE).flat()) { const s = story('🗣️', `${n} · ${city} · ${job}`, text, en); s.append(el('p', 'tr', L(note))); w.append(s) } c.append(h, w, d, f, el('p', 'note', L(e`Prices and fares are from December 2026. Shops, people and car-hire terms are invented.`))); root.append(a, b, c);
   }
