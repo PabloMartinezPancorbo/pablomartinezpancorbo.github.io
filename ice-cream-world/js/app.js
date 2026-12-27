@@ -31,7 +31,7 @@ const room = (t, az, el, d, from) => { const n = dirOf(az, el); for (let s = fro
 const mode = () => S.tab == 'walk' && !S.run ? 'walk' : S.run || S.talk ? 'stop' : 'high'; let climb = 0, near1 = 99;
 function limits() { // keeps what the person asks for within what looks right, and returns the distance to use
   const m = mode(); if (m == 'high') { const turn = Math.round((aim.az + 42) / 360) * 360; aim.az = cl(aim.az, turn - 98, turn + 14); aim.d = cl(aim.d, 24, 104); aim.t.set(cl(aim.t.x, -34, 44), cl(aim.t.y, 4, 8), cl(aim.t.z, -36, 26)); aim.el = cl(aim.el, Math.max(13, Math.asin(cl((11 - aim.t.y) / aim.d, 0, 1)) / R), 64); const n = dirOf(aim.az, aim.el); let k = aim.d; if (n.x < 0) k = Math.min(k, (aim.t.x + 45) / -n.x); else if (n.x > 0) k = Math.min(k, (58 - aim.t.x) / n.x); if (n.z < 0) k = Math.min(k, (aim.t.z + 42) / -n.z); else if (n.z > 0) k = Math.min(k, (94 - aim.t.z) / n.z); return Math.max(20, k) }
-  if (m == 'stop' && base) { aim.az = cl(aim.az, base.az - 42, base.az + 42); aim.el = cl(aim.el, 2, base.el + 10); aim.d = cl(aim.d, base.d * .75, base.d * 1.3); aim.t.set(...['x', 'y', 'z'].map((k, i) => cl(aim.t[k], base.t[i] - (i == 1 ? 0 : 2), base.t[i] + (i == 1 ? 0 : 2)))); return aim.d }
+  if (m == 'stop' && base) { aim.az = cl(aim.az, base.az - 28, base.az + 28); aim.el = cl(aim.el, 2, base.el + 10); aim.d = cl(aim.d, base.d * .75, base.d * 1.3); aim.t.set(...['x', 'y', 'z'].map((k, i) => cl(aim.t[k], base.t[i] - (i == 1 ? 0 : 2), base.t[i] + (i == 1 ? 0 : 2)))); return aim.d }
   aim.el = cl(aim.el, 6, 62); aim.d = cl(aim.d, 3.4, 12); return aim.d
 }
 function place(dt) {
