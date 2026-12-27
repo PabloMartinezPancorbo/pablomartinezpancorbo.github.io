@@ -3,7 +3,7 @@
 儿 Two legs running off, one foot kicked out.
 入 Like 人, but the roof tips over so you can duck in and enter.
 八 Two halves sliding apart.
-刀 A short sword with its blade bent down.
+刀 A curved sword, handle at the top left.
 刂 The sword 刀 stood up against the wall, thin and sharp.
 力 A bent arm showing off its muscle.
 十 A plus sign. It also means ten.
@@ -11,7 +11,7 @@
 口 A wide open mouth. Computers made it square.
 囗 Four walls, bigger than the mouth 口, with something shut inside.
 土 A plant pushing up out of the earth. The long line is the ground.
-士 Like earth 土, but the long line is on top: a samurai’s broad shoulders.
+士 Like earth 土, but the long line is on top: a samurai’s helmet.
 夂 Someone walking slowly, one leg dragging.
 夕 The moon 月 before it’s fully out: a thin evening moon.
 大 A person with arms stretched out: this big!
@@ -52,7 +52,7 @@
 比 Two people sitting side by side to compare heights.
 氏 A family name on a leaning post.
 气 Three layers of steam, curling at the end.
-水 A river seen from above, splashing on both sides.
+水 One big drop of water, splashing to both sides.
 氵 Three drops of water. Always on the left.
 火 A campfire with a spark on each side.
 灬 Four little flames under the pot.
@@ -114,7 +114,7 @@
 阝 A hill on the left, a town wall on the right.
 隹 A short, fat bird with its feathers in rows.
 雨 Drops behind a window, under a cloud.
-青 A plant growing over the moon: fresh and blue.
+青 A plant over the moon 月, fresh and blue like a berry.
 非 Two wings back to back: they don’t agree.
 革 A hide stretched out to make leather.
 音 The sun 日 stands 立 up with a sound.
@@ -127,7 +127,7 @@
 占 A fortune stick 卜 over a mouth 口 that reads it out.
 古 A gravestone with a cross on top: old.
 台 A nose ム on a mouth 口: a face on a stand.
-吉 A samurai 士 opens his mouth 口: good luck!
+吉 A samurai 士 opens his mouth 口: good luck! Like finding a clover.
 合 A lid that fits its pot.
 今 A clock under a roof. The hand points to now.
 令 Someone kneeling under a roof, taking orders.
@@ -148,7 +148,7 @@
 共 Hands lifting something together.
 吾 Five 五 over a mouth 口: I.
 七 A crossed 7 upside down.
-九 Ten with a bent tail: not quite there.
+九 Ten with a bent tail, like a cat’s.
 千 Ten 十 with a sweep on top.
 百 One 一 over white 白.
 一 A single line. It can be the ground, the sky or a lid.
@@ -206,5 +206,5 @@
 甬 A bell you walk through: a passage.
 咅 Someone standing 立 on a mouth 口, about to split.
 尺 A stretched hand: one hand-span long.
-介 A person 人 between two others.
+介 A person 人 stepping in between, like a shield.
 マ A bent elbow with a drop falling off it.
