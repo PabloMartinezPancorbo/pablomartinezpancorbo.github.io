@@ -44,6 +44,14 @@ hisui|mask|prize|6|*|翡翠の獅子|ひすいの しし|Jade lion|León de jade
 ryu|mask|prize|7|*|黄金の龍|おうごんの りゅう|Golden dragon|Dragón dorado
 denki|mask|prize|8|*|電光の狐|でんこうの きつね|Neon fox|Zorro de neón
 shura|mask|prize|9|*|極光の鬼|きょっこうの おに|Aurora oni|Oni de la aurora
+hada1|skin|start|0|0|磁器色|じきいろ|Porcelain|Porcelana
+hada2|skin|start|0|0|桃色|ももいろ|Peach|Melocotón
+hada3|skin|start|0|0|小麦色|こむぎいろ|Wheat|Trigo
+hada4|skin|start|0|0|蜂蜜色|はちみついろ|Honey|Miel
+hada5|skin|start|0|0|飴色|あめいろ|Amber|Ámbar
+hada6|skin|start|0|0|栗皮色|くりかわいろ|Chestnut|Castaña
+hada7|skin|start|0|0|焦茶色|こげちゃいろ|Deep brown|Marrón oscuro
+hada8|skin|start|0|0|黒檀色|こくたんいろ|Ebony|Ébano
 hadashi|shoes|start|0|0|裸足|はだし|Bare feet|Descalzo
 waraji|shoes|hakimono|0|40|草鞋|わらじ|Straw sandals|Sandalias de paja
 zori|shoes|hakimono|0|90|草履|ぞうり|Flat sandals|Sandalias planas
@@ -85,7 +93,10 @@ mitsuami|hair|kami|2|140|三つ編み|みつあみ|Braid|Trenza
 futatsu|hair|kami|3|160|二つ結び|ふたつむすび|Two tails|Dos coletas
 tsunge|hair|kami|4|240|逆立てた髪|さかだてた かみ|Wild spikes|Puntas salvajes
 kuro|dye|start|0|0|黒髪|くろかみ|Black|Negro
-kuri|dye|kami|1|50|栗色|くりいろ|Chestnut|Castaño
+kogecha|dye|start|0|0|焦茶|こげちゃ|Dark brown|Castaño oscuro
+kuri|dye|start|0|0|栗色|くりいろ|Chestnut|Castaño
+akage|dye|start|0|0|赤毛|あかげ|Red hair|Pelirrojo
+kinpatsu|dye|start|0|0|金髪|きんぱつ|Blond|Rubio
 gin|dye|kami|2|120|銀色|ぎんいろ|Silver|Plateado
 beni|dye|kami|3|160|紅色|べにいろ|Crimson|Carmesí
 ai|dye|kami|3|160|藍色|あいいろ|Indigo|Índigo
@@ -151,7 +162,7 @@ kinsoba|food|chaya|7|*|金箔そば|きんぱく そば|Gold leaf soba|Soba con 
   ];
   // [welcome, buy, thanks] per stage: Japanese, then English and Spanish for the first two
   const LINES = [[['いらっしゃいませ！', 'Welcome!', '¡Bienvenido!'], ['かいます', 'Buy', 'Comprar'], ['ありがとう ございました！', 'Thank you very much!', '¡Muchas gracias!'], ['おかねが たりません。', 'Not enough coins.', 'No tienes bastantes monedas.']], [['いらっしゃいませ。何が欲しいですか。', 'Welcome. What would you like?', 'Bienvenido. ¿Qué desea?'], ['買う', 'Buy', 'Comprar'], ['ありがとうございました。また来てください。', 'Thank you. Please come again.', 'Gracias. Vuelva pronto.'], ['お金が足りません。', 'Not enough coins.', 'No tienes bastantes monedas.']], [['いらっしゃいませ。何かお探しでしょうか。'], ['購入する'], ['お買い上げ、ありがとうございました。'], ['所持金が足りません。']], [['ようこそお越しくださいました。どうぞごゆっくりご覧くださいませ。'], ['買い求める'], ['誠にありがとうございます。またのお越しを心よりお待ちしております。'], ['恐れ入りますが、残高が不足しております。']]];
-  const SLOTS = ['mask', 'hat', 'hair', 'dye', 'outfit', 'shoes', 'sword', 'bag', 'charm', 'trick'], NONE = { mask: 'kitsune', hat: 'yaregasa', hair: 'nagagami', dye: 'kuro', outfit: 'boro', shoes: 'hadashi', sword: 'tsue', bag: '', charm: '', trick: '' };
+  const SLOTS = ['mask', 'skin', 'hat', 'hair', 'dye', 'outfit', 'shoes', 'sword', 'bag', 'charm', 'trick'], NONE = { mask: 'kitsune', skin: 'hada3', hat: 'yaregasa', hair: 'nagagami', dye: 'kuro', outfit: 'boro', shoes: 'hadashi', sword: 'tsue', bag: '', charm: '', trick: '' };
   const shops = SHOPS.split('\n').map(l => { const [id, tier, jp, kana, en, es] = l.split('|'); return { id, tier: +tier, jp, kana, en, es } });
   const goods = GOODS.split('\n').map(l => { const [id, slot, shop, tier, price, jp, kana, en, es] = l.split('|'); return { id, slot, shop, tier: +tier, prize: price === '*', price: price === '*' ? 0 : +price, jp, kana, en, es } }), byId = Object.fromEntries(goods.map(g => [g.id, g]));
 

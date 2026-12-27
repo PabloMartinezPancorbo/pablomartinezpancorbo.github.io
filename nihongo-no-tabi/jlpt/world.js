@@ -1,9 +1,9 @@
 // The road in 3D: a swordsman walks it, and each stop has its own landmark, light and weather.
 import * as T from './vendor/three.module.min.js';
 import { landmark, roofGeo, blob, kit, merge } from './landmarks.js?v=3';
-import { ronin } from './ronin.js?v=4';
+import { ronin } from './ronin.js?v=5';
 import { painter } from './paint.js?v=2';
-import { roomLight } from './masks.js?v=2';
+import { roomLight } from './masks.js?v=3';
 const GAP = 60, clamp = T.MathUtils.clamp, mix = T.MathUtils.lerp, soft = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x) }, col = (a, b, t) => new T.Color(a).lerp(new T.Color(b), t);
 const roadX = z => Math.sin(z * .0092) * 9 + Math.sin(z * .0036 + 1.4) * 14, V = (...a) => new T.Vector3(...a);
 

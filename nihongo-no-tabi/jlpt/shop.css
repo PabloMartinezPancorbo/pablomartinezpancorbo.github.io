@@ -16,3 +16,4 @@
 .jj-end .sh-gain{font-size:20px}.sh-won{display:grid;justify-items:center;gap:8px;color:inherit}.sh-won .sh-pic{width:150px;height:150px;box-shadow:0 0 0 4px #ffd76a,0 0 40px #ffd76a88}.sh-won .jj-go{width:auto;padding:0 26px}
 @media (min-width:821px){.jj-pocket{left:auto;right:max(28px,calc(50vw - 562px));top:118px}.sh-stage{height:min(48vh,460px)}}
 .sh-deal .jj-opts button{border:2px solid var(--line);color:var(--night)}.sh-deal .jj-opts .yes{border-color:#0f8a6d}.sh-deal .jj-opts .no{border-color:#d8344a}.sh-big .sh-name small{font-size:17px}
+.sh-tones{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.sh-tones button{width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:var(--tone);box-shadow:0 0 0 2px var(--line);cursor:pointer}.sh-tones [aria-pressed=true]{box-shadow:0 0 0 4px #b3262c}

@@ -2,11 +2,11 @@
 import * as T from './vendor/three.module.min.js';
 import { kit, merge } from './landmarks.js?v=3';
 import { painter } from './paint.js?v=2';
-import { ronin } from './ronin.js?v=4';
-import { buildMask, roomLight } from './masks.js?v=2';
-import { SHOE, BAG, CHARM, FOOD, hat, hair, scroll, blade, scabbard } from './gear.js?v=2';
+import { ronin } from './ronin.js?v=5';
+import { buildMask, roomLight } from './masks.js?v=3';
+import { SHOE, BAG, CHARM, FOOD, hat, hair, scroll, blade, scabbard } from './gear.js?v=3';
 export function studio(calm) {
-  const canvas = document.createElement('canvas'), ren = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true }), scene = new T.Scene(), small = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .05, 60), { U, paint, inkLine, steps } = painter(); ren.outputColorSpace = T.SRGBColorSpace; const env = roomLight(ren), mat = paint({ vertexColors: true, side: T.DoubleSide }, true), ink = inkLine(.0125), inkS = inkLine(.008); U.lamps.value = .8;
+  const canvas = document.createElement('canvas'), ren = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true }), scene = new T.Scene(), small = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .05, 60), { U, paint, inkLine, steps } = painter(); ren.outputColorSpace = T.SRGBColorSpace; const env = roomLight(ren), mat = paint({ vertexColors: true, side: T.DoubleSide }, true), ink = inkLine(.0075), inkS = inkLine(.008); U.lamps.value = .8;
   for (const s of [scene, small]) { const a = new T.DirectionalLight('#ffe9cc', 2.7), b = new T.DirectionalLight('#9ab0ff', .9); a.position.set(-3, 5, 5); b.position.set(4, 2, -4); s.add(new T.HemisphereLight('#dfe4ff', '#7a5a6a', 1.7), a, b) }
   const plinth = kit(2); plinth.cyl(.95, 1.02, .12, ['#3a2030', '#7a3a3a'], { p: [0, -.07, 0], n: 48 }).ring(.96, .02, '#e8b040', { p: [0, -.01, 0], r: [Math.PI / 2, 0, 0], n: 60 }); { const g = merge(plinth.parts); scene.add(new T.Mesh(g, mat)) }
   let me = null, close = 0, want = 0, spin = Math.PI + .35, vel = 0, drag = null, live = true, box = null, t = 0, last = 0, asked = false, focus = 'all'; const holder = new T.Group(); scene.add(holder);
