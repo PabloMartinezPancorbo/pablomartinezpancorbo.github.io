@@ -13,6 +13,7 @@ It follows the plan of the original diagram, `IceCreamWorld_AWS_PMartinezPancorb
 | `js/city.js` | The solarpunk city around it |
 | `js/app.js` | Camera, touch, the journey of an order, the control room, repairs and walking |
 | `js/talk.js` | What the staff say, and the guide |
+| `js/tutorial.js` | The mini tutorial and the list of controls, for touch and for mouse and keyboard |
 | `js/kit.js` | Building blocks: rounded boxes, awnings, scoops, cones, signs |
 | `ml/` | Modules from `madrid-libre/js/`. Changed here: `me.js` (an apron pattern), `pines.js`, `cat.js`; `world.js`, `lines.js` and `cars.js` are small stand-ins |
 | `lib/` | three.js r170 and small readers with the interface of its add-ons |
