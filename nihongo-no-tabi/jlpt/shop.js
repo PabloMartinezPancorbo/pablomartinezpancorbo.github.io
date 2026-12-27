@@ -1,6 +1,6 @@
 // Masks, the dressing room and the shops. Shop signs start in kana with romaji and a translation, and end in plain Japanese.
-import { studio } from './studio.js?v=4';
-import { TONE, DYE } from './gear.js?v=3';
+import { studio } from './studio.js?v=5';
+import { TONE, DYE } from './gear.js?v=4';
 const TINT = { ...TONE, ...DYE }, G = window.Goods, NAME = { skin: 'Skin', mask: 'Mask', hat: 'Hat', hair: 'Hair', dye: 'Hair colour', outfit: 'Clothes', shoes: 'Shoes', sword: 'Sword', bag: 'Bag', charm: 'Charm', trick: 'Ninja trick', food: 'Food' }, VIEW = { skin: 'all', mask: 'face', hat: 'face', hair: 'back', dye: 'back', outfit: 'all', shoes: 'feet', sword: 'back', bag: 'back', charm: 'back', trick: 'back' };
 const OPENS = ['', 'N5', 'N4', 'N3', 'the second half of N3', 'N2', 'the second half of N2', 'N1', 'the second half of N1'], PRIZE = { 2: 'passing N5', 3: 'passing N4', 4: 'getting halfway through N3', 5: 'passing N3', 6: 'getting halfway through N2', 7: 'passing N2', 8: 'getting halfway through N1', 9: 'passing N1' };
 const NOTE = { sword: 'Tap the road to draw it. Each sword leaves its own stroke.', trick: 'Tap the road to use it. It takes turns with your sword.', food: 'Eat it now, and your next lesson or review pays back double.', charm: 'Hangs from your belt.', bag: 'You carry it on your back.' };
@@ -18,6 +18,7 @@ export function bazaar({ el, btn, show, close, say, voiceOf, calm, J, deck, save
   const purse = () => { const p = el('p', 'sh-purse'); p.append(el('i', 'sh-coin'), el('b', '', num(coins())), G.stage(tier()) > 1 ? '文' : ' coins'); return p };
   const speak = t => { if (soundOn() && voiceOf()) say(t) };
 
+  S.coins = coins;
   // the first mask
   S.choose = then => {
     const v = show('Choose your mask'), k = kit(); let pick = k.chosen ? G.worn(k).mask : 'kitsune'; v.classList.add('sh'); const w = stage(v, 'face', { mask: pick }), p = el('div', 'jj-panel sh-panel'), name = el('div', 'sh-big'), grid = el('div', 'sh-grid mask'), list = G.GOODS.filter(g => g.slot === 'mask');
