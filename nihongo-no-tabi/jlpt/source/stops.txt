@@ -10,7 +10,7 @@ bell mist|遊行寺|Yugyō-ji, the head temple of the dancing monks of the Ji se
 tanabata wist|七夕まつり|Hiratsuka is known for its streamers at the Star Festival.
 stormpine rain|虎御前の雨|The “tears of Tora”: rain that falls here in early summer.
 real:odawara dusk|小田原城|Odawara Castle guarded the road below the mountains.
-barrier mist|箱根の関|The strictest checkpoint on the road, high above Lake Ashi.
+real:onsen mist|箱根の湯|Hakone’s hot springs steam just below the strictest barrier on the road.
 torii:stone dawn|三嶋大社|Travellers thanked the gods at Mishima’s great shrine for a safe crossing.
 fish night|沼津の干物|Fish split and dried in the sea wind.
 crane gold|原の富士|From Hara, Fuji fills the sky.
@@ -92,7 +92,7 @@ barrier maple|福島関所|One of the four great barriers of Japan.
 horse gold|木曽馬|Small, strong Kiso horses, and the home of Yoshinaka the warrior.
 comb wist|お六櫛|Fine wooden combs, cut by hand in Yabuhara.
 lacquer dusk|木曽漆器|Red and black lacquer from Narai, the longest post town on the road.
-onsen snight|贄川の関所|A small barrier in the snow, and hot water not far off.
+real:onsen snight|贄川の関所|A small barrier in the snow, and hot water not far off.
 soba gold|本山そば|Motoyama says that soba noodles were first cut here.
 moonfield night|洗馬の月|Hiroshige drew a full moon over the willows of Seba.
 salt day|塩の道の終点|“Salt’s end”: salt from two seas met at Shiojiri.
@@ -146,7 +146,7 @@ peony sakura|須賀川の牡丹|A garden of thousands of peonies.
 iris rain|安積山の花かつみ|Bashō searched here all day for a flower nobody knew.
 chrysanth maple|二本松の菊人形|Life-size dolls dressed in chrysanthemums.
 nightstone mist|文知摺石|A stone once used to print cloth with ferns.
-onsen storm|飯坂温泉|Bashō had a miserable night here: rain, fleas and a leak.
+real:onsen storm|飯坂温泉|Bashō had a miserable night here: rain, fleas and a leak.
 peach sakura|桑折の桃|Orchards of peach blossom in April.
 real:shiroishi snow|白石城|The white castle of the Katakura lords, who served Sendai.
 twinpine gold|武隈の松|A pine with two trunks from one root.
@@ -172,7 +172,7 @@ tengu fire|湯殿山|A holy place that nobody may describe.
 castle sea|鶴岡|A castle town with sacred mountains behind it.
 kura dusk|酒田の山居倉庫|Black rice stores behind a row of tall trees.
 isles rain|象潟|Once a bay of islands. An earthquake in 1804 raised it to dry land.
-onsen dusk|温海温泉|Hot springs by a cold sea.
+real:onsen dusk|温海温泉|Hot springs by a cold sea.
 barrier storm|鼠ヶ関|A barrier where a mountain meets the sea.
 salmon day|村上の鮭|Salmon hang in rows under the eaves, drying in the wind.
 sake snight|新潟の酒|Snow water and good rice make fine sake.
@@ -188,7 +188,7 @@ wisteria wist|担籠の藤|Wisteria by the bay, known from the oldest poems.
 kenrokuen snow|兼六園の雪吊り|Ropes hold up the pines under heavy snow.
 helmet storm|実盛の兜|A cricket sings under the helmet of an old warrior.
 rocks maple|那谷寺|White cliffs with caves, among red maples.
-onsen maple|山中温泉|Bashō loved these baths, and stayed over a week.
+real:onsen maple|山中温泉|Bashō loved these baths, and stayed over a week.
 fox mist|大聖寺|He and his friend Sora, now parted, slept here one night apart.
 zen snow|永平寺|Dōgen’s Zen temple, silent under old cedars.
 paperfan day|越前和紙|Echizen has made fine paper for 1,500 years.
@@ -201,7 +201,7 @@ cedar day|長命杉|A cedar that Kōbō Daishi is said to have planted.
 well gold|黄金の井戸|See your face in the golden well, and you’ll live to ninety-two.
 kannon mist|三十三観音|Thirty-three small Kannon stand in a quiet corridor.
 rakan maple|五百羅漢|Rows of wooden disciples, each with a different face.
-onsen dusk|安楽寺の薬湯|The temple has offered pilgrims a healing bath for centuries.
+real:onsen dusk|安楽寺の薬湯|The temple has offered pilgrims a healing bath for centuries.
 gate:dragon gold|竜宮門|A red and white gate like the Dragon Palace.
 gate:old dawn|熊谷寺の仁王門|A great gate of 1687, standing alone in the fields.
 sleeping mist|涅槃仏|A reclining Buddha, shown to the public only rarely.
