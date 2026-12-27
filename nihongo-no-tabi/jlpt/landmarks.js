@@ -1,7 +1,8 @@
 // The landmarks along the road: one built for each stop, out of simple rounded shapes, all merged into a single mesh.
 // Every builder draws near the origin, facing +z, about six metres wide. `fx` holds how much a point sways in the wind, and how much it glows.
 import * as T from './vendor/three.module.min.js';
-import { REAL } from './monuments.js?v=2';
+import { REAL } from './monuments.js?v=3';
+import { NOW } from './modern.js?v=1';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z), lerp = T.MathUtils.lerp;
 const INK = '#2a2547', WOOD = '#8a5a3c', DARK = '#4a3040', RED = '#d8402f', GOLD = '#f0b63c', PAPER = '#fff2d6', STONE = '#8f93ab', TILE = '#343a78', WHITE = '#fbf6ee', LEAF = '#3f7a68', PINE = '#2f5a5c', EARTH = '#8d7a68';
 
@@ -23,7 +24,8 @@ export function kit(seed = 7) {
     blob: (r, col, o = {}) => add(blob(r, o.d ?? 2, o.rough ?? .12, rnd() * 9), col, o), turn: (pts, col, o = {}) => add(new T.LatheGeometry(pts.map(x => new T.Vector2(...x)), o.n || 22), col, o), ring: (r, t, col, o = {}) => add(new T.TorusGeometry(r, t, 8, o.n || 28, o.arc || PI * 2), col, o),
     tube: (pts, r, col, o = {}) => add(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(x => V(...x))), o.n || 22, r, 7), col, o), roof: (w, h, d, col, o = {}) => add(roofGeo(w, h, d, o.lift, o.res), col, o),
     cloth: (w, h, col, o = {}) => add(new T.PlaneGeometry(w, h, o.nx || 5, o.ny || 7), col, { sway: .5, hang: true, ...o }),
-    lamp: (x, y, z, k = 1, col = ['#ff7a3c', '#ffd98a']) => { K.turn([[.05, -.34], [.2, -.3], [.29, -.12], [.29, .12], [.2, .3], [.05, .34]], col, { p: [x, y, z], k, glow: 1, sway: .06, n: 14 }); K.cyl(.16, .16, .07, INK, { p: [x, y + .34 * k, z], k, n: 12 }); K.cyl(.16, .16, .07, INK, { p: [x, y - .34 * k, z], k, n: 12 }); K.lights.push([x, y, z, k * 1.5]); return K }, lights: [],
+    lamp: (x, y, z, k = 1, col = ['#ff7a3c', '#ffd98a']) => { K.turn([[.05, -.34], [.2, -.3], [.29, -.12], [.29, .12], [.2, .3], [.05, .34]], col, { p: [x, y, z], k, glow: 1, sway: .06, n: 14 }); K.cyl(.16, .16, .07, INK, { p: [x, y + .34 * k, z], k, n: 12 }); K.cyl(.16, .16, .07, INK, { p: [x, y - .34 * k, z], k, n: 12 }); K.lights.push([x, y, z, k * 1.5]); return K }, lights: [], signs: [], sign: (...a) => { K.signs.push(a); return K }, // a sign: number, x, y, z, width, height, turn (see signs.js)
+   
     // buildings
     hall: (x, z, w, h, d, { wall = '#e9d3bd', roof = TILE, lift = .3, lit = 1, posts = 4, y = 0, over = 1.45, rh = .9 } = {}) => { K.box(w * 1.18, .35, d * 1.18, STONE, { p: [x, y + .17, z] }); K.box(w, h, d, [wall, wall], { p: [x, y + .35 + h / 2, z] }); for (let i = 0; i < posts; i++) K.cyl(.09, .1, h, WOOD, { p: [x - w * .53 + w * 1.06 * i / (posts - 1), y + .35 + h / 2, z + d * .56], n: 8 }); for (let i = 0; i < posts - 1; i++) K.box(w * .7 / (posts - 1), h * .62, .06, '#ffdf9a', { p: [x - w * .53 + w * 1.06 * (i + .5) / (posts - 1), y + .35 + h * .38, z + d * .505], glow: lit }); K.roof(w * over + .5, h * rh, d * over + .6, roof, { p: [x, y + .3 + h, z], lift }); K.lights.push([x, y + h * .6, z + d * .6, lit * 1.6]); return K },
     torii: (w = 4, h = 4.4, col = RED, x = 0, z = 0, t = 1) => { for (const k of [-1, 1]) { K.cyl(.17 * t, .22 * t, h, col, { p: [x + k * w * .38, h / 2, z], r: [0, 0, k * .035], n: 14 }); K.cyl(.27 * t, .3 * t, .4, col === STONE ? STONE : INK, { p: [x + k * w * .395, .2, z] }) } K.box(w * .92, .24 * t, .26 * t, col, { p: [x, h * .78, z] }); K.tube([[x - w * .62, h + .28, z], [x - w * .3, h + .06, z], [x, h, z], [x + w * .3, h + .06, z], [x + w * .62, h + .28, z]], .21 * t, col); K.tube([[x - w * .66, h + .55, z], [x - w * .3, h + .3, z], [x, h + .24, z], [x + w * .3, h + .3, z], [x + w * .66, h + .55, z]], .17 * t, col === STONE ? STONE : INK); K.box(.42, .6, .12, col === STONE ? STONE : GOLD, { p: [x, h * .89, z + .1] }); return K },
@@ -187,5 +189,5 @@ export const BUILD = {
 };
 // other names for the same builders
 const SAME = { soba: 'teahouse', senbei: 'teahouse', eel: 'teahouse', paperfan: 'fan' };
-export const kinds = () => [...Object.keys(BUILD), ...Object.keys(SAME)];
-export function landmark(name, seed) { const [kind, arg] = name.split(':'), k = kit(seed); (kind === 'real' ? REAL[arg] : BUILD[SAME[kind] || kind] || BUILD.temple)(k, arg); return { geometry: merge(k.parts), lights: k.lights, sea: /^(torii:sea|boats:sail|isles|whale|stormsea|milkyway|nori|nets)/.test(name) } }
+export const kinds = () => [...Object.keys(BUILD), ...Object.keys(NOW), ...Object.keys(SAME)];
+export function landmark(name, seed) { const [kind, arg] = name.split(':'), k = kit(seed); (kind === 'real' ? REAL[arg] : NOW[kind] || BUILD[SAME[kind] || kind] || BUILD.temple)(k, arg); return { geometry: merge(k.parts), lights: k.lights, signs: k.signs, sea: /^(torii:sea|boats:sail|isles|whale|stormsea|milkyway|nori|nets)/.test(name) } }

@@ -1,6 +1,6 @@
 // The great dragon of wishes, drawn after the painted dragons of temple ceilings, and the seven wish jewels (如意宝珠) that lie on the road before it.
 import * as T from './vendor/three.module.min.js';
-import { kit } from './landmarks.js?v=4';
+import { kit } from './landmarks.js?v=5';
 const PI = Math.PI, INK = '#141232', V = p => new T.Vector3(...p), C3 = c => new T.Color(c);
 const BACK = ['#0f2a66', '#1d4a9c', '#2f6cc4'], BELLY = ['#e9c878', '#c89a44'], MANE = [['#c2321c', '#ff8a34'], ['#e2552a', '#ffc45a'], ['#a82418', '#f26a2c']], HORN = ['#8a6a4a', '#fff0cc'], GOLD = ['#c8902a', '#ffe08a'];
 
