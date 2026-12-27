@@ -1,7 +1,7 @@
 // El Camino in 3D: a road through a stylised Madrid. The characters and the monuments are Madrid Libre's own,
 // prepared ahead of time by tools/espanol_bake.py so that a phone only has to download and draw them.
 import * as T from 'three';
-import { cast, monument } from './load.js?v=7';
+import { cast, monument } from './load.js?v=8';
 
 export const GAP = 34; // metres between two stops
 export const roadX = z => Math.sin(z * .0125) * 7 + Math.sin(z * .0047 + 1.3) * 9;
@@ -13,7 +13,7 @@ let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 // where each level's monument stands: the stop it is beside, the point of the real city that anchors it (from),
 // how far off the road that point goes, and how it is turned and scaled
 export const SPOTS = {
-  sol: { at: 1, side: -1, from: [-905, 295], off: 25, turn: -2.2, scale: .6 },
+  sol: { at: 1, side: -1, from: [-905, 295], off: 31, turn: -2.2, scale: .6 },
   mayor: { at: 9, side: -1, from: [-1211, 436], off: 42, turn: .85, scale: .55 },
   cibeles: { at: 17, side: 1, from: [71, 51], off: 40, turn: 1.18, scale: .45 },
   alcala: { at: 24.56, side: 0, from: [368, -75], off: 0, turn: -(Math.PI / 2 + .27), scale: .84 },
@@ -21,7 +21,7 @@ export const SPOTS = {
 };
 // every stop has a landmark of its own (3d/s0.bin and on): the side of the road it stands on; 0 where a monument spans the road
 const SIDE = [-1, 1, 1, -1, 1, -1, 1, -1, -1, 1, 1, -1, 1, -1, 1, -1, 1, -1, -1, 1, -1, 1, -1, 1, 0, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, 0, 0];
-const NEAR = { 0: [9.2, 13], 8: [9.5, 14], 16: [13, 13] }; // small ones that stand before a great monument: metres aside, metres ahead
+const NEAR = { 0: [8, 17.5], 8: [9.5, 14], 16: [18, 26] }; // small ones that stand before a great monument: metres aside, metres ahead
 const RISE = { 0: 1.3, 8: 1.2, 16: 1.6, 19: 3.6, 20: 2.6, 24: 2.6, 26: 2.4, 28: 3.2, 32: 3.8, 35: 3.4, 38: 4, 39: 5 }; // how far the camera looks up
 
 // the light of the journey: morning at Sol, noon, golden hour at Cibeles, sunset at the Puerta de Alcala, night under the towers
@@ -82,7 +82,7 @@ vec2 g=vec2(atan(v.x,-v.z)*70.,v.y*90.);vec2 id=floor(g);float st=step(.972,h2(i
     for (let i = 0; i < n; i++) { const side = i % 2 ? 1 : -1, z = 70 - (i / n) * (LEN + 190) - rnd() * 6, d = T.MathUtils.clamp(Math.floor(-z / GAP / 8), 0, 4), near = i % 3, off = near === 0 && !Object.values(SPOTS).some(s => s.side === side && Math.abs(z + s.at * GAP) < 70) ? 40 + rnd() * 6 : 88 + rnd() * 50, h = (d === 4 ? 14 + rnd() * 26 : 11 + rnd() * 8) * (off > 60 ? 1.25 : 1); far.setMatrixAt(i, (dummy.position.set(roadX(z) + side * off, -.05, z), dummy.rotation.set(0, lean(z) + (rnd() - .5) * .2, 0), dummy.scale.set(12 + rnd() * 6, h, 13 + rnd() * 8), dummy.updateMatrix(), dummy.matrix)); far.setColorAt(i, new T.Color(C[d][Math.floor(rnd() * 3)])) } scene.add(far) }
   // lamps with their pools of light, plane trees, benches and flowers
   const L = { lamp: [], tree: [], bench: [], pot: [] }, busy = (side, z) => shut(side, z, 1.5) || Object.values(SPOTS).some(s => !s.side && Math.abs(z + s.at * GAP) < 17), pools = [];
-  for (let i = 0; i * 8.5 < LEN + 30; i++) for (const side of [-1, 1]) { const z = 22 - i * 8.5 - (side > 0 ? 4 : 0), x = roadX(z), sign = stops.some((s, j) => Math.abs(z + j * GAP + 7) < 4.2 && (SIDE[j] || 1) === side); if (Math.abs(((-z / GAP) % 8) - 7.5) < .07) continue; if (i % 2 === (side > 0 ? 0 : 1)) { if (!sign) { L.lamp.push(put(x + side * 4.1, .1, z)); pools.push(put(x + side * 3.4, .16, z)) } } else if (!busy(side, z) && !sign) { L.tree.push(put(x + side * 6.3, .1, z, rnd() * 6, .82 + rnd() * .22)); if (rnd() < .5) L.bench.push(put(x + side * 5, .1, z - 3.6, -side * Math.PI / 2)); else L.pot.push(put(x + side * 4.5, .1, z - 3)) } }
+  for (let i = 0; i * 8.5 < LEN + 30; i++) for (const side of [-1, 1]) { const z = 22 - i * 8.5 - (side > 0 ? 4 : 0), x = roadX(z), sign = stops.some((s, j) => Math.abs(z + j * GAP + 7) < 4.2 && (SIDE[j] || 1) === side); if (Math.abs(((-z / GAP) % 8) - 7.5) < .07) continue; if (i % 2 === (side > 0 ? 0 : 1)) { if (!sign && !(side > 0 && z < -15.8 * GAP && z > -16.85 * GAP)) { L.lamp.push(put(x + side * 4.1, .1, z)); pools.push(put(x + side * 3.4, .16, z)) } } else if (!busy(side, z) && !sign) { L.tree.push(put(x + side * 6.3, .1, z, rnd() * 6, .82 + rnd() * .22)); if (rnd() < .5) L.bench.push(put(x + side * 5, .1, z - 3.6, -side * Math.PI / 2)); else L.pot.push(put(x + side * 4.5, .1, z - 3)) } }
   const pool = new T.InstancedMesh(new T.PlaneGeometry(8, 8).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: canvas(128, 128, (x, w) => { const g = x.createRadialGradient(64, 64, 2, 64, 64, 64); g.addColorStop(0, 'rgba(255,205,130,.9)'); g.addColorStop(.4, 'rgba(255,180,95,.35)'); g.addColorStop(1, 'rgba(255,170,80,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w) }), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false }), pools.length); pools.forEach((m, i) => pool.setMatrixAt(i, m)); scene.add(pool);
 
   // ---------- the signs: big ceramic boards with thick letters, as Madrid names its streets; a gate at the end of each level
@@ -93,7 +93,7 @@ vec2 g=vec2(atan(v.x,-v.z)*70.,v.y*90.);vec2 id=floor(g);float st=step(.972,h2(i
   const base = mat('#cfc4b2', { roughness: .9 }), post = mat('#1d2226', { metalness: .5, roughness: .45 }), faces = {}, face = s => new T.MeshBasicMaterial({ map: plaque(s), toneMapped: false, fog: false });
   for (const s of stops) {
     let z = -s.i * GAP - 7; const side = SIDE[s.i] || 1, g = new T.Group(), W = 4.2, H = 2.45, add = (geo, m, x, y, q = 0) => { const o = new T.Mesh(geo, m); o.position.set(x, y, q); o.castShadow = true; g.add(o); return o }; add(new T.BoxGeometry(W + .5, .5, .7), base, 0, .25); add(new T.BoxGeometry(W + .2, H + .2, .2), post, 0, .5 + H / 2 + .1, -.12); add(new T.BoxGeometry(W + .46, .14, .4), base, 0, H + .77, -.08); const b = faces[s.i] = add(new T.PlaneGeometry(W, H), post, 0, .6 + H / 2, .0); b.castShadow = false;
-    if (!SIDE[s.i]) z -= 5; g.position.set(roadX(z) + side * (SIDE[s.i] ? 6.1 : 5), .08, z); g.rotation.y = -side * .34 + lean(z); g.scale.setScalar(.8); scene.add(g);
+    const wide = !SIDE[s.i] || s.i === 16; if (wide) z -= 5; g.position.set(roadX(z) + side * (wide ? 5 : 6.1), .08, z); g.rotation.y = -side * .34 + lean(z); g.scale.setScalar(.8); scene.add(g);
     if (s.n === 7 && s.i < N - 1) { const gz = -s.i * GAP - GAP * .5, gate = new T.Group(), stone = mat('#efe3cb'), red = mat('#8e2a22'), put2 = (geo, m, x, y, q = 0) => { const o = new T.Mesh(geo, m); o.position.set(x, y, q); o.castShadow = o.receiveShadow = true; gate.add(o) }; for (const k of [-1, 1]) { put2(new T.BoxGeometry(1.3, .8, 1.3), stone, k * 4.6, .4); put2(new T.BoxGeometry(.95, 6.2, .95), stone, k * 4.6, 3.8); put2(new T.BoxGeometry(1.4, .35, 1.4), stone, k * 4.6, 7); put2(new T.SphereGeometry(.5, 16, 12), stone, k * 4.6, 7.6) } put2(new T.BoxGeometry(8.4, 2, .3), red, 0, 5.9);
       const name = canvas(1024, 240, (x, w, h) => { x.fillStyle = '#8e2a22'; x.fillRect(0, 0, w, h); x.strokeStyle = '#ffd68a'; x.lineWidth = 12; x.strokeRect(16, 16, w - 32, h - 32); x.fillStyle = '#fff4dc'; x.font = `900 138px ${HEAVY}`; x.textAlign = 'center'; x.textBaseline = 'middle'; thick(x, `EXAMEN ${s.level.toUpperCase()}`, w / 2, h / 2 + 6, w - 90, 138) }), fm = new T.MeshBasicMaterial({ map: name, toneMapped: false }); for (const k of [0, Math.PI]) { const f = new T.Mesh(new T.PlaneGeometry(8.4, 1.97), fm); f.position.set(0, 5.9, k ? -.16 : .16); f.rotation.y = k; gate.add(f) } gate.position.set(roadX(gz), 0, gz); gate.rotation.y = lean(gz); scene.add(gate) }
   }
@@ -114,7 +114,7 @@ vec2 g=vec2(atan(v.x,-v.z)*70.,v.y*90.);vec2 id=floor(g);float st=step(.972,h2(i
     S.rest = (async () => { for (const k of ['f2', 'biz']) { await people.load(k); guides.push(dress(k)) } S.dirty = true; await around(3, 6).catch(() => { }); S.near = around })();
   };
 
-  let from = 0, reveal = 0, still = 0, clock = 0, side_ = 1; const TURN = stops.map((s, i) => { for (const k of ['sol', 'mayor', 'cibeles']) { const m = SPOTS[k], z = -m.at * GAP; if (m.at - 1 === i) return T.MathUtils.clamp(Math.atan2(roadX(-i * GAP) - roadX(z) - m.side * m.off * .8, -i * GAP - z), -.6, .6) } return -SIDE[i] * .4 }), face_ = (i, g) => { if (i === 0 || i === 8 || i === 16 || i === 39) return; const vz = -i * GAP, vx = roadX(vz), side = SIDE[i], goal = side * .13; let t = 0; for (let n = 0; n < 24; n++) { const yaw = lean(vz) + t, ez = vz + Math.cos(yaw) * 8, ex = T.MathUtils.clamp(vx + Math.sin(yaw) * 8, roadX(ez) - 3, roadX(ez) + 3), look = Math.atan2(vx - Math.sin(yaw) * 16 - ex, ez - vz + Math.cos(yaw) * 16), to = Math.atan2(g.position.x - ex, ez - g.position.z); t -= (to - goal - look) * .6 } TURN[i] = T.MathUtils.clamp(t, -.62, .62); S.lit = null }, blend = f => { const i = T.MathUtils.clamp(Math.floor(view), 0, N - 1), k = T.MathUtils.smoothstep(view - i, .12, .88); return f(i) + (f(Math.min(N - 1, i + 1)) - f(i)) * k };
+  let from = 0, reveal = 0, still = 0, clock = 0, side_ = 1; const TURN = stops.map((s, i) => { for (const k of ['sol', 'mayor', 'cibeles']) { const m = SPOTS[k], z = -m.at * GAP; if (m.at - 1 === i) return T.MathUtils.clamp(Math.atan2(roadX(-i * GAP) - roadX(z) - m.side * m.off * .8, -i * GAP - z), -.6, .6) } return -SIDE[i] * .4 }), face_ = (i, g) => { if (i === 0 || i === 8 || i === 39) return; const vz = -i * GAP, vx = roadX(vz), side = SIDE[i], goal = side * (i === 16 ? .1 : .13); let t = 0; for (let n = 0; n < 24; n++) { const yaw = lean(vz) + t, ez = vz + Math.cos(yaw) * 8, ex = T.MathUtils.clamp(vx + Math.sin(yaw) * 8, roadX(ez) - 3, roadX(ez) + 3), look = Math.atan2(vx - Math.sin(yaw) * 16 - ex, ez - vz + Math.cos(yaw) * 16), to = Math.atan2(g.position.x - ex, ez - g.position.z); t -= (to - goal - look) * .6 } TURN[i] = T.MathUtils.clamp(t, -.62, .62); S.lit = null }, blend = f => { const i = T.MathUtils.clamp(Math.floor(view), 0, N - 1), k = T.MathUtils.smoothstep(view - i, .12, .88); return f(i) + (f(Math.min(N - 1, i + 1)) - f(i)) * k };
   S.go = (s, jump) => { from = pos; side_ = -(SIDE[Math.round(s)] || 1); S.at = s; S.look = null; if (jump) { pos = view = from = s; last = -1; placed = false } S.dirty = true };
   S.peek = s => { S.look = s; S.dirty = true };
   S.reveal = () => { if (!calm) reveal = 1 }; // the opening shot: down from the rooftops to the walker

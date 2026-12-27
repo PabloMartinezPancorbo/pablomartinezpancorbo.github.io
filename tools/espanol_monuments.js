@@ -51,8 +51,8 @@ async function monuments(data, sol, people) {
 
   const out = {}, to = {}; for (const k in HUBS) { out[k] = new T.Group(); to[k] = placing(k, data) }
   const v = new T.Vector3(), m4 = new T.Matrix4();
-  // Plaza Mayor is opened on its south side so the road can see in; nothing low may stand on the road itself
-  const keep = (k, src, w) => k && !(k === 'mayor' && src.z > SOUTH) && !(SPOTS[k].side && (w.x - roadX(w.z)) * SPOTS[k].side < 6);
+  // Plaza Mayor is opened on its south side so the road can see in; nothing low may stand on the road itself, and at Cibeles the game's own fountain and flagpoles make way for the big one
+  const keep = (k, src, w) => k && !(k === 'mayor' && src.z > SOUTH) && !(SPOTS[k].side && (w.x - roadX(w.z)) * SPOTS[k].side < (k === 'cibeles' ? 24 : 6));
   const src = new T.Vector3(), w = new T.Vector3();
   for (const o of [...grp.children]) {
     if (o.isInstancedMesh) {
