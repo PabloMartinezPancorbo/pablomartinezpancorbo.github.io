@@ -1,0 +1,2 @@
+// Copies a rigged figure so that each copy moves its own bones.
+export function clone(src) { const to = new Map(), c = src.clone(), walk = (a, b) => { to.set(a, b); a.children.forEach((k, i) => walk(k, b.children[i])) }; walk(src, c); for (const [a, b] of to) if (b.isSkinnedMesh) { b.skeleton = a.skeleton.clone(); b.bindMatrix.copy(a.bindMatrix); b.skeleton.bones = a.skeleton.bones.map(x => to.get(x)); b.bind(b.skeleton, b.bindMatrix) } return c }
