@@ -61,5 +61,5 @@ export function visuals({ deck, data, say, hasVoice, el, btn, calm, isHan, mix, 
   }
   function sceneRow(scene) { const r = el('div', 'jv-scene'); r.setAttribute('aria-hidden', 'true'); scene.split(' ').forEach((p, i) => { const op = /^[→←⇄=≠<>≈+?!|↓↑✕○…½()]+$|^but$/.test(p), e = el('span', op ? 'op' + (p === '✕' || p.includes('❌') ? ' no' : p === '○' ? ' yes' : '') : 'thing', p); e.style.setProperty('--d', i * .22 + 's'); r.append(e) }); r.onclick = () => { const n = r.cloneNode(true); n.onclick = r.onclick; r.replaceWith(n) }; return r }
   const pictureOf = t => { const c = deck.byId['w:' + t] || deck.byId['c:' + t]; return c ? picture(c) : '' };
-  return { chunks, find, pictureOf, kanji, word, hook, sentence, sceneRow, picture, buildable };
+  return { parts, chunks, find, pictureOf, kanji, word, hook, sentence, sceneRow, picture, buildable };
 }

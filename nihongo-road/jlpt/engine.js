@@ -84,7 +84,7 @@ function makeDeck({ kana, n5: a, n4: b, extra }) {
 
 // ---------- progress: { cards: { id: [step, dueDay, right, wrong] }, days: { day: xp }, gates: [], goal }
 const dayOf = (d = new Date()) => { const x = new Date(d.getTime() - 4 * 36e5); return Math.floor(Date.UTC(x.getFullYear(), x.getMonth(), x.getDate()) / 864e5) }; // a study day ends at 4 a.m.
-const fresh = () => ({ v: 1, cards: {}, days: {}, gates: [], scenes: [], goal: 100, best: 0, typing: true, sound: true, lv: '', exam: '', play: {}, exams: [], types: {}, seen: [] });
+const fresh = () => ({ v: 1, cards: {}, days: {}, gates: [], scenes: [], goal: 100, best: 0, typing: true, sound: true, lv: '', exam: '', play: {}, exams: [], types: {}, seen: [], notes: {} });
 function answer(p, id, right, day) {
   const c = p.cards[id] || [0, day, 0, 0], due = c[1] <= day || c[0] === 0; let step = c[0];
   if (right) { if (due) step = Math.min(STEPS.length - 1, step + 1) } else step = Math.max(1, step - 2); // early practice never pushes a card further out
@@ -149,7 +149,8 @@ function unpack(text, deck) {
   const o = fresh(), int = x => Number.isInteger(x) && x >= 0; for (const [id, c] of Object.entries(p.cards || {})) if (deck.byId[id] && Array.isArray(c) && c.length === 4 && c.every(int) && c[0] < STEPS.length) o.cards[id] = c.slice();
   for (const [d, x] of Object.entries(p.days || {})) if (/^\d{4,6}$/.test(d) && int(x)) o.days[d] = x; o.gates = REGIONS.map(r => r.id).filter(x => p.gates.includes(x)); if ([50, 100, 200].includes(p.goal)) o.goal = p.goal; o.typing = p.typing !== false; o.sound = p.sound !== false; if (Array.isArray(p.scenes)) o.scenes = p.scenes.filter(x => /^[dplc]:[a-z0-9]+$/.test(x));
   if (['n5', 'n4', 'n3'].includes(p.lv)) o.lv = p.lv; if (/^\d{4}-\d\d-\d\d$/.test(p.exam)) o.exam = p.exam; for (const [k, x] of Object.entries(p.play || {})) if (/^[a-z]+:n[345]$/.test(k) && int(x)) o.play[k] = x;
-  for (const [k, x] of Object.entries(p.types || {})) if (/^n[345][a-zA-Z0-9]+$/.test(k) && Array.isArray(x) && x.length === 2 && x.every(int) && x[0] <= x[1]) o.types[k] = x.slice(); if (Array.isArray(p.exams)) o.exams = p.exams.filter(e => e && /^n[345][a-z]$/.test(e.id) && int(e.d) && int(e.t) && e.t <= 180).map(e => ({ id: e.id, d: e.d, t: e.t, ok: !!e.ok })).slice(-60); if (Array.isArray(p.seen)) o.seen = p.seen.filter(x => /^n[345][a-z]\.\d+\.\d+$/.test(x)).slice(-900); return o;
+  for (const [k, x] of Object.entries(p.types || {})) if (/^n[345][a-zA-Z0-9]+$/.test(k) && Array.isArray(x) && x.length === 2 && x.every(int) && x[0] <= x[1]) o.types[k] = x.slice(); if (Array.isArray(p.exams)) o.exams = p.exams.filter(e => e && /^n[345][a-z]$/.test(e.id) && int(e.d) && int(e.t) && e.t <= 180).map(e => ({ id: e.id, d: e.d, t: e.t, ok: !!e.ok })).slice(-60); if (Array.isArray(p.seen)) o.seen = p.seen.filter(x => /^n[345][a-z]\.\d+\.\d+$/.test(x)).slice(-900);
+  for (const [k, t] of Object.entries(p.notes || {})) if (deck.byId[k] && typeof t === 'string' && t.trim()) o.notes[k] = t.slice(0, 300); return o;
 }
 const api = { ENDS, NAMES, REGIONS, KYOTO, END, STEPS, KNOWN, makeDeck, toKana, hira, loose, dayOf, fresh, answer, earn, total, streak, due, learned, here, nextCards, mastered, passGate, question, check, gateQuiz, pack, unpack, alike, isHan };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Tokaido = api;
