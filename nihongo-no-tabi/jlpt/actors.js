@@ -1,5 +1,5 @@
 // People at work or on their way in the background: each is a few drawn pieces and a small clockwork that moves them.
-import { person, at, FOLK } from './people.js?v=2';
+import { person, at, FOLK } from './people.js?v=3';
 const PI = Math.PI, INK = '#1b1830', GOLD = '#e8b040', SKIN = ['#c08058', '#e2ab84'], WHITE = ['#e9e4dc', '#fffdf6'], WOOD = ['#6a4028', '#a8744a'], STONE = ['#6d6a72', '#a5a09c'], IRON = ['#3a3842', '#8a8896'];
 const soft = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x) }, frac = x => x - Math.floor(x);
 // a bare forearm and a hammer reaching forward (+z) from the shoulder
@@ -37,11 +37,14 @@ export const ACTS = {
   jitensha: { who: 'gaku', walks: 3.4, pieces: { me: { draw: k => { at(k, 0, -.12, 0, q => person(q, { suit: 1, robe: ['#1a2040', '#2f3a68'], tie: '#c5202c', hair: '#2a1c18', blush: 1, feet: '#fff', sole: INK, y: .34, arms: [] }), 0, .93); for (const a of [-1, 1]) k.tube([[a * .2, 1.6, -.05], [a * .32, 1.35, .25], [a * .25, 1.2, .5]], .06, ['#1a2040', '#2f3a68'], { n: 8 }); for (const z of [-.55, .62]) { k.ring(.33, .03, INK, { p: [0, .34, z], r: [0, PI / 2, 0], n: 26 }); for (let i = 0; i < 4; i++) k.box(.012, .62, .012, '#c5c8d8', { p: [0, .34, z], r: [i * PI / 4, 0, 0] }) } k.tube([[0, .34, -.55], [0, .85, -.2], [0, .82, .42], [0, .34, .62]], .028, '#38b6a6', { n: 14 }).tube([[-.27, 1.15, .5], [0, 1.1, .46], [.27, 1.15, .5]], .02, INK, { n: 6 }).box(.34, .22, .26, ['#8a6a3a', '#d8b878'], { p: [0, .98, .74] }).box(.17, .06, .3, INK, { p: [0, .9, -.18] }); k.lamp(0, .8, .9, .35, ['#fff6d0', '#ffffff']) } } }, tick(g, t) { g.me.rotation.z = Math.sin(t * 3.4) * .03 } },
   ryoko: { who: 'ryoko', x: 3.1, turn: 2.6, pieces: { me: { draw: FOLK.ryoko }, flash: { p: [.36, 1.32, .66], draw: k => k.blob(.17, '#ffffff', { glow: 1, d: 2, rough: 0 }) } }, tick(g, t) { const c = t % 5; g.flash.visible = c < .09 || c > .3 && c < .38; g.me.rotation.x = c < .6 ? -.08 : 0 } },
   robo: { who: 'robo', walks: .55, pieces: { me: { draw: FOLK.robo } }, tick(g, t) { g.me.rotation.y = Math.sin(t * .8) * .25; g.me.position.y = Math.sin(t * 2) * .015 } },
+  // passers-by, each at their own pace
+  machi: { who: 'kaisha', crowd: 1, pieces: Object.fromEntries([['#2a2f40', '#4a5268', '#1c1a1e'], ['#c5506a', '#f0a0b4', '#5a3420'], ['#2a6a8a', '#7ac0dc', '#1c1a1e'], ['#e0d8c8', '#fffaf0', '#8a5230'], ['#3a5a3a', '#8ab08a', '#2a1c18']].map(([a, b, h], i) => ['p' + i, { draw: k => { person(k, { suit: 1, robe: [a, b], tie: i ? b : '#c5202c', hair: h, style: i % 2 ? 'long' : '', feet: '#1c1a1e', sole: '#f4f2ec', smile: i % 2 }); if (i === 2) k.box(.26, .3, .1, ['#8a5a30', '#c89058'], { p: [.36, .74, .14] }); if (i === 4) k.turn([[.62, -.1], [.45, .14], [.02, .3]], ['#dfe8f4', '#ffffff'], { p: [.3, 2.15, .3], n: 18 }).cyl(.014, .014, 1.1, '#5a5264', { p: [.34, 1.75, .34], n: 5 }) } }])), tick(g, t) { for (let i = 0; i < 5; i++) { const p = g['p' + i], v = .8 + i * .17, d = i % 2 ? 1 : -1, u = frac(t * v / 34 + i * .23), z = d > 0 ? -34 + u * 34 : -u * 34, e = Math.min(1, Math.min(u, 1 - u) * 14); p.position.set(.2 + i * .72, Math.abs(Math.sin(t * v * 5 + i)) * .05, z); p.rotation.set(.04, d > 0 ? 0 : PI, Math.sin(t * v * 5 + i) * .025); p.scale.set(e, e, e) } } },
   kaisha: { who: 'kaisha', walks: 1.7, pieces: { me: { draw: FOLK.kaisha } }, tick(g, t) { g.me.position.y = Math.abs(Math.sin(t * 7)) * .05; g.me.rotation.x = .08 } }
 };
 // who is about at a stop: chosen by its light, what stands on the road, and how modern the land is (0 to 1)
-export function castOf(s, mood, block, wet, era = 0) {
+export function castOf(s, mood, block, wet, era = 0, city = 0) {
+  if (s === 193) return []; // Hiroshima’s park is left in peace
   const out = [], dark = /night|snight|fire|storm|mist|dusk|wist/.test(mood), tight = /lock|pass|frog|bridge|barrier|task/.test(block), pick = l => l[(s * 7 + (s >> 3)) % l.length];
   const old = wet ? ['furi', 'none'] : tight ? ['furi', 'furi', 'none'] : ['kaji', 'kusushi', 'komuso', 'keiko', 'kodomo', 'furi', 'miko', 'keiko', 'kusushi'], now = wet || tight ? ['jitensha', 'robo', 'kaisha'] : ['ryoko', 'jitensha', 'robo', 'kaisha', 'kaji', 'kodomo', 'kusushi', 'ryoko'];
-  const a = pick((s * 13 % 10) / 10 < era ? now : old); if (ACTS[a] && s % 6 !== 5) out.push(a); if (dark && !wet && s % 4 === 1 && !tight) out.push('oni'); if (!wet && s % 5 === 2 && era < .75) out.push('ninja'); return out;
+  const a = pick((s * 13 % 10) / 10 < era ? now : old); if (ACTS[a] && s % 6 !== 5) out.push(a); if (dark && !wet && s % 4 === 1 && !tight) out.push('oni'); if (!wet && s % 5 === 2 && era < .75) out.push('ninja'); if (city) out.push('machi'); return out;
 }

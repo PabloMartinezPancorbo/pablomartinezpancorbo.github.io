@@ -195,92 +195,92 @@ paperfan day|越前和紙|Echizen has made fine paper for 1,500 years.
 real:kehi night|氣比神宮|A great red gate, on the night of the harvest moon.
 shells dusk|種の浜|Tiny pink shells on an autumn beach.
 boats:river gold|水の都・大垣|The end of the Narrow Road: a boat, and a parting.
-# The eighty-eight temples of Shikoku
-real:ryozenji sakura|一番札所|Pilgrims put on white robes here and begin.
-cedar day|長命杉|A cedar that Kōbō Daishi is said to have planted.
-well gold|黄金の井戸|See your face in the golden well, and you’ll live to ninety-two.
-kannon mist|三十三観音|Thirty-three small Kannon stand in a quiet corridor.
-rakan maple|五百羅漢|Rows of wooden disciples, each with a different face.
-real:onsen dusk|安楽寺の薬湯|The temple has offered pilgrims a healing bath for centuries.
-gate:dragon gold|竜宮門|A red and white gate like the Dragon Palace.
-gate:old dawn|熊谷寺の仁王門|A great gate of 1687, standing alone in the fields.
-sleeping mist|涅槃仏|A reclining Buddha, shown to the public only rarely.
-steps:333 day|三百三十三段|Climb 333 steps to the hall.
-wisteria wist|五色の藤|Wisteria in five colours gives the temple its name.
-cedar fire|焼山寺|“Burning mountain”: the legend of a serpent of fire.
-hands gold|しあわせ観音|Kannon stands between two great praying hands.
-rockgarden day|流水岩の庭|The rock underfoot looks like flowing water.
-pagoda:stone dusk|七重塔の跡|The base stone of a lost seven-storey pagoda.
-gate:old rain|観音寺の鐘楼門|A bell hangs over the gate, right on the street.
-well night|面影の井戸|A well said to have been dug in a single night.
-mothertree sakura|恩山寺|Daishi met his mother here after many years.
-bell mist|関所寺|A barrier for the heart: only the honest may pass.
-crane snow|鶴林寺|Two cranes are said to have guarded a tiny golden Buddha.
-dragon mist|太龍寺|A dragon on the ceiling, and a cable car over the valley.
-well dawn|白水の井戸|Milk-white water once cured every illness, they say.
-turtle dusk|日和佐のウミガメ|Sea turtles come ashore near this temple.
-lighthouse storm|室戸岬|Young Kūkai trained in a cave by this wild cape.
-boats:ferry storm|楫取地蔵|A Jizō who took the helm in a storm.
-whale sea|室戸の鯨|A town that lived by whaling.
-steps gold|まっ縦の坂|A slope so steep they call it “straight up”.
-holestone day|穴の開いた石|People with bad ears offer stones with holes.
-moss mist|土佐の苔寺|A garden of moss, and a roof of thin wooden tiles.
-torii:stone gold|土佐神社|The great Tosa Shrine stands right next door.
-real:chikurinji maple|竹林寺|A tall wooden pagoda, on a hill of wisdom.
-isles sea|禅師峰寺|Strange rocks above the open Pacific.
-helmet dusk|長宗我部元親|The warlord of Tosa is remembered here.
-rice gold|五穀の種|Daishi is said to have sown five grains from China.
-falls day|清瀧寺|A clear waterfall, and the home of Tosa paper.
-real:shoryuji sea|青龍寺|Daishi threw a holy tool from China, and it landed here.
-ceiling dusk|天井絵|575 paintings on the ceiling, given by ordinary people.
-turtle storm|足摺岬|The southern cape: camellias, cliffs and a big stone turtle.
-turtle maple|赤亀の鐘|A red turtle carried this bell up from the Dragon Palace.
-frog rain|裏関所|The temple furthest from number one: halfway round.
-fox gold|稲荷の鳥居|You enter this temple through a shrine gate.
-ox day|牛に引かれて|Daishi rode here on a cow. The bell tower wears thatch.
-strongstone day|石を抱く娘|A girl who carried a great rock, and vanished.
-sandal mist|百年に一度の大草鞋|Giant straw sandals, replaced once in a hundred years.
-cliff mist|岩屋寺|A hall under a cliff, and a ladder up to a cave.
-juniper day|千年のイブキ|A juniper about a thousand years old.
-oni fire|地獄の途と極楽の途|Walk through hell, or through paradise. It’s your choice.
-bamboo dawn|杖の淵|Daishi struck the ground with his staff, and water came.
-kannon dusk|空也上人像|A saint whose words come out as six tiny Buddhas.
-ceiling gold|繁多寺|Quiet halls above the city, with a painted ceiling.
-lanterns night|石手寺|Lanterns, incense and a stone from a newborn’s hand.
-temple storm|一夜建立の御堂|A hall built in one night, after a shipwreck.
-crossstone mist|キリシタン灯籠|A stone lantern that may have hidden a Christian prayer.
-bell dusk|近見二郎|A stolen bell that cried, “I want to go home!”
-gate:old sea|南光坊|The only one of the eighty-eight called “bō”.
-stormpine day|不忘の松|A pine to remember the taming of a wild river.
-dogcart gold|犬の引く車|A dog pulled a boy here in a box cart, and he walked home.
-kite dawn|阿坊仙人|A hermit who turned into a cloud and flew away.
-hands day|握手修行大師|Shake hands with Daishi, but make only one wish.
-azalea sakura|石鎚山の石楠花|Pink rhododendrons below the highest peak in western Japan.
-kannon gold|子安大師|A modern hall, where parents pray for their children.
-well day|宝寿寺|Prayers here are for a safe birth.
-holestone gold|成就石|Close your eyes, walk, and put your staff through the hole.
-falls mist|御滝不動|If your coin sticks to the wet rock, your wish comes true.
-pond sakura|三角の池|A three-cornered pond, and Issa’s mountain cherry.
-ropeway snow|雲辺寺|“Beside the clouds”, at 911 metres: the highest temple.
-camphor gold|大興寺の楠|A giant camphor tree, and two fierce old guardians.
-coin dusk|銭形砂絵|A huge coin drawn in the sand below the hill.
-torii:red gold|一寺二霊場|Two temples share a single gate.
-pagoda:5 dawn|本山寺|A pagoda by the river, with stone horses near.
-steps:540 mist|弥谷寺|540 steps, up to Buddhas cut into the cliff.
-sleepstone gold|西行の昼寝石|The poet Saigyō took naps on this stone.
-angel dawn|捨身ヶ嶽|The boy Kūkai leapt from a cliff, and angels caught him.
-rabbit night|甲山寺|Daishi built a great pond nearby in three months.
-real:zentsuji gold|善通寺|Kōbō Daishi was born here.
-rosary dusk|願かけの大数珠|Pull the giant beads, and make your wish.
-kannon dawn|二百五十五体の観音|255 bronze Kannon line the way in.
-isles dusk|瀬戸大橋|The great bridge over the Inland Sea is in view.
-torii:triple maple|三輪鳥居|A rare red gate with three arches.
-stormpine gold|讃岐国分寺|Tall pines on the site of an ancient temple.
-tengu wist|崇徳天皇と天狗|A tengu guards the grave of an exiled emperor.
-oni maple|牛鬼|The ox demon of Negoro, beaten by an archer.
-smoke dusk|地獄の釜の音|Put your head in the little shrine, and hear hell’s cauldron.
-tanuki maple|屋島の狸|Tasaburō, a tanuki who takes human form in the tales.
-ropeway gold|八栗寺|Five sharp peaks, and a cable car to the hall.
-pagoda:5 sea|海女の玉取り|A diver gave her life to win back a jewel from the dragon.
-drum gold|静御前|The dancer Shizuka became a nun here.
-staffs sakura|結願の寺|Pilgrims leave their staffs here. The circle is complete.
+# From Hiroshima to Tokyo: modern Japan
+orizuru dawn|千羽鶴|Children all over the world fold paper cranes for peace and send them here.
+torii:sea sea|海に立つ大鳥居|At high tide the great gate stands in the sea.
+gantry gold|造船の町|Great ships are still built under these cranes.
+kura dusk|安芸の小京都|A quiet town of salt and sake merchants.
+rabbit day|うさぎ島|An island where hundreds of rabbits run free.
+fish sea|三原のたこ|Octopus dries in the sun beside the quiet Inland Sea.
+ropeway gold|坂と猫の町|A town of slopes, temples and cats. A cable car climbs to the best view.
+helmet storm|村上水軍|The Murakami, lords of these straits, were called the pirates of the Inland Sea.
+lemon day|レモンの島|Lemon trees climb the terraces above the sea.
+camphor mist|大山祇神社の大楠|Samurai left their armour at this shrine. Its camphor tree is said to be 2,600 years old.
+bigbridge dusk|しまなみ海道|You can cycle over the sea from island to island.
+cloth day|今治タオル|Soft towels, washed in soft water.
+well dawn|うちぬき|Clear spring water rises by itself all over town.
+drum gold|太鼓祭り|Every October, golden floats dance to the beat of great drums.
+coin dusk|銭形砂絵|A huge coin drawn in the sand. See it, they say, and you’ll never want for money.
+real:zentsuji gold|弘法大師の生まれた寺|The monk Kūkai was born here, in 774.
+steps:785 day|こんぴらさん|There are 785 steps up to the main shrine.
+fan gold|丸亀うちわ|Most of Japan’s round paper fans are made here.
+soba day|讃岐うどん|Thick, chewy udon, from breakfast onwards.
+tanuki maple|屋島の狸|Tasaburō, the tanuki who takes human form in the tales.
+spheres sea|アートの島|A small island full of modern art.
+bigbridge gold|海を渡る橋|Trains and cars have crossed the Inland Sea here since 1988.
+jeans day|国産ジーンズの発祥地|Japan’s first jeans were sewn here in the 1960s.
+willow dusk|倉敷美観地区|Willows and white storehouses line the old canal.
+peach day|桃太郎|Momotarō, the boy born from a peach, set out from here to fight the demons.
+kiln fire|備前焼|Pottery fired for days without any glaze.
+swords dusk|刀剣の里|More of Japan’s treasured swords were made here than anywhere else.
+salt sea|赤穂の塩|A town known for its salt, and for the forty-seven loyal samurai.
+castle sakura|白鷺城|The White Heron Castle has never burned or fallen.
+clock day|標準時の町|Japan’s time is set by the line that runs through this town.
+stormsea storm|鳴門の渦潮|Whirlpools roar in the strait below.
+bigbridge night|明石海峡大橋|One of the longest suspension bridges in the world, lit like a string of pearls.
+porttower night|港町神戸|The port tower is shaped like a long, slender drum.
+real:onsen mist|金の湯|The “golden” water is brown with iron. It’s among Japan’s oldest hot springs.
+sake snow|灘の酒|Cold winds and hard water make famous sake.
+stadium day|甲子園|Every summer, high-school teams dream of playing baseball here.
+swords gold|堺の刃物|Sword smiths, then gunsmiths, now makers of the finest kitchen knives.
+stonelamps mist|奥の院|A path through giant cedars and 200,000 graves.
+plane sea|海の上の空港|An airport on an island that people made.
+porttower:old dusk|通天閣の下で|A bright, noisy district built in 1912 as a picture of the future.
+neon:river night|食い倒れの町|“Eat till you drop.” The signs dance on the canal.
+towers dusk|空中庭園|A garden in the sky joins two towers.
+vending rain|自動販売機|Japan has millions of vending machines, with hot and cold drinks side by side.
+castle gold|太閤さんの城|Hideyoshi’s castle, rebuilt in concrete, with a lift inside.
+deer dawn|奈良の鹿|Deer walk the streets and bow for crackers.
+buddha gold|奈良の大仏|The Great Buddha sits in one of the largest wooden halls in the world.
+mothertree sakura|千本桜|Whole mountains turn pink in April.
+teafield day|宇治茶|Matcha fields, and the last chapters of the Tale of Genji.
+torii:red dusk|千本鳥居|Thousands of red gates climb the fox shrine’s mountain.
+lanterns night|祇園の夜|Lanterns, wooden houses, and the sound of a maiko’s clogs.
+bamboo mist|竹林の道|Wind in the bamboo is one of Japan’s hundred sounds to keep.
+shinkansen gold|のぞみ|Kyoto to Tokyo in just over two hours. The old walk took two weeks.
+ropeway snow|延暦寺|A cable car climbs to a temple whose flame has burned for 1,200 years.
+castle snow|彦根城|One of the few castles that still has its first keep.
+yukiguni snight|合掌造り|Steep thatched roofs, like hands in prayer under the snow.
+kura snow|飛騨の匠|A town of master carpenters, high in the mountains.
+swords fire|関の刀鍛冶|Smiths have worked here for over 700 years. Now they also make razors and scissors.
+ukai night|長良川の鵜飼|By firelight, cormorants dive for sweetfish.
+crossing day|踏切|Kan-kan-kan! Wait for the train to pass.
+castle day|金のしゃちほこ|Two golden sea monsters guard the roof.
+towers:twin dusk|名駅のツインタワー|Twin towers stand on one of the biggest station buildings in the world.
+shotengai day|大須商店街|Old clothes, electronics and sweets under one long roof.
+carline day|車の町|Robots build cars in the city named after them.
+luckycat gold|招き猫通り|The town that makes most of Japan’s beckoning cats.
+tram rain|路面電車|A tram still rattles down the middle of the street.
+piano day|楽器の町|Pianos, guitars and synthesisers are made here.
+maglev dawn|リニア実験線|A floating train has reached 603 kilometres an hour on this test track.
+shinkansen day|富士山と新幹線|Everyone looks up from their phone here, if the sky is clear.
+pond sakura|逆さ富士|On still mornings there are two Fujis.
+tram:mountain maple|箱根登山電車|The little train changes direction three times to climb the mountain.
+konbini night|コンビニ|Rice balls, bills, parcels and concert tickets, 24 hours a day.
+crossing sea|海辺の踏切|A level crossing by the sea that film fans come to photograph.
+azalea rain|あじさい寺|In the rainy season, the temple steps are blue with hydrangeas.
+gate:dragon night|中華街|Steamed buns, red lanterns and four painted gates.
+ferriswheel night|港の未来|The name means “harbour of the future”. The wheel is also a giant clock.
+factory night|工場夜景|People take boat trips to see the factories glow at night.
+arena dusk|さいたまの夜|Tonight there’s a concert. Everyone has a light in their hand.
+kura gold|小江戸川越|Old Edo lives on in these black storehouses.
+real:kaminarimon dusk|雷門|The giant lantern weighs about 700 kilos.
+skytree night|東京スカイツリー|634 metres: mu-sa-shi, the old name of this land.
+neon:denki night|電気街|Once radios, now games, anime and everything with a plug.
+shotengai:pop day|竹下通り|Crêpes, colours, and the clothes of tomorrow.
+scramble rain|スクランブル交差点|Up to 3,000 people cross at once, and nobody bumps into anybody.
+neon:tall night|眠らない街|The busiest station in the world, and streets that never sleep.
+tokyotower dusk|東京タワー|Built in 1958, partly from old tanks, and still everyone’s favourite.
+holo night|光の水族館|Koi of light swim through the air, and scatter into flowers when you touch them.
+domes gold|海の上の未来都市|Built on the water: round homes, roof gardens and robot guides.
+greentower:bridge dawn|道の起点へ|Every road is still measured from this bridge. You’re back where you began, and you can read it all.
