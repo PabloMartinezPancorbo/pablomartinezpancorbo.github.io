@@ -2,8 +2,11 @@
 (function (root) {
   const KAN = /[＿㐀-鿿々〆ヶ0-9０-９A-Za-z]/, hira = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)), esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), PUNCT = /[\s　。、！？!?…「」『』・〜～♪,.：:（）()“”—-]/g;
   // cuts a sentence into [text, reading] pairs; the reading is '' where none is needed. Falls back to null when the two don't fit together
+  // where both are spaced and punctuated alike, each stretch is matched on its own, so that a reading never leaks into its neighbour
   function ruby(jp, kana) {
-    if (!kana || !KAN.test(jp)) return [[jp, '']]; const runs = []; for (const c of jp) { const t = KAN.test(c) ? 'k' : /[\s　。、！？!?…「」『』・〜～♪,.：:（）()“”—-]/.test(c) ? 's' : 'h'; if (runs.length && runs.at(-1)[0] === t) runs.at(-1)[1] += c; else runs.push([t, c]) }
+    if (!kana || !KAN.test(jp)) return [[jp, '']]; const cut = s => s.split(/([\s　。、！？!?…「」『』・〜～♪,.：:（）()“”—-]+)/), A = cut(jp), B = cut(kana); if (A.length > 1 && A.length === B.length) { const l = A.map((a, i) => i % 2 ? [[a, '']] : a ? whole(a, B[i]) : []); if (l.every(Boolean)) return l.flat() } return whole(jp, kana) }
+  function whole(jp, kana) {
+    if (!KAN.test(jp)) return [[jp, '']]; const runs = []; for (const c of jp) { const t = KAN.test(c) ? 'k' : /[\s　。、！？!?…「」『』・〜～♪,.：:（）()“”—-]/.test(c) ? 's' : 'h'; if (runs.length && runs.at(-1)[0] === t) runs.at(-1)[1] += c; else runs.push([t, c]) }
     const src = runs.filter(r => r[0] !== 's').map(r => r[0] === 'k' ? '(.+?)' : esc(hira(r[1]))).join(''), flat = hira(kana.replace(PUNCT, '')), m = flat.match(new RegExp(`^${src}$`)); if (!m) return null; let i = 1; return runs.map(([t, x]) => { if (t !== 'k') return [x, '']; const y = m[i++]; return [x, x[0] === '＿' || y === hira(x) ? '' : y] });
   }
   // the five steps: kana and N5, N4, N3, N2, N1

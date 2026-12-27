@@ -1,5 +1,5 @@
 // People at work or on their way in the background: each is a few drawn pieces and a small clockwork that moves them.
-import { person, at, FOLK } from './people.js?v=4';
+import { person, at, FOLK } from './people.js?v=5';
 const PI = Math.PI, INK = '#1b1830', GOLD = '#e8b040', SKIN = ['#c08058', '#e2ab84'], WHITE = ['#e9e4dc', '#fffdf6'], WOOD = ['#6a4028', '#a8744a'], STONE = ['#6d6a72', '#a5a09c'], IRON = ['#3a3842', '#8a8896'];
 const soft = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x) }, frac = x => x - Math.floor(x);
 // a bare forearm and a hammer reaching forward (+z) from the shoulder
@@ -44,7 +44,7 @@ export const ACTS = {
 // who is about at a stop: chosen by its light, what stands on the road, and how modern the land is (0 to 1)
 export function castOf(s, mood, block, wet, era = 0, city = 0) {
   if (s === 193) return []; // Hiroshima’s park is left in peace
-  const out = [], dark = /night|snight|fire|storm|mist|dusk|wist/.test(mood), tight = /lock|pass|frog|bridge|barrier|task/.test(block), pick = l => l[(s * 7 + (s >> 3)) % l.length];
+  const out = [], dark = /night|snight|fire|storm|mist|dusk|wist/.test(mood), tight = /lock|pass|frog|bridge|barrier|task|train|boat/.test(block), pick = l => l[(s * 7 + (s >> 3)) % l.length];
   const old = wet ? ['furi', 'none'] : tight ? ['furi', 'furi', 'none'] : ['kaji', 'kusushi', 'komuso', 'keiko', 'kodomo', 'furi', 'miko', 'keiko', 'kusushi'], now = wet || tight ? ['jitensha', 'robo', 'kaisha'] : ['ryoko', 'jitensha', 'robo', 'kaisha', 'kaji', 'kodomo', 'kusushi', 'ryoko'];
   const a = pick((s * 13 % 10) / 10 < era ? now : old); if (ACTS[a] && s % 6 !== 5) out.push(a); if (dark && !wet && s % 4 === 1 && !tight) out.push('oni'); if (!wet && s % 5 === 2 && era < .75) out.push('ninja'); if (city) out.push('machi'); return out;
 }
