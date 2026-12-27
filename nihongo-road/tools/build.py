@@ -83,8 +83,9 @@ for l in open(root / 'jlpt/source/moves.txt', encoding='utf-8'):  # the moving p
 assert all(len(x) == 10 for lv in LEVELS for x in out['grammar'][lv]), [(lv, x[0], len(x)) for lv in LEVELS for x in out['grammar'][lv] if len(x) != 10][:4]
 out['deeds'] = {w: l.split(' ')[0] for l in open(root / 'jlpt/source/deeds.txt', encoding='utf-8') if l.strip() for w in l.split()[1:]}  # words that act out their meaning
 out['listening'] = json.load(open(root / 'jlpt/source/listening.json', encoding='utf-8'))
-for x in out['listening']:  # pictures are shown in a mixed order
-    if x['type'] == 'pic': import hashlib; r = x['o'][x['a']]; x['o'] = sorted(x['o'], key=lambda y: hashlib.md5((x['id'] + y).encode()).hexdigest()); x['a'] = x['o'].index(r)
+import hashlib
+for x in out['listening']:  # answers are shown in a mixed order
+    r = x['o'][x['a']]; x['o'] = sorted(x['o'], key=lambda y: hashlib.md5((x['id'] + y).encode()).hexdigest()); x['a'] = x['o'].index(r)
 
 out['sheets'] = json.load(open(root / 'jlpt/source/sheets.json', encoding='utf-8'))
 def exam(path):  # the right answer is written first; the options are then put in a fixed, mixed order
@@ -98,7 +99,7 @@ def exam(path):  # the right answer is written first; the options are then put i
             q, o, why = l.split('|'); o = o.split(';'); right = o[0]; o.sort(key=lambda x: hashlib.md5((q + x).encode()).hexdigest())
             secs[-1]['mondai'][-1]['qs'].append({'q': q, 'opts': o, 'ans': o.index(right), 'ex': why, **({'passage': passage} if passage else {})}); passage = ''
     return secs
-out['examN3'] = exam(root / 'jlpt/source/exam-n3.txt'); out['examN4'] = exam(root / 'jlpt/source/exam-n4.txt'); out['examN2'] = exam(root / 'jlpt/source/exam-n2.txt'); out['examN1'] = exam(root / 'jlpt/source/exam-n1.txt')
+out['examN3'] = exam(root / 'jlpt/source/exam-n3.txt'); out['examN4'] = exam(root / 'jlpt/source/exam-n4.txt'); out['examN2'] = exam(root / 'jlpt/source/exam-n2.txt'); out['examN1'] = exam(root / 'jlpt/source/exam-n1.txt'); out['examN2b'] = exam(root / 'jlpt/source/exam-n2-b.txt'); out['examN1b'] = exam(root / 'jlpt/source/exam-n1-b.txt')
 out['scenes'] = json.load(open(root / 'jlpt/source/scenes.json', encoding='utf-8'))
 (root / 'jlpt/data.js').write_text('// Built by tools/build.py. Word levels: Jonathan Waller (CC BY). Kanji readings and meanings: KANJIDIC, EDRDG (CC BY-SA 4.0). See CREDITS.md.\n(function (g) { const d = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '; if (typeof module === "object") module.exports = d; else g.JLPT = d })(this);\n', encoding='utf-8')
 print({k: len(v) for k, v in out.items()})

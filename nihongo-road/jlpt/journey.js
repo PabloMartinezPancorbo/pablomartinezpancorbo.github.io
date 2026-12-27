@@ -8,7 +8,7 @@ import { pitches } from './pitch.js?v=6';
 import { compare } from './compare.js?v=3';
 import { library } from './library.js?v=5';
 import { lift, verbs, isVerb } from './motion.js?v=4';
-import { examhall } from './exam.js?v=4';
+import { examhall } from './exam.js?v=5';
 const J = window.Tokaido, KEY = 'jlpt-journey', calm = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = (s, r = document) => r.querySelector(s), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }, btn = (cls, text, go) => { const b = el('button', cls, text); b.type = 'button'; if (go) b.onclick = go; return b };
 const I = { road: 'M12 21c5-5.5 7-8.6 7-11.5A7 7 0 0 0 5 9.5C5 12.4 7 15.500 12 21zM12 12a2.600 2.600 0 1 0 0-5.200 2.600 2.600 0 0 0 0 5.200z', book: 'M4 5.500C6.500 4 9.500 4 12 5.800 14.500 4 17.500 4 20 5.500V19c-2.500-1.500-5.500-1.500-8 .3C9.500 17.500 6.500 17.500 4 19zM12 5.800v13.500', play: 'M7 8h10a4 4 0 0 1 4 4.500l-.6 4a2.200 2.200 0 0 1-3.900 1L15 15.500H9l-1.500 2a2.200 2.200 0 0 1-3.900-1l-.6-4A4 4 0 0 1 7 8zM8 10.500v3M6.500 12h3M16 11v.01M17.500 13v.01', exam: 'M7 3h8l4 4v14H7zM15 3v4h4M10 13l1.700 1.700L15.500 11M10 18h6', more: 'M4 7h16M4 12h16M4 17h10', left: 'M15 5l-7 7 7 7', right: 'M9 5l7 7-7 7', x: 'M6 6l12 12M18 6L6 18', say: 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11' };
 const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
