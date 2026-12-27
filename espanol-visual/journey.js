@@ -44,14 +44,18 @@ function place() {
 }
 { const lookAt = d => { const i = Math.max(0, Math.min(deck.stops.length - 1, (look ?? spot().stop) + d)); look = i === spot().stop ? null : i; W?.peek(look); place() };
   $('.step.prev').onclick = () => lookAt(-1); $('.step.next').onclick = () => lookAt(1); }
+// a picture stands in until the 3D scene is ready: the last thing seen here, or the opening view of Sol
+const SNAP = 'espanol-camino-view', road = $('#road');
+{ let snap = null; try { snap = JSON.parse(localStorage.getItem(SNAP)) } catch { } const at = J.walked(P, deck); if (snap && Math.abs(snap.at - at) < .6 && snap.who === P.walker) road.style.backgroundImage = `url(${snap.src})`; else if (at < .6) road.style.backgroundImage = `url(${new URL('./3d/sol.webp', import.meta.url)})`; else road.classList.add('plain') }
+const keepView = () => { try { localStorage.setItem(SNAP, JSON.stringify({ at: J.walked(P, deck), who: P.walker, src: W.picture() })) } catch { } };
 (async () => {
   const cv = $('#road canvas');
   try {
-    const { world } = await import('./world.js'); W = world(cv, deck.stops, { calm, walker: P.walker }); window.EV = W;
+    const { world } = await import('./road.js'); W = world(cv, deck.stops, { calm, walker: P.walker }); window.EV = W;
     W.go(J.walked(P, deck), true); W.size(); new ResizeObserver(() => W.size()).observe(cv);
-    let lastT = performance.now(); const loop = t => { const dt = Math.min(.05, (t - lastT) / 1000); lastT = t; if (!document.hidden && pages.camino.classList.contains('on') && sheet.hidden && W.ready && !window.evHold) W.frame(dt); requestAnimationFrame(loop) };
-    await W.load(); $('#loading').hidden = true; requestAnimationFrame(loop); document.documentElement.dataset.road = 'ready';
-  } catch (e) { console.error(e); if (W?.ready) { $('#loading').hidden = true } else { $('#loading').textContent = tr('The 3D road couldn’t load on this device. Your lessons still work.') } document.documentElement.dataset.road = 'failed: ' + e.message }
+    let lastT = performance.now(), still = 0; const loop = t => { const dt = Math.min(.05, (t - lastT) / 1000); lastT = t; if (!document.hidden && pages.camino.classList.contains('on') && sheet.hidden && W.ready && !window.evHold) { W.frame(dt); if (look == null && !W.walking && !W.drag) { if ((still += dt) > 2 && still < 90) { still = 99; keepView() } } else still = 0 } requestAnimationFrame(loop) };
+    await W.load(); W.frame(0); road.classList.add('live'); $('#loading').hidden = true; requestAnimationFrame(loop); document.documentElement.dataset.road = 'ready';
+  } catch (e) { console.error(e); $('#loading').textContent = tr('The 3D road couldn’t load on this device. Your lessons still work.'); road.classList.add('plain'); document.documentElement.dataset.road = 'failed: ' + e.message }
   let from = null, at = 0; cv.addEventListener('pointerdown', e => { from = e.clientX; at = W?.drag || 0; cv.setPointerCapture(e.pointerId) }); cv.addEventListener('pointermove', e => { if (from != null && W) W.drag = Math.max(-.9, Math.min(.9, at + (e.clientX - from) * .006)) }); for (const k of ['pointerup', 'pointercancel']) cv.addEventListener(k, () => from = null); cv.addEventListener('dblclick', () => W && (W.drag = 0));
 })();
 

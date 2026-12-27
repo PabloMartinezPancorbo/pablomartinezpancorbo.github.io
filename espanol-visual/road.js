@@ -1,95 +1,24 @@
-// El Camino in 3D: a road through a stylised Madrid. The characters and the monuments are Madrid Libre's own code,
-// run here with a small stand-in for the game's city, then cut out and set down beside the road.
+// El Camino in 3D: a road through a stylised Madrid. The characters and the monuments are Madrid Libre's own,
+// prepared ahead of time by tools/espanol_bake.py so that a phone only has to download and draw them.
 import * as T from 'three';
-import { People } from '../madrid-libre/js/people.js';
-import { landmarks } from '../madrid-libre/js/landmarks.js';
-import { kio } from '../madrid-libre/js/castilla.js';
-import { grain } from '../madrid-libre/js/matter.js';
-import { U } from '../madrid-libre/js/world.js';
+import { cast, monument } from './load.js';
 
 export const GAP = 34; // metres between two stops
 export const roadX = z => Math.sin(z * .0125) * 7 + Math.sin(z * .0047 + 1.3) * 9;
 const heading = z => Math.atan2(roadX(z - 1) - roadX(z + 1), -2); // facing the way the road goes, towards -z
-const lean = z => Math.atan2(roadX(z + 1) - roadX(z - 1), 2); // the same, as a small turn from straight ahead
+export const lean = z => Math.atan2(roadX(z + 1) - roadX(z - 1), 2); // the same, as a small turn from straight ahead
 const canvas = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t };
 let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 
 // where each level's monument stands: the stop it is beside, the point of the real city that anchors it (from),
 // how far off the road that point goes, and how it is turned and scaled
-const SPOTS = {
+export const SPOTS = {
   sol: { at: 1, side: -1, from: [-905, 295], off: 25, turn: -2.2, scale: .6 },
   mayor: { at: 9, side: -1, from: [-1211, 436], off: 42, turn: .85, scale: .55 },
   cibeles: { at: 17, side: 1, from: [71, 51], off: 40, turn: 1.18, scale: .45 },
   alcala: { at: 25, side: 0, from: [368, -75], off: 0, turn: -(Math.PI / 2 + .27), scale: 1 },
   castilla: { at: 35, side: 0, from: [336, -5279.5], off: 0, turn: 12 * Math.PI / 180, scale: .42 },
 };
-// from the real city's coordinates to their place beside the road
-const placing = (k, data) => {
-  const s = SPOTS[k], z = -s.at * GAP, turn = s.turn + (s.side ? 0 : lean(z));
-  return new T.Matrix4().makeTranslation(roadX(z) + s.side * s.off, 0, z).multiply(new T.Matrix4().makeRotationY(turn)).multiply(new T.Matrix4().makeScale(s.scale, s.scale, s.scale)).multiply(new T.Matrix4().makeTranslation(-s.from[0], -(data.ground[k] || 0), -s.from[1]));
-};
-
-// ---------- the monuments, built by the game and cut apart
-const SOUTH = 446;
-const HUBS = { sol: [-890, 302, 100], mayor: [-1211, 436, 80], cibeles: [62, 28, 112], alcala: [368, -75, 36] };
-const hubAt = (x, z) => { for (const k in HUBS) { const [hx, hz, r] = HUBS[k]; if ((x - hx) ** 2 + (z - hz) ** 2 < r * r) return k } return null };
-
-// Plaza Mayor's long roof and wall triangles run past the side that is left open: cut them there, or they stick out as blades
-const ends = [new T.Box3(), new T.Box3()]; // the cross-section of each cut wing
-function clipSouth(geo, m) {
-  const p = geo.attributes.position, v = new T.Vector3(), names = Object.keys(geo.attributes), out = {}; for (const n of names) out[n] = []; let cut = false;
-  const corner = i => names.map(n => { const a = geo.attributes[n]; return Array.from(a.array.subarray(i * a.itemSize, (i + 1) * a.itemSize)) }), push = c => names.forEach((n, k) => { for (const x of c[k]) out[n].push(x) });
-  for (let i = 0; i + 2 < p.count; i += 3) {
-    const q = [0, 1, 2].map(j => { v.fromBufferAttribute(p, i + j).applyMatrix4(m); return { p: v.clone(), d: v.z - SOUTH, k: hubAt(v.x, Math.min(v.z, 480)) === 'mayor', c: null } });
-    if (!q.some(a => a.k) || !(q.some(a => a.d > 0) && q.some(a => a.d < 0))) { for (let j = 0; j < 3; j++) push(corner(i + j)); continue }
-    cut = true; q.forEach((a, j) => a.c = corner(i + j)); const poly = [];
-    q.forEach((a, j) => { const b = q[(j + 1) % 3]; if (a.d <= 0) poly.push(a.c); if (a.d < 0 !== b.d < 0) { const t = a.d / (a.d - b.d), at = a.p.clone().lerp(b.p, t); if (at.y > 9) ends[at.x < HUBS.mayor[0] ? 0 : 1].expandByPoint(at); poly.push(a.c.map((l, n) => l.map((x, y) => x + (b.c[n][y] - x) * t))) } });
-    for (let j = 1; j + 1 < poly.length; j++) { push(poly[0]); push(poly[j]); push(poly[j + 1]) }
-  }
-  if (!cut) return geo; const g = new T.BufferGeometry(); for (const n of names) { const a = geo.attributes[n]; g.setAttribute(n, new T.BufferAttribute(new a.array.constructor(out[n]), a.itemSize, a.normalized)) } return g;
-}
-
-async function monuments(data, sol, people) {
-  const grp = new T.Group(), noop = () => { };
-  const ground = (x, z) => data.ground[hubAt(x, z) || 'sol'];
-  const flat = new T.DataTexture(new Uint8Array([128, 128, 255, 255]), 1, 1); flat.needsUpdate = true;
-  const rough = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); rough.needsUpdate = true;
-  const base = { grp, C: { geo(p, u, I) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(p), 3)); if (u) g.setAttribute('uv', new T.BufferAttribute(new Float32Array(u), 2)); I = new Uint32Array(I); g.setIndex(new T.BufferAttribute(I, 1)); g.computeVertexNormals(); const n = g.attributes.normal.array; let s = 0; for (let i = 1; i < n.length; i += 3) s += n[i]; if (s < 0) { for (let i = 0; i < I.length; i += 3) { const q = I[i]; I[i] = I[i + 1]; I[i + 1] = q } g.computeVertexNormals() } return g } }, gt: { wall: { normalMap: flat, roughnessMap: rough }, pave: { normalMap: flat, roughnessMap: rough }, road: { normalMap: flat, roughnessMap: rough } }, gh: ground, hz: ground, pal: data.pal, tops: [], lamps: new Map(), trees: new Map(), seats: [], uTime: { value: 0 }, mWater: new T.MeshStandardMaterial({ color: '#2c5b5a', roughness: .1, normalMap: flat }), mPave: new T.MeshStandardMaterial({ color: '#b9ab98', roughness: .9 }), mLamp: new T.MeshStandardMaterial({ color: '#fff3d6', emissive: '#ffd89a', emissiveIntensity: .4 }),
-    thin: { add: (m, g = grp) => { g.add(m); return m }, fixed: noop }, pool(geo, mat, n, shadow) { const m = new T.InstancedMesh(geo, mat, n); m.count = 0; m.castShadow = !!shadow; grp.add(m); return m } };
-  // anything else the game would ask of its city (walls, collisions, seats) does nothing here
-  const world = new Proxy(base, { get: (o, k) => k in o ? o[k] : noop, set: (o, k, v) => (o[k] = v, true) });
-  landmarks(world, people, data.horse, { hi: false, post: false }, sol);
-  grp.updateMatrixWorld(true);
-
-  const out = {}, to = {}; for (const k in HUBS) { out[k] = new T.Group(); to[k] = placing(k, data) }
-  const v = new T.Vector3(), m4 = new T.Matrix4();
-  // Plaza Mayor is opened on its south side so the road can see in; nothing low may stand on the road itself
-  const keep = (k, src, w) => k && !(k === 'mayor' && src.z > SOUTH) && !(SPOTS[k].side && (w.x - roadX(w.z)) * SPOTS[k].side < 6);
-  const src = new T.Vector3(), w = new T.Vector3();
-  for (const o of [...grp.children]) {
-    if (o.isInstancedMesh) {
-      const by = {}; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); src.setFromMatrixPosition(m4).applyMatrix4(o.matrixWorld); const k = hubAt(src.x, src.z); if (k && keep(k, src, w.copy(src).applyMatrix4(to[k]))) (by[k] ||= []).push(i) }
-      for (const k in by) { const n = new T.InstancedMesh(o.geometry, o.material, by[k].length); by[k].forEach((i, j) => { o.getMatrixAt(i, m4); n.setMatrixAt(j, m4.premultiply(o.matrixWorld).premultiply(to[k])); if (o.instanceColor) { const c = new T.Color(); o.getColorAt(i, c); n.setColorAt(j, c) } }); out[k].add(n) }
-    } else if (o.isMesh) {
-      const geo = clipSouth(o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, o.matrixWorld), p = geo.attributes.position, by = {};
-      for (let i = 0; i + 2 < p.count; i += 3) { src.set(0, 0, 0); for (let j = 0; j < 3; j++) src.add(v.fromBufferAttribute(p, i + j).applyMatrix4(o.matrixWorld)); src.divideScalar(3); const k = hubAt(src.x, src.z); if (k && keep(k, src, w.copy(src).applyMatrix4(to[k]))) (by[k] ||= []).push(i) }
-      for (const k in by) { const g = new T.BufferGeometry(); for (const name in geo.attributes) { const a = geo.attributes[name], s = a.itemSize, arr = new a.array.constructor(by[k].length * 3 * s); by[k].forEach((i, j) => arr.set(a.array.subarray(i * s, (i + 3) * s), j * 3 * s)); g.setAttribute(name, new T.BufferAttribute(arr, s, a.normalized)) } g.applyMatrix4(o.matrixWorld).applyMatrix4(to[k]); out[k].add(new T.Mesh(g, o.material)) }
-    }
-  }
-
-  // each cut wing ends in a brick corner tower with a slate roof, like the plaza's own
-  for (const e of ends) { if (e.isEmpty()) continue; const w0 = Math.min(18, e.max.x - e.min.x + 1.6), g0 = data.ground.mayor, top = e.max.y + 2.5, x = (e.min.x + e.max.x) / 2, brick = new T.MeshStandardMaterial({ color: '#9a3d2c', roughness: .9 }), stone = new T.MeshStandardMaterial({ color: '#cfc4b2', roughness: .9 }), slate = new T.MeshStandardMaterial({ color: '#3a4150', roughness: .7 }), glass = new T.MeshStandardMaterial({ color: '#2a333d', roughness: .4 });
-    const put = (g, m, px, py, pz) => { const q = new T.Mesh(g.translate(px, py, pz).applyMatrix4(to.mayor), m); out.mayor.add(q) }, h = top - g0; put(new T.BoxGeometry(w0, h, w0), brick, x, g0 + h / 2, SOUTH); put(new T.BoxGeometry(w0 + .8, 5, w0 + .8), stone, x, g0 + 2.5, SOUTH); put(new T.BoxGeometry(w0 + 1, .8, w0 + 1), stone, x, top, SOUTH); put(new T.ConeGeometry(w0 * .74, w0 * 1.1, 4).rotateY(Math.PI / 4), slate, x, top + w0 * .55 + .3, SOUTH);
-    for (let f = 0; f * 4.2 + 8 < h; f++) for (const c of [-1, 0, 1]) { put(new T.BoxGeometry(1.5, 2.4, w0 + .3), glass, x + c * w0 * .28, g0 + 7.5 + f * 4.2, SOUTH); put(new T.BoxGeometry(w0 + .3, 2.4, 1.5), glass, x, g0 + 7.5 + f * 4.2, SOUTH + c * w0 * .28) } }
-
-  // the two leaning towers of the Puerta de Europa, at Plaza de Castilla
-  const towers = new T.Group(), W = new Proxy({ hz: () => 0, gh: () => 0 }, { get: (o, k) => k in o ? o[k] : noop });
-  const B = { W, floor: noop, add(g, mat, x, y, z, a = 0) { const q = new T.Mesh(g, mat); q.position.set(x, y, z); q.rotation.y = a; towers.add(q); return q } };
-  kio(B, { x: 292, z: -5298.3, s: 1 }); kio(B, { x: 380, z: -5260.6, s: -1 });
-  towers.applyMatrix4(placing('castilla', data)); out.castilla = towers;
-  return out;
-}
-
 export function world(cv, stops, { calm = false, walker = 'f1', onStop = () => { } } = {}) {
   const ren = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }), scene = new T.Scene(), cam = new T.PerspectiveCamera(52, 1, .5, 1500);
   ren.outputColorSpace = T.SRGBColorSpace; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.05;
@@ -151,19 +80,16 @@ export function world(cv, stops, { calm = false, walker = 'f1', onStop = () => {
   }
 
   // ---------- the people
-  const people = new People(), S = { at: 0, look: null, walking: false, ready: false, dirty: true, drag: 0 };
-  let me = null, guides = [], data = null, pos = 0, view = 0, speed = 0, last = -1, low = false, slow = 0, count = 0;
-  const dress = k => { const p = people.make(k); p.g.traverse(o => { if (o.isMesh) o.castShadow = false }); scene.add(p.g); return p };
-  S.setWalker = k => { if (!people.src?.[k] || walker === k && me) return; if (me) scene.remove(me.g); walker = k; me = dress(k); S.dirty = true };
+  const S = { at: 0, look: null, walking: false, ready: false, dirty: true, drag: 0, monuments: {}, tick: 0 };
+  let people = null, me = null, guides = [], pos = 0, view = 0, speed = 0, last = -1, low = false, slow = 0, count = 0, asked = {};
+  const dress = k => { const p = people.make(k); scene.add(p.g); return p };
+  S.setWalker = async k => { walker = k; if (!people) return; await people.load(k); if (walker !== k) return; if (me) scene.remove(me.g); me = dress(k); S.faced = false; S.dirty = true };
+  // a monument is fetched when the road comes within sight of it
+  const fetchNear = reach => Promise.all(Object.keys(SPOTS).filter(k => !asked[k] && Math.abs(SPOTS[k].at - (S.look ?? S.at)) <= reach).map(async k => { asked[k] = true; try { const g = await monument(k); await ren.compileAsync?.(g, cam, scene); scene.add(g); S.monuments[k] = g; S.dirty = true } catch (e) { asked[k] = false; throw e } }));
+  // first what the opening view needs; then, once it is on screen, the guides and the next monument
   S.load = async () => {
-    const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json() });
-    await people.load(new URL('./cast.json', import.meta.url).href); me = dress(walker); guides = [dress('f2'), dress('biz')]; S.ready = true; S.dirty = true;
-    const [d, sol] = await Promise.all([get(new URL('./monuments.json', import.meta.url)), get(new URL('../madrid-libre/sol.json', import.meta.url))]); data = d;
-    U.uGr.value = grain(128, 4);
-    const stand = { src: people.src, clips: people.clips, make: k => people.make(people.src[k] ? k : 'biz') };
-    const M = await monuments(data, sol, stand);
-    for (const k in M) scene.add(M[k]);
-    S.monuments = M; S.dirty = true;
+    const near = fetchNear(3); people = await cast(); const [, ok] = await Promise.all([S.setWalker(walker), near.then(() => true, e => console.error(e))]); S.ready = true; S.dirty = true;
+    S.rest = (async () => { for (const k of ['f2', 'biz']) { await people.load(k); guides.push(dress(k)) } S.dirty = true; await fetchNear(9).catch(() => { }); S.near = fetchNear })();
   };
 
   S.go = (s, now) => { S.at = s; S.look = null; if (now) { pos = view = s; last = -1; placed = false } S.dirty = true };
@@ -177,6 +103,7 @@ export function world(cv, stops, { calm = false, walker = 'f1', onStop = () => {
     // the camera glides to where it looks; a long way off it simply goes there, rather than rushing past the houses
     const target = S.look ?? pos, off = target - view, reach = S.walking && S.look == null ? 1 : 26 * dt / GAP;
     if (calm || Math.abs(off) > 2.5) { view = target; placed = false } else view += Math.abs(off) < .02 ? off : Math.sign(off) * Math.min(reach, Math.abs(off) * (1 - Math.exp(-dt * 3)));
+    if (S.near && ++S.tick % 60 === 0) S.near(9).catch(() => { });
     const vz = -view * GAP, vx = roadX(vz), mz = -pos * GAP, tall = cam.aspect < 1.05;
     let yaw = lean(vz), lift = 0, turn = 0;
     for (const k in SPOTS) { const s = SPOTS[k], z = -s.at * GAP, ahead = vz - z, near = T.MathUtils.clamp(1.25 - Math.abs(ahead - 30) / 40, 0, 1); if (!near) continue; lift = Math.max(lift, near * (s.side ? 1.3 : 2)); if (s.side) turn = near * T.MathUtils.clamp(Math.atan2(vx - roadX(z) - s.side * s.off * .8, ahead) - yaw, -.62, .62) }
@@ -198,6 +125,7 @@ export function world(cv, stops, { calm = false, walker = 'f1', onStop = () => {
     ren.render(scene, cam); S.dirty = false;
     if (dt > 0 && !low) { slow += dt; if (++count === 90) { if (slow / 90 > .045) { low = true; S.size() } slow = count = 0 } }
   };
+  S.picture = () => { S.frame(0); const c = document.createElement('canvas'), k = Math.min(1, 640 / cv.width); c.width = cv.width * k; c.height = cv.height * k; c.getContext('2d').drawImage(cv, 0, 0, c.width, c.height); return c.toDataURL('image/webp', .75) };
   S.info = () => ({ calls: ren.info.render.calls, triangles: ren.info.render.triangles, pos, view });
   S.size(); return S;
 }

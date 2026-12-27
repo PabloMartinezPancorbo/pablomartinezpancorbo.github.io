@@ -6,9 +6,10 @@ header{padding:14px 18px 10px;text-align:center}header h1{margin:0;font-size:cla
 main{max-width:1000px;margin:auto}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .page{display:none}.page.on{display:block}
-.road{position:relative;height:min(52vh,620px);height:min(52svh,620px);min-height:330px;background:linear-gradient(#28509c,#f4c7a1 62%,#c7ab8c);overflow:hidden}
+.road{position:relative;height:min(52vh,620px);height:min(52svh,620px);min-height:330px;background:#c7ab8c center/cover no-repeat;overflow:hidden}.road.plain:not(.live){background:linear-gradient(#a9c2ec,#f4c7a1 62%,#c7ab8c) center/cover no-repeat}
 @media(min-width:1000px){.road{border-radius:24px}}
-.road canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.road canvas{opacity:0;transition:opacity .35s;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.road.live canvas{opacity:1}.road:not(.plain) .loading{display:none}
 .loading{position:absolute;inset:auto 0 45% 0;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 6px #0008;margin:0;padding:0 20px}
 .top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
 .where{background:#fffaf2ee;border-radius:14px;padding:8px 14px;box-shadow:0 6px 20px #0002;min-width:0}.where b{display:block;font-size:19px;line-height:1.2}.where span{font-size:13px;color:var(--muted)}
