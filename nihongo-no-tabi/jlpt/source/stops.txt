@@ -5,11 +5,11 @@ nori sea|品川海苔|Seaweed was grown on poles in Shinagawa’s shallow bay.
 daruma gold|川崎大師のだるま|Daruma dolls are sold outside the great temple, Kawasaki Daishi.
 turtle dusk|浦島伝説|A local legend says the fisherman Urashima came home here from the Dragon Palace.
 rice day|程ヶ谷の坂|Fields, and the first real slope after Edo.
-teahouse gold|最初の泊まり|Many walkers from Edo spent their first night at Totsuka.
+real:daibutsu gold|鎌倉の大仏|A road to Kamakura leaves from Totsuka. Its Great Buddha has sat in the open for centuries.
 bell mist|遊行寺|Yugyō-ji, the head temple of the dancing monks of the Ji sect.
 tanabata wist|七夕まつり|Hiratsuka is known for its streamers at the Star Festival.
 stormpine rain|虎御前の雨|The “tears of Tora”: rain that falls here in early summer.
-castle dusk|小田原城|Odawara Castle guarded the road below the mountains.
+real:odawara dusk|小田原城|Odawara Castle guarded the road below the mountains.
 barrier mist|箱根の関|The strictest checkpoint on the road, high above Lake Ashi.
 torii:stone dawn|三嶋大社|Travellers thanked the gods at Mishima’s great shrine for a safe crossing.
 fish night|沼津の干物|Fish split and dried in the sea wind.
@@ -26,7 +26,7 @@ wisteria wist|藤枝の藤|Wisteria: the first kanji of the town’s name, and i
 porters day|大井川の川越し|No bridge was allowed. Porters carried travellers over the Ōi River.
 teafield gold|金谷の茶|Tea fields cover the hills above Kanaya.
 nightstone night|夜泣き石|The “stone that cries at night”, from an old mountain legend.
-castle day|掛川城|Kakegawa’s wooden keep was rebuilt in the 1990s, the old way.
+real:kakegawa day|掛川城|Kakegawa’s wooden keep was rebuilt in the 1990s, the old way.
 teahouse sea|出茶屋|Fukuroi is halfway to Kyoto. Hiroshige drew its roadside tea stall.
 ferry dusk|天竜川の渡し|Two boats waited on the sandbanks of the Tenryū River.
 kite day|浜松まつり|Giant kites fight in the wind above Hamamatsu every May.
@@ -38,7 +38,7 @@ firework fire|手筒花火|At Yoshida, men hold roaring fireworks in their arms.
 stormpine gold|御油の松並木|Hundreds of old pines still line the road at Goyu.
 lanterns night|赤坂の旅籠|Lively inns, with lamps burning late.
 kabuto day|藤川宿|Lords’ processions passed here with spears and boxes.
-castle sakura|岡崎城|Tokugawa Ieyasu was born in Okazaki Castle.
+real:okazaki sakura|岡崎城|Tokugawa Ieyasu was born in Okazaki Castle.
 iris day|八橋のかきつばた|The irises of Yatsuhashi, from a poem in the Tales of Ise.
 cloth gold|有松・鳴海絞り|Cotton tied by hand and dyed in thousands of patterns.
 torii:sea dusk|熱田の浜の鳥居|From the shrine town of Atsuta, a ferry crossed the bay.
@@ -54,7 +54,7 @@ drum day|水口曳山祭|Tall floats and fast drums fill Minakuchi each April.
 kura gold|石部宿|“Leave Kyoto, stay at Ishibe”: a day’s walk from the capital.
 rice day|うばがもち|Kusatsu’s sweet: little rice cakes under smooth bean paste.
 boats:sail dusk|琵琶湖の帆|Sails on Lake Biwa, one day from Kyoto.
-bridge gold|三条大橋|The great bridge at Sanjō: the end of the Tokaido.
+real:kiyomizu maple|清水寺の舞台|The Tokaido ends at Sanjō bridge. Kiyomizu-dera’s great wooden stage is a short walk away.
 # The Nakasendo, from Kyoto back to Edo
 oni gold|大津絵の鬼|Ōtsu’s folk prints: a demon dressed as a monk.
 boats:sail dawn|矢橋の渡し|Boats crossed Lake Biwa to save half a day’s walk.
@@ -73,7 +73,7 @@ kura day|赤坂宿|A river port where marble was shipped from the hills.
 persimmon gold|美江寺|Persimmons ripen across the plain of Mino.
 ukai night|長良川の鵜飼|Cormorants fish by firelight on the Nagara River.
 umbrella day|岐阜和傘|Kanō’s craft: umbrellas of bamboo and oiled paper.
-castle dawn|犬山城|Across the river from Unuma stands one of Japan’s oldest keeps.
+real:inuyama dawn|犬山城|Across the river from Unuma stands one of Japan’s oldest keeps.
 ferry storm|太田の渡し|The Kiso River crossing was one of the road’s hard places.
 kiln fire|美濃焼|Mino’s kilns have fired tea bowls for centuries.
 temple maple|願興寺|An old hall that the people of Mitake rebuilt themselves.
@@ -125,7 +125,7 @@ torii:red gold|氷川神社|A path of two kilometres leads to Hikawa Shrine.
 eel day|浦和のうなぎ|Grilled eel fed tired walkers at Urawa.
 cloth day|蕨の機織り|Cotton cloth was woven in Warabi.
 hackberry wist|縁切榎|A tree that is said to cut unhappy ties.
-bridge night|日本橋|Back at the bridge where you began.
+real:kaminarimon night|浅草寺の雷門|Back in Edo. North of the bridge stands the Thunder Gate, with its giant red lantern.
 # Bashō's Narrow Road
 basho night|芭蕉庵|Bashō sold his hut in Fukagawa and set out in spring 1689.
 fish dawn|矢立の初め|At Senju he wrote the first poem of the journey.
@@ -133,7 +133,7 @@ senbei day|草加せんべい|Rice crackers, grilled over charcoal.
 wisteria wist|牛島の藤|Kasukabe’s wisteria is said to be over 1,200 years old.
 reeds gold|渡良瀬の葦原|Reeds as far as you can see, near Mamada.
 smoke mist|室の八島|A shrine that old poems always link with smoke.
-nikko gold|日光東照宮|Gold leaf and carved beasts among the cedars.
+real:yomeimon gold|日光東照宮の陽明門|Nikkō’s Yōmeimon: hundreds of carvings, white lacquer and gold among the cedars.
 falls day|裏見の滝|A waterfall you could once walk behind.
 horse day|那須野の馬|A farmer lent Bashō his horse to cross the plain.
 ayu sea|黒羽の鮎|Sweetfish in the clear Naka River.
@@ -148,7 +148,7 @@ chrysanth maple|二本松の菊人形|Life-size dolls dressed in chrysanthemums.
 nightstone mist|文知摺石|A stone once used to print cloth with ferns.
 onsen storm|飯坂温泉|Bashō had a miserable night here: rain, fleas and a leak.
 peach sakura|桑折の桃|Orchards of peach blossom in April.
-castle snow|白石城|The white castle of the Katakura lords, who served Sendai.
+real:shiroishi snow|白石城|The white castle of the Katakura lords, who served Sendai.
 twinpine gold|武隈の松|A pine with two trunks from one root.
 bridge dusk|名取川|The river of many old love poems.
 tanabata wist|仙台七夕|Bamboo and bright paper streamers fill Sendai in August.
@@ -158,7 +158,7 @@ isles dawn|松島|Pines on some 260 islands in one bay.
 boats:sail sea|石巻の港|A busy harbour, where Bashō arrived by mistake.
 kura day|登米の町並み|Old white storehouses by the Kitakami River.
 mochi snow|一関の餅|A town with hundreds of ways to eat rice cakes.
-gold rain|中尊寺金色堂|A golden hall, safe from the rain since 1124.
+real:konjikido rain|中尊寺金色堂|A golden hall, safe from the rain since 1124.
 kokeshi snow|鳴子こけし|Wooden dolls that squeak when you turn the head.
 barrier rain|尿前の関|The guards were suspicious. Then came fleas, and a horse.
 safflower gold|尾花沢の紅花|Red dye flowers. A rich friend let Bashō rest here.
@@ -166,7 +166,7 @@ cliff day|立石寺|“Stillness”: cicadas sinking into the rock, in his poem.
 soba gold|大石田のそば|Buckwheat noodles, served in a long wooden box.
 float fire|新庄まつり|Floats that act out old legends, under lanterns.
 boats:river storm|最上川|“Gathering the rains of early summer”, the river ran fast.
-pagoda:5 snow|羽黒山五重塔|A five-storey pagoda alone among giant cedars.
+real:haguro snow|羽黒山五重塔|A five-storey pagoda alone among giant cedars.
 moonfield snight|月山|He climbed to 1,984 metres and saw the moon.
 tengu fire|湯殿山|A holy place that nobody may describe.
 castle sea|鶴岡|A castle town with sacred mountains behind it.
@@ -178,7 +178,7 @@ salmon day|村上の鮭|Salmon hang in rows under the eaves, drying in the wind.
 sake snight|新潟の酒|Snow water and good rice make fine sake.
 torii:red mist|弥彦神社|A shrine at the foot of a holy mountain.
 milkyway night|天の河|“Rough sea”: the Milky Way stretches over Sado Island.
-castle sakura|高田の夜桜|Near Naoetsu, thousands of lit cherry trees round a moat.
+real:takada sakura|高田の夜桜|Near Naoetsu, thousands of lit cherry trees round a moat.
 yukiguni snow|高田の雁木|Covered walks keep the snow off the street.
 jade sea|糸魚川のヒスイ|Jade has been found on this shore since ancient times.
 stormsea storm|親不知|Between cliff and waves, even parent and child could not look back.
@@ -192,11 +192,11 @@ onsen maple|山中温泉|Bashō loved these baths, and stayed over a week.
 fox mist|大聖寺|He and his friend Sora, now parted, slept here one night apart.
 zen snow|永平寺|Dōgen’s Zen temple, silent under old cedars.
 paperfan day|越前和紙|Echizen has made fine paper for 1,500 years.
-torii:red night|氣比神宮|A great red gate, on the night of the harvest moon.
+real:kehi night|氣比神宮|A great red gate, on the night of the harvest moon.
 shells dusk|種の浜|Tiny pink shells on an autumn beach.
 boats:river gold|水の都・大垣|The end of the Narrow Road: a boat, and a parting.
 # The eighty-eight temples of Shikoku
-gate:red sakura|一番札所|Pilgrims put on white robes here and begin.
+real:ryozenji sakura|一番札所|Pilgrims put on white robes here and begin.
 cedar day|長命杉|A cedar that Kōbō Daishi is said to have planted.
 well gold|黄金の井戸|See your face in the golden well, and you’ll live to ninety-two.
 kannon mist|三十三観音|Thirty-three small Kannon stand in a quiet corridor.
@@ -226,12 +226,12 @@ steps gold|まっ縦の坂|A slope so steep they call it “straight up”.
 holestone day|穴の開いた石|People with bad ears offer stones with holes.
 moss mist|土佐の苔寺|A garden of moss, and a roof of thin wooden tiles.
 torii:stone gold|土佐神社|The great Tosa Shrine stands right next door.
-pagoda:5 maple|竹林寺|A tall wooden pagoda, on a hill of wisdom.
+real:chikurinji maple|竹林寺|A tall wooden pagoda, on a hill of wisdom.
 isles sea|禅師峰寺|Strange rocks above the open Pacific.
 helmet dusk|長宗我部元親|The warlord of Tosa is remembered here.
 rice gold|五穀の種|Daishi is said to have sown five grains from China.
 falls day|清瀧寺|A clear waterfall, and the home of Tosa paper.
-pagoda:3 sea|青龍寺|Daishi threw a holy tool from China, and it landed here.
+real:shoryuji sea|青龍寺|Daishi threw a holy tool from China, and it landed here.
 ceiling dusk|天井絵|575 paintings on the ceiling, given by ordinary people.
 turtle storm|足摺岬|The southern cape: camellias, cliffs and a big stone turtle.
 turtle maple|赤亀の鐘|A red turtle carried this bell up from the Dragon Palace.
@@ -270,7 +270,7 @@ steps:540 mist|弥谷寺|540 steps, up to Buddhas cut into the cliff.
 sleepstone gold|西行の昼寝石|The poet Saigyō took naps on this stone.
 angel dawn|捨身ヶ嶽|The boy Kūkai leapt from a cliff, and angels caught him.
 rabbit night|甲山寺|Daishi built a great pond nearby in three months.
-pagoda:5 gold|善通寺|Kōbō Daishi was born here.
+real:zentsuji gold|善通寺|Kōbō Daishi was born here.
 rosary dusk|願かけの大数珠|Pull the giant beads, and make your wish.
 kannon dawn|二百五十五体の観音|255 bronze Kannon line the way in.
 isles dusk|瀬戸大橋|The great bridge over the Inland Sea is in view.
