@@ -16,12 +16,14 @@ The goal: everything a learner needs for each JLPT level, taught in context, wit
 | Older, shorter papers | 6 | 2 | |
 | Listening scenes with pictures | 12 | 30 | 20 |
 | Kanji to take apart, build and write | all | all | all |
+| Kanji with a story for the sound | all | all | all |
 | Cheat sheet for exam day | done | done | done |
 
 Next, in this order:
 
-1. Longer listening scenes, stories for N5 and N3, and pictures for the words that only have kanji tiles.
-2. N2, then N1, each on its own road.
+1. Drawings for the other 179 kanji parts (31 have one).
+2. Longer listening scenes, stories for N5 and N3, and pictures for the words that only have kanji tiles.
+3. N2, then N1, each on its own road.
 
 Practice comes from another study app of Pablo’s: six full papers, the drills, eight listening stories and their recordings (`tools/practice.js`). The official JLPT recordings, the papers built on them and the anime lessons stay out of this public site.
 

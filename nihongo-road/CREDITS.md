@@ -9,4 +9,5 @@ There is no official JLPT word list. These levels are the usual estimates.
 - **Stroke drawings:** [KanjiVG](https://kanjivg.tagaini.net) by Ulrich Apel, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Coordinates were rounded and strokes grouped into parts. The files in `jlpt/strokes` are shared under the same licence.
 - **Full papers A and B, drills, listening stories:** written with AI for another study app of Pablo’s. They follow the JLPT’s format and are not official papers.
 - **Recorded voices:** made with ElevenLabs for the same app.
+- **Kanji sound stories, part descriptions and part drawings:** written and drawn for this app.
 - **Pitch accent:** [Kanjium](https://github.com/mifunetoshiro/kanjium) by Uros O. and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Only the first pattern of each word is kept. `jlpt/pitch.json` is shared under the same licence.
