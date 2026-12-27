@@ -2,7 +2,7 @@
 // These follow old Japanese mask types (Noh, kyogen, kagura, festival foxes). Each design is our own.
 // Mask space: x from -1 to 1, y from -1 (chin) to 1 (brow), z towards the viewer. One unit is half a face.
 import * as T from './vendor/three.module.min.js';
-import { kit, merge } from './landmarks.js?v=2';
+import { kit, merge } from './landmarks.js?v=3';
 const PI = Math.PI, clamp = T.MathUtils.clamp, G = (x, y, cx, cy, sx, sy, h) => h * Math.exp(-(((x - cx) / sx) ** 2) - ((y - cy) / sy) ** 2), two = (x, y, cx, cy, sx, sy, h) => G(Math.abs(x), y, cx, cy, sx, sy, h);
 const GOLD = '#f0b93c', INK = '#17131f', IVORY = '#f3ead6';
 
