@@ -337,3 +337,6 @@
 今から宿題をやる。|いまからしゅくだいをやる。|I’ll do my homework now. (casual)|やる
 りっぱなお寺ですね。|りっぱなおてらですね。|What a splendid temple.|りっぱ
 今朝は零度でした。|けさはれいどでした。|It was zero degrees this morning.|零
+好きな色は赤です。|すきないろはあかです。|My favourite colour is red.
+黒のペンで書いてください。|くろのペンでかいてください。|Please write with a black pen.
+駅の横に花屋があります。|えきのよこにはなやがあります。|There is a flower shop next to the station.
