@@ -64,7 +64,7 @@ function makeDeck({ kana, n5: a, n4: b, extra }) {
       for (const w of waiting) if (left.has(w) && w.word.includes(k.kanji) && [...w.word].every(c => !mine.has(c) || got.has(c))) word(w); // a word comes only after its kanji
       while (given < free.length * (i + 1) / ks.length) word(free[given++]);
     });
-    const lessons = extra && extra.grammar[region] || []; lessons.forEach(([jp, en, s, kanaText, translation, wrong, hook, tone, scene], i) => out.splice(Math.round((i + .6) * (out.length + lessons.length - i) / lessons.length), 0, { id: 'g:' + region + ':' + jp, type: 'grammar', region, jp, readings: [jp], en, sentence: s, kana: kanaText, translation, wrong: wrong.split(','), hook, tone, scene, say: s.replace(/[[\]]/g, '') }));
+    const lessons = extra && extra.grammar[region] || []; lessons.forEach(([jp, en, s, kanaText, translation, wrong, hook, tone, scene, move], i) => out.splice(Math.round((i + .6) * (out.length + lessons.length - i) / lessons.length), 0, { id: 'g:' + region + ':' + jp, type: 'grammar', region, jp, readings: [jp], en, sentence: s, kana: kanaText, translation, wrong: wrong.split(','), hook, tone, scene, move, say: s.replace(/[[\]]/g, '') }));
     if (region === 'n3') out.slice(0, Math.round(out.length * 33 / 69)).forEach(c => { c.region = 'n3a' }); if (region === 'n2') out.slice(0, Math.round(out.length * 32 / 67)).forEach(c => { c.region = 'n2a' });
     out.forEach(add);
   }
