@@ -19,4 +19,4 @@ async def main():
         for k, x in out.items():
             z = gzip.compress(base64.b64decode(x['b64']), 9, mtime=0); (ROOT / f'espanol-visual/3d/{k}.bin').write_bytes(z); print(k, x['verts'], 'points', x['parts'], 'parts', len(z) // 1024, 'KB')
         await b.close()
-asyncio.run(main())
+if __name__ == '__main__': asyncio.run(main())

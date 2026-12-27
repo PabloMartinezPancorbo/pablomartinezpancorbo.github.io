@@ -6,11 +6,12 @@
 <title>Español Visual: El Camino hacia la fluidez</title>
 <meta name="description" content="Spanish from A1 to C1 on a 3D walk through Madrid: forty stops of words and grammar, spaced review, level exams and DELE A1 practice.">
 <meta name="google" content="notranslate">
-<link rel="preload" as="image" href="3d/sol.webp" fetchpriority="high">
+<link rel="preload" as="image" href="3d/opening.webp" media="(max-aspect-ratio: 999/1000)" fetchpriority="high">
+<link rel="preload" as="image" href="3d/opening-wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
 <meta name="theme-color" content="#f6ead9">
-<link rel="preload" as="style" href="journey.css?v=5">
+<link rel="preload" as="style" href="journey.css?v=6">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<link rel="modulepreload" href="journey.js?v=5">
+<link rel="modulepreload" href="journey.js?v=6">
 <link rel="modulepreload" href="engine.js">
 <link rel="modulepreload" href="curriculum.js">
 <link rel="modulepreload" href="i18n.js">
@@ -25,27 +26,27 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js">
 <style>
 body{margin:0;background:#f6ead9}
-#intro{position:fixed;inset:0;z-index:20;overflow:hidden;background:linear-gradient(#3f5fa8,#a9b6df 38%,#f6c9a0 64%,#f3b27c 74%,#c98f62 74.2%,#b97d54);display:grid;justify-items:center;cursor:pointer;animation:i-gone .4s 14s forwards;touch-action:none}
-#intro.out{opacity:0;transform:scale(1.25);transition:opacity .55s,transform .65s ease-in;pointer-events:none}
-#intro h1{margin:16vh 0 0;font:700 clamp(38px,12vw,76px)/1.05 "Iowan Old Style",Georgia,serif;color:#fffaf2;text-shadow:0 4px 24px #2a213066;text-align:center;z-index:2}
-#intro h1 b{display:inline-block;opacity:0;transform:translateY(40px) rotate(8deg);animation:i-in .6s cubic-bezier(.2,1.5,.4,1) forwards;animation-delay:calc(var(--n)*45ms)}
-#intro h1 .v{color:#ffd98a}#intro p{margin:0;font:600 17px system-ui,sans-serif;letter-spacing:.06em;color:#fffaf2;opacity:0;animation:i-fade .7s .8s forwards;grid-row:2;align-self:start;padding-top:8px;z-index:2;text-shadow:0 1px 8px #2a213088}
-#intro{grid-template-rows:auto 1fr}
-#intro .sun{position:absolute;left:50%;top:74%;width:min(56vw,300px);aspect-ratio:1;border-radius:50%;background:radial-gradient(#fff3cf 30%,#ffd98a 60%,#ffc27a);transform:translate(-50%,0);animation:i-sun 2.2s cubic-bezier(.2,.7,.3,1) forwards}
-#intro .far,#intro .near{position:absolute;left:0;bottom:26%;height:26vh;width:max-content;display:flex;animation:i-pan 26s linear infinite}#intro .far{fill:#8d7fb0;opacity:.55;height:17vh;animation-duration:52s}#intro .near{fill:#4a3a68}#intro .far svg,#intro .near svg{height:100%;display:block;flex:none}
-#intro .floor{position:absolute;inset:74% 0 0;background:#c98f62;overflow:hidden}#intro .floor:after{content:"";position:absolute;left:-120px;right:-120px;top:34%;height:8px;background:repeating-linear-gradient(90deg,#f6dcb8 0 56px,#0000 56px 120px);animation:i-dash .9s linear infinite}
-#intro .walk{position:absolute;left:50%;top:78%;height:21vh;transform:translate(-50%,-78%);z-index:3}#intro .walk svg{height:100%;overflow:visible;animation:i-bob .45s ease-in-out infinite alternate}
-#intro .l1,#intro .l2,#intro .a1,#intro .a2{transform-box:view-box;animation:i-leg .9s ease-in-out infinite alternate}#intro .l1,#intro .l2{transform-origin:50px 100px}#intro .a1,#intro .a2{transform-origin:50px 52px}#intro .l2,#intro .a1{animation-direction:alternate-reverse}
-@keyframes i-in{to{opacity:1;transform:none}}@keyframes i-fade{to{opacity:1}}@keyframes i-sun{to{transform:translate(-50%,-78%)}}@keyframes i-pan{to{transform:translateX(-50%)}}@keyframes i-dash{to{transform:translateX(-120px)}}@keyframes i-bob{to{transform:translateY(-3%)}}@keyframes i-leg{from{transform:rotate(-27deg)}to{transform:rotate(27deg)}}@keyframes i-gone{to{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){#intro *{animation:none!important;opacity:1!important}#intro h1 b{transform:none}#intro .sun{transform:translate(-50%,-78%)}#intro .far{opacity:.55!important}}
+#intro{position:fixed;inset:0;z-index:20;overflow:hidden;background:linear-gradient(#8d7ba6,#e9b9b0 38%,#f3c79c 62%,#b98a6c);cursor:pointer;animation:i-gone .4s 14s forwards;touch-action:none}
+#intro.out{opacity:0;transform:scale(1.12);transition:opacity .55s,transform .65s ease-in;pointer-events:none}
+#intro .film{position:absolute;inset:0;background:url(3d/opening.webp) center/cover;animation:i-push 9s cubic-bezier(.2,.6,.3,1) both}#intro video{width:100%;height:100%;object-fit:cover;display:block}
+#intro .film:after{content:"";position:absolute;inset:0;background:linear-gradient(#2c1f4acc,#2c1f4a55 26%,#0000 46%)}
+#intro .name{position:absolute;left:0;right:0;top:10vh;top:10svh;text-align:center}
+#intro h1{margin:0;font:700 clamp(44px,14.5vw,92px)/1 "Iowan Old Style",Georgia,serif;color:#fffaf2;text-shadow:0 4px 30px #1b1030aa}
+#intro h1 b{display:inline-block;opacity:0;transform:translateY(36px);filter:blur(8px);animation:i-in .7s cubic-bezier(.2,.9,.3,1) forwards;animation-delay:calc(var(--n)*45ms)}#intro h1 .v{color:#ffd98a}
+#intro p{margin:12px 0 0;font:600 17px system-ui,sans-serif;letter-spacing:.06em;color:#fffaf2;opacity:0;animation:i-fade .7s .8s forwards;text-shadow:0 1px 10px #1b1030cc}
+@media(min-aspect-ratio:1/1){#intro .film{background-image:url(3d/opening-wide.webp)}#intro .film:after{background:linear-gradient(90deg,#2c1f4acc,#2c1f4a44 45%,#0000 62%)}#intro .name{left:7vw;right:auto;top:50%;transform:translateY(-50%);text-align:left}#intro h1{font-size:clamp(44px,8.500vw,120px)}}
+@keyframes i-in{to{opacity:1;transform:none;filter:none}}@keyframes i-fade{to{opacity:1}}@keyframes i-push{from{transform:scale(1.07)}}@keyframes i-gone{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro *{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}@media(min-aspect-ratio:1/1){#intro .name{transform:translateY(-50%)!important}}}
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><h1><b style="--n:0">E</b><b style="--n:1">s</b><b style="--n:2">p</b><b style="--n:3">a</b><b style="--n:4">ñ</b><b style="--n:5">o</b><b style="--n:6">l</b><br><b class=v style="--n:7">V</b><b class=v style="--n:8">i</b><b class=v style="--n:9">s</b><b class=v style="--n:10">u</b><b class=v style="--n:11">a</b><b class=v style="--n:12">l</b></h1><p>El Camino hacia la fluidez</p><i class="sun"></i><div class="far"><svg class="art" viewBox="0 0 1400 200" aria-hidden="true"><path d="M0 200V120h40v-18h50v18h30V96h46v24h24v80zM230 200v-70h90V92h12V72h10V56l12-14 12 14v16h10v20h12v38h92v70zM500 200v-86h14V96h30l28-20 28 20h30v18h14v86h-24v-46a12 12 0 0 0-24 0v46h-10v-50a14 14 0 0 0-28 0v50h-10v-46a12 12 0 0 0-24 0v46zM690 200v-96h50v96zM748 200v-74h44v74zM820 200V108h22V78l9-16 9 16v30h30V66h12V44l10-18 10 18v22h12v42h30V78l9-16 9 16v30h22v92zM1040 200 1068 40h44l-28 160zM1200 200 1172 40h-44l28 160zM1230 200v-82h46v-20h40v20h34v82zM1370 200v-60h30v60z"/></svg><svg class="art" viewBox="0 0 1400 200" aria-hidden="true"><path d="M0 200V120h40v-18h50v18h30V96h46v24h24v80zM230 200v-70h90V92h12V72h10V56l12-14 12 14v16h10v20h12v38h92v70zM500 200v-86h14V96h30l28-20 28 20h30v18h14v86h-24v-46a12 12 0 0 0-24 0v46h-10v-50a14 14 0 0 0-28 0v50h-10v-46a12 12 0 0 0-24 0v46zM690 200v-96h50v96zM748 200v-74h44v74zM820 200V108h22V78l9-16 9 16v30h30V66h12V44l10-18 10 18v22h12v42h30V78l9-16 9 16v30h22v92zM1040 200 1068 40h44l-28 160zM1200 200 1172 40h-44l28 160zM1230 200v-82h46v-20h40v20h34v82zM1370 200v-60h30v60z"/></svg></div><div class="near"><svg class="art" viewBox="0 0 1400 200" aria-hidden="true"><path d="M0 200V120h40v-18h50v18h30V96h46v24h24v80zM230 200v-70h90V92h12V72h10V56l12-14 12 14v16h10v20h12v38h92v70zM500 200v-86h14V96h30l28-20 28 20h30v18h14v86h-24v-46a12 12 0 0 0-24 0v46h-10v-50a14 14 0 0 0-28 0v50h-10v-46a12 12 0 0 0-24 0v46zM690 200v-96h50v96zM748 200v-74h44v74zM820 200V108h22V78l9-16 9 16v30h30V66h12V44l10-18 10 18v22h12v42h30V78l9-16 9 16v30h22v92zM1040 200 1068 40h44l-28 160zM1200 200 1172 40h-44l28 160zM1230 200v-82h46v-20h40v20h34v82zM1370 200v-60h30v60z"/></svg><svg class="art" viewBox="0 0 1400 200" aria-hidden="true"><path d="M0 200V120h40v-18h50v18h30V96h46v24h24v80zM230 200v-70h90V92h12V72h10V56l12-14 12 14v16h10v20h12v38h92v70zM500 200v-86h14V96h30l28-20 28 20h30v18h14v86h-24v-46a12 12 0 0 0-24 0v46h-10v-50a14 14 0 0 0-28 0v50h-10v-46a12 12 0 0 0-24 0v46zM690 200v-96h50v96zM748 200v-74h44v74zM820 200V108h22V78l9-16 9 16v30h30V66h12V44l10-18 10 18v22h12v42h30V78l9-16 9 16v30h22v92zM1040 200 1068 40h44l-28 160zM1200 200 1172 40h-44l28 160zM1230 200v-82h46v-20h40v20h34v82zM1370 200v-60h30v60z"/></svg></div><div class="floor"></div><div class="walk"><svg class="art" viewBox="0 0 100 180" aria-hidden="true" stroke-linecap="round" stroke-width="13" fill="none"><path class="a2" d="M50 56l3 24 11 18" stroke="#a8604f" stroke-width="10"/><path class="l2" d="M50 100l1 34-3 34 9 1" stroke="#1d3350"/><path class="l1" d="M50 100l1 34-3 34 9 1" stroke="#294a72"/><path d="M50 56v40" stroke="#d9786a" stroke-width="26"/><path class="a1" d="M50 56l3 24 11 18" stroke="#e48d7e" stroke-width="10"/><circle cx="52" cy="24" r="15" fill="#e8b48f"/><path d="M38 34c-6-22 8-30 18-26 8 3 10 10 9 13-8-4-15-2-17 3-1 6-3 10-10 10z" fill="#2a2130"/></svg></div></div>
-<link rel="stylesheet" href="journey.css?v=5">
+<div id="intro" aria-hidden="true"><div class="film"></div><div class="name"><h1><b style="--n:0">E</b><b style="--n:1">s</b><b style="--n:2">p</b><b style="--n:3">a</b><b style="--n:4">ñ</b><b style="--n:5">o</b><b style="--n:6">l</b><br><b class=v style="--n:7">V</b><b class=v style="--n:8">i</b><b class=v style="--n:9">s</b><b class=v style="--n:10">u</b><b class=v style="--n:11">a</b><b class=v style="--n:12">l</b></h1><p>El Camino hacia la fluidez</p></div></div>
+<script>// the still shows first; the film follows, unless less motion or less data was asked for
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) { const v = document.createElement('video'); v.muted = v.loop = v.playsInline = v.autoplay = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.disablePictureInPicture = true; v.src = innerWidth >= innerHeight ? '3d/opening-wide.mp4' : '3d/opening.mp4'; v.style.opacity = 0; v.onplaying = () => v.style.opacity = 1; document.querySelector('#intro .film').append(v); v.play().catch(() => { }) }</script>
+<link rel="stylesheet" href="journey.css?v=6">
 <header><h1 lang="es">Español <span>Visual</span></h1><p lang="es">El Camino hacia la fluidez</p></header>
 <main id="main"></main>
 <noscript><style>#intro{display:none}</style><p style="text-align:center">This app needs JavaScript. <a href="clasico.html">Open the classic exercises</a>.</p></noscript>
-<script type="module" src="journey.js?v=5"></script>
+<script type="module" src="journey.js?v=6"></script>
 </body>
 </html>

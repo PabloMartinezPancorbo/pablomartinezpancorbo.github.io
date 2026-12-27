@@ -1,6 +1,6 @@
 # Notices for Español Visual
 
-- Walkers, guides and their animations and the horse (in `3d/`) come from Microsoft Rocketbox, under the MIT licence below.
+- Walkers, guides and their animations and the horse (in `3d/`, and the walker in the opening film) come from Microsoft Rocketbox, under the MIT licence below.
 - Palace walls in `3d/cibeles.bin` come from building data by Ayuntamiento de Madrid and Dirección General del Catastro, via the Madrid Interactive Atlas by Daniel Almazán, under the terms of each source.
 - Monuments and scenery is built from `../madrid-libre/`, used here by its owner. See `../madrid-libre/LICENSE.md`.
 - 3D: three.js (MIT).
