@@ -1,0 +1,2606 @@
+現像|このフィルムを現像してもらえますか。|Can I have this film developed?
+原則|ずっと昔からこの原則は認められてきた。|Years ago this principle was widely recognized.
+見地|この見地からすると、君の言うことは正しい。|From this point of view, you are right.
+現地|現地企業でのインターンシップを体験する。|I'm going to do an internship at a local company.
+限定|切符の数は限定されていた。|The number of tickets was limited.
+原点|原点を中心とする半径2の円と，直線 y = x − 1 の交点を求めよ。|Consider a circle of radius 2 centered at the origin. Find its points of intersection with the line y = x - 1.
+原典|その翻訳は原典に忠実だ。|The translation is true to the original.
+原爆|広島の原爆ドームを訪れた。|I visited the Atomic Bomb Dome in Hiroshima.
+原文|あの翻訳は原文に忠実だそうだ。|That translation is said to be true to the original.
+厳密|彼らは船長の命令を厳密に実行した。|They carried out the captain's order to the letter.
+賢明|あなたが彼女と別れるのは賢明である。|You will do well to leave her.
+倹約|彼は金をためるため何年間もけちけち倹約した。|He pinched and scraped for many years to save money.
+原油|その油井はたくさんの原油を産出する。|The well delivers a great deal of oil.
+兼用|この書斎は客間兼用だ。|I also use this study for receiving guests.
+権力|王は権力を奪われた。|The king was shorn of his power.
+言論|私はあらゆる人の言論に賛成だ。|I stand for freedom of speech for everyone.
+故～|故山田氏の功績をたたえる。|We honour the work of the late Mr Yamada.
+語彙|読書は語彙を増やすのに役に立つ。|Reading helps you build up your vocabulary.
+恋する|ピーターはその子を恋するようになった。|Peter fell in love with the girl.
+甲|書類では、一方を甲、もう一方を乙と呼ぶ。|In documents one party is “A” and the other “B”.
+～光|日光が部屋いっぱいに入ってくる。|Sunlight fills the room.
+好意|リッチ氏は彼女の好意に感謝した。|Mr Rich acknowledged her favor.
+行為|彼は自分の行為を正当化しようとしている。|He is trying to justify his act.
+合意|彼らは休戦条件で合意した。|They agreed on cease-fire terms.
+工学|戦後日本は科学と工学に大いに進歩した。|Since the war, Japan has advanced greatly in science and technology.
+抗議|私はこれを抗議と解釈した。|I interpreted this as a protest.
+合議|合議で方針を決めた。|We settled the policy by discussion.
+皇居|王家の家族は皇居に住んでいる。|The royal family lives in the Imperial Palace.
+好況|好況と不況は交互に来る。|Good times alternate with bad.
+鉱業|鉱業はチリの主要な収入源の一つである。|Mining is one of the main sources of wealth in Chile.
+興業|祖父は興業会社を起こした。|My grandfather founded an industrial company.
+高原|高原を散歩するのは楽しい。|It's pleasant to take a walk on the plateau.
+交互|好況と不況は交互に来る。|Good times alternate with bad.
+煌々と|月は煌々と輝いていた。|The moon was shining brightly.
+考古学|彼は考古学者の助手である。|He is an archeologist's assistant.
+工作|彼は工作に熟練している。|He is skilled in handicraft.
+耕作|３００年間、彼らは周囲の土地を耕作してきた。|For three hundred years they have farmed the surrounding land.
+鉱山|この鉱山は来月閉山になる。|This mine will close down next month.
+講習|集中講習で私のフランス語は驚くほど上達した。|The intensive course did wonders for my French.
+口述|秘書はボスが口述するのを受けた。|The secretary took dictation from her boss.
+控除|税務署は控除を認めた。|The tax agent allowed the deduction.
+交渉|労働組合は経営陣と交渉している。|The labor union is negotiating with the owners.
+高尚|彼は趣味が高尚です。|He has elegant tastes.
+向上|彼の英語力は著しく向上した。|He has made remarkable progress in English.
+行進|道は行進にさしつかえない。|The way is free for an advance.
+香辛料|この料理には香辛料がたくさん使われている。|This dish uses a lot of spices.
+降水|今日の降水確率は八十パーセントだ。|The chance of rain today is eighty percent.
+洪水|洪水がその村を飲み込んでしまった。|The flood overwhelmed the village.
+合成|この写真は合成だ。|This photo is a composite.
+公然|その国は公然と核武装するとおどしている。|That country has openly threatened to go nuclear.
+抗争|新聞は２党間の抗争を報じた。|The newspaper reported friction between the two parties.
+構想|彼女が建設的な構想を持つ。|She has constructive ideas.
+後退|自動車の売れ行きは年度末に後退しました。|Automobile sales suffered a setback at the end of the financial year.
+光沢|この指輪は光沢をうしなった。|This ring lost its luster.
+公団|公団は建設計画の入札を募集した。|The corporation invited bids for the construction project.
+好調|滑り出しが好調なら事は半ば成就したのに等しい。|Well begun is half done.
+口頭|刑事はその場で彼の口頭証言を書き取った。|The detective took down his oral testimony on the spot.
+講読|大学で古典の講読を受けている。|I’m taking a classics reading course at university.
+購読|あなたは何か雑誌を購読していますか。|Do you subscribe to any magazines?
+購入|チケット購入に必要な個人情報をインプットする。|To purchase a ticket, you need to enter your personal details.
+公認|この記録は公認された。|This record was made official.
+光熱費|冬は光熱費がかさむ。|Heating and lighting bills mount up in winter.
+購買|お客様の今後の購買需要を明らかにしようとしています。|We are trying to clarify your future procurement requirements.
+好評|その劇は好評を得た。|The play got a favorable notice.
+交付|授業料の補助金が交付された。|I got a grant for my tuition.
+公募|市が新しい名前を公募した。|The city invited the public to suggest a new name.
+巧妙|あのピアニストは巧妙でよく知られている。|That pianist is known for his skill.
+公用|彼は公用で大阪に行った。|He went to Osaka on official business.
+小売|小売商人は卸しで仕入れて小売りで売る。|A retail merchant buys wholesale and sells retail.
+効率|彼は事務効率をよくする案を出した。|He put forward a plan for improving office efficiency.
+公立|その当時、どこの公立の学校にもネイティブの英語の先生などいませんでした。|At the time there were no native English speakers teaching in any public school.
+護衛|彼は多数の護衛を連れて旅行した。|He traveled with a large escort.
+コーナー|ランナーはコーナーを回ってホームストレッチへ入った。|The runners rounded the corner into the homestretch.
+小柄|彼らはその少女は小柄だと言った。|They described the girl as being small.
+小切手|この小切手を現金にしてくれますか。|Can you cash this check for me?
+国産|この店の肉はすべて国産だ。|All the meat in this shop is from Japan.
+国定|ここは国定公園に指定されている。|This is a quasi-national park.
+告白|彼は私を好きになったと告白した。|He confessed that he had fallen in love with me.
+国防|国防のため大きな額が計上された。|A considerable amount of money was appropriated for the national defense.
+国有|この森は国有地だ。|This forest is state land.
+極楽|温泉に入ると、まるで極楽だ。|Getting into a hot spring is like paradise.
+国連|国連はその国際問題を扱うだろう。|The United Nations will deal with that international problem.
+焦げ茶|彼はこげ茶色の髪をしていた。|He had dark brown hair.
+語源|これらの語は同じ語源から出ている。|These words are derived from the same root.
+心地|くつろげば、自信に満ちて心地もよくなります。|If you are at ease, you are feeling confident and comfortable.
+心得|彼には自分が悪かったことを認めるぐらいの心得もなかった。|He didn't have the decency to admit that he was wrong.
+心掛け|行間を読むように心がけてみよう。|Let's try to read between the lines.
+心掛ける|私はいつでも真実を言うように心がけている。|I always try to tell the truth.
+志|何事をするにも志が大切。|The will is as good as the deed.
+志す|このコーヒー店には芸術家を志すものが足しげく通う。|This coffee shop is frequented by aspiring artists.
+心強い|僕には警察よりも何よりもみんながいてくれることの方が心強いのですよ。|For my part, having you lot with me is more reassuring than the police or anything!
+心細い|一人で夜道を歩くのは心細い。|Walking alone at night is unsettling.
+試み|私たちの試みはすべて無駄だった。|All our attempts were in vain.
+試みる|全ての手段が試みられたわけではない。|Every means has not been tried.
+快い|私は昨夜快く眠った。|I slept comfortably last night.
+誤差|我々は誤差を見込んで余裕をとっておいた。|We left a margin for error in our estimates.
+ございます|ご親切誠にありがとうございます。|Thank you for your kindness.
+孤児|人々はその孤児を哀れんだ。|People took pity on the orphan.
+こじれる|話し合いがこじれてしまった。|The talks went sour.
+梢|小鳥が梢で鳴いている。|A small bird is singing in the treetop.
+個性|彼はすばらしい個性を持っている。|He has a wonderful personality.
+戸籍|彼女はまだ夫の戸籍に入っていない。|She has not yet had her name entered in her husband's family.
+古代|古代インカの時代に、アメリカ大陸でもっとも大きい都市であった。|In the days of the ancient Incas, it was the largest city in America.
+こたつ|こたつで寝ちゃったら風邪引くのはあたりまえ。自己管理がなっていない。|Of course you'll catch a cold if you fall asleep under the kotatsu. You have to learn to take care of yourself.
+こだわる|彼は材料にこだわる料理人だ。|He’s a cook who’s particular about ingredients.
+誇張|その報告ではホールの収容能力が誇張されていた。|The report exaggerated the capacity of the hall.
+滑稽|彼はこっけいな性質の人だ。|He is of a humorous turn of mind.
+国交|それ以来カナダとイランの国交は断絶している。|Since then, diplomatic relations between Canada and Iran have been suspended.
+骨董品|このテーブルは貴重な骨董品だ。|This table is a priceless antique.
+固定|このテーブルはがたつく。しっかり固定させてくれ。|This table is shaky. Make it stay firm.
+事柄|君の関する事柄ではない。|That is no business of yours.
+孤独|私はこの上なくさびしく、孤独だ。|I am as sad and lonely as can be.
+ことごとく|計画はことごとく失敗した。|Every one of the plans failed.
+言付け|留守中に言付けはありましたか。|Were there any messages while I was out?
+殊に|今年の夏は殊に暑い。|This summer is especially hot.
+粉々|花びんは粉々になった。|The vase broke into fragments.
+好ましい|この映画は、子供に好ましくない影響を与えるかもしれない。|This movie may have an undesirable influence on children.
+碁盤|京都の道は碁盤の目のようだ。|Kyoto’s streets are laid out like a go board.
+個別|あらゆる事態を個別に分析する必要がある。|Every situation requires individual analysis.
+ごまかす|笑ってごまかさないでください。|Don’t laugh it off.
+細やか|愛情こまやかな老夫婦を見るのはいいものだ。|It is pleasant to watch a loving old couple.
+コマーシャル|あのコマーシャルってインパクト強いね。特に、音楽が耳に残るよ。|That commercial makes a strong impression - especially the music. It stays in your head.
+込める|心を込めて歌った。|I sang from the heart.
+コメント|あなたの報告書に目を通し、コメントを書いておきました。|I've looked through your report and made some notes on it.
+籠もる|彼は私に愛情のこもった手紙をくれた。|He sent me an affectionate letter.
+固有|羽は鳥に固有のものだ。|Feathers are peculiar to birds.
+暦|マヤ暦には、19の月があります。|The Mayan calendar has 19 months.
+凝らす|目を凝らして暗闇を見た。|I strained my eyes in the dark.
+孤立|この地域はきわめて孤立している。|This area is extremely isolated.
+懲りる|これで彼女も懲りるだろう。|This will teach her a lesson.
+凝る|父は盆栽に凝っている。|My father is really into bonsai.
+根気|この種の仕事には大変な根気が必要とされる。|This sort of work calls for a lot of patience.
+根拠|その噂は全く根拠がなかった。|The rumor was completely without foundation.
+混血|この犬は二つの種類の混血だ。|This dog is a cross between two breeds.
+昆虫|趣味は昆虫を集めることです。|My hobby is collecting insects.
+根底|この議論の根底には、問題としている規則が言語に存在するという仮説がある。|Basic to the argument is the assumption that the rules in question are present in the language.
+混同|欲望を愛と混同するな。|Don't confuse desire with love.
+コントラスト|その洋服は赤と白のコントラストが美しい。|The dress has a beautiful contrast between red and white.
+コントロール|感情をコントロールするのは難しい。|It’s hard to control your feelings.
+コンパス|私はコンパスで円を描いた。|I drew a circle with compasses.
+根本|想像力は、すべての文明の根本である。|Imagination is the root of all civilization.
+財|彼は努力によって財を成した。|He has made a fortune through hard work.
+再会|ああ、彼らはいつ再会するだろうか。|Ah, when will they meet again?
+災害|嵐は、多くの災害を引き起こした。|The storm caused a lot of damage.
+細菌|この化学薬品は細菌の繁殖を防ぐだろう。|This chemical will prevent germs from breeding.
+細工|彼らの最高の技術は木工細工に見られた。|Their highest skill was woodworking.
+採掘|彼らは石油の採掘を行うつもりだった。|They intended to drill for oil.
+サイクル|睡眠には九十分のサイクルがある。|Sleep runs in ninety-minute cycles.
+採決|彼らはその動議について採決をした。|They took a vote on the motion.
+再建|その城は、１４８５年に全焼して、再建されなかった。|The castle, burnt down in 1485, was not rebuilt.
+再現|映画は江戸の町を再現した。|The film recreated old Edo.
+財源|新しい制度の財源が足りない。|There isn’t enough funding for the new system.
+在庫|申し訳ありませんが、在庫がありません。|I'm afraid we are out of stock.
+採算|その事業もやがては採算が取れるようになるだろう。|The business will pay in due course.
+サイズ|このサイズは私には大きすぎます。|This size is too large for me.
+再生|録音が終わったらそれを再生して聞かせてください。|Please play it back for me after you've finished the recording.
+財政|現在のその市の財政は芳しくない。|The present state of the city's finances is not good.
+最善|それが私たちが今できる最善の方法だ。|That's the best way we can do now.
+採択|その委員会はその提案を採択した。|The committee adopted the plan.
+栽培|彼女は庭でトマトを栽培している。|She grows tomatoes in her garden.
+再発|そういう事故は再発するおそれがある。|Such an accident is likely to happen again.
+細胞|動物の体は細胞でできている。|Animal bodies are made up of cells.
+採用|彼はその仕事に志願し採用された。|He applied for the job and got it.
+遮る|彼女は手で目から日差しを遮った。|She used her hand to screen the sunlight from her eyes.
+さえずる|朝早くから鳥がさえずっている。|Birds have been chirping since early morning.
+冴える|満月が空にさえている。|A full moon is shining bright in the sky.
+竿|竿にシーツを全部干しました。|I put all of the sheets to dry on the pole.
+栄える|善人必ずしも栄える者でない。|Not all good men will prosper.
+差額|差額はありますか。|Is there a difference?
+杯|みんなで杯を上げた。|We all raised our cups.
+逆立ち|逆立ちをした時に首がガクンとなりました。|My neck snapped when I did a headstand.
+詐欺|彼女は詐欺の罪を犯している。|She is guilty of fraud.
+削減|彼女は支出を徐々に削減した。|She pared down her expenditures.
+錯誤|試行錯誤を重ねて完成した。|It was finished through trial and error.
+作戦|タイムをとって作戦を練ろう。|Let's take time out to elaborate a strategy.
+叫び|彼女の叫びが警察を呼び寄せた。|Her scream brought the police.
+捧げる|彼は平和のために一生を捧げた。|He dedicated his life to peace.
+差し掛かる|交渉はとても微妙な段階にさしかかっている。|The negotiations are at a very delicate stage.
+指図|時計が人間の行動を指図する。|The clock dictates man's movements.
+差し出す|赤ん坊は小さな手を差し出した。|The baby held out his tiny hand.
+差し支える|夜更かしは明日の仕事に差し支える。|Staying up late will get in the way of tomorrow’s work.
+授ける|私は水でバプテスマを授けている。|I baptize with water.
+摩する|ひざを摩すると、少し楽になった。|Rubbing my knee eased it a little.
+定まる|やっと天候が定まった。|The weather has settled at last.
+定める|職員の選考に関する規則を次のように定める。|Rules in connection with staff selection are set as follows.
+座談会|座談会で若者の意見を聞いた。|We heard young people’s views at a round-table talk.
+雑|お客が雑な作りのスタンドに座って靴を磨いてもらっている。|A customer is having his shoes shined on a slapped-together stand.
+雑貨|あそこでは多くのタイプの食品や雑貨を売っている。|They sell many types of food and grocery products.
+殺人|殺人事件を扱った小説だ。|It’s a novel about a murder case.
+察する|この手紙から察すると彼は立腹しているようだ。|I gathered from this letter that he was angry.
+雑談|ぜひ雑談でもしにいらしてください。|You must come and have a chat with us.
+さっと|編集者は原稿にさっと目を通した。|The editor glanced over the manuscript.
+さっぱりする|風呂に入ってさっぱりした。|I feel fresh after my bath.
+悟る|彼はついに自分の誤りを悟った。|At last, he realized his error.
+座標|地図の座標を入力した。|I entered the map coordinates.
+さほど|誠実さほど重要なものはない。|Nothing is more important than sincerity.
+サボる|彼らはいつも学校をサボっています。|They always escape from school.
+寒気|彼女は寒気を防ぐために厚いコートを着ていた。|She was wearing a thick coat against the chill.
+侍|『うぐいす侍』人間愛とユーモア溢れる侍物語。|"The Nightingale Samurai" is a samurai tale full of humanity and humour.
+さも|彼はさもうれしそうに笑った。|He laughed as if he were truly delighted.
+作用|日光は皮膚に作用する。|The sunbeam acts upon the skin.
+障る|彼女の行動は本当に私の神経に障った。|Her behavior really got on my nerves.
+酸|その物質は酸で処理しなければならない。|The substance must be treated with acid.
+山岳|ついに病気で疲れた男たちは彼が待っている山岳都市に到着した。|Finally, the sick, tired men reached the mountain town where he was waiting.
+参議院|古参議員たちは、選挙で参議院の議席を失いそうになりました。|The old guard was nearly voted out of the Upper House.
+産休|９月３０日から１０月１４日まで産休を取ります。|I'm taking maternity leave from September 30th to October 14th.
+残金|残金は６月３０日までに御支払いします。|We will pay this amount by June 30.
+産後|女性は産後すぐに亡くなった。|The woman died shortly after giving birth.
+残酷|怪物は残酷な微笑みを浮かべた。|The monster's smile was cruel.
+産出|この畑は良質の作物を産出する。|These fields produce fine crops.
+参照|１０項を参照して下さい。|Please refer to paragraph ten.
+参上|腰痛のため、小泉さんのパーティー に参上いたしません。|Due to my lumbago, I won't be able to attend Koizumi's party.
+残高|私の預金残高はどうなっていますか。|What's the balance of my account?
+サンタクロース|彼はサンタクロースの扮装をした。|He got himself up as Santa Claus.
+桟橋|昔ここには桟橋があったんだ。|There used to be a pier here.
+賛美|外国人は富士山を賛美する。|Foreigners admire Mt. Fuji.
+山腹|僕らの大学の校舎は、今福岡市の北部の山腹に建築中です。|Our university building is now under construction on a hillside in the north of Fukuoka.
+産婦人科|最近、産婦人科の不足が問題になっているね。|Recently, shortages of obstetrics and gynecology specialists have become a problem.
+産物|コーヒーはブラジルの主要産物である。|Coffee is Brazil's main product.
+山脈|私は山脈を見た。|I saw a chain of mountains.
+仕上がり|素敵な仕上がりだわ。|You have done a wonderful job.
+仕上|仕上にもう一度色を塗る。|I paint it once more to finish.
+仕上げる|ユミは１日でそれを仕上げられません。|Yumi can't finish it in a day.
+飼育|彼は牛の飼育の仕方を知った。|He learned how to raise cattle.
+強いて|これと言って趣味はないんですが、強いて言えば、音楽鑑賞ですかね。|I don't know if you'd call it a hobby, but to stretch it a little, you could say music appreciation is my hobby.
+シート|車のシートを倒して休んだ。|I put the car seat back and rested.
+ジーパン|兄は私にジーパンをくれた。|My brother gave me a pair of jeans.
+仕入れる|私達は原料をマレーシアから仕入れている。|We get the materials from Malaysia.
+強いる|彼らは我々に服従を強いた。|They enforced obedience upon us.
+潮|潮が引いて、砂浜が広くなった。|The tide went out and the beach grew wider.
+歯科|駅前に新しい歯科ができた。|A new dental clinic opened by the station.
+自我|彼らは喜びのあまりすっかり自我をわすれた。|They were quite beside themselves with joy.
+自覚|彼は社会人としての自覚に欠ける。|He lacks consciousness that he is a member of society.
+仕掛|このおもちゃには面白い仕掛がある。|This toy has a clever mechanism.
+仕掛ける|彼はその動物をとらえるためにわなをしかけた。|He set a trap to catch the animal.
+しかしながら|しかしながら、品物の数が誤っていました。|However, the quantity was not correct.
+色彩|雄のくじゃくは尾の羽毛が色彩豊かである。|The male peacock has colorful tail feathers.
+式場|式場は花で飾られていた。|The ceremony hall was decorated with flowers.
+しきたり|彼はそのしきたりをよく知っている。|He is acquainted with the custom.
+事業|彼女は社会福祉事業に従事している。|She is engaged in social work.
+軽蔑|私は彼をひどく軽蔑している。|I have a fine contempt for him.
+経歴|彼はビジネスの経歴がある。|He has a background in business.
+経路|感染の経路を調べている。|They’re tracing the route of infection.
+けがらわしい|そんなけがらわしい金は受け取れない。|I can’t accept such dirty money.
+劇団|その劇団は３幕ものの劇を上演した。|The company presented a three-act play.
+激励|あなたの激励の言葉に励まされました。|Your words of encouragement meant a lot to me.
+ゲスト|その部屋のゲストは２０人いた。|The guests in the room were twenty in number.
+獣|原始人はどう猛な獣を見ておびえた。|The primitive man was frightened at the sight of a savage beast.
+決|多数決で決を採ります。|We’ll decide by a majority vote.
+決意|彼女は私に自分の決意を知らせてくれた。|She informed me of her decision.
+結核|昔は結核で亡くなる人が多かった。|Many people used to die of tuberculosis.
+決議|その集会はいかなる核武装にも抗議することを決議した。|The assembly voted to protest against any nuclear armament.
+結合|これらの州は結合して１つの国になった。|These states were united into one nation.
+決算|その会社は毎年３月に決算をする。|The company closes its books at the end of March.
+月謝|このスイミングスクールの毎月の月謝はいくらですか。|How much is the monthly fee of this swimming school?
+決勝|決勝まで残った走者は５人だった。|Five runners reached the finals.
+結晶|彼は海水から塩を結晶させて取り出した。|He crystallized salt from seawater.
+結成|ボート競技に参加する為に新チームが結成された。|A new team was formed in order to take part in the boat race.
+結束|チームの結束が強まった。|The team drew closer together.
+げっそり|彼は病気でげっそりやせた。|Illness left him gaunt.
+決断|決断の日は近い。|The day of decision is at hand.
+月賦|このテレビを月賦で買った。|I bought this TV on the installment plan.
+欠乏|知識は欠乏しており、知恵はさらに乏しい。|Knowledge is scarce; wisdom is scarcer.
+蹴飛ばす|ごめん！蹴飛ばすつもりじゃなかったんだ。|I'm so sorry. I didn't mean to kick you.
+けなす|人の作品を簡単にけなすな。|Don’t run down people’s work so easily.
+煙たい|あの人は煙たい。|I feel awkward in his presence.
+煙る|タバコで煙った空気を部屋から出して、新鮮な空気を入れてちょうだい。|Let this smoky air out of the room and let some fresh air in.
+家来|殿様は家来に米を配った。|The lord gave rice to his retainers.
+下痢|下痢止めです。|Here's some medicine for diarrhea.
+権威|学生たちは権威に反抗した。|The students revolted against authority.
+兼業|この村は兼業農家が多い。|Many farmers in this village have a second job.
+原形|ギリシャ人たちは幾何学の理論的原形を作った。|The Greeks made theoretical models of geometry.
+原型|この建物は原型をとどめていない。|This building has lost its original form.
+権限|何の権限で私に出て行けと言うのだ。|Who are you to tell me to get out?
+現行|現行の法律は人種の多様性を考慮していない。|Existing legislation does not take diversity of races into account.
+健在|両親ともに健在とは限らない。|Neither of my parents are alive.
+原作|そのドラマは原作と違っている。|The drama differs from the original story.
+検事|検事は誘導尋問をした。|The prosecutor asked me a leading question.
+原子|鉄の原子番号は26です。|The atomic number of iron is 26.
+元首|各国の元首が集まった。|Heads of state gathered.
+原書|この本は原書の要約版です。|This book is abridged from the original.
+懸賞|懸賞ってほんとに当たるのかね。|Think I'll actually win the prize?
+健全|母子ともに健全です。|Mother and child are both doing well.
+元素|元素記号Ｈは水素をあらわす。|The chemical symbol H indicates hydrogen.
+同調|その計画では彼に同調できました。|We went with him on that plan.
+到底|あなたの話は到底真実だと思えない。|I can't possibly think your story is true.
+動的|動的な変化をグラフで表す。|The graph shows the dynamic changes.
+尊い|愛より尊い物はない。|Nothing is as precious as love.
+貴い|命は何よりも貴い。|Life is precious above all.
+同等|１メートルは１ヤードとは完全に同等ではない。|A meter is not quite equivalent to a yard.
+堂々|彼はその式典で堂々と振る舞った。|He bore himself well at the ceremony.
+尊ぶ|イギリス人は自由を尊ぶ国民である。|The English set a high value on freedom.
+どうにか|私はどうにか家族を養っている。|I manage to support my family.
+投入|敵は新兵力を投入した。|The enemy flung fresh troops into the battle.
+導入|いまだにインターネットの導入を検討している会社がある。|Some companies are still debating whether to get Internet access.
+当人|当人のいないところで悪口を言うべきでない。|You shouldn't speak ill of a man behind his back.
+同封|彼女は小切手を同封して私に送ってくれた。|She sent me the enclosed check.
+逃亡|その少年たちは逃亡を試みたが失敗した。|The boy attempted an escape, but failed.
+冬眠|どうして人間は冬眠しないのですか？|Why don't people hibernate?
+同盟|二つの国は同盟を結んだ。|The two countries formed an alliance.
+どうやら|どうやら食べ過ぎたみたいだ。|I'm afraid I've eaten too much.
+動力|そのボートは動力にモーターを使用している。|The boat uses a motor for the power.
+登録|彼らは彼を陪審員として登録した。|They enrolled him as a jury member.
+討論|私たちはとても活発な討論をした。|We had a very vigorous debate.
+遠ざかる|船は岸壁からしだいに遠ざかって行った。|The boat moved slowly away from the quay.
+遠回り|もし遠回りでなければポストに入れてください。|Please drop it in the mail if it's not out of your way.
+トーン|私は事務所にストーン氏を訪ねていった。|I called for Mr Stone at the office.
+とかく|人はとかく他人をうらやむものだ。|People do tend to envy others.
+とがめる|うそをついて、気がとがめた。|I lied, and it weighed on my conscience.
+時折|私は時おり学校で彼に会う。|I meet him at school now and then.
+とぎれる|会話がとぎれて、静かになった。|The conversation broke off and it went quiet.
+研ぐ|彼はナイフを研いでいました。|He was sharpening a knife.
+特技|特技はどこでも寝られることです。|My special skill is being able to sleep anywhere.
+独裁|国民は独裁に反対した。|The people opposed the dictatorship.
+特産|りんごはこの県の特産だ。|Apples are this prefecture’s speciality.
+独自|どの民族も独自の神話を持っている。|Every nation has its own myths.
+特集|次号では離婚について特集します。|The next issue will feature articles on divorce.
+独占|彼は独占に反対していた。|He was opposed to monopolies.
+独創|彼の作品は独創的だ。|His work is original.
+得点|ハーフタイムでの得点はどうでしたか。|What was the score at halftime?
+特派|新聞社の特派員として海外へ行く。|He’s going abroad as a newspaper correspondent.
+特有|この習慣は日本に特有のものである。|This custom is peculiar to Japan.
+遂げる|浪士は本懐を遂げた。|The rōnin attained their long-cherished ambition.
+年頃|大体君と同じ年頃の若い娘だった。|She was a young girl about your age.
+戸締り|あと、戸締りよろしくな。|I'll leave you to lock up.
+途上|その国は、民主国家への途上にある。|The country is on the way to becoming a democratic nation.
+土台|この家は土台がしっかりしている。|This house has a solid foundation.
+途絶える|大雪で交通が途絶えた。|The traffic was interrupted by the heavy snow.
+特許|新しい技術の特許を取った。|We obtained a patent for the new technology.
+特権|彼は特権を乱用したに違いない。|He must have abused the privilege.
+とっさに|とっさに子どもの手をつかんだ。|I grabbed the child’s hand on instinct.
+突如|突如、空が暗くなった。|All of a sudden the sky went dark.
+突破|彼らは敵陣を突破しようと試みた。|They attempted to break through the enemy line.
+土手|花々が土手に咲いた。|Blossoms have come out on the embankment.
+届|会社に欠勤の届を出した。|I handed in a notice of absence at work.
+滞る|支払いを滞る原因となるような問題があるのですが。|I have run into a problem that is causing the delay of my payment.
+整える|私たちはスキーの装備を整えた。|We fitted ourselves out for skiing.
+唱える|彼は減税を唱えた。|He advocated reduction of taxes.
+殿様|城には殿様が住んでいた。|A lord lived in the castle.
+土俵|力士が土俵に上がった。|The wrestler stepped into the ring.
+扉|その扉は永久に閉ざされた。|The door was closed for good.
+溝|ボールが溝に落ちた。|The ball fell into the ditch.
+徒歩|駅から徒歩五分です。|It’s five minutes’ walk from the station.
+土木|兄は土木の仕事をしている。|My brother works in civil engineering.
+とぼける|とぼけても無駄だよ。|It’s no use playing innocent.
+乏しい|この国には石油が乏しい。|Oil is scarce in this country.
+富|神は私に富をお恵みくださった。|God has blessed me with riches.
+富む|その土壌は腐植に富んでいます。|That soil is rich in humus.
+共稼ぎ|アメリカでは多くの夫婦が収支をあわせるため共稼ぎをしている。|Many couples in America both work to make ends meet.
+伴う|この仕事は危険を伴う。|This job involves danger.
+共働き|「少しうちに寄っていかない？」「いいの？」「うち共働きで親は遅いの」|"Want to drop round my place?" "Can I?" "My parents come home late as they both work."
+ドライ|彼にはドライなユーモアはわかりませんよ。|He doesn't have a dry sense of humor.
+ドライクリーニング|スーツをドライクリーニングに出した。|I had my suit dry-cleaned.
+ドライバー|このドライバーは小さすぎて役に立たない。|This screwdriver is too small to be any use.
+ドライブイン|街道沿いのドライブインで昼食をとった。|We had lunch at a roadside restaurant.
+トラブル|私はトラブルに巻き込まれた。|I was involved in the trouble.
+トランジスター|トランジスターの発明は新時代を画した。|The invention of the transistor marked a new era.
+とりあえず|とりあえずビールをください。|A beer to start with, please.
+取扱|この荷物は取扱に注意してください。|Handle this package with care.
+取り扱う|算数は数を取り扱う。|Arithmetic deals with numbers.
+鳥居|鳥居と言うと、階段を上がったところにあった赤いオブジェ？|By 'Torii' you mean that red objet d'art at the top of the steps?
+取り替え|古いタイヤを新しいのと取り替えて。|Replace the old tires with new ones.
+取り組む|そろそろ本気で仕事に取り組むころだよ。|It is time you get down to work.
+取締り|駐車違反の取締りが厳しくなった。|The crackdown on illegal parking has got tougher.
+取り締まる|警察がスピード違反を取り締まる。|The police clamp down on speeding.
+取り調べる|事件の原因を取り調べるために実情調査委員会が作られた。|A fact-finding committee was set up to determine the cause of the incident.
+取り立てる|王は人民から税を厳しく取り立てた。|The king exacted taxes from his people.
+取り次ぐ|受付が電話を取り次いだ。|The receptionist put the call through.
+取り付ける|壁に棚を取り付けた。|I fixed a shelf to the wall.
+取り除く|私は庭から雑草を取り除いた。|I rid the garden of the weeds.
+取引|その会社とは長い取引がある。|We’ve done business with that company for years.
+取り巻く|記者たちが大臣を取り巻いた。|Reporters surrounded the minister.
+取り混ぜる|大小取り混ぜて十個入っている。|There are ten in it, large and small mixed.
+取り戻す|私たちは、失った時間を取り戻さなくてはならない。|We must make up for lost time.
+取り寄せる|お取り寄せいたしましょうか。|Would you like me to order it?
+ドリル|これはドリルではない。|This isn't a drill.
+とろける|口の中でチョコレートがとろける。|The chocolate melts in your mouth.
+鈍感|概してエリート達は批判に対して鈍感である。|On the whole, the elite are not sensitive to criticism.
+とんだ|彼は非常に想像力にとんだ作家です。|He is a very imaginative writer.
+度忘れ|私は彼女の名前を度忘れした。|For a moment I forgot what her name was.
+問屋|そうは問屋がおろさないぞ。|You won't get it so easily.
+内閣|内閣は辞職するそうだ。|They say the Cabinet will resign.
+乃至|北アメリカでは１つの家に１つないし２つの車庫があるのはよくあることだ。|It is quite common in North America for homes to have a one or two-car garage.
+内緒|この話は内緒にしてください。|Please keep this a secret.
+内心|平気な顔をしたが、内心は不安だった。|I looked calm but was uneasy inside.
+内蔵|このカメラはマイクを内蔵している。|This camera has a built-in microphone.
+ナイター|私はよくテレビでナイターを見る。|I often watch night games on TV.
+内部|この図解は地球の深い内部を示している。|The illustration shows the deep interior.
+内乱|イングランドはかつて内乱で分裂したことがあった。|England was once torn by civil war.
+内陸|彼は中国の内陸を旅行しました。|He traveled through inland China.
+苗|彼は種からトマトの苗を育てた。|He raised tomato plants from seed.
+なおさら|難しいと言われると、なおさらやりたくなる。|Being told it’s hard makes me want to do it all the more.
+流し|彼は流しのタクシーを止めた。|He hailed a cruising taxi.
+長々|社長は長々と話し続けた。|The president talked on and on.
+中程|バスの中ほどへ詰めて下さい。|Move into the bus, please!
+渚|渚で貝を拾った。|I picked up shells at the water’s edge.
+嘆く|過ぎたことを嘆いても仕方がない。|There’s no use lamenting the past.
+投げ出す|運転手は運転台からもんどり打って投げ出された。|The driver was thrown from his seat head over heels.
+仲人|あの夫婦は私たちの仲人です。|That couple is our go-between.
+和やか|オフィスにはなごやかな雰囲気がある。|There is a friendly atmosphere in the office.
+名残|町には江戸の名残がある。|Traces of old Edo remain in the town.
+情け|旅は道連れ世は情け。|No road is long with good company.
+情深い|祖母は情深い人だった。|My grandmother was a kind-hearted person.
+詰る|世の中をなじる者は世の中からなじられる。|He who rebukes the world is rebuked by the world.
+名高い|その教授はシェークスピアの研究で名高い。|The professor is noted for his study of Shakespeare.
+雪崩|雪崩で道路がふさがった。|The road was blocked by an avalanche.
+懐く|この犬はこの猫よりも私たちになつく。|This dog is more attached to us than this cat.
+名付ける|彼女は子猫をジャガーと名付けた。|She called the kitten "Jaguar".
+何気ない|彼女はその本に何気なく目をやった。|She took a casual glance at the book.
+なにとぞ|なにとぞよろしくお願いいたします。|I humbly ask for your kind support.
+なにより|健康がなによりです。|Health matters more than anything.
+ナプキン|生理用ナプキンはどこにありますか。|Where are the sanitary napkins?
+名札|自分の荷に名札を付けたけれども、すぐに取れてしまった。|I attached my name-tag to my baggage, but it soon came off.
+生臭い|まな板が生臭いです。|The chopping board smells fishy.
+生温い|その水、生ぬるいよ。|The water is lukewarm.
+生身|生身の人間だから、疲れることもある。|I’m only flesh and blood, so I do get tired.
+鉛|鉛と金とでは、どちらが重いんですか。|Which is heavier, lead or gold?
+滑らか|このテーブルの表面は滑らかだ。|This table has a smooth surface.
+嘗める|猫がミルクを嘗めている。|The cat is lapping up milk.
+悩ましい|彼女は悩ましい目つきで僕を見た。|She looked at me seductively.
+悩ます|そんなささいなことで私を悩まさないでくれ。|Don't bother me with such trifles.
+悩み|それはぜいたくな悩みだよ。|Gee, I wish I had that problem.
+並びに|住所並びに氏名を書いてください。|Please write your address and full name.
+成り立つ|このクラスは３５名の生徒から成り立っている。|This class is made up of thirty-five pupils.
+なるたけ|なるたけ早く来てください。|Please come as soon as you can.
+慣れ|彼女は料理をするのに慣れている。|She is used to cooking.
+馴々しい|初対面なのに馴々しい人だ。|He’s overfamiliar for someone I’ve just met.
+ナンセンス|それは、いくぶんナンセンスな趣きの楽しさがあった。|It was a delightful bit of nonsense.
+何だか|彼のねらいが何だかわかってきた。|I began to see what he was getting at.
+なんだかんだ|彼は、なんだかんだ言って支払いを延期した。|He delayed payment on some pretext or other.
+荷|船はその港で荷を下ろされた。|The ship was unloaded at the port.
+似通う|あなたと私の悩みは似通っている。|Your problem and mine are similar.
+にきび|にきびができた。|I’ve got a pimple.
+賑わう|この町は以前ほどにぎわっていない。|This city is not so busy as it used to be.
+憎しみ|恋は盲目。憎しみもまたしかり。|Love is blind. Hatred is also blind.
+肉親|彼女は肉親の一人を失った。|She lost one of her flesh and blood.
+肉体|肉体は滅んでいく。|The flesh is mortal.
+逃げ出す|その男は町から逃げ出した。|The man got away from the city.
+西日|僕の部屋は西日をまともにうける。|The afternoon sun comes directly into my room.
+滲む|ドレスを洗ったら色がにじんだ。|The color ran when the dress was washed.
+にせ物|このかばんはにせ物だった。|This bag turned out to be a fake.
+日夜|看護婦たちは、日夜患者の世話をしている。|The nurses attend to the patient day and night.
+荷造り|荷作りはもう終わりましたか。|Have you finished packing yet?
+担う|この梱包材が断熱機能を担っている。|This packaging material provides heat insulation.
+鈍る|テレビは創造力を鈍らせる力がある。|Television can dull our creative power.
+にも関わらず|雨にも関わらず、大勢が集まった。|Many people came in spite of the rain.
+ニュアンス|その言葉には微妙なニュアンスがある。|This word has a subtle nuance to it.
+ニュー|スティービー・ワンダーのニューアルバムはありますか。|Do you have Stevie Wonder's new album?
+入手|これらの品目は入手がかなり困難だ。|These items are rather hard to obtain.
+入賞|その少女はリサイタルでのすばらしい踊りで、入賞した。|The girl took the cake for her wonderful dancing at the recital.
+入浴|私は１日おきに入浴する。|I take a bath every other day.
+尿|いつもより尿の回数が多いです。|I urinate more often than usual.
+認識|美の認識は倫理の検査となり得る。|The perception of beauty is a moral test.
+妊娠|姉は妊娠五か月だ。|My sister is five months pregnant.
+任務|大使はその任務に対して責任がある。|The ambassador is responsible for the assignment.
+任命|私たちはウッド氏を議長に任命した。|We appointed Mr Wood chairman.
+抜かす|は？グダグダ抜かすんじゃねぇ。それでもオトコか。|Huh? Don't be so whiny! And you call yourself a man!
+抜け出す|あ、みんなには内緒だよ？寮を夜中に抜け出すのは厳罰だからね？|Oh, that's a secret, OK? Because slipping out of the dorm in the night is severely punished.
+主|この家の主はだれですか。|Who is the master of this house?
+沼|その沼にはサギがたくさん住んでいる。|Lots of herons live in the marsh.
+音色|このギターは音色があっている。|The guitar is in tune.
+値打ち|この車は修理するだけの値打ちはない。|It isn't worth repairing this car.
+ネガ|古い写真のネガが見つかった。|We found the negatives of the old photos.
+寝かせる|彼女は子供をそっと寝かせた。|She laid the child down gently.
+ねじまわし|ねじまわしで椅子を直した。|I fixed the chair with a screwdriver.
+捩れる|コードが捩れている。|The cord is twisted.
+妬む|彼は君の成功をねたんでいる。|He begrudges you your success.
+ねだる|子どもがおもちゃをねだる。|The child begs for a toy.
+熱意|彼女は自分の仕事にぜんぜん熱意を示さない。|She shows no zeal for her work.
+熱湯|ポットに熱湯をいっぱい入れてください。|Please fill the teapot with boiling water.
+熱量|食べ物の熱量を計算する。|I work out the calories in the food.
+粘り|この米は粘りがある。|This rice is sticky.
+粘る|最後まで粘って勝った。|We hung on to the end and won.
+値引き|価格を値引きする店もあります。|Some stores discount the price.
+根回し|大統領は辞任する前にお金に困らないように根回しした。|The president made certain that he lined his pockets before he resigned.
+眠たい|その薬を飲むと私はとても眠たくなりました。|The medicine made me very sleepy.
+練る|タイムをとって作戦を練ろう。|Let's take time out to elaborate a strategy.
+念|その光景を見て私は驚異の念にうたれた。|The sight struck me with wonder.
+年賀|年賀状を五十枚書いた。|I wrote fifty New Year’s cards.
+念願|念願の家を買った。|I bought the house I’d always wanted.
+年号|1989年1月昭和天皇の没後、年号が「平成」と改まりました。|The emperor passed away in January of 1989. Therefore, the name of the era changed from Showa to Heisei.
+燃焼|この種の汚染物質は主として自動車エンジンの燃焼から生まれる。|Pollutants like this derive mainly from the combustion of fuel in car engines.
+年長|年長の息子たちは今は父親からまったく独立している。|The elder sons are now quite independent of their father.
+燃料|この暖房装置は石油を燃料とする。|This heating system burns oil.
+年輪|年輪で木の年が分かる。|You can tell a tree’s age by its rings.
+ノイローゼ|本物のノイローゼの奴がノイローゼだなんて自称するのかね？|Do you think real neurotics really go and call themselves such?
+農耕|この地域では昔から農耕が行われてきた。|Farming has been done here since long ago.
+農場|農場は川の３マイル向こうにある。|The farm is three miles beyond the river.
+農地|彼は高い農地代を払わなければならなかった。|He had to pay a high rent for his farm.
+納入|授業料は今月中に納入してください。|Please pay the tuition within this month.
+逃す|この好機を逃すな。|Don't let this chance slip by.
+逃れる|責任から逃れようことはできない。|You can't back out of your responsibilities.
+軒並|物価が軒並上がった。|Prices went up across the board.
+望ましい|その会合には出席されることが望ましい。|It is desirable that you should attend the meeting.
+乗っ取る|飛行機が乗っ取られた。|A plane was hijacked.
+のどか|のどかな春の日だ。|It’s a peaceful spring day.
+罵る|彼女はさんざん私の事をののしった。|She called me many terrible things.
+延べ|わが戦闘機の延べ出撃機数は平均１日４３０機であった。|Our fighters averaged 430 missions a day.
+飲み込む|洪水がその村を飲み込んでしまった。|The flood overwhelmed the village.
+乗り込む|ロンドン行きの列車に乗り込んだ。|I got on the train for London.
+刃|私のナイフの刃は、とても鋭い。|My knife has such a fine edge.
+～派|私は朝はパン派だ。|I’m a bread-for-breakfast person.
+バー|二人の男はバーで飲んでいた。|The two men were drinking in a bar.
+把握|そのスピーチの要点は把握できた。|I was able to grasp the main points of the speech.
+廃棄|政府はこれらの法規を廃棄すべきである。|The government should do away with these regulations.
+配給|戦時中政府は肉を配給にした。|The government rationed meat during the war.
+ばい菌|手にはばい菌がたくさん付いている。|There are lots of germs on your hands.
+配偶者|彼女は彼が貧しいときも彼を支えるすばらしい配偶者だった。|She was an excellent spouse who stood by him through poverty.
+拝啓|手紙は「拝啓」で始まる。|The letter begins with “Dear Sir”.
+背景|木は空を背景にして黒く見えた。|The trees looked black against the sky.
+背後|彼の背後には資産家が控えている。|He has a wealthy supporter behind him.
+廃止|その制度は去年廃止された。|That system was abolished last year.
+拝借|ちょっとお知恵を拝借願えませんか？|Could you give me some advice?
+排除|暴力は排除しなければならない。|We must do away with violence.
+賠償|彼は怪我の賠償として多額の金を受け取った。|He received a large sum of money in compensation for his injury.
+排水|学校はプールの水を月一回排水する。|The school drains the pool once a month.
+敗戦|敗戦のうわさが広まった。|Rumors of defeat were abroad.
+配置|軍隊は戦闘の配置で整列していた。|The troops were in battle array.
+配布|先生はチラシを配布した。|The teacher distributed the leaflets.
+配分|医療品は被災者たちに配分された。|The medical supplies were allocated to the victims of the disaster.
+敗北|チームは大きな敗北を味わった。|The team suffered a heavy defeat.
+倍率|この学校の倍率は五倍だ。|There are five applicants for every place at this school.
+配慮|看護婦は患者の快適さに配慮しなくてはいけない。|The nurses must see to the comfort of their patients.
+配列|キーの配列を覚えた。|I learned the layout of the keys.
+破壊|その台風は多くの家を破壊した。|The typhoon destroyed many houses.
+いたわる|年を取った両親をいたわる。|I take good care of my ageing parents.
+一概に|そうですね。一概には言えませんね。|Yes, well, that depends.
+著しい|科学は著しく進歩した。|Science has made remarkable progress.
+一同|一同を代表して、歓迎の意を表します。|On behalf of the company, I welcome you.
+一部分|その建物の一部分だけが地震で破壊された。|Only part of the building has been destroyed by the earthquake.
+一別|一別以来、彼には会っていない。|I haven’t seen him since we parted.
+一面|地面は一面の雪に覆われていた。|The ground lay beneath a blanket of snow.
+一目|何としても海をひと目みたいものだ。|I ache for a sight of the sea.
+一様|みんな一様に驚いた。|Everyone was equally surprised.
+一律|料金は一律五百円です。|The fee is a flat 500 yen.
+一連|彼らは一連の音楽会を開催した。|They gave a series of concerts.
+一括|それらの議題は一括して取り上げられた。|Those agenda items were taken up en bloc for discussion.
+一気|今こそ一気に取引をまとめるときだ。|Now is the time to clinch the deal.
+一挙に|問題が一挙に解決した。|The problems were solved at a stroke.
+一見|あの店、一見さんでも入れるのかな。|I wonder if that restaurant accepts unfamiliar customers.
+一切|彼は私に食べ物を一切くれなかった。|He didn't give me anything to eat.
+一心|彼女は一心に祈っていた。|She was rapt in prayer.
+いっそ|事態はいっそう悪くなっている。|Matters are becoming worse.
+一変|夫妻は化学を近代科学へと一変させた。|The couple transformed chemistry into a modern science.
+意図|意図していたものとかけ離れた結果となった。|It had an effect alien from the one intended.
+営む|その島には漁業を営む人たちが住んでいた。|The island was inhabited by a fishing people.
+挑む|魔王が神に野球で勝負を挑んだ。|The devil challenged God to a baseball game.
+稲光|そのジェット機は稲光より速かった。|Those jets were faster than lightning.
+祈り|彼女はひざまずいて神に祈りをささげた。|She prayed to God on her knees.
+いびき|父のいびきがうるさい。|My father’s snoring is loud.
+今更|今更後悔しても無駄だ。|It's no use regretting it now.
+未だ|その問題はまだ未解決のままだ。|The problem still remains to be solved.
+移民|ドイツの首相は移民問題に悩まされています。|The German Chancellor is plagued by immigration problems.
+嫌々|嫌々手伝った。|I helped against my will.
+卑しい|卑しいことは絶対にしない。|He is above all meanness.
+いやに|彼は、今日はいやに礼儀正しい。|He is being very polite today.
+いやらしい|いやらしい目で見ないで。|Don’t look at me in that nasty way.
+意欲|その老人は生きる意欲をなくした。|The old man lost the will to live.
+威力|台風の威力はすさまじかった。|The force of the typhoon was tremendous.
+衣類|男性用の衣類はゆったりしている。|Men's clothing is loose fitting.
+異論|異論はないです。|There is no objection on my part.
+印鑑|こちらに印鑑かサインをお願いします。|Your seal or signature here, please.
+陰気|その家は見かけがたいへん陰気だった。|The house looked very dismal.
+隠居|祖父は隠居して畑を耕している。|Grandfather has retired and works his field.
+インターチェンジ|次のインターチェンジで降りてください。|Get off at the next interchange.
+インターナショナル|娘はインターナショナルスクールに通う。|My daughter goes to an international school.
+インターフォン|インターフォンが鳴った。|The entry phone rang.
+インテリ|あの本の読者たちは自分のことをインテリだと思っている。|The readers of that book think themselves sophisticated.
+インフォメーション|空港のインフォメーションカウンターで働いています。|I work at an airport information desk.
+インフレ|インフレを考慮した数値です。|It's an inflation-adjusted figure.
+受かる|彼はかろうじて試験に受かった。|He barely passed the examination.
+受け入れ|彼は彼らの受け入れ方接待のしかたが気にいらないのだ。|He is displeased with their way of reception.
+受け入れる|このホテルは犬は受け入れない。|This hotel does not take dogs.
+受け継ぐ|彼はその財産を受け継ぐ資格はない。|He has no claim to the property.
+受け付ける|後になってテストを提出しても、受け付けられません。|If you turn in a test late, it will not be accepted.
+受け止める|・・・はぁ、どう状況を受け止めればいいのかしら。|... Aaah, just how am I supposed to cope with this I wonder?
+受身|公式問題集には"受け身の現在進行形"と説明されています。|In the official question collection it is explained as being "passive voice of the present continuous tense".
+受持ち|受持ちの先生に相談した。|I spoke to my form teacher.
+動き|このロボットの動きはぎこちない。|The movements of this robot are awkward.
+嘘つき|もし嘘なら、彼女はうそつきだ。|If that's false, she's a liar.
+うたた寝|ソファーでうたた寝をした。|I dozed off on the sofa.
+打ち明ける|友人に秘密を打ち明けた。|I confided a secret to a friend.
+打ち切る|この交渉を打ち切りたい。|We want to break off this negotiation.
+打ち消し|彼はうわさを打ち消したわよ。|He denied the rumor.
+打ち込む|彼はその仕事に打ち込んだ。|He applied himself to the task.
+団扇|ちなみに、この部屋には冷房設備なんて物は何も無い。あるのはうちわだけ。|Incidentally, this room doesn't have anything like an air conditioner. All it has is a hand-held paper fan.
+内訳|内訳はどのようにしましょう？|How would you like these items?
+写し|その写しは原本と合っている。|The copy agrees with the original.
+訴え|この訴えを退けたくはない。|I do not want to reject this claim.
+うっとうしい|うっとうしい天気が続く。|The gloomy weather goes on.
+うつむく|彼女はうつむいて黙っていた。|She hung her head and said nothing.
+空ろ|洞窟からうつろに反響する音を耳にした。|We heard somber hollow sounds from the cave.
+器|彼は将来国家の棟梁たるべき器だ。|He has the capacity to be a future leader of the nation.
+腕前|私はそのゴルファーの腕前に驚いた。|I marveled at the golfer's skill.
+雨天|雨天の後には晴天が来る。|After rain comes fair weather.
+促す|この曲は眠りを促してくれます。|This music helps me to fall asleep.
+うぬぼれ|彼はうぬぼれが強い。|He’s very conceited.
+生まれつき|この生まれつきのあざに悩んでいます。|I'm troubled by this birth-mark.
+埋め込む|壁に照明を埋め込んだ。|We set the lights into the wall.
+梅干し|おにぎりに梅干しを入れる。|I put a pickled plum in the rice ball.
+裏返し|ここへ来る途中、風が強すぎて僕の傘は裏返しになってしまった。|On my way here, the strong wind blew my umbrella inside out.
+売り出し|あのデパートでは今週メンズスーツが売り出し中だ。|Men's suits are on sale this week at that department store.
+売り出す|クリスマスは新しいおもちゃを売り出すいい機会だ。|Christmas is a good time to market new toys.
+潤う|このクリーム試してみて、肌がめっちゃ潤うから。|Try this cream. It's so moisturizing.
+浮気|彼は決して浮気をしなかった。|He was always faithful to his wife.
+上回る|所得税は控除額を上回るいかなる所得にもかかる。|An income tax is levied on any income that exceeds deductions.
+植わる|庭に桜が植わっている。|A cherry tree is planted in the garden.
+運営|彼は病院の管理運営に責任がある。|He's in charge of administration at the hospital.
+うんざり|あの子にはうんざりする。|The kid is a pain in the neck.
+運送|運送会社に荷物を頼んだ。|I gave the load to a haulage company.
+運賃|運賃は片道1ドルです。|The fare is one dollar each way.
+云々|結果云々より、努力が大切だ。|Effort matters more than results and so on.
+運搬|男性は一人で運搬トラックに荷物を詰め込んでいる。|The man is loading the moving truck on his own.
+運命|私たちは二度と彼女に会えない運命だった。|We were never to see her again.
+運輸|運輸業で働いている。|I work in the transport industry.
+運用|問題は、お金をどう運用すべきかだ。|The problem is how we should manage the money.
+エアメール|エアメールだといくらですか？|What's the airmail rate?
+～営|市営のプールは安い。|The city-run pool is cheap.
+英字|父は英字新聞を読んでいる。|My father reads an English-language paper.
+映写|彼はその劇場で映写係をやっている。|He's the projectionist at the theater.
+映像|その映像はピントがあっていない。|The image is not in focus.
+英雄|英雄も従者にはただの人。|No man is a hero to his valet.
+液|その液はいやな臭いを発した。|The liquor gave off a sickly odor.
+閲覧|お前の好きなインターネット閲覧ソフトはなんだ。|What's your favorite web browser?
+獲物|ワシは獲物めがけて急降下した。|The eagle dived at its prey.
+襟|彼女はそのメダルをピンで襟にとめた。|She fastened the medal on the lapel with a pin.
+エレガント|なんてエレガントなヨットなんでしょう！|What an elegant yacht!
+円滑|彼は、中国語をしっていたので、私たちは計画を円滑に実行できた。|His knowledge of Chinese enabled us to carry out our plan smoothly.
+縁側|縁側で猫が寝ている。|The cat is asleep on the veranda.
+沿岸|トロール漁船は沿岸の魚をとりつくしました。|Fishing trawlers have fished out all the local waters.
+婉曲|彼は婉曲に断った。|He declined in a roundabout way.
+演出|その劇は彼によって演出された。|The play was produced by him.
+エンジニア|どうしてビルはエンジニアになる決心をしたのか。|What made Bill decide to be an engineer?
+演じる|学生たちは「ハムレット」を演じた。|The students performed Hamlet.
+演ずる|彼はロミオを演ずるとプログラムに出ていた。|It says in the program that he's playing Romeo.
+沿線|入学式も終わりました。同じ沿線の大学です。|I've already had the entrance ceremony. It's a university alongside the same railway line.
+縁談|やっと、姉の縁談がまとまりました。|My older sister's marriage has finally been arranged.
+遠方|遠方に城が見えた。|We saw a castle in the distance.
+円満|争議は円満に解決した。|The dispute was settled peacefully.
+追い込む|とうとう土壇場に追い込まれた。|We have been completely cornered.
+追い出す|台所からその猫を追い出してくれ。|Chase the cat out of the kitchen.
+於いて|ちょっとの時間、電話を切らないでおいて下さい。|Hold on a moment, please.
+老いる|かわいそうな事にその老いた女性はまたもバッグを盗まれた。|The poor old woman had her bag stolen again.
+応急|これらの建物は応急の修理が必要です。|These buildings need temporary repairs.
+黄金|絵の中の少女は黄金ではなくて花のかんむりをかぶっています。|The girl in the picture is wearing a crown not of gold but of flowers.
+往診|医者が往診に来てくれた。|The doctor came on a house call.
+応募|夫婦でその仕事に応募できます。|Married couples can apply for the post.
+おおい|若い時、彼はおおいに有望だった。|In his youth, he had shown great promise.
+大方|彼の言っていることの大方に私は同感である。|I am in agreement with most of what he says.
+大柄|彼は肥満とはいえないが、大柄の人だった。|He was well built, if not fat as such.
+おおげさ|おおげさに言わないで。|Don’t exaggerate.
+大筋|その計画に大すじで賛成していただけませんか。|Would you agree to the plan in principle?
+大空|私は世の中のどんなことをするよりも大空に飛びたい。|I want to fly more than anything else in the world.
+オートマチック|この車はオートマチックだ。|This car is an automatic.
+大幅|この政策で物価は大幅に値上がりした。|This policy resulted in a great rise in prices.
+おおまかな|おおまかな計画を立てた。|I drew up a rough plan.
+大水|橋は大水で洗い流された。|The bridge was washed away by the flood.
+公|その老人は１０年前に公の生活から引退した。|The old man retired from public life ten years ago.
+犯す|ビルはその罪を犯していなかった。|Bill did not commit the crime.
+侵す|自然はあらゆる領域で侵されている。|Nature is under attack on all fronts.
+臆病|彼がああ臆病だとは思わなかった。|I did not think he was so timid.
+遅らす|出発を一時間遅らした。|We put off leaving by an hour.
+厳か|彼は群衆に向かって厳かに語りかけた。|He addressed the crowd gravely.
+行い|彼は勇気ある行いをした。|He did a courageous act.
+収まる|最後にはうまく収まるだろう。|It'll come right in the end.
+納まる|荷物が箱に納まった。|The things fitted into the box.
+治まる|痛みはやがて治まってくるでしょう。|The pain will go away by and by.
+お産|ケイちゃんはとても運がいいのよ。お産の時から、そうだったわ。|Kei's very lucky! He has been since his birth.
+押し切る|反対を押し切って留学した。|I went abroad to study despite the opposition.
+押し込む|ピストルを持った男が彼をせきたてて車に押し込んだ。|A man with a gun urged him into the car.
+惜しむ|ほとんど弁当を食べるひまも惜しんで勉強した。|He studied hard, hardly taking time out for lunch.
+押し寄せる|ダムが切れて流域に大水が押し寄せた。|The dam gave way and sent a great flush of water down the valley.
+雄|雄のくじゃくは尾の羽毛が色彩豊かである。|The male peacock has colorful tail feathers.
+御世辞|御世辞でもうれしい。|I’m pleased, even if it’s only flattery.
+襲う|小泉氏が総理大臣として森氏の後を襲った。|Mr Koizumi succeeded Mr Mori as prime minister.
+遅くとも|遅くとも午前０時までには家に帰る。|I'll be home by midnight at the latest.
+恐れ|おまけに、事故の恐れがより大きい。|Also, there is a greater risk of accidents.
+恐れ入る|立て板に水の如きプレゼンテーション、おそれ入りました。|Your presentation was so smooth and fluent - what can I say?
+おだてる|おだてても何も出ないよ。|Flattery will get you nowhere.
+落ち込む|ちょっとしたことで直ぐに落ち込んでしまいます。|I get depressed by the slightest things.
+落ち着き|彼は心の落ち着きを失った。|His presence of mind deserted him.
+落葉|落葉を集めて焼き芋をした。|We gathered fallen leaves and baked sweet potatoes.
+乙|甲の損は乙の得。|One man's gain is another man's loss.
+お使い|あの子はよくお使いをする。|The boy often runs errands.
+おっかない|それを飲むのはおっかないな。|I'm afraid to drink it.
+お手上げ|この問題にはお手上げだ。|This problem baffles me.
+おどおど|その来たばかりの子はおどおどして口ごもった。|The new boy had a nervous stammer.
+脅す|彼はそれを公表すると脅した。|He threatened to make it public.
+訪れる|あなたは何回京都を訪れましたか。|How often did you visit Kyoto?
+お供|彼女は私のお供をするように言われた。|She was told to accompany me.
+衰える|私は体力が衰えた。|My physical power has decayed.
+同い年|君と僕とは同い年だ。|You and I are the same age.
+自ずから|油断なく注意さえしておれば好機はおのずからうまれる。|Plenty of opportunities will present themselves, if only you are awake to them.
+怯える|その音に赤ん坊はおびえた。|The noise frightened the baby.
+おびただしい|おびただしい数の鳥がいる。|There’s a vast number of birds.
+帯びる|その問題は新しい性格を帯び始めた。|The question began to assume a new character.
+お袋|お袋の味が恋しい。|I miss my mum’s cooking.
+覚え|どこかであなたにお会いした覚えがあります。|I remember seeing you somewhere.
+おまけ|彼は若いし、おまけに、二枚目だ。|He is young and, what is more, handsome.
+お宮|以前この辺りに小さなお宮があった。|There used to be a small shrine around here.
+おむつ|赤ちゃんのおむつを替える。|I change the baby’s nappy.
+思い付き|それについて一つ思いつきを言ってもいいですか。|May I make a suggestion about it?
+趣|趣を説明することはできない。|There is no accounting for tastes.
+赴く|しばしば、彼女は自ら赴かねばならなかった。|More often than not, she had to go in person.
+重んじる|たいていの女性は流行を重んじる。|Most women make much of fashion.
+重んずる|彼は伝統を重んずる。|He sets great store by tradition.
+親父|親父は頑固だ。|My old man is stubborn.
+及び|それはあらゆる種類の植物、動物、及び昆虫のための実験室である。|They are nature's laboratory for all kinds of plant, animal and insect life.
+及ぶ|彼は犯行に及んだと信じられていた。|He was believed to have committed the crime.
+折|お会いした折にお渡しします。|I’ll give it to you when we meet.
+檻|その動物は檻から出ようともがいた。|The animal struggled to get out of the cage.
+オリエンテーション|新入生向けのオリエンテーションを行う。|We will have a period of orientation for freshmen.
+折り返す|折り返しお電話します。|I’ll call you right back.
+織物|あの店には織物類が置いてありますか。|Does that store keep textile goods?
+俺|俺に任せろ。|Leave it to me.
+愚か|そんな愚かなことを言うな。|Do not say such foolish things.
+おろそか|遊びすぎて勉強がおろそかになった。|I played too much and let my studies slide.
+おんぶ|妹をおんぶして帰った。|I carried my little sister home on my back.
+オンライン|オンラインでお話しした方がよろしければそうします。|If you need to go off-line, that is fine.
+温和|その国は気候が温和だ。|That country has a mild climate.
+我|彼は我が強い。|He’s headstrong.
+カーペット|このカーペットは実にお買い得だった。|This carpet was a real bargain.
+～界|彼は芸能界で活躍している。|He’s doing well in show business.
+～街|商店街で買い物をした。|I shopped in the arcade.
+改悪|制度の改悪に反対する。|We oppose changing the system for the worse.
+海運|海運会社に勤めています。|I work for a shipping company.
+外貨|どこで外貨の交換をすることができますか。|Where can I get my money exchanged?
+改革|彼は党を内部から改革しようとした。|He tried to reform the party from within.
+貝殻|海岸で貝殻を集めた。|I collected seashells on the beach.
+外観|問題は、その本質よりもむしろ外観である。|The question is not so much what it is as how it looks.
+階級|彼は２年前に、大佐の階級に昇進した。|He was raised to the rank of colonel two years ago.
+海峡|その海峡に長い橋を建設中です。|They are building a long bridge across the channel.
+会見|大臣は記者団との会見を拒んだ。|The minister refused to give an interview to the reporters.
+介護|来年から日本では介護保険制度が始まるね。|The new national elder-care insurance system starts next year, right?
+開催|彼らは一連の音楽会を開催した。|They gave a series of concerts.
+回収|いよいよ賭け金を回収するときがきました。|It's time to call in our chips.
+改修|バグ改修、終わりました。|The bug has been fixed.
+怪獣|信じてもらえないだろうけど、茂みの中から怪獣が現れたんだよ。|Believe it or not, a monster emerged from the bush.
+解除|大雨の警報が解除された。|The heavy-rain warning was lifted.
+外相|外相が記者の質問に答えた。|The foreign minister answered reporters’ questions.
+害する|その気候で健康を害した。|The climate affected his health.
+概説|まず新しいサイトの概説をしようと思う。|First, I'm going to do an outline of my new website.
+回送|このバスは回送です。|This bus is not in service.
+階層|階層問題に対する、消費社会論の著である。|It is a literary work confronting the class problem of a consumer society.
+開拓|これらの製品の新たなる販路を開拓せねばならない。|We have to find a new market for these products.
+会談|会談は２日間続いた。|The talks continued for two days.
+改定|料金が四月に改定される。|The charges will be revised in April.
+改訂|時刻表が改訂された。|The timetable has been revised.
+ガイド|ガイドが私たちをホテルまで案内してくれた。|The guide led us to the hotel.
+街道|街道沿いのドライブインで昼食をとった。|We had lunch at a roadside restaurant.
+該当|この条件に該当する人は誰もいない。|There is nobody who fulfils these conditions.
+街頭|警察は街頭デモを阻止しようとした。|The police tried to stop the street demonstration.
+ガイドブック|ガイドブックを過信しちゃいけない。|Don't rely too much on your guidebook.
+介入|警察が騒動に介入した。|The police intervened in the disturbance.
+概念|彼の福祉の概念はかなり観念的だ。|His notion of welfare is pretty abstract.
+開発|エンドユーザーの視野にたった商品開発が必須。|Our new product development efforts must be done from the end user's viewpoint.
+海抜|エヴェレスト山は海抜29,002フィートです。|Mt. Everest is 29,002 feet above sea level.
+介抱|他人任せはダメ。ライフセーバーではないが、俺自身が介抱してあげないと。|I can't leave this to others. I'm no lifesaver but if I don't help her myself....
+解剖|理科の授業で魚を解剖した。|We dissected a fish in science class.
+外来|君は外来思想に偏見を抱いているようだ。|You seem to be prejudiced against ideas that come from foreign countries.
+回覧|彼はその手紙を全員に回覧した。|He circulated the letter among the members.
+概略|彼に計画の概略を述べてもらおう。|Ask him to sketch out his plan.
+海流|海流に変化が起きたのだろうか。|Has a change in ocean currents occurred?
+改良|コンピューターはたえず改良されている。|Computers are constantly being improved.
+回路|保護回路を飛ばしてしまおう。|Let's bypass the protection circuit.
+海路|陸路を運ぶのは大変ですが、海路で運ぶのは簡単です。|It's very difficult to transport them overland, but simple to do so by sea.
+省みる|自分の行いを省みる。|I reflect on what I’ve done.
+顧みる|彼女は費用を顧みず家を飾りたてた。|She decorated her house regardless of cost.
+顔付き|彼は怒った顔つきで外へでてきた。|He came out with an angry face.
+課外|課外活動で絵を習う。|I learn painting as an after-school activity.
+掲げる|以下に掲げる人が合格です。|The following persons passed the examination.
+かかと|靴のかかとがすり減った。|The heel of my shoe has worn down.
+書き取る|それを書き取るだけでよい。|All you have to do is write it down.
+掻き回す|水を加えてペースト状になるまでかき回しなさい。|Add water and stir to a paste.
+学芸|学芸会で劇をした。|We put on a play at the school arts day.
+格差|裕福な人々と貧しい人々との格差はますます広がっている。|The gap between rich and poor is getting wider.
+拡散|エイズウイルスの拡散は恐るべき速さで進んでいる。|The speed of the spread of AIDS is horrifyingly fast.
+学士|彼は学士の資格を取った。|He took a bachelor’s degree.
+各種|その店は各種ワインをたくさん在庫している。|The store has a large stock of wines.
+隔週|ミーティングは隔週でやってます。|Meetings are held every other week.
+確信|私は君の援助を確信している。|I am assured of your help.
+革新|医学の革新は苦痛から私たちを取り除く最良の方法です。|Medical innovations are the best way to relieve us from sufferings.
+学説|この学説は３部から成り立っている。|This theory consists of three parts.
+確定|月曜までに確定見積もりが必要です。|We need a firm quotation by Monday.
+カクテル|あのカクテルは甘くて飲みやすいよ。|That cocktail is sweet and easy to drink.
+獲得|その子供達２人が賞を獲得した。|Both of the children won a prize.
+楽譜|彼女は楽譜なしにピアノを弾く。|She plays the piano by ear.
+確保|コロンブスはこの地方を確保した。|Columbus secured this region of interests.
+革命|鉄道はある種の革命を引き起こした。|The railroad provoked a kind of revolution.
+確立|保安官は、その町の秩序を確立した。|The sheriff established order in the town.
+賭|それは危険な賭だ。|That’s a risky bet.
+崖|その崖は道路の上に突き出ている。|The cliff hangs over the road.
+駆け足|駆け足で駅へ向かった。|I headed for the station at a run.
+家計|我が家の家計は赤字だ。|Our family budget is in the red.
+駆けっこ|子どもたちが駆けっこをしている。|The children are having a race.
+加工|イチゴは加工されてジャムになります。|Strawberries are made into jam.
+化合|水素と酸素が化合して水になる。|Hydrogen and oxygen combine to form water.
+かさばる|この荷物は軽いがかさばる。|This parcel is light but bulky.
+かさむ|旅行で出費がかさんだ。|The trip ran up my expenses.
+箇条書|要点を箇条書にする。|I list the main points in bullets.
+微か|私はかすかに微笑んだ。|I smiled faintly.
+霞む|空はどんよりとした冬の陰にかすんでいる。|The sky is a hazy shade of winter.
+火星|火星には生物の形跡はない。|There is no sign of life on Mars.
+化石|私が手にしてるのは貝の化石です。|What I have in my hand is a fossil seashell.
+河川|河川は豪雨で氾濫しました。|The rivers were flooded by the heavy rain.
+化繊|このシャツは化繊だ。|This shirt is synthetic.
+過疎|村は過疎に悩んでいる。|The village is struggling with depopulation.
+片～|片手で自転車に乗るな。|Don’t ride your bike with one hand.
+片言|そのアメリカ人の男の子は片言の日本語を話した。|The American boy spoke broken Japanese.
+傾ける|私は君の言うことには熱心に耳を傾けている。|I am all ears to what you say.
+固める|雪を固めて雪だるまを作った。|We packed the snow and made a snowman.
+傍ら|彼は読書をし、その傍らで妻が手袋を編んでいた。|He sat reading, with his wife knitting a pair of gloves beside him.
+花壇|その花壇は水をやる必要がある。|The flower garden needs watering.
+家畜|農家は家畜を飼っている。|The farm keeps livestock.
+且つ|彼は作家でもあり、かつまた政治家でもある。|He is a writer and a statesman.
+がっくり|彼はがっくりひざをついた。|His knees gave way.
+合唱|パーティーは合唱で終わった。|The party ended up with a chorus.
+がっしり|そのスポーツ選手はがっしりした体格をしていた。|The athlete had a strong build.
+合致|彼の日々の振る舞いは彼の主義主張と合致していない。|His daily behavior is not consistent with his principles.
+がっちり|彼は背が高く骨組みのがっちりした人だ。|He is a tall and strongly built man.
+かつて|かつてここには海があった。|There was once a sea here.
+勝手|勝手なことを言うな。|Don’t be so selfish.
+カット|髪を短くカットした。|I had my hair cut short.
+活発|私たちはとても活発な討論をした。|We had a very vigorous debate.
+合併|２社は合併を計画している。|The two companies plan to unite.
+カテゴリー|このカテゴリーには他にも異常が存在すると考えることが妥当である。|It is reasonable to think that there exist other anomalies in this category.
+叶う|あなたの望みがみんな叶いますように。|May all your wishes come true!
+叶える|彼らは彼の要求を叶えた。|They granted his request.
+金槌|ジェーンはかなづち同然泳げない。|Jane swims like a brick.
+かなわない|数学では彼にかなわない。|I’m no match for him in maths.
+加入|まさかの時のために彼は保険に加入した。|He insured himself for a rainy day.
+予て|予てから会いたいと思っていた。|I’d been wanting to meet you for some time.
+庇う|母は弟を庇った。|Mother stood up for my brother.
+株式|株式は一晩のうちに下がった。|The stock has gone down overnight.
+かぶれる|ツタウルシにかぶれました。|I got a rash from poison ivy.
+花粉|私は花粉アレルギーだ。|I am allergic to pollen.
+貨幣|貨幣は銀行制度を通じて流通する。|Money circulates through the banking system.
+構える|彼はジャマイカに住居を構えた。|He took up residence in Jamaica.
+過密|彼は過密スケジュールを都合して、私の舞台を見に来てくれた。|He organized his overcrowded schedule and managed to come to see my performance.
+噛み切る|サメがその男の足を噛み切った。|A shark snapped the man's leg off.
+カムバック|歌手が十年ぶりにカムバックした。|The singer made a comeback after ten years.
+カメラマン|彼は大学卒業後カメラマンになった。|He became a cameraman after he graduated from college.
+粥|若いときは貧乏でかゆをすすって暮らした。|When he was young, he was so poor that he virtually had to live on gruel.
+体付き|スポーツをするにはほっそりとした体つきが必要である。|Sports activities require a slender figure.
+絡む|去年のヒットした音楽は、みんな人気ドラマが絡んでいる。|Last year's pop hit was set off by a serial TV drama.
+かりに|かりに失敗しても、後悔はしない。|Even if I fail, I won’t regret it.
+カルテ|このカルテを持って３階のレントゲン室へ行ってください。|Please take this chart to the X-ray Room on the third floor.
+ガレージ|父はガレージを掃除している。|My father is sweeping the garage.
+過労|彼女は過労でくたくたになっていた。|She was worn out from overwork.
+かろうじて|かろうじて終電に間に合った。|I barely made the last train.
+交す|二人は握手を交した。|The two shook hands.
+代る代る|代る代る車を運転した。|We took turns driving.
+簡易|簡易ベッドの組み立て方を教えてもらえますか。|Will you show me how to set up a cot?
+灌漑|川の水を灌漑に使う。|River water is used for irrigation.
+眼科|眼科で視力検査をしました。|I took an eyesight test in the eye clinic.
+眼球|豚の眼球は食べても大丈夫なんですか？|Is it safe to eat a pig's eyeball?
+玩具|玩具は箱に片付けなさい。|Put your toys away in the box.
+簡潔|簡潔は機知の精髄。|Brevity is the soul of wit.
+還元|ゲイツ会長、広告収入をユーザーに還元する意向表明。|Bill Gates announces intent to return advertising revenue to the users.
+看護|その病人は最上の看護を受けた。|The sick person had the best of care.
+漢語|漢語はもともと外来語です。|Kanji compounds are originally loanwords.
+頑固|彼は性質が頑固だ。|He is obstinate in disposition.
+勧告|住民に避難の勧告が出された。|Residents were advised to evacuate.
+換算|あなたは何でも金に換算して考えない方がよい。|You had better not think of everything in terms of money.
+監視|彼は衛生監視員である。|He is a sanitary inspector.
+慣習|その慣習は守らなくてはならない。|That institution must be protected.
+観衆|そのショーは観衆には楽しいものであった。|The show was pleasing to the audience.
+願書|彼は東京銀行へ就職の願書を出した。|He applied for a job with the Bank of Tokyo.
+干渉|僕のことに干渉しないでくれ。|Don't interfere in my affairs.
+頑丈|これは掛けるのにたいそう頑丈ないすだ。|This is a very sturdy chair to sit in.
+感触|これはシルクの感触だ。|This feels like silk.
+肝心|なんであれ物事の本体を捕らえる事が肝心だ。|No matter what the problem is, it's essential to get at the heart of the matter.
+肝腎|肝腎なことを忘れていた。|I’d forgotten the most important thing.
+関税|関税申告書が必要になります。|A customs declaration is required.
+岩石|岩石や鉱物はいろいろな面で私たちに有益である。|Rocks and minerals are useful for us in many ways.
+感染|これらの感染病はミルクの汚染が原因だった。|These infections were caused by contaminated milk.
+幹線|幹線道路が混んでいる。|The main road is busy.
+簡素|芝刈り機が簡素な作りの荷車に積んである。|Some lawn equipment is loaded into the jerry-built cart.
+観点|彼は私を違った観点から見るようになった。|He came to see me in a different light.
+感度|このマイクは感度がいい。|This microphone is very sensitive.
+カンニング|私たちはみな試験でカンニングをすることは悪いと考えている。|We all consider it wrong to cheat on the test.
+元年|令和元年に結婚した。|We married in the first year of Reiwa.
+幹部|彼はその問題について幹部の何人かと協議した。|He consulted with some of the staff on the matter.
+完ぺき|彼女の発音は完ぺきだ。|Her pronunciation is perfect.
+勘弁|それだけは勘弁してください。|I would do anything but that.
+感無量|息子の卒業式で感無量だった。|I was overcome at my son’s graduation.
+勧誘|顧客に対する勧誘の電話が、テレマーケティング部の主要業務である。|Cold calls are the primary function of the telemarketing department.
+関与|ゲンドウがこの件に関与していたとしても不思議ではない。|It is no wonder to me that Gendou has something to do with.
+寛容|寛容な心を持ちたい。|I want to have a tolerant heart.
+元来|元来の私は、内向的なんですよ。こんなところで、ちゃーちゃー言ってますけど。|I'm an introvert by nature, but here I am going on and on.
+観覧|観覧車から町を見下ろした。|We looked down on the town from the Ferris wheel.
+慣例|毎年の慣例に従う。|We follow the yearly custom.
+還暦|明日は母方の祖父の還暦のお祝いをする。|My grandfather on my mother's side is celebrating his 60th birthday tomorrow.
+貫禄|君は課長としての貫禄がないね。|You don't have proper dignity as chief of the section.
+緩和|需給関係が緩和している。|The supply-demand balance is relaxing.
+議案|この議案は我々の政策に合っている。|This measure is in accord with our policy.
+危害|どんな理由があっても他人に危害を加えてはいけない。|You should not inflict any injury on others on any account.
+企画|私はあなたの企画に参加する。|I take part in your enterprise.
+規格|この部品は規格に合わない。|This part doesn’t meet the standard.
+着飾る|アメリカ人は一般に着飾ることを好まない。|Americans, in general, don't like to dress up.
+気兼ね|思ったことを気兼ねなく言っていいんだよ。|Feel free to share your thoughts.
+気軽|私たちの惑星は飛ぶ鳥の気軽さで宇宙を動いている。|Our planet moves in space with the lightness of a bird in flight.
+危機|彼は危機にあっても冷静であった。|He was cool in the crisis.
+聞き取り|大阪の方言は聞き取り難い。|It's hard to catch words in the Osakan dialect.
+効き目|その薬の効きめが現れた。|The medicine took effect.
+帰京|出張を終えて帰京した。|I finished my business trip and returned to Tokyo.
+戯曲|彼はいくつかの戯曲を韻文で書いた。|He wrote several plays in verse.
+基金|シンガポールの中央基金は年金を支給する。|Singapore's Central Fund provides pensions.
+喜劇|私たちはロンドンに喜劇を見に行った。|We went to see a comedy in London.
+議決|その条項は、議決はすべて過半数をもって成立すると規定している。|The clause provides that all decisions shall be made by majority vote.
+棄権|いざ投票という時、彼は棄権した。|When it was time to vote, he abstained.
+既婚|既婚女性が家や夫や子供たちの面倒を見ることがどんなことか、彼女は知っていた。|She knew what it was like for married women to look after houses, husbands and children.
+気障|彼らは彼のきざな話し方を笑った。|They laughed at the affectations in his speech.
+記載|著者と出版社の名前を記載します。|I will include the author's and publisher's names.
+兆|景気回復の兆が見える。|There are signs of recovery in the economy.
+気質|成功不成功は気質に左右されることが多い。|Success often depends on one's temperament.
+期日|試験期日を照会してみる必要がある。|We need to make inquiries about the date of the examination.
+きしむ|床がきしむ音がした。|The floor creaked.
+議事堂|銀行スキャンダルは国会議事堂をかけぬけました。|A banking scandal is sweeping across Capitol Hill.
+記述|あの男は新聞の記述と一致する。|The man answers to the description in the newspaper.
+気象|環境汚染は、異常な気象状況を引き起こしている。|Environmental pollution is causing abnormal weather conditions.
+傷付く|傷ついた鳥が地面に落ちた。|The injured bird fell to the ground.
+傷付ける|言葉で人を傷付けることもある。|Words can hurt people too.
+犠牲|数千人がこの病気の犠牲になった。|Thousands of people became victims of this disease.
+汽船|その汽船は香港に立ち寄った。|The liner called at Hong Kong.
+寄贈|同書を一部ご寄贈いただければ幸いに存じます。|I would very much appreciate receiving a copy of the book.
+偽造|その文書は本物でも偽造されたものでもない。|The document is neither genuine nor forged.
+貴族|彼は貴族の出である。|He springs from a noble family.
+議題|議題を変えてみたらどうだろう。|Suppose we change the subject.
+鍛える|彼は鋼を鍛えて刀を作った。|He forged the steel into a sword.
+気立て|なるほど彼女は美人ではないが、気立てがよい。|She is not beautiful, to be sure, but she is good-natured.
+きちっと|靴を脱いだらきちっと揃えておきなさい。|If you are taking your shoes off, please put them in their place.
+几帳面|お金の事では彼女は几帳面です。|She is exact in money matters.
+きっかり|ケイトは５時きっかりに来た。|Kate came at five sharp.
+きっちり|彼女は入ってからきっちりドアを閉めた。|She closed the door tightly behind her.
+きっぱり|彼は私を中に入れるのをきっぱりと断った。|He flatly refused to let me in.
+規定|この犯罪に対して法律はある罰則が規定されている。|The law prescribes certain penalties for this offence.
+起点|東海道の起点は日本橋だ。|The Tokaido starts at Nihonbashi.
+軌道|その衛星は地球の軌道を１０周した。|The satellite made 10 orbits of the earth.
+技能|学生は読書の技能を磨くべきだ。|Students should develop their reading skills.
+規範|倫理学というのは、行動の規範を意味する。|Ethics means the rules of conduct.
+気品|彼女には気品がある。|She has a graceful air.
+気風|この町には自由な気風がある。|This town has a free spirit.
+起伏|彼は感情の起伏が激しい。|His moods go up and down a lot.
+規模|我々のクラスは規模が大きくなった。|Our class has increased in size.
+気まぐれ|気まぐれな天気だな。|The weather is fickle.
+生真面目|彼女はきまじめな気質である。|She is a serious person.
+期末|期末レポートははかどってますか。|How is your term paper coming along?
+きまりわるい|名前を間違えて、きまりわるかった。|I got her name wrong and felt awkward.
+記名|持ち物すべてに記名してください。|Please put their name on everything they take with them.
+規約|新しい規約は全会一致で承認された。|The new regulations were confirmed by the full committee.
+脚色|この劇は小説から脚色したものです。|This play was adapted from the novel.
+逆転|形勢は逆転した。|Now the shoe is on the other foot.
+脚本|脚本を書いていて、行き詰まった時はどうする？|What do you do when you get writer's block while writing a script?
+華奢|彼女は華奢な体つきだ。|She has a delicate build.
+客観|物事を客観的に見る。|I look at things objectively.
+キャッチ|彼は左手でボールをキャッチした。|He caught the ball with his left hand.
+キャリア|十年のキャリアを生かす。|I put my ten years’ experience to use.
+救援|彼らは直ちに我々の救援にやってきた。|They came presently to our rescue.
+休学|病気で一年休学した。|I took a year off school through illness.
+究極|人類の究極的運命はどうなるであろうか。|What is man's ultimate destiny?
+窮屈|列車のコンパートメントはすぐ窮屈になる。|Train compartments soon get cramped.
+球根|秋に球根を植える。|I plant bulbs in autumn.
+救済|その老人は貧民救済に多額の金を寄付した。|The old man contributed a large sum of money to the poor.
+給仕|きれいなウエイトレスが給仕してくれた。|A pretty waitress waited on us.
+給食|給食はあるの？|Do you have lunch at school?
+休戦|彼らは休戦条件で合意した。|They agreed on cease-fire terms.
+宮殿|宮殿は物々しい警戒ぶりだった。|The palace was heavily guarded.
+旧知|彼とは旧知の仲だ。|He and I are old acquaintances.
+窮乏|彼はそんな窮乏の中でどうやって暮らしていたのか。|How did he make his living in such poverty?
+寄与|軍縮は必ずや平和に寄与する。|Disarmament is sure to make for peace.
+～狂|兄は野球狂だ。|My brother is baseball-mad.
+驚異|その光景を見て私は驚異の念にうたれた。|The sight struck me with wonder.
+教科|どの教科が一番好きですか。|Which subject do you like best?
+協会|協会は彼を会長にした。|The society made him president.
+共学|この高校は共学だ。|This high school is mixed.
+共感|あなたの考え方には共感できます。|I really agree with what you're saying.
+境遇|彼女は貧しい境遇で暮らしている。|She lives in poor circumstances.
+教訓|実例は教訓にまさる。|Example is better than precept.
+強行|雨の中、試合を強行した。|They forced the match through in the rain.
+強硬|大統領は強硬路線をとった。|The President took a hard line.
+教材|一口に英会話教材といっても、千差万別だ。|They all get lumped together as English texts. But in fact these books are extremely varied and wide-ranging.
+凶作|昨年は異常な冷夏で、稲作は１０年ぶりの凶作だった。|It was exceptionally cold last summer, and the rice crop was the worst in 10 years.
+業者|あぶく銭を稼ごうとする開発業者たちよ。|They're some developers who aim to make a fast buck!
+教習|自動車教習所に通っている。|I’m going to driving school.
+郷愁|管弦楽団は郷愁に満ちた音楽を演奏し始めた。|The orchestra struck up nostalgic music.
+教職|彼女は教職につくことを望んでいる。|She wants to engage in teaching.
+興じる|子どもたちはゲームに興じている。|The children are absorbed in their game.
+強制|何も私にそれをあきらめるように強制することができない。|Nothing can force me to give it up.
+行政|その省は内政問題の行政をつかさどる。|The ministry administers the internal affairs.
+業績|会社は昇進で彼の業績に報いた。|The company rewarded him with promotion.
+共存|人と自然が共存する町。|A town where people and nature live side by side.
+協定|彼は協定を破ることがよくある。|He often offends against our agreement.
+郷土|郷土料理を味わった。|I tried the local food.
+脅迫|脅迫のもとになされた約束は無効だ。|A promise given under a threat is worthless.
+業務|日曜日は郵便業務がありますか。|Is there postal service on Sunday?
+共鳴|我々は共鳴する点がおおい。|We have a lot of sympathies in common.
+郷里|私の郷里の町は海に接している。|My home town is adjacent to the ocean.
+強烈|彼の返報は鼻への強烈なパンチだった。|His answer was a hard punch on the nose.
+共和|フランスは共和国だ。|France is a republic.
+局限|被害は一部の地域に局限された。|The damage was confined to one area.
+極端|君の言うことは極端じゃないか。|Aren't you pushing it too far?
+居住|「居住外国人」とは、どういう意味ですか。|What does "resident alien" mean?
+拒絶|彼の返答は拒絶も同然だ。|His answer amounts to a refusal.
+漁船|海岸から約１マイル沖に漁船が見えた。|I saw a fishing boat about a mile off the shore.
+漁村|小さな漁村で育った。|I grew up in a small fishing village.
+拒否|私はその質問に答えることを拒否する。|I refuse to answer the question.
+許容|すべての職業が女性に開かれるべきだ、というのは今や完全に許容されている考え。|It is now a fully accepted idea that all occupations should be open to women.
+清らか|清らかな水が流れている。|Clear water is flowing.
+きらびやか|きらびやかな衣装を着ている。|She’s wearing a dazzling costume.
+義理|義理だけの拍手をもらう。|It was just polite applause.
+切替|頭の切替が早い。|He’s quick to switch his thinking.
+気流|ただ今気流の関係で揺れております。|We are currently experiencing some turbulence.
+切れ目|金の切れ目が縁の切れ目。|The end of money is the end of love.
+疑惑|この種の事件はよく疑惑を生む。|Events of that type generally arouse suspicion.
+極めて|彼女は行儀が極めて上品である。|She is quite decent in conduct.
+近眼|十人に一人は近眼である。|One out of ten persons is nearsighted.
+緊急|緊急の場合は、１１９番に電話しなさい。|In case of emergency, call 119.
+近郊|彼は東京近郊に住んでいる。|He lives in the suburbs of Tokyo.
+均衡|予算は均衡がとれていなければならない。|The budget must be balanced.
+禁じる|彼女は喫煙を禁じられた。|She was prohibited from smoking.
+勤勉|彼は勤勉な学生だ。|He’s a hard-working student.
+吟味|社の弁護士に暫定合意の内容を吟味してもらおう。|We'll have our firm's attorneys look through the provisional agreement.
+勤務|その警備員は一晩中勤務だった。|The guard was on duty all night.
+禁物|長い付き合いにかけは禁物。|Short accounts make long friends.
+勤労|勤労によって日本は今日の日本になった。|Hard work has made Japan what it is today.
+クイズ|このクイズは全然分からない。|I can make nothing of this quiz.
+食い違う|私たちの意見は大きく食い違っている。|There is a gulf between our opinions.
+空間|狭い空間を上手に使う。|We make good use of a small space.
+空腹|その食事で彼は空腹を満たした。|The meal satisfied his hunger.
+区画|彼女はここから数区画離れた所に住んでいる。|She lives a few blocks away from here.
+区間|不通区間の開通の見込みはまだない。|There's no hope at this moment that the closed section will be reopened.
+茎|その茎は君の小指よりやや太い。|The stalk is a little bigger around than your little finger.
+区切り|仕事に区切りを付けて休もう。|Let’s find a stopping point and rest.
+くぐる|鳥居をくぐって神社に入る。|You go through the torii into the shrine.
+くじびき|くじびきで順番を決めた。|We drew lots for the order.
+くすぐったい|やめて。くすぐったい。|Stop. That tickles.
+愚痴|一日中、愚痴をこぼしてばかりいる。|He does nothing but complain all day long.
+嘴|きつつきは、長く尖ったくちばしで、木の幹をつついて、中にいる虫を食べます。|Woodpeckers peck tree trunks with their long pointed beaks and eat insects found there.
+朽ちる|朽ちない物は何もない。|There is nothing that does not decay.
+覆す|最高裁は原判決をくつがえしました。|The Supreme Court overturned a previous decision.
+くっきり|その木は空にくっきりと浮かび上がっていた。|The tree was clearly defined against the sky.
+屈折|光は水の中で屈折する。|Light bends in water.
+ぐっと|明け方近くは、ぐっと冷え込む。|It gets extremely cold toward dawn.
+首飾り|彼女は高価な首飾りをしています。|She is wearing an expensive necklace.
+首輪|犬は首輪をすり抜けた。|The dog slipped his collar.
+組み込む|モデムはコンピューターの中に組み込まれた。|The modem was built into the computer.
+組み合わせる|この上着を何か少し派手な物と組み合わせられませんか。|Can you match this coat with something a little more colorful?
+蔵|下戸の建てたる蔵もなし。|Nobody ever got rich by saving on drinks.
+グレー|私の事務所はあのグレーの６階建てのビルの４階だ。|My office is on the fourth floor of that gray six-story building.
+クレーン|クレーンを操縦するのには、勿論、免許が必要です。|Of course, a license is needed to operate a crane.
+玄人|彼は玄人にちかい。|He is almost professional.
+黒字|今月は黒字である。|We are in the black this month.
+軍艦|それは大きくて黒いアメリカの軍艦だった。|It was a big black American warship.
+軍事|彼らは軍事予算を増大させようとした。|They intended to increase the military budget.
+君主|その君主は臣民に対して絶対の支配権を持っていた。|The lord held absolute power over his subjects.
+群集|群集は嬉しさのあまり歓声を上げた。|The crowd yelled with delight.
+群衆|群衆が広場に集まった。|A crowd gathered in the square.
+軍備|軍備を減らす話し合いが始まった。|Talks began on cutting armaments.
+軍服|祖父の軍服が残っている。|My grandfather’s uniform still survives.
+芸|犬に芸を教えた。|I taught the dog a trick.
+経過|それ以来３年が経過した。|Three years have passed since then.
+軽快|リズムは軽快でテンポは速く、その曲は若者に好まれている。|The rhythm is light, and the tempo fast - that song is liked by young people.
+警戒|彼は我々を警戒しているようだ。|He seems to be wary of us.
+敬具|手紙の最後に「敬具」と書く。|You write “Yours faithfully” at the end of a letter.
+軽減|ヨガはストレス軽減に役立つ。|Yoga can help lower stress.
+掲載|それは昨日の産経新聞に掲載された。|It came out in yesterday's Sankei.
+傾斜|その土地は川に向かって緩やかに傾斜している。|The land slopes gently toward the river.
+形成|真の歴史を形成するのは大衆である。|The true makers of history are the masses.
+形勢|形勢は逆転した。|Now the shoe is on the other foot.
+軽率|あの連中は軽率で、仕事がのろかったから、くびになった。|They got the sack for being careless and tardy.
+刑罰|それは罪人に対する最も人道的な刑罰ではないか。|Isn't that the most humane punishment for criminals?
+経費|私たちは、経費を切りつめなければならない。|We must cut down our expenses.
+警部|警部が現場に着いた。|The inspector arrived at the scene.
+転換|工場は石炭から、より清潔な燃料への転換を強く要求されている。|Factories have been urged to switch from coal to a cleaner fuel.
+転居|ご両親は転居されたんですか？|Are your parents relocating?
+転勤|ニュージーランドへ転勤になります。|She will be relocated to New Zealand.
+点検|緩い結び目をすべて点検してしっかりしめなさい。|Check all the loose knots and fasten them tight.
+電源|回路を調べる前に、電源のスイッチを切りなさい。|You must switch off the power before checking the circuit.
+天国|天国で愛しあえるまで待ってるよ。|I can wait to love in heaven.
+天才|私たちは彼を天才だと思った。|We thought of him as a genius.
+天災|地震や洪水は天災です。|Earthquakes and floods are natural disasters.
+展示|展示されている宝石が消えた。|The jewels on display disappeared.
+伝説|その歌は伝説に由来する物だった。|The song descended from a legend.
+点線|点線に沿って切ってください。|Cut along the dotted line.
+転じる|災いを転じて福としなさい。|Turn your misfortune to account.
+転ずる|不幸を幸いに転ずる。|Turn misfortune into good luck.
+天体|地球以外の天体に生物はいますか。|Is there life on other worlds?
+伝達|水は空気よりも音をよく伝達する。|Water transmits sound better than air.
+天地|この天地の間にはな、所謂哲学の思いも及ばぬ大事があるわい。|There are more things in Heaven and Earth, Horatio, than are dreamt of in your philosophy.
+てんで|てんで見当がつきません。|I don't have the slightest idea.
+転任|先生は春に転任する。|Our teacher is moving to another school in spring.
+展望|あのビルの屋上からの展望はすばらしかった。|The view from the top of that building was magnificent.
+伝来|私達の生活様式はヨーロッパ文明の伝来以来変化してきた。|Our mode of life has changed since the introduction of European civilization.
+転落|彼はまっさかさまに川に転落した。|He fell head-long into the river.
+問い合わせる|この本が図書館にあるかどうか問い合わせて下さい。|Please ask whether they have this book at the library.
+当～|当店は年中無休です。|Our shop is open all year.
+胴|ダックスフントは、非常に長い胴と短い足をしたドイツ犬である。|A dachshund is a dog from Germany with a very long body and short legs.
+同意|ボブはその計画に同意しなかった。|Bob did not agree to the plan.
+動員|警官が百人動員された。|A hundred police officers were mobilised.
+同感|税金に関するあなたの意見に同感です。|I agree with your opinion about taxes.
+陶器|陶器は火で焼かれた。|The pottery was baked by fire.
+討議|その問題が彼らによって討議されています。|They are discussing the problem.
+動機|あの人の動機が信用できなかった。|I was distrustful of his motives.
+等級|肉は等級で値段が違う。|The price of meat depends on its grade.
+同級|彼とは同級生だった。|He and I were classmates.
+同居|キムはケンと同居している。|Kim is living with Ken.
+登校|私たちはみな、制服を着て登校する。|We all wear uniforms to school.
+統合|天皇は国民の統合の象徴である。|The Emperor is the symbol of the unity of the people.
+動向|新聞は世の動向を左右する。|Newspapers influence the current of time.
+投資|彼は自分のお金を株に投資した。|He invested his money in stocks.
+同情|彼のことを同情せずにはいられない。|I cannot but feel sorry for him.
+道場|道場で剣道の練習をする。|I practise kendo at the training hall.
+統制|その国では政府が物価を統制している。|In that country the government controls prices.
+当選|私が投票した候補者は当選した。|The candidate whom I cast a vote for was elected.
+逃走|少年がいくらかお金を持って逃走した。|A boy made off with some money.
+統率|船長は船と乗組員を統率する。|A captain controls his ship and its crew.
+到達|彼は目標に到達しようと努力している。|He endeavors to attain his goal.
+統治|かつてサルタンが今日のトルコを統治していた。|Once the Sultan ruled over what today is Turkey.
+仕切る|庭は柵で小道と仕切られている。|The garden is railed off from the path.
+資金|その計画には資金が不足していた。|Money for the plan was lacking.
+軸|地球は軸を中心に回っている。|The earth turns on its axis.
+しくじる|今回はしくじれないぞ。|You cannot fail this time.
+仕組|機械の仕組を説明する。|I’ll explain how the machine works.
+死刑|死刑の廃止について議論する。|We debate abolishing the death penalty.
+湿気る|あらやだ、このお煎餅もう湿気ってる。|Yecch. This rice cracker is soggy.
+施行|新しい法律が施行された。|The new law came into force.
+思考|思考は言葉によって表現される。|Thoughts are expressed by means of words.
+志向|その会社の強さは未来志向の戦略によって生みだされている。|The strength of the firm is attributed to its future-oriented strategy.
+嗜好|コーヒーは酸味のないものの方が父の嗜好に合うようだ。|Coffee without acidity seems to suit my father's taste better.
+事項|ジェーンは申込書に必要事項を書き入れた。|Jane filled out an application.
+時刻表|時刻表が改正された。|The timetable has been revised.
+地獄|最近は、ローン地獄で破産する人が増えている。|More and more people these days are getting overwhelmed by housing loans.
+時差|会社は時差通勤を導入しようとしています。|The company is attempting to stagger work hours.
+自在|彼はフランス語が自在にこなせる。|He has a good command of French.
+視察|彼は来月中国へ視察旅行に出かけます。|He is leaving for China on an inspection tour next month.
+資産|彼女はちょっとした資産を持っている。|She has some money of her own.
+支持|我々はこぞって君を支持する。|We are solidly behind you.
+自主|自主的に掃除をした。|They cleaned up of their own accord.
+自首|その犯人は警察に自首した。|The criminal gave himself up to the police.
+刺繍|彼女からすばらしい刺繍品をもらった。|She gave me charming embroideries.
+辞職|私は辞職する意志はまったくない。|I have no intention of resigning.
+雫|葉から雫が落ちた。|A drop fell from the leaf.
+システム|このシステムには明らかな欠陥がある。|This system has obvious defects.
+沈める|彼らは敵の船を１０せき沈めた。|They sank ten enemy ships.
+施設|教育施設を拡充する金をもっと多くと望んでいる。|People want more money to expand educational institutions.
+事前|事前に予約を取っておくべきだ。|We'd better make a reservation beforehand.
+子息|ご子息のご結婚を心よりお祝い申し上げます。|Please accept our heartiest congratulations on the marriage of your son.
+持続|効果は六時間持続する。|The effect lasts six hours.
+自尊心|彼女の態度は私の自尊心を傷つけた。|Her attitude hurt my self-respect.
+慕う|少女は叔母をとても慕っている。|The girl is deeply attached to her aunt.
+下心|彼はあの女性に下心を抱いている。|He has designs on that girl.
+下地|絵の下地に白を塗る。|I paint white as a base for the picture.
+親しむ|アメリカ人は大変親しみやすい。|Americans are very friendly people.
+下調べ|下調べはしたかい。会議は２日後だよ。|Did you do your homework? The meeting is only two days away.
+愛想|彼女はとても愛想のよい隣人だ。|She is a most gracious neighbor.
+間柄|君と彼とはどういう間柄なのだ。|What's your relation with him?
+合間|勉強の合間に私はテレビをみた。|I watched television during a break in my studies.
+敢えて|あえて彼の意見を支持した。|I dared to support his opinion.
+仰ぐ|私は何事にも彼の指導を仰ぐ。|I look to him for direction in everything.
+垢|いつもあかだらけで、食事も満足に与えられていない様子でした。|He was always filthy and looked like he wasn't given enough food.
+赤字|彼はどうにか赤字を出さずにすんだ。|He managed to make both ends meet.
+明かす|彼は寝ずに一夜を明かした。|He sat up all night.
+赤らむ|青白い彼の顔が興奮で赤らんだ。|His pale face showed a flush of excitement.
+上がり|道はなだらかな上がりになっていた。|The road climbed gradually.
+諦め|サムはあきらめのいいほうだろう？|Sam is a philosopher, isn't he?
+アクセル|アクセルを強く踏みすぎた。|I pressed the accelerator too hard.
+あくどい|かなりあくどい事をしてきたそうだな。|I hear you've done some pretty extreme stuff.
+顎|笑いすぎて、顎がはずれそうになった。|I was laughing so hard I nearly dislocated my jaw.
+憧れ|同時通訳が彼女の憧れだ。|Her dream is to become a simultaneous interpreter.
+麻|夏は麻のシャツが涼しい。|A linen shirt is cool in summer.
+あざ|転んでひざにあざができた。|I fell and bruised my knee.
+浅ましい|金で争うのは浅ましい。|Fighting over money is shameful.
+欺く|彼は他人を欺くようなことはしない。|He is above deceiving others.
+鮮やか|月は鮮やかに輝いていた。|The moon was shining brightly.
+悪しからず|欠席しますが、悪しからずご了承ください。|I shall be absent; please don’t take it amiss.
+味わい|古い家には味わいがある。|Old houses have charm.
+焦る|彼は遅れを取り戻そうと焦っている。|He's desperately trying to make up for the delay.
+値する|あの博物館はくるに値する。|That museum is worth visiting.
+悪化|日が経つにつれて、天気は次第に悪化しつつあった。|The weather was getting worse and worse as the day went on.
+扱い|彼はピストルの扱いに注意を欠いた。|He was careless in handling his pistol.
+呆気ない|休暇はいつもあっけなく終わる。|The holidays always end all too soon.
+あっさり|彼はあっさり罪を白状した。|He confessed his crime frankly.
+斡旋|学校が仕事を斡旋してくれた。|The school helped me find a job.
+圧倒|会場の広さに圧倒された。|I was overwhelmed by the size of the hall.
+圧迫|その政府は国民を圧迫した。|The government oppressed the people.
+あつらえる|結婚式の服をあつらえた。|I had clothes made for the wedding.
+圧力|橋が圧力で落ちた。|The bridge crashed under the pressure.
+当て|その時計は正確で当てにできる。|The clock is accurate and reliable.
+～宛|母宛の手紙が届いた。|A letter came addressed to my mother.
+当て字|「寿司」は当て字だ。|The kanji for “sushi” are used for their sound.
+跡継ぎ|店の跡継ぎがいない。|There’s nobody to take over the shop.
+後回し|その問題は後回しにしよう。|Let's leave that matter for later.
+油絵|彼女は油絵を始めた。|She has taken to painting in oils.
+アプローチ|うまいアプローチだね。|That's a good approach.
+あべこべ|あなたはシャツをあべこべに着ている。|You are wearing your shirt inside out.
+甘える|人の好意に甘えてはいけない。|Don't depend on others' kindness.
+雨具|雨具をお持ちになりましたか。|Do you have rain gear with you?
+甘口|そんな甘口には乗らないよ。|That sort of flattery will get you nowhere.
+アマチュア|私のおじはアマチュアのクリケット選手です。|My uncle is an amateur cricket player.
+網|網にかかったものは何でも魚だ。|All's fish that comes to the net.
+操る|あの通訳は５か国語を自由に操る。|That interpreter is a master of five languages.
+危ぶむ|計画の成功を危ぶむ声がある。|Some doubt the plan will succeed.
+あやふや|あやふやな手つきで一枚の紙を動かした。|She fumbled with a piece of paper.
+過ち|彼は過ちをあからさまに白状した。|He openly confessed his faults.
+誤る|判断を誤った。|I made an error of judgement.
+歩み|何て歩みののろいやつだろう。|How slow you are!
+歩む|ビルはあの会社の社長になるまで成功への道を歩み続けた。|Bill climbed the ladder of success until he became the president of the company.
+予め|休暇の計画を予め立てている。|We are making advance plans for our holidays.
+荒らす|掲示板を荒らす人の精神状態がわかりません。|I just don't understand what goes through the minds of people who troll forums.
+争い|金銭のことで彼と争いになった。|I had a quarrel with him over money.
+改まる|長年の習慣はなかなか改まらない。|Old habits die hard.
+荒っぽい|ボクシングは必ずしも荒っぽいスポーツではない。|Boxing is not always a rough sport.
+アラブ|日本は石油をアラブ諸国に頼っている。|Japan relies on Arab countries for oil.
+霰|屋根に霰が当たる音がする。|I can hear hail on the roof.
+有り様|部屋はひどい有り様だった。|The room was in a terrible state.
+ありのまま|ありのままの事実を伝えることは難しい。|It is difficult to tell the bare facts.
+ありふれる|ありふれた話だが、面白い。|It’s a common story, but interesting.
+アルカリ|アルカリは酸を中和する。|Alkalis neutralize acids.
+アルミ|アルミの缶を集める。|We collect aluminium cans.
+アワー|ラッシュアワーの交通渋滞にあった。|I was caught in the rush hour.
+合わす|彼はその破片をくっつけ合わした。|He stuck the broken pieces together.
+アンコール|そのピアニストはアンコールに応えて２曲弾いた。|The pianist played two encores.
+暗殺|大統領が暗殺された。|The president was assassinated.
+暗算|彼は暗算をするほど頭が良くない。|He doesn't have enough brains to do sums in his head.
+暗示|彼の言葉は何を暗示しているのか。|What do his words imply?
+案じる|母は私の将来を案じている。|Mother is anxious about my future.
+安静|しばらく安静にしておきなさい。|Keep quiet in bed for a while.
+案の定|案の定、彼は疑念を抱いていた。|Sure enough, he entertained doubts.
+いい加減|この静かな生活にはいい加減飽きてしまった。|I'm about tired of this quiet life.
+言い訳|彼は言い訳を考え出すのがうまい。|He is inventive of excuses.
+家出|舞が家出を敢行する、直前のことだろう。|That was probably just before Mai took the drastic step of leaving home.
+生かす|心停止の患者を応急処置で生かした。|We used emergency measures to revive the cardiac arrest patient.
+いかに|いかに大変か、やれば分かる。|Try it and you’ll see how hard it is.
+いかにも|彼はいかにも医者らしい。|He looks every bit the doctor.
+異議|だからといって異議があるわけではない。|Not that I have any objection.
+生き甲斐|孫の成長が生き甲斐だ。|Watching my grandchild grow is my reason for living.
+行き違い|私たちの手紙は行き違いになった。|Our letters crossed each other.
+意気込む|初めから意気込みすぎると、途中で息切れするぞ。|You have to pace yourself or you'll choke halfway through.
+育成|ワインにはいろいろなタイプがあり、それによって育成の仕方もさまざまです。|There are various types of wines and the way they are matured varies accordingly.
+幾多|我々は幾多の困難を克服しなければならない。|We have to cope with hosts of difficulties.
+異見|異見があれば言ってください。|If you see it differently, please say so.
+意向|政府は減税の意向を明言した。|The government has declared its intention to reduce taxes.
+移行|英国は、１９７１年にその貨幣制度を１０進法に移行させた。|In 1971 the United Kingdom changed its currency to the decimal system.
+いざ|いざ投票という時、彼は棄権した。|When it was time to vote, he abstained.
+移住|彼らはアメリカに移住するつもりです。|They are going to emigrate to America.
+衣装|ぬれた衣装が彼女の体にくっついていた。|Wet clothes clung to her body.
+いじる|髪をいじる癖がある。|I have a habit of fiddling with my hair.
+異性|私の彼氏、異性の友達が多いのよね。|My boyfriend has a lot of female friends.
+遺跡|新しい遺跡で未発掘はいくつだったのですか。|How many new sites were uncovered?
+依存|それはすべて天候に依存している。|It all depends on the weather.
+委託|ベンは日記を弁護士が管理するよう委託した。|Ben committed his diary to the lawyer's care.
+いたって|祖父はいたって元気だ。|Grandfather is in very good health.
+出世|川さんは家柄でなく実力で出世しました。|Mr. Kawa made it to the top due to his own abilities, not because of his family.
+出題|どういった時事が公務員試験で出題されるのか。|What sort of current affairs appear in the civil service examination?
+出動|その反乱を鎮圧するために軍隊の出動が要請された。|The army was called to suppress the revolt.
+出費|金をためるには出費を切りつめないと。|We must cut our expenses to save money.
+出品|展覧会に絵を出品した。|I entered a painting in the exhibition.
+主導|市が主導して町を再建した。|The city took the lead in rebuilding the town.
+主任|その問題は主任をひどく苦しめた。|The problem tortured the chief.
+首脳|７カ国の首脳がその会議に出席した。|The top leaders of seven countries attended the meeting.
+守備|私達のチームは守備が良い。|Our football team has a good defense.
+手法|彼の手法は全く驚くべきものだった。|His technique was absolutely amazing.
+樹木|果実がなる樹木は、成長するための空間がかなり必要だ。|Fruit trees require a large amount of space in which to grow.
+樹立|イギリス人は１６０９年アメリカに植民地を樹立した。|The English established colonies in America in 1609.
+準急|新宿駅まで準急で行ったのよ。|I went to Tokyo Station by the local express.
+準じる|料金は前回に準じる。|The fee follows last time’s.
+～署|警察署に届けた。|I took it to the police station.
+～症|花粉症で目がかゆい。|My eyes itch from hay fever.
+～証|学生証を見せてください。|Please show me your student card.
+～嬢|受付嬢が案内してくれた。|The receptionist showed us the way.
+上位|フォーチューン誌上位５００社は新しい法律で最も打撃を受けました。|Fortune 500 companies were the hardest hit by recent legislation.
+上演|その劇場では何が上演されていますか。|What is playing at the theater?
+城下|ここは昔の城下町だ。|This is an old castle town.
+消去|一番下の背景レイヤーを消去します。|Remove the lower-most background layer.
+上空|寒波が日本の上空を通過したのです。|A cold wave passed over Japan.
+衝撃|バンパーが衝撃をいくらか吸収してくれた。|The car bumper absorbed some of the impact.
+証言|またヨハネは証言して言った。|Then John gave this testimony.
+証拠|この証拠は彼にとって不利だった。|This evidence was against him.
+照合|私たちは学生の成績の照合をした。|We made a check of the student' records.
+詳細|私たちはその件を詳細に検討した。|We debated the matter at length.
+上昇|物価がどんどん上昇してきている。|Prices have been climbing steadily.
+昇進|彼は課長に昇進した。|He was promoted to section chief.
+称する|私は建築を凍結した音楽と称する。|I call architecture frozen music.
+情勢|彼女は情勢を把握することができる。|She is able to grasp the situation.
+消息|それ以来、彼の消息を聞いていない。|He has not been heard of since.
+承諾|沈黙は承諾を意味する事が多い。|Silence often implies consent.
+情緒|そのような情緒と行動の分離に比べれば、破局的結果の方がまだましである。|Even disaster is better than such a divorce between emotion and action.
+象徴|オリーブの枝は平和を象徴している。|An olive branch symbolizes peace.
+小児科|娘を小児科に連れていった。|I took my daughter to the children’s clinic.
+使用人|私は使用人の一人をくびにした。|I discharged one of my servants.
+情熱|彼の私に対する情熱はさめない。|His passion for me doesn't cool.
+譲歩|あなたの意見が道理に適っていれば彼らは譲歩するだろう。|They will give way to you if your opinion is reasonable.
+条約|ＥＣ諸国は新たな安全保障条約を検討中です。|The EC countries are working out a new security pact.
+勝利|勝利を確信している。|We're confident of our victory.
+上陸|毎年、日本には台風が上陸します。|Typhoons strike Japan every year.
+奨励|政府は国産品の愛用を奨励している。|The government is promoting the use of home products.
+ショー|これから始まるショーをどうぞごゆっくり。|We hope you will enjoy the show.
+除外|彼はその女性を容疑者から除外した。|He excluded the woman from the suspects.
+職員|職員以外入室禁止。|Admittance to staff members only.
+植民地|その習慣を彼は植民地時代から始まると推定している。|He dates the custom from the colonial days.
+職務|私が君の職務を引き継ごう。|I'll take over your duties.
+諸君|私は諸君のすべてを知っているわけではない。|I don't know every one of you.
+助言|コーチが助言をしてくれた。|The coach gave me some advice.
+徐行|車に徐行するようにと合図した。|I signaled the car to go slow.
+所在|その書類は何年も所在が分からなくなっていたが、不思議にも先日出てきた。|Missing for years, the document miraculously came to light the other day.
+所持|海外へ行くのならパスポートの所持が必要です。|If you are going abroad, it's necessary to have a passport.
+所属|私はどのクラブにも所属していない。|I don't belong to any club.
+処置|私たちは必要な処置を講じた。|We took the necessary measures.
+しょっちゅう|そのような事はしょっちゅう起こる。|Such a thing occurs frequently.
+所定|私たちは所定の場所で会った。|We met at the designated spot.
+所得|給与が増えるに比例して、所得税率もあがっていく。|The income tax rate increases in proportion as your salary rises.
+処罰|この規則を破った人は厳しい処罰を免ぜられない。|Anyone who breaks this rule is liable to severe punishment.
+初版|初版は１０年前に出版された。|The first edition was published ten years ago.
+書評|その書評者はその小説に鋭く批判的である。|The reviewer is sharply critical of the novel.
+処分|私たちはその土地を処分しなければならない。|We have to dispose of the land.
+庶民|庶民はまるで羊のように独裁者の後ろにしたがった。|The people followed the dictator like so many sheep.
+庶務|庶務の仕事は幅が広い。|General office work covers a lot.
+所有|この土地は市が所有している。|The city owns this land.
+調べ|先生はわれわれの答案調べに忙しい。|The teacher is busy looking over our tests.
+自立|私はもう自立できる年です。|I'm old enough to support myself.
+記す|後学のために、この出来事を記しておきます。|For future reference, I'm going to record this event.
+指令|戦勝国は敗戦国に講和条件を指令した。|The victorious country dictated the terms of peace to the defeated country.
+～心|好奇心の強い子だ。|She’s a very curious child.
+陣|敵の陣に近づいた。|They neared the enemy camp.
+進化|絶滅は進化の一部である。|Extinction is part of evolution.
+人格|それは彼の人格を阻害することになる。|It runs against his character.
+審議|その問題は審議中です。|That question is under discussion.
+新婚|その新婚夫婦は手をつないで歩いた。|The newly married couple walked hand in hand.
+審査|彼の作品を審査するときには、彼の経験不足を考慮に入れなければならない。|In judging his work, we must take account of his lack of experience.
+人材|彼は会社にとって重要な人材だ。|He is a valuable acquisition to our company.
+紳士|彼が紳士だなんてとんでもない。|He is anything but a gentleman.
+真実|その真実が明るみに出た。|The fact was brought to light.
+信者|寺に信者が集まった。|Believers gathered at the temple.
+真珠|母は真珠のネックレスをくれた。|My mother gave me a pearl necklace.
+進出|その会社は中国への進出を目指している。|The company aims to branch out into China.
+心情|嫉妬心くらい強く人間の心情に巣食う情熱はない。|There is not a passion so strongly rooted in the human heart as envy.
+新人|新人俳優がハムレット役をすると広告してあった。|A new actor was billed to appear as Hamlet.
+神聖|インドでは牛は神聖な動物です。|In India, the cow is a sacred animal.
+親善|これからも両国の親善を深めましょう。|Let's continue promoting friendship between our two countries from now on.
+真相|真相を知っておいたほうがいい。|You may as well know the truth.
+迅速|彼はその事態に迅速に対応した。|He promptly coped with the situation.
+人体|この科学物質が人体に有害であるという事実は、すべての人に知られている。|Everyone knows that this chemical is harmful to man.
+新築|家を新築中です。|I'm getting a new house built.
+心中|心中を察します。|I can imagine how you feel.
+進呈|先着百名に花を進呈します。|We’re giving flowers to the first hundred people.
+進展|その事件の進展について逐一知らせてください。|Please keep me informed of the development of the case.
+神殿|この神殿は建てるのに４６年かかりました。|It has taken forty-six years to build this temple.
+進度|授業の進度が速い。|The class moves quickly.
+振動|このハイテク枕ね、いびきをかくと振動するのよ。|This smart pillow vibrates when you snore.
+新入生|新入生が教室へ入ってきた。|A new student came into the class.
+信任|内閣は国民の信任を得た。|The cabinet won the people’s confidence.
+神秘|その夢は私には神秘だった。|The dream was a mystery to me.
+辛抱|他人には辛抱するようにしなさい。|Try to be patient with others.
+人民|専制君主は人民を弾圧した。|The tyrant kept the people down.
+侵略|その国は隣国を侵略した。|That country invaded its neighbour.
+診療|診療予約を取ってもらえますか。|Can I make an appointment to have a medical examination?
+水源|川の始まるところが、水源である。|The place where a river starts is its source.
+推進|法案通過を推進しているロビイストは、運動資金に賄賂の金をまぎれこませました。|Lobbyists for the bill funneled bribes into a campaign fund.
+吹奏|高校で吹奏楽をやっていた。|I played in the wind band at high school.
+推測|あなたも同意見だと推測します。|I gather you'll agree with me.
+水田|津波が水田を押し流し、町は浸水しました。|Tsunamis swept through rice fields and flooded the towns.
+推理|彼女は推理作家として有名になった。|She became famous as a mystery writer.
+数詞|日本語は数詞の読み方が難しい。|Numerals are hard to read in Japanese.
+崇拝|その部族は祖先を崇拝している。|That tribe worships its ancestors.
+据え付ける|部屋にエアコンを据え付けた。|We installed an air conditioner in the room.
+据える|中央には机が据えられていて、赤い革張りの回転椅子がそえてあった。|A desk stood in the centre, with a red leather swivel chair.
+すがすがしい|朝の空気がすがすがしい。|The morning air is refreshing.
+救い|アフリカの難民が救いを求めている。|Refugees in Africa are seeking help.
+健やか|子どもが健やかに育つ。|The child is growing up healthy.
+濯ぐ|水で口を濯ぐ。|I rinse my mouth with water.
+進み|高校卒業後、彼は大学へ進み、父同様牧師になるための勉強をした。|After high school, he went to college and studied to be a minister, like his father.
+裾|カレンの裾が捲れている。|Karen's skirt is riding up.
+スタジオ|夜にスタジオでは電気をつけない。|I don't switch on the light in my studio at night.
+スチーム|スチームショベルは片方に三階建て、もう片方に四階建ての地下を掘りました。|The steam shovels dug down three stories on one side and four stories on the other side.
+ストライキ|労働者達はストライキ中です。|The workers are on strike.
+スト|ストで電車が止まった。|A strike stopped the trains.
+ストロー|ストローは水にはいるところで曲がって見える。|The straw appears bent at the place where it enters the water.
+ストロボ|ここでストロボ撮影をしてもいいですか。|Is it all right to use a flash here?
+すばしこい|リスはすばしこく木を登る。|Squirrels are nimble in climbing trees.
+素早い|彼は素早くフランス語を習得した。|He acquired French quickly.
+ずばり|その問題についての彼の意見はずばり的を射ている。|His remarks on the subject are much to the point.
+スプリング|ホワイト氏はスプリングフィールドのあるホテルの支配人でした。|Mr White was the manager of a hotel in Springfield.
+スペース|このあたりは駐車できるスペースがほとんどない。|There are few places to park around here.
+ずぶぬれ|夕立でずぶぬれになった。|I got soaked in the shower.
+スポーツカー|あそこのスポーツカーを見なさい。|Look at the sports car over there.
+澄ます|あの社長秘書はいつも澄ましている。|That president's secretary is always prim.
+済ます|電話で済まそうと思いました。|I thought I could settle it by phone.
+すみやか|すみやかに外へ出てください。|Please leave the building promptly.
+スラックス|彼のスラックスはしわくちゃだ。|His slacks are all wrinkled.
+ずらっと|店の前に人がずらっと並んでいる。|There’s a long line of people outside the shop.
+ずるずる|私はぬかるんだ斜面をずるずると滑り下りた。|I slithered down the muddy slope.
+ずれ|二人の考えにはずれがある。|There’s a gap between their ideas.
+すれちがい|忙しくて、妻とはすれちがいが続く。|We’re so busy that my wife and I keep missing each other.
+擦れる|靴が擦れて痛い。|My shoe is rubbing and it hurts.
+すんなり|スーザンは賢いから試験にすんなり通ると思うよ。|Susan is intelligent, and I expect her to pass the exam easily.
+生育|雨の量が作物の生育に影響するのですか。|Does the amount of rain affect the growth of crops?
+成育|稲の成育を観察する。|We observe the growth of the rice.
+成果|努力したが何の成果も得られなかった。|My efforts produced no results.
+正解|正解をまるで囲みなさい。|Please circle the right answer.
+正義|最後には正義は勝つものだ。|Justice will prevail in the end.
+生計|彼は教師をして生計を立てている。|He earns his living by teaching.
+政権|彼の政権はきっと崩壊する。|His regime is bound to collapse.
+星座|古代の天文学者は、星座を見つけ、名前をつけた。|Ancient astronomers noticed constellations and gave them names.
+制裁|国連は制裁を加えるために動き出しました。|The U. N. moved to impose sanctions.
+政策|彼は新しい政策を決定していた。|He had decided on a new policy.
+生死|けが人は生死の境にいる。|The injured person is between life and death.
+静止|浅間山は今静止している。|Mt. Asama is now dormant.
+誠実|ナンシーには誠実さが欠けているようだ。|Nancy seems to lack sincerity.
+成熟|進んで責任を取るということは成熟の印である。|Willingness to take responsibility is a sign of maturity.
+青春|僕らは青春の真っ只中だ。|We are in the heyday of youth.
+清純|写真が暴露された後で女優の清純なイメージが汚された。|After the pictures were revealed, the actress' clean image was tainted.
+聖書|君は聖書に手をのせて誓うべきだ。|You should swear on the Bible.
+正常|赤ん坊は正常な発育を示した。|The baby showed a normal development.
+制する|彼らは国会で過半数を制した。|They commanded a majority in the Diet.
+整然|その別荘は清潔で整然としていた。|The cottage was clean and tidy.
+盛装|彼女は盛装してパーティーに出かけて行った。|She dressed up and left for the party.
+盛大|彼を空港で盛大に見送った。|We gave him a royal send-off at the airport.
+清濁|清濁あわせのむ。|Accept both good and bad.
+制定|その法律は明治時代に制定された。|The law was enacted in the Meiji era.
+静的|静的な絵だが、力がある。|It’s a still picture, but it has power.
+製鉄|その製鉄工場を建てるのは非常に大変な事業だった。|Building the steel factory was a great enterprise.
+晴天|雨天の後には晴天が来る。|After rain comes fair weather.
+正当|先生は彼女に正当な取り扱いをしなかった。|The teacher didn't do her justice.
+制服|私たちの学校では制服を着る。|We wear uniforms at our school.
+征服|彼はエベレストを征服した。|He conquered Mt. Everest.
+製法|チーズの製法を教えてください。|Would you teach me how to make cheese?
+精密|精密検査をしましょう。|I'd like you to have a thorough examination.
+税務署|税務署は控除を認めた。|The tax agent allowed the deduction.
+制約|合衆国には小火器の販売に関する法律上の制約はほとんどない。|There are few legal constraints on the sale of firearms in the U.S.
+勢力|台風は勢力を弱め嵐に変わった。|The typhoon became weaker and changed into a storm.
+整列|軍隊は戦闘の配置で整列していた。|The troops were in battle array.
+セール|夏物は今セール中です。|The summer goods are now on sale.
+急かす|急かしたくはないけど、次のバスに乗ろう。|I don't want to rush you, but let's try to catch the next bus.
+伜|伜が店を継いだ。|My son took over the shop.
+責務|私はあなたが新しい責務をうまくこなせるよう願っています。|I wish you good luck with your new responsibilities.
+セクション|このセクションは五つに分かれている。|This section is divided into five.
+世辞|彼女はすぐにお世辞に乗りやすい。|She is readily accessible to flattery.
+世帯|一人暮らしの世帯が増えた。|Single-person households have increased.
+是正|不公平を是正する。|We will correct the unfairness.
+世代|あの人たちは同じ世代です。|Those men are of a generation.
+切開|傷を切開して治療した。|They opened the wound to treat it.
+切実|太っているのが私の切実な問題です。|Being fat is a serious problem for me.
+接触|彼は私が誘拐犯人と接触出来るようにしてくれた。|He put me in touch with the kidnappers.
+接続詞|関係代名詞は「接続詞+代名詞」のはたらきをしています。|Relative pronouns perform as 'conjunction + pronoun'.
+設置|仕事場にコンピューターを設置した。|We have equipped our office with computers.
+折衷|和洋折衷の家に住む。|I live in a house that mixes Japanese and Western styles.
+設定|設定料金に労務費用は含みません。|The stated price does not include labor charges.
+説得|私は彼女に気楽にするようにと説得した。|I persuaded her to make herself comfortable.
+切ない|ちょっぴり切ない朝を迎えました。|I was greeted with a slightly sad morning.
+絶版|この本はかつてはベストセラーだったが、今は絶版になっている。|This book, which was once a best seller, is now out of print.
+設立|わが校は１９００年に設立されました。|Our school was founded in 1990.
+攻め|彼は来客攻めにあった。|He was besieged by callers.
+ゼリー|ピーナツバターとゼリーのをください。|Peanut butter and jelly, please.
+セレモニー|セレモニーには出席できませんでした。|I couldn't attend the ceremony.
+世論|世論は非常に重要である。|Public opinion counts for much.
+繊維|繊維産業をとりまく状況は変化した。|Circumstances surrounding the textile industry have changed.
+全快|御病気が全快なされるように。|I hope you will be completely cured.
+宣教|宣教師が日本に来た。|Missionaries came to Japan.
+宣言|その植民地は独立を宣言した。|The colony declared independence.
+戦災|この町は戦災を免れた。|This town escaped the damage of the war.
+専修|専修学校で料理を学ぶ。|I’m studying cooking at a vocational college.
+戦術|彼らは戦術を急に変更して軍を後退させた。|They moved the troops back in a sudden change of tactics.
+センス|彼には素晴らしいユーモアのセンスがある。|He has a great sense of humour.
+潜水|この潜水時計は少し値段が高すぎます。|This diver's watch is a little too expensive.
+全盛|その歌手はその歌のときが全盛でした。|The singer was at his best in that song.
+先代|先代の社長は厳しかった。|The previous president was strict.
+先だって|先だって彼にあったときには、彼はとても元気だった。|Last I met him, he was very well.
+先着|先着順に受け付けます。|First come, first served.
+前提|私たちは結婚を前提として交際しています。|We are dating with a view to marriage.
+先天的|その習慣は後天的で、先天的なものではない。|That habit is acquired, not innate.
+前途|君には前途がある。|Life lies in front of you.
+戦闘|軍隊は戦闘の配置で整列していた。|The troops were in battle array.
+潜入|彼は農夫に身をやつして城下町に潜入した。|Disguising himself as a peasant, he crept into the castle town.
+船舶|懐中電灯は、船舶同士とか、街の通りを走っている自動車に向けて合図を伝える。|Flashing lights transmit messages between ships and to motorists along city streets.
+全滅|その町の住人は全滅した。|The population of the town was wiped out.
+専用|ドアにいちばん近い駐車場所は重役専用です。|The parking spaces nearest the door are reserved for executives.
+占領|この机は場所を占領しすぎる。|This desk takes up too much room.
+善良|善良な市民は法律に従う。|A good citizen obeys the laws.
+戦力|さらに、即戦力となる政策関連の科学的成果や手段の提供が必要であると強調した。|Moreover, they underscored the need for providing policy relevant ready-to-use scientific results and methodology.
+前例|このような問題の前例はない。|There is no precedent for such a case.
+相応|収入相応の暮らしをしなさい。|Try to live within your means.
+総会|１０月に総会を開催すべきだという提案があった。|There was a suggestion that the general meeting should take place in October.
+創刊|その雑誌は去年創刊された。|That magazine was launched last year.
+雑木|家の裏に雑木林がある。|There’s a wood of mixed trees behind the house.
+早急|この問題は早急に手を打つ必要がある。|Something must be done immediately to deal with this problem.
+増強|語彙力を増強したい。|I want to build up my vocabulary.
+送金|フランスへの送金の仕方を教えて欲しいんですが。|I'd like to know how to send money to France.
+走行|走行中の箱乗りはご遠慮下さい！|Please don't lean out of the window when we're moving.
+総合|このプロダクトはインテリジェント総合情報システムです。|This product is an intelligent integrated information system.
+捜索|私たちは散開して森の中を捜索した。|We spread out and began to search through the woods.
+蔵相|当時の蔵相が責任を取った。|The finance minister of the day took responsibility.
+装飾|その部屋は装飾を凝らしている。|The room is richly ornamented.
+増進|新鮮な野菜は健康を増進する。|Fresh vegetables promote health.
+相対|このため、会談の席の配置では米国と相対して座る場所を求めた。|So they sought a place such that the conference seating would have them facing the Americans.
+壮大|壮大な眺めですね。|It's a magnificent view, isn't it?
+騒動|警察が騒動に介入した。|The police intervened in the disturbance.
+遭難|彼らは山で遭難した。|They met with an accident in the mountains.
+相場|そこ知らずの相場だ。|The bottom has fallen out of the market.
+装備|その船にはレーダーが装備されていた。|The boat was equipped with radar.
+創立|私たちの学校は創立して５０年だ。|Our school is fifty years old.
+添える|彼は花にきれいなカードを添えて彼女に送った。|He sent her some flowers, along with a pretty card.
+ソース|とんかつにソースをかける。|I put sauce on my pork cutlet.
+即座に|警官は強盗犯を即座に逮捕しました。|The police arrested the burglar on the spot.
+促進|彼は平和を促進するために尽力した。|He worked hard to promote peace.
+即する|彼の伝記は全くの事実に即して書かれたものだ。|His biography is quite true to life.
+束縛|私は一つの会社に束縛されたくない。|I don't want to be tied to one company.
+側面|さらにまた、その話にはもうひとつの側面がある。|Again, there is another side to the story.
+そこら|彼女はそこらにいますか。|Is she anywhere about?
+素材|この素材は決してすり減ったりしない。|This material never wears out.
+阻止|自然環境の悪化を阻止しましょう。|Let's stop the deterioration of the natural environment.
+訴訟|その訴訟の判事は公平ではなかった。|The judge in the case was not fair.
+育ち|私は生まれも育ちも東京だ。|I was born and raised in Tokyo.
+措置|手後れにならないうちに、必要な措置を取るべきです。|We should take the necessary steps before it's too late.
+ソックス|みんなソックスを引っ張り上げて。|Everybody pulled their socks up, yeah.
+素っ気無い|彼の返事は素っ気無かった。|His answer was curt.
+外方|彼は眉をひそめてそっぽをむいた。|He frowned and turned away.
+備え付ける|その船はレーダーを備え付けていない。|The ship is not equipped with radar.
+備わる|このホテルには体育館とプールが備わっている。|This hotel has a gym and a swimming pool.
+聳える|その峰は雲の上にそびえている。|The peak rises above the clouds.
+素朴|素朴な疑問なんだけど、・・・トラとライオンはどっちが強いの？|This may be a silly question, but which is stronger - a tiger or a lion?
+背く|彼は親の意に背いて歌手になった。|He became a singer against his parents wishes.
+染まる|悪習に染まるのは簡単だ。|It's easy to fall into bad habits.
+染める|この織物を染めて欲しいのです。|I'd like to have this fabric dyed.
+そらす|彼女は目をそらした。|She looked away.
+それゆえ|証拠がない。それゆえ無罪だ。|There’s no evidence. Therefore he’s innocent.
+ソロ|彼がソロを歌うとき、音程が外れるんじゃないかって、手に汗握っちゃうよね。|When he gets up on stage to sing one of his out-of-tune solos, I get so nervous for him that I get sweaty palms.
+揃い|姉妹で揃いの服を着ている。|The sisters are wearing matching clothes.
+ぞんざい|その警官は私に対してかなりぞんざいだった。|The policeman was rather abrupt with me.
+損失|私は損失の埋め合わせをしなければならなかった。|I had to make up for the loss.
+存続|その地方ではその古い風俗がなお存続している。|The old custom is still kept up in that district.
+ダース|鉛筆は１ダースいくらで売られる。|Pencils are sold by the dozen.
+対応|その日本語に対応する英語はない。|That Japanese word has no equivalent in English.
+退化|人類は生態系の退化を防ぐことができるだろうか？|Will humanity be able to prevent the degradation of ecosystems?
+大概|彼は夜にはたいがい家にいる。|He is generally at home in the evening.
+体格|そのスポーツ選手はがっしりした体格をしていた。|The athlete had a strong build.
+大金|そんな大金を払う余裕はありません。|I cannot afford to pay so much.
+待遇|彼はいつも待遇が悪いと不平を言っている。|He is always complaining of ill treatment.
+対決|経営側と労働者側との対決があるでしょう。|There is going to be a show-down between management and labor.
+体験|彼は自分の体験を述べた。|He described his own experience.
+対抗|私は彼に対抗して入札した。|I bid against him.
+退治|彼はありを退治しようと思った。|He tried to get rid of the ants.
+大衆|その問題は大衆を当惑させた。|The problem puzzled the public.
+対処|彼は困難な事態に対処することが出来ない。|He can't cope with difficult situations.
+退職|私は退職するつもりだときのう申し出た。|I gave notice at work yesterday.
+題する|「旅」と題する本を書いた。|I wrote a book entitled “Travel”.
+態勢|５００人の警官が厳重な警備態勢おかれた。|500 policemen were put on strict alert.
+対談|その上、ある大学教授と対談しなければならない。|In addition, I have to interview a professor.
+大胆|私達は彼の大胆な企てに舌を巻いた。|We marveled at his bold attempt.
+対等|あなたは私と対等で私より下でも上でもない。|You are my equal; not my inferior or superior.
+台無し|風やら雨やらで旅行は台無しだった。|What with the wind and the rain, our trip was spoiled.
+滞納|数日ならまだしも１０日も滞納している。|A few days would have been excusable, but you are in arrears for 10 days.
+対比|空と山の対比が鮮烈だ。|The contrast between the sky and the mountain is striking.
+タイピスト|彼女はタイピストの職を得た。|She got a position as a typist.
+大部|私は仕事をたいぶためてしまった。|I still have a lot of work to do.
+大便|病院で大便の検査をした。|I had a stool examination at the hospital.
+代弁|彼女は家のない人々の代弁をした。|She spoke for the homeless.
+待望|残念ながら待望の試合は中止せざるを得なかった。|To our regret, we were obliged to call off the game, which we had been looking forward to.
+台本|台本に目を通しておいてください。|Please go over the script.
+タイマー|PC内部のタイマー用ボタン電池が切れた。|The button battery in the PC's internal timer has gone flat.
+怠慢|彼は義務怠慢で非難された。|He was blamed for neglect of duty.
+タイミング|その論文は教授の誕生日とタイミングが合うように出版された。|Publication of the article was timed to coincide with the professor's birthday.
+タイム|百メートルのタイムを計る。|We time the hundred metres.
+タイムリー|それはタイムリーな話題だ。|That’s a timely topic.
+対面|二十年ぶりに親子が対面した。|Parent and child met for the first time in twenty years.
+代用|この箱はテーブルの代用となる。|This box will serve as a table.
+体力|体力を維持するにはちゃんと食べなければいけません。|You must eat properly to keep up your strength.
+タイル|屋根から落ちてきたタイルは粉々に砕けた。|The tile that fell from the roof broke into pieces.
+対話|この例においては、その二人の詩人の対話に関する正確な記述がもたらされている。|In this instance we are provided with an exact account of the conversation between the two poets.
+耐える|あの騒音には耐えられないよ。|I can not stand that noise.
+絶える|この習慣は絶えて久しい。|This custom became extinct a long time ago.
+打開|われわれは局面の打開を図らなくてはならない。|We must try to break the deadlock.
+焚火|僕たちはたき火の周りを踊って回った。|We danced about the fire.
+妥協|ついに父は妥協した。|Finally, my father compromised.
+たくましい|息子はたくましく育った。|My son has grown up strong.
+巧み|彼は、話術が巧みだ。|He has a good art of talking.
+丈|丈の長いコートは、ほとんどくるぶしまで届いていた。|He was wearing a long black coat that reached almost to his ankles.
+打撃|この何ヶ月かはひどい打撃を受けました。|I took such a hammering over recent months.
+妥結|賃金の交渉が妥結した。|The wage talks reached a settlement.
+駄作|この映画は駄作だ。|This film is rubbish.
+足し算|うちの息子はまだちゃんと足し算ができない。|My boy can't do addition properly yet.
+多数決|多数決原理が民主主義の根本原則だ。|Majority rule is a basic principle of democracy.
+助け|けがした男は大声で助けを求めた。|The injured man cried for help.
+携わる|彼は医学の研究に携わっている。|He is engaged in medical research.
+漂う|そのボートは大海を漂っていた。|The boat was drifting in the ocean.
+立ち去る|男は黙って立ち去った。|The man left without a word.
+立ち寄る|夕方会社にお立ち寄りください。|Drop by my office this evening.
+抱っこ|赤ちゃんを抱っこする。|I hold the baby in my arms.
+達者|彼女はフランス語が達者だ。|She has a good command of French.
+脱出|その脱出は全く奇跡に他ならなかった。|The escape was nothing less than a miracle.
+脱する|あの会社は赤字を脱した。|The company stopped losing money.
+達成|アンは望んでいた目標を達成した。|Ann has achieved her desired goal.
+脱退|君は直ちにクラブを脱退したほうがよい。|You may as well withdraw from the club right away.
+だったら|「疲れた。」「だったら休もう。」|“I’m tired.” “Then let’s rest.”
+立て替える|友達の昼食代を立て替えた。|I paid for my friend’s lunch for now.
+建前|アメリカも本音と建前を使い分ける国だ。|America is also a country that separates its public motives from its private ones.
+奉る|神社に米を奉る。|They offer rice at the shrine.
+他動詞|動詞には目的語をとらない自動詞と、目的語をとる他動詞があります。|With verbs there are intransitive verbs that don't take an object, and transitive verbs that do take an object.
+辿り着く|私達はついに頂上へたどり着いた。|At last, we reached the summit.
+辿る|森の中の小道を辿っていくのは楽しいことだ。|It's fun to follow the path through the woods.
+束ねる|髪を後ろで束ねる。|I tie my hair back.
+だぶだぶ|だぶだぶの上着が最新の流行なのだ。|Loose jackets are the latest fad.
+他方|どちらかが他方よりいい、というのではない。|One way is not better than the other.
+多忙|たとえ多忙でも彼は来るだろう。|Even if he is busy, he will come.
+給う|神、初めに天と地を創り給えり。|In the beginning God created the heaven and the earth.
+魂|作品に魂を込める。|I put my soul into the work.
+溜まり|雨のあと、道路に水溜まりができた。|After the rain, there were puddles on the street.
+賜る|お言葉を賜り、光栄です。|I’m honoured to receive your words.
+保つ|体面を保つために行った。|For appearances sake, I went.
+たやすい|口で言うのはたやすい。|It’s easy to say.
+多様|話題は多様多種だった。|We talked about a variety of topics.
+だるい|熱があって体がだるい。|I have a fever and feel sluggish.
+垂れる|濡れたタオルから滴が垂れている。|Water is dripping from the wet towel.
+タレント|あのタレントはひっぱりだこである。|That talent is much sought after.
+タワー|あなたは東京タワーを訪れましたか。|Did you visit the Tokyo Tower?
+単一|ねじ、てこ、くさび、滑車などは単一機械と呼ばれる。|The screw, the lever, the wedge, the pulley, etc. are called simple machines.
+短歌|詩歌とは、詩や短歌のことです。|Shika are verses and 31-syllable poems.
+担架|けが人を担架で運んだ。|They carried the injured person on a stretcher.
+短気|彼の短気は手に負えない。|He has an uncontrollable temper.
+団結|２つのグループが団結して１つの政党になった。|Two groups united to form a party.
+探検|この探検には、お金がかかる。|This expedition will be expensive.
+断言|私は彼が潔白だと断言した。|I affirmed that he was innocent.
+短縮|その橋のおかげで、私達は大いに時間が短縮できた。|The bridge saved us a lot of time.
+断然|彼女はクラスの中で、断然歌がいちばんうまかった。|She was by far the best singer in the class.
+炭素|石炭は大部分が炭素から成っている。|Coal consists mostly of carbon.
+短大|姉は短大を出た。|My sister graduated from a junior college.
+単調|この話はちょっと単調だ。|This story is rather monotonous.
+単独|不幸は決して単独では来ない。|Misfortunes seldom come singly.
+旦那|旦那も子供の引き取り権を望んでいた。|Her husband also wanted custody of the children.
+短波|短波放送を聞く。|I listen to short-wave radio.
+蛋白質|卵にはタンパク質が豊富に含まれているんですか？|Are eggs a good source of protein?
+ダンプ|ダンプカーと正面衝突したタクシーはぐしゃぐしゃになった。|The taxi collided head-on with a dump truck and was badly crushed.
+断面|木の断面を調べる。|We examine a cross-section of the tree.
+弾力|肌に弾力がある。|The skin is springy.
+治安|最近目に見えて治安が悪くなった。|Recently, it's become clear that public order has deteriorated.
+チームワーク|野球の最もすばらしいところはチームワークだ。|The most wonderful thing about baseball is teamwork.
+チェンジ|イメージチェンジをしたい。|I'd like to change my image.
+違える|約束の時間を違えてしまった。|I got the time we’d agreed wrong.
+畜産|この県は畜産が盛んだ。|Livestock farming is big in this prefecture.
+畜生|畜生！バーミセリがもうないんだよ！|Crap! We're out of vermicelli!
+蓄積|彼は富を蓄積しようとした。|He tried to accumulate wealth.
+地形|ヘリコプターの運転席からなら、その地の素晴らしい地形を見渡すのは容易い。|It's easy to see the area's majestic topography from the cockpit of a helicopter.
+知性|読書は知性を発展させることができる。|Reading can develop your mind.
+乳|牛の乳を搾る。|I milk the cow.
+縮まる|一位との差が縮まった。|The gap to first place has narrowed.
+秩序|保安官は、その町の秩序を確立した。|The sheriff established order in the town.
+窒息|お菓子で赤ちゃんが窒息するところだった。|The baby almost choked on a piece of candy.
+知的|知的な会話が好きです。|I enjoy intellectual conversations.
+着手|彼はたくさんの仕事に着手した。|He undertook a great deal of work.
+着色|この菓子は着色していない。|This sweet has no added colouring.
+着席|どうぞご着席ください、みなさん。|Please be seated, ladies and gentlemen.
+着目|若者の行動に着目した。|We focused on how young people behave.
+着陸|その飛行機は申し分のない着陸をした。|The plane made a perfect landing.
+着工|そのビルの建設は来年着工されます。|The construction of the building will be started next year.
+茶の間|山羽さんが茶の間の大きい盆に胡桃を盛った。|Mr Yamaha filled the big tray in his living room with walnuts.
+茶の湯|茶の湯の心を学ぶ。|I’m learning the spirit of the tea ceremony.
+ちやほや|彼はちやほやされて育った。|He was pampered as a child.
+チャンネル|チャンネルを替えてもかまわない？|Do you mind if I change the channel?
+宙返り|宙返りするジェットコースターに乗ったら、気持ち悪くなっちゃった。|I got sick riding the roller coaster with the loop-the-loop.
+中継|テレビ中継された大阪での追跡劇の末、彼は逮捕された。|He was arrested by police after a TV chase in Osaka.
+忠告|私は彼に煙草を吸うなと忠告した。|I advised him against smoking.
+中傷|その程度の中傷はほうっておきなさい。|Just pass such an insult.
+中枢|東京は今や世界経済の中枢だ。|Tokyo is now a center of the world economy.
+抽選|抽選で旅行が当たった。|I won a trip in the draw.
+中断|病気のため休暇が中断した。|Illness cut short his vacation.
+中毒|私はテレビ中毒です。|I'm a TV addict.
+中腹|彼の家は丘の中腹にあって、見晴らしがすばらしい。|His house stands on the hill-side and commands a splendid view.
+中立|その国は第二次世界大戦中は中立を保っていた。|That country remained neutral throughout World War II.
+中和|アルカリは酸を中和する。|Alkalis neutralize acids.
+～著|夏目漱石著の小説を読む。|I read a novel by Natsume Sōseki.
+腸|腸の具合が悪い。|I have trouble with my bowels.
+蝶|私は美しい蝶を捕まえた。|I caught a beautiful butterfly.
+超|超高速がコンコルド機の特徴だ。|Great speed is a feature of the Concorde.
+調印|その条件は日本、ドイツ、イギリス、アメリカの間で調印された。|Terms were signed between Japan, Germany, Great Britain and the United States.
+聴覚|その子の聴覚は鋭い。|The kid has a keen sense of hearing.
+長官|長官は彼に全権を委任した。|The governor invested him with full authority.
+聴講|聴講切符を前もって入手しておかなければならない。|You must get lecture tickets in advance.
+徴収|国は国民から税を徴収する。|A country collects taxes from its people.
+聴診器|医者が聴診器を当てる。|The doctor uses a stethoscope.
+調停|彼は両当事者の間を調停した。|He mediated between the two parties.
+重複|この文は重複したため削除されました。|This sentence has been deleted because it was a duplicate.
+長編|私は週末を長編小説を読んで過ごした。|I spent the weekend reading a long novel.
+重宝|車は持っていると重宝なものだ。|A car is a handy thing to own.
+調理|卵はどのように調理いたしましょうか。|How do you like your eggs done?
+調和|彼らの間に調和の精神が広がった。|A harmony prevailed among them.
+ちょくちょく|だってお隣さんだし。ちょくちょくお邪魔するから。|Well, we're neighbours. I'll be popping over all the time.
+直面|彼女はかってその問題に直面した。|She was at one time faced with the problem.
+著書|彼は物理学の著書を出版した。|He had a book on physics published.
+貯蓄|まさかのときに備えて貯蓄せよ。|Keep something for a rainy day.
+直感|警官は彼が犯人だと直感した。|The police spotted him at once as the offender.
+著名|スミス氏は著名なバイオリニストである。|Mr Smith is an eminent violinist.
+ちらっと|私は彼女の顔をちらっと見かけた。|I caught a glimpse of her face.
+塵取り|ほうきと塵取りで掃除する。|I clean with a broom and dustpan.
+賃金|彼はわたしらに少ない賃金しかくれなかった。|He has given us indecent wages.
+沈殿|底に砂が沈殿している。|Sand has settled at the bottom.
+沈没|彼らは沈没する船を見捨てた。|They abandoned the sinking ship.
+沈黙|それから長い沈黙が続いた。|There followed a long silence.
+陳列|キャビネットは集めたものを陳列するための食器棚である。|A cabinet is a cupboard used for displaying things.
+追及|追及されて、つい、見え透いた嘘をついてしまった。|I was pressed by their questioning and slipped into telling an obvious lie.
+追跡|その警官は泥棒を追跡した。|The policeman chased the thief.
+追放|支配者は打倒され国外に追放された。|The ruler was overthrown and banished from the country.
+費やす|つまらないことに時間を費やすな。|Don't waste your time on trifles.
+墜落|墜落に向けて用意は整えられた。|We prepared ourselves for the crash.
+痛感|あの事故を見て自然の力を痛感した。|That accident brought home to me the power of nature.
+通常|彼は、通常バスで学校へ行きます。|He usually goes to school by bus.
+痛切|算数教育が非常に大事だと痛切に感じていた。|I was acutely aware of how very important mathematical education was.
+杖|杖は彼に何の役にも立たなかった。|The stick didn't help him any.
+使い道|鉄は使い道の多い金ぞくだ。|Iron is a metal with many uses.
+仕える|コックは家族に長年仕えた。|The cook served the family for many years.
+司る|市長は市政を司る。|The mayor administers the affairs of the city.
+つかの間|幸せはつかの間だった。|The happiness was short-lived.
+月並|月並な言葉だが、ありがとう。|It’s a commonplace word, but thank you.
+継目|パイプの継目から水がもれる。|Water leaks from the pipe joint.
+尽きる|探検隊の糧食はすぐ尽きてしまった。|The expedition's supplies soon gave out.
+尽くす|彼は全力を尽くして彼女を救った。|He did his best to rescue her.
+つくづく|健康の大切さをつくづく感じる。|I feel keenly how precious health is.
+作り|芝刈り機が簡素な作りの荷車に積んである。|Some lawn equipment is loaded into the jerry-built cart.
+造り|あの家はレンガ造りだ。|That house is built of bricks.
+繕う|世間体を繕う心配をするより他にやることがある。|We have other things to do than worry about keeping up appearances.
+付け加える|リストに彼の名前をつけ加えた。|I added his name to the list.
+告げる|真っ赤な夕焼けは明日の晴天を告げた。|The deep red of the setting sun portended fine weather.
+筒|ポスターを筒に入れて送る。|I send the poster in a tube.
+謹む|謹んでお祝い申し上げます。|I offer my respectful congratulations.
+突っ張る|足の筋肉が突っ張る。|My leg muscles are tight.
+務まる|私に司会が務まるだろうか。|Am I up to being the host?
+勤め先|彼の勤め先はどこですか。|Where does he work?
+努めて|水面から飛び立つ鳥は努めてあとを濁さぬようにする。|A bird flying out of the water is careful not to cause turbulence.
+津波|津波で流されてしまったのです。|It is carried away by tidal waves.
+つねる|夢かと思ってほおをつねった。|I pinched my cheek in case it was a dream.
+募る|会社は退職者を募った。|The company appealed for people to take voluntary resignation.
+唾|吐いた唾は飲めぬ。|A word, once out, flies everywhere.
+呟く|彼は学校に対する不満をつぶやいた。|He muttered complaints against the school.
+つぶら|つぶらな目の子犬だ。|It’s a puppy with round little eyes.
+壷|砂糖は壷にほとんど残っていません。|There is little sugar left in the pot.
+蕾|バラのつぼみは摘めるうちに摘め。|Gather ye rosebuds while ye may.
+連なる|山が遠くまで連なっている。|Mountains stretch into the distance.
+貫く|大きな川がその市を貫いて流れている。|A broad river runs through the city.
+連ねる|名簿に名を連ねる。|My name is on the list.
+釣り鐘|寺の釣り鐘を鳴らす。|They ring the temple bell.
+吊り革|つり革につかまりなさい。電車がすぐ動き出すだろうから。|Hold on to the strap. The train will start to move soon.
+手当|けがの手当をしてもらった。|I had my wound treated.
+定義|定義するのが難しい語もある。|Some words are hard to define.
+提供|私たちは彼によい仕事を提供した。|We offered him a nice job.
+提携|うちの会社はあの合弁会社と提携している。|We are affiliated with the new joint venture company.
+体裁|彼女は彼の紳士らしい体裁にだまされてしまった。|She was taken in by his gentlemanly appearance.
+提示|下記に対して価格を提示してください。|I'd like a quote for the following.
+ティシュペーパー|ティシュペーパーで鼻をかんだ。|I blew my nose on a tissue.
+定食|日替わり定食にしませんか。|How about getting the special of the day?
+訂正|間違っていれば私のつづりを訂正してください。|Correct my spelling if it's wrong.
+停滞|その船は海岸を少し離れて停滞していた。|The ship stopped a little way off the shore.
+邸宅|彼女はちょっとした邸宅に住んでいる。|She lives in quite a big mansion.
+定年|私の会社では６０歳が定年である。|At our company, the retirement age is 60.
+堤防|子供たちは堤防をすべりおりた。|The children slid down the bank.
+手遅れ|手後れにならないうちに、必要な措置を取るべきです。|We should take the necessary steps before it's too late.
+でかい|でかい魚が釣れた。|I caught a whopping fish.
+手掛かり|ここの下りも手掛かりがないので危険だ。|The downclimb here is also dangerous as there are no handholds.
+手掛ける|私は４年前からこの仕事を手がけています。|I started doing this work 4 years ago.
+手数|お手数かけてどうもすいません。|I'm sorry to bother you.
+手軽|年来の経済病には手軽にきく万能薬などありません。|There is no easy cure-all for old economic ills.
+適応|この規則はすべてのケースに適応する。|This rule applies to all cases.
+適宜|適宜休みを取ってください。|Take breaks as you see fit.
+適性|天才とは忍耐に堪え得る偉大な適性に外ならぬ。|Genius is nothing but a great aptitude for patience.
+できもの|背中にできものができた。|I’ve got a spot on my back.
+手際|恵子が手際よく食器を重ねて、シンクへ運んでゆく。|Keiko deftly piles up the cutlery and takes them to the sink.
+出くわす|我々はニューヨークで彼らに出くわした。|We came upon them in New York.
+手順|弁護士は行動の手順を決定した。|The lawyer determined his course of action.
+手錠|抗議することもできないうちに、僕は手錠をかけられ、留置場に送られていた。|Before I could protest, I was handcuffed and was on my way to prison.
+デコレーション|デコレーションケーキを注文した。|I ordered a decorated cake.
+手近|いつも手近に辞書を持っていなさい。|Always have your dictionary near at hand.
+てっきり|てっきりあなたが我々といっしょに来られるものと思っていました。|I took it for granted that you would come with us.
+鉄鋼|鉄鋼は基幹産業である。|Steel is a key industry.
+デッサン|私たちはその少年のデッサンのすばらしさに驚嘆した。|We were amazed at the excellence of the boy's drawings.
+徹する|夜を徹するか否か。|Should I stay up all night or not?
+てっぺん|山のてっぺんで弁当を食べた。|We ate lunch at the very top of the mountain.
+鉄棒|体操競技の中では、鉄棒の大車輪が好きです。|I like to see a gymnast do the giant swing on the high bar.
+出直し|出直しましょう。|Let's make a fresh start.
+掌|掌に雪が落ちた。|A snowflake landed on my palm.
+手配|何とか手配してあげましょう。|Let's try to arrange something.
+手筈|夏の旅行の手はずはついていると父はほのめかした。|My father implied our summer trip was arranged.
+手引|旅行の手引を読む。|I read the travel guide.
+手本|彼の行儀をお手本にしなさい。|Model your manners on his.
+手回し|手回しよく切符を買っておいた。|I’d had the foresight to buy tickets.
+手元|私はいつも辞典を３冊手元に置いています。|I always keep three dictionaries at hand.
+デモンストレーション|７地区で新製品のデモンストレーションを行い、成功しました。|Successfully demonstrated a new product in 7 districts.
+照り返す|太陽の照り返しが強い。|There's a lot of glare.
+テレックス|テレックスでご返事ください。|Please answer by telex.
+手分け|医学生が手分けして勉強することはまれである。|Shared studying among premeds is rare.
+天|天を仰いだ。|I looked up to the heavens.
+田園|都市化が田園生活をどんどん侵食しています。|Urbanization is encroaching on rural life.
+天下|彼は天下を取った。|He seized power over the whole land.
+転回|船は大きく転回した。|The ship turned right round.
+連休|今度の３連休には何をしますか。|How will you spend the coming three-day holiday?
+レンジ|地球はオレンジの形をしています。|The earth is the shape of an orange.
+連日|連日交通事故が起きる。|Traffic accidents happen daily.
+連帯|荷物が遅れた場合、特別な連帯保険がある。|In case the shipment is delayed, we have special delay insurance.
+レンタカー|キャロルはレンタカーを運転しています。|Carol is driving a rent-a-car.
+連中|あの連中には近づいてはいけないよ。|You must steer clear of that gang.
+レントゲン|胸のレントゲンを撮った。|I had a chest X-ray.
+連邦|アメリカ人は連邦税と州税の両方を払っている。|Americans pay both federal taxes and state taxes.
+連盟|某連盟元会長が背任の容疑で逮捕されました。|The former president of a certain association has been arrested on suspicion of breach of trust.
+老衰|彼は老衰で二年前に亡くなった。|He died of old age two years ago.
+朗読|彼はその詩を一本調子で朗読した。|He read the poem in a monotone.
+浪費|それは確かに時間の浪費です。|It's certainly a waste of time.
+労力|この機械は多くの労力を省いてくれる。|This machine saves us a lot of labor.
+ロープウエイ|ロープウエイで山に登る。|We go up the mountain by cable car.
+ロープ|このロープは強いですね。|This rope is strong, isn't it?
+ろくな|今日はろくなことがない。|Nothing has gone right today.
+露骨|露骨に嫌な顔をして、彼を睨みつけた。|I glared at him with a blatant look of disapproval on my face.
+ロマンチック|その映画はロマンチックだった。|I found the film romantic.
+論議|その計画は詳細に論議された。|The plan was discussed in detail.
+論理|どうするかを決めるときは、論理ではなく本能を当てにする。|In making a decision, I rely not on logic but on instinct.
+惑星|他の惑星には生命が存在するのですか。|Is there life on other planets?
+技|柔道では力より技のほうが大切である。|In judo, technique is more important than strength.
+わざわざ|わざわざおいでにならなくて結構です。|Don't bother to come to my house.
+煩わしい|ワープロがあれば、こんな煩わしさはなくなるだろう。|If you had a word processor, you'd be free from all this trouble.
+渡り鳥|この池には、毎年冬になるとたくさんの渡り鳥がやってきます。|Many migratory birds come to this pond every year in winter.
+ワット|1日300回のスクワット？そんなの絶対無理！|300 squats a day? That's completely impossible!
+詫び|どうしてあなたにお詫びする理由があるのですか。|Why should I apologize to you?
+和文|この和文をフランス語に訳してください。|Please translate this Japanese text into French.
+藁|彼はどんな藁をもつかむだろう。|He'll clutch at any straw.
+～割|平日は二割引きになる。|It’s twenty percent off on weekdays.
+割当|仕事の割当を決める。|We decide who does which job.
+割込む|列に割込むな。|Don’t push into the queue.
+悪者|いない者がいつも悪者になる。|The absent are always in the wrong.
+捗る|仕事は非常にはかどっている。|The work is marching right along.
+はかない|人生は、はかない夢にすぎない。|Life is but an empty dream.
+ばかばかしい|ばかばかしい話だ。|It’s a ridiculous story.
+破棄|彼らは婚約を破棄した。|They called off their engagement.
+剥ぐ|少年は木の皮を剥いだ。|The boy stripped a tree of the bark.
+迫害|彼らは宗教で迫害された。|They were persecuted for their religion.
+薄弱|その主張は根拠が薄弱だ。|That claim has little basis.
+白状|彼は過ちをあからさまに白状した。|He openly confessed his faults.
+漠然|漠然とした不安がある。|I have a vague sense of unease.
+爆弾|古い爆弾が見つかった。|An old bomb was found.
+爆破|古いビルを爆破して壊した。|They blew up the old building.
+暴露|ついに正体を暴露したな。|Now you've given yourself away.
+励ます|その調子で勉強を続けなさいと先生が励ましてくれた。|My teacher encouraged me in my studies.
+励む|今まで以上にいっそう勉強に励みなさい。|You should study even more than before.
+剥げる|壁からペンキが剥げ始めていた。|The paint was coming off the wall.
+化ける|猫は化けると言われる。|It is said that cats can change shape.
+派遣|彼は特派員として海外に派遣された。|He was sent abroad as a correspondent.
+恥|このようなスラム街は市の恥だ。|These slums are a disgrace to the city.
+パジャマ|このパジャマはよく汗を吸収します。|These pajamas absorb sweat well.
+恥じらう|少女は恥じらって下を向いた。|The girl looked down shyly.
+恥じる|私はそうしたのを恥じている。|I am ashamed of having done so.
+橋渡し|二国の橋渡しをする。|I act as a bridge between the two countries.
+弾む|ボールがよく弾む。|The ball bounces well.
+破損|屋根が破損した家は今では修理が完了している。|The house with the damaged roof has been repaired.
+裸足|裸足で砂浜を歩く。|I walk barefoot on the beach.
+果たす|君はその義務を果たすべきである。|You must perform your duty.
+蜂蜜|パンに蜂蜜を塗る。|I spread honey on my bread.
+パチンコ|次郎はパチンコでガッポリもうけて上機嫌だった。|Jiro was all smiles after he made a bundle at the pachinko parlor.
+罰|うそをつくと罰が当たる。|If you lie, you’ll be punished.
+発育|冷たい天候が稲の発育を遅らせた。|The cold weather slowed the growth of the rice plants.
+発芽|種が発芽した。|The seeds sprouted.
+発掘|新しい遺跡で未発掘はいくつだったのですか。|How many new sites were uncovered?
+発言|ジムはよけいな発言をした。|Jim made a superfluous remark.
+バッジ|男子生徒のめいめいが帽子に学校のバッジをつけています。|Each boy student has a school badge on his cap.
+発生|一酸化炭素とは炭素化合物の不完全燃焼で発生する有害物質です。|Carbon monoxide is a poisonous substance formed by the incomplete combustion of carbon compounds.
+仕立てる|生地を預ければドレスを仕立ててくれますか。|Will you make me up a dress if I give you the material?
+下取り|車を下取りに出して新車を買った。|I traded in my car for a new one.
+下火|化学業界はすべてが下火になるまで再投資を控えています。|Chemical companies are waiting until everything dies down before reinvesting.
+実家|正月は実家に帰る。|I go back to my parents’ home for New Year.
+失格|彼女は２度のフライングで失格した。|She was disqualified from the race for two false starts.
+質疑|発表の後に質疑の時間がある。|There’s time for questions after the talk.
+失脚|大臣は失脚した。|The minister fell from power.
+実業家|彼は若い実業家だ。|He’s a young businessman.
+シック|シックな服が似合う。|Chic clothes suit her.
+じっくり|じっくり彼に耳を貸す者はいない。|No one stops to listen to him.
+躾|男の子へのしつけは可能である。|Boys can be trained to behave.
+躾ける|犬を躾けるのは難しい。|It’s hard to train a dog.
+実践|理論と実践は相伴うとは限らない。|Theory and practice do not necessarily go together.
+質素|私達は質素な食物を食べるのに慣れている。|We are used to eating plain food.
+実態|会社の実態を調べる。|We look into what the company is really like.
+失調|栄養失調になった。|He became malnourished.
+嫉妬|すこし嫉妬深く感じたように思う。|I suppose I felt a little jealous.
+実費|実費だけいただきます。|We charge only what it costs.
+指摘|印刷ミスはすぐに指摘されなければならない。|Mistakes in the printing should be pointed out at once.
+自転|地球は自転している。|The earth revolves on its axis.
+助動詞|この文は現在完了形です。haveは動詞ではなく、助動詞。|This sentence is in the present perfect. 'have' is not a verb, but an auxiliary verb.
+淑やか|淑やかに歩く。|She walks gracefully.
+萎びる|野菜が萎びてしまった。|The vegetables have shrivelled.
+シナリオ|映画のシナリオみたいですね。|That's something like a movie scenario.
+しなやか|しなやかな枝が揺れる。|The supple branches sway.
+地主|その地主は以前かなり裕福な暮らしをしていた。|The landlord used to be quite well off.
+凌ぐ|この新車は他車をしのぐだろう。|This new car will put other cars to shame.
+芝|母は私に芝を刈るように言った。|Mother told me to mow the lawn.
+始発|あなたは始発電車に間にあいましたか。|Did you catch the first train?
+耳鼻科|今、耳鼻科にかかっています。|I go to an Ear, Nose, and Throat (ENT) specialist now.
+私物|洗面所には、私物を放置しないこと。|Don't leave your personal belongings in the washroom.
+しぶとい|彼は結構しぶといね。転んでもただでは起きぬ、いい根性しているよ。|He's a tenacious guy who always manages to come out on top. He's the kind of guy who can turn any situation to his advantage.
+司法|司法試験に合格した。|I passed the bar exam.
+始末|彼は午後いっぱい使って昨年のほうれん草の根を始末した。|He's spent all afternoon rooting up last year's spinach plants.
+染みる|彼は一人ぼっちになって寒さが骨に染みた。|He became alone in the world and was chilled to the bone.
+使命|彼らは使命を果たした。|They accomplished their mission.
+地元|その婦人の葬式は地元の教会で行われた。|The lady's funeral was held at the local church.
+視野|彼らはついに視野から消えた。|They went out of sight at last.
+弱|６月末に参加者を募ったら１週間弱で約５００席が予約でいっぱいになった。|When participants were sought at the end of June all, about 500, seats were reserved in under a week.
+社交|六月はロンドンでは社交の季節だ。|June is a social season in London.
+ジャズ|ジャズが使う音符は、バッハが使ったのと同じだ|Jazz uses the same notes that Bach used.
+謝絶|今は面会謝絶です。|No visitors are allowed at the moment.
+社宅|鳩山さんは社宅に住んでいるらしい。|It seems that Mr Hatoyama is living in company housing.
+若干|公園のつつじの世話をする庭師が若干名いる。|Several gardeners look after the azaleas in the park.
+三味線|彼女は三味線による新しいジャズの演奏法を始めた。|She originated a new way of playing jazz on the shamisen.
+斜面|岩は丘の斜面を転がり落ちた。|The rock rolled down the hillside.
+砂利|道路修理のために彼らは砂利をセメントで固めている。|They are binding the gravel with cement to repair the road.
+洒落る|君はそのシャツを着るとしゃれてみえる。|You look smart in the shirt.
+ジャンパー|寒いのでジャンパーを着た。|It was cold, so I put on a jacket.
+ジャンプ|彼はボールを取ろうとジャンプした。|He jumped to get a ball.
+ジャンボ|ジャンボ尾崎ほど人気のあるプロゴルファーは日本にいない。|No pro golfer in Japan is as popular as Jumbo Ozaki.
+ジャンル|このジャンルの曲が好きです。|I like this kind of music.
+私有|ここは私有地です。|This is private land.
+～宗|うちは禅宗だ。|My family belongs to a Zen sect.
+収益|その投資は現在６％の収益を彼にもたらしている。|The investment now yields him 6%.
+修学|修学旅行で奈良へ行った。|We went to Nara on a school trip.
+周期|月は約一か月の周期で形を変える。|The moon changes shape on a cycle of about a month.
+衆議院|衆議院の少数派の議席は、急速にむしばまれてきています。|The number of minority seats in the Lower House is rapidly eroding.
+就業|僕も学生の時はよく就業をサボったよ。|When I was a student, I also often cut classes.
+従業員|従業員たちは超過勤務をするのに異議を唱えた。|The employees demurred at working overtime.
+集計|国際監視団は投票の集計をしました。|International observers counted up the ballot.
+襲撃|彼はそこで反徒の襲撃を受けた。|He was attacked there by the rebels.
+収支|アメリカでは多くの夫婦が収支をあわせるため共稼ぎをしている。|Many couples in America both work to make ends meet.
+終始|前の会社では何でも屋に終始したので今度は専門職に就きたい。|I wore several hats at my last office so I'd like to specialize this time.
+修士|彼は法学修士の学位を得た。|He got a master's degree in law.
+従事|私はエイズの研究に従事している。|I am engaged in AIDS research.
+終日|終日雨が降ったりやんだりしていた。|It rained on and off all day.
+充実|大いに充実した学生生活を送りたい。|I want to have a full and enriching student-life.
+収集|情報を収集しなければならない。|We have to gather information.
+十字路|その事故はある十字路で起こった。|The accident happened at a crossroads.
+執着|彼は弁護士になれるという希望に執着していた。|He clung to the hope that he could be a lawyer.
+柔軟|考え方は柔軟でなければならない。|You must be flexible in your thinking.
+収容|あの教会施設は避難民を収容している。|That church organization takes in refugees.
+従来|彼は従来の習慣と違ったことをした。|He departed from the old custom.
+守衛|守衛にとがめられた。|I was challenged by a gatekeeper.
+主演|私は昨日チャーリーチャップリン主演の古い映画を見た。|I saw an old film featuring Charlie Chaplin yesterday.
+主観|主観を入れずに書く。|I write without putting in my own opinion.
+修行|僧が山で修行する。|The monk trains in the mountains.
+塾|彼は塾で勉強している。|He studies at a cram school.
+祝賀|祝賀パーティーが開かれた。|A celebration party was held.
+宿命|洪水はかつてはこの地方には宿命であった。|Previously, floods were fate for the region.
+手芸|去年手芸コースを取っていたのです。|I took a handicraft course last year.
+主権|主権は人民にある。|Sovereignty resides in the people.
+主催|今日のパーティーは誰が主催なの？|Who was in charge of today's party?
+取材|彼女は金融市場の取材を担当している。|She covers Wall Street.
+趣旨|彼のスピーチの主旨を教えてください。|Tell me the substance of his speech.
+種々|彼は種々の方法を試みた。|He tried many different methods.
+主食|日本では米が主食です。|The main diet in Japan is rice.
+主人公|物語の主人公は猫だ。|The hero of the story is a cat.
+主体|主体・客体さえ訳せればあとはそこまで難しくないです。|If you can translate the subject and object then after that it isn't so difficult.
+主題|私はこの主題に精通している。|I am familiar with this subject.
+出演|彼は昨夜のテレビに出演した。|He appeared on television last night.
+出血|２、３時間出血が続きます。|You'll have bleeding for a few hours.
+出現|突然、船が出現した。|A ship suddenly appeared.
+出産|一卵性双生児を出産しました。|I delivered identical twins.
+出社|日曜日に出社したので月曜日が代休だった。|I worked on Sunday, so I had Monday off.
+出生|新しい出生政策は人口増加ゼロをめざしています。|The new birth policy is aimed at achieving zero population growth.
+微量|微量の塩が入っている。|It contains a tiny amount of salt.
+昼飯|昼飯でもいっしょにどうですか。|Why don't we have lunch together?
+比例|給与が増えるに比例して、所得税率もあがっていく。|The income tax rate increases in proportion as your salary rises.
+疲労|疲労が彼の健康をむしばんでいる。|Fatigue is undermining his health.
+敏感|私は寒さに敏感だ。|I am very sensitive to the cold.
+貧困|貧困は幸福への障害とはならない。|Poverty is not a bar to happiness.
+品質|もっと品質の良いものはありますか。|Do you have better quality ones?
+貧弱|私のドイツ語の知識は貧弱です。|My knowledge of German is poor.
+品種|除草剤耐性品種でなぜ収量が増えるのか？|Why do yields increase with herbicide-resistant varieties?
+ヒント|彼は私にヒントをくれた。|He gave me a hint.
+頻繁|電車はバスより頻繁に来ます。|Trains come more often than buses.
+貧乏|その頃、私は非常に貧乏だった。|I was very poor in those days.
+ファイト|映画「ファイトクラブ」のエンディングには驚かされた。|The movie "Fight Club" has a surprise ending.
+ファイル|このファイルは削除して下さい。|Please delete this file.
+ファン|イギリスのサッカーファンはときどきまったく手に負えなくなる。|British soccer fans sometimes get completely out of hand.
+不意|伝染病が不意にその町を襲った。|A contagious disease descended on the town.
+フィルタ|エアコンのフィルタを洗う。|I wash the air conditioner’s filter.
+封|いったん封を切るとそのテープは返品できません。|Once you break the seal, you can't return the tape.
+封鎖|この港は封鎖されうる。|The harbor can be blocked.
+風車|オランダを訪問するまで、風車を見たことがなかった。|I had never seen a windmill until I visited the Netherlands.
+風習|その風習はすたれつつある。|That custom is on the decrease.
+風俗|その地方ではその古い風俗がなお存続している。|The old custom is still kept up in that district.
+ブーツ|私はスキーのブーツを１足買いたい。|I want to buy a pair of ski boots.
+風土|スポロアウト先生が植物を新しい風土に馴染ませた。|Professor Sprout acclimated the plant to a new environment.
+ブーム|小型車のブームは終わろうとしている。|The small car boom is ending.
+フォーム|警官は青いユニフォームを着ている。|Police officers wear blue uniforms.
+部下|主任は部下を意のままに支配している。|The boss controls his men at will.
+不可欠|自由こそ不可欠なものだ。|Freedom is the breath of life.
+ぶかぶか|このズボン、ぶかぶかだよ。|These trousers are too large.
+不吉|１３日の金曜日は不吉な日だと言われている。|It is said that Friday the 13th is an unlucky day.
+不況|好況と不況は交互に来る。|Good times alternate with bad.
+布巾|マユコはふきんでテーブルをふいた。|Mayuko wiped a table with a cloth.
+複合|複合施設が完成した。|The multi-use complex is finished.
+福祉|彼の福祉の概念はかなり観念的だ。|His notion of welfare is pretty abstract.
+覆面|覆面をした男達が旅客を襲って金を奪った。|Masked men held up the passengers and robbed them of their money.
+膨れる|たくさん食べたので腹が膨れた。|I've had enough, so my stomach is full.
+不景気|不景気になってきているみたいね。|We're in store for a recession.
+耽る|本を読み耽って朝になった。|I was lost in my book till morning.
+老ける|彼は老けて見えるが、まだ２０代だ。|He looks old, but he is still in his twenties.
+富豪|その大富豪は貧しい少年として生涯を始めた。|The millionaire began life as a poor boy.
+布告|その国は隣国に対し宣戦を布告した。|The country declared war against its neighbor.
+ブザー|社長はブザーで秘書を呼んだ。|The boss buzzed his secretary.
+負債|その金は負債の支払いに充当することになっている。|The money is to be applied to the debt.
+不在|私は彼女が不在なので失望した。|I was disappointed at her absence.
+ふさわしい|その場にふさわしい服を選ぶ。|I choose clothes right for the occasion.
+不順|今年は天候不順だった。|The weather has been unusual this year.
+負傷|彼はその事故で負傷した。|He was injured in the accident.
+侮辱|上司を侮辱するような危険をおかすな。|Don't risk insulting your boss.
+不審|警官が不審な歩行者をじっと見つめていた。|A policeman was gazing at a suspicious pedestrian.
+不振|株式市場は長い不振を続けている。|The stock market is in a prolonged slump.
+武装|武装した兵士が立っている。|Armed soldiers are standing there.
+負担|彼は、両親の負担になった。|He was a burden to his parents.
+不調|商売は先月ちょっと不調だった。|Business was a little slow last month.
+復活|昔の祭りが復活した。|The old festival has been revived.
+物議|その作品が画壇に大いに物議をかもした。|This artwork excited much controversy in the world of art.
+復旧|現在、通常のサービスの早急な復旧に努めています。|We are currently working to restore normal service as soon as possible.
+復興|それはさらにいっそうの活力で復興した。|It revived with even greater vigor.
+物資|政府はその島にヘリコプターで物資を輸送した。|The government transported goods to the island by helicopter.
+仏像|この仏像の年代は正確に推定することができない。|This Buddhist image cannot be dated exactly.
+物体|これらの物体は本来は有害ではない。|These substances are not poisonous in themselves.
+沸騰|水は摂氏100度で沸騰する。|Water boils at 100 degrees Celsius.
+不当|その女性は不当に私を責めた。|That woman has wrongly accused me.
+不動産|不動産が高すぎるという意見に賛成だ。|I agree with the opinion that real estate is overpriced.
+無難|男性の一部と女性の一部が計算は速いと言うほうが無難だ。|It is safer to say that some men and some women are good at figures.
+赴任|父は大阪に赴任した。|My father was posted to Osaka.
+腐敗|食品包装は腐敗を減らす。|Food packaging reduces spoilage.
+不評|国会は多分この不評の法律を改正するだろう。|The Diet is likely to amend this unpopular law.
+不服|彼は不服そうに口をとがらせた。|He pouted with dissatisfaction.
+普遍|愛は普遍的なテーマだ。|Love is a universal theme.
+踏まえる|この段階を踏まえ、抑圧という概念をさらに詳細に検証していくことになります。|From this point we go on to an even more detailed examination of the concept of repression.
+踏み込む|一歩踏み込んで話した。|We talked in greater depth.
+不明|彼がそれをした時間は不明である。|The time when he did it was not known.
+部門|歴史学は人文科学の一部門である。|History is a branch of the humanities.
+扶養|彼には扶養すべき大家族がある。|He has a large family to provide for.
+ふらふら|熱でふらふらする。|I’m dizzy with fever.
+ぶらぶら|町をぶらぶら歩いた。|I strolled around town.
+振り返る|学生時代を振り返る。|I look back on my student days.
+振り出し|振り出しに戻ってしまった。|We were back to square one.
+不良|彼は不良仲間とぐるになっていた。|He fell into bad company.
+浮力|塩水の方が淡水よりも浮力が大きい。|Salt water is more buoyant than fresh water.
+武力|国際紛争解決のために武力に訴えてはならない。|We should not resort to arms to settle international disputes.
+ブル|ブルドッグを飼っている。|I have a bulldog.
+震わせる|彼女は怒りに声を震わせていた。|Her voice was shaking with anger.
+無礼|彼の無礼さには我慢出来ない。|I can't stand his impoliteness.
+付録|今月の付録はアニメのDVDです。|The free gift this month is an anime DVD.
+フロント|貴重品はフロントにお預けください。|Please check your valuables at the front desk.
+憤慨|彼は友人の行動に憤慨した。|He resented his friend's action.
+文化財|奈良は、国宝や重要文化財が豊富である。|Nara is rich in National Treasures and Important Cultural Assets.
+分業|分業で仕事を進める。|We divide up the work.
+文語|古い歌は文語で書かれている。|Old songs are written in the literary style.
+分散|その会社はいろいろな国に投資を分散しているね。|The company spreads their investment into a variety of countries.
+分子|水分子は、２個の水素原子と１個の酸素原子からなる。|A water molecule has two hydrogen atoms and one oxygen atom.
+紛失|あなたのために紛失した指輪を探してあげましょう。|I will find you your lost ring.
+噴出|その煙突は真っ黒い煙を噴出している。|The chimney is belching black smoke.
+文書|この文書はあなたのお目にだけ留めていただきたい。|This document is for your eyes only.
+紛争|紛争のない人間社会はありえない。|There can be no human society without conflict.
+ふんだん|野菜をふんだんに使った料理。|A dish that uses plenty of vegetables.
+分担|私達は、家事を分担することで合意した。|We agreed to share the housework.
+奮闘|暮らしのために奮闘している。|She struggles for her living.
+分配|彼らは利益を公平に分配した。|They allotted the profits fairly.
+分母|分母と分子を間違えた。|I mixed up the denominator and the numerator.
+粉末|粉末のお茶をお湯に溶かす。|I dissolve powdered tea in hot water.
+分離|マヨネーズの油は分離することがある。|The oil in mayonnaise sometimes separates from the other ingredients.
+分裂|党派は二つに分裂した。|The party was split up into two.
+ペア|ペアになって練習しよう。|Let’s practise in pairs.
+兵器|日本は兵器にあまりお金を使うべきではない。|Japan should not spend much money on weapons.
+閉口|彼はその問題で閉口していた。|He was stumped by the problem.
+閉鎖|彼らはその学校の閉鎖について討論した。|They debated closing the school.
+兵士|兵士たちは足踏みをしていた。|The soldiers were marking time.
+平常|電車は平常どおり動いている。|Trains are running as normal.
+平方|縦横８フィートの部屋の面積は６４平方フィートである。|The area of an 8-foot square room is 64 square feet.
+並列|電池を並列につなぐ。|Connect the batteries in parallel.
+ベース|牛乳をベースにしたスープ。|A soup with a milk base.
+辟易|彼は人付き合いに辟易している。|He's fed up with socializing.
+ぺこぺこ|上役にやたらにぺこぺこするな。|Don't be subservient to your boss.
+ベスト|ベストを尽くした。|I did my best.
+ベストセラー|この本はかつてはベストセラーだったが、今は絶版になっている。|This book, which was once a best seller, is now out of print.
+隔たる|その村は海から何キロも隔たっている。|The village is many kilometers away from the seashore.
+へりくだる|へりくだって話す。|He speaks modestly of himself.
+弁解|その失策には弁解の余地がない。|This fault admits of no excuse.
+変革|大統領の演説はアメリカ国民に変革をもたらした。|The President's speech brought about a change in the American people.
+返還|土地が市に返還された。|The land was returned to the city.
+便宜|公衆の便宜は尊重されねばならない。|The public convenience should be respected.
+偏見|彼はジャズに偏見を持っている。|He has a prejudice against jazz.
+弁護|僕が過失を犯した時、彼は弁護してくれた。|He pleaded for me when I made a blunder.
+返済|彼は返済能力がないと宣告された。|He was declared insolvent.
+弁償|弁償代きっちり耳そろえて払わんかい。|Aren't you paying for the damages in full?
+変遷|表面上、本書の大部分は一連の事例の変遷を記録したものである。|On the surface the book consists mostly of a series of case histories.
+返答|彼の返答は拒絶も同然だ。|His answer amounts to a refusal.
+変動|人口は変動しないでいる。|The population remains stationary.
+弁論|弁護士たちはその事件を何時間も弁論した。|The lawyers argued the case for hours.
+穂|話の接ぎ穂がなくて困った。|He found it very hard to keep the conversation going.
+保育|保育ママは１名から３名までのお子さんを保育しています。|The childminder cares for between one and three children.
+ボイコット|彼はバスのボイコット運動を組織したのである。|He organized a boycott of the bus service.
+ポイント|ダウ平均株価は今日２ポイント値上がりした。|The Dow Jones average posted a gain of two points today.
+法案|その法案はついに通過した。|The bill at last went through.
+防衛|その防衛計画に関する見通しは暗い。|The outlook for the defense program is dismal.
+防火|私たちは昨日防火訓練をした。|We had a fire drill yesterday.
+崩壊|チューダー朝は１６０３年に崩壊した。|The Tudor Dynasty fell in the year 1603.
+妨害|彼は私たちの会話を妨害した。|He broke in on our conversation.
+法学|彼は法学修士の学位を得た。|He got a master's degree in law.
+封建|前世紀の中頃まで日本が封建国家であったことは、よくしられている。|It is well known that up to the middle of the last century Japan was a feudal state.
+豊作|米作は今年豊作だ。|The rice crop is large this year.
+方策|政府は国内産業振興の方策を講じた。|The government has taken measures to promote domestic industry.
+奉仕|政治家は国民のために奉仕すべきだ。|A politician should serve the people.
+方式|彼は新しい方式を編み出した。|He worked out a new formula.
+放射|ドップラー効果はまた、一般に光と放射エネルギーにおいても見られる。|The Doppler effect is also observed with light and with radiant energy in general.
+放射能|放射能が原子力発電所から漏れた。|The radioactivity leaked out of the nuclear power plant.
+報酬|その弁護士への報酬はとても高かった。|The lawyer's fee was very high.
+放出|植物は栄養物を作っているとき、酸素を放出する。|Plants give off oxygen as they make food.
+報じる|新聞が事故を報じた。|The papers reported the accident.
+報ずる|テレビが選挙の結果を報ずる。|Television reports the election results.
+紡績|昔、ここに紡績工場があった。|There used to be a spinning mill here.
+呆然|彼は悲嘆に暮れてぼう然としていた。|He was blind with sorrow.
+放置|雨の中に放置しておくと自転車はさびるでしょう。|A bicycle will rust if you leave it in the rain.
+膨張|空気は熱で膨張する。|Air expands with heat.
+法廷|証人が法廷に立った。|The witness stood in court.
+報道|人々はこの報道を真実だと思っている。|People believe this report to be true.
+冒頭|残っているのは冒頭の部分だけであった。|All that was left was the opening.
+暴動|暴動は彼の扇動によって起こった。|He instigated the riot.
+褒美|自然界には褒美もなければ罰もない。|In nature there are neither rewards nor punishments.
+暴風|その家は暴風の為に屋根を剥ぎ取られた。|The house had its roof ripped off by the storm.
+葬る|これがブレークの葬られている教会です。|This is the church where Blake is buried.
+放り込む|口いっぱいに物を放り込んで話をするのは無作法だ。|It is rude to talk when your mouth is full.
+放り出す|彼は家から放り出された。|He got thrown out of the house.
+暴力|非暴力というのは私の信仰の第１条だ。|Non-violence is the first article of my faith.
+飽和|市場は飽和状態だ。|The market is saturated.
+ホース|ホースで庭に水をまく。|I water the garden with a hose.
+ポーズ|カメラの前でポーズを取る。|I pose for the camera.
+ホール|ホールで音楽会がある。|There’s a concert in the hall.
+保温|この水筒は保温できる。|This flask keeps drinks warm.
+捕獲|私たちは、昨日、森に行き、２頭の鹿を捕獲した。|We went hunting in the forest and caught two deer yesterday.
+保管|領収書は必ず保管してください。|Make sure you save the receipt.
+補給|この薬は活力を補給してくれます。|This medicine renews your strength.
+補強|コンクリートは中に鋼鉄の棒を入れる事で補強される。|Concrete can be reinforced by putting steel bars inside it.
+募金|彼女は盲人のために募金をしている。|She is collecting on behalf of the blind.
+牧師|１９６４年にキング牧師はノーベル平和賞を受賞した。|In 1964, Rev. King won the Nobel Peace Prize.
+捕鯨|国際的批判に直面して捕鯨をやめた国がいくつかある。|Some countries have stopped whaling in the face of international criticism.
+惚ける|まだ惚ける年ではない。|I’m not old enough to go senile yet.
+保険|この保険は何もかもカバーする。|This insurance covers everything.
+母校|私たちは母校を訪れた。|We visited our old school.
+母国|母国の料理が恋しい。|I miss the food of my home country.
+誇る|あんなに長所が多いのに彼女は誇らなかった。|With all her merits she was not proud.
+綻びる|彼女のドレスのへりはほころびていた。|The border of her dress was torn.
+干し～|干し柿を作る。|We make dried persimmons.
+ポジション|チームでのポジションが変わった。|My position in the team has changed.
+干し物|干し物を取り込む。|I bring in the washing.
+保守|彼は保守寄りだ。|He is conservative to a degree.
+補充|空所を補充せよ。|Fill in the blanks.
+補助|その飛行機は補助ロケットを使って離陸した。|The airplane used a rocket motor to assist with takeoff.
+舗装|その通りはアスファルトで舗装されている。|The street is paved with asphalt.
+補足|彼の説明に何か補足することがありますか。|Do you have anything to add to his explanation?
+墓地|彼はこの墓地に埋葬されている。|He was buried in this graveyard.
+発作|狭心症の発作が起きました。|I had an angina attack.
+没収|兵隊たちは彼らが征服した人々から食物を没収した。|The soldiers seized food from the people they conquered.
+発足|新しい委員会が発足した。|A new committee was set up.
+ポット|コーヒーがポットの中で泡立った。|The coffee bubbled in the pot.
+ほっぺた|赤ちゃんのほっぺたは柔らかい。|The baby’s cheeks are soft.
+ぼつぼつ|ぼつぼつ始めようか。|Shall we get going, bit by bit?
+没落|商売でそんな失敗をしたらどんな会社でも没落する。|Such a business failure would sink any company.
+施す|彼は自分の王国に善政を施した。|He ruled his kingdom fairly.
+ほとり|湖のほとりに宿がある。|There’s an inn beside the lake.
+ぼやく|父は仕事のことをぼやく。|My father grumbles about work.
+ぼやける|テレビの画像はぼやけて見えた。|The TV picture was blurred.
+保養|温泉で保養する。|I recuperate at a hot spring.
+捕虜|その捕虜には威厳があった。|The prisoner of war bore himself with great dignity.
+ボルト|ボルトをしっかり締める。|Tighten the bolts firmly.
+滅びる|肉体は滅びるが霊魂は不滅である。|A man's body dies, but his soul is immortal.
+滅ぼす|核兵器はわが地球を滅ぼすと思う。|We think nuclear weapons will destroy our earth.
+本格|本格的な寿司を食べた。|I ate proper sushi.
+本館|別館は本館の北側にある。|The annex is on the north of the original building.
+本気|ケンさん、君は本気かい。|Are you on the level, Ken?
+本国|大使が本国に戻った。|The ambassador returned to his own country.
+本質|親切心は礼儀の本質である。|Kindness is the essence of politeness.
+本体|なんであれ物事の本体を捕らえる事が肝心だ。|No matter what the problem is, it's essential to get at the heart of the matter.
+本音|彼は本音を出した。|He showed what he meant.
+本能|動物は本能のままに振る舞う。|Animals act on instinct.
+本場|本場のプレッツェルが食べてみたくなった！|I had an urge to eat an authentic pretzel!
+ポンプ|ポンプはちゃんと動かなかった。|The pump didn't work properly.
+本文|この本は本文の部分はそんなに多くない。|There's not so much text in this book.
+本名|それって、彼女の本名じゃないよ。|That isn't her real name.
+マーク|正しい答えにマークを付ける。|Mark the right answer.
+マイ～|マイカーで通勤する。|I drive my own car to work.
+マイクロフォン|マイクロフォンに向かって話す。|Speak into the microphone.
+埋蔵|彼らは埋蔵された宝物を求めて砂漠を探検した。|They explored the desert in quest of buried treasure.
+舞う|ヒラヒラと桜の花が舞っている。もうお花見の季節も終わりだな。|It looks like cherry blossom-viewing season is at an end. You can see the petals fluttering down.
+真上|ガラス製のシャンデリアがテーブルの真上に下がっていた。|A crystal chandelier was hanging over the table.
+前売|前売券は安い。|Advance tickets are cheaper.
+前置き|彼は前置きとして、すこし話した。|He said a few words by way of preface.
+任す|彼は重大な使命を任された。|He was given an important mission.
+負かす|あんなやつを負かすのはお茶の子さいさいだ。|I can beat him hands down.
+賄う|新しい事業は何人かの事業家によって資金を賄われた。|The new venture was financed by a group of entrepreneurs.
+紛らわしい|これはちょっと紛らわしいな。|This is a bit confusing.
+紛れる|私の手紙は郵送中にどこかに紛れてしまったに違いない。|My letter must have gone astray in the mail.
+真心|彼女は彼に真心こめて感謝しました。|She thanked him with all her heart.
+まごつく|駅の出口が多くてまごついた。|There were so many exits I got flustered.
+誠|手八丁口八丁の彼だけど、誠がないのが玉に瑕だね。|He works fast and is very articulate but his insincerity is his biggest defect.
+誠に|誠に申し訳ございません。|We are truly sorry.
+まさしく|これはまさしく本物だ。|This is without doubt the real thing.
+勝る|睡眠は薬に勝る。|Sleep is better than medicine.
+～増し|深夜は二割増しになる。|It’s twenty percent extra late at night.
+交える|彼女はジェスチャーを交えて話した。|She accompanied her words with gestures.
+真下|私の部屋はこの真下です。|My room is just below.
+まして|彼は浮くことさえできない。まして泳げない。|He can't even float let alone swim.
+交わる|これらの線は直角に交わる。|These lines meet at right angles.
+麻酔|けが人は麻酔から覚めた後痛みで泣きわめいた。|The injured person wailed with pain after recovering from the anaesthesia.
+待ち合わせ|何時にどこで待ち合わせする？|What time and where could we meet?
+待ち遠しい|パーティーが待ち遠しくて仕方ない。|I just can't wait for the party.
+待ち望む|これを待ち望んでいました。|This is what I was waiting for.
+まちまち|その件について彼らの意見はまちまちだ。|Their views vary on the subject.
+末期|その物語の舞台は明治末期の日本である。|The setting of the story is Japan in the late Meiji period.
+真っ二つ|皿が真っ二つに割れた。|The plate broke clean in two.
+まと|矢がまとに当たった。|The arrow hit the target.
+纏まり|この組織はまとまりに欠けている。|This organization lacks unity.
+纏め|本はひとまとめに束ねてあった。|The books were tied up in a bundle.
+免れる|われわれはかろうじて事故を免れた。|We narrowly missed the accident.
+招き|お招き下さってありがとうございました。|It was kind of you to invite us.
+瞬き|彼女はまばたきして涙を止めようとした。|She blinked to stop the tears.
+麻痺|ゼネストで国中の機能が麻痺した。|The general strike paralyzed the whole country.
+眉|眉を上げて驚いた。|He raised his eyebrows in surprise.
+鞠|子どもが鞠をついて遊ぶ。|The child plays at bouncing a ball.
+丸ごと|彼女は１課を丸ごと暗記することで満点を取った。|She got full marks by memorizing the whole lesson.
+まるっきり|まるっきり分からない。|I haven’t the faintest idea.
+丸々|明日で丸々１週間雨が降り続く事になっているでしょう。|It will have been raining a whole week tomorrow.
+丸める|より寒い日には、体を丸めたり、雪の中に穴を掘ったりする。|On colder days, they curl up or dig a hole in the snow.
+満月|満月でしたか新月でしたか。|Was it a full moon or a new moon?
+満場|満場の拍手を受けた。|She was applauded by the whole hall.
+真ん前|その店はちょうど駅の真ん前にあります。|The shop is just in front of the station.
+真ん丸い|真ん丸い月が出た。|A perfectly round moon came out.
+～味|この料理には酸味がある。|This dish has a sour note.
+見合い|私は彼がおじさんの世話で今日見合いをすることを知っています。|I know that he will be introduced to a lady by his uncle today.
+見合わせる|ガラクタを見て、彼らは互いに顔を見合わせました。|They looked at the rubbish, then they looked at each other.
+見落とす|アメリカ人は何を見落としているのだろうか。|What are Americans overlooking?
+未開|その当時、そこには未開民族が住んでいた。|A savage tribe lived there in those days.
+味覚|風邪で彼の味覚は鈍くなっていた。|A cold dulled his taste.
+幹|きつつきは、長く尖ったくちばしで、木の幹をつついて、中にいる虫を食べます。|Woodpeckers peck tree trunks with their long pointed beaks and eat insects found there.
+見苦しい|ここだけの話だけれど、あの太った見苦しい魔女は減量中なのだ。|Between ourselves, the fat ugly witch is on a diet.
+見込み|そんな計画はほとんど成功する見込みはありません。|Such a plan can hardly succeed.
+未婚|その実験は未婚の男性１００人を対象に行われた。|The experiment was made on a hundred unmarried males.
+未熟|彼のフランス語の知識は未熟だ。|His knowledge of French is poor.
+微塵|彼には親切心などみじんもない。|He doesn't have a particle of kindness in his heart.
+水気|お風呂から上がって脱衣所に入る時は、タオルでしっかり水気を拭き取りましょう。|When you get out of the bath, dry yourself off before going into the dressing room.
+ミスプリント|この教科書は、急いで印刷したためにミスプリントがたくさんある。|This textbook, having been printed in haste, has a lot of printing mistakes.
+みすぼらしい|みすぼらしい小屋に住んでいた。|He lived in a shabby hut.
+ミセス|ミセスの服を売る店。|A shop selling clothes for married women.
+見せびらかす|彼女は宝石を得意げに見せびらかした。|She proudly displayed her jewels.
+見せ物|見せ物ではないから、帰ってくれ。|This isn’t a show, so go home.
+満たす|このコップをミルクで満たした。|I filled this glass with milk.
+乱す|父は私の楽観を乱さないことにした。|My father chose not to disturb my optimism.
+乱れる|ダイヤが乱れていた。|The timetable was disrupted.
+未知|既知のことは未知のことと区別しなくてはならない。|The known must be separated from the unknown.
+身近|そもそも事故の大半は熱帯雨林ではなく、身近な場所でおこるのである。|Most accidents, after all, happen around the corner, not in the rainforest.
+導く|彼女は老人を部屋に導いた。|She led the old man into the room.
+密集|この森には野ブドウが密集して生えている。|There is a dense growth of vines in this forest.
+密接|オランダ語はドイツ語と密接なつながりがある。|Dutch is closely related to German.
+密度|東京は人口密度が高い。|Tokyo is densely populated.
+見積もり|工事の見積もりを頼む。|I ask for an estimate for the work.
+未定|計画はまだ未定である。|The plans are still up in the air.
+見通し|その法案は今会期中に成立する見通しである。|The bill is expected to be enacted during the present session.
+見なす|返事がなければ欠席と見なす。|No reply will be taken as absence.
+源|その川の源は日本アルプス山中にある。|The river has its origin in the Japan Alps.
+見習う|兄を見習いなさい。|Follow your brother’s example.
+身なり|こんな身なりで外出するのは気が引ける。|I'm ashamed to go out dressed like this.
+峰|その峰は雲の上にそびえている。|The peak rises above the clouds.
+身の上|身の上を語った。|He told his life story.
+見逃す|これは絶対見逃せないよ。|It's just too good to pass up.
+身の回り|身の回りの物を片付ける。|I tidy up my belongings.
+見計らう|時間を見計らって電話した。|I picked the right moment to call.
+見晴らし|そのホテルは見晴らしがよい。|The hotel has a good prospect.
+身振り|彼はもう我慢がならないという身振りをした。|He made a gesture of impatience.
+脈|脈が遅いです。|My pulse is slow.
+ミュージック|こちらはワンダーミュージックショップです。|This is Wonder Music Shop.
+未練|彼女にはまだ未練がある。|I still have some feelings for her.
+見渡す|この城から町を見渡すことができる。|This castle overlooks the city.
+民宿|あの民宿なら、素泊まり５千円だよ。|That inn is 5,000 yen a night, meals excluded.
+民族|アジアにはたくさんの民族がいる。|There are many people in Asia.
+民俗|民俗の資料館を訪ねた。|I visited a folk museum.
+無意味|そんなことをしても無意味だ。|It's nonsense to try that.
+ムード|街はクリスマスムード一色・・・もうじきイブだ。|The streets are in full Christmas mood - it's almost Christmas Eve.
+無口|大きくて、のろくて、無口でした。|He was big and slow and silent.
+婿|娘の婿は優しい人だ。|My daughter’s husband is a kind man.
+無効|脅迫のもとになされた約束は無効だ。|A promise given under a threat is worthless.
+無言|無言が記録されたためしはない。|No silence was ever written down.
+無邪気|彼女は無邪気を装った。|She put on an air of innocence.
+むしる|庭の草をむしる。|I pull up weeds in the garden.
+結び|対等の条件で契約を結びたいと思った。|They wanted to negotiate the contract on equal terms.
+結び付き|結婚は男女の結びつきである。|Marriage is the union of a man and woman.
+結び付く|彼の努力が好成績に結びついた。|His efforts led to good results.
+結び付ける|ロープを木に結び付けなさい。|Fasten the rope to the tree.
+無線|パイロットは無線で空港と情報を交換する。|Pilots communicate with the airport by radio.
+無駄遣い|彼は妻の無駄遣いに渋い顔をする。|He frowns on his wife's wasting money.
+無断|彼女はよく無断欠席をする。|She is often absent without leave.
+無知|彼はすぐに無知をさらけ出した。|He soon betrayed his ignorance.
+無茶|冬にその山に登るなんて彼は無茶だ。|He'd be crazy to climb the mountain in winter.
+無茶苦茶|彼女は泣きながら、彼からの手紙をむちゃくちゃに引き裂いて捨てた。|In tears, she tore up his letter and threw it away.
+空しい|努力も空しく敗れた。|Our efforts were in vain and we lost.
+無念|負けて無念だ。|It’s galling to have lost.
+無能|あらゆる芸術評論家達は無能であり危険な存在である。|Regard all art critics as useless and dangerous.
+無闇に|私はむやみに人と約束はしない。|I don't make a promise to someone without taking it seriously.
+無用|無用の立ち入り禁止。|No admittance except on business.
+斑|色に斑がある。|The colour is uneven.
+群がる|群衆が現場に群がった。|A crowd gathered at the scene.
+無論|彼は英語は無論のこと、フランス語も話します。|He speaks French, not to speak of English.
+名産|みかんはここの名産だ。|Mandarins are the local speciality.
+名称|この会の名称はＥ．Ｓ．Ｓ．とする。|This association shall be called the E.S.S.
+命中|昨日は４発命中しただけでした。|I only shot four bull's-eyes yesterday.
+明白|何をしなければならないかは明白です。|It is clear what must be done.
+名簿|名簿に私の名前も追加してください。|Please add my name to the list.
+名誉|大学は彼に名誉学位を与えた。|The college bestowed an honorary degree on him.
+明瞭|その２語の用法の区別は明瞭である。|The distinction in usage between the two words is clear.
+明朗|彼は明朗快活な青年だ。|He is a cheerful young man.
+メーカー|そのテレビのメーカーは日本の企業である。|The manufacturer of the television set is a Japanese company.
+目方|塩は目方で売られる。|Salt is sold by weight.
+恵み|神は私に富をお恵みくださった。|God has blessed me with riches.
+恵む|その男は私に金を恵んでくれと頼んだ。|The man begged me for money.
+目覚しい|日本は戦後目覚ましい産業の進歩をとげた。|Japan achieved a remarkable development in industrial technology after the war.
+目覚める|私はこんなに早く目覚めたことはない。|I've never woken up this early.
+召す|お祖父さまはお風邪を召していらっしゃいます。|Grandfather has caught a cold.
+雌|カンガルーの雌は子供を腹の袋に入れて動く。|A female kangaroo carries its young in the pouch.
+目付き|彼女は悩ましい目つきで僕を見た。|She looked at me seductively.
+滅亡|帝国は滅亡した。|The empire fell.
+メディア|このメディアには記録することができない。|It is not possible to record in this media.
+目途|来月完成の目途が立った。|We can now expect to finish next month.
+目盛|日本では摂氏の目盛りが使われている。|The Celsius scale is used in Japan.
+メロディー|このメロディーは多くの日本人に知られている。|This melody is familiar to many Japanese.
+面会|あなたに面会したいという婦人がいます。|There's a lady asking for you.
+免除|わたしは、彼女の残業を免除してやった。|I exempted her from working overtime.
+面する|ニューヨークは、ハドソン川に面している。|New York is on the Hudson River.
+面目|ケンはその試験に合格して面目を保った。|Ken saved his face by passing the examination.
+～網|鉄道網が広がった。|The railway network has spread.
+設ける|イギリスは多くの植民地を設けた。|Britain established many colonies.
+申し入れる|同じ頃、事務員・有村夏恵は、今月を限りに退職する旨を五鬼上に申し入れた。|At the same time, the clerk Natsue Arimura told Gokijo of her intent to resign after this month.
+申込|申込は明日までです。|Applications close tomorrow.
+申出|なぜ彼の申し出を断ったのですか。|Why did you turn down his offer?
+申し出る|私は彼女にお金を貸そうと申し出た。|I offered to lend money to her.
+申し分|その人が申し分がないからといって、恋に落ちるわけではない。|You don't fall in love with somebody because he's perfect.
+盲点|そこが計画の盲点だった。|That was the plan’s blind spot.
+猛烈|彼らは、猛烈にいがみあっている。|They fight like cat and dog.
+モーテル|この通りのモーテルはどこも満室だ。|All the motels on this road are full.
+もがく|その動物は檻から出ようともがいた。|The animal struggled to get out of the cage.
+目録|新刊書の目録を作って欲しいと思います。|I wish you would make a list of the newly published books.
+目論見|私は自分の目論見を漏らさないように用心した。|I was wary of showing my intention.
+模型|父は私に船の模型を作ってくれた。|Father made me a model of a ship.
+模索|より簡単な解決策を模索している。|I'm looking for a simpler solution.
+もしかして|ああ、もしかして名前を呼ばれるのが恥ずかしいって？|Ah, could it be you're embarrassed to be called by your first name?
+もしくは|電話もしくはメールで連絡してください。|Contact us by phone or by e-mail.
+もたらす|富は幸福をもたらすとは限らない。|Wealth does not always bring us happiness.
+持ち切り|社内はそのニュースのことで持ちきりだった。|They talked about nothing but the news in the company.
+専ら|その特権はもっぱらご婦人だけに限られている。|The privilege is reserved exclusively for women.
+もてなす|主人はパーティーで私達をもてなしてくれた。|The host entertained us at the party.
+もてる|彼は昔からよくもてる。|He’s always been popular with women.
+モニター|医師は患者の心臓の鼓動と血圧をモニターで監視した。|The doctor monitored the patient's heartbeat and blood pressure.
+物好き|雨の中を走るなんて物好きだ。|Running in the rain! You’re an odd one.
+物足りない|このドラマは単純な勧善懲悪もので、今一つ深みに欠けて物足りない。|This drama is missing something. All it is is a simple cautionary tale with no real depth.
+もはや|もはや手遅れだ。|It’s already too late.
+模範|あなたの答案を模範答案と比較しなさい。|Compare your paper with the model one.
+模倣|全ての子供には、尊敬し模倣する人が必要だ。|Every child needs someone to look up to and copy.
+もめる|お金のことでもめた。|They quarrelled over money.
+腿|スケートをするには強い腿の筋肉が必要である。|You need to have strong thigh muscles to skate.
+催す|彼は勉強を始めるとどうして眠気を催すのだろうか。|Why should he feel drowsy whenever he begins to study?
+漏らす|彼は仕事が終わったとき、ため息を漏らした。|He let out a sigh when the job was finished.
+盛り上がる|火山活動で地面が盛り上がった。|The surface of the earth rose due to the volcanic activity.
+漏る|雨が降ると必ず屋根から雨水が漏る。|Every time it rains, the roof leaks.
+漏れる|ガスがパイプから漏れているようです。|Gas seems to be escaping from the pipe.
+脆い|彼が作った模型飛行機はもろかった。|His paper plane was fragile.
+もろに|彼はもろに壁にぶつかった。|He ran sheer into the wall.
+矢|彼はその兵士をねらって矢を放った。|He shot an arrow at the soldier.
+野外|天気が良かったので、その野外コンサートは大成功だった。|Thanks to the good weather, the outdoor concert was a success.
+～薬|目薬をさす。|I put in eye drops.
+夜具|母はひろしの夜具をぐいと引き剥がした。|Mother yanked the bedclothes off Hiroshi.
+役職|彼は策略で役職から追い出された。|He was maneuvered out of office.
+役場|ここが役場です。|This is the Town Hall.
+やけに|今日はやけに静かだ。|It’s awfully quiet today.
+屋敷|彼はいなかの屋敷に住んでいる。|He lives on his country estate.
+養う|我々は精神を養わなければならない。|We need to nourish our spirit.
+野心|彼は野心があるために熱心に働いた。|His ambition made him work hard.
+安っぽい|彼女の服はとても安っぽい生地でできていた。|Her dress was made of very cheap material.
+休める|この仕事がすんだらたっぷり休める。|I can take a good long rest when this work is finished.
+野生|野原には野生の花がたくさんある。|The fields abound in wild flowers.
+奴|あいつはいい奴だ。|He’s a good guy.
+闇|闇とは光がないことです。|Darkness is the absence of light.
+病む|彼女は痛風を病んでいる。|She is affected with the gout.
+ややこしい|あの５人の関係は、ややこしい。|The relationships among those five people are complicated.
+やりとおす|最後までやりとおした。|I saw it through to the end.
+やりとげる|大きな仕事をやりとげた。|I accomplished a big job.
+和らげる|その薬は彼の苦痛を和らげた。|The medicine decreased his pain.
+ヤング|ヤング氏は６台も車を持っている。|Mr Young has no less than six cars.
+～油|石油の値段が上がった。|The price of oil has gone up.
+優位|広告に関してはコークの方が優位にたっている。|When it comes to advertising, Coke is ahead of the game.
+憂鬱|雨が降ると彼女は憂鬱になる。|When it rains, she feels blue.
+有益|私にはとても有益だった。|It was of great benefit to me.
+優越|憲法の規定に従い衆院の議決が参院に優越する。|Under the Constitution, the lower chamber's resolutions override those of the upper chamber.
+勇敢|彼は勇敢でかいかつな少年だ。|He is a brave and cheerful boy.
+夕暮れ|その校舎は夕暮れの中にきらきらと輝いていた。|The school building was a blaze of light in the evening darkness.
+融資|銀行はその会社に融資をした。|The bank accommodated the company with a loan.
+有する|偉大な天才は最短の伝記を有する。|Great geniuses have the shortest biographies.
+優勢|人類は地球上で最も優勢である。|The human race is dominant on earth.
+優先|この任務はすべての任務に優先する。|This duty has priority over all others.
+誘導|水先案内人は船を港に誘導する。|A pilot guides the ship toward the port.
+融通|石油を２、３リッターばかり融通してもらえますか。|Can you spare me a few liters of petrol?
+優美|彼女は私たちみんな驚かせるほど優美に踊った。|She danced with a grace that surprised us all.
+有望|彼女は有望な仕事に就いている。|She has a job with good prospects.
+遊牧|遊牧の民は草を求めて動く。|Nomads move in search of grass.
+夕焼け|真っ赤な夕焼けは明日の晴天を告げた。|The deep red of the setting sun portended fine weather.
+有力|コカ・コーラは清涼飲料水ではいつも最有力会社だ。|Coke has always been the top dog when it comes to soft drinks.
+幽霊|その家には幽霊が出るといわれる。|The house is said to be haunted.
+誘惑|どんな誘惑にも負けるな。|Don't yield to any temptation.
+故|病気の故、欠席した。|I was absent on account of illness.
+歪む|苦痛で彼の顔が歪んでいる。|His face is distorted by pain.
+揺さぶる|強い円が経済を揺さぶっている。|A strong yen is shaking the economy.
+ゆとり|私には新車を買うゆとりは無い。|I can't afford a new car.
+ユニーク|会社にパンタロンとアロハシャツを着てくる彼は、かなりユニークな存在だ。|He's a pretty unique guy, wearing bell bottoms and Hawaiian shirts to the office.
+ユニフォーム|チームのメンバーは道具とユニフォームを提供されます。|Team members are provided with equipment and uniforms.
+指差す|ツアーのガイドは景色を指さした。|The tour guide pointed out the sight.
+弓|この弓は張りが強いです。|This bow has a strong draw.
+揺らぐ|自信が揺らいだ。|My confidence wavered.
+緩む|普通ネジはね、のの字に回すと締まって、のの字の反対に回すと緩むんだよ。|Normal screws when turned clockwise will tighten and when turned anti-clockwise will loosen.
+緩める|その規則は最近緩められた。|The rules were recently relaxed.
+緩やか|この学校は規律がやや緩やかだ。|Discipline is rather mild at this school.
+要因|その犯罪の第一の要因は何ですか。|What is the main cause of the crime?
+溶液|溶液の色が変わった。|The solution changed colour.
+用件|その用件は明日まで待てますか。|Can the matter wait till tomorrow?
+養護|養護の先生に相談する。|I talk to the school nurse.
+用紙|いま、この用紙に書き込まなくてはいけないのですか。|Should I fill in this form now?
+様式|この服装様式はパリに始まった。|This style of costume originated in Paris.
+要する|教えるということは大いに忍耐力を要する。|Teaching demands a lot of patience.
+要請|彼は私の要請については何も言わなかった。|He said nothing as to my request.
+様相|コンピューターが産業の様相を大きく変えた。|Computers have changed the industrial picture considerably.
+用品|衛生用品売り場はどこですか。|Where is the sanitary section?
+洋風|私は洋風の家に住んでいます。|I live in a Western-style house.
+用法|その２語の用法の区別は明瞭である。|The distinction in usage between the two words is clear.
+要望|ご要望により地図を送ります。|A map is available upon request.
+余暇|ユリコは余暇に花を生ける。|Yuriko arranges flowers in her spare time.
+予感|吹き荒れる嵐の予感に、僕らはこぞって震えあがった。|At this hint of the violent storm to come we shuddered as one.
+余興|忘年会の余興で大喜利をやることになった。|It's been decided that the entertainment for our year-end party will be a question-with-comical-improvised-answer session.
+預金|私の預金残高はどうなっていますか。|What's the balance of my account?
+欲|欲を出しすぎた。|I got too greedy.
+抑圧|その暴動は難なく抑圧された。|The riot was suppressed without difficulty.
+浴室|浴室付きの二人部屋をお願いします。|We'd like a room for two with a bath.
+抑制|彼は怒りを抑制することができなかった。|He could not control his anger.
+欲深い|さて人間とは欲深いものです。|Men are greedy.
+欲望|欲望を愛と混同するな。|Don't confuse desire with love.
+予言|君の予言どおりやつはうってきた。|He came out shooting, same as you said he would.
+横綱|横綱が負けて、客が騒いだ。|The grand champion lost and the crowd went wild.
+汚れ|お父さんの破産は家名の汚れでした。|Father's bankruptcy was a blot on the family's reputation.
+よし|よし、行こう。|Right, let’s go.
+良し|早ければ良しというものではない。|Quicker isn’t always better.
+善し悪し|彼女には事の善し悪しがわからない。|She can't tell the good from the bad.
+余所見|そこの男子、授業中によそ見しない！|Boys, stop staring off into space in class!
+余地|改善の余地は大いに残されている。|There's a lot of room left for improvement.
+与党|与党は野党非難のキャンペーンを展開しています。|The ruling party is running a smear campaign against the opposition.
+呼び止める|警察官が私を呼び止めた時、時速１２０キロで走っていた。|I was going 120 kilometers an hour when the police stopped me.
+夜更し|夜更しは体に悪い。|Staying up late is bad for you.
+夜更け|我々は夜更けまで語り合った。|We talked late into the night.
+余程|余程疲れていたのだろう。|He must have been really tired.
+読み上げる|私は彼らに向かってそれを読み上げる以外に仕方がなかった。|I had no choice but to read it out to them.
+～寄り|駅寄りの部屋を選んだ。|I chose a room nearer the station.
+寄り掛かる|彼は手すりに寄りかかっていました。|He was leaning against the rail.
+弱る|彼は寄る年波で弱った。|He sank under the weight of age.
+来場|本日はご来場ありがとうございます。|Thank you for coming today.
+ライス|ライスとキャベツをお代わりお願いします。|Can I have seconds on rice and cabbage?
+酪農|北海道は酪農が盛んだ。|Dairy farming is big in Hokkaido.
+落下|アダムは岩登りをしている時に、落下してあしを折りました。|While Adam was rock-climbing, he fell and broke his leg.
+楽観|父は私の楽観を乱さないことにした。|My father chose not to disturb my optimism.
+ランプ|暗い部屋にランプをともす。|I light a lamp in the dark room.
+濫用|彼は特権を乱用したに違いない。|He must have abused the privilege.
+リード|三点リードしている。|We’re three points ahead.
+理屈|彼はその理屈がわからないほどばかではない。|He is too wise not to see the reason.
+利子|この貸付金は高い利子をとられることになっている。|This loan will carry very heavy interest.
+利潤|もちろん利潤は生産費を上回るべきです。|Benefits of course should exceed the costs.
+理性|人間には理性があるが動物には無い。|Man has reason, animals do not.
+利息|彼は利息を付けて借金払いをした。|He paid the loan with interest.
+立体|立体の地図を作った。|I made a three-dimensional map.
+立方|一立方メートルの水。|One cubic metre of water.
+立法|国会は立法の機関だ。|The Diet is the law-making body.
+利点|我々の計画には多くの利点がある。|Our plan has lots of advantages.
+略奪|政府役人の豪邸が略奪された。|A government official's stately mansion was looted.
+略語|Ａｐｒ．はＡｐｒｉｌ（４月）の略語です。|Apr. is an abbreviation for April.
+流通|よって流通するマネーが減り、物価上昇は鎮静化する。|Thus money in circulation drops, and price escalation quietens down.
+領域|かかわってくる問題は経済学の領域をはるかに越えている。|The questions involved go far beyond economics.
+了解|彼はゆっくりうなずいて了解の意を示した。|He nodded slowly in comprehension.
+領海|船が領海に入った。|The ship entered territorial waters.
+両極|地球の両極は寒い。|The earth’s two poles are cold.
+良好|それに比べ最近彼女のお天気は良好。|In comparison to which she's been in a really good mood recently.
+良識|彼は良識ある人です。|He is a person with good sense.
+良質|このテーブルは良質のオーク材でできている。|This table is made of good oak.
+了承|この件についてのあなたのお求めを了承します。|Your request of this matter has been accepted.
+良心|彼は良心のとがめを感じた。|He felt the pangs of conscience.
+領地|殿様は広い領地を持っていた。|The lord held a large estate.
+領土|あの島はアメリカの領土です。|That island is American territory.
+両立|健康は節制と両立する。|Health coexists with temperance.
+旅客|覆面をした男達が旅客を襲って金を奪った。|Masked men held up the passengers and robbed them of their money.
+旅券|彼は、旅券を余そうとした。|He tried to save something from his travel expenses.
+履歴|警察はその男の履歴を調べた。|The police looked into the records of the man.
+理論|その考えが彼の理論の基礎となっている。|The idea underlies his theory.
+林業|村は林業で栄えた。|The village grew rich on forestry.
+類|こういった類の宝石はほとんど価値がない。|These kinds of jewelry are of little value.
+類推|前後から意味を類推する。|I infer the meaning from the context.
+類似|その二つの実験は類似の結果を出した。|Those two experiments yielded similar results.
+ルーズ|彼女はいつも時間にルーズだ。|She is always careless about time.
+冷酷|犬を叩くなんて彼は冷酷だ。|It was cruel of him to beat his dog.
+冷蔵|肉は冷蔵してください。|Please keep the meat refrigerated.
+冷淡|私の演説は冷淡な沈黙で迎えられた。|My speech was greeted with cold silence.
+レース|自転車のレースに出る。|I’m taking part in a cycle race.
+レギュラー|レギュラー満タンでお願いします。|Fill it with regular, please.
+レッスン|このレッスンはやさしい事が分かるでしょう。|You will find this lesson easy.
+レディー|レディーファーストの習慣がある。|They have a “ladies first” custom.
+レバー|レバーを押しあげて下さい。|Please push up the lever.
+恋愛|時は友情を深めるが、恋愛を弱める。|Time, which strengthens friendship, weakens love.
+バッテリー|携帯のバッテリーが切れた。|My phone battery died.
+バット|バットを強く振った。|I swung the bat hard.
+発病|旅行中に発病した。|I fell ill during the trip.
+初耳|初耳ですね。|This is the first time I heard about it.
+果て|この汽車は世界の果て行きの終列車です。|This train is the last train to the world's end.
+果てる|私達は疲れ果てるまで何時間も、その音楽に合わせて踊った。|We danced to the music for hours until we were all exhausted.
+ばてる|彼はすっかりばてていたが、働き続けなければならなかった。|Although he was exhausted, he had to keep working.
+パトカー|パトカーを見て彼は逃げた。|He ran away at the sight of a police patrol.
+甚だ|甚だ残念です。|I am extremely sorry to hear it.
+華々しい|華々しくデビューした。|She made a brilliant debut.
+花びら|このバラの花びらはとても柔らかい。|The petals of this rose are very tender.
+華やか|ショービジネスというのは本当に華やかだ。|Show business is really glamorous.
+阻む|彼らは大きな川に前進を阻まれた。|Their progress was stopped by a wide river.
+浜|私たちは浜へ泳ぎに行った。|We went swimming at the beach.
+浜辺|ボートが浜辺に引き上げられている。|The boats are abandoned on shore.
+はまる|彼女は編み物にはまっている。|She is absorbed in knitting.
+早める|その薬が成長の過程を早めた。|The medicine hastened the process of growth.
+腹立ち|彼は腹立ちまぎれにテーブルをたたいた。|He pounded the table in a fit of anger.
+原っぱ|原っぱで野球をした。|We played baseball in the open field.
+はらはら|サーカスをはらはらしながら見た。|I watched the circus with my heart in my mouth.
+ばらまく|彼女は金をばらまくのが好きだった。|She liked throwing her money about.
+張り紙|張り紙お断り。|Post No Bills.
+遥か|私の故郷は海のはるか向こうにある。|My home lies far across the sea.
+破裂|水道管が凍って破裂したんです。|The water pipes froze and then burst.
+腫れる|腫れるかもしれませんが気にしないでください。|You may have swelling, but don't worry about it.
+繁栄|繁栄は勤勉にかかっている。|Prosperity depends on hard work.
+版画|正月に版画を彫る。|I carve a woodblock print for New Year.
+ハンガー|上着をハンガーに掛ける。|I hang my jacket on a hanger.
+反感|私は話し手に対して反感を持った。|I experienced a feeling of antipathy towards the speaker.
+反響|その部屋に彼の声が反響した。|The room echoes with his voice.
+パンク|自転車がパンクした。|My bike got a puncture.
+反撃|そのクモは素早い反撃をする。|The spider responds with a swift attack.
+判決|彼に不利な判決がでた。|The judgement went against him.
+反射|目が部屋の明かりを反射したときに彼女の目は輝いた。|Her eyes shone as they reflected the light of the room.
+繁盛|今あまり繁盛していません。|My business is slow right now.
+繁殖|８月下旬に彼らは繁殖のために長い旅に出発します。|In late August, they set off on a long journey for breeding.
+反する|お金を借りる事は私の主義に反する。|It is against my principles to borrow money.
+判定|審判の判定は絶対だ。|The judge's decision is final.
+万人|これは万人に好かれる味だ。|It’s a taste everyone likes.
+晩年|画家は晩年をここで過ごした。|The painter spent his last years here.
+反応|彼はそのニュースにどのような反応をしましたか。|How did he respond to the news?
+万能|人間は神ほど万能ではない。|Man is not as almighty as God.
+半端|半端な時間に自転車に乗るだけだ。|I only ride a bicycle at odd times.
+反発|若者達は本来、親の考えに対して反発するものだ。|It is quite natural for young people to rebel against their parents.
+反乱|軍隊は簡単に反乱を鎮圧した。|The troops easily put down the rebellion.
+氾濫|川が氾濫して広い地域が水浸しになった。|The river flooded a large area.
+美|私は美を愛する人間である。|I am a lover of the beautiful.
+ひいては|家族、ひいては国のためになる。|It’s good for the family, and by extension the country.
+控室|ここはお客様用の控え室です。|This is a waiting room for guests.
+控える|彼女は入試を控えて神経質になっていた。|She was nervous before the entrance exam.
+悲観|彼女は悲観する傾向がある。|She has a tendency to look on the dark side of things.
+引き上げる|彼は夕食後自室に引き上げた。|He retired to his own room after supper.
+率いる|指揮官は軍を率いて敵地に入った。|The commanding officer led his army into enemy territory.
+引き起こす|彼の不注意な運転が事故を引き起こした。|His careless driving caused the accident.
+引下げる|銀行が金利を引下げた。|The bank lowered its interest rate.
+引きずる|彼は彼女の腕を取り、引きずっていった。|He seized her hand and dragged her away.
+引取る|古い冷蔵庫を引取ってもらう。|I have the old fridge taken away.
+否決|議案はたぶん否決されるだろう。|The chances are that the bill will be rejected.
+日頃|日頃のご愛顧にお礼申し上げます。|We really thank you for your patronage.
+久しい|彼が学校を出てからずいぶん久しい。|It's such a long time since he left school.
+悲惨|悲惨な事故が起きた。|There was a terrible accident.
+ビジネス|私のビジネスは再び回復しつつあります。|My business is picking up again.
+比重|油は水より比重が軽い。|Oil is less dense than water.
+美術|美術館で絵を見る。|I look at paintings in the art museum.
+秘書|社長はブザーで秘書を呼んだ。|The boss buzzed his secretary.
+微笑|彼は私を見て皮肉な微笑を浮かべた。|He smiled a cynical smile at me.
+密か|彼は密かに遊びたいと思っている。|He has a secret desire to play.
+浸す|鳥は首をひょいと水に浸した。|The bird dipped its head into the water.
+ひたすら|ひたすら練習を続けた。|I just kept on practising.
+左利き|ティムはまるで左利きのような書き方をする。|Tim writes as if he were left-handed.
+引っ掻く|虫に刺された跡を引っかかないようにした方がいいよ。|You should try not to scratch insect bites.
+必修|体育の授業は全員が必修です。|The physical fitness courses are required for everyone.
+びっしょり|彼女の顔は汗でびっしょりだった。|Her face was drenched with sweat.
+必然|偶然も３度重なれば必然になる。|In addition, coincidences inevitably come in threes.
+匹敵|あなたは知力で彼に匹敵している。|You are equal to him in intelligence.
+一息|もう一息努力すれば成功するだろう。|Make one more effort, and you will succeed.
+人影|夜の公園に人影はない。|There’s nobody about in the park at night.
+人柄|その人の人柄は友を見ればわかる。|A man may be known by the company he keeps.
+一頃|彼はひところの元気がない。|He isn't as energetic as he once was.
+人質|人質は解放されるだろう。|The hostages will be released.
+一筋|スプリンクラーが芝生の一条の水を噴出している。|The sprinkler is shooting out a stream of water onto the grass.
+人目|その家は高い塀で人目から遮られている。|The house is screened from view with a high fence.
+日取り|彼らは結婚式の日取りを繰り上げた。|They advanced the wedding date.
+雛|雛が巣で鳴いている。|The chicks are crying in the nest.
+雛祭|三月三日は雛祭だ。|The third of March is the Doll Festival.
+日向|日向にあまり長くいてはいけません。|Don't stay in the sun too long.
+非難|彼はその男性が盗みを働いたことを非難した。|He blamed the man for stealing.
+避難|彼は雨を避ける避難場所を捜した。|He sought shelter from the rain.
+日の丸|その日、日の丸の旗がはためいていた。|On that day, Japanese flags were flying.
+火花|小さな火花はしばしば大きな炎を起こす。|A small spark often kindles a large flame.
+悲鳴|蛇をみたとき、彼女は悲鳴をあげた。|She screamed when she saw a snake.
+冷やかす|人前で彼を冷やかすなんて君は意地悪だ。|It is mean of you to ridicule him in public.
+日焼け|私の肌は日焼けしやすい。|My skin burns easily.
+標語|「注意周到」を僕は標語としている。|My motto is "be careful and cautious."
+描写|その美しさを言葉では描写できない。|Words cannot describe the beauty.
+ひょっと|ひょっとしたら勝つかもしれない。|I may win by some chance.
+びら|駅前でびらを配る。|They hand out leaflets by the station.
+平たい|古代人たちは地球は平たいと信じていた。|The ancients believed the earth was flat.
+びり|彼はクラスでびりだった。|He was at the bottom of the class.
+比率|親に対する子どもの比率が大きくなればなるほど子どもを育てるのは難しくなる。|The higher the ratio of children to parents, the harder it is to bring up the children.
+ごらんなさい|この写真をごらんなさい。|Take a look at this photo.

@@ -1,7 +1,7 @@
 // Things the games and the exam hall share: the practice file, recorded voices, small sounds and sparks.
 export function playkit({ el, btn, show, close, sheet, say, voiceOf, calm, icon, soundOn }) {
   let data = null, clip = null, ctx = null; const base = new URL('./', import.meta.url);
-  const load = () => data ||= fetch(new URL('practice.json?v=3', base)).then(r => { if (!r.ok) throw Error(r.status); return r.json() }).catch(e => { data = null; throw e });
+  const load = () => data ||= fetch(new URL('practice.json?v=4', base)).then(r => { if (!r.ok) throw Error(r.status); return r.json() }).catch(e => { data = null; throw e });
   const hush = () => { if (clip) { clip.onended = clip.onerror = null; clip.pause(); clip = null } window.speechSynthesis?.cancel() };
   // plays a recording; if there is none, or it can't load, the phone's Japanese voice reads the lines
   const clean = t => String(t).replace(/<[^>]*>/g, '').replace(/[\s　]+/g, '');

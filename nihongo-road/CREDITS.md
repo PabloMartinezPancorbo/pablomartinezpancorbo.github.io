@@ -6,7 +6,7 @@
 - **Grammar lessons, example sentences and memory hooks:** written for this app.
 
 There is no official JLPT word list. These levels are the usual estimates.
-- **Many N2 example sentences:** [Tatoeba](https://tatoeba.org), [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/), by way of OpenJLPT, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Some English was edited. The rest were written for this app. See `jlpt/source/sentences-n2.txt`.
+- **Many N2 and N1 example sentences:** [Tatoeba](https://tatoeba.org), [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/), by way of OpenJLPT, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Some English was edited. The rest were written for this app. See `sentences-n2.txt` and `sentences-n1.txt` in `jlpt/source`.
 - **Stroke drawings:** [KanjiVG](https://kanjivg.tagaini.net) by Ulrich Apel, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Coordinates were rounded and strokes grouped into parts. The files in `jlpt/strokes` are shared under the same licence.
 - **Full papers A and B, drills, listening stories:** written with AI for another study app of Pablo’s. They follow the JLPT’s format and are not official papers.
 - **Recorded voices:** made with ElevenLabs for the same app.
