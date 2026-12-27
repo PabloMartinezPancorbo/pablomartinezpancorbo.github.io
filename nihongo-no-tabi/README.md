@@ -1,8 +1,8 @@
-# Nihongo Road
+# 日本語の旅 (Nihongo no tabi)
 
 Japanese, from kana to JLPT N1.
 
-[Open the app](https://pablomartinezpancorbo.github.io/nihongo-road/)
+[Open the app](https://pablomartinezpancorbo.github.io/nihongo-no-tabi/)
 
 Learn kana, N5 and N4 on a 3D walk along the Tokaido, the old road from Edo to Kyoto, then N3 on the Nakasendo, the mountain road back, and N2 on the Narrow Road, the way the poet Bashō walked north, and N1 round the 88 temples of Shikoku. Each station holds a small set of cards, and each barrier is a 20-question test. Study also has every word with search, all the grammar, and real-life documents and politeness scenes.
 
