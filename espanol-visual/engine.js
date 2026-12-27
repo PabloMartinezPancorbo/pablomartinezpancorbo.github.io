@@ -18,7 +18,7 @@ export function makeDeck(levels = LEVELS) {
 
 // progress: { cards: { id: [step, dueDay, right, wrong] }, days: { day: points }, gates: [level] }
 export const dayOf = (d = new Date()) => { const x = new Date(d.getTime() - 4 * 36e5); return Math.floor(Date.UTC(x.getFullYear(), x.getMonth(), x.getDate()) / 864e5) }; // a study day ends at 4 a.m.
-export const fresh = () => ({ v: 1, cards: {}, days: {}, gates: [], goal: 100, sound: true, typing: true, walker: 'f1', dele: {} });
+export const fresh = () => ({ v: 1, cards: {}, days: {}, gates: [], goal: 100, sound: true, typing: true, walker: 'f1', dele: {}, exams: {}, lang: '' });
 export function answer(p, id, right, day) {
   const c = p.cards[id] || [0, day, 0, 0], due = c[1] <= day || c[0] === 0; let step = c[0];
   if (right) { if (due) step = Math.min(STEPS.length - 1, step + 1) } else step = Math.max(1, step - 2);
@@ -89,5 +89,7 @@ export function unpack(text, deck) {
   o.gates = deck.regions.map(r => r.id).filter(x => p.gates.includes(x));
   if ([50, 100, 200].includes(p.goal)) o.goal = p.goal; o.sound = p.sound !== false; o.typing = p.typing !== false; if (['f1', 'hero'].includes(p.walker)) o.walker = p.walker;
   for (const [k, x] of Object.entries(p.dele || {})) if (/^\d{1,3}$/.test(k) && (x === 0 || x === 1)) o.dele[k] = x;
+  for (const r of deck.regions) { const m = p.exams?.[r.id]; if (m && typeof m === 'object') for (const k of ['read', 'listen', 'write', 'speak']) if (int(m[k]) && m[k] <= 25) (o.exams[r.id] ||= {})[k] = m[k] }
+  if (/^[a-z]{2}$/.test(p.lang || '')) o.lang = p.lang;
   return o;
 }
