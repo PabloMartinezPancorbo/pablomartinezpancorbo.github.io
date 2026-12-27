@@ -49,18 +49,20 @@ function complete(d, lv, extra, both) {
   if (!extra) return d; const words = new Set(both.flatMap(x => x.vocabulary.map(w => w.word))), kanji = new Set(both.flatMap(x => x.kanji.map(k => k.kanji)));
   return { kanji: [...d.kanji, ...extra.kanji[lv].filter(k => !kanji.has(k[0])).map(([kanji, furi, meaning]) => ({ kanji, furi, meaning }))], vocabulary: [...d.vocabulary, ...extra.words[lv].filter(w => !words.has(w[0]) && !same(w)).map(([word, furi, meaning]) => ({ word, furi, meaning }))] };
 }
+// kanji that no listed word uses are spread along the road between the others; the rarer ones outside the everyday list wait until halfway
+const spread = (ks, kind) => { const by = [[], [], []]; for (const k of ks) by[kind(k)].push(k); return by.flatMap((l, n) => l.map((k, i) => [n === 2 ? .5 + (i + .5) / l.length / 2 : (i + .5) / l.length, k])).sort((a, b) => a[0] - b[0]).map(x => x[1]) };
 function makeDeck({ kana, n5: a, n4: b, extra }) {
   const n5 = complete(a, 'n5', extra, [a, b]), n4 = complete(b, 'n4', extra, [a, b]), n3 = extra ? complete({ kanji: [], vocabulary: [] }, 'n3', extra, [n5, n4]) : { kanji: [], vocabulary: [] }, n2 = extra ? complete({ kanji: [], vocabulary: [] }, 'n2', extra, [n5, n4, n3]) : { kanji: [], vocabulary: [] }, n1 = extra && extra.kanji.n1 ? complete({ kanji: [], vocabulary: [] }, 'n1', extra, [n5, n4, n3, n2]) : { kanji: [], vocabulary: [] }, hooks = extra ? extra.hooks : {};
   const cards = [], byId = {}, add = c => { if (!byId[c.id]) { byId[c.id] = c; cards.push(c) } return c };
   const all = [...kana.basic, ...kana.dakuten, ...kana.combo]; for (const k of ['hiragana', 'katakana']) for (const x of all) add({ id: 'k:' + x[k], type: 'kana', region: 'kana', jp: x[k], romaji: x.romaji, other: x[k === 'hiragana' ? 'katakana' : 'hiragana'], script: k, say: x[k] });
-  const kanjiSet = new Set([...n5.kanji, ...n4.kanji, ...n3.kanji, ...n2.kanji, ...n1.kanji].map(x => x.kanji)), seen = new Set();
-  for (const [region, d] of [['n5', n5], ['n4', n4], ['n3', n3], ['n2', n2], ['n1', n1]]) {
-    const words = d.vocabulary.filter(w => !kanjiSet.has(w.word) && !seen.has(w.word) && !(w.word === 'かばん') && seen.add(w.word)), count = {}, uses = k => count[k] || 0; for (const w of words) for (const k of new Set(w.word)) count[k] = (count[k] || 0) + 1;
-    const rank = k => { const i = FIRST.indexOf(k.kanji); return region === 'n5' && i >= 0 ? i : 500 - uses(k.kanji) * 10 }, ks = [...d.kanji].map(k => [rank(k), k]).sort((a, b) => a[0] - b[0]).map(x => x[1]), out = [], mine = new Set(ks.map(k => k.kanji)), got = new Set(), left = new Set(words);
+  const own = extra?.kanjiWords || {}, named = extra?.names || '', at = new Map([n5, n4, n3, n2, n1].flatMap((d, i) => d.kanji.map(k => [k.kanji, i])).reverse()), seen = new Set();
+  for (const [level, [region, d]] of [['n5', n5], ['n4', n4], ['n3', n3], ['n2', n2], ['n1', n1]].entries()) {
+    const words = d.vocabulary.filter(w => !(at.has(w.word) && (at.get(w.word) <= level || !own[w.word])) && /* a word of one kanji is that kanji’s card, unless the kanji waits until N1 */ !seen.has(w.word) && !(w.word === 'かばん') && seen.add(w.word)), count = {}, uses = k => count[k] || 0; for (const w of words) for (const k of new Set(w.word)) count[k] = (count[k] || 0) + 1;
+    const rank = k => { const i = FIRST.indexOf(k.kanji); return region === 'n5' && i >= 0 ? i : 500 - uses(k.kanji) * 10 }, ks = spread([...d.kanji].map(k => [rank(k), k]).sort((a, b) => a[0] - b[0]).map(x => x[1]), k => !own[k.kanji] ? 0 : named.includes(k.kanji) ? 2 : 1), out = [], mine = new Set(ks.map(k => k.kanji)), got = new Set(), left = new Set(words);
     const word = w => { left.delete(w); const readings = split(w.furi); out.push({ id: 'w:' + w.word, type: 'word', region, jp: w.word, readings: readings.length ? readings : [w.word], romaji: w.romaji, en: w.meaning, say: split(w.furi)[0] || w.word }) };
     const free = words.filter(w => ![...w.word].some(c => mine.has(c))); const loner = new Set(free), waiting = words.filter(w => !loner.has(w)); let given = 0;
     ks.forEach((k, i) => {
-      got.add(k.kanji); out.push({ id: 'c:' + k.kanji, type: 'kanji', region, jp: k.kanji, readings: (k.allReadings && k.allReadings.length ? k.allReadings : split(k.furi)).filter(r => r.length), romaji: k.romaji, en: k.meaning, examples: k.readingExamples || [], say: k.audioText || split(k.furi)[0], hook: hooks[k.kanji] });
+      got.add(k.kanji); out.push({ id: 'c:' + k.kanji, type: 'kanji', region, jp: k.kanji, readings: (k.allReadings && k.allReadings.length ? k.allReadings : split(k.furi)).filter(r => r.length), romaji: k.romaji, en: k.meaning, examples: k.readingExamples || [], say: k.audioText || split(k.furi)[0], hook: hooks[k.kanji], ...(own[k.kanji] ? { eg: own[k.kanji], named: named.includes(k.kanji) } : {}) });
       for (const w of waiting) if (left.has(w) && w.word.includes(k.kanji) && [...w.word].every(c => !mine.has(c) || got.has(c))) word(w); // a word comes only after its kanji
       while (given < free.length * (i + 1) / ks.length) word(free[given++]);
     });

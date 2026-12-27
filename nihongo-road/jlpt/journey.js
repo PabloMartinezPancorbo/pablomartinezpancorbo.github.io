@@ -1,12 +1,12 @@
 // The Tokaido journey: the home screen, study sessions, the stamp book and the app's navigation.
-import { visuals } from './visual.js?v=7';
+import { visuals } from './visual.js?v=8';
 import { listening } from './listen.js?v=4';
 import { sheets } from './sheets.js?v=3';
 import { playkit } from './play.js?v=5';
 import { games } from './games.js?v=7';
-import { pitches } from './pitch.js?v=4';
+import { pitches } from './pitch.js?v=5';
 import { compare } from './compare.js?v=3';
-import { library } from './library.js?v=4';
+import { library } from './library.js?v=5';
 import { lift, verbs, isVerb } from './motion.js?v=4';
 import { examhall } from './exam.js?v=4';
 const J = window.Tokaido, KEY = 'jlpt-journey', calm = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = (s, r = document) => r.querySelector(s), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }, btn = (cls, text, go) => { const b = el('button', cls, text); b.type = 'button'; if (go) b.onclick = go; return b };

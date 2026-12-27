@@ -3,7 +3,7 @@ const NS = 'http://www.w3.org/2000/svg', INK = ['#4a50c8', '#d8344a', '#0f8a6d',
 import { theatre } from './motion.js?v=4';
 export function visuals({ deck, data, say, hasVoice, el, btn, calm, isHan, mix, ENDS }) {
   const pics = data.pics || {}, parts = data.parts || {}, buckets = {}, s = (tag, a = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e };
-  const strokes = async ch => { const i = ch.codePointAt(0) % 16; buckets[i] ||= fetch(new URL(`strokes/${i}.json?v=3`, V)).then(r => { if (!r.ok) throw new Error(r.status); return r.json() }).catch(e => { delete buckets[i]; throw e }); return (await buckets[i])[ch] };
+  const strokes = async ch => { const i = ch.codePointAt(0) % 16; buckets[i] ||= fetch(new URL(`strokes/${i}.json?v=4`, V)).then(r => { if (!r.ok) throw new Error(r.status); return r.json() }).catch(e => { delete buckets[i]; throw e }); return (await buckets[i])[ch] };
   const acts = theatre({ el, calm }), perform = (b, c, times = 2) => { const k = c.type === 'word' && data.deeds?.[c.jp]; if (!k || calm) return false; b.classList.remove('ac'); void b.offsetWidth; b.style.setProperty('--n', times); b.classList.add('ac'); b.dataset.do = k; return true };
   const clean = t => t.toLowerCase().replace(/\(.*?\)/g, ' ').replace(/^\s*(to be|to|a|an|the|one's)\s+/, '').replace(/\s+/g, ' ').trim();
   function picture(c) { // only an exact meaning gets a picture, so a picture never misleads

@@ -27,7 +27,7 @@ Progress is saved in the browser only. Settings has a backup you can copy.
 
 The app used to live at `Language_Learning_Sharing/JLPT_N5N4_Interactive_Cheatsheet_refined-1.html`. That address forwards here, and the earlier history is in that repository.
 
-- `jlpt/library.js`: the kanji library. Its stories, parts and drawings are `sounds.txt`, `parts-see.txt`, `parts-art.txt` and `parts-art-more.txt` in `jlpt/source`; `tools/kanji.py` turns them into `jlpt/kanji.json`.
+- `jlpt/library.js`: the kanji library. Its stories, parts and drawings are `sounds.txt`, `parts-see.txt`, `parts-art.txt` and `parts-art-more.txt` in `jlpt/source`; `tools/kanji.py` turns them into `jlpt/kanji.json`. N1 kanji that no listed word uses are in `kanji-n1-more.txt`, and the rarer ones outside the everyday list in `kanji-names.txt`; each line ends with an example word.
 
 There is no build step. Run the checks with `node --test tests/*.test.js`.
 
