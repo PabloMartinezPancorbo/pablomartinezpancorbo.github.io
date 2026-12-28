@@ -1,0 +1,330 @@
+# English|es|ru|de|zh|ar|hi|fr
+before|antes de|прежде чем|bevor|在…之前|قبل أن|से पहले|avant de
+be good at|ser bueno en|хорошо уметь|gut sein in|擅长|يجيد|में माहिर होना|être doué pour
+but|pero|но|aber|但是|لكن|लेकिन|mais
+not very|no muy|не очень|nicht sehr|不太|ليس كثيرًا|ज़्यादा नहीं|pas très
+already|ya|уже|schon|已经|بالفعل|पहले ही|déjà
+if; when|si; cuando|если; когда|wenn; falls|如果；…的时候|إذا؛ عندما|अगर; जब|si; quand
+if|si|если|falls|如果|إذا|अगर|si
+whenever; if|siempre que; si|всякий раз когда; если|immer wenn; falls|一…就；如果|كلما؛ إذا|जब भी; अगर|chaque fois que; si
+if it’s … you mean|si te refieres a… es|если речь о…, то|wenn du … meinst|如果说的是…|إن كنت تقصد … فهو|अगर … की बात है तो|s’il s’agit de…
+even if|aunque pase; incluso si|даже если|selbst wenn|即使|حتى لو|चाहे … तो भी|même si
+although; even though|aunque; a pesar de que|хотя; несмотря на то что|obwohl; dabei|虽然；明明|مع أن؛ رغم أن|हालाँकि; के बावजूद|alors que; bien que
+and what’s more|y además|и к тому же|und außerdem|而且还|وفوق ذلك|और ऊपर से|et en plus
+looks like|tiene pinta de|похоже, что (на вид)|sieht aus, als ob|看起来要|يبدو أنه (بالنظر)|लगता है (देखकर)|a l’air de
+I hear that|dicen que|говорят, что|ich habe gehört, dass|听说|سمعت أن|सुना है कि|il paraît que
+it seems|parece que|кажется|es scheint|好像|يبدو أن|ऐसा लगता है|il semble que
+apparently; typical of|por lo visto; típico de|по-видимому; типично для|anscheinend; typisch für|似乎；典型的|على ما يبدو؛ نموذجي لـ|जान पड़ता है; … जैसा ही|apparemment; typique de
+might|puede que|возможно|vielleicht|也许|ربما|शायद|peut-être que
+should be; I’m sure|debería ser; seguro que|должно быть; наверняка|müsste; sicher|应该是|يُفترض أن؛ مؤكد أن|होना चाहिए; पक्का|devrait être; sûrement
+intend to|tener intención de|намереваться|vorhaben zu|打算|ينوي أن|का इरादा होना|avoir l’intention de
+I think I’ll|creo que voy a|думаю сделать|ich denke, ich werde|我想要（做）|أفكر أن|सोचता हूँ कि करूँ|je pense que je vais
+decide to|decidir|решить сделать|sich entscheiden zu|决定|يقرر أن|करने का फ़ैसला करना|décider de
+it’s been decided that|se ha decidido que|решено, что|es wurde beschlossen, dass|定下来|تقرر أن|तय हुआ है कि|il a été décidé que
+come to; reach the point of|llegar a|дойти до того, что|dazu kommen, dass|变得能|صار بحيث|ऐसा होने लगना|en venir à
+make sure to; try to|procurar|стараться (регулярно)|darauf achten zu|尽量做到|يحرص على|करने का ध्यान रखना|veiller à
+in order to; for|para (lograr)|чтобы; ради|um zu; für|为了|من أجل|के लिए|afin de; pour
+so that|para que|так, чтобы|damit|以便|لكي|ताकि|pour que
+end up doing; finish completely|acabar haciendo; terminar del todo|в итоге сделать; доделать|am Ende tun; ganz fertig machen|（不小心）…了；做完|انتهى به الأمر أن؛ أنهى تمامًا|कर बैठना; पूरा कर देना|finir par; terminer complètement
+do in advance|hacer de antemano|сделать заранее|im Voraus tun|事先做好|يفعل مسبقًا|पहले से कर रखना|faire à l’avance
+try and see|probar a hacer|попробовать сделать|ausprobieren|试试看|يجرّب أن|करके देखना|essayer de faire
+has been done (and left so)|está hecho (y así se queda)|сделано (и так оставлено)|ist getan (und bleibt so)|已…好（保持着）|تم فعله (وبقي كذلك)|किया हुआ है (और वैसा ही)|a été fait (et reste ainsi)
+do for someone|hacer algo por alguien|сделать для кого-то|für jemanden tun|为别人做|يفعل لأجل أحد|किसी के लिए करना|faire pour quelqu’un
+someone does for me|alguien lo hace por mí|кто-то делает для меня|jemand tut es für mich|别人为我做|يفعل أحد لأجلي|कोई मेरे लिए करता है|quelqu’un fait pour moi
+have someone do|que alguien te lo haga|попросить кого-то сделать|jemanden etwas tun lassen (für sich)|请别人做|يطلب من أحد أن يفعل له|किसी से करवा लेना|faire faire par quelqu’un
+could you please…?|¿podría…, por favor?|не могли бы вы…?|könnten Sie bitte …?|能否请您…？|هل يمكنك من فضلك…؟|क्या आप कृपया…?|pourriez-vous… ?
+can do|poder hacer|мочь сделать|tun können|会；能做|يستطيع أن يفعل|कर सकना|pouvoir faire
+be done to|ser … por alguien|подвергнуться действию|getan werden|被…|يُفعَل به|किया जाना|être … par quelqu’un
+make or let someone do|hacer o dejar que alguien haga|заставить или позволить|jemanden tun lassen|让…做|يجعل أحدًا يفعل أو يسمح له|करवाना या करने देना|faire ou laisser faire
+please let me|déjeme, por favor|позвольте мне|lassen Sie mich bitte|请让我|اسمح لي من فضلك|कृपया मुझे करने दें|laissez-moi, s’il vous plaît
+too much|demasiado|слишком|zu viel|过于|أكثر من اللازم|बहुत ज़्यादा|trop
+easy to|fácil de|легко сделать|leicht zu|容易|سهل أن|करने में आसान|facile à
+hard to|difícil de|трудно сделать|schwer zu|难以|صعب أن|करने में मुश्किल|difficile à
+start doing|empezar a|начать делать|anfangen zu|开始做|يبدأ في|करने लगना|commencer à
+have just done|acabar de|только что (сделать)|gerade eben getan haben|刚做完|انتهى توًّا من|अभी-अभी किया है|venir de
+only just did|hace nada que|лишь недавно (сделал)|erst vor Kurzem|才刚|لم يمضِ وقت على|बस अभी ही किया|tout juste de
+leaving as it is|dejar tal cual|оставив как есть|so lassen, wie es ist|保持原样|يترك كما هو|वैसे ही छोड़ना|laisser tel quel
+whether or not|si … o no|ли … или нет|ob oder ob nicht|是否|ما إذا كان أم لا|है या नहीं|si … ou non
+said that|dijo que|сказал, что|sagte, dass|说了…|قال إن|कहा कि|a dit que
+nothing but|nada más que|одно лишь (и всё)|lauter; nichts als|光是；净是|لا شيء سوى|बस वही-वही|rien que
+only; no more than|solo; no más que|только; не более чем|nur; nicht mehr als|仅仅；只有|فقط؛ لا أكثر من|सिर्फ़; से ज़्यादा नहीं|seulement; pas plus que
+not as … as|no tan … como|не такой … как|nicht so … wie|没有…那么|ليس … بقدر|उतना … नहीं जितना|pas aussi … que
+do (honouring them)|hacer (honrándolos)|делать (с почтением к ним)|tun (ehrend)|做（尊敬）|يفعل (تبجيلًا لهم)|करना (आदर से)|faire (en les honorant)
+do (humbly, for you)|hacer (humildemente, por usted)|делать (скромно, для вас)|tun (bescheiden, für Sie)|做（自谦）|أفعل (تواضعًا لأجلك)|करना (विनम्रता से)|faire (humblement, pour vous)
+be; come; go (respectful)|ser; venir; ir (respetuoso)|быть; прийти; идти (почтит.)|sein; kommen; gehen (ehrend)|在；来；去（尊敬）|يكون؛ يأتي؛ يذهب (احترام)|होना; आना; जाना (आदर)|être; venir; aller (respect)
+go; come (humble)|ir; venir (humilde)|идти; прийти (скромно)|gehen; kommen (bescheiden)|去；来（自谦）|يذهب؛ يأتي (تواضع)|जाना; आना (विनम्र)|aller; venir (humble)
+eat; drink (respectful)|comer; beber (respetuoso)|есть; пить (почтит.)|essen; trinken (ehrend)|吃；喝（尊敬）|يأكل؛ يشرب (احترام)|खाना; पीना (आदर)|manger; boire (respect)
+say; be called (humble)|decir; llamarse (humilde)|говорить; зваться (скромно)|sagen; heißen (bescheiden)|说；叫作（自谦）|يقول؛ يُدعى (تواضع)|कहना; नाम होना (विनम्र)|dire; s’appeler (humble)
+depending on; by means of|según; por medio de|в зависимости от; посредством|je nach; durch|根据；通过|حسب؛ بواسطة|के अनुसार; के द्वारा|selon; au moyen de
+for; from the point of view of|para; desde el punto de vista de|для; с точки зрения|für; aus der Sicht von|对…来说|بالنسبة إلى|के लिए; की नज़र से|pour; du point de vue de
+towards; in contrast to|hacia; en contraste con|по отношению к; в отличие от|gegenüber; im Gegensatz zu|对；与…相反|تجاه؛ بخلاف|के प्रति; के विपरीत|envers; contrairement à
+in; at (formal で)|en (formal)|в; на (формально で)|in; bei (förmlich)|在（书面）|في؛ عند (رسمي)|में; पर (औपचारिक)|dans; à (formel)
+as; in the role of|como; en calidad de|в качестве|als; in der Rolle von|作为|بصفة|के रूप में|en tant que
+compared with|comparado con|по сравнению с|verglichen mit|与…相比|مقارنةً بـ|की तुलना में|comparé à
+about|sobre|о; про|über|关于|عن|के बारे में|au sujet de
+concerning (formal について)|en relación con (formal)|касательно (формально)|betreffend (förmlich)|有关（书面）|بخصوص (رسمي)|के संबंध में (औपचारिक)|concernant (formel)
+every time|cada vez que|каждый раз, когда|jedes Mal, wenn|每次|في كل مرة|हर बार जब|chaque fois que
+while (before it changes)|mientras (antes de que cambie)|пока (не изменилось)|solange (bevor es sich ändert)|趁着|ما دام (قبل أن يتغير)|जब तक (बदलने से पहले)|pendant que (avant que ça change)
+while; during|mientras; durante|пока; в течение|während|…期间|أثناء؛ خلال|के दौरान|pendant
+right in the middle of|en pleno|в самый разгар|mitten in|正在…当中|في خضم|के ठीक बीच में|en plein milieu de
+nearly did|estar a punto de (y no pasar)|чуть не|beinahe|差点就|كاد أن|होते-होते बचना|faillir
+the moment that|en cuanto (de repente)|едва только|sobald (plötzlich)|刚一…就|ما إن … حتى|जैसे ही|dès l’instant où
+while you’re at it|ya que estás|заодно|bei der Gelegenheit|顺便|بالمرة|साथ-साथ लगे हाथ|tant qu’à faire
+thanks to|gracias a|благодаря|dank|多亏|بفضل|की बदौलत|grâce à
+because of (blame)|por culpa de|из-за (вина)|wegen (Schuld)|都怪|بسبب (لوم)|की वजह से (दोष)|à cause de
+even though (accusing)|a pesar de que (con reproche)|хотя сам же (упрёк)|obwohl doch (vorwurfsvoll)|明明…却（责备）|مع أنه (بلوم)|होते हुए भी (उलाहना)|alors que (reproche)
+instead of; in exchange|en lugar de; a cambio|вместо; взамен|statt; dafür|代替；作为交换|بدلًا من؛ مقابل|के बजाय; बदले में|au lieu de; en échange
+nothing is as … as|nada es tan … como|нет ничего … чем|nichts ist so … wie|没有比…更|لا شيء … مثل|से … कुछ नहीं|rien n’est aussi … que
+the more … the more|cuanto más … más|чем больше … тем|je mehr … desto|越…越|كلما … زاد|जितना … उतना|plus … plus
+even|incluso|даже|sogar|甚至；连|حتى|यहाँ तक कि|même
+as long as; if only|con tal de que; si al menos|лишь бы; если только|wenn nur; sofern|只要|ما دام فقط؛ لو أن|बस अगर; अगर सिर्फ़|du moment que; si seulement
+precisely; it’s … that|precisamente; es … lo que|именно|gerade; eben|正是；才是|بالضبط؛ إنما|ठीक वही; ही तो|précisément; c’est … que
+not only … but also|no solo … sino también|не только …, но и|nicht nur … sondern auch|不仅…而且|ليس فقط … بل أيضًا|न केवल … बल्कि भी|non seulement … mais aussi
+not only|no solo|не только|nicht nur|不只是|ليس فقط|सिर्फ़ इतना ही नहीं|pas seulement
+of course …, and also|por supuesto …, y también|само собой …, а ещё и|selbstverständlich …, und auch|…就不用说了，还有|بالطبع … وأيضًا|… तो है ही, साथ में भी|bien sûr …, et aussi
+rather than … it’s more like|más que …, es más bien|скорее … чем|eher … als|与其说…不如说|بل هو أقرب إلى … من|… से ज़्यादा … कहना ठीक|plutôt que …, c’est
+must be; no doubt|seguro que; sin duda|несомненно|bestimmt; ohne Zweifel|一定是|لا بد أنه؛ لا شك|ज़रूर ही; बेशक|sans aucun doute
+so that’s why; it means that|así que por eso; significa que|вот почему; это значит, что|darum also; das heißt, dass|原来如此；也就是说|لهذا إذن؛ يعني أن|तो इसलिए; मतलब यह कि|voilà pourquoi; cela signifie que
+there’s no way that|es imposible que|не может быть, чтобы|es ist unmöglich, dass|不可能|لا يُعقل أن|हो ही नहीं सकता कि|il est impossible que
+it doesn’t mean that|no quiere decir que|это не значит, что|es heißt nicht, dass|并不是说|لا يعني أن|इसका मतलब यह नहीं कि|ça ne veut pas dire que
+can’t very well|no poder (por decencia)|никак нельзя (неудобно)|kann schlecht|不能（情理上）|لا يصح أن|करना ठीक नहीं होगा|ne pas pouvoir décemment
+there’s no need to|no hace falta|нет нужды|es ist nicht nötig zu|没必要|لا داعي لأن|की ज़रूरत नहीं|pas besoin de
+should; ought to|se debe; habría que|следует; должно|sollte|应当|ينبغي أن|करना चाहिए|il faut; on devrait
+be supposed to; it’s a rule|se supone que; es la norma|положено; по правилам|es ist Regel, dass|按规定|من المقرر أن؛ القاعدة أن|नियम है कि|être censé; c’est la règle
+make an effort to|esforzarse en|прилагать усилия, чтобы|sich bemühen zu|努力做到|يسعى إلى|करने की कोशिश करते रहना|s’efforcer de
+not until; unless you first|hasta que no; si antes no|не раньше чем; пока не|erst wenn|不先…就不能|ليس قبل أن|जब तक पहले न … तब तक नहीं|pas avant d’avoir
+before (it happens)|antes de (que ocurra)|до того, как (случится)|vor; bevor (es geschieht)|在（发生）之前|قبل (حدوثه)|(होने) से पहले|avant que (cela arrive)
+leaving … (carelessly)|dejando … (por descuido)|оставив … (небрежно)|… lassend (nachlässig)|…着就（放任）|تاركًا … (بإهمال)|… छोड़कर (लापरवाही से)|en laissant … (négligemment)
+covered in; full of (bad things)|cubierto de; lleno de (malo)|весь в (плохом)|voller (Schlechtem)|满是（不好的）|مليء بـ (شيء سيئ)|से भरा (बुरी चीज़)|couvert de; plein de (négatif)
+-ish; tends to|algo así como; tirando a|-оватый; склонен|-lich; eher so|有点…的感觉|يميل إلى أن يكون|-सा; थोड़ा वैसा|-âtre; plutôt
+tend to|tender a|иметь склонность|dazu neigen|往往会|يميل إلى|की प्रवृत्ति होना|avoir tendance à
+half-done|a medio hacer|недоделанный|halb fertig|做到一半|نصف منجز|अधूरा किया हुआ|à moitié fait
+do completely|hacer del todo|сделать полностью|vollständig tun|做到底|يفعل تمامًا|पूरी तरह करना|faire complètement
+redo|rehacer|переделать|noch einmal machen|重做|يعيد فعل|फिर से करना|refaire
+do to each other|hacerse mutuamente|делать друг другу|einander tun|互相|يتبادلون الفعل|एक-दूसरे के साथ करना|se faire l’un à l’autre
+want someone to|querer que alguien|хотеть, чтобы кто-то|möchten, dass jemand|希望别人|يريد من أحد أن|चाहना कि कोई करे|vouloir que quelqu’un
+can’t stand how; so very|no aguantar de tan|невыносимо; ужасно|unerträglich; so sehr|…得受不了|لا يطيق من شدة|इतना कि सहा न जाए|ne plus supporter tant
+can’t help feeling|no poder evitar sentir|невольно чувствовать|einfach nicht anders fühlen können|不由得感到|لا يملك إلا أن يشعر|महसूस किए बिना न रहना|ne pas pouvoir s’empêcher de ressentir
+without doing|sin hacer|не делая|ohne zu tun|不做…就|دون أن يفعل|बिना किए|sans faire
+probably won’t; won’t|probablemente no; no pienso|вряд ли; не буду|wohl nicht; werde nicht|大概不会；不打算|على الأرجح لن؛ لن|शायद नहीं; नहीं करूँगा|sans doute pas; ne compte pas
+just as|tal como|точно как|genau wie|正如|تمامًا كما|बिल्कुल वैसे ही|exactement comme
+pretend to|fingir|притворяться|so tun, als ob|假装|يتظاهر بـ|का दिखावा करना|faire semblant de
+looks like (casual ようだ)|parece (coloquial)|похоже (разг.)|sieht aus wie (umgangsspr.)|好像（口语）|يبدو (عامي)|लगता है (बोलचाल)|on dirait (familier)
+tell someone to|decirle a alguien que|сказать кому-то, чтобы|jemandem sagen, dass er|叫某人…|يطلب من أحد أن|किसी से कहना कि करे|dire à quelqu’un de
+although I say|aunque diga que|хоть и говорю, что|auch wenn ich sage, dass|虽说|وإن قلت إن|कहने को तो|même si je dis que
+used to (nostalgic)|antes solía (nostalgia)|бывало (с теплотой)|früher immer (wehmütig)|以前常（怀念）|كان من عادته (حنين)|पहले किया करते थे (याद)|autrefois (nostalgie)
+because (excuse)|es que (excusa)|потому что (оправдание)|weil (Ausrede)|因为（辩解）|لأن (عذر)|क्योंकि (बहाना)|parce que (excuse)
+starting with; such as|empezando por; como|начиная с; такие как|angefangen mit; wie etwa|以…为首|بدءًا بـ؛ مثل|से लेकर; जैसे|à commencer par; comme
+centred on|centrado en|с центром в|mit … im Zentrum|以…为中心|متمحورًا حول|को केंद्र में रखकर|centré sur
+through; throughout|a través de; durante todo|через; на протяжении|durch; das ganze … über|通过；整个|عبر؛ طوال|के ज़रिये; पूरे … में|à travers; tout au long de
+every; each|cada (uno)|каждый|jeder; jedes|每个|كل|प्रत्येक|chaque
+every other; at intervals of|cada (intervalo)|через каждые|im Abstand von; jeden zweiten|每隔|كل (فاصل)|हर … छोड़कर|un … sur deux; tous les
+definitely; bound to be|sin falta; seguro que será|непременно|ganz sicher|必定|حتمًا|निश्चित ही|forcément
+have no choice but to|no tener más remedio que|ничего не остаётся, кроме как|keine Wahl haben, als|只好|لا خيار سوى|के सिवा चारा नहीं|n’avoir d’autre choix que
+although|si bien|хотя (и)|zwar|虽说是|وإن كان|यद्यपि|quoique
+on top of that|encima|вдобавок|obendrein|不仅如此还|زيادة على ذلك|इसके ऊपर|par-dessus le marché
+on the other hand|por otra parte|с другой стороны|andererseits|另一方面|من ناحية أخرى|दूसरी ओर|d’un autre côté
+please (honouring them)|por favor (con respeto)|пожалуйста (почтит.)|bitte (ehrend)|请（尊敬）|تفضلوا (احترام)|कृपया (आदर)|veuillez (respect)
+allow me to|permítame|позвольте мне (скромно)|erlauben Sie mir|请允许我|اسمحوا لي|मुझे अनुमति दें|permettez-moi de
+can’t be; impossible|no puede ser; imposible|не может быть|kann nicht sein|绝不会|لا يمكن أن يكون|नहीं हो सकता; असंभव|cela ne se peut; impossible
+at least; to the extent that|al menos; hasta el punto de|хотя бы; до такой степени|wenigstens; so sehr, dass|至少；到…程度|على الأقل؛ لدرجة أن|कम से कम; इस हद तक|au moins; au point que
+just when|justo cuando|как раз когда|gerade als|正当|في اللحظة نفسها التي|ठीक जब|juste au moment où
+supposing that|suponiendo que|предположим, что|angenommen, dass|假设|على فرض أن|मान लें कि|à supposer que
+suited to|apropiado para|подходящий для|passend zu|适合|ملائم لـ|के योग्य|digne de; qui convient à
+just like|igualito que|совсем как|ganz wie|简直像|كأنه تمامًا|हूबहू|tout comme
+make it a rule to|tener por norma|взять за правило|es sich zur Regel machen|坚持（习惯）|يعتاد أن|नियम बना लेना|se faire une règle de
+try to; be about to|intentar; estar a punto de|пытаться; собираться|versuchen; gerade wollen|想要；正要|يحاول؛ يوشك أن|करने की कोशिश; करने ही वाला|essayer de; être sur le point de
+there’s no way to|no hay forma de|нет способа|es gibt keine Möglichkeit zu|没法|لا سبيل إلى|करने का कोई तरीका नहीं|il n’y a pas moyen de
+how very!; how many times!|¡qué…! ¡cuántas veces!|как же…! сколько раз!|wie sehr…! wie oft!|多么…！多少次！|يا له من…! كم مرة!|कितना…! कितनी बार!|quel… ! combien de fois !
+the idea that…! (surprise)|¡quién iba a decir que…!|чтобы … — подумать только!|dass …! (Überraschung)|竟然…！|عجبًا أن…!|कि … ऐसा भी! (हैरानी)|dire que… ! (surprise)
+things like|cosas como|вроде; и тому подобное|so etwas wie|…之类的|أشياء مثل|… जैसी चीज़ें|des choses comme
+each; at a time|cada uno; de … en …|по (сколько)|je; auf einmal|每…；各|لكل؛ في كل مرة|-एक करके; प्रति|chacun; à la fois
+no need to go as far as|no hace falta llegar a|не стоит доходить до того|man muss nicht gleich|不至于要|لا داعي للوصول إلى حد|यहाँ तक जाने की ज़रूरत नहीं|inutile d’aller jusqu’à
+only gets more and more|no hace más que aumentar|становится всё больше и больше|wird immer nur mehr|越来越…|لا يزداد إلا|बस बढ़ता ही जाता है|ne fait que (augmenter)
+in return for; instead of|a cambio de; en vez de|взамен; вместо|als Gegenleistung; anstelle|作为交换；而不是|في مقابل؛ عوضًا عن|के बदले; की जगह|en contrepartie; à la place de
+…, was it? (trying to remember)|¿…, no era? (recordando)|…, кажется? (вспоминая)|…, war es das? (sich erinnern)|是…来着？|…، أليس كذلك؟ (تذكّر)|… था क्या? (याद करते हुए)|…, c’était ça ? (en se souvenant)
+from the fact that|por el hecho de que|исходя из того, что|daraus, dass|从…来看|انطلاقًا من أن|इस बात से कि|du fait que
+after (doing properly)|después de (hacerlo bien)|после того как (как следует)|nachdem (ordentlich)|在…之后（先做好）|بعد أن (بإتقان)|(ठीक से) करने के बाद|après avoir (dûment)
+as long as|mientras; en la medida en que|пока; насколько|solange; soweit|只要；据…所|طالما؛ بقدر ما|जब तक; जहाँ तक|tant que; autant que
+what … means is|lo que significa … es|… значит вот что:|was … bedeutet, ist|所谓…是|معنى … هو|… का मतलब है|ce que signifie …, c’est
+it’s not that … not|no es que no|нельзя сказать, что не|es ist nicht so, dass … nicht|也不是不|ليس الأمر أنه لا|ऐसा नहीं कि … नहीं|ce n’est pas que … ne pas
+should not|no se debe|не следует|sollte nicht|不应该|لا ينبغي|नहीं करना चाहिए|il ne faut pas
+on the occasion of|con motivo de|по случаю|anlässlich|在…之际|بمناسبة|के अवसर पर|à l’occasion de
+when; at the start of something important|al empezar (algo importante)|приступая к (важному)|zu Beginn von (Wichtigem)|值此…之时|عند بدء (أمر مهم)|(किसी अहम काम) के आरंभ में|au moment de (qqch d’important)
+before; ahead of|antes de; previo a|перед; предваряя|vor; im Vorfeld|先于|قُبيل؛ سابقًا لـ|से पूर्व; पहले|en prélude à; avant
+as soon as|en cuanto se|как только (сделано)|sobald (erledigt)|一…（完）就|حالما|होते ही|dès que
+depending on|según sea|смотря по|je nachdem|视…而定|تبعًا لـ|पर निर्भर|en fonction de
+ever since|desde entonces|с тех самых пор|seit jeher; seit|自从…以来|منذ ذلك الحين|तब से ही|depuis toujours; depuis
+not until; only after|solo después de|лишь после того как|erst nachdem|在…之后才|فقط بعد أن|के बाद ही|seulement après
+since doing; and never again|desde que lo hice, nunca más|с тех пор и больше не|seitdem nie wieder|…之后就再没|منذ فعله ولم يعد|तब से फिर कभी नहीं|depuis, plus jamais
+the moment; hardly had|al instante; apenas|в ту же секунду; едва|im selben Moment; kaum|刚…就（立刻）|في الحال؛ لم يكد|उसी पल; मुश्किल से … ही|aussitôt; à peine
+while; although|mientras que; aunque|в то время как; хотя|während; obgleich|一面…；尽管|بينما؛ مع أن|जबकि; हालाँकि|tandis que; bien que
+to be in the process of|estar en proceso de|находиться в процессе|im Begriff sein, sich zu|正在逐渐|في طور|की प्रक्रिया में होना|être en train de (évoluer)
+as; in step with|a medida que|по мере того как|im Gleichschritt mit|随着|مع (تزامنًا)|के साथ-साथ|à mesure que
+as; the more … the more|a medida que; cuanto más|по мере; чем больше|mit; je mehr|随着…越|كلما ازداد|जैसे-जैसे|au fur et à mesure que
+along with|junto con|вместе с|einhergehend mit|伴随着|مصاحبًا لـ|के साथ ही|allant de pair avec
+together with; as|junto a; al tiempo que|совместно с; одновременно с|zusammen mit; zugleich|与…一起；同时|مع؛ وفي الوقت نفسه|के साथ मिलकर; साथ ही|avec; en même temps que
+according to; in response to|de acuerdo con; en respuesta a|согласно; в ответ на|entsprechend; als Antwort auf|按照；应…|وفقًا لـ؛ استجابةً لـ|के अनुरूप; के जवाब में|conformément à; en réponse à
+based on|basado en|на основе|auf der Grundlage von|基于|بناءً على|के आधार पर|sur la base de
+along; in line with|a lo largo de; conforme a|вдоль; в соответствии с|entlang; gemäß|沿着；依照|على امتداد؛ تماشيًا مع|के साथ-साथ; के मुताबिक़|le long de; dans la ligne de
+under|bajo|под (чьим-то началом)|unter (Leitung, Einfluss)|在…之下|تحت (إشراف)|के अधीन|sous (la direction de)
+aimed at; made for|dirigido a; hecho para|предназначенный для|gerichtet an; gemacht für|面向|موجّه إلى؛ مصنوع لـ|के लिए बना; लक्षित|destiné à; fait pour
+regardless of|sin importar|независимо от|ungeachtet|不论|بصرف النظر عن|की परवाह किए बिना|sans distinction de
+regardless of; whether or not|sin importar; sea o no|независимо; так или нет|egal; ob oder nicht|不管；是否|بغض النظر؛ سواء أم لا|चाहे हो या न हो|peu importe; que … ou non
+despite|a pesar de|несмотря на|trotz|尽管|رغم|के बावजूद भी|malgré
+over; concerning (a dispute)|en torno a (una disputa)|вокруг (спора)|rund um (einen Streit)|围绕（争议）|حول (نزاع)|को लेकर (विवाद)|autour de (un litige)
+prompted by; since|a raíz de|толчком послужило; с тех пор|ausgelöst durch|以…为契机|بحافز من؛ منذ|से प्रेरित होकर|déclenché par; depuis
+based on; from|a partir de; basándose en|на материале; из|auf Basis von; aus|以…为素材|استنادًا إلى؛ من|के आधार पर बनाकर|à partir de
+with (feeling) put into it|poniendo (sentimiento) en ello|вкладывая (чувство)|mit (Gefühl) darin|倾注（感情）|مفعمًا بـ (شعور)|(भावना) भरकर|en y mettant (du sentiment)
+starting with; including|empezando por; incluido|начиная с; включая|angefangen bei; einschließlich|以…开头；包括|ابتداءً بـ؛ بما فيه|से शुरू; समेत|à commencer par; y compris
+starting with; judging from|empezando ya por; a juzgar por|начать хотя бы с; судя по|schon allein; gemessen an|首先从…就；从…看|بدءًا من مجرد؛ حكمًا من|शुरू से ही; देखकर लगे तो|rien que par; à en juger par
+from the point of view of; judging from|desde la perspectiva de; visto|с позиции; если судить|vom Standpunkt; beurteilt nach|从…的立场看|من منظور؛ بالحكم على|के दृष्टिकोण से; देखें तो|du point de vue de; vu
+just because|solo porque|только потому что|nur weil|就因为|لمجرد أن|सिर्फ़ इसलिए कि|simplement parce que
+not necessarily|no necesariamente|не обязательно|nicht unbedingt|未必|ليس بالضرورة|ज़रूरी नहीं कि|pas forcément
+if one could|si se pudiera|если бы можно было|wenn man könnte|如果能的话|لو أمكن|अगर हो पाए तो|si l’on pouvait
+as if I would; no way|¡ni hablar!|как же, стану я!|als ob ich würde!|谁会…！绝不|كأني سأفعل! أبدًا|मैं और करूँ! बिल्कुल नहीं|tu parles que je vais… !
+used to; that’s how it is|solía; así es la vida|бывало; так уж устроено|pflegte zu; so ist es nun mal|过去常；本来就是|كان يفعل؛ هكذا هي الأمور|किया करते थे; ऐसा ही होता है|avait coutume; c’est ainsi
+you should|hay que (consejo)|надо бы (совет)|man sollte (Rat)|就该（劝告）|عليك أن|आपको चाहिए|tu devrais
+to my (surprise, joy)|para mi (sorpresa, alegría)|к моему (удивлению, радости)|zu meiner (Überraschung, Freude)|令我（吃惊、高兴）的是|لـ(دهشتي، فرحتي)|मेरी (हैरानी, ख़ुशी) को|à ma (surprise, joie)
+without ever|sin llegar nunca a|так и не|ohne jemals|从未…就|دون أن يحدث قط|कभी किए बिना ही|sans jamais
+that’s what you call; it’s only natural|eso sí que es; es lo natural|вот это и есть; естественно|das nennt man; ganz natürlich|这才叫；自然就会|هذا ما يسمى؛ أمر طبيعي|इसी को कहते हैं; स्वाभाविक है|voilà ce qu’on appelle; c’est normal
+it doesn’t follow that|no por ello|из этого не следует, что|daraus folgt nicht, dass|也不见得|لا يترتب عليه أن|इससे यह नहीं निकलता कि|il ne s’ensuit pas que
+nothing but; none other than|ni más ni menos que|не что иное, как|nichts anderes als|正是；无非是|ليس إلا|और कुछ नहीं बल्कि|rien d’autre que
+no more than; only|no pasa de ser|всего лишь|nicht mehr als; bloß|只不过|مجرد؛ لا يعدو|महज़; भर|n’est que
+there’s no doubt that|no cabe duda de que|нет сомнений, что|es besteht kein Zweifel, dass|毫无疑问|لا ريب أن|इसमें संदेह नहीं कि|il n’y a pas de doute que
+can’t help doing|no poder evitar hacer|не мочь не сделать|nicht umhinkönnen zu|忍不住要|لا يسعه إلا أن يفعل|किए बिना न रह पाना|ne pouvoir s’empêcher de faire
+can’t bring oneself to; be unable to|no ser capaz de (emocionalmente)|не в силах (душевно)|es nicht übers Herz bringen|不忍；难以|لا يطاوعه قلبه أن|जी न मानना कि करे|ne pas se résoudre à
+might well (something bad)|podría llegar a (algo malo)|вполне может (плохое)|könnte durchaus (Schlechtes)|有可能（不好）|قد يؤدي إلى (سوء)|हो सकता है (कुछ बुरा)|risque bien de (négatif)
+there’s a danger that|hay peligro de que|есть опасность, что|es besteht die Gefahr, dass|恐怕会；有…之虞|ثمة خطر أن|का ख़तरा है|il y a un risque que
+hard to (do)|costar (hacer)|трудно (решиться)|schwerlich zu (tun)|难以（做）|يصعب (فعله)|(करना) कठिन|difficile de (faire)
+no way; can’t possibly|de ninguna manera|никак не|auf keinen Fall können|根本不可能|محال؛ لا يمكن قطعًا|किसी हाल में नहीं|absolument pas possible
+can; possible|es posible; puede darse|возможно; может быть|möglich; kann vorkommen|有可能|ممكن؛ قد يقع|संभव; हो सकता|possible; peut arriver
+keeps on (getting worse)|no para de (empeorar)|всё только (хуже)|wird stetig (schlimmer)|一味地（恶化）|يستمر في (التدهور)|लगातार (बिगड़ना)|ne cesse de (empirer)
+but on the other side|pero en cambio|но с обратной стороны|aber auf der anderen Seite|但反面|لكن في المقابل|पर दूसरी तरफ़|mais en revanche
+far from; let alone|lejos de; y ni hablar de|какое там; не то что|weit entfernt von; geschweige|别说…就连|أبعد ما يكون عن؛ فضلًا عن|… तो दूर की बात|loin de; encore moins
+this is no time for|no es momento de|сейчас не до|keine Zeit für|哪顾得上|ليس هذا وقت|इसका समय नहीं|ce n’est pas le moment de
+not only; on top of that|no solo eso; además|не только; сверх того|nicht nur; dazu noch|不仅…还|ليس ذلك فحسب؛ بل وزيادة|इतना ही नहीं; ऊपर से|non content de; en plus
+just because (with regret)|solo por (y lo lamento)|только из-за того, что (с сожалением)|nur weil (mit Bedauern)|只因为（遗憾）|لمجرد أن (بأسف)|बस इसलिए कि (अफ़सोस)|tout ça parce que (regret)
+now that; since|ahora que; ya que|теперь, когда; раз уж|jetzt, da; da nun|既然|والآن وقد؛ بما أن|अब जबकि; चूँकि|maintenant que; dès lors que
+in the end (after a lot of trouble)|al final (tras muchos apuros)|в конце концов (после мук)|am Ende (nach viel Mühe)|折腾到最后|في النهاية (بعد عناء)|आख़िरकार (बहुत झंझट के बाद)|au bout du compte (après bien des ennuis)
+at the end of; after|al cabo de; tras|в итоге; после (долгого)|am Ende von; nach langem|…到最后；经过|في ختام؛ بعد (طول)|के अंत में; के बाद|au terme de; après
+without; leaving out|sin; omitiendo|без; исключив|ohne; unter Weglassung von|除去；省略|دون؛ مع إسقاط|के बग़ैर; छोड़कर|sans; en omettant
+do to the very end|hacer hasta el final|довести до конца|bis zum Ende durchziehen|坚持到底|يفعل حتى النهاية|अंत तक करना|faire jusqu’au bout
+seeming; with an air of|con aire de|с видом; как бы|mit einem Anflug von; scheinbar|似的；带着…样子|يبدو عليه؛ بهيئة|-सा; के भाव से|l’air de; avec un air de
+a touch of; slightly|un poco; con un toque de|слегка; с оттенком|leicht; ein Hauch von|略带|مسحة من؛ قليلًا|हल्का-सा; थोड़ा|une pointe de; légèrement
+considering; for|para ser; considerando que|для (учитывая)|dafür, dass|就…而言（却）|قياسًا بكونه|के हिसाब से|pour (vu que)
+for (someone or something like that)|por (alguien así)|ради (такого, как)|für (jemanden wie)|为了（像…这样的）|لأجل (شخص كهذا)|(ऐसे किसी) के लिए|pour (quelqu’un comme)
+even if; whether … or|aunque; ya sea … o|пусть даже; будь то … или|auch wenn; ob … oder|即便；无论…还是|حتى وإن؛ سواء … أو|चाहे … या|quand bien même; que ce soit … ou
+in addition to|además de|в дополнение к|zusätzlich zu|加上|بالإضافة إلى|के अलावा भी|en plus de
+contrary to|al contrario de|вопреки|entgegen|与…相反|خلافًا لـ|के उलट|contrairement à
+of all; just when|precisamente (él, hoy)|как назло именно|ausgerechnet|偏偏|من بين الجميع؛ بالذات|सबमें से वही; ऐन वक़्त पर|justement (lui, ce jour)
+nothing beats|no hay nada mejor que|нет ничего лучше|nichts geht über|最好不过|لا شيء أفضل من|से बढ़कर कुछ नहीं|rien ne vaut
+ever since (a big change)|desde (un gran cambio)|с тех пор как (большая перемена)|seit (einer großen Änderung)|自从（大变化）|منذ (تغير كبير)|(बड़े बदलाव) के बाद से|depuis (un grand changement)
+no sooner … than|no bien … cuando|не успел … как|kaum … da|刚一…马上|ما كاد … حتى|… हुआ ही था कि|à peine … que
+precisely because|precisamente porque|именно потому что|gerade weil|正因为|تحديدًا لأن|इसीलिए ही कि|précisément parce que
+unless|a menos que|если только не|es sei denn|除非|ما لم|जब तक न|à moins que
+when it comes to|cuando se trata de|когда речь заходит о|wenn es um … geht|一说到|حين يتعلق الأمر بـ|की बात आए तो|quand il s’agit de
+over; throughout|a lo largo de (periodo)|в течение; охватывая|über … hinweg|历经；遍及|على مدى؛ في كل|के दौरान; भर में|sur (une durée); à travers
+not only (formal)|no solo (formal)|не только (формально)|nicht nur (förmlich)|不仅（书面）|ليس فقط (رسمي)|न केवल (औपचारिक)|non seulement (formel)
+leaving aside|dejando aparte|оставив в стороне|abgesehen davon|暂且不谈|إذا تركنا جانبًا|को अलग रखें तो|mis à part
+in order to (formal)|a fin de (formal)|дабы (формально)|um … zu (förmlich)|为了（书面）|بغية (رسمي)|हेतु (औपचारिक)|en vue de (formel)
+without caring about|sin preocuparse por|не обращая внимания на|ohne Rücksicht auf|不顾|غير آبه بـ|की चिंता किए बिना|sans se soucier de
+there’s something … about it|hay algo … en ello|есть в этом что-то|es hat etwas …|有…之处|فيه شيء من|उसमें कुछ … है|il y a quelque chose de …
+taking … as a turning point|tomando … como punto de inflexión|начиная с (рубежа)|mit … als Wendepunkt|以…为界|باعتبار … نقطة تحول|को मोड़ मानकर|avec … comme tournant
+except for|salvo por|кроме|außer|除了|باستثناء|को छोड़कर|excepté
+as of; with (formal)|a partir de; con (formal)|с (момента) (формально)|per; mit (förmlich)|于；以（书面）|اعتبارًا من؛ بـ (رسمي)|से प्रभावी; के साथ (औपचारिक)|à compter de; avec (formel)
+as if|como si|как будто|als ob|好像…似的|كأن|मानो|comme si
+can’t get away without|no poder librarse sin|не обойтись без|nicht darum herumkommen|不…不行|لا مفر من|किए बिना छुटकारा नहीं|ne pas pouvoir y couper sans
+even going as far as|llegando incluso a|дойдя даже до|sogar so weit gehen zu|甚至不惜|حتى إلى حد|यहाँ तक कर जाना|allant jusqu’à
+speaking of|hablando de|говоря о|apropos|说起|بالحديث عن|की बात करें तो|en parlant de
+something about … (I heard)|algo de … (he oído)|что-то вроде … (слышал)|irgendwas mit … (gehört)|说是…什么的|شيء عن … (سمعت)|… जैसा कुछ (सुना)|une histoire de … (entendu)
+when; at a time when (polite)|en el momento de (cortés)|когда; в момент (вежливо)|wenn; bei (höflich)|…时候（礼貌）|عند؛ وقت (مهذب)|के समय (विनम्र)|au moment de (poli)
+even if; granted that|aun suponiendo que|даже допустив, что|selbst angenommen|即使说|حتى لو سلّمنا أن|मान भी लें कि|même en admettant que
+it’s best to|lo mejor es|лучше всего|am besten ist es zu|最好是|الأفضل أن|सबसे अच्छा यही कि|le mieux est de
+not without|no sin|не без|nicht ohne|不是没有|ليس دون|बिना नहीं|non sans
+as you’d expect from|digno de lo que es|как и следует ожидать от|wie von … zu erwarten|不愧是|كما يُتوقع من|जैसी … से उम्मीद हो|digne de (ce qu’on attend)
+only possible because of|solo posible gracias a|возможно лишь благодаря|nur möglich dank|正因有…才|لا يتأتى إلا بفضل|सिर्फ़ … के कारण संभव|possible uniquement grâce à
+while also (formal)|a la vez que (formal)|вместе с тем (формально)|zugleich auch (förmlich)|兼；同时也（书面）|وفي الآن نفسه (رسمي)|के साथ ही (औपचारिक)|tout en étant (formel)
+alongside (another job)|compaginándolo con (otro trabajo)|параллельно с (другой работой)|neben (einem anderen Job)|一边（兼做）|إلى جانب (عمل آخر)|(दूसरे काम) के साथ-साथ|parallèlement à (un autre travail)
+while you’re at it; on the way|de paso; de camino|попутно; по дороге|nebenbei; auf dem Weg|顺便；借…之机|على الطريق؛ بالمناسبة|रास्ते में; इसी बहाने|au passage; en chemin
+once … there’s no stopping|una vez que …, no hay quien lo pare|стоит только …, и не остановить|wenn es einmal …, gibt es kein Halten|一旦…就没完|ما إن … فلا يتوقف|एक बार … तो रुकना नहीं|une fois que …, plus rien ne l’arrête
+tends to (a bad habit)|tener la (mala) costumbre de|склонен к (дурной привычке)|neigt zu (schlechter Angewohnheit)|动不动就|ينزع إلى (عادة سيئة)|(बुरी आदत) की ओर झुकाव|enclin à (une mauvaise habitude)
+extremely (bad)|sumamente (malo)|крайне (плохо)|äußerst (schlecht)|…至极（坏）|في غاية (السوء)|हद दर्जे का (बुरा)|au plus haut point (mauvais)
+as; like (literary)|como; cual (literario)|подобно; словно (книжн.)|gleich; wie (literarisch)|如同（文语）|كمثل (أدبي)|के समान (साहित्यिक)|tel; comme (littéraire)
+because (a humble excuse)|pues (excusa humilde)|поскольку (скромное оправдание)|da nun mal (bescheidene Ausrede)|因为（自谦的借口）|لكوني (عذر متواضع)|चूँकि (विनम्र बहाना)|étant donné que (humble excuse)
+without|a falta de|без (этого)|ohne das Vorhandensein von|没有|من غير|के अभाव में|en l’absence de
+ends up (what a mess)|acabar en (un desastre)|дошло до (безобразия)|endet damit, dass (welch Chaos)|落得…下场|ينتهي إلى (يا للفوضى)|नौबत यह आई कि|en arriver à (quel gâchis)
+nothing but; all|todo lleno de; solo|сплошь одни|nichts als; alles voller|尽是；清一色|كله؛ لا شيء غير|बस … ही … सब|tout en; rien que des
+ended up not doing|al final no hacer|так и не сделать|am Ende nicht getan haben|终究没…|لم يفعل في آخر الأمر|आख़िर नहीं कर पाना|finir par ne pas faire
+even (extreme)|hasta (extremo)|даже (крайность)|selbst (extrem)|连…都（极端）|حتى (تطرف)|यहाँ तक (चरम)|jusqu’à (extrême)
+as soon as (again and again)|no más … (una y otra vez)|только … и сразу (снова и снова)|kaum … schon (immer wieder)|一…就（反复）|ما إن … (مرارًا)|होते ही (बार-बार)|sitôt … (encore et encore)
+even if … it’s no use|por más que …, de nada sirve|сколько ни …, бесполезно|selbst wenn …, es nützt nichts|即使…也没用|ولو … فلا جدوى|चाहे … कोई फ़ायदा नहीं|on aura beau …, en vain
+even (just to think)|solo con (pensarlo)|уже от одной (мысли)|schon beim (Gedanken)|光是（想想）就|بمجرد (التفكير)|(सोचने) भर से|rien qu’à (y penser)
+not even one|ni uno solo|ни одного|nicht ein einziger|连一个都没有|ولا واحد|एक भी नहीं|pas un seul
+back and forth|de acá para allá|туда-сюда|hin und her|来来回回|جيئة وذهابًا|इधर-उधर|des allées et venues
+whoever; whatever it may be|sea quien sea; sea lo que sea|кто бы ни был; что бы ни было|wer auch immer; was auch immer|无论是谁；不管什么|أيًّا كان|चाहे कोई भी; कुछ भी हो|qui que ce soit; quoi que ce soit
+never stop (hoping)|no dejar de (desear)|не переставать (надеяться)|unablässig (hoffen)|（衷心）…不已|لا يكف عن (الأمل)|(आशा) करते ही रहना|ne cesser de (espérer)
+together with; combined with|unido a; combinado con|в сочетании с|im Zusammenspiel mit|与…相结合|مقترنًا بـ|से मिलकर|conjugué à
+since it’s (a special case)|tratándose de (un caso especial)|раз это (особый случай)|da es (ein Sonderfall) ist|因为是（特殊情况）|ولأنه (حالة خاصة)|चूँकि यह (ख़ास मामला) है|s’agissant de (un cas spécial)
+if it’s for|si es por|если ради|wenn es für … ist|若是为了|إن كان من أجل|अगर … के लिए हो|si c’est pour
+both … and|tanto … como|как … так и|sowohl … als auch|既…又|كلا … و|… भी और … भी|aussi bien … que
+even; although (formal)|incluso; por más que (formal)|даже; хотя бы и (формально)|selbst; wenngleich (förmlich)|即便是（书面）|حتى؛ وإن (رسمي)|भी; यद्यपि (औपचारिक)|même; quoique (formel)
+unspeakably; so … !|indeciblemente; ¡qué …!|невыразимо; до чего …!|unsagbar; so …!|无比；…极了！|بما لا يوصف؛ كم …!|बयान से बाहर; इतना … !|indiciblement; tellement … !
+you’d think … but|uno pensaría que …, pero|казалось бы …, но|man möchte meinen …, aber|以为…却|قد تظن … لكن|लगता था कि … पर|on croirait que …, mais
+when it comes to (tut!)|en cuanto a (¡vaya!)|что до … (эх!)|was … angeht (ts!)|说到…（真是！）|أما … (يا للعجب!)|की तो बात ही मत पूछो|quant à … (tss !)
+judging from|a juzgar por (señales)|судя по (признакам)|zu urteilen nach|从…判断|حكمًا على|से अंदाज़ा लगाएँ तो|à en croire
+to think that … !|¡pensar que…!|подумать только, что…!|zu denken, dass …!|没想到竟…！|من كان يظن أن…!|सोचो तो कि…!|penser que… !
+although it’s|aun siendo|хоть это и|obwohl es … ist|虽然是|مع كونه|होते हुए भी, यद्यपि|bien que ce soit
+as if to say|como diciendo|словно говоря|als wollte er sagen|仿佛在说|كأنما يقول|मानो कह रहा हो|comme pour dire
+once it comes to; at that level|cuando se llega a ese nivel|когда доходит до такого уровня|wenn es so weit kommt; auf diesem Niveau|到了…的地步|حين يبلغ الأمر ذلك الحد|जब बात उस स्तर की हो|arrivé à ce stade
+if not … at least|si no …, al menos|если не …, то хотя бы|wenn nicht …, so doch wenigstens|即使不…至少也|إن لم يكن … فعلى الأقل|… न सही, कम से कम|sinon …, du moins
+it’s not impossible that|no es imposible que|не исключено, что|es ist nicht unmöglich, dass|也不是不可能|ليس مستبعدًا أن|असंभव नहीं कि|il n’est pas impossible que
+while still; from (birth)|aún siendo; de (nacimiento)|ещё будучи; от (рождения)|noch während; von (Geburt) an|虽…却；与（生）俱来|وهو لا يزال؛ منذ (الولادة)|होते हुए; (जन्म) से|tout en étant; de (naissance)
+without (there could be no)|sin … (no existiría)|без … (не было бы)|ohne … (gäbe es kein)|没有…就没有|لولا … (لما كان)|… के बिना (हो ही न सकता)|sans … (il n’y aurait pas)
+without (doing)|sin (hacer)|не (сделав)|ohne (es zu tun)|不（做）…而|من دون (أن يفعل)|(किए) बग़ैर|sans (faire)
+that only … can offer|que solo … puede dar|присущий только|wie es nur … bieten kann|只有…才有的|ما لا يقدمه إلا|जो सिर्फ़ … दे सके|que seul … peut offrir
+the moment (he did it)|en el instante en que (lo hizo)|в тот миг, как (он сделал)|in dem Moment, als (er es tat)|刚…便（他）|لحظة أن (فعلها)|जिस पल (उसने किया)|à l’instant où (il l’a fait)
+either … or (whichever)|o … o (el que sea)|или … или (что угодно)|entweder … oder (egal)|或…或（随便）|إما … أو (أيهما)|या तो … या|soit … soit (au choix)
+in one’s own way|a su manera|по-своему|auf eigene Weise|以自己的方式|على طريقته|अपने ढंग से|à sa façon
+in (such a situation)|en (semejante situación)|в (такой ситуации)|in (einer solchen Lage)|处于（这种情况）|في (وضع كهذا)|(ऐसी स्थिति) में|dans (une telle situation)
+as for (the worst case)|y (en el peor caso)|а уж (в худшем случае)|und (im schlimmsten Fall) gar|至于（最严重的）|أما (أسوأ الأحوال)|और (सबसे बुरे में) तो|quant à (le pire cas)
+right down to|hasta el último|вплоть до|bis hin zu|直至|حتى آخر|तक भी सब|jusqu’au moindre
+using … as an excuse|con el pretexto de|под предлогом|unter dem Vorwand|以…为借口|متذرعًا بـ|का बहाना बनाकर|sous prétexte de
+easy to (imagine)|fácil de (imaginar)|нетрудно (представить)|leicht (vorstellbar)|不难（想象）|ليس عسيرًا (تصوره)|(कल्पना) करना कठिन नहीं|aisé à (imaginer)
+in line with (facts)|conforme a (los hechos)|в соответствии с (фактами)|im Einklang mit (Tatsachen)|依据（事实）|بما يطابق (الحقائق)|(तथ्यों) के अनुसार|en accord avec (les faits)
+unbearable to|insoportable de|невыносимо (слушать, видеть)|nicht auszuhalten zu|不堪|لا يُحتمل|सहने लायक नहीं|insupportable à
+worthy of|digno de (atención)|достойный|würdig; wert|值得|جدير بـ|के क़ाबिल|qui mérite
+in contrast to|a diferencia de|в противоположность|im Unterschied zu|与…形成对比|على النقيض من|के बरअक्स|par contraste avec
+even more than|aún más que|ещё больше, чем|mehr noch als|胜过|أكثر حتى من|से भी बढ़कर|plus encore que
+the utmost (honour)|el sumo (honor)|высшая (честь)|die höchste (Ehre)|无上的（光荣）|أقصى (الشرف)|परम (सम्मान)|le comble de (l’honneur)
+the height of|el colmo de|верх (чего-либо)|der Gipfel von|…之极|قمة|पराकाष्ठा|le summum de
+let alone|por no hablar de|не говоря уже о|ganz zu schweigen von|更不用说|ناهيك عن|की तो बात ही क्या|sans parler de
+must not (on signs)|prohibido (en carteles)|запрещается (на табличках)|darf nicht (auf Schildern)|不得（告示）|يُمنع (على اللافتات)|मना है (सूचना-पट्ट पर)|ne pas (sur les panneaux)
+there’s no way one could|¿cómo se podría?|разве можно?|wie könnte man nur|岂能|كيف لأحد أن|भला कैसे कोई करे|comment pourrait-on
+unworthy of; that must not be|impropio de; inadmisible|недостойно; недопустимо|unwürdig; darf nicht sein|不该有的|لا يليق بـ؛ لا يجوز|के अयोग्य; होना ही नहीं चाहिए|indigne de; inadmissible
+I’ll just; that’s all there is to it|y ya está; no hay más|и всё тут; только и всего|einfach so; das ist alles|只有…罢了|هذا كل ما في الأمر|बस इतना ही है|voilà tout
+covered in (dirt, sweat)|cubierto de (suciedad, sudor)|весь в (грязи, поту)|bedeckt mit (Schmutz, Schweiß)|沾满（污垢、汗水）|مغطى بـ (القذر، العرق)|(मैल, पसीने) से लथपथ|couvert de (saleté, sueur)
+begin to feel like|empezar a tener ganas de|начинает хотеться|allmählich Lust bekommen|产生…的念头|يبدأ يشعر برغبة في|मन होने लगना|commencer à avoir envie de
+not only, but even more so|no solo, sino aún más|не только, а даже более|nicht nur, sondern erst recht|不止…甚至更|ليس فقط بل وأكثر|न सिर्फ़, बल्कि उससे भी ज़्यादा|non seulement, mais plus encore
+if only … (regret)|ojalá hubiera (lamento)|если бы только … (сожаление)|hätte nur … (Bedauern)|要是…就好了（后悔）|ليت … (ندم)|काश … (पछतावा)|si seulement … (regret)
+the instant|en el mismísimo instante|в то самое мгновение|genau in dem Augenblick|…的一刹那|لحظةَ|पलक झपकते ही|à la seconde où
+because of (formal)|debido a (formal)|ввиду (формально)|aufgrund (förmlich)|由于（书面）|بحكم (رسمي)|के कारण (औपचारिक)|en raison de (formel)
+other than (nobody but)|nadie más que|никто иной, как|kein anderer als|非…莫属|لا أحد سوى|उसके सिवा कोई नहीं|nul autre que
+can’t hold back (a feeling)|no poder contener (un sentimiento)|не в силах сдержать (чувство)|(ein Gefühl) nicht unterdrücken können|禁不住（感情）|لا يتمالك (شعورًا)|(भावना) रोक न पाना|ne pouvoir contenir (un sentiment)
+starting with|empezando con (una serie)|начиная с (серии)|den Anfang machend mit|以…为开端|استهلالًا بـ|से शुरुआत करके|en commençant par
+taking … into account|teniendo … en cuenta|принимая … во внимание|unter Berücksichtigung von|考虑到|مع مراعاة|को ध्यान में रखते हुए|compte tenu de
+be forced to|verse obligado a|быть вынужденным|gezwungen sein zu|被迫|يضطر إلى|मजबूर होना|être contraint de
+in defiance of|desafiando|наперекор|trotzend|冒着；不顾|متحديًا|की अवहेलना करते हुए|en bravant
+by means of; as of|mediante; con fecha de|посредством; с (даты)|mittels; mit Wirkung vom|以；截至|بواسطة؛ بتاريخ|के माध्यम से; की तारीख़ से|par; à la date du
+in order to (at any cost)|para (a toda costa)|чтобы (любой ценой)|um (um jeden Preis)|为了（不惜一切）|كي (بأي ثمن)|(हर क़ीमत पर) करने को|pour (à tout prix)
+as if about to|como si estuviera a punto de|будто вот-вот|als wäre es kurz davor zu|眼看就要似的|كأنه على وشك|मानो बस होने को हो|comme sur le point de
+is bound to|por fuerza ha de|неизбежно будет|muss zwangsläufig|必然会|لا محالة سـ|होकर ही रहेगा|ne peut que; est voué à
+it’s all right to|no hay problema en|вполне можно|es ist in Ordnung zu|也可以；无妨|لا بأس في|करने में हर्ज नहीं|il n’y a pas de mal à
+without really meaning to|sin querer del todo|сам того не желая|ohne es recht zu wollen|不经意地|من غير قصد تمامًا|बिना ख़ास इरादे के|sans vraiment le vouloir
+if … that’s the end of it|si …, se acabó|если …, то конец|wenn …, dann ist es aus|一旦…就完了|إذا … انتهى كل شيء|अगर … तो सब ख़त्म|si …, c’est fini
+ignoring|haciendo caso omiso de|игнорируя|ohne zu beachten|无视|متجاهلًا|की अनदेखी करके|au mépris de
+having said so, I can’t back out|habiéndolo dicho, no puedo echarme atrás|раз уж сказал, отступать нельзя|da ich es gesagt habe, gibt es kein Zurück|既然说了就不能退|بعد أن قلتها لا تراجع|कह दिया तो पीछे नहीं हट सकता|l’ayant dit, je ne peux plus reculer
+I couldn’t be more (feeling)|no podría estar más (emocionado)|как нельзя более (чувство)|könnte nicht (gerührter) sein|（感到）无比|لا يمكن أن أكون أكثر (شعورًا)|इससे ज़्यादा (भाव) नहीं हो सकता|on ne peut plus (ému)
+however (hard) it may be|por (difícil) que sea|как бы ни было (трудно)|wie (schwer) es auch sein mag|无论多么（难）|مهما كان (صعبًا)|चाहे कितना भी (कठिन) हो|aussi (dur) que ce soit
+if you go on like this|si sigues así|если так и дальше|wenn du so weitermachst|照这样下去|إن واصلت هكذا|ऐसे ही चलता रहा तो|si tu continues comme ça
+in accordance with (rules)|de acuerdo con (las normas)|согласно (правилам)|gemäß (den Regeln)|按照（规则）|طبقًا لـ (القواعد)|(नियमों) के अनुसार ही|conformément à (la règle)

@@ -1,0 +1,812 @@
+# English|es|ru|de|zh|ar|hi|fr
+# lifehub
+Convenience store|Tienda 24 horas|Круглосуточный магазин|Konbini|便利店|متجر بقالة|सुविधा स्टोर|Supérette
+Buy a rice ball and answer everything the clerk asks|Compra una bola de arroz y responde a todo lo que pregunte el dependiente|Купите рисовый шарик и ответьте на все вопросы продавца|Kauf ein Reisbällchen und beantworte alle Fragen an der Kasse|买个饭团，回答店员的所有问题|اشترِ كرة أرز وأجب عن كل ما يسأله البائع|चावल का गोला ख़रीदें और दुकानदार के हर सवाल का जवाब दें|Achète une boulette de riz et réponds à toutes les questions du vendeur
+Disaster safety class|Clase de seguridad ante desastres|Урок безопасности при бедствиях|Katastrophenschutzkurs|防灾教室|درس السلامة من الكوارث|आपदा सुरक्षा कक्षा|Cours de sécurité face aux catastrophes
+Learn what to do in an earthquake and a tsunami, and the words you’d hear|Aprende qué hacer en un terremoto y un tsunami, y las palabras que oirías|Узнайте, что делать при землетрясении и цунами, и какие слова вы услышите|Lerne, was bei Erdbeben und Tsunami zu tun ist, und die Wörter dazu|学会地震和海啸时该怎么做，以及会听到的词|تعلّم ما تفعله عند الزلزال والتسونامي والكلمات التي ستسمعها|भूकंप और सुनामी में क्या करें और कौन से शब्द सुनाई देंगे, सीखें|Apprends quoi faire lors d’un séisme ou d’un tsunami, et les mots entendus
+Ticket office|Taquilla|Билетная касса|Fahrkartenschalter|售票处|مكتب التذاكر|टिकट कार्यालय|Guichet
+Buy a ticket from the clerk at the window|Compra un billete en la ventanilla|Купите билет в кассе|Kauf eine Fahrkarte am Schalter|在窗口向职员买票|اشترِ تذكرة من الموظف عند النافذة|खिड़की पर टिकट ख़रीदें|Achète un billet au guichet
+Ticket machine|Máquina de billetes|Билетный автомат|Fahrkartenautomat|售票机|آلة التذاكر|टिकट मशीन|Distributeur de billets
+Work a ticket machine like the ones in Tokyo and Ōsaka|Usa una máquina como las de Tokio y Osaka|Разберитесь с автоматом, как в Токио и Осаке|Bediene einen Automaten wie in Tokio und Ōsaka|操作东京、大阪那样的售票机|استخدم آلة كالتي في طوكيو وأوساكا|टोक्यो और ओसाका जैसी मशीन चलाएँ|Utilise un distributeur comme à Tokyo et Osaka
+Supermarket|Supermercado|Супермаркет|Supermarkt|超市|سوبرماركت|सुपरमार्केट|Supermarché
+Fill your basket from a list and pay the total you hear|Llena la cesta según la lista y paga el total que oigas|Наполните корзину по списку и оплатите услышанную сумму|Fülle den Korb nach Liste und zahle die Summe, die du hörst|按清单装满篮子，付听到的总额|املأ سلتك من القائمة وادفع المجموع الذي تسمعه|सूची से टोकरी भरें और सुना हुआ कुल चुकाएँ|Remplis ton panier selon la liste et paie le total entendu
+Asking the way|Preguntar el camino|Как пройти|Nach dem Weg fragen|问路|السؤال عن الطريق|रास्ता पूछना|Demander son chemin
+Listen to directions and walk them on the map|Escucha las indicaciones y síguelas en el mapa|Слушайте указания и пройдите по карте|Hör dir den Weg an und geh ihn auf der Karte|听指引，在地图上走一遍|استمع إلى الإرشادات وسِر بها على الخريطة|निर्देश सुनें और नक़्शे पर चलें|Écoute les indications et suis-les sur le plan
+Bank|Banco|Банк|Bank|银行|بنك|बैंक|Banque
+Take money out at the cash machine, and talk at the counter|Saca dinero del cajero y habla en el mostrador|Снимите деньги в банкомате и поговорите у стойки|Hebe am Automaten Geld ab und sprich am Schalter|在取款机取钱，并在柜台交谈|اسحب المال من الصراف وتحدث عند المنضدة|एटीएम से पैसे निकालें और काउंटर पर बात करें|Retire de l’argent au distributeur et parle au guichet
+Traditional inn|Posada tradicional|Традиционная гостиница|Traditionelles Gasthaus|传统旅馆|نزل تقليدي|पारंपरिक सराय|Auberge traditionnelle
+Check in, take off your shoes, and stay the night|Regístrate, quítate los zapatos y pasa la noche|Заселитесь, снимите обувь и переночуйте|Einchecken, Schuhe aus und übernachten|办入住、脱鞋、住一晚|سجّل دخولك واخلع حذاءك واقضِ الليلة|चेक-इन करें, जूते उतारें और रात रुकें|Enregistre-toi, ôte tes chaussures et passe la nuit
+Country home stay|Casa rural|Ночлег в деревне|Übernachten auf dem Land|乡村民宿|إقامة ريفية|गाँव में ठहरना|Séjour à la campagne
+Spend a night by the hearth with a farming family|Pasa la noche junto al hogar con una familia campesina|Проведите ночь у очага с крестьянской семьёй|Verbringe eine Nacht am Herd bei einer Bauernfamilie|和农家一起在炉边过夜|اقضِ ليلة بجوار الموقد مع عائلة مزارعين|किसान परिवार के साथ चूल्हे के पास रात बिताएँ|Passe une nuit près de l’âtre chez des paysans
+Hotel and hostel|Hotel y albergue|Отель и хостел|Hotel und Hostel|酒店与青旅|فندق ونُزل|होटल और हॉस्टल|Hôtel et auberge
+Check in at the front desk and ask for what you need|Regístrate en recepción y pide lo que necesites|Заселитесь у стойки и попросите нужное|Checke ein und bitte um das, was du brauchst|在前台办入住，说出需要什么|سجّل دخولك في الاستقبال واطلب ما تحتاجه|रिसेप्शन पर चेक-इन करें और ज़रूरत की चीज़ माँगें|Enregistre-toi à la réception et demande ce qu’il te faut
+Hot spring|Aguas termales|Горячий источник|Heiße Quelle|温泉|ينبوع ساخن|गरम सोता|Source chaude
+Pay, choose the right curtain, and learn the manners|Paga, elige la cortina correcta y aprende los modales|Заплатите, выберите верную занавеску и узнайте правила|Zahle, wähle den richtigen Vorhang und lerne die Regeln|付款、选对门帘、学会礼仪|ادفع واختر الستارة الصحيحة وتعلّم الآداب|पैसे दें, सही परदा चुनें और शिष्टाचार सीखें|Paie, choisis le bon rideau et apprends les usages
+Clothes shop|Tienda de ropa|Магазин одежды|Kleiderladen|服装店|متجر ملابس|कपड़ों की दुकान|Magasin de vêtements
+Ask about size, colour and price, and find the right one|Pregunta talla, color y precio, y encuentra la prenda|Спросите размер, цвет и цену и найдите нужное|Frag nach Größe, Farbe und Preis und finde das Richtige|问尺码、颜色、价格，找到合适的|اسأل عن المقاس واللون والسعر وجد المناسب|साइज़, रंग और दाम पूछें और सही कपड़ा खोजें|Demande taille, couleur et prix, et trouve le bon
+Swimming pool|Piscina|Бассейн|Schwimmbad|游泳池|مسبح|स्विमिंग पूल|Piscine
+Pay, get changed, and swim to the coach’s calls|Paga, cámbiate y nada según las voces del entrenador|Заплатите, переоденьтесь и плывите по командам тренера|Zahle, zieh dich um und schwimm nach Ansage|付款、更衣，按教练口令游泳|ادفع وبدّل ملابسك واسبح وفق نداءات المدرب|पैसे दें, कपड़े बदलें और कोच की आवाज़ पर तैरें|Paie, change-toi et nage aux ordres de l’entraîneur
+Shrine wishes|Deseos en el santuario|Желания в святилище|Wünsche am Schrein|神社祈愿|أمنيات المزار|मंदिर की मन्नत|Vœux au sanctuaire
+Pay your respects the proper way, and write a wish on a wooden plaque|Presenta tus respetos como es debido y escribe un deseo en una tablilla|Помолитесь по правилам и напишите желание на дощечке|Bete richtig und schreib einen Wunsch auf eine Holztafel|按礼参拜，在木牌上写下愿望|قدّم احترامك كما ينبغي واكتب أمنية على لوح خشبي|विधि से प्रार्थना करें और लकड़ी की पट्टी पर इच्छा लिखें|Recueille-toi selon l’usage et écris un vœu sur une plaque
+Kabuki theatre|Teatro kabuki|Театр кабуки|Kabuki-Theater|歌舞伎剧场|مسرح الكابوكي|काबुकी रंगमंच|Théâtre kabuki
+Watch a play, and shout the actor’s name at the right moment|Mira una obra y grita el nombre del actor en el momento justo|Смотрите пьесу и выкрикните имя актёра вовремя|Sieh ein Stück und ruf im richtigen Moment den Namen|看一出戏，在恰当时喊出演员名|شاهد مسرحية واهتف باسم الممثل في اللحظة المناسبة|नाटक देखें और सही पल पर अभिनेता का नाम पुकारें|Regarde une pièce et crie le nom de l’acteur au bon moment
+The cup game|El juego del cuenco|Игра с чашкой|Das Schalenspiel|金毗罗船船|لعبة الوعاء|कटोरे का खेल|Le jeu du bol
+Play Konpira fune fune with a maiko: open hand, closed hand|Juega a Konpira fune fune con una maiko: mano abierta, puño|Сыграйте с майко в Компира фунэ фунэ: ладонь, кулак|Spiel Konpira fune fune mit einer Maiko: offene Hand, Faust|和舞妓玩金毗罗船船：手掌、拳头|العب كونبيرا فوني فوني مع مايكو: يد مفتوحة، قبضة|माइको के साथ कोनपीरा फ़ुने फ़ुने खेलें: खुला हाथ, मुट्ठी|Joue à Konpira fune fune avec une maiko : main ouverte, poing
+Kendo school|Escuela de kendo|Школа кэндо|Kendo-Schule|剑道场|مدرسة كيندو|केंदो स्कूल|École de kendo
+Bow in, and strike where the master calls|Saluda y golpea donde ordene el maestro|Поклонитесь и бейте, куда скажет мастер|Verbeuge dich und schlag, wohin der Meister ruft|行礼，按师父口令出击|انحنِ واضرب حيث ينادي المعلم|झुककर नमन करें और उस्ताद जहाँ कहें वहाँ वार करें|Salue et frappe où le maître l’ordonne
+Karate school|Escuela de kárate|Школа карате|Karate-Schule|空手道场|مدرسة كاراتيه|कराटे स्कूल|École de karaté
+Punch, kick and block to the call|Puñetazo, patada y bloqueo a la voz|Удары руками, ногами и блоки по команде|Schlagen, treten und blocken auf Zuruf|按口令出拳、踢腿、格挡|لكم وركل وصدّ عند النداء|पुकार पर घूँसा, लात और बचाव|Coup de poing, de pied et parade au commandement
+Judo school|Escuela de judo|Школа дзюдо|Judo-Schule|柔道场|مدرسة جودو|जूडो स्कूल|École de judo
+Learn to fall, then to throw|Aprende a caer y luego a proyectar|Научитесь падать, потом бросать|Lerne fallen, dann werfen|先学摔倒，再学摔人|تعلّم السقوط ثم الرمي|पहले गिरना सीखें, फिर पटकना|Apprends à tomber, puis à projeter
+Rickshaw|Rickshaw|Рикша|Rikscha|人力车|عربة ريكشا|हाथ-रिक्शा|Pousse-pousse
+Ride through the old streets with a runner who tells you what you see|Recorre calles antiguas con un corredor que te cuenta lo que ves|Прокатитесь по старым улицам с рикшей-рассказчиком|Fahr durch alte Straßen mit einem Läufer, der dir alles erklärt|坐车穿过老街，车夫为你讲解|تجوّل في الشوارع القديمة مع عدّاء يشرح لك ما تراه|पुरानी गलियों में घूमें, रिक्शा वाला सब बताता है|Parcours les vieilles rues avec un tireur qui commente la visite
+University|Universidad|Университет|Universität|大学|جامعة|विश्वविद्यालय|Université
+Sit in on a lecture and find the right word|Asiste a una clase y encuentra la palabra correcta|Посетите лекцию и найдите нужное слово|Besuch eine Vorlesung und finde das richtige Wort|旁听一堂课，找出正确的词|احضر محاضرة وجد الكلمة الصحيحة|व्याख्यान सुनें और सही शब्द खोजें|Assiste à un cours et trouve le bon mot
+Law school|Facultad de Derecho|Юридическая школа|Jurafakultät|法学院|كلية الحقوق|विधि विद्यालय|École de droit
+Argue a small case and match the terms|Defiende un caso pequeño y empareja los términos|Разберите небольшое дело и подберите термины|Vertritt einen kleinen Fall und ordne die Begriffe zu|辩一个小案子，配对术语|ترافع في قضية صغيرة وطابق المصطلحات|एक छोटा मुक़दमा लड़ें और शब्द मिलाएँ|Plaide une petite affaire et associe les termes
+Robotics and AI lab|Laboratorio de robótica e IA|Лаборатория роботов и ИИ|Robotik- und KI-Labor|机器人与AI实验室|مختبر الروبوتات والذكاء الاصطناعي|रोबोटिक्स और एआई प्रयोगशाला|Labo de robotique et d’IA
+Meet a robot, and learn the words of the field|Conoce a un robot y aprende las palabras del campo|Познакомьтесь с роботом и выучите термины|Triff einen Roboter und lerne die Fachwörter|见见机器人，学学专业词|قابل روبوتًا وتعلّم مفردات المجال|रोबोट से मिलें और इस क्षेत्र के शब्द सीखें|Rencontre un robot et apprends le vocabulaire
+Science lab|Laboratorio de ciencias|Научная лаборатория|Naturwissenschaftliches Labor|科学实验室|مختبر علوم|विज्ञान प्रयोगशाला|Laboratoire de sciences
+Chemistry, physics and things a billionth of a metre wide|Química, física y cosas de una milmillonésima de metro|Химия, физика и вещи в миллиардную долю метра|Chemie, Physik und Dinge von einem Milliardstel Meter|化学、物理，以及十亿分之一米的世界|كيمياء وفيزياء وأشياء بعرض جزء من مليار من المتر|रसायन, भौतिकी और मीटर के अरबवें हिस्से जितनी चीज़ें|Chimie, physique et choses d’un milliardième de mètre
+Power station|Central eléctrica|Электростанция|Kraftwerk|发电站|محطة كهرباء|बिजलीघर|Centrale électrique
+Tour the control room and its safety rules|Visita la sala de control y sus normas de seguridad|Осмотрите пульт управления и правила безопасности|Besichtige den Kontrollraum und seine Sicherheitsregeln|参观控制室，了解安全规则|زُر غرفة التحكم وتعرّف على قواعد السلامة|नियंत्रण कक्ष और उसके सुरक्षा नियम देखें|Visite la salle de contrôle et ses règles de sécurité
+Ask for the free card that goes with a town’s painted manhole cover|Pide la tarjeta gratuita de la tapa de alcantarilla pintada del pueblo|Попросите бесплатную карту расписного люка города|Frag nach der kostenlosen Karte zum bemalten Gullydeckel der Stadt|领取小镇彩绘井盖的免费卡片|اطلب البطاقة المجانية لغطاء المجاري المرسوم في البلدة|नगर के चित्रित मैनहोल ढक्कन का मुफ़्त कार्ड माँगें|Demande la carte gratuite de la plaque d’égout peinte de la ville
+# lifeA
+Welcome! Shall I warm up the rice ball?|¡Bienvenido! ¿Le caliento la bola de arroz?|Добро пожаловать! Подогреть рисовый шарик?|Willkommen! Soll ich das Reisbällchen aufwärmen?|欢迎光临！饭团要加热吗？|أهلًا! هل أسخّن كرة الأرز؟|स्वागत है! चावल का गोला गरम कर दूँ?|Bienvenue ! Je réchauffe la boulette de riz ?
+Yes, please.|Sí, por favor.|Да, пожалуйста.|Ja, bitte.|好的，麻烦了。|نعم، من فضلك.|हाँ, कृपया।|Oui, s’il vous plaît.
+Yes, it’s warm today.|Sí, hoy hace calor.|Да, сегодня тепло.|Ja, es ist warm heute.|是的，今天很暖和。|نعم، الجو دافئ اليوم.|हाँ, आज गरमी है।|Oui, il fait chaud aujourd’hui.
+Do you need chopsticks?|¿Necesita palillos?|Палочки нужны?|Brauchen Sie Stäbchen?|需要筷子吗？|هل تحتاج إلى عودَي أكل؟|चॉपस्टिक चाहिए?|Voulez-vous des baguettes ?
+No, I don’t.|No, no hacen falta.|Нет, не нужны.|Nein, brauche ich nicht.|不，不需要。|لا، لا أحتاج.|नहीं, नहीं चाहिए।|Non, merci.
+No, I won’t run.|No, no voy a correr.|Нет, я не побегу.|Nein, ich renne nicht.|不，我不跑。|لا، لن أركض.|नहीं, मैं नहीं दौड़ूँगा।|Non, je ne vais pas courir.
+Do you need a bag?|¿Necesita bolsa?|Пакет нужен?|Brauchen Sie eine Tüte?|需要袋子吗？|هل تحتاج إلى كيس؟|थैली चाहिए?|Voulez-vous un sac ?
+Yes, I’ll get in.|Sí, me meto dentro.|Да, я влезу внутрь.|Ja, ich steige hinein.|好，我进去。|نعم، سأدخل فيه.|हाँ, मैं अंदर घुसूँगा।|Oui, j’entre dedans.
+Thank you very much!|¡Muchas gracias!|Большое спасибо!|Vielen Dank!|非常感谢！|شكرًا جزيلًا!|बहुत-बहुत धन्यवाद!|Merci beaucoup !
+Thanks.|Gracias.|Спасибо.|Danke.|谢谢。|شكرًا.|शुक्रिया।|Merci.
+Welcome home.|Bienvenido a casa.|С возвращением домой.|Willkommen zu Hause.|你回来啦。|أهلًا بعودتك إلى البيت.|घर में स्वागत है।|Bienvenue à la maison.
+Where do you go in an earthquake?|¿Adónde vas en un terremoto?|Куда идти при землетрясении?|Wohin gehst du bei einem Erdbeben?|地震时去哪里？|إلى أين تذهب عند الزلزال؟|भूकंप में कहाँ जाते हैं?|Où vas-tu lors d’un séisme ?
+Under a table.|Debajo de una mesa.|Под стол.|Unter einen Tisch.|桌子下面。|تحت طاولة.|मेज़ के नीचे।|Sous une table.
+On top of a train.|Encima de un tren.|На крышу поезда.|Auf einen Zug.|电车上面。|فوق قطار.|ट्रेन के ऊपर।|Sur un train.
+You’re near the sea. Where do you run?|Estás cerca del mar. ¿Adónde corres?|Вы у моря. Куда бежать?|Du bist am Meer. Wohin rennst du?|你在海边。往哪里跑？|أنت قرب البحر. إلى أين تركض؟|आप समुद्र के पास हैं। कहाँ भागेंगे?|Tu es près de la mer. Où cours-tu ?
+To a high place.|A un lugar alto.|На высокое место.|An einen hohen Ort.|去高处。|إلى مكان مرتفع.|ऊँची जगह पर।|Vers un endroit élevé.
+To the sea.|Al mar.|К морю.|Ans Meer.|去海边。|إلى البحر.|समुद्र की ओर।|Vers la mer.
+Do you take the lift?|¿Usas el ascensor?|Поедете на лифте?|Nimmst du den Aufzug?|坐电梯吗？|هل تستخدم المصعد؟|क्या लिफ़्ट लेंगे?|Tu prends l’ascenseur ?
+No, the stairs.|No, las escaleras.|Нет, по лестнице.|Nein, die Treppe.|不，走楼梯。|لا، السلالم.|नहीं, सीढ़ियाँ।|Non, l’escalier.
+Yes, because it’s fast.|Sí, porque es rápido.|Да, потому что быстро.|Ja, weil er schnell ist.|坐，因为快。|نعم، لأنه سريع.|हाँ, क्योंकि यह तेज़ है।|Oui, parce que c’est rapide.
+What do you put in the bag?|¿Qué metes en la bolsa?|Что положить в сумку?|Was packst du in die Tasche?|包里放什么？|ماذا تضع في الحقيبة؟|थैले में क्या रखेंगे?|Que mets-tu dans le sac ?
+Water and food.|Agua y comida.|Воду и еду.|Wasser und Essen.|水和食物。|ماء وطعام.|पानी और खाना।|De l’eau et de la nourriture.
+A desk and a chair.|Una mesa y una silla.|Стол и стул.|Einen Tisch und einen Stuhl.|桌子和椅子。|مكتبًا وكرسيًا.|मेज़ और कुर्सी।|Un bureau et une chaise.
+Welcome. Where to?|Bienvenido. ¿Adónde va?|Здравствуйте. Куда?|Willkommen. Wohin?|您好，去哪里？|أهلًا. إلى أين؟|स्वागत है। कहाँ जाना है?|Bienvenue. Pour où ?
+One ticket to the next station, please.|Un billete a la próxima estación, por favor.|Один билет до следующей станции, пожалуйста.|Eine Fahrkarte bis zum nächsten Bahnhof, bitte.|请给我一张到下一站的票。|تذكرة إلى المحطة التالية من فضلك.|अगले स्टेशन का एक टिकट दीजिए।|Un billet pour la prochaine gare, s’il vous plaît.
+The station is big.|La estación es grande.|Станция большая.|Der Bahnhof ist groß.|车站很大。|المحطة كبيرة.|स्टेशन बड़ा है।|La gare est grande.
+One adult, then. That’s 320 yen.|Un adulto, entonces. Son 320 yenes.|Один взрослый. 320 иен.|Ein Erwachsener also. Das macht 320 Yen.|一位成人，320日元。|بالغ واحد إذن. 320 ين.|तो एक वयस्क। 320 येन।|Un adulte, donc. 320 yens.
+No, I am a train.|No, yo soy un tren.|Нет, я поезд.|Nein, ich bin ein Zug.|不，我是电车。|لا، أنا قطار.|नहीं, मैं ट्रेन हूँ।|Non, je suis un train.
+Platform 2. Have a good trip.|Andén 2. Buen viaje.|Платформа 2. Счастливого пути.|Gleis 2. Gute Reise.|2号站台。一路顺风。|الرصيف 2. رحلة سعيدة.|प्लेटफ़ॉर्म 2। शुभ यात्रा।|Voie 2. Bon voyage.
+Thank you very much.|Muchas gracias.|Большое спасибо вам.|Vielen herzlichen Dank.|多谢。|شكرًا جزيلًا لك.|बहुत धन्यवाद।|Merci bien.
+I’m home.|Ya estoy en casa.|Я дома.|Ich bin zu Hause.|我回来了。|لقد عدت إلى البيت.|मैं घर आ गया।|Je suis rentré.
+Please put your ticket in here.|Meta el billete aquí, por favor.|Вставьте билет сюда.|Bitte stecken Sie die Fahrkarte hier hinein.|请把票放进这里。|أدخل تذكرتك هنا من فضلك.|कृपया टिकट यहाँ डालें।|Insérez votre billet ici, s’il vous plaît.
+Yes, here, right?|Sí, ¿aquí, verdad?|Да, сюда, верно?|Ja, hier, oder?|好，是这里吧？|نعم، هنا أليس كذلك؟|हाँ, यहाँ, है न?|Oui, ici, n’est-ce pas ?
+Yes, I’ll eat it.|Sí, me lo como.|Да, я его съем.|Ja, ich esse sie.|好，我吃掉它。|نعم، سآكلها.|हाँ, मैं इसे खाऊँगा।|Oui, je vais le manger.
+Welcome.|Bienvenido.|Добро пожаловать.|Willkommen.|欢迎光临。|أهلًا وسهلًا.|स्वागत है।|Bienvenue.
+Excuse me, where are the apples?|Disculpe, ¿dónde están las manzanas?|Извините, где яблоки?|Entschuldigung, wo sind die Äpfel?|请问，苹果在哪里？|عذرًا، أين التفاح؟|सुनिए, सेब कहाँ हैं?|Excusez-moi, où sont les pommes ?
+Goodbye.|Adiós.|До свидания.|Auf Wiedersehen.|再见。|مع السلامة.|अलविदा।|Au revoir.
+Yes, one please.|Sí, una, por favor.|Да, один, пожалуйста.|Ja, eine bitte.|好，请给我一个。|نعم، واحدًا من فضلك.|हाँ, एक दीजिए।|Oui, un, s’il vous plaît.
+Yes, I am a bag.|Sí, soy una bolsa.|Да, я пакет.|Ja, ich bin eine Tüte.|是，我是袋子。|نعم، أنا كيس.|हाँ, मैं थैली हूँ।|Oui, je suis un sac.
+(said before eating)|(se dice antes de comer)|(говорят перед едой)|(sagt man vor dem Essen)|（开饭前说）|(تقال قبل الأكل)|(खाने से पहले कहते हैं)|(se dit avant de manger)
+Yes, what is it?|Sí, ¿qué pasa?|Да, что такое?|Ja, was gibt es?|嗯，什么事？|نعم، ما الأمر؟|हाँ, क्या बात है?|Oui, qu’y a-t-il ?
+Excuse me, where is the station?|Disculpe, ¿dónde está la estación?|Извините, где станция?|Entschuldigung, wo ist der Bahnhof?|请问，车站在哪里？|عذرًا، أين المحطة؟|सुनिए, स्टेशन कहाँ है?|Excusez-moi, où est la gare ?
+Excuse me, who is the station?|Disculpe, ¿quién es la estación?|Извините, кто станция?|Entschuldigung, wer ist der Bahnhof?|请问，车站是谁？|عذرًا، من المحطة؟|सुनिए, स्टेशन कौन है?|Excusez-moi, qui est la gare ?
+Here it is. It’s close, isn’t it?|Aquí es. Está cerca, ¿verdad?|Вот здесь. Близко, правда?|Hier ist er. Das ist nah, oder?|就是这里。很近吧？|ها هي. قريبة أليس كذلك؟|यही है। पास ही है, न?|C’est ici. C’est tout près, non ?
+Yes, thank you.|Sí, gracias.|Да, спасибо.|Ja, danke.|是的，谢谢。|نعم، شكرًا.|हाँ, धन्यवाद।|Oui, merci.
+Yes, a far shoe.|Sí, un zapato lejano.|Да, далёкий ботинок.|Ja, ein ferner Schuh.|是的，遥远的鞋。|نعم، حذاء بعيد.|हाँ, एक दूर का जूता।|Oui, une chaussure lointaine.
+Hello. What can I do for you today?|Hola. ¿En qué puedo ayudarle hoy?|Здравствуйте. Чем могу помочь?|Guten Tag. Was kann ich heute für Sie tun?|您好，今天要办什么？|مرحبًا. كيف أخدمك اليوم؟|नमस्ते। आज आपकी क्या सेवा करूँ?|Bonjour. Que puis-je pour vous aujourd’hui ?
+I want to take out money.|Quiero sacar dinero.|Я хочу снять деньги.|Ich möchte Geld abheben.|我想取钱。|أريد سحب المال.|मुझे पैसे निकालने हैं।|Je voudrais retirer de l’argent.
+I want to listen to money.|Quiero escuchar dinero.|Я хочу послушать деньги.|Ich möchte Geld hören.|我想听钱。|أريد الاستماع إلى المال.|मुझे पैसे सुनने हैं।|Je voudrais écouter de l’argent.
+Please don’t forget your card.|No olvide su tarjeta.|Не забудьте карту.|Vergessen Sie Ihre Karte nicht.|请别忘了您的卡。|لا تنسَ بطاقتك.|अपना कार्ड न भूलें।|N’oubliez pas votre carte.
+Yes, I have it.|Sí, la tengo.|Да, она у меня.|Ja, ich habe sie.|好，我拿着呢。|نعم، هي معي.|हाँ, मेरे पास है।|Oui, je l’ai.
+Yes, I’ll forget it.|Sí, la olvidaré.|Да, забуду.|Ja, ich vergesse sie.|好，我会忘的。|نعم، سأنساها.|हाँ, भूल जाऊँगा।|Oui, je l’oublierai.
+Welcome. Your name?|Bienvenido. ¿Su nombre?|Добро пожаловать. Ваше имя?|Willkommen. Ihr Name?|欢迎。请问贵姓？|أهلًا. ما اسمك؟|स्वागत है। आपका नाम?|Bienvenue. Votre nom ?
+I’m Tabibito, the traveller. I have a reservation.|Soy Tabibito, el viajero. Tengo reserva.|Я Табибито, путник. У меня бронь.|Ich bin Tabibito, der Reisende. Ich habe reserviert.|我是旅人，预订过了。|أنا تابيبيتو، المسافر. لدي حجز.|मैं ताबिबितो, यात्री हूँ। मेरी बुकिंग है।|Je suis Tabibito, le voyageur. J’ai une réservation.
+My name is delicious.|Mi nombre está delicioso.|Моё имя вкусное.|Mein Name ist lecker.|我的名字很好吃。|اسمي لذيذ.|मेरा नाम स्वादिष्ट है।|Mon nom est délicieux.
+Please take off your shoes.|Quítese los zapatos, por favor.|Снимите обувь, пожалуйста.|Bitte ziehen Sie die Schuhe aus.|请脱鞋。|اخلع حذاءك من فضلك.|कृपया जूते उतारें।|Enlevez vos chaussures, s’il vous plaît.
+Yes. Is here all right?|Sí. ¿Aquí está bien?|Да. Здесь можно?|Ja. Ist es hier in Ordnung?|好，放这里可以吗？|نعم. هل هنا مناسب؟|जी। यहाँ ठीक है?|Oui. Ici, c’est bon ?
+No, the shoes are at three o’clock.|No, los zapatos son a las tres.|Нет, обувь в три часа.|Nein, die Schuhe sind um drei Uhr.|不，鞋是三点。|لا، الحذاء في الثالثة.|नहीं, जूते तीन बजे हैं।|Non, les chaussures sont à trois heures.
+Breakfast is at seven.|El desayuno es a las siete.|Завтрак в семь.|Frühstück gibt es um sieben.|早餐是七点。|الفطور في السابعة.|नाश्ता सात बजे है।|Le petit-déjeuner est à sept heures.
+All right. Good night.|De acuerdo. Buenas noches.|Хорошо. Спокойной ночи.|In Ordnung. Gute Nacht.|知道了，晚安。|حسنًا. تصبح على خير.|ठीक है। शुभ रात्रि।|D’accord. Bonne nuit.
+Seven o’clock is pretty.|Las siete son bonitas.|Семь часов — это красиво.|Sieben Uhr ist hübsch.|七点很漂亮。|السابعة جميلة.|सात बजे सुंदर है।|Sept heures, c’est joli.
+So you’ve come! In you go.|¡Has venido! Pasa, pasa.|Пришли! Проходите.|Da bist du ja! Komm rein.|来啦！请进。|لقد جئت! تفضل بالدخول.|आ गए! अंदर आओ।|Te voilà ! Entre donc.
+Excuse me for intruding. (on entering a home)|Con permiso. (al entrar en una casa)|Извините за вторжение. (входя в дом)|Entschuldige die Störung. (beim Betreten)|打扰了。（进别人家时）|عذرًا على الإزعاج. (عند دخول بيت)|माफ़ कीजिए, आता हूँ। (घर में घुसते समय)|Pardon de déranger. (en entrant)
+I’m off. (on leaving home)|Me voy. (al salir de casa)|Я пошёл. (уходя из дома)|Ich gehe los. (beim Verlassen)|我出门了。（离家时）|أنا ذاهب. (عند مغادرة البيت)|मैं चलता हूँ। (घर से निकलते समय)|J’y vais. (en quittant la maison)
+Tea or a rice ball, which would you like?|¿Té o bola de arroz, qué prefieres?|Чай или рисовый шарик, что хотите?|Tee oder Reisbällchen, was möchtest du?|茶和饭团，要哪个？|شاي أم كرة أرز، أيهما تريد؟|चाय या चावल का गोला, क्या लोगे?|Thé ou boulette de riz, que préfères-tu ?
+A rice ball, please.|Una bola de arroz, por favor.|Рисовый шарик, пожалуйста.|Ein Reisbällchen, bitte.|请给我饭团。|كرة أرز من فضلك.|चावल का गोला दीजिए।|Une boulette de riz, s’il te plaît.
+The tea is on Sunday.|El té es el domingo.|Чай в воскресенье.|Der Tee ist am Sonntag.|茶是星期天。|الشاي يوم الأحد.|चाय रविवार को है।|Le thé, c’est dimanche.
+Is it good?|¿Está bueno?|Вкусно?|Schmeckt es?|好吃吗？|هل هو لذيذ؟|अच्छा है?|C’est bon ?
+It’s very good!|¡Está riquísimo!|Очень вкусно!|Es schmeckt sehr gut!|非常好吃！|لذيذ جدًا!|बहुत स्वादिष्ट है!|C’est très bon !
+It’s very tall!|¡Es altísimo!|Очень высоко!|Es ist sehr hoch!|非常高！|عالٍ جدًا!|बहुत ऊँचा है!|C’est très haut !
+Welcome. How many nights?|Bienvenido. ¿Cuántas noches?|Добро пожаловать. На сколько ночей?|Willkommen. Wie viele Nächte?|欢迎。住几晚？|أهلًا. كم ليلة؟|स्वागत है। कितनी रातें?|Bienvenue. Combien de nuits ?
+Two nights, please.|Dos noches, por favor.|Две ночи, пожалуйста.|Zwei Nächte, bitte.|住两晚。|ليلتين من فضلك.|दो रातें, कृपया।|Deux nuits, s’il vous plaît.
+I’ll eat two.|Me comeré dos.|Я съем две.|Ich esse zwei.|我吃两个。|سآكل اثنتين.|मैं दो खाऊँगा।|J’en mangerai deux.
+Your room is on the fifth floor.|Su habitación está en la quinta planta.|Ваш номер на пятом этаже.|Ihr Zimmer ist im fünften Stock.|您的房间在五楼。|غرفتك في الطابق الخامس.|आपका कमरा पाँचवीं मंज़िल पर है।|Votre chambre est au cinquième étage.
+Where is the lift?|¿Dónde está el ascensor?|Где лифт?|Wo ist der Aufzug?|电梯在哪里？|أين المصعد؟|लिफ़्ट कहाँ है?|Où est l’ascenseur ?
+I slept five times.|He dormido cinco veces.|Я спал пять раз.|Ich habe fünfmal geschlafen.|我睡了五次。|نمت خمس مرات.|मैं पाँच बार सोया।|J’ai dormi cinq fois.
+Here is your key.|Aquí tiene su llave.|Вот ваш ключ.|Hier ist Ihr Schlüssel.|这是您的钥匙。|هذا مفتاحك.|यह रही आपकी चाबी।|Voici votre clé.
+Thank you.|Gracias, muy amable.|Спасибо вам.|Dankeschön.|谢谢你。|شكرًا لك.|धन्यवाद।|Merci à vous.
+Is the key sweet?|¿La llave es dulce?|Ключ сладкий?|Ist der Schlüssel süß?|钥匙甜吗？|هل المفتاح حلو؟|क्या चाबी मीठी है?|La clé est-elle sucrée ?
+Welcome. 500 yen for adults.|Bienvenido. 500 yenes los adultos.|Добро пожаловать. Взрослый — 500 иен.|Willkommen. Erwachsene 500 Yen.|欢迎。成人500日元。|أهلًا. 500 ين للبالغين.|स्वागत है। वयस्क 500 येन।|Bienvenue. 500 yens pour les adultes.
+Here you are. Do you have towels?|Aquí tiene. ¿Tienen toallas?|Вот. Полотенца есть?|Bitte sehr. Haben Sie Handtücher?|给您。有毛巾吗？|تفضل. هل لديكم مناشف؟|यह लीजिए। तौलिये हैं?|Voilà. Avez-vous des serviettes ?
+Yes. I’ll drink the hot water.|Sí. Me beberé el agua caliente.|Да. Я выпью горячую воду.|Ja. Ich trinke das heiße Wasser.|好，我喝热水。|نعم. سأشرب الماء الساخن.|हाँ। मैं गरम पानी पी लूँगा।|Oui. Je boirai l’eau chaude.
+Please wash yourself first.|Lávese primero, por favor.|Сначала помойтесь, пожалуйста.|Bitte waschen Sie sich zuerst.|请先洗身体。|اغتسل أولًا من فضلك.|कृपया पहले शरीर धो लें।|Lavez-vous d’abord, s’il vous plaît.
+Yes, I understand.|Sí, entendido.|Да, понятно.|Ja, verstanden.|好，明白了。|نعم، فهمت.|हाँ, समझ गया।|Oui, compris.
+I won’t wash later.|No me lavaré luego.|Потом мыться не буду.|Ich wasche mich später nicht.|我之后不洗。|لن أغتسل لاحقًا.|मैं बाद में नहीं धोऊँगा।|Je ne me laverai pas après.
+Was the water good?|¿Estaba buena el agua?|Хорошая была вода?|War das Wasser gut?|水舒服吗？|هل كان الماء جيدًا؟|पानी अच्छा था?|L’eau était bonne ?
+Yes, it felt good.|Sí, qué gusto.|Да, было приятно.|Ja, es tat gut.|嗯，很舒服。|نعم، كان مريحًا.|हाँ, अच्छा लगा।|Oui, ça fait du bien.
+Yes, it was spicy.|Sí, picaba mucho.|Да, было остро.|Ja, es war scharf.|嗯，很辣。|نعم، كان حارًا (لاذعًا).|हाँ, तीखा था।|Oui, c’était épicé.
+Welcome. What are you looking for?|Bienvenido. ¿Qué busca?|Здравствуйте. Что ищете?|Willkommen. Was suchen Sie?|欢迎，您找什么？|أهلًا. عمّ تبحث؟|स्वागत है। क्या ढूँढ रहे हैं?|Bienvenue. Que cherchez-vous ?
+Please show me a shirt.|Enséñeme una camisa, por favor.|Покажите рубашку, пожалуйста.|Zeigen Sie mir bitte ein Hemd.|请给我看看衬衫。|أرني قميصًا من فضلك.|कृपया एक कमीज़ दिखाइए।|Montrez-moi une chemise, s’il vous plaît.
+The shirt looks at me.|La camisa me mira.|Рубашка смотрит на меня.|Das Hemd sieht mich an.|衬衫看着我。|القميص ينظر إليّ.|कमीज़ मुझे देख रही है।|La chemise me regarde.
+Is it the right size?|¿Es su talla?|Размер подходит?|Passt die Größe?|大小合适吗？|هل المقاس مناسب؟|साइज़ ठीक है?|La taille va bien ?
+Yes, I’ll take this.|Sí, me llevo esta.|Да, возьму эту.|Ja, das nehme ich.|合适，我要这件。|نعم، سآخذ هذا.|हाँ, मैं यह लूँगा।|Oui, je prends celle-ci.
+No, “just right” isn’t here.|No, «justo» no está aquí.|Нет, «в самый раз» здесь нет.|Nein, „genau richtig“ ist nicht hier.|不，“正好”不在这里。|لا، «مناسب تمامًا» ليس هنا.|नहीं, “ठीक-ठाक” यहाँ नहीं है।|Non, « pile » n’est pas ici.
+Hello. Are you going to swim?|Hola. ¿Va a nadar?|Здравствуйте. Будете плавать?|Hallo. Möchten Sie schwimmen?|你好，要游泳吗？|مرحبًا. هل ستسبح؟|नमस्ते। तैरेंगे?|Bonjour. Vous allez nager ?
+Yes, I’d like to swim for an hour.|Sí, quiero nadar una hora.|Да, хочу поплавать час.|Ja, ich möchte eine Stunde schwimmen.|是的，我想游一小时。|نعم، أود السباحة ساعة.|हाँ, एक घंटा तैरना है।|Oui, je voudrais nager une heure.
+Yes, I read water.|Sí, leo agua.|Да, я читаю воду.|Ja, ich lese Wasser.|是的，我读水。|نعم، أقرأ الماء.|हाँ, मैं पानी पढ़ता हूँ।|Oui, je lis l’eau.
+Please wear a swimming cap.|Póngase un gorro, por favor.|Наденьте шапочку, пожалуйста.|Bitte tragen Sie eine Badekappe.|请戴泳帽。|ارتدِ قبعة السباحة من فضلك.|कृपया तैराकी टोपी पहनें।|Mettez un bonnet de bain, s’il vous plaît.
+Yes, I’ll put it on.|Sí, me lo pongo.|Да, надену.|Ja, ich setze sie auf.|好，我戴上。|نعم، سأرتديها.|हाँ, पहन लूँगा।|Oui, je le mets.
+Yes, I’ll drink it.|Sí, me lo bebo.|Да, выпью.|Ja, ich trinke sie.|好，我喝。|نعم، سأشربها.|हाँ, पी लूँगा।|Oui, je le bois.
+You’re good!|¡Qué bien lo haces!|Как хорошо получается!|Du bist gut!|你真厉害！|أنت بارع!|आप बहुत अच्छे हैं!|Tu es doué !
+Oh no, not yet.|Qué va, aún no.|Что вы, ещё нет.|Ach was, noch nicht.|哪里，还差得远。|أبدًا، ليس بعد.|अरे नहीं, अभी नहीं।|Oh non, pas encore.
+Yes, I’m a pool.|Sí, soy una piscina.|Да, я бассейн.|Ja, ich bin ein Schwimmbad.|是，我是泳池。|نعم، أنا مسبح.|हाँ, मैं पूल हूँ।|Oui, je suis une piscine.
+Welcome to the shrine.|Bienvenido al santuario.|Добро пожаловать в святилище.|Willkommen am Schrein.|欢迎来到神社。|أهلًا بك في المزار.|मंदिर में स्वागत है।|Bienvenue au sanctuaire.
+Please teach me how to pray.|Enséñeme a rezar, por favor.|Научите меня молиться, пожалуйста.|Bitte zeigen Sie mir, wie man betet.|请教我怎么参拜。|علّمني كيف أصلّي من فضلك.|कृपया प्रार्थना करना सिखाइए।|Apprenez-moi à prier, s’il vous plaît.
+How much is a prayer?|¿Cuánto cuesta un rezo?|Сколько стоит молитва?|Was kostet ein Gebet?|祈祷多少钱？|بكم الصلاة؟|प्रार्थना कितने की है?|Combien coûte une prière ?
+May your wish come true.|Que se cumpla tu deseo.|Пусть ваше желание сбудется.|Möge dein Wunsch in Erfüllung gehen.|愿你的愿望实现。|عسى أن تتحقق أمنيتك.|आपकी इच्छा पूरी हो।|Que ton vœu se réalise.
+The wish is sleepy.|El deseo tiene sueño.|Желание сонное.|Der Wunsch ist müde.|愿望困了。|الأمنية نعسانة.|इच्छा को नींद आ रही है।|Le vœu a sommeil.
+It’s about to begin. Please sit down.|Va a empezar. Siéntese, por favor.|Сейчас начнётся. Садитесь.|Gleich geht es los. Bitte setzen Sie sich.|马上开始，请坐。|سيبدأ العرض. تفضل بالجلوس.|शुरू होने वाला है। बैठिए।|Ça va commencer. Asseyez-vous.
+Yes. Where do I sit?|Sí. ¿Dónde me siento?|Да. Куда мне сесть?|Ja. Wo setze ich mich hin?|好，我坐哪里？|نعم. أين أجلس؟|जी। कहाँ बैठूँ?|Oui. Où est-ce que je m’assois ?
+No, I stand up, goodbye.|No, me levanto, adiós.|Нет, встаю, до свидания.|Nein, ich stehe auf, tschüss.|不，我站起来，再见。|لا، سأقف، وداعًا.|नहीं, खड़ा होता हूँ, अलविदा।|Non, je me lève, au revoir.
+How was the play?|¿Qué tal la obra?|Как вам пьеса?|Wie war das Stück?|戏怎么样？|كيف كانت المسرحية؟|नाटक कैसा था?|Comment était la pièce ?
+It was very interesting.|Muy interesante.|Очень интересно.|Es war sehr interessant.|非常有意思。|كانت ممتعة جدًا.|बहुत दिलचस्प था।|C’était très intéressant.
+It was very holiday.|Muy vacaciones.|Очень каникулы.|Es war sehr Ferien.|非常假期。|كانت عطلة جدًا.|बहुत छुट्टी थी।|C’était très vacances.
+Welcome. Let’s play together.|Bienvenido. Juguemos juntos.|Добро пожаловать. Давайте поиграем.|Willkommen. Lass uns zusammen spielen.|欢迎。一起玩吧。|أهلًا. لنلعب معًا.|स्वागत है। साथ खेलते हैं।|Bienvenue. Jouons ensemble.
+Yes, please teach me.|Sí, enséñeme, por favor.|Да, научите меня.|Ja, bringen Sie es mir bei.|好，请教我。|نعم، علّمني من فضلك.|हाँ, कृपया सिखाइए।|Oui, apprenez-moi.
+No, play is black.|No, jugar es negro.|Нет, игра чёрная.|Nein, Spielen ist schwarz.|不，玩是黑色的。|لا، اللعب أسود.|नहीं, खेल काला है।|Non, jouer est noir.
+Did you have fun?|¿Te has divertido?|Весело было?|Hattest du Spaß?|玩得开心吗？|هل استمتعت؟|मज़ा आया?|Tu t’es amusé ?
+Yes, it was great fun.|Sí, muchísimo.|Да, очень весело.|Ja, es hat viel Spaß gemacht.|嗯，非常开心。|نعم، كان ممتعًا للغاية.|हाँ, बहुत मज़ा आया।|Oui, c’était très amusant.
+Yes, it was very cold.|Sí, hacía mucho frío.|Да, было очень холодно.|Ja, es war sehr kalt.|嗯，非常冷。|نعم، كان باردًا جدًا.|हाँ, बहुत ठंड थी।|Oui, il faisait très froid.
+First, bow!|¡Primero, saluda!|Сначала поклон!|Zuerst verbeugen!|先行礼！|أولًا، انحنِ!|पहले नमन करो!|D’abord, salue !
+I’m in your hands. (said before practice)|Me pongo en sus manos. (antes de entrenar)|Прошу вас. (перед тренировкой)|Ich bitte um Unterricht. (vor dem Training)|请多指教。（练习前说）|أنا بين يديك. (قبل التدريب)|आपके भरोसे हूँ। (अभ्यास से पहले)|Je m’en remets à vous. (avant l’entraînement)
+Thank you for the meal.|Gracias por la comida.|Спасибо за угощение.|Danke für das Essen.|多谢款待。|شكرًا على الطعام.|खाने के लिए धन्यवाद।|Merci pour le repas.
+Well done.|Bien hecho.|Молодец.|Gut gemacht.|做得好。|أحسنت.|शाबाश।|Bien joué.
+Thank you very much. (said after practice)|Muchas gracias. (al acabar de entrenar)|Большое спасибо. (после тренировки)|Vielen Dank. (nach dem Training)|非常感谢。（练习后说）|شكرًا جزيلًا. (بعد التدريب)|बहुत धन्यवाद। (अभ्यास के बाद)|Merci beaucoup. (après l’entraînement)
+Nice to meet you.|Encantado de conocerle.|Приятно познакомиться.|Freut mich, Sie kennenzulernen.|初次见面。|تشرفت بمعرفتك.|आपसे मिलकर ख़ुशी हुई।|Enchanté.
+Men!|¡Men!|Мэн!|Men!|面！|مين!|मेन!|Men !
+the head|la cabeza|голова|der Kopf|头|الرأس|सिर|la tête
+Kote!|¡Kote!|Котэ!|Kote!|小手！|كوتي!|कोते!|Kote !
+the wrist|la muñeca|запястье|das Handgelenk|手腕|المعصم|कलाई|le poignet
+Dō!|¡Dō!|До!|Dō!|胴！|دو!|दो!|Dō !
+the side|el costado|бок|die Seite|侧腹|الخاصرة|बग़ल|le flanc
+Tsuki!|¡Tsuki!|Цуки!|Tsuki!|突！|تسوكي!|त्सुकी!|Tsuki !
+the throat|la garganta|горло|die Kehle|喉咙|الحلق|गला|la gorge
+Stand straight. Begin!|Ponte recto. ¡Empieza!|Встань прямо. Начали!|Steh gerade. Los!|站直。开始！|قف مستقيمًا. ابدأ!|सीधे खड़े हो। शुरू!|Tiens-toi droit. Commence !
+Osu! (yes, sir)|¡Osu! (¡sí, señor!)|Осу! (да, сэр)|Osu! (jawohl)|押忍！（是！）|أوسو! (نعم سيدي)|ओस! (जी हाँ)|Osu ! (oui, maître)
+Good night.|Buenas noches.|Спокойной ночи.|Gute Nacht.|晚安。|تصبح على خير.|शुभ रात्रि।|Bonne nuit.
+Good movement.|Buen movimiento.|Хорошее движение.|Gute Bewegung.|动作不错。|حركة جيدة.|अच्छी चाल।|Beau mouvement.
+Once more, please.|Otra vez, por favor.|Ещё раз, пожалуйста.|Noch einmal, bitte.|请再来一次。|مرة أخرى من فضلك.|एक बार और, कृपया।|Encore une fois, s’il vous plaît.
+I won’t eat any more.|Ya no como más.|Больше есть не буду.|Ich esse nichts mehr.|我不再吃了。|لن آكل بعد الآن.|अब और नहीं खाऊँगा।|Je ne mangerai plus.
+punch|puñetazo|удар рукой|Fauststoß|出拳|لكمة|घूँसा|coup de poing
+Keri!|¡Keri!|Кэри!|Keri!|踢！|كيري!|केरी!|Keri !
+kick|patada|удар ногой|Fußtritt|踢腿|ركلة|लात|coup de pied
+Uke!|¡Uke!|Укэ!|Uke!|挡！|أوكي!|उके!|Uke !
+block|bloqueo|блок|Block|格挡|صدّ|बचाव|parade
+Rei!|¡Rei!|Рэй!|Rei!|礼！|ري!|रेइ!|Rei !
+Take off your shoes and step onto the mat.|Quítate los zapatos y sube al tatami.|Снимите обувь и ступайте на татами.|Schuhe aus und auf die Matte.|脱鞋，上垫子。|اخلع حذاءك واصعد على البساط.|जूते उतारकर मैट पर आएँ।|Enlève tes chaussures et monte sur le tatami.
+Yes, excuse me.|Sí, con permiso.|Да, простите.|Ja, entschuldigen Sie.|好，打扰了。|نعم، عن إذنك.|जी, माफ़ कीजिए।|Oui, excusez-moi.
+Yes, I’ll eat my shoes.|Sí, me como los zapatos.|Да, съем ботинки.|Ja, ich esse meine Schuhe.|好，我吃鞋。|نعم، سآكل حذائي.|हाँ, मैं जूते खाऊँगा।|Oui, je mange mes chaussures.
+Does it hurt?|¿Te duele?|Больно?|Tut es weh?|疼吗？|هل يؤلمك؟|दर्द हो रहा है?|Ça fait mal ?
+I’m fine.|Estoy bien.|Я в порядке.|Mir geht es gut.|我没事。|أنا بخير.|मैं ठीक हूँ।|Ça va.
+It’s Wednesday.|Es miércoles.|Сегодня среда.|Es ist Mittwoch.|是星期三。|إنه الأربعاء.|बुधवार है।|C’est mercredi.
+Seoi-nage!|¡Seoi-nage!|Сэой-нагэ!|Seoi-nage!|背负投！|سيوي ناغي!|सेओइ-नागे!|Seoi-nage !
+throw over your back|lanzar por encima de la espalda|бросок через спину|über den Rücken werfen|过肩摔|رمي من فوق الظهر|पीठ के ऊपर से पटकना|projeter par-dessus le dos
+Ōsoto-gari!|¡Ōsoto-gari!|Осото-гари!|Ōsoto-gari!|大外刈！|أوسوتو غاري!|ओसोतो-गारी!|Ōsoto-gari !
+sweep the leg|barrer la pierna|подсечь ногу|das Bein wegfegen|扫腿|كنس الساق|पैर उखाड़ना|faucher la jambe
+Osaekomi!|¡Osaekomi!|Осаэкоми!|Osaekomi!|压制！|أوسايكومي!|ओसाएकोमी!|Osaekomi !
+hold down|inmovilizar|удержание|festhalten|压住|تثبيت|दबाए रखना|immobiliser
+Maitta!|¡Maitta!|Маитта!|Maitta!|认输！|مايتا!|माइत्ता!|Maitta !
+let go|soltar|отпустить|loslassen|松手|أفلت|छोड़ देना|lâcher
+Want a ride? It’s fun!|¿Te subes? ¡Es divertido!|Прокатиться? Это весело!|Lust auf eine Fahrt? Macht Spaß!|要坐吗？很好玩！|أتود الركوب؟ إنه ممتع!|बैठोगे? मज़ा आएगा!|Tu montes ? C’est amusant !
+Yes. How much is it?|Sí. ¿Cuánto cuesta?|Да. Сколько стоит?|Ja. Was kostet es?|好，多少钱？|نعم. بكم؟|हाँ। कितना लगेगा?|Oui. C’est combien ?
+Yes, I will do the running.|Sí, correré yo.|Да, побегу я.|Ja, ich laufe selbst.|好，我来跑。|نعم، سأركض أنا.|हाँ, दौड़ूँगा मैं।|Oui, c’est moi qui cours.
+Here we are! How was it?|¡Ya llegamos! ¿Qué tal?|Приехали! Ну как?|Da sind wir! Wie war es?|到了！怎么样？|وصلنا! كيف كان؟|पहुँच गए! कैसा लगा?|Nous y voilà ! Alors ?
+The breeze felt lovely.|La brisa era una delicia.|Ветерок был чудесный.|Der Wind war herrlich.|风很舒服。|كان النسيم رائعًا.|हवा बहुत अच्छी लगी।|La brise était délicieuse.
+I caught a cold.|Me he resfriado.|Я простудился.|Ich habe mich erkältet.|我感冒了。|أُصبت بالزكام.|मुझे ज़ुकाम हो गया।|J’ai attrapé un rhume.
+a text that sets out your view step by step|texto que expone tu tesis paso a paso|текст, где взгляд излагается шаг за шагом|ein Text, der deine Ansicht Schritt für Schritt darlegt|逐步阐述自己观点的文章|نص يعرض رأيك خطوة بخطوة|अपना मत क्रमबद्ध रखने वाला लेख|un texte qui expose ton point de vue pas à pas
+academic paper|artículo académico|научная статья|wissenschaftliche Arbeit|论文|ورقة بحثية|शोध-पत्र|article universitaire
+an idea not yet shown to be right|una idea aún sin demostrar|ещё не доказанная мысль|eine noch unbewiesene Idee|尚未证实的想法|فكرة لم تثبت بعد|अभी सिद्ध न हुआ विचार|une idée pas encore prouvée
+hypothesis|hipótesis|гипотеза|Hypothese|假说|فرضية|परिकल्पना|hypothèse
+what you collect to graduate|lo que acumulas para graduarte|то, что набирают для выпуска|was man für den Abschluss sammelt|为毕业而累积的东西|ما تجمعه لتتخرج|स्नातक होने के लिए जो जुटाते हैं|ce qu’on accumule pour être diplômé
+credit|crédito|зачётная единица|Leistungspunkt|学分|ساعة معتمدة|क्रेडिट|crédit
+money that helps with tuition|dinero que ayuda a pagar los estudios|деньги, помогающие платить за учёбу|Geld, das bei den Studiengebühren hilft|资助学费的钱|مال يساعد في رسوم الدراسة|फ़ीस में मदद करने वाला पैसा|argent qui aide à payer les études
+a small class under one teacher|una clase pequeña con un profesor|малая группа у одного преподавателя|eine kleine Klasse bei einem Lehrer|一位老师带的小班|صف صغير بإشراف أستاذ واحد|एक शिक्षक की छोटी कक्षा|un petit cours autour d’un enseignant
+the side that brings the case|la parte que demanda|сторона, подающая иск|die Seite, die klagt|提起诉讼的一方|الطرف الذي يرفع الدعوى|मुक़दमा करने वाला पक्ष|la partie qui engage le procès
+plaintiff|demandante|истец|Kläger|原告|المدّعي|वादी|plaignant
+the side being sued|la parte demandada|сторона, на которую подали в суд|die verklagte Seite|被起诉的一方|الطرف المدّعى عليه|जिस पर मुक़दमा हो|la partie poursuivie
+defendant|demandado|ответчик|Beklagter|被告|المدّعى عليه (المتهم)|प्रतिवादी|défendeur
+the court’s final decision|la decisión final del tribunal|окончательное решение суда|die endgültige Entscheidung des Gerichts|法院的最终决定|القرار النهائي للمحكمة|अदालत का अंतिम निर्णय|la décision finale du tribunal
+judgment|sentencia|приговор|Urteil|判决|حكم|फ़ैसला|jugement
+making up for harm with money|reparar un daño con dinero|возмещение вреда деньгами|einen Schaden mit Geld ausgleichen|用钱弥补损害|جبر الضرر بالمال|नुक़सान की पैसे से भरपाई|réparer un tort avec de l’argent
+compensation|indemnización|компенсация|Schadenersatz|赔偿|تعويض|मुआवज़ा|indemnisation
+taking the case to a higher court|llevar el caso a un tribunal superior|передать дело в вышестоящий суд|den Fall vor ein höheres Gericht bringen|把案件提交上级法院|رفع القضية إلى محكمة أعلى|मामला ऊपरी अदालत ले जाना|porter l’affaire devant une cour supérieure
+appeal|recurso|апелляция|Berufung|上诉|استئناف|अपील|appel
+having a machine find rules in lots of data|que una máquina halle reglas en muchos datos|машина находит правила во множестве данных|eine Maschine findet Regeln in vielen Daten|让机器从大量数据中找规律|جعل الآلة تجد القواعد في بيانات كثيرة|मशीन से ढेर डेटा में नियम खोजवाना|faire trouver des règles à une machine dans des masses de données
+machine learning|aprendizaje automático|машинное обучение|maschinelles Lernen|机器学习|تعلّم الآلة|मशीन लर्निंग|apprentissage automatique
+a device that senses its surroundings|aparato que percibe su entorno|прибор, воспринимающий окружение|ein Gerät, das seine Umgebung erfasst|感知周围的装置|جهاز يستشعر محيطه|आसपास को भाँपने वाला यंत्र|un appareil qui perçoit son environnement
+sensor|sensor|датчик|Sensor|传感器|مستشعر|सेंसर|capteur
+working without human hands|que funciona sin manos humanas|работа без рук человека|ohne Menschenhand arbeiten|无需人手地运作|العمل دون يد بشرية|मानव हाथ बिना काम करना|fonctionner sans intervention humaine
+a web of sums modelled on the brain|red de cálculos inspirada en el cerebro|сеть вычислений по образцу мозга|ein Rechennetz nach dem Vorbild des Gehirns|模仿大脑的计算网络|شبكة حسابات على غرار الدماغ|दिमाग़ के नमूने पर बना गणना-जाल|un réseau de calculs inspiré du cerveau
+neural network|red neuronal|нейронная сеть|neuronales Netz|神经网络|شبكة عصبية|न्यूरल नेटवर्क|réseau de neurones
+the right way for people to act|la forma correcta de actuar|то, как людям следует поступать|wie Menschen richtig handeln sollen|人应有的行为准则|الطريقة الصحيحة لتصرف الناس|लोगों के सही आचरण का ढंग|la bonne façon d’agir
+ethics|ética|этика|Ethik|伦理|أخلاقيات|नीतिशास्त्र|éthique
+the smallest grain that makes up an element|el grano más pequeño de un elemento|мельчайшая частица элемента|das kleinste Teilchen eines Elements|构成元素的最小微粒|أصغر حبة تكوّن العنصر|तत्व का सबसे छोटा कण|le plus petit grain d’un élément
+several atoms joined together|varios átomos unidos|несколько соединённых атомов|mehrere verbundene Atome|几个原子结合在一起|عدة ذرات مترابطة|कई जुड़े हुए परमाणु|plusieurs atomes liés
+molecule|molécula|молекула|Molekül|分子|جزيء|अणु|molécule
+speeds a reaction without changing itself|acelera una reacción sin cambiar|ускоряет реакцию, сам не меняясь|beschleunigt eine Reaktion, ohne sich zu verändern|加速反应而自身不变|يسرّع التفاعل دون أن يتغير|ख़ुद बदले बिना अभिक्रिया तेज़ करता है|accélère une réaction sans changer
+catalyst|catalizador|катализатор|Katalysator|催化剂|محفّز|उत्प्रेरक|catalyseur
+the pull of the earth on things|la atracción de la Tierra|притяжение Земли|die Anziehung der Erde|地球对物体的吸引|جذب الأرض للأشياء|चीज़ों पर धरती का खिंचाव|l’attraction de la Terre
+a liquid turning to gas|un líquido que se hace gas|жидкость становится газом|eine Flüssigkeit wird zu Gas|液体变成气体|تحوّل سائل إلى غاز|द्रव का गैस बनना|un liquide qui devient gaz
+evaporation|evaporación|испарение|Verdunstung|蒸发|تبخّر|वाष्पीकरण|évaporation
+the heart of an atom splitting and giving off heat|el núcleo de un átomo se parte y da calor|ядро атома делится и выделяет тепло|ein Atomkern spaltet sich und gibt Wärme ab|原子核分裂并放热|انشطار نواة الذرة وإطلاق الحرارة|परमाणु नाभिक का टूटकर ऊष्मा देना|le noyau d’un atome se brise et dégage de la chaleur
+nuclear fission|fisión nuclear|ядерное деление|Kernspaltung|核裂变|انشطار نووي|नाभिकीय विखंडन|fission nucléaire
+bringing down the heat of a reactor|bajar el calor de un reactor|понижение температуры реактора|die Hitze eines Reaktors senken|降低反应堆的热度|خفض حرارة المفاعل|रिएक्टर की गरमी घटाना|abaisser la chaleur d’un réacteur
+cooling|refrigeración|охлаждение|Kühlung|冷却|تبريد|शीतलन|refroidissement
+cannot be seen, but may harm the body|no se ve, pero puede dañar el cuerpo|не видно, но может вредить телу|unsichtbar, kann aber dem Körper schaden|看不见，但可能伤身|لا يُرى لكنه قد يضر الجسم|दिखता नहीं, पर शरीर को हानि कर सकता है|invisible, mais peut nuire au corps
+radiation|radiación|радиация|Strahlung|辐射|إشعاع|विकिरण|rayonnement
+what is left over and must be disposed of|lo que sobra y hay que desechar|то, что остаётся и требует утилизации|was übrig bleibt und entsorgt werden muss|剩下必须处理的东西|ما يتبقى ويجب التخلص منه|जो बचता है और निपटाना पड़ता है|ce qui reste et doit être éliminé
+waste|residuos|отходы|Abfall|废弃物|نفايات|अपशिष्ट|déchets
+power that doesn’t run out, like sun and wind|energía que no se agota, como sol y viento|энергия, что не кончается: солнце, ветер|Energie, die nicht ausgeht, wie Sonne und Wind|像太阳和风那样用不完的能源|طاقة لا تنفد كالشمس والريح|सूरज-हवा जैसी न ख़त्म होने वाली ऊर्जा|énergie inépuisable, comme le soleil et le vent
+renewable energy|energía renovable|возобновляемая энергия|erneuerbare Energie|可再生能源|طاقة متجددة|अक्षय ऊर्जा|énergie renouvelable
+Welcome! Do you eat meat?|¡Bienvenido! ¿Come carne?|Добро пожаловать! Вы едите мясо?|Willkommen! Essen Sie Fleisch?|欢迎光临！您吃肉吗？|أهلًا! هل تأكل اللحم؟|स्वागत है! क्या आप मांस खाते हैं?|Bienvenue ! Mangez-vous de la viande ?
+No, only vegetables, please.|No, solo verduras, por favor.|Нет, только овощи, пожалуйста.|Nein, nur Gemüse, bitte.|不，请只给我蔬菜。|لا، خضار فقط من فضلك.|नहीं, सिर्फ़ सब्ज़ियाँ, कृपया।|Non, seulement des légumes, s’il vous plaît.
+No, the vegetables aren’t going.|No, las verduras no van.|Нет, овощи не едут.|Nein, das Gemüse geht nicht hin.|不，蔬菜不去。|لا، الخضار لن تذهب.|नहीं, सब्ज़ियाँ नहीं जाएँगी।|Non, les légumes n’y vont pas.
+It’s ready! Here you are.|¡Listo! Aquí tiene.|Готово! Пожалуйста.|Fertig! Bitte sehr.|做好了！请用。|جاهز! تفضل.|तैयार है! लीजिए।|C’est prêt ! Voilà.
+Are you a trainee? We’re going to climb that giant!|¿Eres cadete? ¡Vamos a escalar a ese gigante!|Вы курсант? Мы полезем на того великана!|Bist du neu hier? Wir klettern auf den Riesen dort!|你是训练生吗？我们要爬那个巨人！|أأنت متدرب؟ سنتسلق ذلك العملاق!|क्या आप प्रशिक्षु हैं? हम उस दानव पर चढ़ेंगे!|Tu es apprenti ? On va grimper sur ce géant !
+Yes, I’ll do my best!|¡Sí, me esforzaré!|Да, буду стараться!|Ja, ich gebe mein Bestes!|是，我会加油！|نعم، سأبذل جهدي!|हाँ, पूरी कोशिश करूँगा!|Oui, je ferai de mon mieux !
+Yes, he’s delicious!|¡Sí, está delicioso!|Да, он вкусный!|Ja, er ist lecker!|是，他很好吃！|نعم، إنه لذيذ!|हाँ, वह स्वादिष्ट है!|Oui, il est délicieux !
+Wow! The bell rang!|¡Hala! ¡Ha sonado la campana!|Ух ты! Колокол зазвонил!|Wow! Die Glocke hat geläutet!|厉害！钟响了！|رائع! رنّ الجرس!|वाह! घंटी बज गई!|Ouah ! La cloche a sonné !
+It was very high.|Era altísimo.|Было очень высоко.|Es war sehr hoch.|好高啊。|كان عاليًا جدًا.|बहुत ऊँचा था।|C’était très haut.
+It was very cheap.|Era baratísimo.|Было очень дёшево.|Es war sehr billig.|好便宜啊。|كان رخيصًا جدًا.|बहुत सस्ता था।|C’était très bon marché.
+throw the hook|lanzar el gancho|бросить крюк|den Haken werfen|抛出钩子|ارمِ الخطاف|काँटा फेंकना|lancer le grappin
+Climb!|¡Sube!|Лезь!|Kletter!|爬！|تسلّق!|चढ़ो!|Grimpe !
+go up|ir hacia arriba|подняться наверх|nach oben gehen|往上走|اصعد|ऊपर जाना|monter
+Grab hold!|¡Agárrate!|Хватайся!|Festhalten!|抓住！|تمسّك!|पकड़ो!|Attrape !
+hold on tight|sujetarse con fuerza|крепко держаться|sich gut festhalten|抓牢|تشبّث جيدًا|कसकर पकड़ना|bien se tenir
+Jump!|¡Salta!|Прыгай!|Spring!|跳！|اقفز!|कूदो!|Saute !
+jump into the air|saltar por el aire|прыгнуть в воздух|in die Luft springen|跳向空中|القفز في الهواء|हवा में कूदना|sauter en l’air
+Stop!|¡Para!|Стой!|Halt!|停！|توقف!|रुको!|Stop !
+don’t move|no moverse|не двигаться|sich nicht bewegen|不动|لا تتحرك|न हिलना|ne pas bouger
+Turn!|¡Gira!|Поворачивай!|Dreh ab!|转弯！|انعطف!|मुड़ो!|Tourne !
+change direction|cambiar de dirección|сменить направление|die Richtung wechseln|改变方向|غيّر الاتجاه|दिशा बदलना|changer de direction
+Get down!|¡Agáchate!|Ложись!|Duck dich!|趴下！|انبطح!|झुको!|Baisse-toi !
+make yourself low|ponerse muy bajo|пригнуться|sich klein machen|压低身体|اخفض جسمك|शरीर नीचे करना|se faire tout petit
+Hello. Can I help you?|Hola. ¿Le ayudo?|Здравствуйте. Вам помочь?|Hallo. Kann ich helfen?|您好，需要帮忙吗？|مرحبًا. هل أساعدك؟|नमस्ते। क्या मदद करूँ?|Bonjour. Je peux vous aider ?
+A manhole card, please.|Una tarjeta de alcantarilla, por favor.|Карту люка, пожалуйста.|Eine Gullydeckel-Karte, bitte.|请给我一张井盖卡。|بطاقة غطاء مجاري من فضلك.|एक मैनहोल कार्ड दीजिए।|Une carte de plaque d’égout, s’il vous plaît.
+I want to go into the manhole.|Quiero meterme en la alcantarilla.|Я хочу залезть в люк.|Ich möchte in den Gully.|我想进下水道。|أريد دخول فتحة المجاري.|मुझे मैनहोल में जाना है।|Je veux entrer dans l’égout.
+One per person.|Una por persona.|Одна на человека.|Eine pro Person.|每人一张。|واحدة لكل شخص.|प्रति व्यक्ति एक।|Une par personne.
+Thank you!|¡Gracias!|Спасибо!|Danke!|谢谢！|شكرًا!|धन्यवाद!|Merci !
+I’ll eat a hundred.|Me comeré cien.|Я съем сто.|Ich esse hundert.|我要吃一百张。|سآكل مئة.|मैं सौ खाऊँगा।|J’en mangerai cent.
+# goods
+Tea house|Casa de té|Чайная|Teehaus|茶馆|بيت الشاي|चायघर|Maison de thé
+Sandal maker|Zapatero de sandalias|Мастер сандалий|Sandalenmacher|草鞋店|صانع الصنادل|चप्पल बनाने वाला|Fabricant de sandales
+Charms and bags|Amuletos y bolsas|Обереги и сумки|Talismane und Taschen|护符与包袋|تمائم وحقائب|ताबीज़ और थैले|Charmes et sacs
+Hat maker|Sombrerero|Шляпник|Hutmacher|笠店|صانع القبعات|टोपी बनाने वाला|Chapelier
+Kimono shop|Tienda de kimonos|Лавка кимоно|Kimonoladen|和服店|متجر الكيمونو|किमोनो की दुकान|Boutique de kimonos
+Mask carver|Tallador de máscaras|Резчик масок|Maskenschnitzer|面具师|ناحت الأقنعة|मुखौटा कारीगर|Sculpteur de masques
+Hairdresser|Peluquería|Парикмахер|Friseur|理发店|حلاق|नाई|Coiffeur
+Wish jewels|Joyas de los deseos|Самоцветы желаний|Wunschjuwelen|如愿宝玉|جواهر الأمنيات|इच्छा-रत्न|Joyaux à vœux
+Swordsmith|Forjador de espadas|Мастер мечей|Schwertschmied|刀匠|صانع السيوف|तलवार लोहार|Forgeron de sabres
+Ninja supplies|Suministros ninja|Товары для ниндзя|Ninja-Bedarf|忍具店|لوازم النينجا|निंजा सामान|Fournitures ninja
+Curiosities|Curiosidades|Диковинки|Kuriositäten|珍奇店|غرائب|अजूबे|Curiosités
+Western outfitter|Ropa occidental|Западная одежда|Westliche Kleidung|洋服店|ملابس غربية|पश्चिमी परिधान|Tailleur occidental
+Toy shop|Juguetería|Магазин игрушек|Spielzeugladen|玩具店|متجر ألعاب|खिलौनों की दुकान|Magasin de jouets
+Neon market|Mercado de neón|Неоновый рынок|Neonmarkt|霓虹市场|سوق النيون|नियॉन बाज़ार|Marché néon
+White fox|Zorro blanco|Белая лиса|Weißer Fuchs|白狐|ثعلب أبيض|सफ़ेद लोमड़ी|Renard blanc
+Black fox|Zorro negro|Чёрная лиса|Schwarzer Fuchs|黑狐|ثعلب أسود|काली लोमड़ी|Renard noir
+Hannya, the jealous spirit|Hannya, el espíritu celoso|Ханья, дух ревности|Hannya, der Eifersuchtsgeist|般若，嫉妒之灵|هانيا، روح الغيرة|हान्या, ईर्ष्या की आत्मा|Hannya, l’esprit jaloux
+Red oni|Oni rojo|Красный они|Roter Oni|赤鬼面|أوني أحمر|लाल ओनी|Oni rouge
+Blue oni|Oni azul|Синий они|Blauer Oni|青鬼面|أوني أزرق|नीला ओनी|Oni bleu
+Tengu of the mountains|Tengu de las montañas|Горный тэнгу|Tengu der Berge|山中天狗|تينغو الجبال|पहाड़ी तेंगू|Tengu des montagnes
+Okame, the cheerful face|Okame, la cara alegre|Окамэ, весёлое лицо|Okame, das fröhliche Gesicht|阿龟，笑脸|أوكامي، الوجه المرح|ओकामे, हँसमुख चेहरा|Okame, le visage joyeux
+Hyottoko, the fire blower|Hyottoko, el soplador de fuego|Хёттоко, раздувающий огонь|Hyottoko, der Feuerbläser|火男，吹火人|هيوتوكو، نافخ النار|ह्योत्तोको, आग फूँकने वाला|Hyottoko, le souffleur de feu
+Ko-omote, a young woman of Noh|Ko-omote, joven del teatro noh|Ко-омотэ, девушка театра но|Ko-omote, junge Frau des Nō|小面，能剧少女|كو-أوموتي، فتاة مسرح النو|को-ओमोते, नोह की युवती|Ko-omote, jeune femme du nô
+Kabuki hero|Héroe de kabuki|Герой кабуки|Kabuki-Held|歌舞伎英雄|بطل الكابوكي|काबुकी नायक|Héros de kabuki
+Rabbit|Conejo|Кролик|Hase|兔|أرنب|ख़रगोश|Lapin
+Cat|Gato|Кошка|Katze|猫|قط|बिल्ली|Chat
+Monkey|Mono|Обезьяна|Affe|猴|قرد|बंदर|Singe
+Flower fox|Zorro florido|Цветочная лиса|Blumenfuchs|花狐|ثعلب الزهور|फूल लोमड़ी|Renard fleuri
+Okina, the smiling old man|Okina, el anciano sonriente|Окина, улыбающийся старец|Okina, der lächelnde Alte|翁，微笑老人|أوكينا، العجوز المبتسم|ओकिना, मुस्कुराता बूढ़ा|Okina, le vieil homme souriant
+Crow tengu|Tengu cuervo|Тэнгу-ворон|Krähen-Tengu|乌鸦天狗|تينغو الغراب|कौवा तेंगू|Tengu corbeau
+Black hannya|Hannya negra|Чёрная ханья|Schwarze Hannya|黑般若|هانيا سوداء|काली हान्या|Hannya noire
+Lion dancer|Danza del león|Танцующий лев|Löwentänzer|狮子舞|راقص الأسد|सिंह नर्तक|Danseur lion
+Samurai war mask|Máscara de guerra samurái|Боевая маска самурая|Samurai-Kriegsmaske|武士面甲|قناع حرب الساموراي|समुराई युद्ध-मुखौटा|Masque de guerre samouraï
+Broken and mended with gold|Rota y reparada con oro|Разбитая и склеенная золотом|Zerbrochen und mit Gold geflickt|金缮面具|مكسور ومُصلح بالذهب|टूटा और सोने से जोड़ा|Brisé et réparé à l’or
+Golden fox|Zorro dorado|Золотая лиса|Goldener Fuchs|金狐|ثعلب ذهبي|सुनहरी लोमड़ी|Renard d’or
+Golden tengu|Tengu dorado|Золотой тэнгу|Goldener Tengu|金天狗|تينغو ذهبي|सुनहरा तेंगू|Tengu d’or
+Silver wolf|Lobo plateado|Серебряный волк|Silberwolf|银狼|ذئب فضي|चाँदी का भेड़िया|Loup d’argent
+Golden hannya|Hannya dorada|Золотая ханья|Goldene Hannya|金般若|هانيا ذهبية|सुनहरी हान्या|Hannya d’or
+Jade lion|León de jade|Нефритовый лев|Jadelöwe|玉狮|أسد اليشم|जेड सिंह|Lion de jade
+Golden dragon|Dragón dorado|Золотой дракон|Goldener Drache|金龙|تنين ذهبي|सुनहरा ड्रैगन|Dragon d’or
+Neon fox|Zorro de neón|Неоновая лиса|Neonfuchs|霓虹狐|ثعلب نيون|नियॉन लोमड़ी|Renard néon
+Aurora oni|Oni de aurora|Они сияния|Aurora-Oni|极光鬼|أوني الشفق|ऑरोरा ओनी|Oni aurore
+Porcelain|Porcelana|Фарфор|Porzellan|瓷白|خزف|चीनी मिट्टी|Porcelaine
+Peach|Melocotón|Персик|Pfirsich|桃色|خوخي|आड़ू|Pêche
+Wheat|Trigo|Пшеница|Weizen|麦色|قمحي|गेहुँआ|Blé
+Honey|Miel|Мёд|Honig|蜜色|عسلي|शहद|Miel
+Amber|Ámbar|Янтарь|Bernstein|琥珀|كهرماني|अंबर|Ambre
+Chestnut|Castaña|Каштан|Kastanie|栗色|كستنائي|शाहबलूत|Châtaigne
+Deep brown|Marrón oscuro|Тёмно-коричневый|Tiefbraun|深褐|بني غامق|गहरा भूरा|Brun profond
+Ebony|Ébano|Эбеновый|Ebenholz|乌木|أبنوسي|आबनूस|Ébène
+Bare feet|Descalzo|Босиком|Barfuß|赤脚|حافي القدمين|नंगे पाँव|Pieds nus
+Straw sandals|Sandalias de paja|Соломенные сандалии|Strohsandalen|草鞋|صنادل قش|पुआल की चप्पल|Sandales de paille
+Flat sandals|Sandalias planas|Плоские сандалии|Flache Sandalen|平底草履|صنادل مسطحة|सपाट चप्पल|Sandales plates
+Wooden clogs|Zuecos de madera|Деревянные гэта|Holzsandalen|木屐|قباقيب خشبية|लकड़ी की खड़ाऊँ|Socques de bois
+Split-toe socks and fine sandals|Calcetines de dedo y sandalias finas|Носки с пальцем и нарядные сандалии|Zehensocken und feine Sandalen|足袋和精致草履|جوارب مشقوقة وصنادل فاخرة|अंगूठे वाले मोज़े और बढ़िया चप्पल|Chaussettes à orteil et sandales fines
+One-tooth tengu clogs|Zuecos tengu de un diente|Гэта тэнгу на одном зубе|Einzahnige Tengu-Geta|一齿天狗屐|قباقيب تينغو بسن واحد|एक दाँत वाली तेंगू खड़ाऊँ|Socques de tengu à une dent
+Split-toe work boots|Botas de trabajo con dedo|Рабочие ботинки с пальцем|Arbeitsstiefel mit Zehe|分趾工作靴|أحذية عمل مشقوقة الأصابع|अंगूठे वाले काम के जूते|Bottes de travail à orteil
+Leather boots|Botas de cuero|Кожаные сапоги|Lederstiefel|皮靴|أحذية جلدية|चमड़े के जूते|Bottes de cuir
+Canvas sports shoes|Zapatillas de lona|Парусиновые кеды|Leinenturnschuhe|帆布鞋|أحذية قماشية|कैनवस जूते|Baskets en toile
+Thick-soled runners|Zapatillas de suela gruesa|Кроссовки на толстой подошве|Laufschuhe mit dicker Sohle|厚底跑鞋|أحذية جري سميكة النعل|मोटे तले के रनिंग जूते|Baskets à semelle épaisse
+Wavelength sneakers|Zapatillas de onda|Кроссовки «волна»|Wellen-Sneaker|波纹运动鞋|أحذية الموجة|तरंग स्नीकर्स|Baskets onde
+Hover shoes|Zapatos flotantes|Парящие ботинки|Schwebeschuhe|悬浮鞋|أحذية طافية|उड़न जूते|Chaussures flottantes
+Torn straw hat|Sombrero de paja roto|Рваная соломенная шляпа|Zerrissener Strohhut|破草笠|قبعة قش ممزقة|फटी पुआल टोपी|Chapeau de paille déchiré
+New sedge hat|Sombrero de juncia nuevo|Новая шляпа из осоки|Neuer Seggenhut|新菅笠|قبعة سعد جديدة|नई सरकंडे की टोपी|Chapeau de laîche neuf
+Fine bamboo hat|Sombrero fino de bambú|Тонкая бамбуковая шляпа|Feiner Bambushut|细竹笠|قبعة خيزران فاخرة|महीन बाँस की टोपी|Fin chapeau de bambou
+Black lacquer hat|Sombrero lacado negro|Чёрная лаковая шляпа|Schwarzer Lackhut|黑漆笠|قبعة لكر سوداء|काली लाख की टोपी|Chapeau laqué noir
+Vermilion hat with gold|Sombrero bermellón con oro|Алая шляпа с золотом|Zinnoberhut mit Gold|朱红描金笠|قبعة قرمزية بالذهب|सोने वाली सिंदूरी टोपी|Chapeau vermillon et or
+Gold leaf hat|Sombrero de pan de oro|Шляпа с сусальным золотом|Blattgoldhut|金箔笠|قبعة ورق الذهب|स्वर्ण-पत्र टोपी|Chapeau à la feuille d’or
+Halo hat|Sombrero con halo|Шляпа-нимб|Heiligenscheinhut|光环笠|قبعة الهالة|प्रभामंडल टोपी|Chapeau à halo
+Solar hat|Sombrero solar|Солнечная шляпа|Solarhut|太阳能笠|قبعة شمسية|सौर टोपी|Chapeau solaire
+Worn-out rags|Harapos gastados|Изношенные лохмотья|Abgetragene Lumpen|破旧衣衫|أسمال بالية|फटे-पुराने कपड़े|Haillons usés
+Plain cotton kimono|Kimono sencillo de algodón|Простое хлопковое кимоно|Schlichter Baumwollkimono|素棉和服|كيمونو قطني بسيط|सादा सूती किमोनो|Kimono de coton simple
+Traveller’s cloak|Capa de viajero|Плащ путника|Reisemantel|旅人斗篷|عباءة المسافر|यात्री का लबादा|Cape de voyageur
+Indigo hakama|Hakama índigo|Хакама цвета индиго|Indigoblauer Hakama|靛蓝袴|هاكاما نيلي|नील हाकामा|Hakama indigo
+Crested haori coat|Haori con emblema|Хаори с гербом|Haori mit Wappen|家纹羽织|هاوري بشعار|कुल-चिह्न वाला हाओरी|Haori à blason
+Samurai armour|Armadura samurái|Доспехи самурая|Samurairüstung|武士铠甲|درع ساموراي|समुराई कवच|Armure de samouraï
+Brocade war coat|Casaca de guerra de brocado|Парчовая боевая накидка|Brokat-Kriegsrock|锦缎阵羽织|سترة حرب مطرزة|ज़री का युद्ध-कोट|Manteau de guerre en brocart
+Student’s cape, 1910s|Capa de estudiante, años 1910|Студенческий плащ 1910-х|Studentenumhang, 1910er|1910年代学生披风|عباءة طالب من عام 1910|1910 के छात्र का लबादा|Cape d’étudiant, années 1910
+Embroidered satin jacket|Chaqueta de satén bordada|Атласная куртка с вышивкой|Bestickte Satinjacke|刺绣缎面夹克|سترة ساتان مطرزة|कढ़ाईदार साटन जैकेट|Blouson de satin brodé
+Black techwear|Techwear negro|Чёрный техвир|Schwarze Techwear|黑色机能服|ملابس تقنية سوداء|काला टेकवियर|Techwear noir
+Cyberpunk coat|Abrigo ciberpunk|Киберпанк-пальто|Cyberpunk-Mantel|赛博朋克大衣|معطف سايبربانك|साइबरपंक कोट|Manteau cyberpunk
+Suit of the night march|Traje de la marcha nocturna|Костюм ночного шествия|Anzug des Nachtzugs|夜行战衣|بدلة المسيرة الليلية|रात्रि-यात्रा सूट|Tenue de la marche nocturne
+Neo-Edo streetwear|Moda urbana neo-Edo|Уличный стиль нео-Эдо|Neo-Edo-Streetwear|新江户街头装|أزياء شارع نيو-إيدو|नव-एदो स्ट्रीटवियर|Streetwear néo-Edo
+Solarpunk robe|Túnica solarpunk|Соларпанк-роба|Solarpunk-Robe|太阳朋克长袍|رداء سولاربانك|सोलरपंक चोग़ा|Robe solarpunk
+Tied back|Recogido|Собранные сзади|Zurückgebunden|束发|مربوط للخلف|पीछे बँधे|Attachés
+Short cut|Corto|Короткая стрижка|Kurzhaarschnitt|短发|قصة قصيرة|छोटे बाल|Coupe courte
+Topknot|Moño alto|Узел на макушке|Haarknoten|发髻|عقدة علوية|शिखा-जूड़ा|Chignon haut
+Long and loose|Largo y suelto|Длинные распущенные|Lang und offen|长发披肩|طويل منسدل|लंबे खुले|Longs et libres
+Braid|Trenza|Коса|Zopf|辫子|ضفيرة|चोटी|Tresse
+Two tails|Dos coletas|Два хвоста|Zwei Zöpfe|双马尾|ذيلا حصان|दो चोटियाँ|Deux couettes
+Wild spikes|Puntas salvajes|Дикие шипы|Wilde Stacheln|狂野刺发|أشواك جامحة|बिखरे काँटे|Pointes sauvages
+Black|Negro|Чёрный|Schwarz|黑色|أسود|काला|Noir
+Dark brown|Castaño oscuro|Тёмно-русый|Dunkelbraun|深棕|بني داكن|गहरा भूरा बाल|Brun foncé
+Red hair|Pelirrojo|Рыжий|Rotes Haar|红发|شعر أحمر|लाल बाल|Roux
+Blond|Rubio|Блонд|Blond|金发|أشقر|सुनहरे बाल|Blond
+Crimson|Carmesí|Багровый|Karmesin|绯红|قرمزي|गहरा लाल|Cramoisi
+Indigo|Índigo|Индиго|Indigo|靛蓝|نيلي|नील|Indigo
+Cherry pink|Rosa cerezo|Вишнёво-розовый|Kirschblütenrosa|樱粉|وردي كرزي|चेरी गुलाबी|Rose cerisier
+Glowing teal|Turquesa brillante|Светящийся бирюзовый|Leuchtendes Türkis|荧光青|فيروزي متوهج|चमकता फ़िरोज़ी|Turquoise lumineux
+A stick|Un palo|Палка|Ein Stock|一根棍子|عصا|एक छड़ी|Un bâton
+Wooden kendo sword|Espada de madera de kendo|Деревянный меч кэндо|Hölzernes Kendo-Schwert|剑道木剑|سيف كيندو خشبي|केंदो की लकड़ी की तलवार|Sabre de bois de kendo
+Water blade|Hoja de agua|Клинок воды|Wasserklinge|水之刃|نصل الماء|जल तलवार|Lame d’eau
+Iron katana|Katana de hierro|Железная катана|Eisernes Katana|铁刀|كاتانا حديدية|लोहे का कताना|Katana de fer
+Wind blade|Hoja de viento|Клинок ветра|Windklinge|风之刃|نصل الريح|वायु तलवार|Lame de vent
+Flame blade|Hoja de fuego|Клинок пламени|Flammenklinge|炎之刃|نصل اللهب|अग्नि तलवार|Lame de feu
+Thunder blade|Hoja de trueno|Клинок грома|Donnerklinge|雷之刃|نصل الرعد|वज्र तलवार|Lame de tonnerre
+Snow blade|Hoja de nieve|Клинок снега|Schneeklinge|雪之刃|نصل الثلج|हिम तलवार|Lame de neige
+Blossom blade|Hoja de flores|Клинок цветов|Blütenklinge|花之刃|نصل الزهر|पुष्प तलवार|Lame de fleurs
+Moon blade|Hoja de luna|Клинок луны|Mondklinge|月之刃|نصل القمر|चंद्र तलवार|Lame de lune
+Ray gun|Pistola de rayos|Лучевой пистолет|Strahlenpistole|激光枪|مسدس أشعة|किरण बंदूक|Pistolet à rayons
+Photon blade|Hoja de fotones|Фотонный клинок|Photonenklinge|光子刃|نصل فوتوني|फ़ोटॉन तलवार|Lame à photons
+Cloth bundle|Hatillo de tela|Узелок|Stoffbündel|布包袱|صرة قماش|कपड़े की पोटली|Baluchon
+Side bag|Bolsa lateral|Сумка через плечо|Umhängetasche|侧背包|حقيبة جانبية|बग़ल थैला|Besace
+Basket for the back|Cesta para la espalda|Корзина на спину|Rückenkorb|背篓|سلة ظهر|पीठ की टोकरी|Hotte
+Medicine pedlar’s chest|Baúl de boticario ambulante|Короб торговца лекарствами|Kasten eines Arzneihändlers|卖药箱|صندوق بائع الأدوية|दवा फेरीवाले की पेटी|Coffre de colporteur en remèdes
+Leather rucksack|Mochila de cuero|Кожаный рюкзак|Lederrucksack|皮背包|حقيبة ظهر جلدية|चमड़े का बैग|Sac à dos en cuir
+Light-up rucksack|Mochila luminosa|Светящийся рюкзак|Leuchtrucksack|发光背包|حقيبة ظهر مضيئة|चमकता बैग|Sac à dos lumineux
+Little bell|Cascabel|Колокольчик|Glöckchen|小铃铛|جرس صغير|नन्ही घंटी|Grelot
+Luck charm|Amuleto de la suerte|Оберег на удачу|Glücksbringer|幸运符|تميمة حظ|भाग्य ताबीज़|Porte-bonheur
+Drinking gourd|Calabaza para beber|Фляга-тыква|Trinkkürbis|葫芦|قرعة شرب|पीने का तूँबा|Gourde
+Lucky cat|Gato de la suerte|Кошка удачи|Glückskatze|招财猫|قط الحظ|भाग्यशाली बिल्ली|Chat porte-bonheur
+Throwing stars|Estrellas arrojadizas|Метательные звёзды|Wurfsterne|手里剑|نجوم رمي|फेंकने वाले सितारे|Étoiles de lancer
+Curved jade bead|Cuenta de jade curvada|Изогнутая нефритовая бусина|Gebogene Jadeperle|勾玉|خرزة يشم منحنية|मुड़ा जेड मनका|Perle de jade courbe
+Sealing talismans|Talismanes de sello|Печатные талисманы|Siegeltalismane|封印符|تعاويذ الختم|सील ताबीज़|Talismans de sceau
+Box that must stay sealed|Caja que no debe abrirse|Ящик, который нельзя открывать|Kiste, die zu bleiben muss|不可打开的箱子|صندوق يجب أن يبقى مختومًا|बंद ही रहने वाली पेटी|Boîte à ne jamais ouvrir
+Orbs of five colours|Orbes de cinco colores|Сферы пяти цветов|Kugeln in fünf Farben|五色宝珠|كرات بخمسة ألوان|पाँच रंगों के गोले|Orbes de cinq couleurs
+Orb-finding mirror|Espejo buscador de orbes|Зеркало, ищущее сферы|Spiegel, der Kugeln findet|寻珠镜|مرآة تعثر على الكرات|गोले खोजने वाला दर्पण|Miroir chercheur d’orbes
+Flower cards|Cartas de flores|Цветочные карты|Blumenkarten|花札|أوراق الزهور|फूलों के पत्ते|Cartes à fleurs
+Manhole cover cards|Tarjetas de tapas de alcantarilla|Карточки с люками|Gullydeckelkarten|井盖收藏卡|بطاقات الأغطية|मैनहोल ढक्कन कार्ड|Cartes de plaques
+Mobile phone, with apps in Japanese|Teléfono con apps en japonés|Телефон с приложениями на японском|Handy mit japanischen Apps|手机，内有日语应用|هاتف بتطبيقات يابانية|जापानी ऐप्स वाला फ़ोन|Téléphone, avec applis en japonais
+Pocket game console|Consola portátil|Карманная консоль|Taschenkonsole|掌上游戏机|جهاز ألعاب محمول|पॉकेट गेम कंसोल|Console de poche
+Samurai figurine|Figura de samurái|Фигурка самурая|Samurai-Figur|武士手办|مجسم ساموراي|समुराई मूर्ति|Figurine de samouraï
+Paper-spirit capsule|Cápsula de espíritu de papel|Капсула с бумажным духом|Papiergeist-Kapsel|式神胶囊|كبسولة روح الورق|काग़ज़-आत्मा कैप्सूल|Capsule d’esprit de papier
+Digital companion|Compañero digital|Цифровой спутник|Digitaler Begleiter|数码伙伴|رفيق رقمي|डिजिटल साथी|Compagnon numérique
+Fox drone|Dron zorro|Дрон-лиса|Fuchsdrohne|狐狸无人机|طائرة ثعلب مسيّرة|लोमड़ी ड्रोन|Drone renard
+Scroll: vanish and reappear|Pergamino: desaparecer y reaparecer|Свиток: исчезнуть и появиться|Schriftrolle: verschwinden und erscheinen|卷轴：消失再现|لفافة: اختفاء وظهور|पुस्ती: ग़ायब होकर लौटना|Rouleau : disparaître et reparaître
+Scroll: copies that turn to logs|Pergamino: copias que se vuelven troncos|Свиток: двойники-брёвна|Schriftrolle: Doppelgänger aus Holz|卷轴：分身化木|لفافة: نسخ تصير جذوعًا|पुस्ती: लट्ठे बनने वाली प्रतियाँ|Rouleau : copies qui deviennent bûches
+Scroll: throwing stars|Pergamino: estrellas arrojadizas|Свиток: метательные звёзды|Schriftrolle: Wurfsterne|卷轴：手里剑|لفافة: نجوم الرمي|पुस्ती: फेंकने वाले सितारे|Rouleau : étoiles de lancer
+Scroll: whirling orb|Pergamino: orbe giratorio|Свиток: вихревая сфера|Schriftrolle: wirbelnde Kugel|卷轴：旋转光球|لفافة: كرة دوّامة|पुस्ती: घूमता गोला|Rouleau : orbe tourbillonnant
+Scroll: water dragon|Pergamino: dragón de agua|Свиток: водяной дракон|Schriftrolle: Wasserdrache|卷轴：水龙|لفافة: تنين الماء|पुस्ती: जल ड्रैगन|Rouleau : dragon d’eau
+Red wish jewel|Joya roja|Красный самоцвет|Rotes Juwel|红宝玉|جوهرة حمراء|लाल इच्छा-रत्न|Joyau rouge
+Orange wish jewel|Joya naranja|Оранжевый самоцвет|Oranges Juwel|橙宝玉|جوهرة برتقالية|नारंगी इच्छा-रत्न|Joyau orange
+Yellow wish jewel|Joya amarilla|Жёлтый самоцвет|Gelbes Juwel|黄宝玉|جوهرة صفراء|पीला इच्छा-रत्न|Joyau jaune
+Green wish jewel|Joya verde|Зелёный самоцвет|Grünes Juwel|绿宝玉|جوهرة خضراء|हरा इच्छा-रत्न|Joyau vert
+Pale blue wish jewel|Joya celeste|Голубой самоцвет|Hellblaues Juwel|浅蓝宝玉|جوهرة سماوية|आसमानी इच्छा-रत्न|Joyau bleu pâle
+Blue wish jewel|Joya azul|Синий самоцвет|Blaues Juwel|蓝宝玉|جوهرة زرقاء|नीला इच्छा-रत्न|Joyau bleu
+Purple wish jewel|Joya morada|Фиолетовый самоцвет|Violettes Juwel|紫宝玉|جوهرة بنفسجية|बैंगनी इच्छा-रत्न|Joyau violet
+Water|Agua|Вода|Wasser|水|ماء|पानी|Eau
+Green tea|Té verde|Зелёный чай|Grüner Tee|绿茶|شاي أخضر|हरी चाय|Thé vert
+Rice ball|Bola de arroz|Рисовый шарик|Reisbällchen|饭团|كرة أرز|चावल का गोला|Boulette de riz
+Rice cake|Pastel de arroz|Рисовая лепёшка|Reiskuchen|年糕|كعكة أرز|चावल का केक|Gâteau de riz
+Dumplings on a stick|Bolitas en brocheta|Данго на палочке|Klößchen am Spieß|团子串|كرات أرز على عود|सींक पर दांगो|Boulettes en brochette
+Maki rolls|Rollos maki|Роллы маки|Maki-Rollen|卷寿司|لفائف ماكي|माकी रोल|Makis
+Buckwheat noodles|Fideos soba|Гречневая лапша|Buchweizennudeln|荞麦面|نودلز الحنطة السوداء|सोबा नूडल्स|Nouilles de sarrasin
+Grilled eel on rice|Anguila a la parrilla con arroz|Угорь на рисе|Gegrillter Aal auf Reis|鳗鱼饭|أنقليس مشوي على الأرز|चावल पर भुनी ईल|Anguille grillée sur riz
+Ramen|Ramen|Рамэн|Ramen|拉面|رامن|रामेन|Ramen
+Golden feast|Banquete dorado|Золотой пир|Goldenes Festmahl|黄金盛宴|وليمة ذهبية|सुनहरी दावत|Festin doré
+Golden taiyaki|Taiyaki dorado|Золотой тайяки|Goldenes Taiyaki|黄金鲷鱼烧|تاياكي ذهبي|सुनहरा तैयाकी|Taiyaki doré
+Gold leaf soba|Soba con pan de oro|Соба с золотом|Soba mit Blattgold|金箔荞麦面|سوبا بورق الذهب|स्वर्ण-पत्र सोबा|Soba à la feuille d’or
+# trail
+Traveller|Viajero|Путник|Reisender|旅人|مسافر|यात्री|Voyageur
+Apprentice|Aprendiz|Ученик|Lehrling|学徒|متدرب مبتدئ|शागिर्द|Apprenti débutant
+Disciple|Discípulo|Последователь|Jünger|弟子|مريد|शिष्य|Disciple
+Student|Estudiante|Студент|Schüler|学生|طالب|विद्यार्थी|Élève
+Scholar|Erudito|Учёный|Gelehrter|学者|عالم|विद्वान|Érudit
+Expert|Experto|Эксперт|Experte|行家|خبير|विशेषज्ञ|Expert
+Master|Maestro|Мастер|Meister|大师|معلّم|उस्ताद|Maître
+Sensei|Sensei|Сэнсэй|Sensei|先生|سينسي|सेंसेई|Sensei
+Grandmaster|Gran maestro|Гроссмейстер|Großmeister|宗师|المعلّم الأكبر|महागुरु|Grand maître
+Sovereign|Soberano|Владыка|Herrscher|霸主|سيّد|सम्राट|Souverain
+Immortal|Inmortal|Бессмертный|Unsterblicher|仙人|خالد|अमर|Immortel
+God|Dios|Бог|Gott|神|إله|देवता|Dieu
+Good morning! Lovely weather, isn’t it?|¡Buenos días! Qué buen tiempo, ¿verdad?|Доброе утро! Хорошая погода, правда?|Guten Morgen! Schönes Wetter, nicht?|早上好！天气真好啊。|صباح الخير! الطقس جميل أليس كذلك؟|सुप्रभात! मौसम अच्छा है, न?|Bonjour ! Beau temps, n’est-ce pas ?
+Yes, it is.|Sí, es verdad.|Да, верно.|Ja, stimmt.|是啊。|نعم، صحيح.|हाँ, सही है।|Oui, c’est vrai.
+Ribbit, ribbit. I am a frog.|Croac, croac. Soy una rana.|Ква-ква. Я лягушка.|Quak, quak. Ich bin ein Frosch.|呱呱。我是青蛙。|نقيق نقيق. أنا ضفدع.|टर्र-टर्र। मैं मेंढक हूँ।|Croâ, croâ. Je suis une grenouille.
+Hello! That mask is so cool!|¡Hola! ¡Qué chula esa máscara!|Привет! Какая классная маска!|Hallo! Die Maske ist echt cool!|你好！那面具真酷！|مرحبًا! هذا القناع رائع جدًا!|नमस्ते! वह मुखौटा कितना शानदार है!|Salut ! Trop cool, ce masque !
+Thanks!|¡Gracias, eh!|Спасибки!|Danke dir!|谢啦！|شكرًا لك!|शुक्रिया!|Merci bien !
+I’m sorry.|Lo siento.|Прошу прощения.|Es tut mir leid.|对不起。|آسف.|माफ़ कीजिए।|Je suis désolé.
+Tired? Have some tea.|¿Cansado? Tómate un té.|Устали? Выпейте чаю.|Müde? Trink einen Tee.|累了吧？喝杯茶。|متعب؟ اشرب بعض الشاي.|थक गए? चाय पी लो।|Fatigué ? Prends un thé.
+Thank you, I will. (before eating or drinking)|Gracias, con gusto. (antes de comer o beber)|Спасибо, с удовольствием. (перед едой)|Danke, gern. (vor dem Essen oder Trinken)|谢谢，那我不客气了。（吃喝之前）|شكرًا، بكل سرور. (قبل الأكل أو الشرب)|धन्यवाद, लेता हूँ। (खाने-पीने से पहले)|Merci, volontiers. (avant de manger ou boire)
+Kon, kon. Where are you going?|Kon, kon. ¿Adónde vas?|Кон-кон. Куда идёшь?|Kon, kon. Wohin gehst du?|空空。你去哪儿？|كون كون. إلى أين تذهب؟|कोन-कोन। कहाँ जा रहे हो?|Kon, kon. Où vas-tu ?
+I’m going to Kyoto.|Voy a Kioto.|Я иду в Киото.|Ich gehe nach Kyōto.|我去京都。|أنا ذاهب إلى كيوتو.|मैं क्योटो जा रहा हूँ।|Je vais à Kyoto.
+I like foxes.|Me gustan los zorros.|Я люблю лис.|Ich mag Füchse.|我喜欢狐狸。|أحب الثعالب.|मुझे लोमड़ियाँ पसंद हैं।|J’aime les renards.
+Fish from the sea is delicious, you know.|El pescado de mar está muy rico, ¿sabes?|Морская рыба вкусная, знаете.|Fisch aus dem Meer schmeckt gut, weißt du.|海里的鱼很好吃哦。|سمك البحر لذيذ كما تعلم.|समुद्र की मछली स्वादिष्ट होती है।|Le poisson de mer, c’est bon, tu sais.
+One, please.|Uno, por favor.|Одну, пожалуйста.|Einen, bitte.|请给我一条。|واحدة من فضلك.|एक दीजिए।|Un, s’il vous plaît.
+I’m alone.|Estoy solo.|Я один.|Ich bin allein.|我一个人。|أنا وحدي.|मैं अकेला हूँ।|Je suis seul.
+Do you have a cucumber? I love them.|¿Tienes un pepino? Me encantan.|Есть огурец? Обожаю их.|Hast du eine Gurke? Ich liebe sie.|有黄瓜吗？我最喜欢了。|هل لديك خيارة؟ أعشق الخيار.|खीरा है? मुझे बहुत पसंद है।|Tu as un concombre ? J’adore ça.
+Sorry, I don’t.|Lo siento, no tengo.|Извините, нет.|Tut mir leid, nein.|抱歉，没有。|آسف، ليس لدي.|माफ़ करना, नहीं है।|Désolé, je n’en ai pas.
+Yes, that’s right. I am a cucumber.|Sí, eso es. Soy un pepino.|Да, верно. Я огурец.|Ja, genau. Ich bin eine Gurke.|对，我是黄瓜。|نعم صحيح. أنا خيارة.|हाँ, सही। मैं खीरा हूँ।|Oui, c’est ça. Je suis un concombre.
+Welcome (as they say in Kyoto). Is it your first time in Kyoto?|Bienvenido (como dicen en Kioto). ¿Es tu primera vez en Kioto?|Добро пожаловать (по-киотски). Вы впервые в Киото?|Willkommen (wie man in Kyōto sagt). Bist du zum ersten Mal hier?|欢迎（京都话）。第一次来京都吗？|أهلًا (بلهجة كيوتو). أهذه أول مرة لك في كيوتو؟|स्वागत है (क्योटो बोली)। क्योटो पहली बार?|Bienvenue (à la mode de Kyoto). C’est ta première fois à Kyoto ?
+Yes, it’s my first time.|Sí, es la primera vez.|Да, впервые.|Ja, zum ersten Mal.|是的，第一次。|نعم، إنها المرة الأولى.|हाँ, पहली बार।|Oui, la première fois.
+No, two.|No, dos.|Нет, два.|Nein, zwei.|不，两个。|لا، اثنان.|नहीं, दो।|Non, deux.
+It’s going to rain. Do you have an umbrella?|Va a llover. ¿Tienes paraguas?|Будет дождь. Зонт есть?|Es wird regnen. Hast du einen Schirm?|要下雨了。你有伞吗？|ستمطر. هل لديك مظلة؟|बारिश होगी। छाता है?|Il va pleuvoir. Tu as un parapluie ?
+I have this straw hat.|Tengo este sombrero de paja.|У меня есть эта соломенная шляпа.|Ich habe diesen Strohhut.|我有这顶斗笠。|لدي قبعة القش هذه.|मेरे पास यह पुआल की टोपी है।|J’ai ce chapeau de paille.
+Rain is expensive.|La lluvia es cara.|Дождь дорогой.|Regen ist teuer.|雨很贵。|المطر غالٍ.|बारिश महँगी है।|La pluie est chère.
+Blblbl! Did I scare you?|¡Blblbl! ¿Te he asustado?|Бл-бл-бл! Испугался?|Blblbl! Hab ich dich erschreckt?|吐舌头！吓到你了吗？|بلبلبل! هل أخفتك؟|ब्लब्लब्ल! डर गए?|Blblbl ! Je t’ai fait peur ?
+You startled me!|¡Qué susto!|Напугал!|Hast du mich erschreckt!|吓我一跳！|لقد أفزعتني!|चौंका दिया!|Tu m’as fait sursauter !
+I’m hungry.|Tengo hambre.|Я голоден.|Ich habe Hunger.|我饿了。|أنا جائع.|मुझे भूख लगी है।|J’ai faim.
+Do you know the way? Go straight, then right.|¿Sabes el camino? Todo recto y luego a la derecha.|Знаете дорогу? Прямо, потом направо.|Kennst du den Weg? Geradeaus, dann rechts.|认识路吗？直走，然后右转。|أتعرف الطريق؟ مباشرة ثم يمينًا.|रास्ता पता है? सीधे, फिर दाएँ।|Tu connais le chemin ? Tout droit, puis à droite.
+I see. Thank you.|Ya veo. Gracias.|Понятно. Спасибо.|Verstehe. Danke.|知道了，谢谢。|فهمت. شكرًا.|समझ गया। धन्यवाद।|Je vois. Merci.
+Right is red.|La derecha es roja.|Правая сторона красная.|Rechts ist rot.|右边是红色的。|اليمين أحمر.|दायाँ लाल है।|La droite est rouge.
+Pompoko. The moon is beautiful tonight.|Pompoko. La luna está preciosa esta noche.|Помпоко. Луна сегодня прекрасна.|Pompoko. Der Mond ist heute Nacht schön.|嘭嘭叩。今晚月亮真美。|بومبوكو. القمر جميل الليلة.|पोमपोको। आज चाँद सुंदर है।|Pompoko. La lune est belle ce soir.
+It really is.|De verdad que sí.|И правда.|Das ist er wirklich.|真的呢。|حقًا.|सच में।|C’est bien vrai.
+It’s Monday.|Es lunes.|Сегодня понедельник.|Es ist Montag.|是星期一。|إنه الاثنين.|सोमवार है।|C’est lundi.
+Your Japanese is so good!|¡Qué bien hablas japonés!|Как хорошо вы говорите по-японски!|Dein Japanisch ist so gut!|你日语真好！|يابانيتك ممتازة!|आपकी जापानी कितनी अच्छी है!|Ton japonais est excellent !
+No, I still have a long way to go.|No, aún me queda mucho.|Нет, мне ещё далеко.|Nein, ich habe noch viel zu lernen.|哪里，还差得远呢。|لا، ما زال أمامي الكثير.|नहीं, अभी बहुत सीखना है।|Non, j’ai encore du chemin à faire.
+Yes, it’s Japanese.|Sí, es japonés.|Да, это японский.|Ja, das ist Japanisch.|是的，是日语。|نعم، إنها يابانية.|हाँ, यह जापानी है।|Oui, c’est du japonais.
+Welcome to the forest. Please walk quietly.|Bienvenido al bosque. Camina en silencio, por favor.|Добро пожаловать в лес. Ступайте тихо.|Willkommen im Wald. Bitte geh leise.|欢迎来到森林。请安静地走。|أهلًا في الغابة. امشِ بهدوء من فضلك.|वन में स्वागत है। कृपया शांति से चलें।|Bienvenue dans la forêt. Marche en silence.
+Yes, I’ll walk quietly.|Sí, caminaré en silencio.|Да, пойду тихо.|Ja, ich gehe leise.|好，我会轻轻走。|نعم، سأمشي بهدوء.|हाँ, शांति से चलूँगा।|Oui, je marcherai en silence.
+I eat the forest.|Me como el bosque.|Я ем лес.|Ich esse den Wald.|我吃森林。|آكل الغابة.|मैं वन खाता हूँ।|Je mange la forêt.
+I’ll give you a good price. Come and look.|Te hago buen precio. Ven a mirar.|Уступлю в цене. Подходите смотреть.|Ich mach dir einen guten Preis. Schau her.|便宜卖你，来看看吧。|سأعطيك سعرًا جيدًا. تعال وانظر.|सस्ते में दूँगा। आकर देखो।|Je te fais un bon prix. Viens voir.
+Then I’ll have a little look.|Pues echaré un vistazo.|Тогда взгляну немного.|Dann schaue ich kurz.|那我看一下。|إذن سألقي نظرة.|तो थोड़ा देख लेता हूँ।|Alors je jette un œil.
+It must be cheap.|Seguro que es barato.|Наверняка дёшево.|Das muss billig sein.|一定很便宜。|لا بد أنه رخيص.|ज़रूर सस्ता होगा।|Ça doit être bon marché.
+You there, young one, would you push my back? I’m too heavy to move.|Eh, joven, ¿me empujas por la espalda? Peso demasiado para moverme.|Эй, молодой, толкни меня в спину! Я слишком тяжёлая.|He, junger Mensch, schiebst du mich an? Ich bin zu schwer.|那边的年轻人，推推我的背好吗？我太重动不了。|أنت أيها الشاب، هلا دفعت ظهري؟ أنا أثقل من أن أتحرك.|अरे नौजवान, मेरी पीठ धकेलोगे? मैं हिल नहीं सकता, बहुत भारी हूँ।|Eh, jeunesse, tu me pousses le dos ? Je suis trop lourd.
+Sure. Here I go.|Claro. ¡Allá voy!|Конечно. Толкаю!|Klar. Los geht’s.|好，我推了哦。|بالطبع. ها أنا أدفع.|ज़रूर। लो, धकेलता हूँ।|Bien sûr. J’y vais.
+I’ve already been pushed.|A mí ya me han empujado.|Меня уже толкнули.|Ich wurde schon geschoben.|我已经被推了。|لقد دُفعت من قبل.|मुझे पहले ही धकेला जा चुका।|On m’a déjà poussé.
+Woe is me… (what ghosts say). You haven’t seen my sandals, have you?|Ay de mí… (lo que dicen los fantasmas). ¿Has visto mis sandalias?|О горе мне… (так говорят призраки). Вы не видели мои сандалии?|Weh mir … (so reden Gespenster). Hast du meine Sandalen gesehen?|我好恨啊…（鬼的台词）。你看见我的草鞋了吗？|يا ويلتي… (كما تقول الأشباح). هل رأيت صندلي؟|हाय रे… (भूतों की बोली)। मेरी चप्पलें देखीं?|Pauvre de moi… (ce que disent les fantômes). Tu n’as pas vu mes sandales ?
+Um, you don’t seem to have feet…|Esto… parece que no tienes pies…|Э-э… у вас, кажется, нет ног…|Äh, du scheinst keine Füße zu haben …|那个…你好像没有脚…|أمم، يبدو أنه لا قدمين لك…|अम्म, आपके तो पैर ही नहीं लगते…|Euh, tu n’as pas l’air d’avoir de pieds…
+Yes, they were delicious.|Sí, estaban riquísimas.|Да, были вкусные.|Ja, sie waren lecker.|嗯，很好吃。|نعم، كانت لذيذة.|हाँ, स्वादिष्ट थीं।|Oui, elles étaient délicieuses.
+“On a journey, a companion; in life, kindness.” Let’s walk together.|«En el viaje, compañía; en la vida, bondad». Caminemos juntos.|«В пути нужен спутник, в жизни — доброта». Пойдём вместе.|„Auf Reisen ein Gefährte, im Leben Güte.“ Gehen wir zusammen.|“旅途靠伴，处世靠情。”一起走吧。|«في السفر رفيق، وفي الحياة طيبة». لنمشِ معًا.|“सफ़र में साथी, जीवन में दया।” साथ चलें।|« En voyage, un compagnon ; dans la vie, la bonté. » Marchons ensemble.
+Yes, please, I’d like that.|Sí, me encantaría.|Да, с радостью.|Ja, sehr gern.|好，拜托了。|نعم، يسعدني ذلك.|हाँ, ज़रूर।|Oui, avec plaisir.
+I work at a travel agency.|Trabajo en una agencia de viajes.|Я работаю в турагентстве.|Ich arbeite im Reisebüro.|我在旅行社工作。|أعمل في وكالة سفر.|मैं ट्रैवल एजेंसी में काम करता हूँ।|Je travaille dans une agence de voyages.
+You must be tired. The bath is ready.|Estarás cansado. El baño está listo.|Вы устали. Ванна готова.|Du bist sicher müde. Das Bad ist bereit.|您累了吧，洗澡水烧好了。|لا بد أنك متعب. الحمام جاهز.|थक गए होंगे। स्नान तैयार है।|Tu dois être fatigué. Le bain est prêt.
+Then I’ll go in first, if I may.|Entonces, si me permite, entro primero.|Тогда я, с вашего позволения, первым.|Dann gehe ich, wenn ich darf, zuerst.|那我就先洗了。|إذن سأدخل أولًا إن سمحت.|तो इजाज़त हो तो पहले मैं।|Alors j’y vais le premier, si vous permettez.
+I want to drink the bath.|Quiero beberme el baño.|Хочу выпить ванну.|Ich möchte das Bad trinken.|我想喝洗澡水。|أريد شرب الحمام.|मुझे स्नान पीना है।|Je veux boire le bain.
+Let’s wrestle sumo! If you lose, I get a cucumber.|¡Luchemos al sumo! Si pierdes, me das un pepino.|Поборемся в сумо! Проиграешь — с тебя огурец.|Lass uns Sumo ringen! Verlierst du, bekomme ich eine Gurke.|来相扑吧！你输了就给我黄瓜。|لنتصارع سومو! إن خسرت فلي خيارة.|चलो सूमो लड़ें! हारे तो खीरा मेरा।|Un combat de sumo ! Si tu perds, j’ai un concombre.
+All right, I won’t lose!|¡Vale, no pienso perder!|Ладно, я не проиграю!|Gut, ich verliere nicht!|好，我不会输的！|حسنًا، لن أخسر!|ठीक है, मैं नहीं हारूँगा!|D’accord, je ne perdrai pas !
+Sumo is a painful-looking colour.|El sumo es de un color doloroso.|Сумо болезненного цвета.|Sumo hat eine schmerzhafte Farbe.|相扑是看着很疼的颜色。|السومو لون يبدو مؤلمًا.|सूमो दर्द भरा रंग है।|Le sumo est d’une couleur douloureuse.
+Hey mister, my cat can’t get down from the tree.|Oiga, señor, mi gato no puede bajar del árbol.|Дядя, мой кот не может слезть с дерева.|Du, mein Kater kommt nicht vom Baum herunter.|叔叔，我的猫从树上下不来了。|يا عم، قطتي لا تستطيع النزول من الشجرة.|अंकल, मेरी बिल्ली पेड़ से नहीं उतर पा रही।|Monsieur, mon chat n’arrive pas à descendre de l’arbre.
+It’s all right, I’ll help.|Tranquilo, te ayudo.|Всё хорошо, я помогу.|Keine Sorge, ich helfe dir.|没事，我来帮你。|لا بأس، سأساعدك.|कोई बात नहीं, मैं मदद करता हूँ।|Ne t’en fais pas, je vais t’aider.
+The cat helped me.|El gato me ayudó a mí.|Кот помог мне.|Der Kater hat mir geholfen.|猫帮了我。|القطة ساعدتني.|बिल्ली ने मेरी मदद की।|C’est le chat qui m’a aidé.
+Give me some fried tofu and I’ll tell you something good.|Dame tofu frito y te cuento algo bueno.|Дай жареного тофу, и я скажу кое-что хорошее.|Gib mir frittierten Tofu, dann verrate ich dir was Gutes.|给我油豆腐，我告诉你一件好事。|أعطني توفو مقليًا وسأخبرك بشيء جيد.|तला टोफ़ू दो तो अच्छी बात बताऊँ।|Donne-moi du tofu frit et je te dirai un secret.
+I’ll bring some next time.|La próxima vez te traigo.|В следующий раз принесу.|Nächstes Mal bringe ich welchen mit.|下次给你带来。|سأحضر بعضه المرة القادمة.|अगली बार ले आऊँगा।|J’en apporterai la prochaine fois.
+Fried tofu cannot be taught.|Al tofu frito no se le puede enseñar.|Жареный тофу нельзя научить.|Frittierter Tofu lässt sich nichts beibringen.|油豆腐是教不会的。|لا يمكن تعليم التوفو المقلي.|तले टोफ़ू को सिखाया नहीं जा सकता।|On ne peut rien apprendre au tofu frit.
+This river runs fast, so take care.|Este río baja rápido, ten cuidado.|Течение здесь быстрое, осторожно.|Der Fluss ist reißend, pass auf.|这条河水流很急，小心。|هذا النهر سريع الجريان، فاحذر.|इस नदी का बहाव तेज़ है, सँभलना।|Cette rivière est rapide, fais attention.
+Was the river late?|¿El río llegó tarde?|Река опоздала?|Kam der Fluss zu spät?|河迟到了吗？|هل تأخر النهر؟|क्या नदी देर से आई?|La rivière était en retard ?
+Are you a pilgrim? “If you’re in a hurry, take the long way.”|¿Eres peregrino? «Si tienes prisa, da un rodeo».|Вы паломник? «Спешишь — иди в обход».|Bist du ein Pilger? „Wenn du es eilig hast, mach einen Umweg.“|是巡礼者吗？“欲速则不达。”|أأنت حاج؟ «إن كنت مستعجلًا فاسلك الطريق الطويل».|तीर्थयात्री हो? “जल्दी हो तो लंबा रास्ता लो।”|Tu es pèlerin ? « Si tu es pressé, fais un détour. »
+I’ll go step by step, without rushing.|Iré paso a paso, sin prisas.|Пойду шаг за шагом, не спеша.|Ich gehe Schritt für Schritt, ohne Eile.|我会一步一步慢慢走。|سأمضي خطوة خطوة دون عجلة.|बिना जल्दबाज़ी, कदम-दर-कदम चलूँगा।|J’irai pas à pas, sans me presser.
+I am spinning in a hurry.|Estoy girando con prisa.|Я спешно вращаюсь.|Ich drehe mich eilig im Kreis.|我正急着转圈。|أدور على عجل.|मैं जल्दी में घूम रहा हूँ।|Je tourne en vitesse.
+Overtime again today. I wonder if I’ll make the last train.|Hoy otra vez horas extra. A ver si pillo el último tren.|Опять переработка. Успею ли на последний поезд?|Wieder Überstunden. Ob ich den letzten Zug erwische?|今天又加班，不知赶不赶得上末班车。|عمل إضافي مجددًا اليوم. ترى هل ألحق آخر قطار؟|आज फिर ओवरटाइम। आख़िरी ट्रेन मिलेगी या नहीं।|Encore des heures sup. J’aurai le dernier train ?
+You’ve worked hard. Don’t overdo it.|Buen trabajo. No te pases.|Вы хорошо потрудились. Не перенапрягайтесь.|Gute Arbeit. Übernimm dich nicht.|辛苦了，别太勉强。|أحسنت عملًا. لا ترهق نفسك.|बहुत मेहनत की। ज़्यादा मत खपो।|Bon courage. Ne forcez pas trop.
+Congratulations on your overtime.|Enhorabuena por las horas extra.|Поздравляю с переработкой.|Glückwunsch zu den Überstunden.|恭喜你加班。|تهانينا على العمل الإضافي.|ओवरटाइम की बधाई।|Félicitations pour vos heures sup.
+They say “a frog in a well doesn’t know the great ocean”, but I have seen the sea.|Dicen que «la rana del pozo no conoce el océano», pero yo he visto el mar.|Говорят, «лягушка в колодце не знает океана», а я видел море.|„Der Frosch im Brunnen kennt das Meer nicht“, heißt es. Ich habe es aber gesehen.|都说“井底之蛙不知大海”，我可是见过海的。|يقولون «ضفدع البئر لا يعرف المحيط»، لكنني رأيت البحر.|कहते हैं “कुएँ का मेंढक सागर नहीं जानता”, पर मैंने समुद्र देखा है।|« La grenouille du puits ignore l’océan », dit-on, mais moi j’ai vu la mer.
+Impressive. How was the sea?|Impresionante. ¿Cómo era el mar?|Впечатляет. И как море?|Beeindruckend. Wie war das Meer?|了不起。海怎么样？|مثير للإعجاب. كيف كان البحر؟|वाह। समुद्र कैसा था?|Impressionnant. Comment était la mer ?
+So wells are salty.|Así que los pozos son salados.|Значит, колодцы солёные.|Brunnen sind also salzig.|原来井是咸的。|إذن الآبار مالحة.|तो कुएँ खारे होते हैं।|Donc les puits sont salés.
+That grandchild of mine never even gets in touch.|Ese nieto mío ni me llama.|Внук мой даже не звонит.|Mein Enkelkind meldet sich nicht einmal.|我那孙子连个联系都没有。|حفيدي هذا لا يتصل بي حتى.|मेरा पोता तो ख़बर तक नहीं लेता।|Mon petit-fils ne donne même pas de nouvelles.
+I’m sure they’re just busy.|Seguro que está ocupado.|Наверняка просто занят.|Bestimmt hat es nur viel zu tun.|一定只是太忙了。|لا بد أنه مشغول فحسب.|ज़रूर बस व्यस्त होगा।|Il est sûrement juste occupé.
+Please contact me when the grandchild comes.|Avíseme cuando venga el nieto.|Сообщите мне, когда придёт внук.|Melden Sie sich, wenn das Enkelkind kommt.|孙子来了请联系我。|اتصل بي حين يأتي الحفيد.|पोता आए तो मुझे बताना।|Prévenez-moi quand le petit-fils viendra.
+If you cut trees, plant just as many.|Si cortas árboles, planta otros tantos.|Срубил деревья — посади столько же.|Fällst du Bäume, pflanze ebenso viele.|砍了多少树，就种多少树。|إن قطعت أشجارًا فازرع مثلها.|जितने पेड़ काटो, उतने लगाओ।|Si tu coupes des arbres, plantes-en autant.
+I promise.|Lo prometo.|Обещаю.|Ich verspreche es.|我保证。|أعدك.|वादा करता हूँ।|Je le promets.
+There’s too much of that to read.|Es demasiado para leer.|Слишком много читать.|Das ist zu viel zum Lesen.|太多了，读不完。|هذا كثير على القراءة.|पढ़ने को बहुत ज़्यादा है।|Il y en a trop à lire.
+“You can’t fight on an empty stomach.” Let’s eat first.|«Con el estómago vacío no se lucha». Comamos antes.|«На пустой живот не воюют». Сначала поедим.|„Mit leerem Magen kämpft man nicht.“ Essen wir zuerst.|“饿着肚子打不了仗。”先吃饭吧。|«لا قتال على معدة خاوية». لنأكل أولًا.|“भूखे पेट लड़ाई नहीं होती।” पहले खा लें।|« On ne se bat pas le ventre vide. » Mangeons d’abord.
+Let’s. I was just getting hungry.|Vamos. Justo me estaba entrando hambre.|Давайте. Я как раз проголодался.|Gern. Ich bekomme gerade Hunger.|好啊，我正好饿了。|هيا. كنت قد بدأت أجوع.|चलो। भूख लग ही रही थी।|Allons-y. J’avais justement faim.
+The lack of wars is a problem.|La falta de guerras es un problema.|Нехватка войн — это проблема.|Der Mangel an Kriegen ist ein Problem.|缺少战争是个问题。|قلة الحروب مشكلة.|युद्धों की कमी समस्या है।|Le manque de guerres est un problème.
+As night comes on, I grow lonelier…|Al caer la noche me siento más solo…|С приближением ночи мне всё тоскливее…|Wenn die Nacht kommt, werde ich einsamer …|夜越深，我越寂寞…|كلما حلّ الليل ازددت وحشة…|रात होते-होते अकेलापन बढ़ता है…|Quand la nuit tombe, je me sens plus seul…
+Shall we talk for a while?|¿Hablamos un rato?|Поговорим немного?|Wollen wir uns eine Weile unterhalten?|要不要聊一会儿？|هل نتحدث قليلًا؟|थोड़ी देर बात करें?|On parle un moment ?
+Night is sweet compared with day.|La noche es dulce comparada con el día.|Ночь слаще дня.|Die Nacht ist süß im Vergleich zum Tag.|和白天比，夜晚是甜的。|الليل حلو مقارنة بالنهار.|दिन की तुलना में रात मीठी है।|La nuit est sucrée comparée au jour.
+The exam results still aren’t out? My heart is pounding.|¿Aún no hay notas? El corazón me va a mil.|Результатов ещё нет? Сердце колотится.|Sind die Ergebnisse noch nicht da? Mein Herz klopft.|成绩还没出来？心怦怦跳。|لم تظهر النتائج بعد؟ قلبي يخفق.|नतीजे अभी नहीं आए? दिल धड़क रहा है।|Toujours pas de résultats ? J’ai le cœur qui bat.
+Yes, all we can do is wait.|Sí, solo queda esperar.|Да, остаётся только ждать.|Ja, wir können nur warten.|是啊，只能等了。|نعم، ليس لنا إلا الانتظار.|हाँ, बस इंतज़ार ही कर सकते हैं।|Oui, il n’y a plus qu’à attendre.
+I went out to the result.|Salí hacia el resultado.|Я вышел к результату.|Ich ging hinaus zum Ergebnis.|我出门去了成绩。|خرجت إلى النتيجة.|मैं नतीजे की ओर निकला।|Je suis sorti vers le résultat.
+I’m good at changing shape, but I can’t hide my tail.|Se me da bien transformarme, pero no puedo esconder la cola.|Превращаюсь я хорошо, но хвост спрятать не могу.|Verwandeln kann ich mich gut, nur den Schwanz nicht verstecken.|我擅长变身，就是藏不住尾巴。|أجيد التحول لكنني لا أستطيع إخفاء ذيلي.|रूप बदलने में माहिर हूँ, पर पूँछ नहीं छिपती।|Je me transforme bien, mais je ne peux pas cacher ma queue.
+“Hiding the head but not the tail,” as they say.|Lo de «esconder la cabeza y no la cola».|Как говорят, «голову спрятал, а хвост торчит».|„Den Kopf versteckt, den Schwanz nicht“, wie man sagt.|这就叫“藏头露尾”。|كما يقال: «يخفي الرأس وينسى الذيل».|इसी को कहते हैं “सिर छिपाया, पूँछ नहीं”।|« Cacher la tête mais pas la queue », comme on dit.
+I forgot to eat my tail.|Se me olvidó comerme la cola.|Я забыл съесть хвост.|Ich vergaß, meinen Schwanz zu essen.|我忘了吃尾巴。|نسيت أن آكل ذيلي.|मैं पूँछ खाना भूल गया।|J’ai oublié de manger ma queue.
+Thank you for coming all this way. Please mind your step.|Gracias por venir de tan lejos. Cuidado con el escalón.|Спасибо, что пришли издалека. Смотрите под ноги.|Danke, dass Sie so weit gekommen sind. Vorsicht, Stufe.|感谢远道而来，请小心脚下。|شكرًا لقدومك من بعيد. انتبه لخطواتك.|इतनी दूर आने का धन्यवाद। पैर सँभालकर रखें।|Merci d’être venu de si loin. Attention à la marche.
+Thank you for having me.|Gracias por recibirme.|Спасибо, что принимаете меня.|Danke für die Einladung.|承蒙招待。|شكرًا لاستضافتك.|बुलाने के लिए धन्यवाद।|Merci de me recevoir.
+How are your feet, are they well?|¿Y sus pies, están bien?|А ваши ноги здоровы?|Geht es Ihren Füßen gut?|您的脚身体好吗？|كيف حال قدميك، أهما بخير؟|आपके पैर कैसे हैं, ठीक तो?|Et vos pieds, ils vont bien ?
+For how long the manager talks, there’s nothing in it.|Con lo largo que habla el jefe, no dice nada.|Начальник говорит долго, а толку нет.|So lange der Chef auch redet, es steckt nichts dahinter.|部长讲那么久，却没什么内容。|على طول حديث المدير، لا شيء فيه.|मैनेजर जितना लंबा बोलते हैं, उतना कुछ होता नहीं।|Pour la longueur de ses discours, le chef ne dit rien.
+Now, now, someone will hear you.|Chis, que te van a oír.|Тише, услышат ведь.|Na, na, man könnte dich hören.|好了好了，会被人听见的。|مهلًا، سيسمعك أحد.|अरे अरे, कोई सुन लेगा।|Allons, on pourrait vous entendre.
+Is the manager long and empty?|¿El jefe es largo y hueco?|Начальник длинный и пустой?|Ist der Chef lang und hohl?|部长又长又空吗？|هل المدير طويل وفارغ؟|क्या मैनेजर लंबे और खाली हैं?|Le chef est-il long et vide ?
+“Three years on a stone” (patience pays). I’ve sat here three hundred.|«Tres años sobre una piedra» (la paciencia compensa). Yo llevo trescientos.|«Три года на камне» (терпение вознаграждается). Я сижу триста.|„Drei Jahre auf einem Stein“ (Geduld lohnt sich). Ich sitze schon dreihundert.|“石上三年”（功到自然成）。我坐了三百年。|«ثلاث سنوات على حجر» (الصبر يؤتي ثماره). أنا جالس منذ ثلاثمئة.|“पत्थर पर तीन साल” (सब्र का फल)। मैं तीन सौ से बैठा हूँ।|« Trois ans sur une pierre » (la patience paie). J’y suis depuis trois cents.
+I stand in awe.|Me quito el sombrero.|Преклоняюсь.|Ich verneige mich.|佩服佩服。|أنحني إجلالًا.|नतमस्तक हूँ।|Je m’incline.
+Stones melt in three years, don’t they.|Las piedras se derriten en tres años, ¿no?|Камни тают за три года, да?|Steine schmelzen in drei Jahren, nicht wahr.|石头三年就化了呢。|تذوب الحجارة في ثلاث سنوات أليس كذلك.|पत्थर तीन साल में पिघल जाते हैं, न।|Les pierres fondent en trois ans, n’est-ce pas.
+“One time, one meeting.” This encounter will never come again.|«Un momento, un encuentro». Este no volverá jamás.|«Одно время — одна встреча». Эта встреча не повторится.|„Eine Zeit, eine Begegnung.“ Diese kommt nie wieder.|“一期一会”，这次相遇不会再来。|«لقاء واحد في العمر». لن يتكرر هذا اللقاء.|“एक घड़ी, एक मुलाक़ात।” यह फिर नहीं आएगी।|« Une fois, une rencontre. » Celle-ci ne reviendra jamais.
+I shall treasure it.|La guardaré como un tesoro.|Я буду её беречь.|Ich werde sie in Ehren halten.|我会好好珍惜。|سأعتز به.|इसे सँजोकर रखूँगा।|Je la garderai précieusement.
+Then, see you at this same meeting.|Pues nos vemos en esta misma reunión.|Тогда увидимся на этом же собрании.|Dann bis zu derselben Sitzung.|那下次同一个会议见。|إذن أراك في الاجتماع نفسه.|तो इसी बैठक में मिलते हैं।|Alors à la même réunion.
+People aren’t what they seem. I wonder what face is under that mask.|Las apariencias engañan. ¿Qué cara habrá bajo esa máscara?|Внешность обманчива. Что за лицо под маской?|Der Schein trügt. Welches Gesicht steckt wohl unter der Maske?|人不可貌相。面具下是怎样的脸呢？|المظاهر خادعة. ترى أي وجه تحت ذلك القناع؟|लोग वैसे नहीं जैसे दिखते हैं। मुखौटे के नीचे कैसा चेहरा होगा?|Les apparences trompent. Quel visage se cache sous ce masque ?
+That is the one thing I can’t show you.|Eso es lo único que no puedo enseñar.|Вот это показать не могу.|Das ist das Einzige, was ich nicht zeigen kann.|只有这个不能给你看。|هذا هو الشيء الوحيد الذي لا أستطيع إظهاره.|बस यही नहीं दिखा सकता।|C’est la seule chose que je ne peux montrer.
+Under the mask is basement one.|Bajo la máscara está el sótano uno.|Под маской первый подвальный этаж.|Unter der Maske ist das erste Untergeschoss.|面具下面是地下一层。|تحت القناع القبو الأول.|मुखौटे के नीचे तहख़ाना नंबर एक है।|Sous le masque, c’est le premier sous-sol.
+Whether rain falls or stops is up to my heart.|Que llueva o escampe depende de mi corazón.|Идти дождю или нет — решает моё сердце.|Ob Regen fällt oder endet, liegt an meinem Herzen.|下雨停雨，全凭我心。|هطول المطر وتوقفه رهن بقلبي.|बारिश हो या रुके, मेरे मन पर है।|Que la pluie tombe ou cesse, c’est mon cœur qui décide.
+Please grant us welcome rain.|Concédanos una lluvia bienhechora.|Даруйте нам благодатный дождь.|Bitte schenkt uns segensreichen Regen.|请赐我们甘霖。|امنحنا غيثًا طيبًا.|हमें शुभ वर्षा दीजिए।|Accordez-nous une pluie bienfaisante.
+My heart gradually got wet.|Se me fue mojando el corazón.|Моё сердце постепенно промокло.|Mein Herz wurde allmählich nass.|我的心渐渐湿了。|ابتلّ قلبي شيئًا فشيئًا.|मेरा दिल धीरे-धीरे भीग गया।|Mon cœur s’est peu à peu mouillé.
+Since you’ve come this far, won’t you have one?|Ya que has venido hasta aquí, ¿no quieres uno?|Раз уж пришли, не угоститесь?|Wo du schon hier bist, möchtest du nicht einen?|难得来了，来一个吧？|ما دمت قد جئت إلى هنا، ألا تأخذ واحدًا؟|जब इतनी दूर आए हो, तो एक लो न?|Puisque tu es venu jusqu’ici, tu en prends un ?
+Then I’ll accept your kind offer.|Entonces acepto encantado.|Тогда с благодарностью приму.|Dann nehme ich das gern an.|那我就恭敬不如从命了。|إذن أقبل عرضك الكريم.|तो आपका आग्रह स्वीकार है।|Alors j’accepte volontiers.
+“Sekkaku” is rather expensive.|«Sekkaku» es bastante caro.|«Сэккаку» довольно дорогой.|„Sekkaku“ ist recht teuer.|“难得”挺贵的。|«سيكّاكو» غالٍ نوعًا ما.|“सेक्काकु” काफ़ी महँगा है।|« Sekkaku » est plutôt cher.
+I have no gadget that does your homework. Your own head is the best tool.|No tengo aparato que haga tus deberes. Tu cabeza es la mejor herramienta.|Нет у меня устройства для домашки. Лучший инструмент — ваша голова.|Ein Gerät für deine Hausaufgaben habe ich nicht. Dein Kopf ist das beste Werkzeug.|没有帮你写作业的道具。自己的脑袋才是最好的工具。|لا أملك جهازًا يحل واجبك. رأسك هو أفضل أداة.|होमवर्क करने वाला कोई यंत्र नहीं। अपना सिर ही सबसे अच्छा औज़ार है।|Je n’ai pas de gadget pour tes devoirs. Ta tête est le meilleur outil.
+You’re quite right. Think it through with me, please.|Tienes toda la razón. Piénsalo conmigo, por favor.|Вы совершенно правы. Подумайте со мной.|Völlig richtig. Denk bitte mit mir nach.|说得对。请和我一起想吧。|معك حق تمامًا. فكّر معي من فضلك.|बिल्कुल सही। कृपया मेरे साथ सोचिए।|Tu as raison. Réfléchis avec moi, s’il te plaît.
+Then lend me your head. Does it come off?|Pues préstame tu cabeza. ¿Se quita?|Тогда одолжите голову. Она снимается?|Dann leih mir deinen Kopf. Ist er abnehmbar?|那把脑袋借我。能拆下来吗？|إذن أعرني رأسك. هل ينفصل؟|तो अपना सिर उधार दो। निकलता है?|Alors prête-moi ta tête. Elle se détache ?
+My law exam is close. Why are contracts so hard to read?|Se acerca mi examen de Derecho. ¿Por qué los contratos son tan difíciles de leer?|Скоро экзамен по праву. Почему договоры так трудно читать?|Meine Juraprüfung naht. Warum sind Verträge so schwer zu lesen?|法律考试快到了。合同为什么这么难读？|اقترب امتحان القانون. لماذا العقود صعبة القراءة؟|क़ानून की परीक्षा पास है। अनुबंध पढ़ना इतना कठिन क्यों?|Mon examen de droit approche. Pourquoi les contrats sont-ils si durs à lire ?
+Take it one sentence at a time, and it starts to make sense.|Frase a frase, empieza a tener sentido.|Читайте по предложению, и смысл появится.|Satz für Satz ergibt es langsam Sinn.|一句一句读，就慢慢明白了。|خذها جملة جملة وسيبدأ المعنى بالظهور.|एक-एक वाक्य लें, समझ आने लगेगा।|Phrase par phrase, ça commence à avoir du sens.
+Let’s stamp it without reading.|Sellémoslo sin leer.|Поставим печать не читая.|Stempeln wir es ungelesen.|不读就盖章吧。|لنختمه دون قراءة.|बिना पढ़े मुहर लगा दें।|Tamponnons sans lire.
+The experiment failed, but the explosion was a lovely colour.|El experimento falló, pero la explosión tenía un color precioso.|Опыт не удался, но взрыв был красивого цвета.|Das Experiment ging schief, aber die Explosion hatte eine schöne Farbe.|实验失败了，不过爆炸的颜色很美。|فشلت التجربة لكن لون الانفجار كان جميلًا.|प्रयोग विफल रहा, पर धमाके का रंग सुंदर था।|L’expérience a raté, mais l’explosion avait une belle couleur.
+What matters is that nobody was hurt.|Lo importante es que nadie salió herido.|Главное, что никто не пострадал.|Hauptsache, niemand wurde verletzt.|没人受伤就好。|المهم أن أحدًا لم يُصب.|अहम यह है कि किसी को चोट नहीं आई।|L’essentiel, c’est que personne n’ait été blessé.
+Next time, let’s book a bigger venue.|La próxima vez, reservemos una sala mayor.|В следующий раз снимем зал побольше.|Nächstes Mal mieten wir einen größeren Saal.|下次订个更大的场地吧。|في المرة القادمة لنحجز قاعة أكبر.|अगली बार बड़ा हॉल बुक करें।|La prochaine fois, réservons une plus grande salle.
+Hey, is it true that if you rely on robots too much, you can’t do anything yourself?|Oye, ¿es verdad que si dependes demasiado de los robots no sabrás hacer nada solo?|А правда, что если слишком полагаться на роботов, сам ничего не сможешь?|Stimmt es, dass man nichts mehr selbst kann, wenn man sich zu sehr auf Roboter verlässt?|听说太依赖机器人，自己就什么都不会了，是真的吗？|أصحيح أن الاعتماد الزائد على الروبوتات يجعلك عاجزًا وحدك؟|क्या सच है कि रोबोट पर ज़्यादा निर्भर रहो तो ख़ुद कुछ नहीं कर पाते?|C’est vrai qu’à trop compter sur les robots, on ne sait plus rien faire ?
+It’s fine to rely on them, but practise yourself too.|Puedes apoyarte en ellos, pero practica tú también.|Полагаться можно, но и сам тренируйся.|Verlass dich ruhig auf sie, aber übe auch selbst.|可以依赖，但自己也要练习。|لا بأس بالاعتماد عليها لكن تدرّب بنفسك أيضًا.|भरोसा ठीक है, पर ख़ुद भी अभ्यास करो।|Tu peux compter sur eux, mais entraîne-toi aussi.
+It’s true. I’m a robot too.|Es verdad. Yo también soy un robot.|Правда. Я тоже робот.|Stimmt. Ich bin auch ein Roboter.|是真的，我也是机器人。|صحيح. أنا روبوت أيضًا.|सच है। मैं भी रोबोट हूँ।|C’est vrai. Moi aussi, je suis un robot.
+We say “two travelling together”: even alone, Kōbō Daishi walks beside you.|Decimos «dos viajan juntos»: aun solo, Kōbō Daishi camina contigo.|Мы говорим «путь вдвоём»: даже одному сопутствует Кобо Дайси.|Wir sagen „zu zweit unterwegs“: Auch allein geht Kōbō Daishi neben dir.|我们说“同行二人”：即使独行，弘法大师也与你同在。|نقول «اثنان يسافران معًا»: حتى وحدك، يسير كوبو دايشي بجانبك.|हम कहते हैं “दो साथ यात्री”: अकेले भी कोबो दाइशी साथ चलते हैं।|On dit « deux voyagent ensemble » : même seul, Kōbō Daishi marche avec toi.
+Those are heartening words. I’m deeply grateful.|Son palabras que dan ánimo. Se lo agradezco de corazón.|Ободряющие слова. Глубоко благодарен.|Das sind ermutigende Worte. Ich danke von Herzen.|真是令人鼓舞的话，衷心感谢。|كلمات مشجعة. أنا ممتن من قلبي.|हौसला देने वाले शब्द। दिल से आभारी हूँ।|Voilà des mots réconfortants. Merci du fond du cœur.
+The room rate for two hurts.|Duele pagar habitación para dos.|Цена номера на двоих кусается.|Der Zimmerpreis für zwei tut weh.|两个人的房费真让人心疼。|سعر الغرفة لشخصين مؤلم.|दो लोगों का किराया चुभता है।|Le prix de la chambre pour deux fait mal.
+“The able hawk hides its talons.” You are no ordinary person.|«El halcón hábil esconde las garras». No eres alguien corriente.|«Умелый ястреб прячет когти». Вы непростой человек.|„Der fähige Falke verbirgt die Krallen.“ Du bist kein gewöhnlicher Mensch.|“能鹰藏爪。”阁下绝非等闲之辈。|«الصقر الماهر يخفي مخالبه». لست شخصًا عاديًا.|“क़ाबिल बाज़ पंजे छिपाता है।” आप साधारण नहीं।|« Le faucon habile cache ses serres. » Tu n’es pas n’importe qui.
+Not at all, you flatter me.|En absoluto, me halaga.|Что вы, вы мне льстите.|Keineswegs, Sie schmeicheln mir.|哪里哪里，过奖了。|أبدًا، إنك تجاملني.|बिल्कुल नहीं, आप तारीफ़ कर रहे हैं।|Pas du tout, vous me flattez.
+I cut my nails yesterday.|Ayer me corté las uñas.|Вчера я подстриг ногти.|Gestern habe ich mir die Nägel geschnitten.|我昨天剪了指甲。|قصصت أظافري أمس.|मैंने कल नाख़ून काटे।|Je me suis coupé les ongles hier.
+Though the human world shifts, this forest has not changed in a thousand years.|Aunque el mundo humano cambie, este bosque lleva mil años igual.|Мир людей меняется, а этот лес тысячу лет прежний.|Mag die Menschenwelt sich wandeln, dieser Wald ist seit tausend Jahren gleich.|人世变迁，这片森林千年未改。|يتبدل عالم البشر وهذه الغابة لم تتغير منذ ألف عام.|मनुष्य की दुनिया बदले, यह वन हज़ार साल से वही है।|Le monde des hommes change, cette forêt reste la même depuis mille ans.
+Its stillness cleanses the heart.|Su quietud purifica el corazón.|Его тишина очищает сердце.|Seine Stille reinigt das Herz.|这份宁静洗涤心灵。|سكونها يطهّر القلب.|इसकी शांति मन को धो देती है।|Son calme purifie le cœur.
+How much is a thousand years’ rent?|¿Cuánto es el alquiler de mil años?|Сколько стоит аренда на тысячу лет?|Was kosten tausend Jahre Miete?|一千年的房租多少钱？|كم إيجار ألف سنة؟|हज़ार साल का किराया कितना?|Combien coûte un loyer de mille ans ?
+I know you must be busy, but won’t you stop for some tea? (Kyoto speech)|Estarás ocupado, pero ¿no paras a tomar un té? (habla de Kioto)|Знаю, вы заняты, но не выпьете ли чаю? (по-киотски)|Sie haben sicher zu tun, aber möchten Sie nicht auf einen Tee bleiben? (Kyōto-Dialekt)|您一定很忙，要不要喝杯茶再走？（京都话）|أعلم أنك مشغول، لكن ألا تتوقف لشرب الشاي؟ (لهجة كيوتو)|व्यस्त होंगे, पर चाय के लिए नहीं रुकेंगे? (क्योटो बोली)|Vous êtes sûrement occupé, mais un thé ? (parler de Kyoto)
+I gratefully accept your kindness.|Acepto su amabilidad con gratitud.|С благодарностью принимаю вашу доброту.|Ich nehme Ihre Freundlichkeit dankbar an.|承蒙好意，感激不尽。|أقبل لطفك بامتنان.|आपकी कृपा सधन्यवाद स्वीकार है।|J’accepte votre gentillesse avec gratitude.
+Busyness is cured in one dose.|El ajetreo se cura con una dosis.|Занятость лечится одной дозой.|Geschäftigkeit heilt eine einzige Dosis.|忙碌一剂就能治好。|يُشفى الانشغال بجرعة واحدة.|व्यस्तता एक ख़ुराक से ठीक होती है।|L’agitation se guérit en une dose.
+Do not end as “a dragon’s head and a snake’s tail”. Walk to the very end.|No acabes en «cabeza de dragón y cola de serpiente». Llega hasta el final.|Не кончай «головой дракона и хвостом змеи». Дойди до конца.|Ende nicht als „Drachenkopf und Schlangenschwanz“. Geh bis zum Schluss.|不可“虎头蛇尾”，要走到最后。|لا تنتهِ كـ«رأس تنين وذيل أفعى». امضِ حتى النهاية.|“ड्रैगन का सिर, साँप की पूँछ” बनकर मत रह जाना। अंत तक चलो।|Ne finis pas en « tête de dragon, queue de serpent ». Va jusqu’au bout.
+I’ll engrave it on my heart.|Lo grabaré en mi corazón.|Запечатлею в сердце.|Ich präge es mir ins Herz.|我会铭记在心。|سأنقشه في قلبي.|इसे दिल पर लिख लूँगा।|Je le graverai dans mon cœur.
+The snake’s tail was delicious.|La cola de serpiente estaba deliciosa.|Змеиный хвост был вкусный.|Der Schlangenschwanz war köstlich.|蛇尾很好吃。|كان ذيل الأفعى لذيذًا.|साँप की पूँछ स्वादिष्ट थी।|La queue de serpent était délicieuse.
+I’m terribly sorry to trouble you when you’re busy, but may I ask the way?|Lamento muchísimo molestarle con lo ocupado que está, pero ¿podría preguntarle el camino?|Простите, что отвлекаю от дел, но можно узнать дорогу?|Entschuldigen Sie vielmals die Störung, dürfte ich nach dem Weg fragen?|百忙之中打扰实在抱歉，可以向您问个路吗？|أعتذر بشدة عن إزعاجك وأنت مشغول، هل لي أن أسأل عن الطريق؟|व्यस्त समय में कष्ट के लिए क्षमा, क्या रास्ता पूछ सकता हूँ?|Je suis navré de vous déranger, puis-je vous demander mon chemin ?
+Certainly, if I can be of help.|Desde luego, si puedo ayudarle.|Конечно, если смогу помочь.|Gewiss, wenn ich helfen kann.|当然，如果我能帮上忙。|بالتأكيد، إن استطعت المساعدة.|अवश्य, अगर काम आ सकूँ।|Certainement, si je peux être utile.
+The road shrank with embarrassment.|El camino se encogió de vergüenza.|Дорога сжалась от стыда.|Der Weg schrumpfte vor Scham.|路羞愧得缩小了。|انكمش الطريق خجلًا.|रास्ता शर्म से सिकुड़ गया।|La route a rétréci de honte.
+Before I pass on, I wanted to see those cherry trees once more.|Antes de partir quería ver esos cerezos una vez más.|Прежде чем уйти, я хотел ещё раз увидеть те вишни.|Bevor ich gehe, wollte ich die Kirschbäume noch einmal sehen.|成佛之前，我想再看一次那樱花。|قبل أن أرحل أردت رؤية أشجار الكرز تلك مرة أخرى.|विदा होने से पहले उन चेरी के पेड़ों को एक बार और देखना चाहता था।|Avant de partir, je voulais revoir ces cerisiers.
+Spring is just around the corner. Let me take you.|La primavera está al caer. Déjeme llevarle.|Весна уже близко. Позвольте проводить вас.|Der Frühling steht vor der Tür. Ich bringe Sie hin.|春天快到了，我带您去。|الربيع على الأبواب. دعني آخذك.|वसंत बस आने को है। मैं आपको ले चलता हूँ।|Le printemps approche. Laissez-moi vous y mener.
+The cherry trees have passed on.|Los cerezos han pasado a mejor vida.|Вишни отошли в мир иной.|Die Kirschbäume sind verschieden.|樱花已经成佛了。|رحلت أشجار الكرز عن الدنيا.|चेरी के पेड़ चल बसे।|Les cerisiers ont trépassé.
+A body can be replaced with machinery, but no blueprint shows where the heart is.|Un cuerpo puede cambiarse por máquinas, pero ningún plano dice dónde está el corazón.|Тело можно заменить машиной, но ни один чертёж не покажет, где сердце.|Ein Körper lässt sich durch Maschinen ersetzen, aber kein Plan zeigt, wo das Herz sitzt.|身体可以换成机械，但没有图纸标明心在哪里。|يمكن استبدال الجسد بالآلات لكن لا مخطط يبيّن مكان القلب.|शरीर मशीन से बदल सकता है, पर कोई नक़्शा नहीं बताता कि मन कहाँ है।|Un corps se remplace par des machines, mais aucun plan ne montre où est le cœur.
+Isn’t the very fact that you wonder about it proof that you have one?|¿Que te lo preguntes no es ya prueba de que tienes uno?|Разве сам вопрос не доказывает, что оно у вас есть?|Ist nicht schon deine Frage der Beweis, dass du eines hast?|你会这样疑惑，不正证明你有心吗？|أليس تساؤلك ذاته دليلًا على أن لك قلبًا؟|क्या यह सोचना ही सबूत नहीं कि आपके पास मन है?|T’interroger n’est-il pas la preuve que tu en as un ?
+If it’s the blueprint, you’re holding it upside down.|El plano lo tienes al revés.|Чертёж вы держите вверх ногами.|Den Bauplan hältst du verkehrt herum.|图纸你拿倒了。|المخطط، إنك تمسكه مقلوبًا.|नक़्शा तो आप उल्टा पकड़े हैं।|Le plan, tu le tiens à l’envers.
+Just because a mind’s reading passes the limit, it doesn’t mean a crime was committed.|Que una lectura mental supere el límite no significa que haya delito.|Если показатель разума выше нормы, это не значит, что совершено преступление.|Nur weil ein Messwert des Geistes zu hoch ist, wurde noch kein Verbrechen begangen.|精神数值超标，并不等于犯了罪。|تجاوز قراءة العقل للحد لا يعني وقوع جريمة.|मन का माप सीमा से ऊपर हो, इसका मतलब अपराध हुआ नहीं।|Qu’une mesure mentale dépasse la limite ne prouve pas un crime.
+People should not be judged by numbers alone.|No se debe juzgar a las personas solo por números.|Людей нельзя судить лишь по числам.|Menschen darf man nicht nur nach Zahlen beurteilen.|不该只凭数字评判人。|لا ينبغي الحكم على الناس بالأرقام وحدها.|लोगों को सिर्फ़ अंकों से नहीं आँकना चाहिए।|On ne devrait pas juger les gens sur des chiffres.
+My weight is over the limit as well.|Mi peso también supera el límite.|Мой вес тоже выше нормы.|Mein Gewicht liegt auch über dem Grenzwert.|我的体重也超标了。|وزني أيضًا تجاوز الحد.|मेरा वज़न भी सीमा से ऊपर है।|Mon poids aussi dépasse la limite.
+If anything is permitted in the name of justice, it can no longer be called justice.|Si en nombre de la justicia todo vale, ya no puede llamarse justicia.|Если во имя справедливости позволено всё, это уже не справедливость.|Wenn im Namen der Gerechtigkeit alles erlaubt ist, ist es keine mehr.|若以正义之名什么都可以做，那就不能叫正义了。|إن أُبيح كل شيء باسم العدالة فلم تعد عدالة.|न्याय के नाम पर सब जायज़ हो, तो वह न्याय नहीं।|Si tout est permis au nom de la justice, ce n’en est plus.
+That is exactly why due process is needed.|Por eso mismo hace falta un proceso justo.|Именно поэтому нужна надлежащая процедура.|Genau deshalb braucht es ein ordentliches Verfahren.|正因如此才需要正当程序。|لهذا بالضبط نحتاج إلى إجراءات قانونية سليمة.|इसीलिए उचित प्रक्रिया ज़रूरी है।|C’est bien pourquoi il faut une procédure équitable.
+And who is this Mr Masayoshi? (正義 is also a man’s name)|¿Y quién es ese señor Masayoshi? (正義 también es un nombre)|А кто такой господин Масаёси? (正義 — ещё и мужское имя)|Und wer ist dieser Herr Masayoshi? (正義 ist auch ein Männername)|那么这位正义先生是谁？（正義也是男名）|ومن هو السيد ماسايوشي؟ (正義 اسم رجل أيضًا)|और ये मासायोशी जी कौन हैं? (正義 पुरुष का नाम भी है)|Et qui est ce monsieur Masayoshi ? (正義 est aussi un prénom)
+However clever artificial intelligence becomes, I’d like asking the questions to remain our job.|Por lista que se vuelva la IA, quiero que hacer preguntas siga siendo cosa nuestra.|Каким бы умным ни стал ИИ, пусть задавать вопросы останется нашим делом.|Wie klug KI auch wird, das Fragen soll unsere Aufgabe bleiben.|无论人工智能多聪明，我希望提问仍是我们的工作。|مهما بلغ ذكاء الآلة أود أن يبقى طرح الأسئلة مهمتنا.|एआई कितना भी होशियार हो, सवाल पूछना हमारा ही काम रहे।|Si maligne que devienne l’IA, poser les questions doit rester notre affaire.
+I agree. I wouldn’t want to hand over curiosity.|De acuerdo. La curiosidad no querría cederla.|Согласен. Любопытство я бы не отдал.|Stimmt. Die Neugier würde ich nicht hergeben.|同感，好奇心可不想让出去。|أوافقك. لا أريد التخلي عن الفضول.|सहमत। जिज्ञासा तो मैं किसी को न दूँ।|D’accord. Je ne céderais pas la curiosité.
+Then please ask the machine that question.|Pues pregúntale eso a la máquina.|Тогда спросите об этом машину.|Dann frag das bitte die Maschine.|那这个问题请去问机器。|إذن اطرح هذا السؤال على الآلة.|तो यह सवाल मशीन से पूछिए।|Alors posez cette question à la machine.
+Zzz…|Zzz…|Хр-р…|Zzz …|呼噜…|خخخ…|ख़र्र…|Zzz…
+Excuse me, please let me through.|Perdone, déjeme pasar.|Извините, пропустите меня.|Entschuldigung, lassen Sie mich durch.|不好意思，请让我过去。|عذرًا، دعني أمر.|माफ़ कीजिए, मुझे जाने दीजिए।|Pardon, laissez-moi passer.
+Excuse me, please eat.|Perdone, coma, por favor.|Извините, ешьте, пожалуйста.|Entschuldigung, essen Sie bitte.|不好意思，请吃。|عذرًا، كُل من فضلك.|माफ़ कीजिए, खाइए।|Pardon, mangez, s’il vous plaît.
+Mmm, I’m sleepy. What do you want?|Mmm, tengo sueño. ¿Qué quieres?|М-м, спать хочу. Чего тебе?|Mmm, ich bin müde. Was willst du?|嗯…好困。什么事？|ممم، أنا نعسان. ماذا تريد؟|ह्म्म, नींद आ रही है। क्या चाहिए?|Mmm, j’ai sommeil. Que veux-tu ?
+Could you let me through?|¿Me dejaría pasar?|Не пропустите ли меня?|Könnten Sie mich durchlassen?|能让我过去吗？|هل تسمح لي بالمرور؟|क्या मुझे जाने देंगे?|Pourriez-vous me laisser passer ?
+Could you pass by for me?|¿Podría pasar usted por mí?|Не пройдёте ли вы за меня?|Könnten Sie für mich vorbeigehen?|能替我过去吗？|هل تمر أنت بدلًا مني؟|क्या मेरे लिए आप निकल जाएँगे?|Pourriez-vous passer à ma place ?
+This is my place for a nap.|Este es mi sitio para la siesta.|Это моё место для дневного сна.|Das ist mein Platz für ein Nickerchen.|这是我午睡的地方。|هذا مكاني للقيلولة.|यह मेरी झपकी की जगह है।|C’est ma place pour la sieste.
+I’m sorry to disturb your rest, but could you possibly let me through?|Siento interrumpir su descanso, pero ¿tendría la bondad de dejarme pasar?|Простите, что тревожу ваш отдых, не могли бы вы меня пропустить?|Verzeihen Sie die Störung, könnten Sie mich wohl durchlassen?|打扰您休息很抱歉，能否请您让我过去？|آسف لإزعاج راحتك، هل تتكرم بالسماح لي بالمرور؟|आराम में ख़लल के लिए क्षमा, क्या मुझे जाने देने की कृपा करेंगे?|Navré de troubler votre repos, auriez-vous la bonté de me laisser passer ?
+Since I wish to rest, I’ll let you pass.|Como deseo descansar, le dejaré pasar.|Раз я желаю отдохнуть, пропущу вас.|Da ich mich ausruhen möchte, lasse ich Sie durch.|因为我想休息，就让您过去。|لأني أرغب في الراحة سأدعك تمر.|आराम करना चाहता हूँ, इसलिए आपको जाने दूँगा।|Comme je souhaite me reposer, je vous laisse passer.
+Do you have a travel pass? Here, take this.|¿Tienes pase? Toma, llévate este.|Есть пропуск? Вот, возьми.|Hast du einen Reisepass für den Weg? Hier, nimm.|有通行证吗？给你这个。|هل معك تصريح مرور؟ خذ هذا.|यात्रा-पास है? यह लो।|Tu as un laissez-passer ? Tiens, prends ça.
+I’m off. (said when leaving home)|Me voy. (se dice al salir de casa)|Я пошёл. (говорят, уходя из дома)|Ich gehe dann. (sagt man beim Verlassen des Hauses)|我走了。（出门时说）|أنا خارج. (تقال عند مغادرة المنزل)|मैं चला। (घर से निकलते समय कहते हैं)|J’y vais. (se dit en quittant la maison)
+You can’t go through the gate without a pass. Shall I give you one?|Sin pase no se cruza la puerta. ¿Te doy uno?|Без пропуска ворота не пройти. Дать тебе?|Ohne Pass kommst du nicht durchs Tor. Soll ich dir einen geben?|没有通行证过不了关。要我给你一张吗？|لا عبور للبوابة دون تصريح. هل أعطيك واحدًا؟|पास बिना द्वार पार नहीं होगा। एक दे दूँ?|Sans laissez-passer, pas de porte. Je t’en donne un ?
+Really? That’s a great help.|¿De verdad? Me salva la vida.|Правда? Очень выручите.|Wirklich? Das hilft mir sehr.|真的吗？太感谢了。|حقًا؟ هذا عون كبير.|सच? बड़ी मदद होगी।|Vraiment ? Ça m’aide beaucoup.
+Truly, the hand is a shape.|En verdad, la mano es una forma.|Воистину, рука есть форма.|Wahrlich, die Hand ist eine Form.|真的，手是形状。|حقًا، اليد شكل.|सचमुच, हाथ एक आकार है।|Vraiment, la main est une forme.
+Have you forgotten your travel pass? Please use this one, if you like.|¿Olvidó su pase? Use este, si le parece.|Забыли пропуск? Возьмите этот, если угодно.|Haben Sie Ihren Pass vergessen? Nehmen Sie gern diesen.|您忘带通行证了吗？不嫌弃的话请用这张。|هل نسيت تصريحك؟ استخدم هذا إن أحببت.|यात्रा-पास भूल गए? चाहें तो यह ले लें।|Avez-vous oublié votre laissez-passer ? Prenez celui-ci.
+That’s very kind. I’ll be sure to return it.|Qué amable. Se lo devolveré sin falta.|Вы очень добры. Обязательно верну.|Sehr freundlich. Ich gebe ihn sicher zurück.|您真好，我一定归还。|هذا لطف كبير. سأعيده بالتأكيد.|बड़ी कृपा। ज़रूर लौटा दूँगा।|C’est très aimable. Je vous le rendrai.
+You do not use lost property.|Los objetos perdidos no se usan.|Потерянными вещами не пользуются.|Fundsachen benutzt man nicht.|失物不能用。|لا تُستعمل المفقودات.|खोई चीज़ इस्तेमाल नहीं करते।|On n’utilise pas les objets trouvés.
+Strike while the iron is hot! Will you help me?|¡Al hierro candente, batir de repente! ¿Me ayudas?|Куй железо, пока горячо! Поможешь?|Man muss das Eisen schmieden, solange es heiß ist! Hilfst du mir?|趁热打铁！来帮我吧？|اطرق الحديد وهو ساخن! هل تساعدني؟|लोहा गरम है, मार दो हथौड़ा! मदद करोगे?|Il faut battre le fer tant qu’il est chaud ! Tu m’aides ?
+Yes, I’ll help.|Sí, ayudaré.|Да, помогу.|Ja, ich helfe.|好，我来帮忙。|نعم، سأساعد.|हाँ, मदद करूँगा।|Oui, je vais aider.
+Yes, I’ll eat the iron.|Sí, me como el hierro.|Да, съем железо.|Ja, ich esse das Eisen.|好，我吃铁。|نعم، سآكل الحديد.|हाँ, लोहा खाऊँगा।|Oui, je mange le fer.
+I’m making a sword, but I’m short of hands. Won’t you help me?|Estoy forjando una espada y me faltan manos. ¿Me echas una?|Делаю меч, а рук не хватает. Не поможете?|Ich schmiede ein Schwert, aber mir fehlen Hände. Hilfst du mir?|我在打刀，人手不够，能帮帮我吗？|أصنع سيفًا وتنقصني الأيدي. ألا تساعدني؟|तलवार बना रहा हूँ, हाथ कम हैं। मदद करोगे?|Je forge un sabre et je manque de bras. Tu m’aides ?
+Of course. What should I do?|Por supuesto. ¿Qué hago?|Конечно. Что делать?|Natürlich. Was soll ich tun?|当然。我该做什么？|بالطبع. ماذا أفعل؟|बेशक। क्या करूँ?|Bien sûr. Que dois-je faire ?
+I have two hands.|Tengo dos manos.|У меня две руки.|Ich habe zwei Hände.|我有两只手。|لدي يدان.|मेरे दो हाथ हैं।|J’ai deux mains.
+I must put my soul into this blade. I’m looking for someone to strike the second hammer.|Debo poner el alma en esta hoja. Busco a quien golpee el segundo martillo.|В этот клинок надо вложить душу. Ищу того, кто возьмёт второй молот.|In diese Klinge muss meine Seele. Ich suche jemanden für den zweiten Hammer.|要把灵魂注入这把刀。我在找抡第二锤的人。|عليّ أن أضع روحي في هذا النصل. أبحث عمّن يضرب بالمطرقة الثانية.|इस तलवार में आत्मा डालनी है। दूसरा हथौड़ा चलाने वाला चाहिए।|Je dois mettre mon âme dans cette lame. Je cherche qui frappera le second marteau.
+I’m still learning, but please let me strike.|Aún estoy aprendiendo, pero déjeme golpear.|Я ещё учусь, но позвольте мне ударить.|Ich lerne noch, aber lassen Sie mich schlagen.|我虽不成熟，请让我来打。|ما زلت أتعلم لكن اسمح لي أن أضرب.|अभी सीख रहा हूँ, पर मुझे चोट करने दें।|J’apprends encore, mais laissez-moi frapper.
+Uh-huh, I see, that’s right. (aizuchi: nodding along)|Ajá, ya veo, claro. (aizuchi: asentir al oír)|Угу, понятно, верно. (айдзути: поддакивание)|Aha, verstehe, genau. (Aizuchi: zustimmendes Nicken)|嗯嗯，原来如此，是啊。（附和）|أها، فهمت، صحيح. (آيزوتشي: إيماء المستمع)|हूँ, अच्छा, सही। (आइज़ुची: हामी भरना)|Oui, je vois, c’est vrai. (aizuchi : acquiescer)
+I can’t tell which medicine is which. Please look with me.|No sé qué medicina es cuál. Mírelas conmigo.|Не пойму, где какое лекарство. Посмотрите со мной.|Ich weiß nicht, welche Medizin welche ist. Schau bitte mit.|分不清哪个是哪个药，请和我一起看。|لا أميز أي دواء هو أيها. انظر معي من فضلك.|समझ नहीं आता कौन सी दवा कौन सी है। मेरे साथ देखिए।|Je ne sais plus quel remède est lequel. Regarde avec moi.
+Yes, please show me.|Sí, enséñemelas.|Да, покажите.|Ja, zeigen Sie mal.|好，请给我看。|نعم، أرني.|हाँ, दिखाइए।|Oui, montrez-moi.
+I like medicine.|Me gusta la medicina.|Я люблю лекарства.|Ich mag Medizin.|我喜欢药。|أحب الدواء.|मुझे दवा पसंद है।|J’aime les médicaments.
+All the labels fell off my herbs. Could you help me put them right?|Se me cayeron las etiquetas de las hierbas. ¿Me ayudas a ponerlas?|С трав отпали все ярлыки. Поможете вернуть их на место?|Alle Etiketten sind von den Kräutern gefallen. Hilfst du mir?|草药的标签全掉了，能帮我贴回去吗？|سقطت كل البطاقات عن أعشابي. هل تساعدني في إعادتها؟|जड़ी-बूटियों के सारे लेबल गिर गए। ठीक करने में मदद करोगे?|Toutes les étiquettes de mes herbes sont tombées. Tu m’aides ?
+Sure, let’s match them one by one.|Claro, vamos una por una.|Конечно, сопоставим по одной.|Klar, ordnen wir eins nach dem anderen zu.|好，一个一个对上吧。|بالتأكيد، لنطابقها واحدة واحدة.|ज़रूर, एक-एक करके मिलाते हैं।|Bien sûr, une par une.
+It has no name yet.|Aún no tiene nombre.|У него пока нет имени.|Es hat noch keinen Namen.|它还没有名字。|ليس له اسم بعد.|इसका अभी नाम नहीं है।|Ça n’a pas encore de nom.
+Mix up what they do, and medicine may turn to poison. Could you lend me your help sorting them?|Si se confunden sus efectos, la medicina puede ser veneno. ¿Me ayuda a clasificarlas?|Перепутаешь свойства, и лекарство станет ядом. Поможете разобрать?|Verwechselt man die Wirkung, wird Medizin zu Gift. Helfen Sie mir beim Sortieren?|弄错药效，药也会变成毒。能帮我分类吗？|إن اختلطت آثارها صار الدواء سمًا. هل تعينني على فرزها؟|असर गड्डमड्ड हो तो दवा ज़हर बन सकती है। छाँटने में मदद करेंगे?|Confondre leurs effets, et le remède devient poison. M’aideriez-vous à trier ?
+Let’s check them against each other carefully.|Comprobémoslas con cuidado.|Давайте внимательно сверим.|Vergleichen wir sie sorgfältig.|我们仔细核对吧。|لنقارنها بعناية.|ध्यान से मिलान करते हैं।|Vérifions-les avec soin.
+In for a penny, in for a pound, then.|Pues de perdidos al río.|Семь бед — один ответ.|Dann wer A sagt, muss auch B sagen.|那就一不做二不休。|إذن ما دمنا بدأنا فلنكمل حتى النهاية.|तो अब ओखली में सिर दिया तो क्या डर।|Alors, quitte à y être, allons jusqu’au bout.
+Shh! Quiet. Answer quickly.|¡Chis! Silencio. Responde rápido.|Тс-с! Тихо. Отвечай быстро.|Pst! Leise. Antworte schnell.|嘘！安静。快速回答。|صه! هدوء. أجب بسرعة.|श्श! चुप। जल्दी जवाब दो।|Chut ! Silence. Réponds vite.
+Yes, I’ll answer quickly.|Sí, responderé rápido.|Да, отвечу быстро.|Ja, ich antworte schnell.|好，我快速回答。|نعم، سأجيب بسرعة.|हाँ, जल्दी जवाब दूँगा।|Oui, je répondrai vite.
+Yes, I go to bed early.|Sí, me acuesto temprano.|Да, ложусь рано.|Ja, ich gehe früh ins Bett.|好，我早睡。|نعم، أنام مبكرًا.|हाँ, मैं जल्दी सोता हूँ।|Oui, je me couche tôt.
+A ninja’s eyes and ears must be quick. Want to try the training?|Los ojos y oídos del ninja son rápidos. ¿Quieres entrenar?|Глаза и уши ниндзя должны быть быстры. Попробуешь тренировку?|Augen und Ohren eines Ninja müssen flink sein. Willst du trainieren?|忍者要眼明耳快。要试试训练吗？|عينا النينجا وأذناه سريعة. أتجرب التدريب؟|निंजा की आँख-कान तेज़ होने चाहिए। अभ्यास करोगे?|L’œil et l’oreille du ninja sont vifs. Tu veux t’entraîner ?
+Yes, I’ll give it a try.|Sí, lo intentaré.|Да, попробую.|Ja, ich versuche es.|好，我试试。|نعم، سأجرب.|हाँ, कोशिश करूँगा।|Oui, je vais essayer.
+I’m hard of hearing.|Soy duro de oído.|Я плохо слышу.|Ich höre schwer.|我耳朵背。|سمعي ضعيف.|मुझे कम सुनाई देता है।|Je suis dur d’oreille.
+A moment’s doubt can cost your life. Let me test whether you can answer before the water falls.|Un instante de duda cuesta la vida. Veamos si respondes antes de que caiga el agua.|Миг сомнения стоит жизни. Проверим, ответишь ли, пока не упала вода.|Ein Moment des Zweifels kostet das Leben. Antwortest du, bevor das Wasser fällt?|一瞬的迟疑足以致命。看你能否在水落之前作答。|لحظة تردد قد تكلفك حياتك. لنرَ أتجيب قبل سقوط الماء.|पल भर का संशय जान ले सकता है। देखें पानी गिरने से पहले जवाब दे पाते हो या नहीं।|Un instant de doute peut coûter la vie. Voyons si tu réponds avant que l’eau tombe.
+That’s just what I want.|Es justo lo que quiero.|Именно этого я и хочу.|Genau das will ich.|正合我意。|هذا ما أريده تمامًا.|यही तो मैं चाहता हूँ।|C’est tout ce que je demande.
+Please let bygones be bygones.|Pelillos a la mar, por favor.|Кто старое помянет, тому глаз вон.|Lassen wir die Vergangenheit ruhen.|过去的事就让它过去吧。|لندع الماضي للماضي.|बीती बातें भूल जाइए।|Oublions le passé.
+Words are swords too. Let’s practise together.|Las palabras también son espadas. Practiquemos juntos.|Слова — тоже мечи. Потренируемся.|Auch Worte sind Schwerter. Üben wir zusammen.|语言也是剑。一起练习吧。|الكلمات سيوف أيضًا. لنتدرب معًا.|शब्द भी तलवार हैं। साथ अभ्यास करें।|Les mots aussi sont des sabres. Entraînons-nous.
+No, words are the sea.|No, las palabras son el mar.|Нет, слова — это море.|Nein, Worte sind das Meer.|不，语言是海。|لا، الكلمات بحر.|नहीं, शब्द समुद्र हैं।|Non, les mots sont la mer.
+Fill the gap in a sentence with one stroke. That is the sword of words. Will you try?|Llena el hueco de la frase de un tajo: esa es la espada de las palabras. ¿Pruebas?|Заполнить пропуск одним ударом — вот меч слова. Попробуешь?|Die Lücke im Satz mit einem Hieb füllen: Das ist das Schwert der Worte. Versuchst du es?|一刀填满句中的空缺，这就是言语之剑。要试吗？|املأ فراغ الجملة بضربة واحدة. ذلك سيف الكلمات. أتجرب؟|वाक्य की ख़ाली जगह एक वार में भरो। यही शब्दों की तलवार है। आज़माओगे?|Combler le vide d’une phrase d’un seul coup : voilà le sabre des mots. Tu essaies ?
+Please do teach me.|Enséñeme, se lo ruego.|Прошу, научите меня.|Bitte unterweisen Sie mich.|请务必教我。|أرجو أن تعلّمني.|कृपया अवश्य सिखाइए।|Je vous en prie, apprenez-moi.
+The gap is cold.|El hueco está frío.|Пропуск холодный.|Die Lücke ist kalt.|空缺很冷。|الفراغ بارد.|ख़ाली जगह ठंडी है।|Le vide est froid.
+Misjudge the distance of words, and it is you who gets cut. Mind every particle. Come!|Si mides mal la distancia de las palabras, el corte te lo llevas tú. Cuida cada partícula. ¡Ven!|Ошибёшься в дистанции слов — порежешься сам. Следи за каждой частицей. Начнём!|Wer den Abstand der Worte falsch misst, wird selbst getroffen. Achte auf jede Partikel. Komm!|看错言语的间距，被斩的是你自己。留意每个助词。来！|إن أخطأت مسافة الكلمات فأنت من يُجرح. انتبه لكل أداة. تعال!|शब्दों की दूरी ग़लत आँकी तो कटोगे तुम। हर विभक्ति पर ध्यान दो। आओ!|Juge mal la distance des mots, et c’est toi qui es touché. Soigne chaque particule. Viens !
+Now, a fair fight.|Bien, un combate limpio.|Что ж, честный бой.|Nun denn, ein fairer Kampf.|来，堂堂正正一决胜负。|هيا، نزال عادل.|चलो, निष्पक्ष मुक़ाबला।|Allons, un combat loyal.
+Particles may take the passenger seat.|Las partículas pueden ir de copiloto.|Частицы могут сесть рядом с водителем.|Partikel dürfen auf den Beifahrersitz.|助词可以坐副驾驶。|يمكن للأدوات الجلوس في المقعد الأمامي.|विभक्तियाँ बग़ल की सीट पर बैठ सकती हैं।|Les particules peuvent s’asseoir à l’avant.
+There are two gates. One is a lie.|Hay dos puertas. Una es mentira.|Двое ворот. Одни — ложь.|Es gibt zwei Tore. Eins ist eine Lüge.|有两道门，一道是假的。|هناك بوابتان. إحداهما كذبة.|दो द्वार हैं। एक झूठ है।|Il y a deux portes. L’une est un mensonge.
+Which one is real?|¿Cuál es la verdadera?|Какие настоящие?|Welches ist echt?|哪一道是真的？|أيهما الحقيقية؟|असली कौन सा है?|Laquelle est la vraie ?
+Are gates tasty?|¿Las puertas están ricas?|Ворота вкусные?|Schmecken Tore gut?|门好吃吗？|هل البوابات لذيذة؟|क्या द्वार स्वादिष्ट हैं?|Les portes ont-elles bon goût ?
+I love tricking people with words that look alike. I wonder if you can pass my gates.|Me encanta engañar con palabras parecidas. ¿Pasarás mis puertas?|Обожаю дурачить похожими словами. Пройдёшь мои ворота?|Ich täusche gern mit ähnlichen Wörtern. Schaffst du meine Tore?|我最爱用相似的词骗人。你能过我的门吗？|أحب خداع الناس بكلمات متشابهة. ترى أتعبر بواباتي؟|मिलते-जुलते शब्दों से छलना मुझे पसंद है। क्या मेरे द्वार पार करोगे?|J’adore tromper avec des mots qui se ressemblent. Passeras-tu mes portes ?
+You won’t fool me.|A mí no me engañas.|Меня не проведёшь.|Mich täuschst du nicht.|你骗不了我。|لن تخدعني.|मुझे नहीं छल पाओगे।|Tu ne m’auras pas.
+I look like a fox.|Me parezco a un zorro.|Я похож на лису.|Ich sehe aus wie ein Fuchs.|我长得像狐狸。|أشبه الثعلب.|मैं लोमड़ी जैसा दिखता हूँ।|Je ressemble à un renard.
+Nothing leads people astray like words that seem the same and are not. Now, which gate will you take?|Nada confunde tanto como palabras que parecen iguales y no lo son. ¿Qué puerta eliges?|Ничто так не сбивает, как слова, что кажутся одинаковыми. Какие ворота выберешь?|Nichts führt so in die Irre wie Wörter, die gleich scheinen und es nicht sind. Welches Tor nimmst du?|最迷惑人的，莫过于似是而非的词。来，你选哪道门？|لا شيء يضلل كالكلمات التي تبدو متشابهة وليست كذلك. أي بوابة تختار؟|एक जैसे दिखते पर अलग शब्दों जैसा भटकाव कुछ नहीं। कौन सा द्वार लोगे?|Rien n’égare comme des mots qui semblent pareils. Quelle porte prends-tu ?
+I’ll show you I can tell them apart.|Ya verás cómo las distingo.|Я покажу, что различаю их.|Ich beweise dir, dass ich sie unterscheiden kann.|我会分辨给你看。|سأريك أنني أميّز بينها.|मैं फ़र्क करके दिखाऊँगा।|Je te montrerai que je sais les distinguer.
+No need to turn me away at the gate.|No hace falta que me cierren la puerta en las narices.|Незачем давать мне от ворот поворот.|Man muss mich nicht am Tor abweisen.|不必让我吃闭门羹。|لا داعي لصدّي عند الباب.|मुझे द्वार से लौटाने की ज़रूरत नहीं।|Inutile de me fermer la porte au nez.
+A sentence is like a house. You build it in order.|Una frase es como una casa: se construye en orden.|Предложение как дом: строят по порядку.|Ein Satz ist wie ein Haus: Man baut der Reihe nach.|句子像房子，要按顺序建。|الجملة كالبيت، تُبنى بالترتيب.|वाक्य घर जैसा है, क्रम से बनता है।|Une phrase est comme une maison : on la bâtit dans l’ordre.
+What is the order?|¿Cuál es el orden?|Какой порядок?|Wie ist die Reihenfolge?|顺序是什么？|ما الترتيب؟|क्रम क्या है?|Quel est l’ordre ?
+The house is Saturday.|La casa es sábado.|Дом — это суббота.|Das Haus ist Samstag.|房子是星期六。|البيت يوم السبت.|घर शनिवार है।|La maison est samedi.
+Pillars first, or the roof? With sentences too, order matters. Give me a hand.|¿Pilares o tejado primero? En las frases el orden también importa. Échame una mano.|Сначала столбы или крыша? В предложениях порядок тоже важен. Помоги.|Erst die Pfeiler oder das Dach? Auch bei Sätzen zählt die Reihenfolge. Hilf mir.|先立柱还是先盖顶？句子也讲顺序。帮把手吧。|الأعمدة أولًا أم السقف؟ في الجمل أيضًا الترتيب مهم. ساعدني.|पहले खंभे या छत? वाक्यों में भी क्रम मायने रखता है। हाथ बँटाओ।|Les piliers d’abord, ou le toit ? Les phrases aussi ont un ordre. Aide-moi.
+Right, let’s start with the pillars.|Bien, empecemos por los pilares.|Хорошо, начнём со столбов.|Gut, fangen wir mit den Pfeilern an.|好，从柱子开始吧。|حسنًا، لنبدأ بالأعمدة.|ठीक, खंभों से शुरू करते हैं।|Bon, commençons par les piliers.
+I’m not lending any hands.|Yo no presto manos.|Рук я не одалживаю.|Ich verleihe keine Hände.|我不借手。|لا أعير يديّ.|मैं हाथ उधार नहीं देता।|Je ne prête pas mes mains.
+As wood is joined without nails, with words it is all in the fit. Let me see your skill.|Como la madera sin clavos, las palabras dependen del encaje. Muéstrame tu arte.|Как дерево соединяют без гвоздей, так и в словах всё решает подгонка. Покажи мастерство.|Wie Holz ohne Nägel kommt es bei Worten auf die Passung an. Zeig dein Können.|如木料无钉相接，言语也讲究榫卯。让我看看你的本事。|كما يُضم الخشب دون مسامير، فالكلمات بحسن تعاشقها. أرني مهارتك.|जैसे बिना कील लकड़ी जुड़ती है, शब्दों में भी जोड़ ही सब कुछ है। हुनर दिखाओ।|Comme le bois sans clous, tout est dans l’assemblage des mots. Montre ton art.
+Then I shall put it together before your eyes.|Entonces lo montaré ante sus ojos.|Тогда я соберу это у вас на глазах.|Dann setze ich es vor Ihren Augen zusammen.|那我就当面拼给您看。|إذن سأركّبه أمام عينيك.|तो आपकी आँखों के सामने जोड़ता हूँ।|Alors je l’assemblerai sous vos yeux.
+I was given a warning.|Me llamaron la atención.|Мне сделали замечание.|Ich wurde verwarnt.|我被警告了。|وُجّه إليّ تحذير.|मुझे चेतावनी दी गई।|On m’a donné un avertissement.
+Please listen closely to the sound.|Escuche bien el sonido, por favor.|Прислушайтесь к звуку.|Bitte hör genau auf den Klang.|请仔细听声音。|أنصت جيدًا إلى الصوت من فضلك.|कृपया ध्वनि ध्यान से सुनें।|Écoute bien le son, s’il te plaît.
+Yes, I’ll listen closely.|Sí, escucharé bien.|Да, буду слушать внимательно.|Ja, ich höre genau zu.|好，我仔细听。|نعم، سأنصت جيدًا.|हाँ, ध्यान से सुनूँगा।|Oui, j’écouterai bien.
+Yes, I write often.|Sí, escribo a menudo.|Да, я часто пишу.|Ja, ich schreibe oft.|好，我常常写。|نعم، أكتب كثيرًا.|हाँ, मैं अक्सर लिखता हूँ।|Oui, j’écris souvent.
+Words have high and low sounds, like a flute. Would you like to listen?|Las palabras tienen tonos altos y bajos, como una flauta. ¿Quieres oírlo?|У слов, как у флейты, есть высокие и низкие звуки. Хотите послушать?|Wörter haben hohe und tiefe Töne, wie eine Flöte. Möchtest du es hören?|言语像笛子一样有高低音。想听听吗？|للكلمات أصوات عالية ومنخفضة كالناي. أتود الاستماع؟|शब्दों में बाँसुरी जैसे ऊँचे-नीचे सुर होते हैं। सुनोगे?|Les mots ont des sons hauts et bas, comme une flûte. Tu veux écouter ?
+Yes, please let me hear.|Sí, déjeme oír.|Да, дайте послушать.|Ja, lassen Sie mich hören.|好，请让我听听。|نعم، دعني أسمع.|हाँ, सुनाइए।|Oui, faites-moi entendre.
+Flutes are too expensive for me.|Las flautas son muy caras para mí.|Флейты для меня слишком дороги.|Flöten sind mir zu teuer.|笛子太贵，我买不起。|النايات غالية عليّ.|बाँसुरी मेरे लिए बहुत महँगी है।|Les flûtes sont trop chères pour moi.
+“Bridge” and “chopsticks”: change the tune and it’s another word. Listen closely to the sound of the bamboo.|«Puente» y «palillos»: cambia el tono y es otra palabra. Atiende al sonido del bambú.|«Мост» и «палочки»: сменишь тон — другое слово. Вслушайтесь в звук бамбука.|„Brücke“ und „Stäbchen“: andere Tonhöhe, anderes Wort. Lausche dem Bambus.|“桥”和“筷子”：声调一变就是另一个词。侧耳倾听竹音吧。|«جسر» و«عودا أكل»: غيّر النغمة تصر كلمة أخرى. أصغِ إلى صوت الخيزران.|“पुल” और “चॉपस्टिक”: सुर बदला तो शब्द बदला। बाँस की ध्वनि पर कान दो।|« Pont » et « baguettes » : change l’air, c’est un autre mot. Écoute le son du bambou.
+I’ll still my heart and listen.|Sosegaré el corazón y escucharé.|Успокою сердце и послушаю.|Ich beruhige mein Herz und lausche.|我静下心来聆听。|سأهدّئ قلبي وأصغي.|मन शांत करके सुनूँगा।|J’apaiserai mon cœur et j’écouterai.
+I’ll cross from end to end by chopstick.|Cruzaré de punta a punta en palillos.|Перейду из конца в конец на палочках.|Ich überquere es von Ende zu Ende auf Stäbchen.|我用筷子从这头渡到那头。|سأعبر من طرف إلى طرف على عود أكل.|मैं चॉपस्टिक से इस छोर से उस छोर पार करूँगा।|Je traverserai d’un bout à l’autre en baguettes.
+Close your eyes, and read with your ears.|Cierra los ojos y lee con los oídos.|Закрой глаза и читай ушами.|Schließ die Augen und lies mit den Ohren.|闭上眼，用耳朵来读。|أغمض عينيك واقرأ بأذنيك.|आँखें बंद करो और कानों से पढ़ो।|Ferme les yeux et lis avec tes oreilles.
+Yes, I’ll try listening.|Sí, probaré a escuchar.|Да, попробую послушать.|Ja, ich versuche zuzuhören.|好，我听听看。|نعم، سأحاول الاستماع.|हाँ, सुनकर देखता हूँ।|Oui, je vais essayer d’écouter.
+Yes, I have ears.|Sí, tengo orejas.|Да, у меня есть уши.|Ja, ich habe Ohren.|好，我有耳朵。|نعم، لدي أذنان.|हाँ, मेरे कान हैं।|Oui, j’ai des oreilles.
+Listen to my words and write them just as they are. Your heart will grow calm.|Escucha mis palabras y escríbelas tal cual. Tu corazón se calmará.|Слушай мои слова и записывай как есть. Сердце успокоится.|Hör meine Worte und schreib sie genau so auf. Dein Herz wird ruhig.|听我的话，照样写下来，心会平静。|استمع إلى كلامي واكتبه كما هو. سيهدأ قلبك.|मेरे शब्द सुनो और वैसे ही लिखो। मन शांत होगा।|Écoute mes mots et écris-les tels quels. Ton cœur s’apaisera.
+Yes, I’ll try writing them.|Sí, probaré a escribirlas.|Да, попробую записать.|Ja, ich versuche sie zu schreiben.|好，我写写看。|نعم، سأحاول كتابتها.|हाँ, लिखकर देखता हूँ।|Oui, je vais essayer de les écrire.
+It is not written quietly.|No está escrito en silencio.|Это не написано тихо.|Es ist nicht leise geschrieben.|没有安静地写着。|ليس مكتوبًا بهدوء.|यह चुपचाप नहीं लिखा है।|Ce n’est pas écrit en silence.
+“To ask is a moment’s shame; not to ask, a lifetime’s.” Listen closely, and write down what you hear.|«Preguntar es vergüenza de un momento; no preguntar, de toda la vida». Escucha y anota lo que oigas.|«Спросить — стыд на миг, не спросить — на всю жизнь». Слушай и записывай услышанное.|„Fragen beschämt einen Moment, nicht fragen ein Leben lang.“ Hör genau zu und schreib es auf.|“问是一时之耻，不问是一生之耻。”仔细听，写下来。|«السؤال خجل لحظة، وتركه خجل عمر». أنصت واكتب ما تسمع.|“पूछना पल भर की शर्म, न पूछना उम्र भर की।” ध्यान से सुनो और लिखो।|« Demander, c’est la honte d’un instant ; ne pas demander, celle d’une vie. » Écoute et note.
+I’ll write down every single word.|Anotaré cada palabra.|Запишу каждое слово.|Ich schreibe jedes einzelne Wort auf.|我会一字不漏地记下。|سأدوّن كل كلمة.|एक-एक शब्द लिख लूँगा।|Je noterai chaque mot.
+I’ll let it go in one ear and out the other for life.|Me entrará por un oído y saldrá por el otro toda la vida.|Всю жизнь буду впускать в одно ухо и выпускать в другое.|Ein Leben lang geht es zum einen Ohr hinein, zum anderen hinaus.|我一辈子左耳进右耳出。|سيدخل من أذن ويخرج من الأخرى طوال حياتي.|उम्र भर एक कान से सुनकर दूसरे से निकालूँगा।|Ça entrera par une oreille et sortira par l’autre toute ma vie.
+Hey! Hand over your money!|¡Eh! ¡Suelta el dinero!|Эй! Гони деньги!|He! Her mit dem Geld!|喂！把钱交出来！|هيه! هات مالك!|ओए! पैसे निकालो!|Hé ! Donne ton argent !
+No!|¡No!|Нет!|Nein!|不要！|لا!|नहीं!|Non !
+Here you are, some tea.|Toma, un té.|Вот вам чай.|Bitte, ein Tee.|请喝茶。|تفضل، بعض الشاي.|यह लो, चाय।|Tiens, du thé.
+Don’t look. I am a shadow.|No mires. Soy una sombra.|Не смотри. Я тень.|Sieh nicht her. Ich bin ein Schatten.|别看。我是影子。|لا تنظر. أنا ظل.|मत देखो। मैं परछाईं हूँ।|Ne regarde pas. Je suis une ombre.
+I can see you.|Te veo.|Я тебя вижу.|Ich sehe dich.|我看得见你。|أراك.|मैं तुम्हें देख सकता हूँ।|Je te vois.
+If you want to pass, leave your money here.|Si quieres pasar, deja aquí tu dinero.|Хочешь пройти — оставь деньги.|Willst du durch, lass dein Geld hier.|想过去就把钱留下。|إن أردت المرور فاترك مالك هنا.|निकलना है तो पैसे यहीं छोड़ो।|Si tu veux passer, laisse ton argent ici.
+No, I won’t hand it over. Please get out of the way.|No, no pienso dárselo. Apártese.|Нет, не отдам. Уйдите с дороги.|Nein, das gebe ich nicht her. Geh aus dem Weg.|不给。请让开。|لا، لن أسلمه. ابتعد عن الطريق.|नहीं, नहीं दूँगा। रास्ते से हटो।|Non, je ne le donnerai pas. Écartez-vous.
+The bank is open until three.|El banco abre hasta las tres.|Банк открыт до трёх.|Die Bank hat bis drei geöffnet.|银行开到三点。|البنك مفتوح حتى الثالثة.|बैंक तीन बजे तक खुला है।|La banque est ouverte jusqu’à trois heures.
+I smell a human. Shall I eat you up?|Huelo a humano. ¿Te como?|Чую человека. Съесть тебя?|Ich rieche einen Menschen. Soll ich dich fressen?|闻到人味了。把你吃掉吧？|أشم رائحة إنسان. هل ألتهمك؟|इंसान की गंध आ रही है। खा जाऊँ तुम्हें?|Je sens un humain. Je te dévore ?
+I’ll beat you before I get eaten!|¡Te venceré antes de que me comas!|Я одолею тебя раньше!|Ich besiege dich, bevor du mich frisst!|被吃之前我先打倒你！|سأهزمك قبل أن تأكلني!|खाए जाने से पहले तुम्हें हराऊँगा!|Je te battrai avant d’être mangé !
+Thank you for the food.|Gracias por la comida, estaba rica.|Спасибо, было вкусно.|Danke für das Essen, es war gut.|感谢款待，很好吃。|شكرًا على الوجبة، كانت طيبة.|भोजन के लिए धन्यवाद, अच्छा था।|Merci pour le repas, c’était bon.
+Don’t you know the saying “an iron club to a demon” (stronger still)? Leave your treasure quietly!|¿No conoces el dicho «al demonio, un garrote de hierro»? ¡Deja tu tesoro y calla!|Знаешь поговорку «демону — железную дубину»? Отдавай сокровище!|Kennst du nicht „dem Dämon eine Eisenkeule“? Lass deinen Schatz hier!|没听过“如虎添翼”（鬼加铁棒）吗？乖乖留下宝物！|ألا تعرف المثل «هراوة حديد للشيطان»؟ اترك كنزك بهدوء!|“राक्षस को लोहे की गदा” कहावत नहीं सुनी? चुपचाप ख़ज़ाना रख दो!|Tu connais « au démon, une massue de fer » ? Laisse ton trésor sans bruit !
+If you come at me by force, I’ll take you on.|Si vienes por la fuerza, te haré frente.|Полезешь силой — дам отпор.|Kommst du mit Gewalt, stelle ich mich dir.|你若硬来，我就奉陪。|إن جئتني بالقوة فسأتصدى لك.|ज़ोर-ज़बरदस्ती करोगे तो मैं भिड़ूँगा।|Si tu viens en force, je te tiendrai tête.
+May I borrow the club?|¿Me prestas el garrote?|Можно одолжить дубину?|Darf ich mir die Keule leihen?|铁棒能借我吗？|هل لي أن أستعير الهراوة؟|क्या गदा उधार मिलेगी?|Je peux emprunter la massue ?
+To notice me, you must be no ordinary person. But this is as far as you go.|Si me has notado, no eres cualquiera. Pero hasta aquí has llegado.|Раз заметил меня, ты не прост. Но дальше не пройдёшь.|Wer mich bemerkt, ist kein gewöhnlicher Mensch. Aber hier ist Schluss.|能察觉我，你绝非凡人。但到此为止了。|من لاحظني ليس شخصًا عاديًا. لكن هذا آخر طريقك.|मुझे भाँप लिया, तो तुम साधारण नहीं। पर बस यहीं तक।|Pour m’avoir remarqué, tu n’es pas ordinaire. Mais tu t’arrêtes ici.
+That’s my line.|Eso debería decirlo yo.|Это мои слова.|Das wollte ich gerade sagen.|这话该我说。|هذا كلامي أنا.|यह तो मुझे कहना चाहिए।|C’est à moi de dire ça.
+It’s not free, there’s a charge.|No es gratis, se cobra.|Это не бесплатно, за плату.|Es ist nicht umsonst, es kostet.|不是免费的，要收费。|ليس مجانًا، هناك رسم.|मुफ़्त नहीं, पैसे लगेंगे।|Ce n’est pas gratuit, il y a un tarif.
+Rattle, rattle… Know the grudge of those who starved.|Clac, clac… Conoce el rencor de los que murieron de hambre.|Клац-клац… Познай обиду умерших от голода.|Klapper, klapper … Spüre den Groll der Verhungerten.|咔嗒咔嗒…尝尝饿死者的怨恨吧。|قرقعة… اعرف حقد من ماتوا جوعًا.|खड़खड़… भूख से मरने वालों का आक्रोश जानो।|Clac, clac… Connais la rancune des morts de faim.
+I’ll face you, so that you may rest in peace.|Te haré frente, para que descanses en paz.|Я встречу тебя, чтобы ты упокоился с миром.|Ich stelle mich dir, damit du in Frieden ruhst.|我来做你的对手，愿你安息。|سأواجهك كي ترقد بسلام.|मैं सामना करूँगा, ताकि तुम्हें शांति मिले।|Je t’affronte, pour que tu reposes en paix.
+All that trouble for nothing. (“broken bones for no gain”)|Tanto esfuerzo para nada. («huesos rotos en balde»)|Столько труда впустую. («сломанные кости зря»)|All die Mühe umsonst. („gebrochene Knochen für nichts“)|白费力气一场。（“骨折损”）|كل هذا العناء بلا طائل. («عظام مكسورة بلا مكسب»)|सारी मेहनत बेकार। (“हड्डी टूटी, लाभ नहीं”)|Tant de peine pour rien. (« des os brisés sans gain »)
+You don’t know your place. I’ll be taking that head.|No sabes cuál es tu sitio. Me llevaré esa cabeza.|Ты не знаешь своего места. Я заберу эту голову.|Du kennst deinen Platz nicht. Deinen Kopf nehme ich.|不知天高地厚。那颗头我收下了。|لا تعرف قدرك. سآخذ ذلك الرأس.|अपनी हैसियत नहीं जानते। वह सिर मैं ले जाऊँगा।|Tu ignores ta place. Je prendrai cette tête.
+I’m afraid I have no intention of giving up this head.|Me temo que no pienso entregar esta cabeza.|Боюсь, отдавать эту голову я не намерен.|Diesen Kopf gebe ich leider nicht her.|抱歉，这颗头我可不打算给你。|يؤسفني أنني لا أنوي التخلي عن هذا الرأس.|खेद है, यह सिर देने का मेरा इरादा नहीं।|Je crains de n’avoir aucune intention de céder cette tête.
+I’ve been so looking forward to seeing you.|Tenía muchas ganas de verle.|Я так ждал встречи с вами.|Ich habe mich so auf Sie gefreut.|我一直翘首盼望见到您。|كنت أتطلع بشوق إلى لقائك.|आपसे मिलने की बड़ी प्रतीक्षा थी।|J’avais tellement hâte de vous voir.
+The regret of hundreds moves these bones. Become part of us.|El pesar de cientos mueve estos huesos. Únete a nosotros.|Эти кости движимы скорбью сотен. Стань частью нас.|Das Bedauern von Hunderten bewegt diese Knochen. Werde Teil von uns.|数百人的遗憾驱动着这副骨头。成为我们的一部分吧。|حسرة المئات تحرك هذه العظام. صر جزءًا منا.|सैकड़ों का पछतावा इन हड्डियों को चलाता है। हममें मिल जाओ।|Le regret de centaines d’âmes meut ces os. Deviens l’un des nôtres.
+Allow me to cut those regrets short here.|Permítame poner fin aquí a esos pesares.|Позвольте прервать эту скорбь здесь.|Erlauben Sie, dass ich dieses Bedauern hier beende.|请容我在此斩断这份遗憾。|اسمح لي أن أقطع تلك الحسرات هنا.|उन पछतावों को यहीं समाप्त करने की अनुमति दें।|Permettez-moi de trancher ici ces regrets.
+I intend to work without sparing myself.|Pienso trabajar sin escatimar esfuerzos.|Намерен трудиться, не жалея сил.|Ich will arbeiten, ohne mich zu schonen.|我打算不辞辛劳地工作。|أنوي العمل دون ادخار جهد.|जी-जान से काम करने का इरादा है।|Je compte travailler sans ménager ma peine.
+We live in darkness and vanish in darkness: that is our law. I bear you no grudge, but you must disappear.|Vivimos en la oscuridad y en ella nos desvanecemos: es nuestra ley. No te guardo rencor, pero debes desaparecer.|Живём во тьме и исчезаем во тьме — таков наш закон. Зла не держу, но ты должен исчезнуть.|Wir leben im Dunkel und vergehen im Dunkel, das ist unser Gesetz. Kein Groll, doch du musst verschwinden.|生于暗影，灭于暗影，这是我们的规矩。与你无冤，但请你消失。|نعيش في الظلام ونختفي فيه، هذا قانوننا. لا أحمل لك ضغينة لكن عليك أن تختفي.|हम अँधेरे में जीते और उसी में मिटते हैं, यही नियम है। बैर नहीं, पर तुम्हें मिटना होगा।|Nous vivons et disparaissons dans l’ombre : telle est notre loi. Sans rancune, mais tu dois disparaître.
+I’m not so soft that you can cut me down blindly.|No soy tan blando como para caer a ciegas.|Я не так слаб, чтобы пасть от удара вслепую.|So leicht falle ich keinem Hieb im Dunkeln.|我可没弱到会被你胡乱砍倒。|لست لينًا لتقطعني خبط عشواء.|मैं इतना कमज़ोर नहीं कि अंधाधुंध वार से गिरूँ।|Je ne suis pas assez tendre pour tomber sous des coups à l’aveugle.
+Shall I turn on the light?|¿Enciendo la luz?|Включить свет?|Soll ich das Licht anmachen?|要开灯吗？|هل أشعل الضوء؟|बत्ती जला दूँ?|J’allume la lumière ?
+Three wishes have already been granted.|Ya se concedieron tres deseos.|Три желания уже исполнены.|Drei Wünsche wurden schon erfüllt.|三个愿望已经实现了。|تحققت ثلاث أمنيات بالفعل.|तीन इच्छाएँ पूरी हो चुकीं।|Trois vœux ont déjà été exaucés.
+Until the next time, no wish can be granted.|Hasta la próxima vez no se concederá ninguno.|До следующего раза желания не исполняются.|Bis zum nächsten Mal wird kein Wunsch erfüllt.|下一次之前，不能再许愿。|لا أمنية تُمنح حتى المرة القادمة.|अगली बार तक कोई इच्छा पूरी नहीं होगी।|Jusqu’à la prochaine fois, aucun vœu ne sera exaucé.
+I understand. I will come again.|Entiendo. Volveré.|Понимаю. Я вернусь.|Ich verstehe. Ich komme wieder.|明白了，我会再来。|أفهم. سأعود مجددًا.|समझ गया। फिर आऊँगा।|Je comprends. Je reviendrai.
+A second helping, please.|Repito, por favor.|Добавки, пожалуйста.|Noch eine Portion, bitte.|请再来一份。|حصة ثانية من فضلك.|एक बार और परोसिए।|Une deuxième part, s’il vous plaît.
+Until the next time, no wish can be granted. Gather the seven jewels.|Hasta la próxima vez no se concederá ninguno. Reúne las siete joyas.|До следующего раза желания не исполняются. Собери семь самоцветов.|Bis zum nächsten Mal wird kein Wunsch erfüllt. Sammle die sieben Juwelen.|下一次之前不能许愿。去集齐七颗宝玉吧。|لا أمنية حتى المرة القادمة. اجمع الجواهر السبع.|अगली बार तक कोई इच्छा नहीं। सात रत्न जुटाओ।|Aucun vœu jusqu’à la prochaine fois. Réunis les sept joyaux.
+Yes, I’ll gather all seven and come again.|Sí, reuniré las siete y volveré.|Да, соберу все семь и вернусь.|Ja, ich sammle alle sieben und komme wieder.|好，我集齐七颗再来。|نعم، سأجمع السبع وأعود.|हाँ, सातों जुटाकर फिर आऊँगा।|Oui, je réunirai les sept et reviendrai.
+Yes, I get up at seven.|Sí, me levanto a las siete.|Да, встаю в семь.|Ja, ich stehe um sieben auf.|好，我七点起床。|نعم، أستيقظ في السابعة.|हाँ, मैं सात बजे उठता हूँ।|Oui, je me lève à sept heures.
+The three wishes have already been granted.|Los tres deseos ya se han concedido.|Все три желания уже исполнены.|Die drei Wünsche wurden bereits erfüllt.|三个愿望都已经实现了。|تحققت الأمنيات الثلاث بالفعل.|तीनों इच्छाएँ पूरी हो चुकी हैं।|Les trois vœux ont déjà été exaucés.
+Until the next time comes, I can hear no more wishes. When the seven jewels are together, we shall meet again.|Hasta la próxima vez no puedo oír más deseos. Cuando las siete joyas estén juntas, nos veremos.|До следующего раза я не слышу желаний. Когда семь самоцветов соберутся, встретимся вновь.|Bis dahin kann ich keine Wünsche hören. Sind die sieben Juwelen vereint, sehen wir uns wieder.|时机到来前我不能再听愿望。七颗宝玉齐聚时，我们会再见。|حتى يحين الوقت لا أسمع أمنيات أخرى. حين تجتمع الجواهر السبع نلتقي ثانية.|अगले समय तक और इच्छाएँ नहीं सुन सकता। सातों रत्न साथ हों तब फिर मिलेंगे।|D’ici là, je n’entendrai plus de vœu. Quand les sept joyaux seront réunis, nous nous reverrons.
+I’ll gather them without fail and come back.|Las reuniré sin falta y volveré.|Непременно соберу их и вернусь.|Ich sammle sie ganz bestimmt und komme zurück.|我一定集齐再回来。|سأجمعها حتمًا وأعود.|उन्हें ज़रूर जुटाकर लौटूँगा।|Je les réunirai sans faute et reviendrai.
+We’ve gathered, so we’ll break up now.|Ya nos hemos reunido, así que nos disolvemos.|Мы собрались, теперь расходимся.|Wir haben uns versammelt, also gehen wir auseinander.|集合好了，现在解散。|اجتمعنا، فلنتفرق الآن.|हम इकट्ठे हो गए, अब बिखरते हैं।|Nous sommes réunis, alors séparons-nous.
+The three wishes have been heard and granted.|Los tres deseos fueron oídos y cumplidos.|Три желания услышаны и исполнены.|Die drei Wünsche wurden gehört und erfüllt.|三个愿望已听取并实现。|سُمعت الأمنيات الثلاث وتحققت.|तीनों इच्छाएँ सुनी और पूरी की गईं।|Les trois vœux ont été entendus et exaucés.
+Until the time is ripe, no further wish shall come true. Go on with your journey, and seek the seven jewels.|Hasta que llegue la hora no se cumplirá ningún otro. Sigue tu viaje y busca las siete joyas.|Пока не придёт срок, желания не сбудутся. Продолжай путь и ищи семь самоцветов.|Bis die Zeit reif ist, erfüllt sich kein weiterer Wunsch. Zieh weiter und such die sieben Juwelen.|时机未到，愿望不再实现。继续旅程，寻找七颗宝玉吧。|حتى يحين الأوان لن تتحقق أمنية أخرى. واصل رحلتك وابحث عن الجواهر السبع.|समय आने तक और कोई इच्छा पूरी न होगी। यात्रा जारी रखो और सात रत्न खोजो।|Tant que l’heure n’est pas venue, nul autre vœu ne s’accomplira. Poursuis ta route et cherche les sept joyaux.
+I’ll carve your words in my heart.|Grabaré sus palabras en mi corazón.|Ваши слова я высеку в сердце.|Ich ritze mir Ihre Worte ins Herz.|您的话我铭刻于心。|سأحفر كلماتك في قلبي.|आपके शब्द हृदय में अंकित करूँगा।|Je graverai vos paroles dans mon cœur.
+I’ll keep your words in the fridge.|Guardaré sus palabras en la nevera.|Ваши слова я положу в холодильник.|Ich bewahre Ihre Worte im Kühlschrank auf.|您的话我会放进冰箱。|سأحفظ كلماتك في الثلاجة.|आपके शब्द फ़्रिज में रखूँगा।|Je garderai vos paroles au frigo.
+Give me riches|Dame riquezas|Дай мне богатство|Gib mir Reichtum|给我财富|امنحني ثروة|मुझे धन दो|Donne-moi la richesse
+Give me strength|Dame fuerza|Дай мне силу|Gib mir Stärke|给我力量|امنحني قوة|मुझे शक्ति दो|Donne-moi la force
+Give me wisdom|Dame sabiduría|Дай мне мудрость|Gib mir Weisheit|给我智慧|امنحني حكمة|मुझे ज्ञान दो|Donne-moi la sagesse
+Give me a feast|Dame un banquete|Дай мне пир|Gib mir ein Festmahl|给我一场盛宴|امنحني وليمة|मुझे दावत दो|Donne-moi un festin
+# who
+Trainee|Cadete|Курсант|Rekrut|训练生|متدرب|प्रशिक्षु|Apprenti
+Mountain giant|Gigante de la montaña|Горный великан|Bergriese|山之巨人|عملاق الجبل|पर्वत दानव|Géant de la montagne
+Horse driver|Arriero|Погонщик|Pferdetreiber|赶马人|سائس الخيل|घोड़ा हाँकने वाला|Conducteur de cheval
+Blue demon|Demonio azul|Синий демон|Blauer Dämon|青鬼|شيطان أزرق|नीला राक्षस|Démon bleu
+Thunder demon|Demonio del trueno|Демон грома|Donnerdämon|雷鬼|شيطان الرعد|गरज राक्षस|Démon du tonnerre
+Android officer|Agente androide|Офицер-андроид|Android-Offizier|机器人警官|ضابط آلي|एंड्रॉइड अफ़सर|Agent androïde
+Iron Daruma|Daruma de hierro|Железный Дарума|Eiserner Daruma|铁达摩|داروما الحديدي|लौह दारुमा|Daruma de fer
+Law student|Estudiante de Derecho|Студент-юрист|Jurastudent|法学生|طالب حقوق|क़ानून का छात्र|Étudiant en droit
+Station clerk|Empleado de la estación|Служащий станции|Bahnangestellter|站务员|موظف المحطة|स्टेशन कर्मचारी|Agent de gare
+Shop assistant|Dependiente|Продавец|Verkäufer|店员|مساعد المتجر|दुकान सहायक|Vendeur
+Clerk|Oficinista|Служащий|Angestellter|职员|موظف|क्लर्क|Employé
+Bathhouse keeper|Encargado del baño|Смотритель бани|Badehauswärter|澡堂老板|صاحب الحمام|स्नानघर रखवाला|Tenancier du bain
+Coach|Entrenador|Тренер|Trainer|教练|المدرب|कोच|Entraîneur
+Shrine maiden|Doncella del santuario|Жрица святилища|Schreinmaid|巫女|خادمة المزار|मंदिर कन्या|Prêtresse du sanctuaire
+Actor|Actor|Актёр|Schauspieler|演员|ممثل|अभिनेता|Acteur
+Professor|Profesor|Профессор|Professor|教授|أستاذ|प्रोफ़ेसर|Professeur
+Lawyer|Abogada|Адвокат|Anwältin|律师|محامية|वकील|Avocate
+Researcher|Investigador|Исследователь|Forscher|研究员|باحث|शोधकर्ता|Chercheur
+Engineer|Ingeniero|Инженер|Ingenieur|工程师|مهندس|इंजीनियर|Ingénieur
+Boatman|Barquero|Лодочник|Fährmann|船夫|مراكبي|मल्लाह|Batelier
+Rickshaw runner|Corredor de rickshaw|Рикша|Rikschaläufer|人力车夫|جارّ العربة|रिक्शा वाला|Tireur de pousse-pousse
+Old lady|Anciana|Старушка|Alte Dame|老奶奶|سيدة عجوز|बूढ़ी महिला|Vieille dame
+Farmer|Campesino|Крестьянин|Bauer|农夫|مزارع|किसान|Paysan
+Child|Niño|Ребёнок|Kind|孩子|طفل|बच्चा|Enfant
+Fisherman|Pescador|Рыбак|Fischer|渔夫|صياد سمك|मछुआरा|Pêcheur
+Maiko, a young geisha|Maiko, una joven geisha|Майко, юная гейша|Maiko, eine junge Geisha|舞妓，年轻的艺伎|مايكو، غيشا شابة|माइको, युवा गेइशा|Maiko, jeune geisha
+Monk|Monje|Монах|Mönch|和尚|راهب|भिक्षु|Moine
+Merchant|Comerciante|Торговец|Händler|商人|تاجر|व्यापारी|Marchand
+Samurai|Samurái|Самурай|Samurai|武士|ساموراي|समुराई|Samouraï
+Innkeeper|Posadera|Хозяйка гостиницы|Wirtin|老板娘|صاحبة النزل|सराय मालकिन|Aubergiste
+Pilgrim|Peregrino|Паломник|Pilger|巡礼者|حاج|तीर्थयात्री|Pèlerin
+Office worker|Empleado de oficina|Офисный работник|Büroangestellter|上班族|موظف مكتب|दफ़्तर कर्मचारी|Employé de bureau
+Carpenter|Carpintero|Плотник|Zimmermann|木匠|نجار|बढ़ई|Charpentier
+Guard|Guardia|Стражник|Wache|守卫|حارس|पहरेदार|Garde
+Giant toad|Sapo gigante|Огромная жаба|Riesenkröte|大蟾蜍|علجوم عملاق|विशाल मेंढक|Crapaud géant
+Fox spirit|Espíritu zorro|Дух-лиса|Fuchsgeist|狐妖|روح الثعلب|लोमड़ी आत्मा|Esprit renard
+Kappa, a river spirit|Kappa, espíritu del río|Каппа, речной дух|Kappa, ein Flussgeist|河童，河中精怪|كابا، روح النهر|काप्पा, नदी की आत्मा|Kappa, esprit de rivière
+Tanuki|Tanuki|Тануки|Tanuki|狸猫|تانوكي|तानुकी|Tanuki
+Umbrella ghost|Paraguas fantasma|Зонтик-призрак|Schirmgespenst|唐伞妖|شبح المظلة|छाता भूत|Parapluie fantôme
+Ghost|Fantasma|Призрак|Gespenst|幽灵|شبح|भूत|Fantôme
+Guardian of the forest|Guardián del bosque|Хранитель леса|Hüter des Waldes|森林守护者|حارس الغابة|वन रक्षक|Gardien de la forêt
+Dragon|Dragón|Дракон|Drache|龙|تنين|ड्रैगन|Dragon
+Healer|Curandera|Целительница|Heilerin|药师|معالِجة|वैद्य|Guérisseuse
+Ninja|Ninja|Ниндзя|Ninja|忍者|نينجا|निंजा|Ninja
+Flute monk|Monje flautista|Монах-флейтист|Flötenmönch|虚无僧|راهب الناي|बाँसुरी भिक्षु|Moine flûtiste
+Bandit|Bandido|Разбойник|Räuber|山贼|قاطع طريق|डाकू|Bandit
+Shadow|Sombra|Тень|Schatten|影子|ظل|परछाईं|Ombre
+Red demon|Demonio rojo|Красный демон|Roter Dämon|赤鬼|شيطان أحمر|लाल राक्षस|Démon rouge
+Giant skeleton|Esqueleto gigante|Гигантский скелет|Riesenskelett|巨大骷髅|هيكل عظمي عملاق|विशाल कंकाल|Squelette géant
+Guide robot|Robot guía|Робот-гид|Führerroboter|导览机器人|روبوت مرشد|गाइड रोबोट|Robot guide
+Tourist|Turista|Турист|Tourist|游客|سائح|पर्यटक|Touriste
