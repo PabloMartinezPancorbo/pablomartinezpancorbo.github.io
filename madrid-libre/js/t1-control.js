@@ -8,6 +8,7 @@ import { shapes } from './t1-things.js';
 import { Mirror, polished } from './t1-floor.js';
 import { reach } from './people.js';
 import * as D from './t1-border.js';
+import { band } from './t1-metro-art.js';
 const PI = Math.PI, H = 3.72, wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), hyp = Math.hypot, pick = a => a[Math.random() * a.length | 0], rnd = (a, b) => a + Math.random() * (b - a);
 ROOMS.control = [44, 74, H, 'tile', '#e6dfcd'];
 const LANE = [-16, -9.5, -3, 3.5, 10], EU0 = -15.6, AL0 = 4.6, PITCH = 1.15, NM = 8, MZ = -19.5; // belts of the security check; first cabinet of each row of machines, and the line they stand on
@@ -32,6 +33,7 @@ Room.prototype.control = function () {
   const run = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]);
   // ---------- 1. the street doors and the readers of boarding passes
   for (const x of [-6, 0, 6]) { const f = F(x, Z1 - .12, PI); f.box('metal', 3.2, 2.6, .06, 0, 0, .04, '#8f928f').pic(lt('out', () => canvas(256, 208, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); const n = G.night > .5; g.addColorStop(0, n ? '#141b2c' : '#bfd6ea'); g.addColorStop(.62, n ? '#232a38' : '#e6e6dc'); g.addColorStop(.63, n ? '#1a1c20' : '#8d8f90'); g.addColorStop(1, n ? '#101114' : '#6d6f72'); x.fillStyle = g; x.fillRect(0, 0, w, h) }), .9), 2.96, 2.4, 0, 1.24, 0); for (const u of [-1.5, 0, 1.5]) f.box('metal', .07, 2.5, .08, u, 0, 0, '#6d7070'); use(x, Z1 - .9, 'Leave the airport', () => G.leave(), 1.5) }
+  { const f = F(X0 + .1, 32.6, PI / 2); f.box('metal', 3.2, 2.6, .1, 0, 0, .02, '#8f928f').box('dark', 2.8, 2.4, .12, 0, 0, 0, '#17191c'); f.pic(lt('mtr', () => band('#e07ab8'), 1.1), 5.4, .527, 0, 2.95, -.08); use(X0 + 1.1, 32.6, 'Walk to the metro', () => G.enter('airhall', { at: 'terminal', keep: 1 }), 2) }
   for (let i = 0; i < 7; i++) { const x = -4.5 + i * 1.5, f = F(x, 29.7, 0); f.box('metal', .24, .98, 1.5, 0, 0, .75, '#b9bcbb').box('dark', .26, .04, 1.54, 0, .98, .75, '#17191c').box('gloss', .16, .1, .2, 0, 1.01, .14, '#0f1113').box('glow', .1, .004, .1, 0, 1.112, .14, '#ff5a48').solid(0, .75, .26, 1.5); edge(F(x, 29.7, 0), .3, 0, 0, .5, 0) }
   for (const [a, b] of [[-22, -4.6], [4.6, 22]]) { const w = b - a, f = F((a + b) / 2, 29, 0); f.box('glass', w, 1.25, .02, 0, .05, 0).box('metal', w, .05, .05, 0, 1.3, 0, '#a9adad').solid(0, 0, w, .2); for (let u = -w / 2; u <= w / 2 + .1; u += w / 8) f.box('metal', .05, 1.32, .06, u, 0, 0, '#a9adad') }
   board('flt', D.filter, 4.4, .2, 0, 2.5, 29.4, 0); for (const x of [-13, 13]) board('exc', () => sign(1536, { i: ['info', 'plane'], a: 'd', en: 'Exclusive access', es: 'Acceso exclusivo' }), 2.6, 1 / 6, x, 2.62, 29, 0);
@@ -95,7 +97,7 @@ class Line { // a queue along a path, given from its head to its tail
   at(s) { let i = 1; while (i < this.p.length - 1 && this.l[i] < s) i++; const a = this.p[i - 1], b = this.p[i], t = Math.min(1, (s - this.l[i - 1]) / (this.l[i] - this.l[i - 1])); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, Math.atan2(a[0] - b[0], a[1] - b[1])] }
   get tail() { return this.p.at(-1) }
 }
-class Flow {
+export class Flow {
   constructor(R, G, state, mine) {
     this.R = R; this.G = G; this.state = state; this.A = []; this.u = 1; const mach = e => R.mach.filter(m => m.e == e && !m.shut); for (const l of R.lanes) l.busy = 0; for (const d of this.desk = DESK.filter(d => d[3]).map(([x, no, e]) => ({ x, no, e, busy: 0 }))) void d; void mine;
     this.sec = new Line([[-7, 20.9], [7, 20.9], [7, 22.6], [-7, 22.6], [-7, 24.3], [7, 24.3], [7, 26], [-7.2, 26]], R.lanes, (a, l) => this.lane(a, l));
