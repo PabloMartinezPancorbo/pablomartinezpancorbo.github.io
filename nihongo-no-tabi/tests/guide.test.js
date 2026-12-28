@@ -1,0 +1,6 @@
+const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path');
+const src = f => fs.readFileSync(path.join(__dirname, '../jlpt', f), 'utf8');
+test('a stick stirs dust, and only the water blade is blue as water', () => { const g = src('gear.js'), ink = id => g.match(new RegExp(`${id}: \\{[^}]*?ink: \\['(#\\w+)', '(#\\w+)', '(#\\w+)'`)).slice(1), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); for (const id of ['tsue', 'bokuto']) for (const c of ink(id)) { const [r, , b] = rgb(c); assert.ok(r > b * 1.3, `${id} ${c}`) } const [r, , b] = rgb(ink('mizu')[0]); assert.ok(b > r) });
+test('nobody in the street grows or shrinks', () => { const a = src('actors.js'), i = a.indexOf('  machi:'), s = a.slice(i, a.indexOf('\n', i)); assert.doesNotMatch(s, /scale\.set/) });
+test('prices and rewards are in yen', () => { for (const f of ['shop.js', 'quest.js', 'duel.js']) assert.doesNotMatch(src(f), /\d coins\b|\} coins\b/, f) });
+test('the tour lights things that exist, and can be replayed', () => { const g = src('guide.js'), j = src('journey.js') + src('quest.js'); for (const c of ['q-steps', 'jj-pocket', 'jj-stats', 'jj-book', 'jj-stamps', 'jj-sub', 'jj-sheet', 'q-next']) { assert.ok(g.includes(c), c); assert.ok(j.includes(c), c) } assert.equal(j.match(/Replay the tutorial/g).length, 2) });

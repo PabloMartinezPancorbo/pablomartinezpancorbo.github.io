@@ -2,7 +2,7 @@
 // Every builder draws near the origin, facing +z, about six metres wide. `fx` holds how much a point sways in the wind, and how much it glows.
 import * as T from './vendor/three.module.min.js';
 import { REAL } from './monuments.js?v=3';
-import { NOW } from './modern.js?v=2';
+import { NOW } from './modern.js?v=3';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z), lerp = T.MathUtils.lerp;
 const INK = '#2a2547', WOOD = '#8a5a3c', DARK = '#4a3040', RED = '#d8402f', GOLD = '#f0b63c', PAPER = '#fff2d6', STONE = '#8f93ab', TILE = '#343a78', WHITE = '#fbf6ee', LEAF = '#3f7a68', PINE = '#2f5a5c', EARTH = '#8d7a68';
 
@@ -47,7 +47,7 @@ export function kit(seed = 7) {
 }
 
 const SAKURA = ['#f08cab', '#ffe1ea'], MAPLE = ['#b72a26', '#ff8a3a'], bowl = [[.02, 0], [.3, .02], [.34, .1], [.62, .34], [.74, .62], [.7, .63], [.57, .36], [.05, .12]];
-const people = (k, x, z, col, s = 1, y = 0) => { k.turn([[.26, 0], [.24, .4], [.2, .75], [.1, .95]], col, { p: [x, y, z], k: s, n: 12 }); k.ball(.15, '#f3cdb2', { p: [x, y + 1.08 * s, z], k: s }); k.cone(.36, .2, '#e8c07a', { p: [x, y + 1.26 * s, z], k: s, n: 16 }) };
+const people = (k, x, z, col, s = 1, y = 0) => { k.turn([[.26, 0], [.24, .4], [.2, .75], [.1, .95]], col, { p: [x, y, z], k: s, n: 12 }); k.ball(.15, '#f3cdb2', { p: [x, y + 1.08 * s, z], k: s }); for (const a of [-1, 1]) k.ball(.024, INK, { p: [x + a * .055 * s, y + 1.1 * s, z + .138 * s], k: s }).ball(.028, '#f0a08a', { p: [x + a * .095 * s, y + 1.045 * s, z + .112 * s], k: [s, s * .7, s * .4] }); k.box(.06, .014, .02, '#a8483a', { p: [x, y + 1.025 * s, z + .143 * s], k: s }); k.cone(.34, .2, '#e8c07a', { p: [x, y + 1.3 * s, z - .02 * s], r: [-.16, 0, 0], k: s, n: 16 }) };
 // each builder: (k, arg, kit options) -> draws; `sea: true` on the left, in the water
 export const BUILD = {
   bridge(k) { for (let i = -9; i <= 9; i++) { const y = 1.5 * Math.cos(i / 9 * 1.45); k.box(1.9, .14, .44, ['#a9683f', '#d99a63'], { p: [i * .42, y, 0], r: [0, PI / 2, -i / 9 * .34 * 0] }); if (i % 3 === 0) for (const z of [-.95, .95]) { k.cyl(.09, .1, 1, RED, { p: [i * .42, y + .45, z], n: 9 }); k.turn([[.1, 0], [.14, .1], [.1, .22], [.02, .34]], GOLD, { p: [i * .42, y + .95, z], n: 10 }) } } for (const z of [-.95, .95]) for (const h of [.4, .78]) k.tube(Array.from({ length: 11 }, (_, i) => { const u = (i - 5) / 5; return [u * 3.8, 1.5 * Math.cos(u * 1.45) + h, z] }), .06, RED); k.water(8, 3.6) },
