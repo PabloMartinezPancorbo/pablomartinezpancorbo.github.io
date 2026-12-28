@@ -22,6 +22,7 @@ The whole city is open, about 23 x 25 km: Barajas, Vallecas, Ciudad Universitari
 - **Climb real hills.** Heights across the city are real: survey levels under the buildings and the Copernicus elevation model for parks, valleys and open land. Slopes slow you down on foot, by bike and by car. The map has an elevation view with contours every 20 m, your altitude and that of your destination.
 - **Look at the ground.** Watered lawns, straw-coloured grass and sandy lots, worn and patched asphalt, stained paving, and blades of grass and stones around your feet.
 - **Walk on the pitch of the Bernabéu,** or climb to its top tier.
+- **Walk through Barajas T1.** The airside hall after passport control, rebuilt from photos: departures boards that follow the clock, the walk-through duty free, escalators and stone stairs, gates B21 to B29, cafés, the VAT refund desk and a few hundred travellers with their cases, all reflected in the polished floor. Pick *Aeropuerto T1-T2-T3* on the title screen, open `?go=t1`, or use the door outside. The files are `js/t1*.js`.
 - **See the landmarks further out.** The Metropolitano, Torrespaña, the Moncloa lighthouse, and Barajas with its waving roofs, parked jets, take-offs and landings.
 - **Notice where you are.** Who you meet changes with the neighbourhood: Lavapiés, Usera, the south and the barrio de Salamanca each have their own mix. Around Diego de León, Sainz de Baranda and the Retiro many dress in classic Madrid "pijo": quilted gilets, chinos, blazers, a jumper over the shoulders, silk scarves. Parks have runners and road cyclists.
 - **Look up.** Streets change with the neighbourhood: lime render and balconies in Lavapiés and La Latina, brick and limestone with glazed bays and slate mansards in Chamberí and Salamanca, a few neo-Mudéjar fronts, ochre blocks with green awnings and closed-in terraces in the south, towers of the seventies, white blocks in Sanchinarro and Valdebebas. Which building gets which front is a guess from its type and place, not a survey.
@@ -246,6 +247,7 @@ Heights join two sources: the ground level of every building in the city's surve
 - Bus lines cover the centre, Plaza de Castilla and two lines at Moncloa, not the whole city. Green lines have one or two stops in Madrid and end at the edge of the map. Their fares are approximate. At the interchange, most green lines follow the road of a neighbouring line, and lines 27, 49 and 174 are signed but cannot be boarded.
 - The towers and the stadium follow survey heights and photographs. Lobbies, offices and sky bars are invented, and tenants' names are left out.
 - The mix of people in each neighbourhood is a design choice, not census data.
+- Barajas T1: distances are estimated from photos, shop names and adverts are invented, and passport control, the upper lounge and the floor below cannot be visited.
 - Street names are missing where the source has none, as on some airport roads.
 - In the opening film, coasts, relief and colour are data. The fields, town outlines and ring roads close to Madrid are drawn, not photographed.
 - Tested in a simulated browser, at phone and desktop sizes, more than on real phones.
