@@ -4,7 +4,7 @@ const CORE = 'tabi-core', AUDIO = 'tabi-audio', HOME = new URL('./', self.locati
 const plain = r => new Response(r.body, { status: 200, headers: r.headers });
 // everything the page needs, found by reading the page and then each file it names
 const NAMES = /(?:src|href)="((?:jlpt|icons)\/[^"]+|app\.[a-z]+[^"]*)"|(?:from|import)\s*\(?\s*'(\.{1,2}\/[^'"`$]+?\.js(?:\?v=\d+)?)'|new URL\([`'](?!audio\/)([^`']+?\.(?:json|bin)(?:\?v=\d+)?)[`']/g;
-function named(text, base) { const l = []; for (const m of text.matchAll(NAMES)) { const x = m[1] || m[2] || m[3]; if (x.includes('lang/${')) for (const c of 'es fr it ru ar hi zh ko th sw'.split(' ')) l.push(x.replace(/\$\{[^}]+\}/, c)); else if (x.includes('${')) for (let i = 0; i < 16; i++) l.push(x.replace(/\$\{[^}]+\}/, i)); else l.push(x) } return l.map(x => new URL(x, base).href).filter(x => x.startsWith(HOME)) }
+function named(text, base) { const l = []; for (const m of text.matchAll(NAMES)) { const x = m[1] || m[2] || m[3]; if (x.includes('lang/${')) for (const c of 'es fr it de ru ar he hi zh ko th sw'.split(' ')) l.push(x.replace(/\$\{[^}]+\}/, c)); else if (x.includes('${')) for (let i = 0; i < 16; i++) l.push(x.replace(/\$\{[^}]+\}/, i)); else l.push(x) } return l.map(x => new URL(x, base).href).filter(x => x.startsWith(HOME)) }
 let busy = null;
 function stock() { return busy ||= (async () => {
   const c = await caches.open(CORE), page = await fetch(HOME, { cache: 'no-cache' }); if (!page.ok) throw Error('page'); const html = await page.clone().text(), want = new Set(), queue = [...named(html, HOME), SOUNDS]; let done = 0;

@@ -1,5 +1,5 @@
 // The games. The words, sentences and recordings come from the practice file and from the app's own cards.
-import { effects } from './fx.js?v=1';
+import { effects } from './fx.js?v=2';
 const I_ROW = { う: 'い', く: 'き', ぐ: 'ぎ', す: 'し', つ: 'ち', ぬ: 'に', ぶ: 'び', む: 'み', る: 'り' }, A_ROW = { う: 'わ', く: 'か', ぐ: 'が', す: 'さ', つ: 'た', ぬ: 'な', ぶ: 'ば', む: 'ま', る: 'ら' }, E_ROW = { う: 'え', く: 'け', ぐ: 'げ', す: 'せ', つ: 'て', ぬ: 'ね', ぶ: 'べ', む: 'め', る: 'れ' }, O_ROW = { う: 'お', く: 'こ', ぐ: 'ご', す: 'そ', つ: 'と', ぬ: 'の', ぶ: 'ぼ', む: 'も', る: 'ろ' }, TE = { う: 'って', つ: 'って', る: 'って', む: 'んで', ぶ: 'んで', ぬ: 'んで', く: 'いて', ぐ: 'いで', す: 'して' };
 const GODAN_RU = /(帰|返|入|走|知|切|要|減|滑|喋|しゃべ|すべ|限|蹴|焦|参|握|茂|照|散|湿|混じ|交じ|蘇|練|ひね|陥|覆|遮|かじ|いじ|捻|捩|ねじ|煎|炒|斬|ちぎ|まじ|弄)る$/;
 export const verbType = (jp, kana = jp) => /(する|来る|くる)$/.test(jp) ? 'g3' : !/る$/.test(jp) || GODAN_RU.test(jp) ? 'g1' : /[いきぎしじちにひびぴみりえけげせぜてでねへべぺめれ]る$/.test(kana) ? 'g2' : 'g1';
@@ -125,7 +125,7 @@ export function games(kit) {
       choose(st, q.o, q.o[q.a], ok => { if (ok) { right++; good(right) } else bad(); const t = tell(st, ok, q.e, next, i < s.qs.length ? 'Next scene' : 'The end'), sc = el('div', 'sy-script'); txt.forEach((l, n) => { const r = el('div'), j = el('b', '', l); j.lang = 'ja'; r.append(j, el('span', '', en[n] || '')); sc.append(r) }); t.append(sc) }, 'one'); later(st, 350, () => play());
     }; next();
   }
-  return { draw, start };
+  return { draw, start, sound: F.sound };
 }
 // lines up what was typed with the answer, so each slip can be shown
 export function diff(got, goal) { const a = [...got], b = [...goal], m = Array.from({ length: a.length + 1 }, (_, i) => Array.from({ length: b.length + 1 }, (_, j) => i ? j ? 0 : i : j)); for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); const out = []; let i = a.length, j = b.length; while (i || j) { if (i && j && m[i][j] === m[i - 1][j - 1] + (a[i - 1] !== b[j - 1])) { out.push([b[j - 1], a[i - 1] === b[j - 1] ? 'ok' : 'bad']); i--; j-- } else if (j && m[i][j] === m[i][j - 1] + 1) { out.push([b[j - 1], 'miss']); j-- } else { out.push([a[i - 1], 'extra']); i-- } } return { bad: m[a.length][b.length], out: out.reverse() } }

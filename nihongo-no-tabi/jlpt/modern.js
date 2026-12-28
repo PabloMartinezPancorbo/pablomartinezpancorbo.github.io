@@ -1,4 +1,5 @@
 // Japan from the 1920s to the day after tomorrow. Drawn like the older landmarks: near the origin, facing +z, about nine units wide.
+import { folk } from './folk.js?v=1';
 import * as T from './vendor/three.module.min.js';
 const PI = Math.PI, INK = '#1c1a34', GOLD = '#f0b63c', RED = '#d8402f', STEEL = ['#7a86a4', '#d8e0f0'], WHITE = ['#dfe4f0', '#ffffff'], WARM = '#ffe6a0', COOL = '#a8dcff', TEAL = ['#1f8a94', '#8ae8dc'], CORAL = ['#e0684e', '#ffb49a'], LEAF = ['#2f7a4a', '#9adc7a'], GREY = ['#6a7088', '#a8aec4'];
 // a tower block: every floor has its band of windows, some lit
@@ -10,7 +11,7 @@ function block(k, x, z, w, h, d, col, { floor = .5, warm = .55, y = 0, top = tru
 const wheelset = (k, x, z) => { for (const a of [-1, 1]) k.cyl(.16, .16, .08, INK, { p: [x + a * .3, .16, z], r: [PI / 2, 0, 0], n: 14 }) };
 // a rail carriage lying along x
 function carriage(k, x, y, z, L, col, stripe, { nose = 0, h = 1.05 } = {}) { k.box(L, h, 1, col, { p: [x, y + h / 2 + .1, z] }).box(L * .96, .12, 1.02, stripe, { p: [x, y + .38, z] }); k.box(L * .9, h * .34, 1.03, ['#28406a', '#a8dcff'], { p: [x, y + h * .72, z], glow: .75 }); for (let i = 0; i < Math.round(L / .55); i++) k.box(.07, h * .36, 1.045, col[1] || col, { p: [x - L * .44 + i * .55, y + h * .72, z] }); if (nose) { k.blob(.62, col, { p: [x + nose * (L / 2 + .55), y + .5, z], k: [1.75, .8, .8], rough: 0, d: 3 }).blob(.3, INK, { p: [x + nose * (L / 2 + .55), y + .82, z], k: [1.3, .5, 1.3], rough: 0, d: 2 }).ball(.07, '#fff6c8', { p: [x + nose * (L / 2 + 1.5), y + .42, z + .28], glow: 1 }) } }
-const crowd = (k, n, w, d, z0 = 0) => { const C = ['#c5303a', '#2a4ab0', '#e8a030', '#38a686', '#f0f0f4', '#3a3a4a', '#d86aa8']; for (let i = 0; i < n; i++) { const x = (k.rnd() - .5) * w, z = z0 + (k.rnd() - .5) * d, c = C[i % 7]; k.turn([[.12, 0], [.15, .3], [.13, .62], [.05, .72]], c, { p: [x, 0, z], n: 8 }).ball(.098, i % 3 ? INK : '#8a5230', { p: [x, .84, z - .02] }).ball(.09, ['#e3ab87', '#f6cfb2'], { p: [x, .815, z + .022] }); for (const a of [-1, 1]) k.ball(.015, INK, { p: [x + a * .034, .825, z + .106] }); k.box(.034, .01, .012, '#a8483a', { p: [x, .782, z + .108] }) } };
+const crowd = (k, n, w, d, z0 = 0) => { for (let i = 0; i < n; i++) folk(k, (k.rnd() - .5) * w, z0 + (k.rnd() - .5) * d, 0, { modern: 1, s: .94 + k.rnd() * .1, turn: k.rnd() * 6.28 }) };
 
 export const NOW = {
   // chains of folded paper cranes
