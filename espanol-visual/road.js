@@ -1,9 +1,10 @@
 // El Camino in 3D: a road through a stylised Madrid. The characters and the monuments are Madrid Libre's own,
 // prepared ahead of time by tools/espanol_bake.py so that a phone only has to download and draw them.
 import * as T from 'three';
-import { cast, monument } from './load.js?v=15';
-import { flag, noFumar } from './bandera.js?v=15';
-import { dress as wearing, aura } from './ropa.js?v=15';
+import { cast, monument } from './load.js?v=16';
+import { ISLAS } from './basura.js?v=16';
+import { flag, noFumar } from './bandera.js?v=16';
+import { dress as wearing, aura } from './ropa.js?v=16';
 
 export const GAP = 34; // metres between two stops
 export const roadX = z => Math.sin(z * .0125) * 7 + Math.sin(z * .0047 + 1.3) * 9;
@@ -74,7 +75,7 @@ vec2 g=vec2(atan(v.x,-v.z)*70.,v.y*90.);vec2 id=floor(g);float st=step(.972,h2(i
   const spot = i => ({ z: -i * GAP - (NEAR[i]?.[1] ?? (i === 25 ? 25 : i === 39 ? 46 : 17)), side: SIDE[i] });
   stops.forEach((s, i) => { const { z, side } = spot(i); if (side && !NEAR[i]) open(side, z - 14.5, z + 13.5) }); for (const k in SPOTS) { const s = SPOTS[k], z = -s.at * GAP; if (k === 'castilla') open(0, z - 17, z + 15); else if (!s.side) open(0, z - 14, z + 26); else open(s.side, z - 48, z + 46) } open(0, -LEN - 9, -LEN - 400);
   const blocks = {}, fine = m => m.name === 'iron' || m.name === 'glass' || m.name === 'hedge'; // too thin or too flat to be worth a shadow of their own
-  const inst = (group, list, shade = true) => group.children.map(q => { const m = new T.InstancedMesh(q.geometry, q.material, list.length); list.forEach((o, i) => m.setMatrixAt(i, o)); m.castShadow = shade && q.geometry.index.count < 9e4 && !q.material.transparent && !(q.material.userData.glow != null) && !fine(q.material); m.receiveShadow = true; scene.add(m); return m });
+  const inst = (group, list, shade = true) => group.children.map(q => { const m = new T.InstancedMesh(q.geometry, q.material, list.length); list.forEach((o, i) => m.setMatrixAt(i, o)); m.castShadow = shade && (q.geometry.index || q.geometry.attributes.position).count < 9e4 && !q.material.transparent && !(q.material.userData.glow != null) && !fine(q.material); m.receiveShadow = true; scene.add(m); return m });
   const adopt = g => { g.traverse(o => { if (!o.isMesh) return; o.castShadow = !o.material.transparent && !(o.isInstancedMesh && o.count > 200); o.receiveShadow = true; if (o.material.userData.glow != null && !glows.includes(o.material)) { glows.push(o.material); o.material.emissiveIntensity = o.material.userData.glow } }); S.lit = null; return g };
   const put = (x, y, z, a = 0, k = 1, ky = k) => { dummy.position.set(x, y, z); dummy.rotation.set(0, a, 0); dummy.scale.set(k, ky, k); dummy.updateMatrix(); return dummy.matrix.clone() };
   const lots = Array.from({ length: 20 }, () => [[], [], [], []]); // twenty blocks of two stops, four kinds of house in each
@@ -84,7 +85,7 @@ vec2 g=vec2(atan(v.x,-v.z)*70.,v.y*90.);vec2 id=floor(g);float st=step(.972,h2(i
     for (let i = 0; i < n; i++) { const side = i % 2 ? 1 : -1, z = 70 - (i / n) * (LEN + 190) - rnd() * 6, d = T.MathUtils.clamp(Math.floor(-z / GAP / 8), 0, 4), near = i % 3, off = near === 0 && !Object.values(SPOTS).some(s => s.side === side && Math.abs(z + s.at * GAP) < 70) ? 40 + rnd() * 6 : 88 + rnd() * 50, h = (d === 4 ? 14 + rnd() * 26 : 11 + rnd() * 8) * (off > 60 ? 1.25 : 1); far.setMatrixAt(i, (dummy.position.set(roadX(z) + side * off, -.05, z), dummy.rotation.set(0, lean(z) + (rnd() - .5) * .2, 0), dummy.scale.set(12 + rnd() * 6, h, 13 + rnd() * 8), dummy.updateMatrix(), dummy.matrix)); far.setColorAt(i, new T.Color(C[d][Math.floor(rnd() * 3)])) } scene.add(far) }
   // lamps with their pools of light, plane trees, benches and flowers
   const L = { lamp: [], tree: [], bench: [], pot: [] }, busy = (side, z) => shut(side, z, 1.5) || Object.values(SPOTS).some(s => !s.side && Math.abs(z + s.at * GAP) < 17), pools = [];
-  for (let i = 0; i * 8.5 < LEN + 30; i++) for (const side of [-1, 1]) { const z = 22 - i * 8.5 - (side > 0 ? 4 : 0), x = roadX(z), sign = stops.some((s, j) => Math.abs(z + j * GAP + 7) < 4.2 && (SIDE[j] || 1) === side); if (Math.abs(((-z / GAP) % 8) - 7.5) < .07) continue; if (i % 2 === (side > 0 ? 0 : 1)) { if (!sign && !(side > 0 && z < -15.8 * GAP && z > -16.85 * GAP)) { L.lamp.push(put(x + side * 4.1, .1, z)); pools.push(put(x + side * 3.4, .16, z)) } } else if (!busy(side, z) && !sign) { L.tree.push(put(x + side * 6.3, .1, z, rnd() * 6, .82 + rnd() * .22)); if (rnd() < .5) L.bench.push(put(x + side * 5, .1, z - 3.6, -side * Math.PI / 2)); else L.pot.push(put(x + side * 4.5, .1, z - 3)) } }
+  for (let i = 0; i * 8.5 < LEN + 30; i++) for (const side of [-1, 1]) { const z = 22 - i * 8.5 - (side > 0 ? 4 : 0), x = roadX(z), sign = stops.some((s, j) => Math.abs(z + j * GAP + 7) < 4.2 && (SIDE[j] || 1) === side) || ISLAS.some(j => -(SIDE[j] || 1) === side && Math.abs(z + j * GAP + 1) < 6.4); if (Math.abs(((-z / GAP) % 8) - 7.5) < .07) continue; if (i % 2 === (side > 0 ? 0 : 1)) { if (!sign && !(side > 0 && z < -15.8 * GAP && z > -16.85 * GAP)) { L.lamp.push(put(x + side * 4.1, .1, z)); pools.push(put(x + side * 3.4, .16, z)) } } else if (!busy(side, z) && !sign) { L.tree.push(put(x + side * 6.3, .1, z, rnd() * 6, .82 + rnd() * .22)); if (rnd() < .5) L.bench.push(put(x + side * 5, .1, z - 3.6, -side * Math.PI / 2)); else L.pot.push(put(x + side * 4.5, .1, z - 3)) } }
   const pool = new T.InstancedMesh(new T.PlaneGeometry(8, 8).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: canvas(128, 128, (x, w) => { const g = x.createRadialGradient(64, 64, 2, 64, 64, 64); g.addColorStop(0, 'rgba(255,205,130,.9)'); g.addColorStop(.4, 'rgba(255,180,95,.35)'); g.addColorStop(1, 'rgba(255,170,80,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w) }), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false }), pools.length); pools.forEach((m, i) => pool.setMatrixAt(i, m)); scene.add(pool);
 
   // ---------- the signs: big ceramic boards with thick letters, as Madrid names its streets; a gate at the end of each level
@@ -113,9 +114,14 @@ vec2 g=vec2(atan(v.x,-v.z)*70.,v.y*90.);vec2 id=floor(g);float st=step(.972,h2(i
   // first what the opening view needs; then, once it is on screen, the guides and the stops ahead
   S.load = async () => {
     const near = Promise.all([around(1, 3), ...Object.keys(L).map(async k => { const c = 90; for (let i = 0; i < L[k].length; i += c) inst(await part(k), L[k].slice(i, i + c), k !== 'pot') })]); people = await cast(); await Promise.all([S.setWalker(walker), near.catch(e => console.error(e))]); S.ready = true; S.dirty = true;
-    S.rest = (async () => { for (const k of ['f2', 'biz']) { await people.load(k); guides.push(dress(k)) } S.dirty = true; await around(3, 6).catch(() => { }); S.near = around })();
+    S.rest = (async () => { for (const k of ['f2', 'biz']) { await people.load(k); guides.push(dress(k)) } S.dirty = true; await around(3, 6).catch(() => { }); S.near = around; await street_().catch(e => console.error(e)) })();
   };
 
+  // the smaller things of the street: containers, litter bins and two men with leaf blowers, each at its place
+  const blowers = []; let deckBoard = null, U_ = null, ride = 0, hopT = 0; const street_ = async () => {
+    U_ = { ...await import('./urbano.js?v=16'), G: await import('./gestos.js?v=16') }; const bins = []; ISLAS.forEach(j => { const side = -(SIDE[j] || 1), z = -j * GAP - 1, x = roadX(z) + side * 5.15; bins.push(put(x, .1, z, -side * Math.PI / 2 + lean(z))) }); inst(adopt(U_.isla()), bins); const cans = []; for (let i = 0; i < N * 2; i++) { const side = i % 2 ? 1 : -1, z = -i * GAP / 2 - 11.5, x = roadX(z) + side * 3.75; if (z < -LEN) break; if (busy(side, z) || Math.abs(((-z / GAP) % 8) - 7.5) < .09) continue; cans.push(put(x, .1, z, -side * Math.PI / 2 + lean(z))) } inst(adopt(U_.papelera()), cans);
+    await people.load('m4'); for (const [j, off, yaw] of [[3, -11, .5], [17, -12, -.4], [25, -12, .6], [33, -11, -.5]]) { const p = dress('m4'), z = -j * GAP + off, s = off < 0 ? -(SIDE[j] || 1) : 1; wearing(p, { chaleco: 'chaleco' }, 'm4'); p.g.position.set(roadX(z) + s * 3.1, .1, z); p.g.rotation.y = yaw; const b = U_.soplador(p, scene, { n: 80, reach: 5.5 }); blowers.push({ p, b, at: -z / GAP }) } S.dirty = true };
+  S.skate = on => { ride = on ? 1 : 0; if (on && !deckBoard && U_) { deckBoard = U_.monopatin(); scene.add(deckBoard) } if (deckBoard) deckBoard.visible = !!on; S.dirty = true; return !!(U_ && on) }; S.ollie = () => { if (ride && !hopT) hopT = 1e-4 };
   let from = 0, reveal = 0, still = 0, clock = 0, side_ = 1; const TURN = stops.map((s, i) => { for (const k of ['sol', 'mayor', 'cibeles']) { const m = SPOTS[k], z = -m.at * GAP; if (m.at - 1 === i) return T.MathUtils.clamp(Math.atan2(roadX(-i * GAP) - roadX(z) - m.side * m.off * .8, -i * GAP - z), -.6, .6) } return -SIDE[i] * .4 }), face_ = (i, g) => { if (i === 0 || i === 8 || i === 39) return; const vz = -i * GAP, vx = roadX(vz), side = SIDE[i], goal = side * (i === 16 ? .1 : .13); let t = 0; for (let n = 0; n < 24; n++) { const yaw = lean(vz) + t, ez = vz + Math.cos(yaw) * 8, ex = T.MathUtils.clamp(vx + Math.sin(yaw) * 8, roadX(ez) - 3, roadX(ez) + 3), look = Math.atan2(vx - Math.sin(yaw) * 16 - ex, ez - vz + Math.cos(yaw) * 16), to = Math.atan2(g.position.x - ex, ez - g.position.z); t -= (to - goal - look) * .6 } TURN[i] = T.MathUtils.clamp(t, -.62, .62); S.lit = null }, blend = f => { const i = T.MathUtils.clamp(Math.floor(view), 0, N - 1), k = T.MathUtils.smoothstep(view - i, .12, .88); return f(i) + (f(Math.min(N - 1, i + 1)) - f(i)) * k };
   S.go = (s, jump) => { from = pos; side_ = -(SIDE[Math.round(s)] || 1); S.at = s; S.look = null; if (jump) { pos = view = from = s; last = -1; placed = false } S.dirty = true };
   S.peek = s => { S.look = s; S.dirty = true };
@@ -124,7 +130,7 @@ vec2 g=vec2(atan(v.x,-v.z)*70.,v.y*90.);vec2 id=floor(g);float st=step(.972,h2(i
   const eye = new T.Vector3(), aim = new T.Vector3(), tEye = new T.Vector3(), tAim = new T.Vector3(), held = new T.Vector3(), ss = T.MathUtils.smoothstep; let placed = false;
   S.frame = dt => {
     clock += dt; const left = (S.at - pos) * GAP, far = Math.abs(left), whole = Math.abs(S.at - from) * GAP; // metres still to walk, and in all
-    if (calm || far > GAP * 6) pos = from = S.at; else if (far > .02) { speed = T.MathUtils.clamp(far * .4, 1.3, whole > 24 ? 4.2 : 1.95); pos += Math.sign(left) * Math.min(far, speed * dt) / GAP }
+    if (calm || far > GAP * 6) pos = from = S.at; else if (far > .02) { speed = T.MathUtils.clamp(far * .4, 1.3, whole > 24 ? 4.2 : 1.95) * (ride ? 1.9 : 1); pos += Math.sign(left) * Math.min(far, speed * dt) / GAP }
     S.walking = Math.abs(S.at - pos) * GAP > .03;
     // the camera glides to where it looks; a long way off it simply goes there, rather than rushing past the houses
     const target = S.look ?? pos, off = target - view, reach = S.walking && S.look == null ? 1 : 24 * dt / GAP;
@@ -144,10 +150,11 @@ vec2 g=vec2(atan(v.x,-v.z)*70.,v.y*90.);vec2 id=floor(g);float st=step(.972,h2(i
     { const s = 76 / 2048, cx = Math.round((vx - Math.sin(yaw) * 14) / s) * s, cz = Math.round((vz - Math.cos(yaw) * 16) / s) * s; sun.target.position.set(cx, 0, cz); sun.position.set(cx, 0, cz).addScaledVector(now.from, 95); sun.target.updateMatrixWorld() }
     if (me) {
       const x = roadX(mz) - .5; me.g.position.set(x, .03, mz); const rev = S.walking && left < 0;
-      const want = heading(mz) + (rev ? Math.PI : 0), d = Math.atan2(Math.sin(want - me.g.rotation.y), Math.cos(want - me.g.rotation.y)); me.g.rotation.y += calm || !S.faced ? d : d * (1 - Math.exp(-dt * 8)); S.faced = true; me.animate(dt, S.walking && !calm ? speed : 0, null); me.aura?.userData.tick(dt);
+      const want = heading(mz) + (rev ? Math.PI : 0), d = Math.atan2(Math.sin(want - me.g.rotation.y), Math.cos(want - me.g.rotation.y)); me.g.rotation.y += calm || !S.faced ? d : d * (1 - Math.exp(-dt * 8)); S.faced = true; me.animate(dt, S.walking && !calm && !ride ? speed : 0, null); if (ride && deckBoard && U_?.G) { if (hopT) { hopT += dt / .85; if (hopT >= 1) hopT = 0 } const j = hopT ? Math.sin(hopT * Math.PI) * .62 : 0, w = heading(mz) + (rev ? Math.PI : 0); me.g.rotation.y = w - Math.PI / 2; me.g.position.y = .13 + j; const dn = U_.G.rider(me, clock, .45 + (hopT ? Math.sin(hopT * Math.PI) * .4 : 0)); me.g.position.y -= dn; deckBoard.position.set(x, .03 + j, mz); deckBoard.rotation.set(hopT && hopT < .5 ? .35 : 0, w, 0, 'YXZ'); if (S.walking) for (const q of deckBoard.wheels) q.rotation.x += speed * dt / .034; S.faced = false } me.aura?.userData.tick(dt);
       const here = T.MathUtils.clamp(Math.round(view), 0, N - 1);
       // two guides share the stops, odd and even, so neither is ever moved while in plain sight
       guides.forEach((g, i) => { const at = i + 2 * Math.round((view - i) / 2); g.g.visible = at >= 0 && at < N; if (!g.g.visible) return; const z = -at * GAP - 2.6, k = SIDE[at] || 1; g.g.position.set(roadX(z) + k * 1.75, .03, z); g.g.rotation.y = -k * .55; g.animate(dt, 0, Math.abs(pos - at) < .6 ? 'talk' : 'idle') });
+      for (const q of blowers) { const on = Math.abs(q.at - view) < 1.7; q.p.g.visible = q.b.leaves.visible = on; if (on) { q.p.animate(dt, 0, null); q.b.tick(calm ? 0 : dt) } }
       if (here !== last) { last = here; onStop(here) }
     }
     // after dark, floodlights pick out the landmark and the street lamps warm whoever stands under them
