@@ -37,7 +37,7 @@ yami|闇法師|やみぼうし|Dark spirit|tsuki hikariken|闇は光に消える
 
   // ---------- ten forms, learned by using a sword: how many strokes it takes, the name, its reading, its meaning
   const FORMS = [[0, '一文字', 'いちもんじ', 'One straight line'], [5, '袈裟斬り', 'けさぎり', 'Cut from the shoulder'], [12, '昇り月', 'のぼりづき', 'Rising moon'], [22, '十文字', 'じゅうもんじ', 'Cross'], [34, '渦巻', 'うずまき', 'Whirlpool'], [48, '三日月', 'みかづき', 'Flying crescent'], [64, '乱れ桜', 'みだれざくら', 'Scattered blossom: a flurry'], [82, '天柱', 'てんちゅう', 'Pillar of heaven'], [102, '嵐の輪', 'あらしのわ', 'Ring of storms'], [125, '奥義・千本刃', 'おうぎ・せんぼんやいば', 'Secret art: a thousand blades']].map(([at, jp, kana, en]) => ({ at, jp, kana, en })), KN = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
-  const PLAIN = ['tsue', 'bokuto'], formsOf = (sword, uses) => { const n = FORMS.filter(f => uses >= f.at).length; return PLAIN.includes(sword) ? Math.min(3, n) : n };
+  const PLAIN = ['tsue', 'bokuto'], formsOf = (sword, uses) => { const n = FORMS.filter(f => uses >= f.at).length; return PLAIN.includes(sword) ? Math.min(sword === 'tsue' ? 2 : 3, n) : n };
   // count a stroke. Returns the form just learned, if any
   const use = (t, sword) => { const u = t.uses ||= {}, was = formsOf(sword, u[sword] || 0); u[sword] = Math.min(999, (u[sword] || 0) + 1); const now = formsOf(sword, u[sword]); return now > was ? { ...FORMS[now - 1], n: now, num: KN[now - 1] } : null };
 

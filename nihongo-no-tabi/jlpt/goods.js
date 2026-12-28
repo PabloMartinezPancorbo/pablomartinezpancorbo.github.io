@@ -105,9 +105,9 @@ ai|dye|kami|3|160|藍色|あいいろ|Indigo|Índigo
 sakurairo|dye|kami|4|200|桜色|さくらいろ|Cherry pink|Rosa cerezo
 hikari|dye|kami|7|900|光る青緑|ひかる あおみどり|Glowing teal|Verde azulado brillante
 tsue|sword|start|0|0|木の枝|きの えだ|A stick|Un palo
-bokuto|sword|kaji|1|120|木刀|ぼくとう|Wooden sword|Espada de madera
-katana|sword|kaji|1|380|鉄の刀|てつの かたな|Iron katana|Katana de hierro
-mizu|sword|kaji|2|700|水の刀|みずの かたな|Water blade|Hoja de agua
+bokuto|sword|kaji|1|90|木刀|ぼくとう|Wooden kendo sword|Espada de kendo de madera
+mizu|sword|kaji|1|380|水の刀|みずの かたな|Water blade|Hoja de agua
+katana|sword|kaji|2|700|鉄の刀|てつの かたな|Iron katana|Katana de hierro
 kaze|sword|kaji|2|750|風の刀|かぜの かたな|Wind blade|Hoja de viento
 honoo|sword|kaji|3|900|炎の刀|ほのおの かたな|Flame blade|Hoja de llama
 kaminari|sword|kaji|3|1000|雷の刀|かみなりの かたな|Thunder blade|Hoja del trueno
