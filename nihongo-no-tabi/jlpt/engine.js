@@ -121,13 +121,22 @@ function choices(card, deck, key, rnd) {
   return shuffle([show(card), ...out], rnd);
 }
 const near = (a, b) => (a.romaji.length === b.romaji.length ? 1 : 0) + (a.romaji.slice(-1) === b.romaji.slice(-1) || a.romaji[0] === b.romaji[0] ? 1 : 0);
+// the kana reading of a gap sentence with the same gap in it, or '' when the two can't be lined up: then no reading is shown, so the answer never is
+function gapKana(card) {
+  const m = card.sentence.match(/^(.*?)\[(.+?)\](.*)$/); if (!m || !card.kana) return '';
+  const K = /[㐀-鿿々〆ヶ0-9０-９A-Za-z]/, low = t => t.replace(/[\s　]/g, '').replace(/[ァ-ヴ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)), kana = card.kana.replace(/[\s　]/g, ''), flat = low(kana);
+  const rx = m.slice(1).map(t => new RegExp('^' + low(t).replace(/([㐀-鿿々〆ヶ0-9０-９A-Za-z]+)|([^㐀-鿿々〆ヶ0-9０-９A-Za-z]+)/g, (_, k, h) => k ? `.{${k.length},}` : h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) + '$')), n = m.slice(1).map(t => [...t].filter(c => K.test(c)).length), h = m.slice(1).map(t => [...low(t)].length);
+  // 妹[も]学生: the も inside いもうと is not the gap. Of all the ways to cut, take the one where every part has a likely length: about two kana a kanji
+  let best = null; for (let a = 0; a <= flat.length; a++) for (let b = a + 1; b <= flat.length; b++) { const l = [flat.slice(0, a), flat.slice(a, b), flat.slice(b)]; if (!l.every((t, i) => rx[i].test(t))) continue; const cost = l.reduce((x, t, i) => x + (t.length - h[i] - n[i]) ** 2, 0); if (!best || cost < best[0] || cost === best[0] && b - a < best[2] - best[1]) best = [cost, a, b] }
+  return best ? `${kana.slice(0, best[1])}＿＿${kana.slice(best[2])}` : '';
+}
 function question(card, step, deck, { rnd = Math.random, voice = false, typing = true, kind } = {}) {
   const written = card.type !== 'kana' && [...card.jp].some(isHan); let kinds;
   if (card.type === 'kana') kinds = step < 2 ? ['sound'] : step < 3 ? ['sound', 'pick'] : typing ? ['type', 'pick'] : ['sound', 'pick']; else if (card.type === 'kanji') kinds = step < 2 ? ['mean'] : ['mean', 'pick', ...(typing && step >= 3 ? ['type'] : [])];
   else kinds = step < 1 ? ['mean'] : step < 2 ? ['mean', ...(written ? ['read'] : ['pick'])] : ['pick', ...(written ? ['read', ...(typing && step >= 3 ? ['type', 'type'] : [])] : ['mean'])];
   if (card.type === 'grammar') kinds = step < 1 ? ['mean'] : ['gap']; else if (card.pic && step >= 1 && !kind) { kinds.push('see') } if (card.type !== 'grammar' && voice && step >= 1) kinds.push('hear'); kind = kind || kinds[Math.floor(rnd() * kinds.length)]; const q = { id: card.id, kind, card };
   if (kind === 'see') { const out = [], seen = new Set([card.pic]); for (const c of shuffle(deck.cards.filter(c => c.pic && c.type === card.type && c.region === card.region), rnd)) { if (seen.has(c.pic) || alike(c.en, card.en) || c.jp === card.jp) continue; seen.add(c.pic); out.push(c.jp); if (out.length === 3) break } if (out.length === 3) return { ...q, ask: 'Which one fits the picture?', pic: card.pic, hint: card.en, options: shuffle([card.jp, ...out], rnd), right: card.jp, jpOptions: true }; kind = 'mean' }
-  if (kind === 'gap') { const right = card.sentence.match(/\[(.+?)\]/)[1]; return { ...q, ask: 'Choose what fits', sentence: card.sentence.replace(/\[.+?\]/, '＿＿'), hint: card.translation, options: shuffle([right, ...card.wrong], rnd), right, jpOptions: true } }
+  if (kind === 'gap') { const right = card.sentence.match(/\[(.+?)\]/)[1]; return { ...q, ask: 'Choose what fits', sentence: card.sentence.replace(/\[.+?\]/, '＿＿'), kana: gapKana(card), hint: card.translation, options: shuffle([right, ...card.wrong], rnd), right, jpOptions: true } }
   if (kind === 'sound') return { ...q, ask: 'How does this sound?', jp: card.jp, options: choices(card, deck, 'romaji', rnd), right: card.romaji };
   if (kind === 'mean') return { ...q, ask: 'What does this mean?', jp: card.jp, options: choices(card, deck, 'en', rnd), right: card.en };
   if (kind === 'read') return { ...q, ask: 'How do you read this?', jp: card.jp, options: choices(card, deck, 'read', rnd), right: card.readings[0] };
@@ -156,6 +165,6 @@ function unpack(text, deck) {
   for (const [k, x] of Object.entries(p.types || {})) if (/^n[12345][a-zA-Z0-9]+$/.test(k) && Array.isArray(x) && x.length === 2 && x.every(int) && x[0] <= x[1]) o.types[k] = x.slice(); if (Array.isArray(p.exams)) o.exams = p.exams.filter(e => e && /^n[12345][a-z]$/.test(e.id) && int(e.d) && int(e.t) && e.t <= 180).map(e => ({ id: e.id, d: e.d, t: e.t, ok: !!e.ok })).slice(-60); if (Array.isArray(p.seen)) o.seen = p.seen.filter(x => /^n[12345][a-z]\.\d+\.\d+$/.test(x)).slice(-900);
   for (const [k, t] of Object.entries(p.notes || {})) if (deck.byId[k] && typeof t === 'string' && t.trim()) o.notes[k] = t.slice(0, 300); if (p.kit && typeof p.kit === 'object') o.kit = JSON.parse(JSON.stringify(p.kit)); if (p.trail && typeof p.trail === 'object') o.trail = JSON.parse(JSON.stringify(p.trail)); if (p.tour) o.tour = 1; if (p.film) o.film = 1; for (const k of ['place', 'placing', 'read', 'life', 'phone']) if (p[k] && typeof p[k] === 'object') o[k] = JSON.parse(JSON.stringify(p[k])); return o;
 }
-const api = { ENDS, NAMES, REGIONS, KYOTO, EDO, OGAKI, END, STEPS, KNOWN, makeDeck, toKana, hira, loose, dayOf, fresh, answer, earn, total, streak, due, learned, here, nextCards, mastered, passGate, question, check, gateQuiz, pack, unpack, alike, isHan };
+const api = { gapKana, ENDS, NAMES, REGIONS, KYOTO, EDO, OGAKI, END, STEPS, KNOWN, makeDeck, toKana, hira, loose, dayOf, fresh, answer, earn, total, streak, due, learned, here, nextCards, mastered, passGate, question, check, gateQuiz, pack, unpack, alike, isHan };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Tokaido = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
