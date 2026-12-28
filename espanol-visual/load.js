@@ -3,7 +3,7 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 
-const file = async name => { const r = await fetch(new URL(`./3d/${name}?v=14`, import.meta.url)); if (!r.ok) throw new Error(name + ' ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))) };
+const file = async name => { const r = await fetch(new URL(`./3d/${name}?v=15`, import.meta.url)); if (!r.ok) throw new Error(name + ' ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))) };
 
 export async function monument(name) {
   const buf = await (await file(name + '.bin')).arrayBuffer(), len = new DataView(buf).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, len))), base = 4 + len, view = (A, [at, n]) => new A(buf, base + at, n), g = new T.Group();

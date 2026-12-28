@@ -1,9 +1,9 @@
 // El Camino in 3D: a road through a stylised Madrid. The characters and the monuments are Madrid Libre's own,
 // prepared ahead of time by tools/espanol_bake.py so that a phone only has to download and draw them.
 import * as T from 'three';
-import { cast, monument } from './load.js?v=14';
-import { flag, noFumar } from './bandera.js?v=14';
-import { dress as wearing, aura } from './ropa.js?v=14';
+import { cast, monument } from './load.js?v=15';
+import { flag, noFumar } from './bandera.js?v=15';
+import { dress as wearing, aura } from './ropa.js?v=15';
 
 export const GAP = 34; // metres between two stops
 export const roadX = z => Math.sin(z * .0125) * 7 + Math.sin(z * .0047 + 1.3) * 9;
