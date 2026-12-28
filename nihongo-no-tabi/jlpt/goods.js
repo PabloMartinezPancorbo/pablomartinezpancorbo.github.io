@@ -84,6 +84,7 @@ manto|outfit|yohin|4|1100|学生マント|がくせい マント|Student’s cap
 sukajan|outfit|yohin|5|1300|スカジャン|スカジャン|Embroidered satin jacket|Chaqueta de satén bordada
 tekku|outfit|yohin|6|1900|黒のテックウェア|くろの テックウェア|Black techwear|Ropa técnica negra
 saiba|outfit|denno|7|3200|電脳コート|でんのう コート|Cyberpunk coat|Abrigo ciberpunk
+yako|outfit|tama|5|0|夜行の衣|やこうの ころも|Suit of the night march|Traje de la marcha nocturna
 neo|outfit|denno|7|3600|ネオ江戸|ネオ えど|Neo-Edo streetwear|Moda urbana neo-Edo
 sora|outfit|denno|8|4200|太陽の衣|たいようの ころも|Solarpunk robe|Túnica solarpunk
 nagagami|hair|start|0|0|結び髪|むすびがみ|Tied back|Recogido
@@ -113,6 +114,7 @@ kaminari|sword|kaji|3|1000|雷の刀|かみなりの かたな|Thunder blade|Hoj
 yuki|sword|kaji|4|1200|雪の刀|ゆきの かたな|Snow blade|Hoja de nieve
 hana|sword|kaji|5|1400|花の刀|はなの かたな|Blossom blade|Hoja de flores
 tsuki|sword|kaji|6|1800|月の刀|つきの かたな|Moon blade|Hoja de luna
+kosen|sword|tama|5|0|光線銃|こうせんじゅう|Ray gun|Pistola de rayos
 hikariken|sword|denno|7|2800|光子刀|こうしとう|Photon blade|Hoja de fotones
 furoshiki|bag|komono|0|50|風呂敷包み|ふろしきづつみ|Cloth bundle|Hatillo de tela
 kinchaku|bag|komono|1|130|肩かけ袋|かたかけ ぶくろ|Side bag|Bolsa cruzada
@@ -179,7 +181,7 @@ kinsoba|food|chaya|7|*|金箔そば|きんぱく そば|Gold leaf soba|Soba con 
   function read(k) { const o = fresh(); if (!k || typeof k !== 'object') return o; if (Array.isArray(k.own)) o.own = [...new Set(k.own.filter(x => byId[x]))]; for (const s of SLOTS) { const w = k.wear?.[s]; if (w === '' ? !NONE[s] : byId[w]?.slot === s) o.wear[s] = w } for (const n of ['spent', 'bonus', 'eaten']) if (whole(k[n])) o[n] = k[n]; if (byId[k.meal]?.slot === 'food') o.meal = k.meal; o.chosen = k.chosen === true; if (k.lang === 'es' || k.lang === 'en') o.lang = k.lang; return o }
   // points come from study; a stamp and a passed barrier bring more
   const earned = (points, stamps, gates, k) => Math.floor(points / 2) + stamps * 30 + gates * 250 + k.bonus, purse = (points, stamps, gates, k) => Math.max(0, earned(points, stamps, gates, k) - k.spent);
-  const has = (k, g, tier) => g.shop === 'start' || (g.prize ? tier >= g.tier : k.own.includes(g.id)), open = (g, tier) => g.shop !== 'start' && !g.prize && tier >= g.tier;
+  const has = (k, g, tier) => g.shop === 'start' || (g.prize ? tier >= g.tier : k.own.includes(g.id)), open = (g, tier) => g.shop !== 'start' && g.shop !== 'tama' && !g.prize && tier >= g.tier;
   const worn = k => ({ ...NONE, ...k.wear }), stage = tier => tier < 2 ? 0 : tier < 3 ? 1 : tier < 7 ? 2 : 3;
   function buy(k, id, coins, tier) { const g = byId[id]; if (g?.slot === 'food' && g.prize && tier >= g.tier && !k.meal) { k.meal = id; return true } if (!g || !open(g, tier) || coins < g.price || (g.slot !== 'food' && has(k, g, tier)) || (g.slot === 'food' && k.meal)) return false; k.spent += g.price; if (g.slot === 'food') k.meal = id; else { k.own.push(id); if (g.slot !== 'gem') k.wear[g.slot] = id } return true }
   // the seven jewels: which are his, and letting them go once the wishes are made
