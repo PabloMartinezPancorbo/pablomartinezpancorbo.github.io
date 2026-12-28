@@ -226,6 +226,27 @@ D|熱くなった炉を冷ます働き~あつくなったろをさますはた�
 D|目に見えないが、体に害を及ぼしうるもの~めにみえないが、からだにがいをおよぼしうるもの~cannot be seen, but may harm the body|放射線~ほうしゃせん~radiation
 D|使い終わった後に残る、捨てるべきもの~つかいおわったあとにのこる、すてるべきもの~what is left over and must be disposed of|廃棄物~はいきぶつ~waste
 D|太陽や風のように、なくならない力~たいようやかぜのように、なくならないちから~power that doesn’t run out, like sun and wind|再生可能エネルギー~さいせいかのうエネルギー~renewable energy
+#ryori|daidoko|精進料理|しょうじんりょうり|Vegan kitchen|Cook four vegan dishes with a master chef: maki, tantan ramen, wakame salad and gyoza|T cook T|0
+A|いらっしゃいませ！ にくは たべますか。~いらっしゃいませ！ にくは たべますか。~Welcome! Do you eat meat?|いいえ、 やさいだけ おねがいします。~いいえ、 やさいだけ おねがいします。~No, only vegetables, please.|いいえ、 やさいは いきません。~いいえ、 やさいは いきません。~No, the vegetables aren’t going.
+A|できました！ さあ、 どうぞ。~できました！ さあ、 どうぞ。~It’s ready! Here you are.|いただきます。~いただきます。~(said before eating)|ただいま。~ただいま。~I’m home.
+B|うちの 料理は 野菜だけです。 一緒に 作って みませんか。~うちの りょうりは やさいだけです。 いっしょに つくって みませんか。~We cook only with vegetables. Would you like to try making something with me?|はい、 ぜひ 教えて ください。~はい、 ぜひ おしえて ください。~Yes, please teach me.|はい、 ぜひ 教えて あげます。~はい、 ぜひ おしえて あげます。~Yes, I’ll gladly teach you.
+B|お味は いかがですか。~おあじは いかがですか。~How does it taste?|とても おいしいです。 肉が なくても 満足です。~とても おいしいです。 にくが なくても まんぞくです。~Delicious. I’m satisfied even without meat.|とても おいしいです。 肉が ないので 不満です。~とても おいしいです。 にくが ないので ふまんです。~Delicious. I’m unhappy because there’s no meat.
+C|当店では、だしも昆布と椎茸だけで取っております。~とうてんでは、だしもこんぶとしいたけだけでとっております。~Here, even the stock is made only from kelp and shiitake.|動物性のものは一切使っていないのですね。~どうぶつせいのものはいっさいつかっていないのですね。~So you use nothing at all from animals.|動物は一切料理ができないのですね。~どうぶつはいっさいりょうりができないのですね。~So animals can’t cook at all.
+C|お口に合いましたでしょうか。~おくちにあいましたでしょうか。~Was it to your taste?|ええ、素材の味が生きていて、感服いたしました。~ええ、そざいのあじがいきていて、かんぷくいたしました。~Yes. You can taste every ingredient, and I’m full of admiration.|ええ、口は一つしかございません。~ええ、くちはひとつしかございません。~Yes, I have only one mouth.
+#kyojin|kyojin|巨人の訓練|きょじんの くんれん|Giant training|Climb a giant as tall as a five-storey building with hook and rope, to the captain’s calls|T climb T|0
+A|くんれんせいですか。 あの きょじんに のぼります！~くんれんせいですか。 あの きょじんに のぼります！~Are you a trainee? We’re going to climb that giant!|はい、 がんばります！~はい、 がんばります！~Yes, I’ll do my best!|はい、 おいしいです！~はい、 おいしいです！~Yes, he’s delicious!
+A|すごい！ かねが なりました！~すごい！ かねが なりました！~Wow! The bell rang!|とても たかかったです。~とても たかかったです。~It was very high.|とても やすかったです。~とても やすかったです。~It was very cheap.
+B|綱を しっかり 持って。 落ちないように 気を つけるんだぞ。~つなを しっかり もって。 おちないように きを つけるんだぞ。~Hold the rope tight. Be careful not to fall.|はい、 絶対に 手を 離しません。~はい、 ぜったいに てを はなしません。~Right, I’ll never let go.|はい、 絶対に 手を 洗いません。~はい、 ぜったいに てを あらいません。~Right, I’ll never wash my hands.
+B|よく やった！ 初めてなのに、 一番 上まで 登れたな。~よく やった！ はじめてなのに、 いちばん うえまで のぼれたな。~Well done! It was your first time, and you made it to the very top.|皆さんが 教えて くれた おかげです。~みなさんが おしえて くれた おかげです。~It’s thanks to everyone who taught me.|皆さんが 教えて くれた せいです。~みなさんが おしえて くれた せいです。~It’s everyone’s fault for teaching me.
+C|相手は山をも動かす巨人だ。一瞬の油断が命取りになる。~あいてはやまをもうごかすきょじんだ。いっしゅんのゆだんがいのちとりになる。~He’s a giant who moves mountains. One careless moment could be fatal.|肝に銘じます。いつでも出発できます。~きもにめいじます。いつでもしゅっぱつできます。~I’ll take it to heart. I’m ready to go at any time.|肝を冷やします。いつまでも出発できません。~きもをひやします。いつまでもしゅっぱつできません。~I’m scared stiff. I can never leave.
+C|見事だ。巨人も満足げに笑っているぞ。~みごとだ。きょじんもまんぞくげにわらっているぞ。~Splendid. Even the giant is smiling, well pleased.|日頃の鍛錬の賜物です。~ひごろのたんれんのたまものです。~It’s the fruit of daily training.|日頃の怠慢の賜物です。~ひごろのたいまんのたまものです。~It’s the fruit of daily laziness.
+D|なげろ！~なげろ！~Throw!|かぎを なげる~かぎを なげる~throw the hook
+D|のぼれ！~のぼれ！~Climb!|うえに いく~うえに いく~go up
+D|つかめ！~つかめ！~Grab hold!|しっかり もつ~しっかり もつ~hold on tight
+D|とべ！~とべ！~Jump!|そらに ジャンプする~そらに ジャンプする~jump into the air
+D|とまれ！~とまれ！~Stop!|うごかない~うごかない~don’t move
+D|まがれ！~まがれ！~Turn!|むきを かえる~むきを かえる~change direction
+D|ふせろ！~ふせろ！~Get down!|からだを ひくく する~からだを ひくく する~make yourself low
 #manhole||マンホールカード|マンホールカード|Manhole cards|Ask for the free card that goes with a town’s painted manhole cover|T manhole T|0
 A|こんにちは。 なにか？~こんにちは。 なにか？~Hello. Can I help you?|マンホールカードを ください。~マンホールカードを ください。~A manhole card, please.|マンホールに はいりたいです。~マンホールに はいりたいです。~I want to go into the manhole.
 A|おひとりさま 一まいです。~おひとりさま いちまいです。~One per person.|ありがとう ございます！~ありがとう ございます！~Thank you!|百まい たべます。~ひゃくまい たべます。~I’ll eat a hundred.
@@ -239,7 +260,7 @@ C|下水道への理解を深めていただくのが狙いでして。~げす�
   // the talk of a place at a level; a place written only for the last road keeps its own
   const talk = (s, tier) => { const k = level(tier); return s[k].length ? s[k] : s.C.length ? s.C : s.A };
   // a place to stop at on the way: every few stops there is something to do
-  const at = (s, tier) => { if (s % 3 !== 2) return null; const l = LIFE.filter(x => x.tier <= tier); return l[Math.floor(s / 3) * 5 % l.length] };
+  const CHEF = [15, 36, 75, 156, 268], GIANT = [20, 48, 78, 140, 240], at = (s, tier) => { if (GIANT.includes(s)) return LIFE.find(x => x.id === 'kyojin'); if (CHEF.includes(s)) return LIFE.find(x => x.id === 'ryori'); if (s % 3 !== 2) return null; const l = LIFE.filter(x => x.tier <= tier && !/ryori|kyojin/.test(x.id)); return l[Math.floor(s / 3) * 5 % l.length] };
 
   // ---------- numbers as they're read
   const D1 = ['', 'いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう'], H = ['', 'ひゃく', 'にひゃく', 'さんびゃく', 'よんひゃく', 'ごひゃく', 'ろっぴゃく', 'ななひゃく', 'はっぴゃく', 'きゅうひゃく'], S = ['', 'せん', 'にせん', 'さんぜん', 'よんせん', 'ごせん', 'ろくせん', 'ななせん', 'はっせん', 'きゅうせん'];
@@ -258,5 +279,5 @@ C|下水道への理解を深めていただくのが狙いでして。~げす�
   function route(tier, rnd = Math.random) { const L = TURN[level(tier)], n = 1 + Math.floor(rnd() * 3), col = 1 + Math.floor(rnd() * 2), way = rnd() < .5 ? 'r' : 'l', side = rnd() < .5 ? 'r' : 'l', p = { ...PLACES[Math.floor(rnd() * PLACES.length)], side }, row = n - 1, bx = way === 'r' ? col : col - 1, up = way === 'r' ? side === 'l' : side === 'r', by = up ? row + 1 : row; const join = (...l) => ({ jp: l.map(x => x[0]).join(' '), kana: l.map(x => x[1]).join(' '), en: l.map(x => x[2]).join(' '), es: l.map(x => x[2]).join(' ') }); return { col, n, way, side, place: p, goal: [bx, by], text: join(L.go(n), L[way](n), L.end(p)) } }
 
   // ---------- old and new challengers of the road are kept with the fights
-  const api = { LIFE, byId: Object.fromEntries(LIFE.map(x => [x.id, x])), level, talk, at, yomi, yen, COUNT, KN, GOODS, wants, total, route, PLACES }; root.Life = api; if (typeof module !== 'undefined') module.exports = api;
+  const api = { LIFE, CHEF, GIANT, byId: Object.fromEntries(LIFE.map(x => [x.id, x])), level, talk, at, yomi, yen, COUNT, KN, GOODS, wants, total, route, PLACES }; root.Life = api; if (typeof module !== 'undefined') module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);
