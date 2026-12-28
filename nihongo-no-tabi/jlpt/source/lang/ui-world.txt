@@ -810,3 +810,4 @@ Red demon|Demonio rojo|Красный демон|Roter Dämon|赤鬼|شيطان 
 Giant skeleton|Esqueleto gigante|Гигантский скелет|Riesenskelett|巨大骷髅|هيكل عظمي عملاق|विशाल कंकाल|Squelette géant
 Guide robot|Robot guía|Робот-гид|Führerroboter|导览机器人|روبوت مرشد|गाइड रोबोट|Robot guide
 Tourist|Turista|Турист|Tourist|游客|سائح|पर्यटक|Touriste
+Dusk long-distance runners|Zapatillas de fondo del crepúsculo|Кроссовки «Сумерки» для длинных дистанций|Langstreckenschuhe „Dämmerung“|暮色长跑鞋|أحذية الغسق للمسافات الطويلة|साँझ लंबी दौड़ के जूते|Chaussures de fond « Crépuscule »
