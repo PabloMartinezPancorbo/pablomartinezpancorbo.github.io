@@ -20,3 +20,4 @@
 
 /* the app panel */
 .jj-app{margin:14px 0;padding:14px 16px;border-radius:16px;background:#eef0fb;color:#1b2050}.jj-app b{display:block;font-size:17px}.jj-app p{margin:6px 0 0;font-size:15px;line-height:1.45}.jj-app .jj-go{margin:10px 0 2px}.jj-app small{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:#4a5080}
+.jj-new{position:fixed;z-index:1200;inset-inline:14px;margin-inline:auto;width:fit-content;bottom:calc(92px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;max-width:100%;padding:12px 16px;border:0;border-radius:16px;background:#1b2050;color:#fff;font:inherit;font-size:16px;text-align:start;box-shadow:0 8px 28px #0007;cursor:pointer}.jj-new b{color:#ffd25e;white-space:nowrap}
