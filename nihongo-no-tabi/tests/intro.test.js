@@ -1,0 +1,2 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { LINES, CUTS } from '../jlpt/intro.js';
+test('the opening film: four lines in three languages, each with time to read it', () => { assert.equal(LINES.length, 4); assert.equal(CUTS.length, 5); LINES.forEach((l, i) => { assert.equal(l.length, 3); assert.ok(l.every(x => x.length > 5)); const s = CUTS[i + 1] - CUTS[i]; assert.ok(s >= 4.5 && s < 7) }); assert.match(LINES[1][1], /define your ending/) });

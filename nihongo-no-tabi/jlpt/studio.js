@@ -1,10 +1,10 @@
 // The dressing room: the traveller on a turntable, and small pictures of everything on sale.
 import * as T from './vendor/three.module.min.js';
-import { kit, merge } from './landmarks.js?v=7';
+import { kit, merge } from './landmarks.js?v=8';
 import { painter } from './paint.js?v=4';
-import { ronin } from './ronin.js?v=15';
-import { buildMask, roomLight } from './masks.js?v=7';
-import { jewel } from './dragon.js?v=5';
+import { ronin } from './ronin.js?v=16';
+import { buildMask, roomLight } from './masks.js?v=8';
+import { jewel } from './dragon.js?v=6';
 import { SHOE, BAG, CHARM, FOOD, hat, hair, scroll, blade, scabbard } from './gear.js?v=8';
 export function studio(calm) {
   const canvas = document.createElement('canvas'), ren = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true }), scene = new T.Scene(), small = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .05, 60), { U, paint, inkLine, steps } = painter(); ren.outputColorSpace = T.SRGBColorSpace; const env = roomLight(ren), mat = paint({ vertexColors: true, side: T.DoubleSide }, true), ink = inkLine(.0075), inkS = inkLine(.008); U.lamps.value = .8;
