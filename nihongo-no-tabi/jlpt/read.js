@@ -4,6 +4,7 @@
   // cuts a sentence into [text, reading] pairs; the reading is '' where none is needed. Falls back to null when the two don't fit together
   // where both are spaced and punctuated alike, each stretch is matched on its own, so that a reading never leaks into its neighbour
   function ruby(jp, kana) {
+    if (/＿/.test(jp)) { const J = jp.split(/(＿+)/), K = (kana || '').split(/(＿+)/); if (J.length !== K.length) return [[jp, '']]; const l = J.map((a, i) => i % 2 ? [[a, '']] : a ? ruby(a, K[i]) : []); return l.every(Boolean) ? l.flat() : [[jp, '']] } // a gap stays a gap: no reading may fill it in
     if (!kana || !KAN.test(jp)) return [[jp, '']]; const cut = s => s.split(/([\s　。、！？!?…「」『』・〜～♪,.：:（）()“”—-]+)/), A = cut(jp), B = cut(kana); if (A.length > 1 && A.length === B.length) { const l = A.map((a, i) => i % 2 ? [[a, '']] : a ? whole(a, B[i]) : []); if (l.every(Boolean)) return l.flat() } return whole(jp, kana) }
   function whole(jp, kana) {
     if (!KAN.test(jp)) return [[jp, '']]; const runs = []; for (const c of jp) { const t = KAN.test(c) ? 'k' : /[\s　。、！？!?…「」『』・〜～♪,.：:（）()“”—-]/.test(c) ? 's' : 'h'; if (runs.length && runs.at(-1)[0] === t) runs.at(-1)[1] += c; else runs.push([t, c]) }
@@ -19,12 +20,12 @@
   const lift = x => { if (/[一-龯]/.test(x.jp) || !x.kana) return x.jp; let s = x.jp; for (const [k, j] of WORDS) s = s.replace(new RegExp(`(^|[\\s。、！？「])(お?)${k}(?=$|[\\s。、！？」]|[はがをにへでともの]|です)`, 'g'), (m, a, b) => a + b + j); return s };
   // which kanji are new to the reader. learned(k): he has met this kanji's card. level(k): 5 for N5 … 1 for N1
   function parts(x, mode, { learned = () => true, level = () => 0, tier = 0 } = {}) {
-    if (mode.kj === 'off') return [[x.kana || x.jp, '']]; const jp = lift(x), l = ruby(jp, x.kana); if (!l) return [[jp, '']]; const s = step(tier);
+    if (mode.kj === 'off') return [[/＿/.test(x.jp) && !/＿/.test(x.kana || '') ? x.jp : x.kana || x.jp, '']]; const jp = lift(x), l = ruby(jp, x.kana); if (!l) return [[jp, '']]; const s = step(tier);
     return l.map(([t, y]) => { if (!y) return [t, '']; const ks = [...t].filter(c => /[一-龯]/.test(c)); if (mode.kj === 'known' && ks.length && !ks.every(learned)) return [y, '']; if (mode.fu === 'off') return [t, '']; if (mode.fu === 'new' && !ks.some(k => { const v = level(k); return !v || v <= 5 - s || !learned(k) && v <= 6 - s })) return [t, '']; return [t, y] });
   }
   // ---------- on screen. get(): the tier, the reader's own choices, what he has learned, and the language of the translations
   function reader({ el, btn, get, save, romaji }) {
-    const ctx = () => { const g = get(); return { ...g, mode: modeOf(g.tier, g.own) } }, say = (l, tag = 'b', cls = '') => { const e = el(tag, 'rd ' + cls); e.lang = 'ja'; for (const [t, y] of l) if (y) { const r = el('ruby', '', t); r.append(el('rt', '', y)); e.append(r) } else e.append(t); return e };
+    const ctx = () => { const g = get(); return { ...g, mode: modeOf(g.tier, g.own) } }, say = (l, tag = 'b', cls = '') => { const e = el(tag, 'rd ' + cls); e.lang = 'ja'; for (const [t, y] of l) if (y) { const r = el('ruby', '', t); r.append(el('rt', '', y)); e.append(r) } else for (const p of t.split(/(＿+)/)) if (p) e.append(p[0] === '＿' ? el('span', 'rd-gap', p) : p); return e };
     const R = { mode: () => ctx().mode, jp: (x, tag, cls) => { const c = ctx(); return say(parts(x, c.mode, c), tag, cls) }, pieces: x => { const c = ctx(); return parts(x, c.mode, c) }, say,
       // a line with whatever help is on. own: one of the reader's own replies, which never hides a button inside another
       line(x, tag = 'p', own) { const c = ctx(), d = el(tag, 'q-line'); d.append(R.jp(x)); if (c.mode.ro) d.append(el('i', '', romaji(x.kana))); if (c.mode.en) d.append(el('small', '', x[c.lang])); else if (!own) { const more = btn('q-mean', '意味', () => more.replaceWith(el('small', '', x[c.lang]))); more.lang = 'ja'; d.append(more) } return d },
