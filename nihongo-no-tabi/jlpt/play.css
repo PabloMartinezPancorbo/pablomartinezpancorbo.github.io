@@ -71,3 +71,5 @@
 .lb-read b{display:flex;flex-wrap:wrap;gap:0 12px}.lb-read b span{white-space:nowrap}
 .lb-art .eye{stroke-width:3.4}
 [data-play=forge],[data-play=slash]{overflow-x:hidden!important}
+[data-g=yakyu],[data-play=yakyu]{--bg:linear-gradient(#4fa3d8,#8cc9ea 42%,#4f9a4a 43%,#2f6b35);--ink:#fff3c9}
+[data-g=real]{--bg:linear-gradient(150deg,#b8442f,#7a2348 60%,#3a1c4a);--ink:#ffd9a0}

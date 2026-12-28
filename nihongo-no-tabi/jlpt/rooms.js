@@ -58,6 +58,7 @@ export const STAFF = {
 };
 const cap = (k, c) => k.cyl(.19, .165, .12, c, { p: [0, 1.88, 0], n: 22 }).cyl(.2, .2, .03, INK, { p: [0, 1.83, .06], n: 22 }).ball(.03, GOLD, { p: [0, 1.88, .19] }), specs = k => { for (const a of [-1, 1]) k.ring(.05, .008, INK, { p: [a * .06, 1.7, .17], n: 16 }) };
 Object.assign(FOLK, STAFF);
+ROOM.konbini = { ...ROOM.super, signs: [['レジ', 1.3, 2.7, -.3, .9, .5, '#0f8a6d', '#fff'], ['おにぎり', -2.6, 2.75, -1.55, 1.3, .44, '#c5202c', '#fff'], ['24時間営業 コンビニ', 0, 3.3, -1.95, 3.9, .5, '#0f8a6d', '#fff']] };
 
 // ---------- on the move. Everything travels towards +x; the land slides past the other way
 const wheel = (k, x, z, r) => { k.cyl(r, r, .12, ['#2a2832', '#5a5866'], { p: [x, r, z], r: [PI / 2, 0, 0], n: 20 }).ring(r * .82, .03, STEEL, { p: [x, r, z + Math.sign(z) * .07], n: 20 }) };
