@@ -326,7 +326,7 @@ trousers|pantalones|брюки|裤子|بنطال|pantalon|pantaloni|바지|ก�
 to reside; to live in|vivir, residir|жить (где-то)|居住|يسكن|habiter|abitare|살다|อาศัยอยู่|kuishi|रहना|לגור|wohnen
 to do; to try; to wear small items (e.g., necktie, watch, etc.)|hacer|делать|做|يفعل|faire|fare|하다|ทำ|kufanya|करना|לעשות|tun, machen
 to sit|sentarse|садиться|坐|يجلس|s’asseoir|sedersi|앉다|นั่ง|kukaa|बैठना|לשבת|sich setzen
-back; height|estatura; espalda|рост; спина|身高；背|طول القامة؛ ظهر|taille ; dos|statura; schiena|키; 등|ส่วนสูง; หลัง|kimo; mgongo|कद; पीठ|גובה; גב|Körpergröße; Rücken
+back; height|espalda; estatura|спина; рост|背；身高|ظهر؛ طول القامة|dos ; taille|schiena; statura|등; 키|หลัง; ส่วนสูง|mgongo; kimo|पीठ; कद|גב; גובה|Rücken; Körpergröße
 student; pupil|alumno|ученик|学生（中小学）|تلميذ|élève|allievo|학생|นักเรียน|mwanafunzi|विद्यार्थी|תלמיד|Schüler
 sweater|jersey|свитер|毛衣|كنزة|pull|maglione|스웨터|เสื้อสเวตเตอร์|sweta|स्वेटर|סוודר|Pullover
 soap|jabón|мыло|肥皂|صابون|savon|sapone|비누|สบู่|sabuni|साबुन|סבון|Seife
