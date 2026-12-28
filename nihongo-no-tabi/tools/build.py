@@ -15,6 +15,7 @@ for f in ('kanji-n2', 'kanji-n1', 'kanji-n1-more', 'kanji-names'):  # kanji soun
         k, x = l.rstrip('\n').split(' ', 1); s, MEAN[k], hooks[k], _, *eg = x.split('|')
         if eg: w = re.match(r'(.+?)（([ぁ-ん]+)） (.+)$', eg[0]); assert w and k in w[1], l; EG[k] = list(w.groups()); SOUND[k] = s
         if f == 'kanji-names': NAMES.add(k)
+BETTER = {'ロケット': 'rocket', 'グランド': 'sports ground; playing field', 'コンセント': 'power outlet; socket', 'カンニング': 'cheating in an exam', 'サイン': 'signature; autograph; sign', 'コード': 'cord; code; chord', 'カラー': 'color; collar', 'フォーム': 'form; foam', 'ソース': 'sauce; source', 'フロント': 'front desk; front', 'パス': 'pass; path', 'スマート': 'slim; stylish', 'ポーズ': 'pose; pause'}  # what the borrowed word really means in Japanese, most common sense first
 LEVELS = ('n5', 'n4', 'n3', 'n2', 'n1')
 out = {'words': {}, 'kanji': {}, 'grammar': {}, 'hooks': hooks}; seen = set()
 for lv in LEVELS:
@@ -29,6 +30,7 @@ for lv in LEVELS:
         fix = FIX.get((e, ks[0] if ks else k), 0)
         if fix is None: continue
         if fix: ks, m = fix
+        m = BETTER.get(e, m)
         if not e.endswith('する'): ks = [x[:-2] if x.endswith('する') and len(x) > 3 else x for x in ks]
         m = re.sub(r'\s*\((?:n|v|adj)\)', '', re.sub(r'^[- ]+', '', m)).replace('~ ', '').replace(' ~', '').replace('~', '').strip(' ,;')
         m = '; '.join(x.strip() for x in re.split(r'[;,](?![^(]*\))', m)[:3] if x.strip())

@@ -5189,7 +5189,7 @@ body build; figure|físico; fisonomía|телосложение; фигура|Ge
 planning; project|planificación; proyecto|план; планирование|Plan; Planung|plan; projet
 to entangle; to entwine|enredarse; implicarse|обвиваться; цепляться|miteinander in Austausch stehen; miteinander korrespondieren|lacer; s'empêtrer
 temporarily; if; for argument's sake|supongamos que|временно; пока|vorläufig; einstweilig|en supposant que; si
-clinical records (GER: Karte)|regístro médico; historial médico|история болезни|Krankenkarte; Behandlungskarte|
+clinical records (GER: Karte)|registro médico; historial médico|история болезни|Krankenkarte; Behandlungskarte|
 relief; rescue; reinforcement|ayuda; amparo|помощь; спасение|Hilfe; Hilfeleistung|aide; assistance
 garage (at house)|cochera; parqueadero|гараж|Garage|garage
 overwork; strain|fatiga; agotamiento|чрезмерная работа; переутомление|Überarbeitung; Überanstrengung|stress; surmenage
