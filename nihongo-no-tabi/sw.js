@@ -1,0 +1,28 @@
+// Keeps the whole course on the device, so it opens and plays with no connection.
+// Files carry their version in the address (?v=), so a stored copy is always the right one. The page itself is asked for first and falls back to the stored copy.
+const CORE = 'tabi-core', AUDIO = 'tabi-audio', HOME = new URL('./', self.location).href, SOUNDS = new URL('jlpt/audio.json?v=1', HOME).href;
+const plain = r => new Response(r.body, { status: 200, headers: r.headers });
+// everything the page needs, found by reading the page and then each file it names
+const NAMES = /(?:src|href)="((?:jlpt|icons)\/[^"]+|app\.[a-z]+[^"]*)"|(?:from|import)\s*\(?\s*'(\.{1,2}\/[^'"`$]+?\.js(?:\?v=\d+)?)'|new URL\([`'](?!audio\/)([^`']+?\.(?:json|bin)(?:\?v=\d+)?)[`']/g;
+function named(text, base) { const l = []; for (const m of text.matchAll(NAMES)) { const x = m[1] || m[2] || m[3]; if (x.includes('${')) for (let i = 0; i < 16; i++) l.push(x.replace(/\$\{[^}]+\}/, i)); else l.push(x) } return l.map(x => new URL(x, base).href).filter(x => x.startsWith(HOME)) }
+let busy = null;
+function stock() { return busy ||= (async () => {
+  const c = await caches.open(CORE), page = await fetch(HOME, { cache: 'no-cache' }); if (!page.ok) throw Error('page'); const html = await page.clone().text(), want = new Set(), queue = [...named(html, HOME), SOUNDS]; let done = 0;
+  const one = async () => { while (queue.length) { const u = queue.shift(); if (want.has(u)) continue; want.add(u); let r = await c.match(u); if (!r) { r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw Error(u); await c.put(u, r.clone()) } if (/\.js(\?|$)/.test(u)) queue.push(...named(await r.text(), u)); done++; tell({ core: done, of: done + queue.length }) } };
+  // a few at a time; whoever finishes early waits for names that are still being read
+  while (queue.length) await Promise.all([one(), one(), one(), one()]);
+  await c.put(HOME, plain(page)); for (const k of await c.keys()) if (k.url !== HOME && !want.has(k.url)) await c.delete(k); tell({ ready: true })
+})().finally(() => busy = null) }
+async function sounds() { const c = await caches.open(AUDIO), l = await (await caches.match(SOUNDS) || await fetch(SOUNDS)).json(), base = new URL('jlpt/audio/', HOME); let i = 0, n = 0; const one = async () => { while (i < l.length) { const u = new URL(l[i++] + '.mp3', base).href; if (!await c.match(u)) { const r = await fetch(u); if (r.ok) await c.put(u, r) } n++; if (n % 5 === 0 || n === l.length) tell({ sound: n, of: l.length }) } }; await Promise.all([one(), one(), one(), one()]) }
+async function tell(m) { for (const w of await self.clients.matchAll({ includeUncontrolled: true })) w.postMessage(m) }
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(stock().catch(() => { })) });
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('message', e => { if (e.data === 'stock') e.waitUntil(stock().catch(() => tell({ failed: 'core' }))); if (e.data === 'sounds') e.waitUntil(sounds().catch(() => tell({ failed: 'sound' }))) });
+// a recording is asked for in pieces: cut the piece out of the stored copy
+async function piece(req, r) { const h = req.headers.get('range'), m = h && /bytes=(\d+)-(\d*)/.exec(h); if (!m) return r; const b = await r.arrayBuffer(), from = +m[1], to = m[2] ? Math.min(+m[2], b.byteLength - 1) : b.byteLength - 1; return new Response(b.slice(from, to + 1), { status: 206, headers: { 'Content-Type': 'audio/mpeg', 'Content-Range': `bytes ${from}-${to}/${b.byteLength}`, 'Content-Length': to - from + 1, 'Accept-Ranges': 'bytes' } }) }
+self.addEventListener('fetch', e => {
+  const q = e.request, u = new URL(q.url); if (q.method !== 'GET' || !u.href.startsWith(HOME)) return;
+  if (q.mode === 'navigate') return e.respondWith((async () => { const kept = () => caches.match(HOME, { ignoreSearch: true }); try { const slow = new Promise((_, no) => setTimeout(no, 4000)); return await Promise.race([fetch(q), slow]) } catch { return await kept() || fetch(q) } })());
+  if (u.pathname.endsWith('.mp3')) return e.respondWith((async () => { const c = await caches.open(AUDIO), r = await c.match(u.href); if (r) return piece(q, r); const f = await fetch(u.href); if (f.ok && f.status === 200) { await c.put(u.href, f.clone()); return piece(q, f) } return f })());
+  e.respondWith((async () => { const c = await caches.open(CORE), r = await c.match(u.href); if (r) return r; const f = await fetch(q); if (f.ok && f.status === 200 && /\?v=/.test(u.search)) c.put(u.href, f.clone()); return f })())
+});

@@ -1,0 +1,17 @@
+// The course as an app: installing it on the phone, and keeping a copy that works with no connection.
+(function () {
+  const T = window.jjApp = { on: 'serviceWorker' in navigator && /^https?:$/.test(location.protocol), ready: false, core: null, sound: null, failed: '', prompt: null, inside: matchMedia('(display-mode: standalone)').matches || navigator.standalone === true, watch: new Set() };
+  const keep = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch { return null } }, tell = () => { for (const f of T.watch) f() };
+  if (!T.on) return; T.ready = keep('jj-offline') === '1'; T.heard = keep('jj-sound') === '1';
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); T.prompt = e; tell() }); addEventListener('appinstalled', () => { T.prompt = null; T.inside = true; tell() });
+  const send = m => navigator.serviceWorker.ready.then(r => r.active.postMessage(m));
+  navigator.serviceWorker.addEventListener('message', ({ data: m }) => { if (m.ready) { T.ready = true; T.core = null; keep('jj-offline', '1') } else if (m.core) T.core = [m.core, m.of]; else if (m.sound) { T.sound = m.sound === m.of ? null : [m.sound, m.of]; if (m.sound === m.of) { T.heard = true; keep('jj-sound', '1') } } else if (m.failed) { T.failed = m.failed; T.sound = T.core = null } tell() });
+  T.sounds = () => { T.failed = ''; T.sound = [0, 1]; tell(); navigator.storage?.persist?.(); send('sounds') };
+  T.install = async () => { const p = T.prompt; if (!p) return false; p.prompt(); const r = await p.userChoice; T.prompt = null; tell(); if (r.outcome === 'accepted') navigator.storage?.persist?.(); return r.outcome === 'accepted' };
+  addEventListener('load', () => setTimeout(() => navigator.serviceWorker.register('sw.js').then(() => send('stock')).catch(() => { }), 2500));
+  // the panel: what works without a connection, and the button that puts it on the phone. el, btn: the page's own makers
+  T.panel = (el, btn, small) => { const box = el('div', 'jj-app'), ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1; const draw = () => { if (!box.isConnected && box.dataset.in) { T.watch.delete(draw); return } box.innerHTML = ''; if (small && T.inside) { box.hidden = true; return }
+      box.append(el('b', '', T.inside ? 'Installed on this device' : 'Play it as an app, even offline')); if (!T.inside) { if (T.prompt) box.append(btn('jj-go', 'Install the app', T.install)); else box.append(el('p', '', ios ? 'In Safari, tap Share, then “Add to Home Screen”.' : 'In your browser’s menu, choose “Add to Home screen” or “Install app”.')) }
+      if (small) return; box.append(el('p', '', T.ready ? 'Ready offline: lessons, games, the whole road and your progress.' : T.core ? `Saving for offline use: ${T.core[0]} of ${T.core[1]} files` : T.failed === 'core' ? 'Couldn’t save everything. It will try again next time you’re online.' : 'Saving for offline use…'));
+      if (T.heard) box.append(el('p', '', 'The listening recordings are saved too.')); else if (T.sound) box.append(el('p', '', `Saving the recordings: ${T.sound[0]} of ${T.sound[1]}`)); else box.append(btn('jj-link', 'Save the listening recordings too (23 MB)', T.sounds)); box.append(el('small', '', 'Spoken words use your device’s Japanese voice. Offline, that voice has to be installed on the device.')) }; T.watch.add(draw); draw(); setTimeout(() => box.dataset.in = 1, 50); return box };
+})();

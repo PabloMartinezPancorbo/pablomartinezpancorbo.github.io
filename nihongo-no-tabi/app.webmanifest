@@ -1,0 +1,41 @@
+{
+ "id": "/nihongo-no-tabi/",
+ "name": "日本語の旅 · Nihongo no tabi",
+ "short_name": "日本語の旅",
+ "description": "Learn Japanese from kana to N1 on a 3D walk along the old roads of Japan.",
+ "lang": "en",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "any",
+ "background_color": "#3a44a8",
+ "theme_color": "#3a44a8",
+ "categories": [
+  "education",
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icons/192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
