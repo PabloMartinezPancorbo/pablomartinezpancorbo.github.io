@@ -1,5 +1,5 @@
 // Poker dice, and the fruit machine that never pays.
-import { e } from './life.js?v=15';
+import { e } from './life.js?v=16';
 const CARA = ['N', 'R', 'J', 'Q', 'K', 'A'], NOM = ['negros', 'rojos', 'jotas', 'reinas', 'reyes', 'ases'], UNO = ['un negro', 'un rojo', 'una jota', 'una reina', 'un rey', 'un as'], roll = () => Math.random() * 6 | 0;
 export const mano5 = d => { const n = Array(6).fill(0); for (const x of d) n[x]++; const o = n.map((c, i) => [c, i]).filter(q => q[0]).sort((a, b) => b[0] - a[0] || b[1] - a[1]), c = o.map(q => q[0]).join(''), t = { 5: 6, 41: 5, 32: 4, 311: 3, 221: 2, 2111: 1 }[c] || 0; return { t, v: t * 1e6 + o.reduce((s, q) => s * 7 + q[1] + 1, 0), n: ['Nada', 'Pareja', 'Doble pareja', 'Trío', 'Full', 'Póquer', 'Repóquer'][t], de: t === 0 ? `Nada: ${UNO[o[0][1]]}` : t === 2 ? `Doble pareja: ${NOM[o[0][1]]} y ${NOM[o[1][1]]}` : t === 4 ? `Full de ${NOM[o[0][1]]} y ${NOM[o[1][1]]}` : `${['', 'Pareja', '', 'Trío', '', 'Póquer', 'Repóquer'][t]} de ${NOM[o[0][1]]}` } };
 export async function dados(G, kit) {
