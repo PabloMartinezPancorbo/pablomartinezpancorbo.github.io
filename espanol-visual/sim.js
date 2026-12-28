@@ -1,12 +1,12 @@
 // Vida real, the player: it runs a script from life.js on the stage of stage.js. You listen, answer, build sentences, point at things,
 // use the ticket machine and count out your money. Also the page that lists the scenes, the traditions and the stories.
-import { SCENES as FIRST, YEAR, FACTS, season, euros, tag, cents, e } from './life.js?v=14';
-import { MORE } from './vida.js?v=14';
-import { TRIPS, EUROPA, UE } from './viajes.js?v=14';
-import { PLANES, MAS } from './planes.js?v=14';
-import { GENTE, AUTORES, PASAJES } from './letras.js?v=14';
-import { salon, JUEGOS } from './mesa.js?v=14';
-import { shuffle } from './engine.js?v=14';
+import { SCENES as FIRST, YEAR, FACTS, season, euros, tag, cents, e } from './life.js?v=15';
+import { MORE } from './vida.js?v=15';
+import { TRIPS, EUROPA, UE } from './viajes.js?v=15';
+import { PLANES, MAS } from './planes.js?v=15';
+import { GENTE, AUTORES, PASAJES } from './letras.js?v=15';
+import { salon, JUEGOS } from './mesa.js?v=15';
+import { shuffle } from './engine.js?v=15';
 const _again = e`Play this stop again for three stars`;
 import { t, lang } from './i18n.js';
 
@@ -17,14 +17,14 @@ const MODE = 'espanol-vida', MODES = [['help', e`With help`, e`Spanish with tran
 const BANK = { 50: '#e0a35c', 20: '#8fb3dc', 10: '#e4a08c', 5: '#c3cbbf' };
 
 export async function life(kit) {
-  const { el, btn, es, say, hush, icon, calm } = kit; if (lang !== 'en') try { dict = await fetch(new URL(`./i18n/life/${lang}.json?v=14`, import.meta.url)).then(r => r.json()) } catch (x) { console.error(x) }
+  const { el, btn, es, say, hush, icon, calm } = kit; if (lang !== 'en') try { dict = await fetch(new URL(`./i18n/life/${lang}.json?v=15`, import.meta.url)).then(r => r.json()) } catch (x) { console.error(x) }
   const best = id => kit.P().life?.[id] || 0, stars = n => '★'.repeat(n) + '☆'.repeat(3 - n); let mode = 'help'; try { mode = localStorage.getItem(MODE) || 'help' } catch { }
   let live = null;
 
   // ---------- one scene
   async function open(id) {
     const sc = SCENES.find(s => s.id === id), box = el('div', 'life'), back = document.activeElement; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', sc.es); document.body.append(box); document.body.style.overflow = 'hidden';
-    const view = el('div', 'view'), cv = el('canvas'), marks = el('div', 'marks'), top = el('div', 'ltop'), x = btn('x', '', () => shut()), goal = el('div', 'goalbar'), deck = el('div', 'deck'); x.innerHTML = icon('x'); x.setAttribute('aria-label', t('Close')); goal.setAttribute('aria-live', 'polite'); goal.hidden = true; view.style.backgroundImage = `url(${new URL(`./3d/v-${id}.webp?v=14`, import.meta.url)})`; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', sc.es);
+    const view = el('div', 'view'), cv = el('canvas'), marks = el('div', 'marks'), top = el('div', 'ltop'), x = btn('x', '', () => shut()), goal = el('div', 'goalbar'), deck = el('div', 'deck'); x.innerHTML = icon('x'); x.setAttribute('aria-label', t('Close')); goal.setAttribute('aria-live', 'polite'); goal.hidden = true; view.style.backgroundImage = `url(${new URL(`./3d/v-${id}.webp?v=15`, import.meta.url)})`; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', sc.es);
     const names = btn('names', '🔎', () => label()); names.setAttribute('aria-label', L(e`What’s this called?`)); names.title = L(e`What’s this called?`); names.hidden = true; const meter = el('div', 'meter'), fill = el('i'); fill.style.width = 0; meter.append(fill); top.append(x, meter, names); view.append(cv, marks, top, goal); box.append(view, deck);
     let X = null, raf = 0, last = 0, bad = 0, steps = 0, turn = 0, quit, over = false, keys = null, timers = new Set(); const gone = new Promise((_, r) => quit = r); gone.catch(() => { }); const phrases = [], called = {}, TOTAL = sc.n || { metro: 13, ropa: 17, bar: 15, bus: 17, bici: 17, coche: 17 }[id];
     const wait = ms => Promise.race([gone, new Promise(r => { const k = setTimeout(() => { timers.delete(k); r() }, calm ? Math.min(ms, 300) : ms); timers.add(k) })]), until = f => Promise.race([gone, new Promise(f)]);
@@ -95,8 +95,11 @@ export async function life(kit) {
         for (const [k, i] of seq.entries()) { said(who, `¡${steps[i][0]}!`, 1.1); const T_ = calm ? 9000 : Math.max(2600, 4600 - k * 200), t0 = performance.now(); let id = 0; const tick = () => { dot.style.left = Math.min(100, (performance.now() - t0) / T_ * 100) + '%'; id = requestAnimationFrame(tick) }; tick(); kit.chime([k % 3 ? 900 : 1200]); const got = await Promise.race([until(r => hit = r), wait(T_).then(() => -1)]); cancelAnimationFrame(id); hit = null; if (got === i) { bs[i].classList.add('yes'); X.act('paso', who, i); kit.chime([784, 988]) } else { oops(); bs[i].classList.add('no'); X.act('paso', who, i) } await wait(1150); bs[i].classList.remove('yes', 'no') } step(); await reply(['¡Olé!', e`Olé! (arm up, and don’t move)`]);
       },
       async guerra(blancos, n) { // a tomato fight: throw at whoever they shout, or get one yourself
-        clean(); const b = el('div', 'says'), p = es('p', ''), tr = el('p', 'tr'); b.append(el('div', 'by', '📢'), p, tr); deck.append(b, el('div', 'hintline', L(e`Listen and tap the right person, quickly.`))); let last = -1;
-        for (let k = 0; k < n; k++) { let i; do i = Math.random() * blancos.length | 0; while (i === last); last = i; const [text, en] = blancos[i]; p.textContent = text; tr.textContent = mode === 'help' ? L(en) : ''; p.hidden = mode === 'ear' && kit.voice(); say(text, 1.05, 1.15); unpin(); const got = await Promise.race([until(r => { blancos.forEach(([, , at], q) => { const s = btn('spot ring', '', () => r(q)); s.setAttribute('aria-label', `${L(e`Spot`)} ${q + 1}`); pin(s, at) }); place() }), wait(calm ? 12000 : 5200).then(() => -1)]); unpin(); if (got === i) { kit.chime([300, 180]); await Promise.race([X.act('tomate', blancos[i][2]), wait(1500)]); kit.chime([140]); await wait(450) } else { oops(); if (got >= 0) X.act('tomate', blancos[got][2]); const m = el('div', 'plaf'); m.style.setProperty('--x', 15 + Math.random() * 60 + '%'); m.style.setProperty('--y', 12 + Math.random() * 50 + '%'); view.append(m); kit.chime([150, 110]); setTimeout(() => m.remove(), 5200); await wait(1300) } } step();
+        clean(); const b = el('div', 'says'), p = es('p', ''), tr = el('p', 'tr'); b.append(el('div', 'by', '📢'), p, tr); deck.append(b, el('div', 'hintline', L(e`Listen and tap the right person, quickly.`))); let last = -1; await X.act('guerra', true); const gota = () => { const m = el('div', 'plaf queda'), a = Math.random() * 4 | 0, t = Math.random() * 92; m.style.setProperty('--x', a === 0 ? '0%' : a === 1 ? '97%' : t + '%'); m.style.setProperty('--y', a === 2 ? '10%' : a === 3 ? '97%' : t + '%'); m.style.width = 9 + Math.random() * 15 + '%'; m.style.rotate = Math.random() * 360 + 'deg'; view.append(m) };
+        for (let k = 0; k < n; k++) { let i; do i = Math.random() * blancos.length | 0; while (i === last); last = i; const [text, en] = blancos[i]; p.textContent = text; tr.textContent = mode === 'help' ? L(en) : ''; p.hidden = mode === 'ear' && kit.voice(); say(text, 1.05, 1.15); unpin(); const got = await Promise.race([until(r => { blancos.forEach(([, , at], q) => { const s = btn('spot ring', '', () => r(q)); s.setAttribute('aria-label', `${L(e`Spot`)} ${q + 1}`); pin(s, at) }); place() }), wait(calm ? 12000 : 5200).then(() => -1)]); unpin(); if (got === i) { kit.chime([300, 180]); await Promise.race([X.act('tomate', blancos[i][2]), wait(1500)]); kit.chime([140]); await wait(450) } else { oops(); if (got >= 0) X.act('tomate', blancos[got][2]); const m = el('div', 'plaf'); m.style.setProperty('--x', 15 + Math.random() * 60 + '%'); m.style.setProperty('--y', 12 + Math.random() * 50 + '%'); view.append(m); kit.chime([150, 110]); setTimeout(() => m.remove(), 5200); await wait(1300) } gota(); gota() } await X.act('guerra', false); step();
+      },
+      async ducha() { // somebody turns the hose on you: the lens and everybody’s clothes come clean
+        const w = el('div', 'agua'); view.append(w); for (let i = 0; i < 5; i++) kit.chime([2100 - i * 90, 1700, 2300]); await wait(700); X.act('ducha'); for (const p of view.querySelectorAll('.plaf')) p.classList.add('fuera'); await wait(1900); for (const p of view.querySelectorAll('.plaf')) p.remove(); w.remove(); step();
       },
       async doc(d, want, id, why) { // a paper to read: tap the line that answers
         clean(); aimAt(want); const p = el('div', 'paper'); p.lang = 'es'; p.append(el('h3', '', d.title), el('p', 'sub', d.sub)); deck.append(p); await until(done => { for (const [k, a, b, big] of d.rows) { if (k === 'h') { p.append(el('h4', '', a)); continue } const r = btn('prow' + (big ? ' big' : ''), '', () => { if (k === id) { for (const y of p.querySelectorAll('button')) y.disabled = true; r.classList.add('yes'); kit.chime([988, 1318]); say(a.replace(/[%·].*/, ''), .95); done() } else { r.disabled = true; r.classList.add('no'); oops() } }); r.append(el('span', '', a), el('b', '', b)); p.append(r) } }); const n = el('div', 'again tip', L(why)); deck.append(n); phrases.push([d.rows.find(r => r[0] === id)[1], why]); step(); await next(); n.scrollIntoView?.({ block: 'nearest' });
@@ -154,7 +157,7 @@ export async function life(kit) {
     // ---------- from the first card to the last
     try {
       const c = el('div', 'says intro'); c.append(el('div', 'by', `${sc.level} · ${kit.place(sc.stop)}`), es('h2', '', `${sc.pic} ${sc.es}`), el('p', '', L(sc.en))); const w = el('div', 'modes'); for (const [k, a, b] of MODES) { const q = btn('', L(a), () => { mode = k; try { localStorage.setItem(MODE, k) } catch { } for (const y of w.children) y.setAttribute('aria-pressed', y === q) }); q.append(el('small', '', L(b))); q.setAttribute('aria-pressed', k === mode); w.append(q) } c.append(w); deck.append(c);
-      const start = btn('go', L(e`Getting the scene ready…`)); start.disabled = true; deck.append(start); const { stage } = await import('./stage.js?v=14'); X = live.X = await Promise.race([gone, stage(cv, sc, { calm })]); if (over) return X.end(); obs = new ResizeObserver(() => X.size()); obs.observe(cv); last = performance.now(); X.frame(0); view.classList.add('on'); raf = requestAnimationFrame(loop);
+      const start = btn('go', L(e`Getting the scene ready…`)); start.disabled = true; deck.append(start); const { stage } = await import('./stage.js?v=15'); X = live.X = await Promise.race([gone, stage(cv, sc, { calm })]); if (over) return X.end(); obs = new ResizeObserver(() => X.size()); obs.observe(cv); last = performance.now(); X.frame(0); view.classList.add('on'); raf = requestAnimationFrame(loop);
       start.disabled = false; start.textContent = L(e`Step inside`); start.focus({ preventScroll: true }); await until(r => start.onclick = r); say(' ');
       await sc.play(G); await wait(500); clean(); aimAt(null); fill.style.width = '100%'; const n = bad < 1 ? 3 : bad <= 3 ? 2 : 1, was = best(id), gain = 20 + n * 10; kit.earn(id, n, gain); kit.chime([784, 988, 1175, 1568]);
       const z = el('div', 'says finale'); if (!calm) for (let i = 0; i < 24; i++) { const f = el('i', 'confetti'); f.style.cssText = `left:${(i * 41) % 100}%;background:${['#ffd36b', '#d94f3d', '#2f7a5c', '#2f62a8'][i % 4]};animation-delay:${(i % 8) * 60}ms`; z.append(f) }
@@ -164,7 +167,7 @@ export async function life(kit) {
 
   const Mesa = salon({ el, btn, es, say, chime: kit.chime, calm, P: kit.P, save: kit.save, L, icon, earn: xp => kit.points(xp), done: kit.done });
   // ---------- the page, and the card beside the road
-  const picture = id => { const i = el('img'); i.src = new URL(`./3d/v-${id}.webp?v=14`, import.meta.url); i.alt = ''; i.loading = 'lazy'; i.width = 480; i.height = 300; return i };
+  const picture = id => { const i = el('img'); i.src = new URL(`./3d/v-${id}.webp?v=15`, import.meta.url); i.alt = ''; i.loading = 'lazy'; i.width = 480; i.height = 300; return i };
   function sceneCard(s, go = () => open(s.id)) { const b = btn('scene', '', go); const w = el('div'); w.append(es('b', '', s.es), el('small', '', L(s.en)), el('em', '', `${s.level} · ${stars(best(s.id))}`)); b.append(picture(s.id), w); return b }
   const story = (pic, title, text, en, when) => { const c = el('div', 'story'); const h = el('div', 'sh'); h.append(el('i', '', pic), es('b', '', title)); if (when) h.append(el('em', '', when)); const p = es('p', '', text), tr = el('p', 'tr', L(en)); tr.hidden = mode !== 'help'; const row = el('div', 'tools'), a = btn('mini', '', () => say(text, .92)); a.innerHTML = icon('say'); a.setAttribute('aria-label', t('Play the Spanish')); row.append(a); if (tr.hidden) { const q = btn('mini txt', L(e`Translate`), () => { tr.hidden = false; q.remove() }); row.append(q) } c.append(h, p, tr, row); return c };
   const verse = p => p[3].filter(Boolean).join(' ');

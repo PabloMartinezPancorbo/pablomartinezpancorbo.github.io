@@ -1,7 +1,7 @@
 // The games room: tutorials first, then brisca, tute, parchís and petanca against somebody from Madrid. They talk while they play,
 // and now and then they ask you something about the game. Stars depend on winning and on understanding.
-import * as J from './juegos.js?v=14';
-import { e } from './life.js?v=14';
+import * as J from './juegos.js?v=15';
+import { e } from './life.js?v=15';
 const NS = 'http://www.w3.org/2000/svg', COL = { oros: '#e2a21c', copas: '#c8281f', espadas: '#1f5aa8', bastos: '#2f7a3a' };
 // ---------- the Spanish deck, drawn here
 const PALO = {
@@ -64,7 +64,7 @@ export const JUEGOS = {
 
 export function salon(kit) {
   const { el, btn, es, say, chime, calm, P, save, L, icon } = kit, S = {};
-  S.card = id => { const g = JUEGOS[id], n = P().games[id], b = btn('scene game', '', () => S.open(id === 'gigante' && P().games.parchis2 == null ? 'parchis' : id)); b.dataset.game = id; const w = el('div'), art = el('div', 'gart', g.pic), im = el('img'), shut = id === 'gigante' && P().games.parchis2 == null; im.src = new URL(`./3d/j-${id}.webp?v=14`, import.meta.url); im.alt = ''; im.loading = 'lazy'; im.onerror = () => im.remove(); art.append(im); w.append(es('b', '', g.es), el('small', '', L(g.en)), el('em', '', shut ? '🔒 ' + L(e`First play a game of parchís on the board`) : n == null ? '🎓 ' + L(e`Tutorial first`) : '★'.repeat(n) + '☆'.repeat(3 - n))); b.append(art, w); return b };
+  S.card = id => { const g = JUEGOS[id], n = P().games[id], b = btn('scene game', '', () => S.open(id === 'gigante' && P().games.parchis2 == null ? 'parchis' : id)); b.dataset.game = id; const w = el('div'), art = el('div', 'gart', g.pic), im = el('img'), shut = id === 'gigante' && P().games.parchis2 == null; im.src = new URL(`./3d/j-${id}.webp?v=15`, import.meta.url); im.alt = ''; im.loading = 'lazy'; im.onerror = () => im.remove(); art.append(im); w.append(es('b', '', g.es), el('small', '', L(g.en)), el('em', '', shut ? '🔒 ' + L(e`First play a game of parchís on the board`) : n == null ? '🎓 ' + L(e`Tutorial first`) : '★'.repeat(n) + '☆'.repeat(3 - n))); b.append(art, w); return b };
   S.open = id => {
     const g = JUEGOS[id], [who, from, voice] = g.rival, box = el('div', 'life juego'), top = el('div', 'gtop'), x = btn('x', '', () => shut()), title = es('b', '', g.es), score = el('div', 'gscore'), bubble = es('div', 'gsay', ''), board = el('div', 'gboard'), deck = el('div', 'gdeck'); x.innerHTML = icon('x'); x.setAttribute('aria-label', 'Cerrar'); top.append(x, title, score); box.append(top, bubble, board, deck); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', g.es); document.body.append(box); document.body.style.overflow = 'hidden'; let over = false, end = null; const onkey = ev => { if (ev.key === 'Escape') shut() }; addEventListener('keydown', onkey);
     const shut = () => { if (over) return; over = true; end?.(); removeEventListener('keydown', onkey); speechSynthesis?.cancel?.(); box.remove(); document.body.style.overflow = ''; kit.done() };
@@ -113,6 +113,6 @@ export function salon(kit) {
     }
     await G.wait(500); G.finish(g.fin === 0);
   }
-  const FILE = { petanca: 'petanca', tenis: 'raqueta', fronton: 'raqueta', dados: 'suerte', tragas: 'suerte' }, lejos = async (G, id) => (await ({ petanca: () => import('./petanca.js?v=14'), raqueta: () => import('./raqueta.js?v=14'), suerte: () => import('./suerte.js?v=14'), calle: () => import('./calle.js?v=14') })[FILE[id] || 'calle']())[id](G, kit);
+  const FILE = { petanca: 'petanca', tenis: 'raqueta', fronton: 'raqueta', dados: 'suerte', tragas: 'suerte' }, lejos = async (G, id) => (await ({ petanca: () => import('./petanca.js?v=15'), raqueta: () => import('./raqueta.js?v=15'), suerte: () => import('./suerte.js?v=15'), calle: () => import('./calle.js?v=15') })[FILE[id] || 'calle']())[id](G, kit);
   return S;
 }
