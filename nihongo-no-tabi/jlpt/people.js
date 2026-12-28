@@ -1,5 +1,5 @@
 // Who he meets and what stands in his way. People are drawn at his size, facing +z, about two units tall.
-import { flat } from './creatures.js?v=2';
+import { flat } from './creatures.js?v=3';
 const PI = Math.PI, INK = '#1b1830', GOLD = '#e8b040', SKIN = ['#e3ab87', '#f6cfb2'], WHITE = ['#e9e4dc', '#fffdf6'], WOOD = ['#6a4028', '#a8744a'], RED = ['#a8261c', '#e0432c'], STRAW = ['#c9974a', '#f6d793'], STONE = ['#6d6a72', '#a5a09c'], PALEW = ['#c89a68', '#ecc998'];
 
 // a grown person in a kimono (or a suit), with a face, hands and feet

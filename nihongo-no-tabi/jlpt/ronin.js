@@ -1,7 +1,7 @@
 // The traveller: a wandering swordsman in a straw hat, built from soft shapes on a small skeleton. He faces -z.
 import * as T from './vendor/three.module.min.js';
-import { kit, merge } from './landmarks.js?v=9';
-import { buildMask } from './masks.js?v=9';
+import { kit, merge } from './landmarks.js?v=10';
+import { buildMask } from './masks.js?v=10';
 import { wardrobe, TAIL, ARC } from './cloth.js?v=6';
 import { OUTFIT, SHOE, SWORD, BAG, CHARM, hat, hair, scabbard, hilt, blade as bladeOf, TONE, setSkin } from './gear.js?v=9';
 import { HEART, edge as edgeOf } from './kai.js?v=1';
