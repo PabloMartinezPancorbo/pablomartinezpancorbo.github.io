@@ -17,3 +17,6 @@
 @media (min-width:821px){.jj-pocket{left:auto;right:max(28px,calc(50vw - 562px));top:118px}.sh-stage{height:min(48vh,460px)}}
 .sh-deal .jj-opts button{border:2px solid var(--line);color:var(--night)}.sh-deal .jj-opts .yes{border-color:#0f8a6d}.sh-deal .jj-opts .no{border-color:#d8344a}.sh-big .sh-name small{font-size:17px}
 .sh-tones{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.sh-tones button{width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:var(--tone);box-shadow:0 0 0 2px var(--line);cursor:pointer}.sh-tones [aria-pressed=true]{box-shadow:0 0 0 4px #b3262c}
+
+/* the app panel */
+.jj-app{margin:14px 0;padding:14px 16px;border-radius:16px;background:#eef0fb;color:#1b2050}.jj-app b{display:block;font-size:17px}.jj-app p{margin:6px 0 0;font-size:15px;line-height:1.45}.jj-app .jj-go{margin:10px 0 2px}.jj-app small{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:#4a5080}
