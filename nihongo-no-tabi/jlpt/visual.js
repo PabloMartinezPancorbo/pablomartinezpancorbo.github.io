@@ -1,6 +1,6 @@
 // Pictures you can touch: kanji that come apart, words with a picture, sentences made of tiles.
 const NS = 'http://www.w3.org/2000/svg', INK = ['#4a50c8', '#d8344a', '#0f8a6d', '#c06a00', '#8a3ab9', '#0b7fa8'], V = import.meta.url;
-import { theatre } from './motion.js?v=6';
+import { theatre } from './motion.js?v=7';
 export function visuals({ deck, data, say, hasVoice, el, btn, calm, isHan, mix, ENDS }) {
   const pics = data.pics || {}, parts = data.parts || {}, buckets = {}, s = (tag, a = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e };
   const strokes = async ch => { const i = ch.codePointAt(0) % 16; buckets[i] ||= fetch(new URL(`strokes/${i}.json?v=4`, V)).then(r => { if (!r.ok) throw new Error(r.status); return r.json() }).catch(e => { delete buckets[i]; throw e }); return (await buckets[i])[ch] };

@@ -4,6 +4,32 @@
 // D|what is called out or described|what to do, or the word that fits
 (function (root) {
   const TEXT = `
+#konbini|konbini|コンビニ|コンビニ|Convenience store|Buy a rice ball and answer everything the clerk asks|T T pay T T|0
+A|いらっしゃいませ！ おにぎり、 あたためますか。~いらっしゃいませ！ おにぎり、 あたためますか。~Welcome! Shall I warm up the rice ball?|はい、 おねがいします。~はい、 おねがいします。~Yes, please.|はい、 あたたかいです。~はい、 あたたかいです。~Yes, it’s warm today.
+A|おはしは いりますか。~おはしは いりますか。~Do you need chopsticks?|いいえ、 いりません。~いいえ、 いりません。~No, I don’t.|いいえ、 はしりません。~いいえ、 はしりません。~No, I won’t run.
+A|ふくろは いりますか。~ふくろは いりますか。~Do you need a bag?|はい、 ください。~はい、 ください。~Yes, please.|はい、 はいります。~はい、 はいります。~Yes, I’ll get in.
+A|ありがとう ございました！~ありがとう ございました！~Thank you very much!|どうも。~どうも。~Thanks.|おかえりなさい。~おかえりなさい。~Welcome home.
+B|いらっしゃいませ。 お弁当は 温めますか。~いらっしゃいませ。 おべんとうは あたためますか。~Welcome. Shall I heat your lunch box?|はい、 温めて ください。~はい、 あたためて ください。~Yes, please heat it.|はい、 温まって ください。~はい、 あたたまって ください。~Yes, please warm yourself up.
+B|袋は 三円ですが、 お付けしますか。~ふくろは さんえんですが、 おつけしますか。~A bag is 3 yen. Would you like one?|いいえ、 このままで 大丈夫です。~いいえ、 このままで だいじょうぶです。~No, it’s fine as it is.|いいえ、 袋が 大丈夫では ありません。~いいえ、 ふくろが だいじょうぶでは ありません。~No, the bag is not all right.
+B|お箸と おしぼりは お使いに なりますか。~おはしと おしぼりは おつかいに なりますか。~Will you use chopsticks and a wet wipe?|お箸だけ お願いします。~おはしだけ おねがいします。~Just the chopsticks, please.|お箸しか お願いします。~おはししか おねがいします。~(しか needs a negative verb)
+B|レシートは ご利用ですか。~レシートは ごりようですか。~Would you like the receipt?|いえ、 結構です。~いえ、 けっこうです。~No, thank you.|はい、 結構な レシートです。~はい、 けっこうな レシートです。~Yes, it’s a splendid receipt.
+C|いらっしゃいませ。ポイントカードやアプリはお持ちでしょうか。~いらっしゃいませ。ポイントカードやアプリはおもちでしょうか。~Welcome. Do you have a points card or our app?|いえ、持ち合わせておりません。~いえ、もちあわせておりません。~No, I don’t have one with me.|はい、アプリは重くて持てません。~はい、アプリはおもくてもてません。~Yes, the app is too heavy to carry.
+C|年齢確認が必要な商品です。画面にタッチをお願いいたします。~ねんれいかくにんがひつようなしょうひんです。がめんにタッチをおねがいいたします。~This item needs an age check. Please touch the screen.|はい、こちらでよろしいですか。~はい、こちらでよろしいですか。~Yes, is this right?|年齢は触れません。~ねんれいはさわれません。~One cannot touch an age.
+C|宅配便のお荷物でしたら、こちらの伝票にご記入ください。~たくはいびんのおにもつでしたら、こちらのでんぴょうにごきにゅうください。~If you’re sending a parcel, please fill in this slip.|着払いでお願いできますか。~ちゃくばらいでおねがいできますか。~Could the recipient pay, please?|伝票を食べてもよろしいですか。~でんぴょうをたべてもよろしいですか。~May I eat the slip?
+C|ただいまキャンペーン中でして、くじを一枚お引きください。~ただいまキャンペーンちゅうでして、くじをいちまいおひきください。~We’re running a promotion, so please draw one lot.|では、遠慮なく引かせていただきます。~では、えんりょなくひかせていただきます。~Then I’ll gladly draw one.|では、くじを足させていただきます。~では、くじをたさせていただきます。~Then allow me to add a lot.
+#bosai|kyoshitsu|防災教室|ぼうさいきょうしつ|Disaster safety class|Learn what to do in an earthquake and a tsunami, and the words you’d hear|T T T T|0
+A|じしんの とき、 どこに はいりますか。~じしんの とき、 どこに はいりますか。~Where do you go in an earthquake?|つくえの したです。~つくえの したです。~Under a table.|でんしゃの うえです。~でんしゃの うえです。~On top of a train.
+A|うみの ちかくです。 どこへ にげますか。~うみの ちかくです。 どこへ にげますか。~You’re near the sea. Where do you run?|たかい ところへ にげます。~たかい ところへ にげます。~To a high place.|うみへ にげます。~うみへ にげます。~To the sea.
+A|エレベーターに のりますか。~エレベーターに のりますか。~Do you take the lift?|いいえ、 かいだんです。~いいえ、 かいだんです。~No, the stairs.|はい、 はやいですから。~はい、 はやいですから。~Yes, because it’s fast.
+A|かばんに なにを いれますか。~かばんに なにを いれますか。~What do you put in the bag?|みずと たべものです。~みずと たべものです。~Water and food.|つくえと いすです。~つくえと いすです。~A desk and a chair.
+B|大きな 揺れを 感じたら、 まず 何を しますか。~おおきな ゆれを かんじたら、 まず なにを しますか。~What do you do first when you feel strong shaking?|机の 下で 頭を 守ります。~つくえの したで あたまを まもります。~Protect my head under a table.|急いで 外へ 飛び出します。~いそいで そとへ とびだします。~Rush outside.
+B|津波警報が 出ました。 どう しますか。~つなみけいほうが でました。 どう しますか。~A tsunami warning is out. What do you do?|すぐに 高台へ 避難します。~すぐに たかだいへ ひなんします。~Evacuate to high ground at once.|写真を 撮りに 行きます。~しゃしんを とりに いきます。~Go and take photos.
+B|家族と 連絡が 取れない ときは？~かぞくと れんらくが とれない ときは？~And if you can’t reach your family?|災害用伝言ダイヤル、 一七一を 使います。~さいがいようでんごんダイヤル、 いちなないちを つかいます。~Use the disaster message line, 171.|百十九番に 何度も かけます。~ひゃくじゅうきゅうばんに なんども かけます。~Call 119 over and over.
+B|家具は どう して おけば いいですか。~かぐは どう して おけば いいですか。~What should you do about furniture?|倒れないように、 壁に 固定して おきます。~たおれないように、 かべに こていして おきます。~Fix it to the wall so it can’t fall.|倒れるように、 積んで おきます。~たおれるように、 つんで おきます。~Stack it so that it falls.
+C|避難指示が発令された場合の、適切な行動は何でしょうか。~ひなんしじがはつれいされたばあいの、てきせつなこうどうはなんでしょうか。~What is the right action when an evacuation order is issued?|危険な場所から、全員速やかに避難します。~きけんなばしょから、ぜんいんすみやかにひなんします。~Everyone in a dangerous place evacuates promptly.|様子を見て、翌朝に判断します。~ようすをみて、よくあさにはんだんします。~Wait and see, and decide the next morning.
+C|津波は繰り返し襲来し、後から来る波の方が高いこともあります。~つなみはくりかえししゅうらいし、あとからくるなみのほうがたかいこともあります。~Tsunami strike repeatedly, and later waves may be higher.|警報が解除されるまで、決して戻りません。~けいほうがかいじょされるまで、けっしてもどりません。~I will never go back until the warning is lifted.|一波目が引いたら、荷物を取りに戻ります。~いっぱめがひいたら、にもつをとりにもどります。~I’ll go back for my things once the first wave is out.
+C|避難経路は、日頃どのように確認しておくべきですか。~ひなんけいろは、ひごろどのようにかくにんしておくべきですか。~How should you check your evacuation route in advance?|ハザードマップを見て、実際に歩いてみます。~ハザードマップをみて、じっさいにあるいてみます。~Look at the hazard map, and actually walk it.|当日、煙の方向で決めます。~とうじつ、けむりのほうこうできめます。~Decide on the day by the direction of the smoke.
+C|停電が復旧した際に、特に警戒すべきことは何ですか。~ていでんがふっきゅうしたさいに、とくにけいかいすべきことはなんですか。~What needs special care when the power comes back?|通電火災です。避難前にブレーカーを落とします。~つうでんかさいです。ひなんまえにブレーカーをおとします。~Fires when power returns. I switch off the breaker before evacuating.|冷蔵庫の寂しさです。~れいぞうこのさびしさです。~The loneliness of the fridge.
 #kippu|kippu|切符売り場|きっぷうりば|Ticket office|Buy a ticket from the clerk at the window|T T pay T|0
 A|いらっしゃいませ。 どちらまで ですか。~いらっしゃいませ。 どちらまで ですか。~Welcome. Where to?|つぎの えきまで、 一まい ください。~つぎの えきまで、 いちまい ください。~One ticket to the next station, please.|えきは おおきいです。~えきは おおきいです。~The station is big.
 A|おとな 一まい ですね。 三百二十円です。~おとな いちまい ですね。 さんびゃくにじゅうえんです。~One adult, then. That’s 320 yen.|はい、 おねがいします。~はい、 おねがいします。~Yes, please.|いいえ、 わたしは でんしゃです。~いいえ、 わたしは でんしゃです。~No, I am a train.
