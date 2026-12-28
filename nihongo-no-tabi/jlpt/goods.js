@@ -63,6 +63,7 @@ jikatabi|shoes|hakimono|3|480|地下足袋|じかたび|Split-toe work boots|Bot
 bootsu|shoes|yohin|4|700|革のブーツ|かわの ブーツ|Leather boots|Botas de cuero
 undogutsu|shoes|yohin|5|950|運動靴|うんどうぐつ|Canvas sports shoes|Zapatillas de lona
 runner|shoes|yohin|6|1500|厚底ランナー|あつぞこ ランナー|Thick-soled runners|Zapatillas de suela gruesa
+yuyami|shoes|yohin|6|1800|夕闇ランナー|ゆうやみ ランナー|Dusk long-distance runners|Zapatillas de fondo del crepúsculo
 hacho|shoes|denno|7|2200|波長スニーカー|はちょう スニーカー|Wavelength sneakers|Zapatillas longitud de onda
 fuyu|shoes|denno|8|3200|浮遊靴|ふゆうぐつ|Hover shoes|Zapatos flotantes
 yaregasa|hat|start|0|0|破れ笠|やぶれがさ|Torn straw hat|Sombrero de paja roto
