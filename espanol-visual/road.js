@@ -1,10 +1,10 @@
 // El Camino in 3D: a road through a stylised Madrid. The characters and the monuments are Madrid Libre's own,
 // prepared ahead of time by tools/espanol_bake.py so that a phone only has to download and draw them.
 import * as T from 'three';
-import { cast, monument } from './load.js?v=16';
-import { ISLAS } from './basura.js?v=16';
-import { flag, noFumar } from './bandera.js?v=16';
-import { dress as wearing, aura } from './ropa.js?v=16';
+import { cast, monument } from './load.js?v=17';
+import { ISLAS } from './basura.js?v=17';
+import { flag, noFumar } from './bandera.js?v=17';
+import { dress as wearing, aura } from './ropa.js?v=17';
 
 export const GAP = 34; // metres between two stops
 export const roadX = z => Math.sin(z * .0125) * 7 + Math.sin(z * .0047 + 1.3) * 9;
@@ -119,7 +119,7 @@ vec2 g=vec2(atan(v.x,-v.z)*70.,v.y*90.);vec2 id=floor(g);float st=step(.972,h2(i
 
   // the smaller things of the street: containers, litter bins and two men with leaf blowers, each at its place
   const blowers = []; let deckBoard = null, U_ = null, ride = 0, hopT = 0; const street_ = async () => {
-    U_ = { ...await import('./urbano.js?v=16'), G: await import('./gestos.js?v=16') }; const bins = []; ISLAS.forEach(j => { const side = -(SIDE[j] || 1), z = -j * GAP - 1, x = roadX(z) + side * 5.15; bins.push(put(x, .1, z, -side * Math.PI / 2 + lean(z))) }); inst(adopt(U_.isla()), bins); const cans = []; for (let i = 0; i < N * 2; i++) { const side = i % 2 ? 1 : -1, z = -i * GAP / 2 - 11.5, x = roadX(z) + side * 3.75; if (z < -LEN) break; if (busy(side, z) || Math.abs(((-z / GAP) % 8) - 7.5) < .09) continue; cans.push(put(x, .1, z, -side * Math.PI / 2 + lean(z))) } inst(adopt(U_.papelera()), cans);
+    U_ = { ...await import('./urbano.js?v=17'), G: await import('./gestos.js?v=17') }; const bins = []; ISLAS.forEach(j => { const side = -(SIDE[j] || 1), z = -j * GAP - 1, x = roadX(z) + side * 5.15; bins.push(put(x, .1, z, -side * Math.PI / 2 + lean(z))) }); inst(adopt(U_.isla()), bins); const cans = []; for (let i = 0; i < N * 2; i++) { const side = i % 2 ? 1 : -1, z = -i * GAP / 2 - 11.5, x = roadX(z) + side * 3.75; if (z < -LEN) break; if (busy(side, z) || Math.abs(((-z / GAP) % 8) - 7.5) < .09) continue; cans.push(put(x, .1, z, -side * Math.PI / 2 + lean(z))) } inst(adopt(U_.papelera()), cans);
     await people.load('m4'); for (const [j, off, yaw] of [[3, -11, .5], [17, -12, -.4], [25, -12, .6], [33, -11, -.5]]) { const p = dress('m4'), z = -j * GAP + off, s = off < 0 ? -(SIDE[j] || 1) : 1; wearing(p, { chaleco: 'chaleco' }, 'm4'); p.g.position.set(roadX(z) + s * 3.1, .1, z); p.g.rotation.y = yaw; const b = U_.soplador(p, scene, { n: 80, reach: 5.5 }); blowers.push({ p, b, at: -z / GAP }) } S.dirty = true };
   S.skate = on => { ride = on ? 1 : 0; if (on && !deckBoard && U_) { deckBoard = U_.monopatin(); scene.add(deckBoard) } if (deckBoard) deckBoard.visible = !!on; S.dirty = true; return !!(U_ && on) }; S.ollie = () => { if (ride && !hopT) hopT = 1e-4 };
   let from = 0, reveal = 0, still = 0, clock = 0, side_ = 1; const TURN = stops.map((s, i) => { for (const k of ['sol', 'mayor', 'cibeles']) { const m = SPOTS[k], z = -m.at * GAP; if (m.at - 1 === i) return T.MathUtils.clamp(Math.atan2(roadX(-i * GAP) - roadX(z) - m.side * m.off * .8, -i * GAP - z), -.6, .6) } return -SIDE[i] * .4 }), face_ = (i, g) => { if (i === 0 || i === 8 || i === 39) return; const vz = -i * GAP, vx = roadX(vz), side = SIDE[i], goal = side * (i === 16 ? .1 : .13); let t = 0; for (let n = 0; n < 24; n++) { const yaw = lean(vz) + t, ez = vz + Math.cos(yaw) * 8, ex = T.MathUtils.clamp(vx + Math.sin(yaw) * 8, roadX(ez) - 3, roadX(ez) + 3), look = Math.atan2(vx - Math.sin(yaw) * 16 - ex, ez - vz + Math.cos(yaw) * 16), to = Math.atan2(g.position.x - ex, ez - g.position.z); t -= (to - goal - look) * .6 } TURN[i] = T.MathUtils.clamp(t, -.62, .62); S.lit = null }, blend = f => { const i = T.MathUtils.clamp(Math.floor(view), 0, N - 1), k = T.MathUtils.smoothstep(view - i, .12, .88); return f(i) + (f(Math.min(N - 1, i + 1)) - f(i)) * k };
