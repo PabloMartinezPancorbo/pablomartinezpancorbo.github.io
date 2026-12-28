@@ -1,5 +1,5 @@
 // Clearing a stop: the final challenge and its stars, what blocks the road, the walk to the next stop, and the people met on it.
-import { real } from './real.js?v=2';
+import { real } from './real.js?v=3';
 import { duel } from './duel.js?v=6';
 import { phone } from './phone.js?v=1';
 const T = window.Trail, G = window.Goods;
