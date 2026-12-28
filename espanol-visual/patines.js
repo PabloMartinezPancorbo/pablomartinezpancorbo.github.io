@@ -1,12 +1,12 @@
 // The skatepark game. A friend calls what to do, in plain Spanish; you choose the trick that does it, in time, and ride away. Three falls and it’s over.
 import * as T from 'three';
-import { arena } from './arena.js?v=16';
-import { dress } from './ropa.js?v=16';
-import { rider, brazos } from './gestos.js?v=16';
-import { Kit } from './ciudades.js?v=16';
-import { cemento, grafiti, quarter, cuna, barra, bordillo, monopatin, contenedor, papelera, soplador } from './urbano.js?v=16';
-import { noFumar } from './bandera.js?v=16';
-import { e } from './life.js?v=16';
+import { arena } from './arena.js?v=17';
+import { dress } from './ropa.js?v=17';
+import { rider, brazos } from './gestos.js?v=17';
+import { Kit } from './ciudades.js?v=17';
+import { cemento, grafiti, quarter, cuna, barra, bordillo, monopatin, contenedor, papelera, soplador } from './urbano.js?v=17';
+import { noFumar } from './bandera.js?v=17';
+import { e } from './life.js?v=17';
 const GAPZ = 17, TOTAL = 10;
 // what stands in the way, what your friend may shout, and the trick that answers it
 const COSAS = [

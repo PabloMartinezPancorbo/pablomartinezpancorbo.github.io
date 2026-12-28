@@ -1,5 +1,5 @@
 // What goes in which container, as the city of Madrid explains it (madrid.es, guide to sorting waste, 2025): picture, Spanish, translation, container, and a hint.
-import { e } from './life.js?v=16';
+import { e } from './life.js?v=17';
 export const RESIDUOS = [
   ['🍌', 'la piel del plátano', e`the banana skin`, 'marron'], ['🐟', 'las raspas del pescado', e`the fish bones`, 'marron'], ['☕', 'los posos del café', e`the coffee grounds`, 'marron'], ['🍝', 'la servilleta manchada de comida', e`the napkin with food on it`, 'marron', e`Paper stained with food goes with the organic waste, not with the paper.`],
   ['🥤', 'la lata de refresco', e`the soft drink can`, 'amarillo'], ['🧃', 'el brik de zumo', e`the juice carton`, 'amarillo', e`Cartons look like cardboard, but they go in the yellow one.`], ['🧴', 'la botella de plástico', e`the plastic bottle`, 'amarillo'], ['🍟', 'la bolsa de patatas fritas', e`the crisp packet`, 'amarillo'],

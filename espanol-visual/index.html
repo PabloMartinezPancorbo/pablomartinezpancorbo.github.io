@@ -9,17 +9,20 @@
 <link rel="preload" as="image" href="3d/opening.webp" media="(max-aspect-ratio: 999/1000)" fetchpriority="high">
 <link rel="preload" as="image" href="3d/opening-wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
 <meta name="theme-color" content="#f6ead9">
-<link rel="preload" as="style" href="journey.css?v=16">
+<link rel="preload" as="style" href="journey.css?v=17">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<link rel="modulepreload" href="journey.js?v=16">
-<link rel="modulepreload" href="engine.js?v=16">
+<link rel="modulepreload" href="journey.js?v=17">
+<link rel="modulepreload" href="engine.js?v=17">
 <link rel="modulepreload" href="curriculum.js">
 <link rel="modulepreload" href="i18n.js">
-<link rel="modulepreload" href="hall.js?v=16">
-<link rel="modulepreload" href="tour.js?v=16">
+<link rel="modulepreload" href="hall.js?v=17">
+<link rel="modulepreload" href="tour.js?v=17">
+<link rel="modulepreload" href="guia.js?v=17">
+<link rel="modulepreload" href="life.js?v=17">
+<link rel="modulepreload" href="premios.js?v=17">
 <link rel="modulepreload" href="exams.js">
-<link rel="modulepreload" href="road.js?v=16">
-<link rel="modulepreload" href="load.js?v=16">
+<link rel="modulepreload" href="road.js?v=17">
+<link rel="modulepreload" href="load.js?v=17">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/SkeletonUtils.js">
@@ -43,10 +46,10 @@ body{margin:0;background:#f6ead9}
 <div id="intro" aria-hidden="true"><div class="film"></div><div class="name"><h1><b style="--n:0">E</b><b style="--n:1">s</b><b style="--n:2">p</b><b style="--n:3">a</b><b style="--n:4">ñ</b><b style="--n:5">o</b><b style="--n:6">l</b><br><b class=v style="--n:7">V</b><b class=v style="--n:8">i</b><b class=v style="--n:9">s</b><b class=v style="--n:10">u</b><b class=v style="--n:11">a</b><b class=v style="--n:12">l</b></h1><p>El Camino hacia la fluidez</p></div></div>
 <script>// the still shows first; the film follows, unless less motion or less data was asked for
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) { const v = document.createElement('video'); v.muted = v.loop = v.playsInline = v.autoplay = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.disablePictureInPicture = true; v.src = innerWidth >= innerHeight ? '3d/opening-wide.mp4' : '3d/opening.mp4'; v.style.opacity = 0; v.onplaying = () => v.style.opacity = 1; document.querySelector('#intro .film').append(v); v.play().catch(() => { }) }</script>
-<link rel="stylesheet" href="journey.css?v=16">
+<link rel="stylesheet" href="journey.css?v=17">
 <header><h1 lang="es">Español <span>Visual</span></h1><p lang="es">El Camino hacia la fluidez</p></header>
 <main id="main"></main>
 <noscript><style>#intro{display:none}</style><p style="text-align:center">This app needs JavaScript. <a href="clasico.html">Open the classic exercises</a>.</p></noscript>
-<script type="module" src="journey.js?v=16"></script>
+<script type="module" src="journey.js?v=17"></script>
 </body>
 </html>
