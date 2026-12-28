@@ -2,7 +2,7 @@
 import * as T from './vendor/three.module.min.js';
 import { kit, merge } from './landmarks.js?v=9';
 import { buildMask } from './masks.js?v=9';
-import { wardrobe, TAIL, ARC } from './cloth.js?v=4';
+import { wardrobe, TAIL, ARC } from './cloth.js?v=5';
 import { OUTFIT, SHOE, SWORD, BAG, CHARM, hat, hair, scabbard, hilt, blade as bladeOf, TONE, setSkin } from './gear.js?v=9';
 const PI = Math.PI, clamp = T.MathUtils.clamp, ease = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x) }, bump = (x, a, b, c, d) => ease((x - a) / (b - a)) * (1 - ease((x - c) / (d - c)));
 // the sword's true self dresses him too: every seam takes the blade's colour
