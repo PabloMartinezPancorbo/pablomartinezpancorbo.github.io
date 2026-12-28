@@ -3551,5 +3551,32 @@
 "Acheter le supplément aéroport",
 "Marcher jusqu’au Terminal 1",
 "Marcher jusqu’au métro"
+],
+[
+"airhall",
+"Entrer dans le Terminal 1",
+"Retourner au hall d’enregistrement",
+"Aller aux arrivées",
+"Marcher vers T1, T2 et T3",
+"Enregistrer une valise",
+"Bonjour. Où partez-vous ? Posez la valise sur le tapis, s’il vous plaît.",
+"Poser la valise sur le tapis",
+"Valise enregistrée",
+"Passez maintenant la sécurité avec votre carte d’embarquement",
+"Je n’ai qu’un bagage à main",
+"Alors tout est prêt",
+"La sécurité est au bout du hall",
+"Aller à la sécurité",
+"Sortir dans la rue",
+"Peser la valise",
+"Ça passe. Vous pouvez encore acheter un livre.",
+"Marcher vers T2, T3 et le métro",
+"Louer une voiture",
+"Toutes nos voitures sont sorties aujourd’hui. La station de taxis est juste dehors.",
+"Envoyer une carte postale (€2)",
+"Carte postale envoyée",
+"Quelqu’un sourira dans une semaine",
+"Sortir au Terminal 2",
+"Aéroport de Barajas · T1 T2 T3"
 ]
 ]

@@ -11,6 +11,7 @@ import { unequip } from './roll.js';
 import { pedal, harm } from './harm.js';
 import { drift } from './skate.js';
 import { area } from './style.js';
+import { lanes } from './t1-out.js';
 export const GEARS = [0, 5.5, 11, 17.5, 26, 36, 95]; // top speed of each gear, m/s
 const cl = (v, a, b) => Math.min(b, Math.max(a, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), pick = a => a[Math.random() * a.length | 0];
 class Edge { // a street outside the centre; its shape is only worked out when somebody needs it
@@ -23,7 +24,7 @@ export class Net { // the real street graph: the centre in full, the rest of the
   constructor(D, world) {
     this.world = world; this.names = D.names; this.nodes = D.nodes.map(n => ({ x: n[0], z: -n[1], out: [] })); this.bin = new Map();
     this.edges = D.edges.map((e, i) => { const c = e[7], p = []; for (let k = 0; k < c.length; k += 2) p.push(c[k], -c[k + 1]); const cu = [0]; for (let k = 2; k < p.length; k += 2) cu.push(cu[cu.length - 1] + Math.hypot(p[k] - p[k - 2], p[k + 1] - p[k - 1])); const o = { i, a: e[0], b: e[1], n: e[2], ow: e[3], w: e[4], sp: e[5], name: D.names[e[6]], p, cu, L: cu[cu.length - 1], li: [] }; o.nl = o.ow ? Math.max(1, Math.min(o.n, Math.round(o.w * 2 / 3))) : Math.max(1, o.n >> 1); this.nodes[o.a].out.push(o); this.mark(o); return o });
-    this.core = this.edges.slice(); const C = this.C = world.C; if (C) { this.names = D.names.concat(C.J.names); for (let i = 0; i < C.nodes.length; i += 2) this.nodes.push({ x: C.nodes[i], z: -C.nodes[i + 1], out: [] }); const n = C.a.length, at = this.at_ = new Uint32Array(n + 1), pt = C.pt, XY = this.XY = new Float32Array(pt.length); let o = 0; for (let k = 0; k < n; k++) { at[k] = o; let x = 0, y = 0; for (let j = 0; j < C.cnt[k]; j++) { x += pt[o]; y += pt[o + 1]; XY[o] = x / 10; XY[o + 1] = -y / 10; o += 2 } } at[n] = o; this.byTile = new Map();
+    this.core = this.edges.slice(); const C = this.C = world.C; if (C) { this.names = D.names.concat(C.J.names); for (let i = 0; i < C.nodes.length; i += 2) this.nodes.push({ x: C.nodes[i], z: -C.nodes[i + 1], out: [] }); const n = C.a.length, at = this.at_ = new Uint32Array(n + 1), pt = C.pt, XY = this.XY = new Float32Array(pt.length); let o = 0; for (let k = 0; k < n; k++) { at[k] = o; let x = 0, y = 0; for (let j = 0; j < C.cnt[k]; j++) { x += pt[o]; y += pt[o + 1]; XY[o] = x / 10; XY[o + 1] = -y / 10; o += 2 } } at[n] = o; lanes(XY); this.byTile = new Map();
       for (let k = 0; k < n; k++) { const e = new Edge(this, C, k, this.edges.length); this.edges.push(e); this.nodes[e.a].out.push(e); const g = C.tw[k] < 0 ? k : C.tw[k], S = new Set(); let inn = 0; for (let j = at[g]; j < at[g + 1]; j += 2) { const m = j + 2 < at[g + 1] ? Math.ceil(Math.hypot(XY[j + 2] - XY[j], XY[j + 3] - XY[j + 1]) / 150) : 1; for (let q = 0; q < m; q++) { const x = XY[j] + ((XY[j + 2] - XY[j]) * q / m || 0), z = XY[j + 1] + ((XY[j + 3] - XY[j + 1]) * q / m || 0); if (world.core(x, z, 0)) inn = 1; S.add(C.key(x, z)) } } for (const t of S) { let l = this.byTile.get(t); if (!l) this.byTile.set(t, l = []); l.push(e) } if (inn) this.mark(e, (x, z) => world.core(x, z, 0)) } }
     this.link(world.lights); if (this.C) world.deep.roads(this)
   }
