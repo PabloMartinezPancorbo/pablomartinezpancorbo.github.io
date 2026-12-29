@@ -1,7 +1,7 @@
 // Everything on wheels, and later on no wheels at all: a brass car of the first days, the cars of today, and the ones still to come.
 // Facing +z. body: the shell; axles: [z, draw], which turn; y: how high it floats
 import * as T from './vendor/three.module.min.js';
-import { person } from './people.js?v=10';
+import { person } from './people.js?v=11';
 const PI = Math.PI, INK = '#1b1830', TYRE = ['#17161f', '#34323e'], RIM = ['#8f96a8', '#eef2fa'], GLASS = ['#25324e', '#7fa6cc'], LAMP = ['#fff4c8', '#ffffff'], TAIL = ['#c01020', '#ff5a4a'], DARK = ['#1c1e2a', '#3a3e50'];
 // a shape seen from the side, [z, y] points, given width and softened edges
 const side = (k, pts, w, col, o = {}) => { const s = new T.Shape(); pts.forEach(([z, y], i) => i ? s.lineTo(z, y) : s.moveTo(z, y)); s.closePath(); const b = o.soft ?? .07, g = new T.ExtrudeGeometry(s, { depth: w - b * 2, bevelThickness: b, bevelSize: b * .8, bevelSegments: 2, steps: 1, curveSegments: 4 }); g.translate(0, 0, -(w - b * 2) / 2); g.rotateY(-PI / 2); g.deleteAttribute('uv'); k.add(g, col, o); return k };
