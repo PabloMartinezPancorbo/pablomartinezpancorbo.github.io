@@ -16,7 +16,7 @@ export function bodyTargets(spec, velocity, yawRate, acceleration) {
 }
 // The cabin uses positive X for the left seat (vehicles face local +Z).
 export function cabinLayout(s, type) {
-  const big = type === 'bus' || type === 'truck', low = s.h < 1.35;
+  const big = type === 'bus' || type === 'truck' || type === 'lorry', low = s.h < 1.35;
   const frontRoof = s.g?.[2] ?? (big ? s.L / 2 - .72 : s.L * .10);
   const frontBase = s.g?.[3] ?? (big ? s.L / 2 - .12 : s.L * .25);
   const eye = { x: s.W * .235, y: big ? Math.min(s.h - .48, 2.40) : s.h - (low ? .17 : .22), z: frontRoof - (big ? .48 : .38) };
