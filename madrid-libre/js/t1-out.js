@@ -3,6 +3,8 @@
 // from the wall towards the road). The curve is the surveyed wall; heights, bays and widths are read from photographs. T2 has a small door of its own further north.
 import * as T from 'three';
 import { Build } from './t1-things.js';
+import { glassOf } from './glass.js';
+import { Luggage, pack } from './luggage.js';
 import { nouv, tint, PAINT, PARKED, kind } from './cars.js';
 import { canvas, texture, lcg, scale } from './t1-art.js';
 import * as D from './t1-out-art.js';
@@ -22,6 +24,7 @@ const mid = i => { const [x0, z0] = at(i * BW), [x1, z1] = at((i + 1) * BW), l =
 const door = i => { const m = mid(i); return { x: m.x + m.nx * .9, z: m.z + m.nz * .9, nx: m.nx, nz: m.nz } };
 export const DOOR = door(DOORS[2][0]), T2 = { x: 10458.03, z: -5420.26, nx: -.9944, nz: -.106 };
 export const START = (([x, z], [a, b]) => ({ x, z, see: [a, b] }))(at(DOORS[2][0] * BW - 13, 3.5), at(DOORS[2][0] * BW + 6, 1.6));
+export const PORTS = DOORS.map(([i], k) => { const m = mid(i), S = Math.sin(m.a), C = Math.cos(m.a), u = -.31, v = .9; return { k, i, x: m.x + u * C - v * S, z: m.z - u * S - v * C, a: m.a, nx: m.nx, nz: m.nz, w: (m.w - .62) / 2 - .06, mat: glassOf() } }); // the doors that open, for link.js
 export const doorNo = k => door(DOORS[k][0]);
 // a builder that follows the ground: what is built flat is lifted, point by point, onto the pavement
 class Lay extends Build { constructor(R, M, y) { super(R, M); this.y = y } at(m, g) { if (!this.flat) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + this.y(p.getX(i), p.getZ(i))) } super.at(m, g) } set(k, x, z, r, col, y = 0, sc) { super.set(k, x, z, r, col, y + this.y(x, z), sc) } add(q) { if (!this.b_) q.position.y += this.y(q.position.x, q.position.z); return super.add(q) } done(s) { this.b_ = 1; super.done(s); for (const o of this.R.scene.children) if (/\|pic/.test(o.name)) { o.castShadow = false; if (o.material.transparent) o.renderOrder = 3 } else if (/bush|grass/.test(o.name)) o.castShadow = false }
@@ -39,7 +42,7 @@ function doorBay(f, w, o) {
   { const s = f.sub(X, -.42, 0), m = lit('s' + o.no + (o.t2 ? 't2' : ''), () => o.t2 ? D.sign2() : D.sign(o.no), .8); s.box('gloss', u * .93, 1.02, .14, 0, 2.98, .08, '#1f1c1a').box('metal', u * .97, .07, .26, 0, 4.0, .02, '#2c2a28'); s.pic(m, u * .92, u * .92 * .25, 0, 3.49, -.0) } // the sign hangs a little in front of the glass
   if (o.open) f.pic(lit('open', D.open24, .5), u, .3, X, 2.67, -.1); f.box('gloss', .3, .14, .16, X, 2.84, -.12, '#17181a');
   const leaf = (g, k) => { g.box('glass', q - .04, 2.4, .02, 0, .05, 0).box('metal', q, .1, .06, 0, 0, 0, c).box('metal', q, .08, .06, 0, 2.42, 0, c); for (const s of [-1, 1]) g.box('metal', .06, 2.44, .06, s * (q / 2 - .03), .03, 0, c); if (k) g.pic(lit(k, D.sticker[k], .4, { transparent: true, alphaTest: .04, depthWrite: false }), q - .14, (q - .14) * 1.9, 0, 1.24, -.02) };
-  f.pic(lit('hall', D.inside, .95, { base: 1.2 }), u, 2.5, X, 1.25, .95); for (const s of [-1, 1]) f.box('matt', .06, 2.5, 1.3, X + s * u / 2, 0, .65, '#3b3a37'); f.box('matt', u, .05, 1.3, X, 2.5, .65, '#4a4844').box('matt', u, .02, 1.3, X, -.0, .65, '#6b6357');
+  if (o.pane) f.pic(o.pane, u, 2.5, X, 1.25, .95); else f.pic(lit('hall', D.inside, .95, { base: 1.2 }), u, 2.5, X, 1.25, .95); for (const s of [-1, 1]) f.box('matt', .06, 2.5, 1.3, X + s * u / 2, 0, .65, '#3b3a37'); f.box('matt', u, .05, 1.3, X, 2.5, .65, '#4a4844').box('matt', u, .02, 1.3, X, -.0, .65, '#6b6357');
   for (const s of [-1, 1]) leaf(f.sub(X + s * q * 1.5, -.01, 0), o.closed ? (s < 0 ? 'smoke' : 'arrow') : s < 0 ? 'lime' : 'sheet'); if (o.closed) for (const s of [-1, 1]) leaf(f.sub(X + s * q * .5, .03, 0), 'no');
   return o.closed ? null : [X, q]
 }
@@ -64,8 +67,8 @@ const signs = (B, G, F, s, d, k, yaw = 0, h = 2.35) => { const [x, z] = at(s, d)
 // ---------- the whole kerb
 export function kerb(l) {
   const B = this, G = B.G, W = B.W, { M, lit } = stuff(G, B), g = B.g, R = { cols: [], scene: new T.Group(), small: [] }; R.scene.position.set(OX, 0, OZ); g.add(R.scene); const K = new Lay(R, M, (x, z) => W.hz(x + OX, z + OZ) + .14), F = (x, z, a) => K.frame(x, z, a), cut = s => 'z' + (s / LEN * 5 | 0), mir = !G.q.post; K.F = F;
-  // the front
-  for (let i = 0; i < NB; i++) { const m = mid(i), f = F(m.x - OX, m.z - OZ, m.a), b = bay(i); K.zone = cut(i * BW); pillar(f, m.w, m.w / 2 - .31); const f2 = f.sub(-.62, 0, 0); if (b) { const e = i - b[0], v = doorBay(f2, m.w, { no: b[1], open: e != 0 || b[0] == 30, closed: e == 1 }); if (e == 0 && v) slide(f2, m, v, b); if (e == -1) { const h = f.sub(-m.w / 2 + .3, -.62, PI / 2); h.box('gloss', .92, .92, .12, 0, 3.0, 0, '#26231f'); for (const r of [0, PI]) h.pic(lit('no' + b[2], () => D.number(b[2]), .8), .88, .88, 0, 3.46, r ? .065 : -.065, r) } if (e == 1) { f.box('gloss', .62, 1.16, .14, m.w / 2 - .31, 2.4, -.4, '#1b1a19'); f.pic(lit('air', D.airlines, .8), .58, 1.1, m.w / 2 - .31, 2.98, -.48) } } else wallBay(f2, m.w, i); top(f, m.w) }
+  // the front. Behind every door is the hall itself, not a picture of it
+  for (let i = 0; i < NB; i++) { const m = mid(i), f = F(m.x - OX, m.z - OZ, m.a), b = bay(i); K.zone = cut(i * BW); pillar(f, m.w, m.w / 2 - .31); const f2 = f.sub(-.62, 0, 0); if (b) { const e = i - b[0], v = doorBay(f2, m.w, { no: b[1], open: e != 0 || b[0] == 30, closed: e == 1, pane: PORTS.find(p => p.i == b[0]).mat }); if (e == 0 && v) slide(f2, m, v, b); if (e == -1) { const h = f.sub(-m.w / 2 + .3, -.62, PI / 2); h.box('gloss', .92, .92, .12, 0, 3.0, 0, '#26231f'); for (const r of [0, PI]) h.pic(lit('no' + b[2], () => D.number(b[2]), .8), .88, .88, 0, 3.46, r ? .065 : -.065, r) } if (e == 1) { f.box('gloss', .62, 1.16, .14, m.w / 2 - .31, 2.4, -.4, '#1b1a19'); f.pic(lit('air', D.airlines, .8), .58, 1.1, m.w / 2 - .31, 2.98, -.48) } } else wallBay(f2, m.w, i); top(f, m.w) }
   function slide(f, m, [X, q], b) { // the two middle leaves run apart when you come near
     const L = [-1, 1].map(s => { const o = new T.Group(), gl = new T.Mesh(new T.PlaneGeometry(q - .06, 2.4), M.glass); gl.position.y = 1.25; o.add(gl); for (const [w, h, x, y] of [[q, .1, 0, .05], [q, .08, 0, 2.46], [.06, 2.44, -q / 2 + .03, 1.25], [.06, 2.44, q / 2 - .03, 1.25]]) { const p = new T.Mesh(new T.BoxGeometry(w, h, .05), M.alu ||= new T.MeshStandardMaterial({ color: '#d2c8ab', roughness: .35, metalness: .7 })); p.position.set(x, y, 0); o.add(p) } const st = new T.Mesh(new T.PlaneGeometry(q - .14, (q - .14) * 1.9), lit('lime2', D.sticker.lime2, .4, { transparent: true, alphaTest: .04, depthWrite: false })); st.position.set(0, 1.24, .02); st.renderOrder = 3; o.add(st); o.st = st; o.rotation.y = m.a; const [x, z] = f.P(X + s * q * .5, .06); o.position.set(x, K.y(x, z), z); R.scene.add(o); return { o, s, x, z } }); (B.slides ||= []).push({ L, m, q, k: 0, x: m.x, z: m.z }); void b }
   // the canopy: folded plates that rise from the wall to the road, a deep edge, and a plain roof on top
@@ -96,16 +99,14 @@ export function kerb(l) {
   for (const p of DOORS.map(d => d[0])) for (const e of [-1.6, 3.2]) { const [x, z] = at((p + e) * BW, 1.1), m = mid(p), f = F(x - OX, z - OZ, m.a); K.zone = cut(p * BW); f.box('gloss', .5, .95, .3, 0, .08, 0, '#8c9294').box('gloss', .4, .12, .02, 0, .78, -.155, '#1b1c1e'); W.addCirc(x, z, .3) }
   // walls that stop you: the front itself, from north to south so that its outside is the road
   for (const d of [.08, -.4, -.95]) for (let i = NB; i > 0; i--) { const [x1, z1] = at(i * BW, d), [x2, z2] = at((i - 1) * BW, d); W.wall(x1, z1, x2, z2, W.hz(x1, z1) + 4.6) }
-  K.done(shapes(M)); B.kerbM = M; people(B, shapes(M)); furnish(W, G); (B.ticks ||= []).push(dt => tick(B, dt));
+  K.done(shapes(M)); B.kerbM = M; furnish(W, G); (B.ticks ||= []).push(dt => tick(B, dt));
   G.spots.push(...DOORS.filter((d, k) => k != 2).map(d => { const p = door(d[0]); return { x: p.x, z: p.z, r: 2, t: 'Go into Terminal 1', f: () => G.enter('termi', { door: p, at: 'door' }) } })); void l; void mir
 }
 // ---------- things that move: sliding doors, and the cases of whoever waits or walks along the pavement
 function tick(B, dt) {
   const G = B.G, p = G.pl, nt = G.night || 0; if (nt !== B.nt_) { B.nt_ = nt; for (const [m, a, k] of GLOW) m.emissiveIntensity = a + nt * k } for (const s of B.slides || []) { const d = Math.hypot(p.x - s.x, p.z - s.z), o = d < 3.6 && !p.car ? 1 : 0; if (s.k == o) continue; s.k = o ? Math.min(1, s.k + dt * 1.6) : Math.max(0, s.k - dt * 1.2); const c = Math.cos(s.m.a), n = Math.sin(s.m.a); for (const l of s.L) { const u = l.s * s.q * .94 * s.k; l.o.st.visible = s.k < .3; l.o.position.set(l.x + u * c, l.o.position.y, l.z - u * n); l.o.updateMatrix(); l.o.updateMatrixWorld(true) } }
-  const C = G.crowd, on = C?.z?.id == 't1', L = B.lug; if (!L) return; for (const o of L) o.visible = on; if (!on) return; const m = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0), one = new T.Vector3(1, 1, 1), v = new T.Vector3(); let n = 0; for (const a of C.A) { a.lug ??= Math.random() < .66 ? 1 + Math.random() * CASE.length | 0 : 0; if (!a.lug || a.sit || n >= 60) continue; const e = a.o || a, w = e.yaw, go = (e.v || 0) > .2, X = e.x + Math.cos(w) * .36 - Math.sin(w) * (go ? .42 : .05), Z = e.z - Math.sin(w) * .36 - Math.cos(w) * (go ? .42 : .05); m.compose(v.set(X, (e.y ?? 0) + .0, Z), q.setFromAxisAngle(up, w), one); if (go) m.multiply(TILT); for (const o of L) o.setMatrixAt(n, m); L[0].setColorAt(n, CASE[a.lug - 1]); n++ } for (const o of L) { o.count = n; o.instanceMatrix.needsUpdate = true } if (L[0].instanceColor) L[0].instanceColor.needsUpdate = true
+  const C = G.crowd, L = B.lug; if (C?.z?.id != 't1') return L?.begin() || L?.end(); B.lug ||= new Luggage(G.scene, 60); B.lug.begin(); for (const a of C.A) { if (!a.bags) pack(a); if (a.bags.length && (a.o || a.drawn == C.t)) B.lug.put(a) } B.lug.end()
 }
-const CASE = ['#1c1d20', '#26282c', '#8a1f2a', '#2a3a5a', '#8d9296', '#b8a48c', '#3a6a6a', '#d8d4cc'].map(c => new T.Color(c)), TILT = new T.Matrix4().makeRotationX(-.5);
-function people(B, shape) { B.lug = shape('trolley').map(([g, m]) => { const o = new T.InstancedMesh(g, m, 60); o.count = 0; o.frustumCulled = false; o.castShadow = true; o.receiveShadow = true; o.matrixAutoUpdate = false; B.W.grp.add(o); return o }) }
 export const ZONE = { id: 't1', all: 1, x0: 10296, x1: 10414, z0: -5108, z1: -4838, fill: .34, inside: (x, z) => { const [s, d] = where(x, z); return s > 8 && s < LEN - 8 && d > 1 && d < 4 }, look: [[10390, -5010], [10398, -5040]] };
 // ---------- what the city itself keeps: the mask of the carriageway, old paint, parked cars. Done again each time these streets are loaded
 const BLACK = Array.from({ length: 400 }, (_, i) => i).filter(i => ['#1a1b1d', '#26292c'].includes(PAINT[i % PAINT.length]) && /sedan|suv|estate/.test(PARKED[kind(i)])), WHITE = Array.from({ length: 400 }, (_, i) => i).filter(i => /#e9e9e6|#1d3557|#6d7276/.test(PAINT[i % PAINT.length]) && /hatch|suv|van/.test(PARKED[kind(i)]));

@@ -1,7 +1,7 @@
 // Barajas T1, what is painted: stone floor, ceiling panels, brushed steel, the wayfinding signs, the departures boards, menus and shop letters.
 // Measured by eye from photographs of 28 December 2026. Shops, adverts and restaurants have invented names.
 import * as T from 'three';
-let SC = 1; export const scale = k => { SC = k }; // on a phone, signs and pictures are painted smaller
+let SC = 1; export const scale = k => { SC = k }, scaled = () => SC; // on a phone, signs and pictures are painted smaller
 export const canvas = (w, h, f, k = SC) => { const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: false }); c.width = Math.round(w * k); c.height = Math.round(h * k); if (k != 1) x.scale(k, k); f(x, w, h); return c };
 export const texture = (c, o = {}) => { const t = new T.CanvasTexture(c); if (!o.keep) t.onUpdate = () => { t.onUpdate = null; c.width = c.height = 1 }; /* once it is on the graphics card, the drawing itself is let go */ if (!o.data) t.colorSpace = T.SRGBColorSpace; t.anisotropy = o.an || 8; if (o.rep) t.wrapS = t.wrapT = T.RepeatWrapping; return t };
 export const lcg = s => () => (s = (s * 48271) % 2147483647) / 2147483647;
