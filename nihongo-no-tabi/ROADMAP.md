@@ -19,12 +19,16 @@ The goal: everything a learner needs for each JLPT level, taught in context, wit
 | Kanji to take apart, build and write | all | all | all | all | all |
 | Grammar patterns with a moving picture | all | all | all | all | all |
 | Kanji with a story for the sound | all | all | all | all | all |
+| Short films with word-by-word subtitles | 4 | 5 | 3 | | |
 | Cheat sheet for exam day | done | done | done | done | done |
 
 Next, in this order:
 
 1. More long talks, recorded voices, and pictures for the words that only have kanji tiles.
 2. For N5 and N4: more documents to read.
+
+3. Translations. Seven languages (Spanish, Russian, German, Chinese, Arabic, Hindi, French) have N5, N4 and the N3 words; N3 sentences and tips, listening, talks, films and documents are still in English. N2 and N1 have word meanings in four of them. Italian, Korean, Hebrew, Thai and Swahili have menus and beginner words only.
+4. Films for N2 and N1, and recorded voices for the short films.
 
 Practice comes from another study app of Pablo’s: six full papers, the drills, eight listening stories and their recordings (`tools/practice.js`). The official JLPT recordings, the papers built on them and the anime lessons stay out of this public site.
 

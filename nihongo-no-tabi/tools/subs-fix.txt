@@ -1,0 +1,347 @@
+# Corrections for tools/subs.py. word~reading: how a word is read here. phrase~reading~meaning: kept together, whatever is round it. =word~meaning: what a word means here.
+私~わたし
+私ども~わたくしども
+明日~あした
+日本~にほん
+何時~なんじ~what time
+何分~なんぷん~how many minutes
+何本~なんぼん~how many
+何枚~なんまい~how many
+何冊~なんさつ~how many
+何を~なにを~what
+何が~なにが~what
+何か~なにか~something
+何も~なにも~nothing
+何だろう~なんだろう~what could it be
+何とか~なんとか~somehow
+何です~なんです~what is
+何と~なんと~what
+一本~いっぽん~one
+百本~ひゃっぽん~a hundred
+五十円~ごじゅうえん~fifty yen
+千円~せんえん~a thousand yen
+七時~しちじ~seven o’clock
+四時~よじ~four o’clock
+五時~ごじ~five o’clock
+六時~ろくじ~six o’clock
+八時~はちじ~eight o’clock
+九時~くじ~nine o’clock
+十時~じゅうじ~ten o’clock
+十一時~じゅういちじ~eleven o’clock
+二時~にじ~two o’clock
+三時~さんじ~three o’clock
+一時ごろ~いちじごろ~about one o’clock
+一時しのぎ~いちじしのぎ~stopgap
+十分ぐらい~じゅっぷんぐらい~about ten minutes
+十分です~じゅうぶんです~is enough
+一分 早ければ~いっぷん はやければ~if a minute earlier
+二日 とまります~ふつか とまります~staying two nights
+週に 四日~しゅうに よっか~four days a week
+一日に 二回~いちにちに にかい~twice a day
+一日にする~いちにちにする~make it one day
+一日中~いちにちじゅう~all day
+今日中~きょうじゅう~within today
+今週中~こんしゅうちゅう~within this week
+五〇三~ごまるさん~503
+八階~はっかい~eighth floor
+一階~いっかい~ground floor
+三階~さんがい~third floor
+五階~ごかい~fifth floor
+この 階~この かい~this floor
+誕生日~たんじょうび~birthday
+お誕生日~おたんじょうび~birthday
+お母さん~おかあさん~mum
+お父さん~おとうさん~dad
+歯ブラシ~はブラシ~toothbrush
+ロボ太~ロボた~Robota
+お待ちして おりました~おまちして おりました~have been waiting for you
+お持ちします~おもちします~I’ll carry
+お願いします~おねがいします~please
+おねがいします~~please
+お召し ください~おめし ください~please wear
+いらっしゃいませ~~welcome
+いらっしゃい~~welcome
+ありがとうございます~~thank you
+おはようございます~~good morning
+よろしく お願いします~よろしく おねがいします~I look forward to it
+よろしく おねがいします~~I look forward to it
+もう 一回~もう いっかい~once more
+もう 少し~もう すこし~a little more
+もう ちょっと~~a little more
+好きなの~すきなの~do you like
+どうして~~why
+じゃあ~~well then
+じゃ ありません~~is not
+じゃありません~~is not
+では ありません~~is not
+かっぱ~~kappa
+開いて いますか~あいて いますか~is it open
+温泉は 朝 六時から 入れます~おんせんは あさ ろくじから はいれます~the hot spring opens at six in the morning
+亡くなった 方~なくなった かた~someone who has died
+担当の 方~たんとうの かた~the person in charge
+署名された 方~しょめいされた かた~those who signed
+着方~きかた~way of wearing
+1848年~せんはっぴゃくよんじゅうはちねん~1848
+170年~ひゃくななじゅうねん~170 years
+一社~いっしゃ~one company
+一回り~ひとまわり~one full turn
+納品日~のうひんび~delivery date
+一夜漬け~いちやづけ~cramming overnight
+一週間分~いっしゅうかんぶん~a week’s worth
+一週間~いっしゅうかん~one week
+三千人分~さんぜんにんぶん~from 3,000 people
+八件~はっけん~eight cases
+日本人~にほんじん~Japanese people
+段ボール~だんボール~cardboard
+一箱~ひとはこ~one box
+一押し~ひとおし~one more push
+放って おいても~ほうって おいても~even if left alone
+鉢ごと~はちごと~pot and all
+長椅子~ながいす~bench
+十中八九~じっちゅうはっく~nine times out of ten
+飛行機~ひこうき~plane
+共通点~きょうつうてん~things in common
+説明会~せつめいかい~briefing
+お茶菓子~おちゃがし~tea sweets
+郵便局~ゆうびんきょく~post office
+電子版~でんしばん~digital edition
+月曜~げつよう~Monday
+日曜~にちよう~Sunday
+実は~じつは~actually
+これから~~from now on
+それから~~and then
+それより~~more importantly
+それで~~so
+それでは~~well then
+では~~at, in
+でも~~but
+ですから~~so
+だから~~so
+だったら~~in that case
+それなら~~in that case
+そうですね~~that’s true
+そうですか~~I see
+かもしれない~~might
+かも しれません~~might
+その とおり~~exactly
+とおり~~as
+のように~~like
+ように~~so that
+ほうが いい~~is better
+ホームページ~~website
+あさごはん~~breakfast
+あさって~~the day after tomorrow
+あした~~tomorrow
+いっしょに~~together
+おにぎり~~rice ball
+こうえん~~park
+おふろ~~bath
+友だち~ともだち~friend
+今夜~こんや~tonight
+お年寄り~おとしより~elderly people
+目から うろこ~めから うろこ~a revelation
+もうしわけ~~sorry
+申し訳~もうしわけ~sorry
+仕方が ない~しかたが ない~it can’t be helped
+=何~what
+=本~book
+=人~person
+=女~woman
+=男~man
+=前~before, in front
+=上~top, on
+=中~inside
+=後~after
+=間~while, between
+=ただ~but, only
+=あの~that; um
+=あれ~that; huh?
+=あ~oh
+=ああ~ah
+=そう~so, right
+=あります~there is
+=ある~there is
+=います~is, am, are
+=いる~is, am, are
+=おります~is (humble)
+=ございます~is (polite)
+=なさいます~do (honorific)
+=いい~good
+=よく~often, well
+=もの~thing
+=物~thing
+=こと~thing, act
+=日~day
+=大変~hard
+=痛い~hurts
+=痛かった~hurt
+=好き~like
+=得意~good at
+=苦手~bad at
+=だめ~no good
+=しまった~(to my regret)
+=しまいました~(to my regret)
+=しまう~(to my regret)
+=しまって~(to my regret)
+=ください~please
+=みて~try, see
+=みます~try
+=みる~try
+=いく~go
+=いきます~go
+=いって~go
+=きて~come
+=くる~come
+=くれる~do for me
+=あげる~do for you
+=おきます~do in advance
+=おいて~in advance
+=おく~in advance
+=反対~opposite
+=高い~high, expensive
+=暗い~dark
+=飛ぶ~to fly
+=跳ぶ~to jump
+=人気~popular
+=一番~most, best
+=いちばん~most, best
+=先~ahead
+=所~place
+=気~mind, mood
+=分~part
+=鬼~demon, ogre
+=牙~fang
+=お化け~ghost
+=残業~overtime
+=ロボット~robot
+=トマト~tomato
+=にんじん~carrot
+=きゅうり~cucumber
+=忍者~ninja
+=初日~first day
+=ない~not, there isn’t
+=なかった~wasn’t
+=なく~not
+=いない~isn’t
+=でき~can
+=できます~can
+=できる~can
+=わかる~understand
+=別~separate
+=家~home
+=俺~me
+=僕~me
+=お昼~lunch
+=年~year
+=円~yen
+=朝~morning
+=夜~night
+=右~right
+=左~left
+=方~way, side
+=うち~our
+=みんな~everyone
+=若者~young people
+=店~shop
+=遅く~late
+=早く~early, quickly
+=君~you
+=者~person
+=時間~time
+=値段~price
+=教授~professor
+=社員~employee
+=部長~department head
+=店長~shop manager
+=課長~section head
+箱~はこ
+四十分~よんじゅっぷん~forty minutes
+二十分~にじゅっぷん~twenty minutes
+十五分~じゅうごふん~fifteen minutes
+四十五分~よんじゅうごふん~forty-five minutes
+五分~ごふん~five minutes
+日本語~にほんご~Japanese
+お気を つけて~おきを つけて~take care
+お気を~おきを~care
+じむしょ~~office
+三階の じむしょ~さんがいの じむしょ~the third-floor office
+いそいで~~in a hurry
+こんで~~crowded
+本日~ほんじつ~today
+お泊まり~おとまり~your stay
+お目通し~おめどおし~a look
+ご覧 ください~ごらん ください~please look
+大目に 見る~おおめに みる~let it go
+上の空~うわのそら~miles away
+=うまく~well
+=時~when
+=いらない~don’t need
+=いりません~don’t need
+=要る~need
+=じゃ~then
+=ご飯~meal, rice
+=お宅~your home
+=昼ご飯~lunch
+=先ほど~a moment ago
+=先方~the other side
+=次回~next time
+=駅前~front of the station
+=顔色~colour of your face
+=土曜~Saturday
+=金曜~Friday
+=木曜~Thursday
+=週末~weekend
+=子どもたち~children
+=入り口~entrance
+=取り~to get
+=動画~video
+=画面~screen
+=満席~fully booked
+=豆腐~tofu
+=肩こり~stiff shoulders
+=水やり~watering
+=続編~sequel
+=落ち~how it ends
+=落ち度~fault
+=半年~half a year
+=近年~recent years
+=細部~details
+=鮮明~vivid
+=忘却~forgetting
+=樹齢~age of a tree
+=車道~road
+=農具~farm tools
+=現品~display item
+=創業~founding
+=下見~preview visit
+=休診~closed (clinic)
+=青空~blue sky
+=名前~name
+=受付~reception
+=降り~to fall
+=だけ~only
+=ません~not
+=玉ねぎ~onion
+=たまねぎ~onion
+=じゃがいも~potato
+=プレゼント~present
+他~ほか~other
+金曜日~きんようび~Friday
+かまくら~~Kamakura
+いつ かまくらに~~when to Kamakura
+いつ かまくら~~when, Kamakura
+にて いる~~stewing
+カレーの ルー~~curry roux
+いつか~~someday
+木曜日~もくようび~Thursday
+三十分~さんじゅっぷん~thirty minutes
+いませんでした~~wasn’t, weren’t
+ようこそ~~welcome
+二千円~にせんえん~2,000 yen
+五百円~ごひゃくえん~500 yen
+一年~いちねん~one year
+二百年~にひゃくねん~200 years
+百年~ひゃくねん~100 years
+五年~ごねん~five years
+=来~to come
+=という~that, called
