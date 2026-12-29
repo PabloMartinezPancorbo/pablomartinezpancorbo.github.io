@@ -3781,5 +3781,40 @@
 "Take a nap",
 "You will wake up when we land",
 "Relax"
+],
+[
+"justice",
+"Security alert",
+"Somebody called the police",
+"Stay where you are",
+"You are under arrest",
+"You are free to go",
+"Do not come back. Honest work pays better",
+"{0} hours to go",
+"Sleep ({0} hours to go)",
+"You try to sleep",
+"The bunk is as hard as it looks",
+"Eat the lentils",
+"Lentils again",
+"At least they are hot",
+"Think about what you did",
+"You think about what you did"
+],
+[
+"justice2",
+"Stealing less than €400 is punished with a fine and a criminal record.",
+"Robbery with threats means two to five years in prison.",
+"Taking a car that is not yours is a crime too.",
+"Nobody skips the airport checks. They keep everyone safe.",
+"The person you robbed is calling the bank right now.",
+"You could be having dinner with your friends.",
+"Your boss has found somebody else for your shift.",
+"The money is gone. The record stays.",
+"A sandwich in here tastes of nothing.",
+"Your mother has called three times.",
+"Slip past the check",
+"The police have caught the thief",
+"Another one who will sleep in a cell",
+"Quick money, they say. In truth, handcuffs: almost every shift ends in a cell."
 ]
 ]

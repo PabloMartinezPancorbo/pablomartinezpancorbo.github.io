@@ -3781,5 +3781,40 @@
 "Echar una siesta",
 "Te despertarás al aterrizar",
 "Relajarse"
+],
+[
+"justice",
+"Alerta de seguridad",
+"Alguien ha llamado a la policía",
+"Quédate donde estás",
+"Estás detenido",
+"Puedes irte",
+"No vuelvas. El trabajo honrado paga mejor",
+"Quedan {0} horas",
+"Dormir (quedan {0} horas)",
+"Intentas dormir",
+"La litera es tan dura como parece",
+"Comer las lentejas",
+"Otra vez lentejas",
+"Al menos están calientes",
+"Pensar en lo que has hecho",
+"Piensas en lo que has hecho"
+],
+[
+"justice2",
+"Robar menos de €400 se castiga con una multa y antecedentes penales.",
+"Robar con amenazas son de dos a cinco años de cárcel.",
+"Llevarse un coche que no es tuyo también es delito.",
+"Nadie se salta los controles del aeropuerto. Nos protegen a todos.",
+"La persona a la que robaste está llamando al banco ahora mismo.",
+"Podrías estar cenando con tus amigos.",
+"Tu jefe ha buscado a otra persona para tu turno.",
+"El dinero se ha ido. Los antecedentes se quedan.",
+"Aquí dentro un bocadillo no sabe a nada.",
+"Tu madre ha llamado tres veces.",
+"Colarse por el control",
+"La policía ha atrapado al ladrón",
+"Otro que dormirá en una celda",
+"Dinero rápido, dicen. En realidad, esposas: casi todos los turnos acaban en una celda."
 ]
 ]

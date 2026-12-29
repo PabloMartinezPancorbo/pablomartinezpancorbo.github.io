@@ -3781,5 +3781,40 @@
 "Faire une sieste",
 "Tu te réveilleras à l'atterrissage",
 "Se détendre"
+],
+[
+"justice",
+"Alerte de sécurité",
+"Quelqu'un a appelé la police",
+"Restez où vous êtes",
+"Vous êtes en état d'arrestation",
+"Vous êtes libre",
+"Ne revenez pas. Le travail honnête paie mieux",
+"Encore {0} heures",
+"Dormir (encore {0} heures)",
+"Vous essayez de dormir",
+"La couchette est aussi dure qu'elle en a l'air",
+"Manger les lentilles",
+"Encore des lentilles",
+"Au moins, elles sont chaudes",
+"Réfléchir à ce que vous avez fait",
+"Vous réfléchissez à ce que vous avez fait"
+],
+[
+"justice2",
+"Voler moins de €400 est puni d'une amende et d'un casier judiciaire.",
+"Un vol avec menaces, c'est de deux à cinq ans de prison.",
+"Prendre une voiture qui n'est pas à vous est aussi un délit.",
+"Personne n'évite les contrôles de l'aéroport. Ils protègent tout le monde.",
+"La personne que vous avez volée appelle sa banque en ce moment.",
+"Vous pourriez être en train de dîner avec vos amis.",
+"Votre chef a trouvé quelqu'un d'autre pour votre service.",
+"L'argent est parti. Le casier reste.",
+"Ici, un sandwich n'a aucun goût.",
+"Votre mère a appelé trois fois.",
+"Se faufiler au contrôle",
+"La police a attrapé le voleur",
+"Encore un qui dormira en cellule",
+"De l'argent facile, dit-on. En vérité, des menottes : presque chaque service finit en cellule."
 ]
 ]

@@ -3781,5 +3781,40 @@
 "Fare un pisolino",
 "Ti sveglierai all'atterraggio",
 "Rilassarsi"
+],
+[
+"justice",
+"Allarme sicurezza",
+"Qualcuno ha chiamato la polizia",
+"Resta dove sei",
+"Sei in arresto",
+"Sei libero di andare",
+"Non tornare. Il lavoro onesto paga di più",
+"Mancano {0} ore",
+"Dormire (mancano {0} ore)",
+"Provi a dormire",
+"La branda è dura come sembra",
+"Mangiare le lenticchie",
+"Ancora lenticchie",
+"Almeno sono calde",
+"Pensare a quello che hai fatto",
+"Pensi a quello che hai fatto"
+],
+[
+"justice2",
+"Rubare meno di €400 è punito con una multa e la fedina penale sporca.",
+"Una rapina con minacce vale da due a cinque anni di carcere.",
+"Anche prendere un'auto che non è tua è un reato.",
+"Nessuno salta i controlli dell'aeroporto. Proteggono tutti.",
+"La persona che hai derubato sta chiamando la banca proprio ora.",
+"Potresti essere a cena con gli amici.",
+"Il tuo capo ha trovato qualcun altro per il tuo turno.",
+"I soldi non ci sono più. La fedina resta.",
+"Qui dentro un panino non sa di niente.",
+"Tua madre ha chiamato tre volte.",
+"Sgattaiolare oltre il controllo",
+"La polizia ha preso il ladro",
+"Un altro che dormirà in cella",
+"Soldi facili, dicono. In realtà, manette: quasi ogni turno finisce in cella."
 ]
 ]

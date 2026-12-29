@@ -3781,5 +3781,40 @@
 "Dormir uma sesta",
 "Acordas quando aterrarmos",
 "Relaxar"
+],
+[
+"justice",
+"Alerta de segurança",
+"Alguém chamou a polícia",
+"Fique onde está",
+"Você está preso",
+"Você está livre",
+"Não volte. O trabalho honesto paga melhor",
+"Faltam {0} horas",
+"Dormir (faltam {0} horas)",
+"Você tenta dormir",
+"O beliche é tão duro quanto parece",
+"Comer as lentilhas",
+"Lentilhas de novo",
+"Pelo menos estão quentes",
+"Pensar no que você fez",
+"Você pensa no que fez"
+],
+[
+"justice2",
+"Furtar menos de €400 dá multa e antecedentes criminais.",
+"Roubo com ameaças dá de dois a cinco anos de prisão.",
+"Levar um carro que não é seu também é crime.",
+"Ninguém pula os controles do aeroporto. Eles protegem todos.",
+"A pessoa que você roubou está ligando para o banco agora.",
+"Você poderia estar jantando com seus amigos.",
+"Seu chefe achou outra pessoa para o seu turno.",
+"O dinheiro foi embora. Os antecedentes ficam.",
+"Aqui dentro um sanduíche não tem gosto de nada.",
+"Sua mãe ligou três vezes.",
+"Furar o controle",
+"A polícia pegou o ladrão",
+"Mais um que vai dormir numa cela",
+"Dinheiro rápido, dizem. Na verdade, algemas: quase todo turno acaba numa cela."
 ]
 ]

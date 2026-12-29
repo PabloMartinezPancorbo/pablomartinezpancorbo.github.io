@@ -3781,5 +3781,40 @@
 "Ein Nickerchen machen",
 "Du wachst bei der Landung auf",
 "Entspannen"
+],
+[
+"justice",
+"Sicherheitsalarm",
+"Jemand hat die Polizei gerufen",
+"Bleib, wo du bist",
+"Du bist verhaftet",
+"Du kannst gehen",
+"Komm nicht wieder. Ehrliche Arbeit lohnt sich mehr",
+"Noch {0} Stunden",
+"Schlafen (noch {0} Stunden)",
+"Du versuchst zu schlafen",
+"Die Pritsche ist so hart, wie sie aussieht",
+"Die Linsen essen",
+"Schon wieder Linsen",
+"Wenigstens sind sie warm",
+"Über deine Tat nachdenken",
+"Du denkst über deine Tat nach"
+],
+[
+"justice2",
+"Diebstahl unter €400 wird mit einer Geldstrafe und einer Vorstrafe geahndet.",
+"Raub mit Drohung bedeutet zwei bis fünf Jahre Gefängnis.",
+"Ein fremdes Auto zu nehmen ist auch eine Straftat.",
+"Niemand umgeht die Flughafenkontrollen. Sie schützen alle.",
+"Die bestohlene Person ruft gerade bei der Bank an.",
+"Du könntest jetzt mit deinen Freunden zu Abend essen.",
+"Dein Chef hat jemand anderen für deine Schicht gefunden.",
+"Das Geld ist weg. Die Vorstrafe bleibt.",
+"Ein belegtes Brot schmeckt hier drin nach nichts.",
+"Deine Mutter hat dreimal angerufen.",
+"An der Kontrolle vorbeischleichen",
+"Die Polizei hat den Dieb gefasst",
+"Noch einer, der in der Zelle schläft",
+"Schnelles Geld, heißt es. In Wahrheit Handschellen: Fast jede Schicht endet in der Zelle."
 ]
 ]
