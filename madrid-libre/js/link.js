@@ -7,8 +7,8 @@ import { glassOf } from './glass.js';
 import { PORTS, T2 } from './t1-out.js';
 import { SHOPS, PORTAL } from './shops.js';
 const PI = Math.PI, TURN = new T.Matrix4().makeRotationY(PI), UP = new T.Vector3(0, 1, 0), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
-export const FAMILY = /^(termi|control|barajas|diquea|airway|airhall|busgate|sala)$/; // the airport: these stay alive together while you are in any of them
-const HOLD = k => FAMILY.test(k) || k == 'hall' || k == 'platform', OPEN = /^(store|cafe|office|police|depot|clinic|classroom|library|court|throne|nave|garden|hideout|roblab|lobby)$/, keyOf = (k, o = {}) => k == 'platform' ? `${k}|${o.st}|${o.line}|${o.dir || 1}` : k == 'hall' ? k + '|' + o.st : k;
+export const FAMILY = /^(termi|control|barajas|diquea|airway|airhall|busgate|sala|finger|avion)$/; // the airport: these stay alive together while you are in any of them
+const HOLD = k => FAMILY.test(k) || k == 'hall' || k == 'platform', OPEN = /^(store|cafe|office|police|depot|clinic|classroom|library|court|throne|nave|garden|hideout|roblab|lobby)$/, keyOf = (k, o = {}) => k == 'platform' ? `${k}|${o.st}|${o.line}|${o.dir || 1}` : k == 'hall' ? k + '|' + o.st : k == 'finger' ? k + '|' + o.al : k;
 const frame = l => l.E ||= new T.Matrix4().makeRotationY(l.a).setPosition(l.x, l.y, l.z), side = (l, x, z) => { const S = Math.sin(l.a), C = Math.cos(l.a), X = x - l.x, Z = z - l.z; return [X * C - Z * S, X * S + Z * C] }; // u along the opening, d into the room
 Room.prototype.link = function (id, x, y, z, a, w, h, to, o = {}) {
   const l = { id, x, y, z, a, w, h, to, ...o, mat: glassOf(), room: this }, m = l.mesh = new T.Mesh(new T.PlaneGeometry(w, h).translate(0, h / 2, 0), l.mat); m.position.set(x, y, z); m.rotation.y = a; m.name = 'opening'; m.castShadow = m.receiveShadow = false; this.scene.add(m); (this.links ||= []).push(l); return l

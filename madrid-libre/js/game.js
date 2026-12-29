@@ -5,6 +5,7 @@ import * as T from 'three';
 import { World, Sky, U, ll } from './world.js';
 import { Soundscape } from './city-feel.js';
 import { Links, ready } from './link.js';
+import './jetway.js';
 import { Garage, kind, PAINT, PARKED } from './cars.js';
 import { Creator } from './creator.js';
 import { firstWalk, walkStop } from './first-walk.js';
