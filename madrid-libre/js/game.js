@@ -6,6 +6,8 @@ import { World, Sky, U, ll } from './world.js';
 import { Soundscape } from './city-feel.js';
 import { Links, ready } from './link.js';
 import './jetway.js';
+import './snow.js';
+import './beach.js';
 import { Justice } from './justice.js';
 import { Pigeons } from './pigeons.js';
 import { Pandemic } from './pandemic.js';
