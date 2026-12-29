@@ -25,7 +25,7 @@ export function buy(G, back, then, only) { // the fare is small; everything else
   if (only) return go(AIR[only]); G.street.ask(back ? 'Fly to Madrid' : 'Fly to London', 'The cheapest way there is. You will notice.', [...Object.values(AIR).map(a => ({ t: a.n, s: `${a.apt} · ${euro(a.fare)}`, f: () => go(a) })), { t: 'Not now' }])
 }
 export function board(G, id) { // at the gate, on the way out
-  const t = ticket(G), a = AIR[id], fly = () => { const f = mine(G); if (f && f.in > .3 && f.in < 9) G.passTime(f.in - .2); G.onb = { al: id }; G.snd.chime([1318, 1760]); G.toast('Boarding pass accepted', 'Walk down the corridor to the plane') }; if (G.onb?.al == id) return G.toast('Boarding pass accepted', 'Walk down the corridor to the plane');
+  const t = ticket(G), a = AIR[id], fly = () => { const f = mine(G); if (f && f.in > .3 && f.in < 9) G.passTime(f.in - .2); G.cabin_ = { al: id }; G.snd.chime([1318, 1760]); G.toast('Boarding pass accepted', 'Walk down the corridor to the plane') }; if (G.cabin_?.al == id) return G.toast('Boarding pass accepted', 'Walk down the corridor to the plane');
   if (!t || t.back) return buy(G, 0, () => board(G, id), id); if (t.al != id) return G.toast('That ticket is for the other airline', 'Go to gate ' + AIR[t.al].gate); const f = mine(G);
   G.street.ask('Fly to London', 'Your bag fits in the metal box. Just.', [{ t: 'Board the plane', s: f ? f.h : '', f: fly }, { t: 'Not now' }]); void a
 }
