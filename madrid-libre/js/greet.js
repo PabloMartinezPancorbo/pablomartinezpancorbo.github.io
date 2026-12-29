@@ -1,6 +1,7 @@
 // Saying hello with the body: a handshake, a hug, two kisses on the cheek, the friend who dodges them, and a proper kiss for the person you love.
 import * as T from 'three';
 import { reach } from './people.js';
+import { wearing } from './perfume.js';
 const cl = (v, a, b) => Math.max(a, Math.min(b, v)), sm = (a, b, x) => { x = cl((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x) }, V = (x, y, z) => new T.Vector3(x, y, z), q = new T.Quaternion(), q2 = new T.Quaternion(), q3 = new T.Quaternion();
 export const bend = (b, ax, a) => { if (!b || !a) return; b.parent.getWorldQuaternion(q3); q.setFromAxisAngle(ax, a); b.quaternion.premultiply(q2.copy(q3).invert().multiply(q).multiply(q3)); b.updateMatrixWorld(true) };
 export const angle = (G, x, z, y, L) => { const W = G.room || G.world; let b = L[0], n = 0; for (const a of L) { const f = W.ray(x, z, -Math.sin(a), -Math.cos(a), 3.4, (y || 0) + 1.2, 0); if (f > n + .35) { n = f; b = a } } return b }; // the side with most room for the camera
@@ -27,6 +28,7 @@ export function greet(G, o, kind, done) {
 }
 // the choices of a conversation. Hands and cheeks belong to the first and the last moment: hello(…, 1) is the beginning, farewell the end, and in the middle there is only a hug for a friend or a kiss for your partner
 export function hello(G, o, friend, back, first) {
+  if (first && !o.nose_) { o.nose_ = 1; const w = wearing(G); if (w && Math.random() < .5) { G.morale(3); setTimeout(() => G.street.say(o, 'You smell wonderful. What is it?', 3.4), 900) } }
   const S = G.street, near = (kind, m, s) => () => greet(G, o, kind, () => { G.morale(m); S.say(o, s, 3); back?.() }), L = []; if (o.love) L.push({ t: 'Kiss', f: near('love', 12, '♥') }); if (first && !(G.now - (o.hi ?? -1e9) < 6e5)) L.push(...cheeks(G, o, friend, back)); if (friend || o.love) L.push({ t: 'Hug', f: near('hug', 8, 'I needed that hug.') }); return L
 }
 function cheeks(G, o, friend, back, bye) {

@@ -2,6 +2,7 @@
 // corridor with moving walkways that joins T1, T2 and T3 to the metro. The metro has no stair in the street: whoever wants it walks through here.
 // Laid out from photographs and a video of the way from arrivals to departures; lengths are estimates and every company has an invented name.
 import { toWC } from './towc.js';
+import { XMAS, season, stars } from './xmas.js';
 import * as T from 'three';
 import { Room, ROOMS } from './rooms.js';
 import { base, light } from './t1.js';
@@ -87,6 +88,7 @@ Room.prototype.termi = function () {
   board('dep', () => red(2048, { a: 'u', i: ['stairs', 'plane'], en: 'Departures', es: 'Salidas', ch: [CH.T1] }), 4.4, 37.2, 2.6, 11.6, PI / 2, H, 1.2, () => red(2048, { a: 'u', i: ['info', 'exit'], en: 'Arrivals · Exit', es: 'Llegadas · Salida' })); board('d2', () => red(2048, { a: 'u', i: ['plane'], en: 'Terminals', es: 'Terminales', ch: [CH.T2, CH.T3], mx: 1560 }), 4.2, 56, 2.62, 9.4, PI / 2, H); board('d3', () => red(2048, { a: 'u', i: ['bag'], en: 'Check-in', es: 'Facturación', ch: [CH.T1] }), 4.2, 72, 2.62, 9.4, PI / 2, H); for (const [x, z, a, r] of [[50, 10, PI / 2, 0], [66, 15, PI / 2, 0], [78, 9, PI / 2, 0]]) exitSign(x, 2.9, z, a, r);
   // ---------- everybody
   R.zone_ = { x0: X0, x1: XE, z0: ZN, z1: ZS, in: [[-37, 8.8, 12.4, 21], [17, 1.4, 33, 7.8], [38, 5, 78, 21], [18, 16, 34, 22]], fill: .5, share: .34, look: [[44, 14], [-20, 4], [80, 11]] }; R.flow = new Way(R, G, [[[86, 11], [79, 11], [60, 8.4], [38, 10.2], [35, 10.2], [15.4, 10.2], [8, 11.8], [-9, 15.4], [-34, 12], [-39, 12]], [[-10, 23], [-10, 19.6], [-20, 11.6], [-34, 12.6], [-39, 12.6]], [[7, 23], [7, 19.8], [12.6, 14], [13, 6], [34.6, 4.4]], [[34.6, 3.4], [13, 7], [12, 12.9], [15.4, 12.9], [35, 12.9], [40, 11.6], [57.8, 15.9], [58, 23]], [[86, 12], [78, 12.4], [74.4, 15], [74, 23]], [[86, 10], [70, 9], [46, 12], [46, 23]]]);
+  season(K, [[52, 10.6, 3.1], [80, 12.4, 2.9], [-10, 12.4, 2.9, U], [-28, 12.4, 2.7, U]]); if (XMAS) { stars(K, 42, 88, 9.4, H, 16); stars(K, -34, 10, 9.6, U + H, 14) }
   finish(K, [-10, U + 1.7, 14], [-10, U + 2.4, 22], null, dt => { const p = G.pl; R.mirror.y = p.y > 2.2 ? U : 0; R.h = R.roof(p.x, p.z) - R.gh(p.x, p.z) > 0 ? R.roof(p.x, p.z) : H; K.ride(dt) }); P.lower = [78, 11, -PI / 2]; if (!P[R.o.at]) R.spawn = P.door; else R.spawn = P[R.o.at]
 };
 // ---------- the corridor between the terminals and the metro
