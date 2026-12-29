@@ -1,6 +1,6 @@
 // Life between strangers: proper conversations, robbery, the odd violent person or thief, and the 112 emergency line
 import { Vehicle } from './traffic.js';
-import { hello } from './greet.js';
+import { hello, farewell } from './greet.js';
 import { arrest } from './arrest.js';
 import { Rescue, person, rear } from './rescue.js';
 const pick = a => a[Math.random() * a.length | 0], hyp = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
@@ -25,7 +25,7 @@ export class Social {
   // ---------- a proper chat: topics open one another, and trust opens the rest
   chat(o) {
     const G = this.G, S = G.street; S.who(o); if (o.drunk) return S.talk(o); if (o.bad != 'violent') { G.locals.meet(o); if (G.locals.cold(o)) return G.locals.chat(o) } if (o.bad == 'violent') { S.say(o, pick(SAY.rough), 3); this.start(o, 'me'); return } o.rap ??= 0; o.done ??= new Set();
-    const line = (s, op) => { S.say(o, s, 5); S.with = o; o.talking = 1; o.pose = 'talk'; S.ask(o.name, s, op) }, back = { t: 'Go on', f: () => menu() }, bye = { t: 'It was nice talking to you', f: () => { o.pose = null; S.say(o, pick(['Likewise. Take care!', 'See you around!']), 3); if (o.rap > 1) G.morale(3) } };
+    const line = (s, op) => { S.say(o, s, 5); S.with = o; o.talking = 1; o.pose = 'talk'; S.ask(o.name, s, op) }, back = { t: 'Go on', f: () => menu() }, end = () => { o.pose = null; S.say(o, pick(['Likewise. Take care!', 'See you around!']), 3); if (o.rap > 1) G.morale(3) }, bye = { t: 'It was nice talking to you', f: () => o.rap > 2 || o.friend || o.known ? farewell(G, o, o.friend || o.known, end) : end() };
     const topic = (k, t, reply, after) => o.done.has(k) ? [] : [{ t, f: () => { o.done.add(k); line(reply(), after || [back, bye]) } }], up = (t, n, r) => ({ t, f: () => { o.rap += n; o.pose = n > 0 ? 'laugh' : 'talk'; line(r, [back, bye]) } });
     const flirt = () => line(pick(SAY.warm), [{ t: 'Would you like to get a coffee some day?', f: () => { if (Math.random() < .25 + .12 * o.rap) { o.done.add('flirt'); o.rap += 2; G.morale(15); line(pick(SAY.yes), [{ t: 'See you then', f: () => this.friend(o, 1) }]) } else refuse() } }, { t: 'I just wanted to make you smile', f: () => { o.rap++; o.done.add('flirt'); line('Well, it worked.', [back, bye]) } }]);
     const refuse = () => { o.done.add('flirt'); line(pick(SAY.no), [{ t: 'Of course. Thank you for being honest', f: () => { o.rap++; menu() } }, bye]) };
@@ -35,7 +35,7 @@ export class Social {
       ...G.locals.topics(o, (s, m) => line(s, [...(m || []), back, bye])).slice(0, 3), ...topic('from', 'Where are you from?', () => o.tour ? o.tour.from : pick(SAY.from)), ...topic('love', 'What do you love about Madrid?', () => { o.rap++; return pick(SAY.love) }), ...topic('fun', 'Tell me something funny', () => { o.rap++; return pick(SAY.fun) }), ...topic('you', 'Tell them about yourself', () => { o.rap++; return pick(SAY.you) }),
       ...(o.rap > 1 && !o.known && !o.done.has('flirt') && o.role != 'student' && !o.soul?.v?.b ? [{ t: 'Flirt', f: () => line('Oh? What is that look?', [{ t: 'You have a wonderful smile', f: () => Math.random() < .3 + .15 * o.rap ? flirt() : refuse() }, { t: 'Are you always this charming?', f: () => Math.random() < .3 + .15 * o.rap ? flirt() : refuse() }, { t: 'Nothing, forget it', f: () => menu() }]) }] : []),
       ...(o.rap > 2 && !o.friend && !o.known ? [{ t: 'Shall we be friends?', f: () => line('We already are. Write down my number.', [{ t: 'Perfect, thank you', f: () => this.friend(o) }]) }] : []), ...hello(G, o, o.friend || o.known, () => menu()), bye]);
-    const mem = G.locals.open(o); if (mem) o.rap = Math.max(o.rap, 1); G.locals.did(o, 'talk'); line(mem || pick(['Hello! Yes?', 'Good day. Do we know each other?', 'Hi there. You look friendly.']), [{ t: 'I just felt like talking to someone', f: () => { o.rap++; menu() } }, { t: 'Do you have a moment?', f: () => menu() }, bye])
+    const mem = G.locals.open(o); if (mem) o.rap = Math.max(o.rap, 1); G.locals.did(o, 'talk'); line(mem || pick(['Hello! Yes?', 'Good day. Do we know each other?', 'Hi there. You look friendly.']), [...hello(G, o, o.friend || o.known, () => menu(), 1), { t: 'I just felt like talking to someone', f: () => { o.rap++; menu() } }, { t: 'Do you have a moment?', f: () => menu() }, bye])
   }
   friend(o, spark) { if (o.friend && !spark) return; o.friend = 1; o.pose = null; this.G.phone.from(o, spark) }
 

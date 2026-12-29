@@ -1,5 +1,6 @@
 // Who is in the crowd and what they wear. Any outfit goes with any head of the same sex, on every build and height, with prints, coats, skirts, dresses, tunics, robes,
 // hats, beards and glasses. Returns the look of the full character and, with the same colours and shapes, what the light copy needs.
+import { grow } from './ages.js';
 import { MASK, tint } from './mask.js';
 import * as T from 'three';
 import { folk } from './folk.js';
@@ -45,7 +46,8 @@ export function cast(G, D, zone, o = {}) { // D: the light bodies and heads ther
   if (f && !teen && /^(12|13|14|15|16|17)$/.test(HAIR.indexOf(me.hair))) me.hair = HAIR[2]; if (me.hd != 'f10' && !old && !Pl && !teen && chance(.015)) me.hair = pick(HAIR.slice(12)); if (old) { me.hair = me.hd == 'f10' ? me.hair : pick([HAIR[10], HAIR[10], HAIR[11]]); fx.wr = rnd(.6, 1) }
   if (fx.gr) { if (fx.gr > .5 && me.hd != 'f10') me.hair = HAIR[10]; delete fx.gr } // grey all over reads better from afar than grey strands
   me.gl = p.gl ? p.gl : teen ? '' : chance(old ? .55 : .2) ? pick(['round', 'square', 'square']) : chance(.05) ? 'sun' : ''; if (p.hat && /beanie|cap/.test(p.hat[0]) === false && f && me.x.includes('phones')) me.x = me.x.filter(v => v != 'phones'); const ph = !p.hat && !COVERED.test(me.hd) && !fx.ht && !p.on && (p.phones || chance(.07)); if (ph) me.x = [...(me.x || []), 'phones'];
-  Object.assign(w.look, { body: p.body, top: p.top, leg: p.leg, pc: p.pc || '#1c2947', pat: 0, cut: [p.pat, p.cover, p.bare], shoe: p.shoe ? p.shoe : p.leg && chance(.4) ? pick(['#f0eeea', '#17181b', '#3a2a20', '#8a5a34']) : '', drape: p.drape && { ...p.drape, f, fat: Math.max(0, me.fat) } }); if (p.hat) { w.look.hat = p.hat[0]; w.look.hatc = p.hat[1] } if (p.on) w.look.on = p.on; if (p.pack) w.look.pack0 = p.pack; w.o.style = n; return light({ w })
+  delete w.o.age; grow(w, f, Pl || teen);
+  Object.assign(w.look, { body: p.body, top: p.top, leg: p.leg, pc: p.pc || '#1c2947', pat: 0, cut: [p.pat, p.cover, p.bare], shoe: p.shoe ? p.shoe : p.leg && chance(.4) ? pick(['#f0eeea', '#17181b', '#3a2a20', '#8a5a34']) : '', drape: p.drape && { ...p.drape, f, fat: Math.max(0, me.fat) } }); if (p.hat) { w.look.hat = p.hat[0]; w.look.hatc = p.hat[1] } if (p.on) w.look.on = p.on; if (p.pack) w.look.pack0 = p.pack; w.o.style = n; return light({ w, age: w.o.age })
 }
 export function light(a) { // from the look of a person to the numbers of the light copy
   const L = a.w.look, me = L.me, f = /^[fw]/.test(me.hd), fx = me.fx || {}, D = L.drape, sk = flesh(me.skin || SKIN[5]), hair = lin(me.hair || HAIR[1]), c = v => v ? lin(v) : [-1, 0, 0], g = a.gear = []; a.b = L.body; a.h = me.hd; a.f = f; a.s = me.h / (f ? 1.7 : 1.8); a.cs = sk; a.ch = fx.ht == 'bald' ? sk.map(v => v * .97) : /buzz|fade/.test(fx.ht || '') ? hair.map((v, i) => v * .55 + sk[i] * .3) : hair;
