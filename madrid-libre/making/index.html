@@ -74,6 +74,18 @@
   </div>
 </section>
 
+<section class="sheet fly" id="airport">
+  <div class="wide">
+    <h2>Then it got an airport</h2>
+    <div class="cols even">
+      <p>Terminal 1 at Barajas was built in two days, largely from photographs taken there on 28 December. You can walk it from the kerb to your seat: check-in, security, passport control, the departures hall and the tunnel of coloured glass that leads to gates A.</p>
+      <p>Then you can fly. The planes go to a small piece of London, a ski slope in the Caucasus, a beach in Singapore and the surf of Lanzarote. The airlines are invented, but the queue for the scanner may feel familiar.</p>
+    </div>
+    <figure><img src="img/tunnel.webp" loading="lazy" width="1280" height="720" alt="The tunnel to gates A at Barajas Terminal 1 in the game, with walls of coloured glass and moving walkways"><figcaption>The tunnel to gates A. The clocks show the time in the game.</figcaption></figure>
+    <div class="pair"><figure><img src="img/snow.webp" loading="lazy" width="1280" height="720" alt="A snowy village at the foot of a ski slope, with pine trees and a cable car"><figcaption>The ski slope in the Caucasus.</figcaption></figure><figure><img src="img/beach.webp" loading="lazy" width="1280" height="720" alt="A beach in Singapore under a pink sky, with palms, sunbeds and ships on the horizon"><figcaption>The beach in Singapore.</figcaption></figure></div>
+  </div>
+</section>
+
 <section class="sheet stream">
   <div class="cols">
     <div class="say">
@@ -93,10 +105,10 @@
 
 <section class="sheet pace">
   <div class="wide">
-    <h2>75 updates in 76 hours</h2>
-    <p class="lead">The first version went online in December 2026. Over the next three days it grew from a playable centre to the whole city, one small update at a time. Drag through them.</p>
+    <h2>98 updates in a week</h2>
+    <p class="lead">The first version went online on 23 December 2026. The next day it covered the whole city. By the end of the week it had an airport and flights to four places. Drag through the updates.</p>
     <div class="track"><ul><li>The city</li><li>Getting around</li><li>Daily life</li><li>Look and feel</li><li>Reliability</li></ul><div id="dots" aria-hidden="true"></div></div>
-    <input type="range" id="when" min="0" max="74" step="1" aria-label="Update">
+    <input type="range" id="when" min="0" max="97" step="1" aria-label="Update">
     <div class="said"><button id="prev" aria-label="Previous update">‹</button><p><strong id="ut"></strong><span><span id="uh"></span>, <span id="un"></span></span></p><button id="next" aria-label="Next update">›</button></div>
   </div>
 </section>
@@ -123,8 +135,8 @@
 <section class="sheet tests">
   <div class="wide">
     <h2>The game plays itself</h2>
-    <p class="lead">Nobody can check a whole city by hand. So a script plays it: it walks into walls, goes through doors, works shifts and tries every vehicle. If anything breaks, it says where.</p>
-    <table><thead><tr><th scope="col">Check</th><th scope="col">What the script does</th><th scope="col" style="text-align:right">Result</th></tr></thead><tbody><tr><th scope="row">Walls</th><td>Walks about in half-metre steps, looking for gaps and floating floors</td><td>12 places, passed</td></tr><tr><th scope="row">Streets</th><td>Walks and jumps around well-known places</td><td>36 places, passed</td></tr><tr><th scope="row">Interiors</th><td>Goes through the door, wanders about and comes out again</td><td>52 interiors, passed</td></tr><tr><th scope="row">Jobs</th><td>Starts every shift of every career and follows its steps</td><td>40 shifts, passed</td></tr><tr><th scope="row">Vehicles</th><td>Gets in, drives or flies, and gets out</td><td>28 kinds, passed</td></tr><tr><th scope="row">Robots</th><td>Walks the humanoid and delivery robots through their moves</td><td>2 robots, passed</td></tr><tr><th scope="row">Saving</th><td>Saves a game and checks it kept your place</td><td>1 saved game, passed</td></tr><tr><th scope="row">Speed</th><td>Counts what each place asks a phone to draw, against a limit</td><td>6 places, passed</td></tr></tbody><caption>Results of a full run on 26 December 2026, in a simulated browser. It’s no substitute for playing on a real phone.</caption></table>
+    <p class="lead">Nobody can check a whole city by hand. So a script plays it: it walks into walls, goes through doors, works shifts, tries every vehicle and stands at a bus stop to see if people queue. If anything breaks, it says where.</p>
+    <table><thead><tr><th scope="col">Check</th><th scope="col">What the script does</th><th scope="col" style="text-align:right">Result</th></tr></thead><tbody><tr><th scope="row">First job</th><td>Follows the first delivery from start to finish, cancelling it on the way</td><td>1 route, passed</td></tr><tr><th scope="row">Walls</th><td>Walks 60 km in half-metre steps, looking for gaps and floating floors</td><td>12 places, passed</td></tr><tr><th scope="row">Streets</th><td>Walks and jumps around well-known places</td><td>36 places, passed</td></tr><tr><th scope="row">Interiors</th><td>Goes through the door, wanders about and comes out again</td><td>54 interiors, passed</td></tr><tr><th scope="row">Doorways</th><td>Walks from one place straight into the next, stairs included</td><td>13 openings, passed</td></tr><tr><th scope="row">Jobs</th><td>Starts every shift of every career and follows its steps</td><td>313 shifts, passed</td></tr><tr><th scope="row">Vehicles</th><td>Gets in, drives or flies, and gets out</td><td>32 kinds, passed</td></tr><tr><th scope="row">Robots</th><td>Walks the humanoid and delivery robots through their moves</td><td>2 robots, passed</td></tr><tr><th scope="row">Crowds</th><td>Watches people queue, step aside and run from danger</td><td>597 meetings, passed</td></tr><tr><th scope="row">Saving</th><td>Saves a game and checks it kept your place</td><td>1 saved game, passed</td></tr><tr><th scope="row">Speed</th><td>Counts what each place asks a phone to draw, against a limit</td><td>6 places, passed</td></tr></tbody><caption>Results of a full run of the 29 December 2026 version, in a simulated browser. It’s no substitute for playing on a real phone.</caption></table>
   </div>
 </section>
 
@@ -144,7 +156,7 @@
   <div class="cols">
     <div><h2>What isn’t real</h2></div>
     <div>
-      <p>Shops, characters and jobs are invented. Most interiors are impressions, not surveys. Outside the centre, bridges and flyovers lie flat, and nearly all tunnels are missing. Trees and parked cars are placed by rules, not from a count. The translations into 14 other languages haven’t been checked by native speakers.</p>
+      <p>Shops, airlines and characters are invented, and the places you can fly to are small sets, not real maps. Most interiors are impressions, not surveys. Outside the centre, bridges and flyovers lie flat, and nearly all tunnels are missing. Trees and parked cars are placed by rules, not from a count. The translations into 14 other languages haven’t been checked by native speakers.</p>
     </div>
   </div>
 </section>
@@ -158,7 +170,7 @@
 </main>
 <footer>
   <p>Streets © OpenStreetMap contributors (ODbL). Buildings and heights: Ayuntamiento de Madrid and Dirección General del Catastro, via the Madrid Interactive Atlas by Daniel Almazán. Metro and bus data: CRTM and EMT Madrid; not affiliated with either. Open-land elevation: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved; via Major TOM (CC BY-SA 4.0). Full list in the <a href="https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/blob/main/madrid-libre/LICENSE.md">licence</a>.</p>
-  <p>Figures are for the game as it was on 26 December 2026. Headlines are set in Ibarra Real Nova, a revival of the type Joaquín Ibarra used in Madrid in the 18th century.</p>
+  <p>Figures are for the game as it was on 29 December 2026. Headlines are set in Ibarra Real Nova, a revival of the type Joaquín Ibarra used in Madrid in the 18th century.</p>
 </footer>
 </body>
 </html>
