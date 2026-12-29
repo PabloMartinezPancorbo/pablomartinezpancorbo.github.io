@@ -2,7 +2,9 @@
 (function (root) {
   const BLOCK = { 1: 'bush', 3: 'bridge', 4: 'boat', 5: 'lock', 6: 'task', 8: 'pass', 10: 'frog', 11: 'train' };
   // what blocks the road after a stop. The last stop of each part has a barrier instead, opened by its test
-  const blockOf = (s, deck) => { const st = deck.stations[s]; if (!st?.cards?.length) return ''; if (deck.regions.some(r => r.to === s)) return 'barrier'; return BLOCK[s % 12] || '' };
+  // rivers where the green frog waits on the bank, and demons that stand in the middle of the road: red, yellow and blue in turn
+  const FERRY = [3, 27, 39, 63, 99, 135, 171, 207, 243, 267], DEMON = Object.fromEntries([19, 33, 43, 57, 72, 96, 115, 139, 168, 182, 206, 225, 249, 271].map((s, i) => [s, ['oni', 'kioni', 'aoni'][i % 3]])), ferryAt = s => FERRY.includes(s), demonAt = s => DEMON[s] || '';
+  const blockOf = (s, deck) => { const st = deck.stations[s]; if (!st?.cards?.length) return ''; if (deck.regions.some(r => r.to === s)) return 'barrier'; return DEMON[s] ? 'demon' : BLOCK[s % 12] || '' };
   // stars needed, title, reading, English, Spanish. The last one also needs the N1 test
   const TITLES = `0|旅人|たびびと|Traveller|Viajero
 4|見習い|みならい|Apprentice|Aprendiz
@@ -123,7 +125,7 @@ kage|闇に生き、闇に消える。それが我らの掟。貴様に恨みは
   const WAY = { l: ['ひだり', '左', 'Left'], r: ['みぎ', '右', 'Right'], u: ['とぶ', '跳ぶ', 'Jump'], d: ['しゃがむ', '屈む', 'Crouch'] };
   const foeAt = s => s % 19 === 9 && !dragonAt(s), foe = (s, tier) => { const l = FOES[tier < 2 ? 0 : tier < 3 ? 1 : tier < 7 ? 2 : 3]; return l[Math.floor(s / 19) % l.length] };
   // how hard a blow lands: the sword, then his power
-  const oniAt = n => { const h = (Math.abs(n) * 7 + 3) % 12; return h === 5 ? 'kioni' : h < 4 ? 'aoni' : 'oni' }; // most are red, a few blue, and now and then the yellow one
+  const oniAt = n => ['oni', 'kioni', 'aoni'][Math.abs(n) % 3], demonFoe = (s, tier) => { const l = [FOES[tier < 2 ? 0 : tier < 3 ? 1 : tier < 7 ? 2 : 3], ...FOES.slice(1)].flat().find(f => f.who === 'oni'); return l && { ...l, kind: demonAt(s) } }; // each colour as often as the others
   const blow = (swordTier, form) => (1 + Math.floor(swordTier / 3)) * [1, 2, 3, 5][form], health = (who, tier) => ({ nobushi: 4, kage: 4, oni: 6, gasha: 8 }[who] + Math.floor(tier * .8));
   // what must be said to those who stand in the way: easier first
   const ASK = { frog: say(`gama|グーグー……。~グーグー……。~Zzz…~Zzz…|すみません、 とおして ください。~すみません、 とおして ください。~Excuse me, please let me through.~Perdone, déjeme pasar, por favor.|すみません、 たべて ください。~すみません、 たべて ください。~Excuse me, please eat.~Perdone, coma, por favor.
@@ -150,6 +152,6 @@ ryu|三つの願いは、確かに聞き届けた。~みっつのねがいは、
   const pool = tier => TALK[[0, 1, 2, 3, 3, 4, 4, 5, 5, 5][tier] ?? 5];
   // someone is met on every other walk
   const meets = s => s % 2 === 0, encounter = (t, tier) => { const p = pool(tier); return p[t.met % p.length] }, asks = (kind, tier) => ASK[kind]?.[tier < 2 ? 0 : tier < 3 ? 1 : 2];
-  const api = { MASTER, KAI, KREST, kaiNow, kaiStrength, kaiOn, kaiOff, rideOf, byMachine, blockOf, TITLES, FORMS, TALK, WHO, ASK, fresh, read, after, starsAt, total, grade, award, titleFor, opened, toll, formFor, HOLD, REST, powerNow, strength, powerOn, powerOff, dragonAt, CRAFT, CREW, crewAt, TASK, task, FOES, CUE, WAY, foeAt, foe, blow, oniAt, health, DRAGON, dragon, WISH, meets, encounter, asks };
+  const api = { MASTER, KAI, KREST, kaiNow, kaiStrength, kaiOn, kaiOff, rideOf, byMachine, blockOf, TITLES, FORMS, TALK, WHO, ASK, fresh, read, after, starsAt, total, grade, award, titleFor, opened, toll, formFor, HOLD, REST, powerNow, strength, powerOn, powerOff, dragonAt, CRAFT, CREW, crewAt, TASK, task, FOES, CUE, WAY, foeAt, foe, blow, oniAt, FERRY, DEMON, ferryAt, demonAt, demonFoe, health, DRAGON, dragon, WISH, meets, encounter, asks };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Trail = api;
 })(typeof window === 'object' ? window : globalThis);

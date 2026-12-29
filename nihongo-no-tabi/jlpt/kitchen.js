@@ -1,5 +1,5 @@
 // The chef's kitchen, the street stall, and the four dishes as they take shape
-import { person, at } from './people.js?v=9';
+import { person, at } from './people.js?v=10';
 const PI = Math.PI, INK = '#1b1830', WOOD = ['#6a4028', '#a8744a'], PALE = ['#d8b07c', '#f4d9ac'], WHITE = ['#dfe3ec', '#ffffff'], STEEL = ['#8f9ab0', '#e4eaf4'], GREEN = ['#3f8a3a', '#a4dc6a'], LEAF = ['#1f5a34', '#5aa85a'], WAKA = ['#0f4a3a', '#3a9a6a'];
 const plate = (k, c = ['#e8ecf4', '#ffffff'], r = .27) => k.turn([[.02, 0], [r * .62, .008], [r, .035], [r, .045], [r * .6, .022], [.02, .02]], c, { n: 30 }), bowl = (k, a, b) => k.turn([[.02, 0], [.12, 0], [.13, .02], [.24, .11], [.29, .19], [.275, .19], [.22, .11], [.02, .05]], [a, b], { n: 32 }), board = k => k.box(.62, .035, .42, PALE, { p: [0, .018, 0] });
 const spin = (n, f) => { for (let i = 0; i < n; i++) f(i, i / n * PI * 2, (Math.sin(i * 12.9) + 1) / 2) };
