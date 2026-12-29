@@ -1,6 +1,6 @@
 // Everyone who sits in the road, the family, the monsters’ keeper, a thread ball that holds a monster, and a city bicycle.
-import { person, at, FOLK, bigFolk } from './people.js?v=10';
-import { flat, MAKE, RIGS, tint, PLAIN } from './creatures.js?v=4'; import './foes.js?v=8'; import './rooms.js?v=8';
+import { person, at, FOLK, bigFolk } from './people.js?v=11';
+import { flat, MAKE, RIGS, tint, PLAIN } from './creatures.js?v=5'; import './foes.js?v=9'; import './rooms.js?v=9';
 import * as T from './vendor/three.module.min.js';
 const PI = Math.PI, INK = '#1b1830', GOLD = '#e8b040', SK = ['#e3ab87', '#f6cfb2'], ST = ['#8a90a4', '#eef1f8'], WHITE = ['#e9e4dc', '#fffdf6'];
 const PATCH = ['#e8403a', '#f0a02a', '#3a9ae0', '#8a5ae0', '#3ab87a', '#f078b0'];
