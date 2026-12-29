@@ -16,11 +16,11 @@ const rec = (L, id) => (L.up ||= {})[id] ||= { p: null, x: [0, 0], c: 0 };
 const base = (L, id) => (L.lv[id] || 0) + (L.up?.[id]?.c || 0);
 export const spec = (L, id) => L.up?.[id]?.p ?? null;
 export const grade = (L, id) => { const b = base(L, id), p = spec(L, id); return b < FORK || p == null ? Math.min(FORK, b) : FORK + STEPS.filter(n => L.up[id].x[p] >= n).length };
-export const forks = (L, id) => base(L, id) >= FORK && spec(L, id) == null;
-export const need = (L, id) => { const g = grade(L, id), p = spec(L, id); return g < FORK ? 1 : p == null || g > 5 ? 0 : STEPS[g - FORK] - L.up[id].x[p] }; // shifts to the next rank
+export const forks = (L, id) => !!LADDER[id] && base(L, id) >= FORK && spec(L, id) == null;
+export const need = (L, id) => { const g = grade(L, id), p = spec(L, id); return g < FORK ? 1 : p == null || g > 5 || !LADDER[id] ? 0 : STEPS[g - FORK] - L.up[id].x[p] }; // shifts to the next rank
 export const rank = (L, id, ranks, g = grade(L, id), p = spec(L, id)) => g < 1 ? '' : g <= FORK ? ranks[g - 1] : LADDER[id][p][1][g - FORK - 1];
 export const paid = (L, id, n) => Math.round(n * PAY[grade(L, id)] / 5) * 5;
 export const credit = (L, id) => base(L, id) ? 0 : Math.min(2, Math.floor(Math.max(0, ...KIN.filter(k => k.includes(id)).map(k => L.lv[k[0] == id ? k[1] : k[0]] || 0)) / 3));
 export const enter = (L, id) => { const c = credit(L, id); if (c) rec(L, id).c = c; return c };
 export const choose = (L, id, p) => { if (base(L, id) < FORK) return false; rec(L, id).p = p; return true }; // each speciality keeps its own shifts, so nothing is lost by trying the other
-export const climb = (L, id) => { const a = grade(L, id), f = base(L, id) < FORK, p = spec(L, id); L.lv[id] = (L.lv[id] || 0) + 1; if (p != null) L.up[id].x[p]++; const b = grade(L, id); return { up: b > a ? b : 0, fork: f && base(L, id) >= FORK } };
+export const climb = (L, id) => { const a = grade(L, id), f = base(L, id) < FORK, p = spec(L, id); L.lv[id] = (L.lv[id] || 0) + 1; if (p != null) L.up[id].x[p]++; const b = grade(L, id); return { up: b > a ? b : 0, fork: f && !!LADDER[id] && base(L, id) >= FORK } };
