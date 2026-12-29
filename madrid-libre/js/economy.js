@@ -43,7 +43,7 @@ export class Economy {
     for (const [k, e, x] of r.bad) if (k == 'kin' && this.fam) msg = this.fam.news(e, x);
     this.save(); if (msg) this.note = [2.5, ...msg]
   }
-  tick(dt) { this.add(dt / 100); if (this.note && !this.G.street.on && (this.note[0] -= dt) < 0) { const [, a, b] = this.note; this.note = null; this.G.toast(a, b, 'big') } this.wheels.update(dt); this.prop.update(dt) }
+  tick(dt) { this.add(dt / 100); if (this.note && !this.G.street.on && (this.note[0] -= dt) < 0) { const [, a, b] = this.note; this.note = null; this.G.toast(a, b, 'big') } this.wheels.update(dt); this.prop.update(dt); if (!this.G.room) this.biz.update(dt) }
   move(n) { this.G.money = Math.max(0, Math.round((this.G.money + n) * 100) / 100); this.G.cash(0) } // cash in hand, without counting it as earned
   log(n, v) { this.S.log.push([this.S.day, n, Math.round(v)]); this.S.log = this.S.log.slice(-40) }
   spend(n, what) { if (!this.G.pay(Math.round(n))) return false; this.log(what, -n); this.save(); return true }
