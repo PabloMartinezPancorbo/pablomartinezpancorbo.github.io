@@ -1,0 +1,109 @@
+# Short films. #id|level|title|English title|place behind them|who m and f are|props (emoji). Then: who|what the bubble shows|Japanese|English
+# Readings are worked out by tools/subs.py; add a correction there if one comes out wrong.
+#atama|n5|頭が 痛い|My head hurts|clinic|m=tanuki,f=kitsu|🏥
+f|❓|どう しましたか。|What’s wrong?
+m|🤕|頭が 痛いです。|My head hurts.
+f|📅❓|いつからですか。|Since when?
+m|🌙|昨日の 夜からです。|Since last night.
+f|🤔|昨日、何を しましたか。|What did you do yesterday?
+m|🎮🌃|夜 遅くまで ゲームを しました。|I played games until late at night.
+f|💊❌🎮|ゲームは 薬じゃ ありませんよ。|Games aren’t medicine, you know.
+m|☝️🥺|じゃあ、もう 一回だけ……。|Just one more round, then…
+f|🛏️❗|だめです！ 寝て ください。|No! Go to bed.
+#kyuuri|n5|かっぱの 買い物|The kappa goes shopping|market|m=kappa,f=okami|🏮
+f|🍅|いらっしゃい！ 今日は トマトが 安いよ。|Welcome! Tomatoes are cheap today.
+m|🍅💦|トマトは ちょっと……。|Tomatoes aren’t really my thing…
+f|🥕❓|じゃあ、にんじんは？|How about carrots, then?
+m|🥕💦|にんじんも ちょっと……。|Not carrots either…
+f|🤷‍♀️❓|何が 好きなの？|So what do you like?
+m|🥒✨|きゅうりです！|Cucumbers!
+f|🥒 50|きゅうりは 一本 五十円。 何本？|Cucumbers are fifty yen each. How many?
+m|🥒💯|百本 ください！|A hundred, please!
+f|😱|百本？！|A hundred?!
+#kasa|n5|私の 傘|My umbrella|street|m=kasa,f=ko|🌧️
+f|☂️❓|すみません、私の 傘を 見ませんでしたか。|Excuse me, have you seen my umbrella?
+m|☂️🤔|どんな 傘ですか。|What kind of umbrella is it?
+f|🔴☂️|赤くて、大きい 傘です。|It’s red and big.
+m|👁️❓|目は ありますか。|Does it have an eye?
+f|🙅‍♀️👁️|目？ ありませんよ。|An eye? No, it doesn’t.
+m|🙋|じゃあ、僕じゃ ないですね。|Then it isn’t me.
+f|☂️💬😱|えっ、傘が 話した！|Wait, the umbrella talked!
+#eki|n4|駅は どこですか|Where’s the station?|town|m=gaku,f=ryoko|🚉
+f|🚉❓|すみません、駅は どこですか。|Excuse me, where is the station?
+m|⬆️|この 道を まっすぐ 行って ください。|Go straight along this road.
+f|⬆️👌|まっすぐですね。|Straight, right.
+m|2️⃣↪️|はい。 二つ目の 角を 右に 曲がると、左に あります。|Yes. Turn right at the second corner and it’s on your left.
+f|🚶‍♀️⏱️|歩いて 何分ぐらいですか。|About how many minutes on foot?
+m|🔟|十分ぐらいです。|About ten minutes.
+f|🙇‍♀️|ありがとうございます。 助かりました。|Thank you. That’s a big help.
+m|⬅️❗|あ、そっちは 反対ですよ！|Ah, that’s the wrong way!
+#oni|n4|鬼の 誕生日|The demon’s birthday|torii|m=oni,f=ko|🎁
+f|🎂🎉|お誕生日 おめでとう！|Happy birthday!
+m|😳|えっ、俺に？|What, for me?
+f|🎁|うん。 開けて みて。|Yes. Open it and see.
+m|🪥|何だろう……。 あっ、歯ブラシだ！|I wonder what it is… Oh, a toothbrush!
+f|🦷📏|牙が 大きいから、大きいのを 選んだよ。|Your fangs are big, so I chose a big one.
+m|👁️💧|泣いて いない。 目に ごみが 入っただけだ。|I’m not crying. I just got something in my eye.
+f|😊|はい、はい。|Of course you did.
+#obake|n4|怖い 夜|A scary night|oldhouse|m=daiku,f=yurei|🌙
+m|🔦|誰か いますか。|Is anybody there?
+f|👻|います……。|I am…
+m|😱|うわっ、お化け！|Waah, a ghost!
+f|🙇‍♀️|驚かせて すみません。|Sorry for scaring you.
+f|💡❓|電気を つけても いいですか。 暗いのが 怖いんです。|May I turn on the light? I’m scared of the dark.
+m|👻❓|お化けなのに？|Even though you’re a ghost?
+f|🛏️❌|はい。 だから、夜は 寝られないんです。|Yes. That’s why I can’t sleep at night.
+#gama|n4|最後の 電車|The last train|pier|m=gama,f=ryoko|🚃
+f|🚃💨|電車が 行って しまった……。|The train’s gone…
+m|🐸👍|乗せて あげようか。|Shall I give you a ride?
+f|💴❓|本当ですか！ いくらですか。|Really? How much is it?
+m|🎫＝|電車と 同じ 値段で いいよ。|The same price as the train will do.
+f|🙏|じゃあ、お願いします。|Then yes, please.
+m|✊|しっかり つかまって。 跳ぶよ！|Hold on tight. Here we jump!
+f|✈️❌🐸|「飛ぶ」じゃ なくて、「跳ぶ」？！|Not “fly” but “jump”?!
+#shukudai|n4|宿題は どこですか|Where is your homework?|school|m=gaku,f=okami|📚
+f|📓❓|宿題は どこですか。|Where is your homework?
+m|🏠|家に あります。|It’s at home.
+f|📅🏠|昨日も 家に ありましたね。|It was at home yesterday too, wasn’t it?
+m|📓❤️🏠|はい。 宿題は 家が 好きなんです。|Yes. My homework likes being at home.
+f|🏫|じゃあ、今日は 学校に 残って ください。|Then please stay at school today.
+m|📓❓|えっ、宿題と 一緒に？|What, together with my homework?
+f|☝️😌|いいえ。 残るのは、あなただけです。|No. The only one staying is you.
+#robo|n3|ロボットの 初日|The robot’s first day|tower|m=robo,f=kaisha|💼
+f|🤝|おはようございます。 今日から よろしく お願いします。|Good morning. We’re glad to have you from today.
+m|🤖|おはようございます。 ロボットの ロボ太です。|Good morning. I’m Robota, the robot.
+f|💪❓|何が できますか。|What can you do?
+m|🧮👍 🤡👎|計算は 得意ですが、冗談は 苦手です。|I’m good at calculating, but bad at jokes.
+f|🎤|じゃあ、一つ 冗談を 言って みて ください。|Then try telling us one joke.
+m|🕔❌|うちの 会社は、残業が ありません。|There’s no overtime at our company.
+f|😂|ははは！ 面白い！|Hahaha! That’s funny!
+m|🔋🕔|冗談では ありません。 五時に なると、電池が 切れるんです。|It isn’t a joke. When it turns five, my battery runs out.
+#ryokan|n3|旅館に 着いて|Arriving at the inn|inn|m=ryo,f=okami|♨️
+f|🧳🙇‍♀️|お待ちして おりました。 お荷物を お持ちします。|We’ve been expecting you. I’ll carry your luggage.
+m|🧳✋|あ、自分で 持ちますから、大丈夫です。|Oh, I’ll carry it myself, it’s fine.
+f|🍱🕖❓|お食事は 何時に なさいますか。|What time would you like your meal?
+m|7️⃣|七時に お願いします。|At seven, please.
+f|♨️🌅|かしこまりました。 温泉は 朝 六時から 入れます。|Certainly. You can use the hot spring from six in the morning.
+m|👘❓|浴衣で 行っても いいですか。|May I go in my yukata?
+f|👘⬅️|もちろんです。 ただ、左を 上に して お召しください。|Of course. But please wear it with the left side on top.
+m|➡️❓|右を 上に したら？|And if the right side is on top?
+f|⚰️|それは、亡くなった 方の 着方で ございます。|That is how the dead are dressed.
+#ninja|n3|忍者の 面接|The ninja’s job interview|castle|m=ninja,f=bushi|📋
+f|📋👀|面接を 始めます。 あれ、どこですか。|Let’s begin the interview. Hm, where are you?
+m|🙋|ここに います。|I’m here.
+f|👀❓|「ここ」って、どこですか。|Where is “here”?
+m|⬆️🏯|屋根の 上です。|On the roof.
+f|⬇️|下りて きて ください。 得意な ことは 何ですか。|Please come down. What are you good at?
+m|🫥|隠れる ことです。|Hiding.
+f|📅❌|昨日の 面接には 来ませんでしたね。|You didn’t come to yesterday’s interview, did you?
+m|⏳🏯|いいえ、昨日から ずっと 屋根の 上に いました。|I did. I’ve been on the roof since yesterday.
+f|💮|合格です！|You’re hired!
+#ame|n5|明日の 天気|Tomorrow’s weather|torii|m=so,f=obaa|☁️
+f|🌅❓|明日は 晴れますか。|Will it be sunny tomorrow?
+m|🌧️|いいえ、明日は 雨です。|No, it’ll rain tomorrow.
+f|📺❓|テレビで 見ましたか。|Did you see that on TV?
+m|📺❌|いいえ、テレビは ありません。|No, I don’t have a TV.
+f|☁️👀❓|じゃあ、空を 見ましたか。|Did you look at the sky, then?
+m|🙅|いいえ。|No.
+f|🤨|どうして わかりますか。|How do you know?
+m|👕🌧️|今日、洗濯を しましたから。|Because I did my washing today.

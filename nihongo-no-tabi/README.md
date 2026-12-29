@@ -41,3 +41,9 @@ There is no build step. Run the checks with `node --test tests/*.test.js`.
 - `jlpt/fx.js`: the big effects in the games (the forge hammer, fireworks, the katana, ink, lanterns and the finales for a perfect run). They stay off when the phone asks for less motion.
 
 - `jlpt/motion.js`: the moving pictures. Each grammar pattern has a small scene that acts out its meaning (`moves.txt`: a kind of scene, then its cast), about 590 words act out theirs (`deeds.txt`), and the verb lift shows how each form is made. Scenes play twice, rest on the frame that shows the idea, and stay still if the device asks for less motion.
+
+- `jlpt/body.js`: how a two-legged body moves: planted feet, a pelvis that follows them, weight, gaze and springs in every joint. The demons in `creatures.js` use it.
+
+- `jlpt/watch.js`, `subs.js` and `stage3.js`: the films. A small 3D stage, and subtitles that light up word by word with the voice. New films go in `jlpt/source/shorts.txt`; then run `tools/subs.py`, which cuts every line into words with reading and meaning and finds each phrase in the recordings. Wrong readings are corrected in `tools/subs-fix.txt`.
+
+- `tools/bump.py`: raises the `?v=` of everything a change touches. Run it once before committing.
