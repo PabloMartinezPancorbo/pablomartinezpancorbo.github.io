@@ -8,7 +8,7 @@ export const AIR = {
 };
 // where they take you. London, the snow of the Caucasus and the beach of Sentosa: three countries outside Schengen, so all of them leave from zone A
 export const TO = {
-  londres: { n: 'London', go: 'Ticket to London', re: /^LONDRES/, t: 2.4 }, nieve: { n: 'Kutaisi, for the snow', go: 'Ticket to the snow', re: /^KUTAISI/, al: 'wis', apt: 'Kutaisi', fare: 39, t: 6.5 }, playa: { n: 'Singapore, for the beach', go: 'Ticket to the beach', re: /^SINGAPUR/, al: 'bry', apt: 'Singapore Changi', fare: 89, t: 13.5 }
+  londres: { n: 'London', go: 'Ticket to London', re: /^LONDRES/, t: 2.4 }, nieve: { n: 'Kutaisi, for the snow', go: 'Ticket to the snow', re: /^KUTAISI/, al: 'wis', apt: 'Kutaisi', fare: 39, t: 6.5 }, playa: { n: 'Singapore, for the beach', go: 'Ticket to the beach', re: /^SINGAPUR/, al: 'bry', apt: 'Singapore Changi', fare: 89, t: 13.5 }, olas: { n: 'Lanzarote, for the waves', go: 'Ticket to the waves', re: /^LANZAROTE/, al: 'bry', apt: 'Lanzarote', fare: 24, t: 2.8 }
 };
 export const dest = t => TO[t?.to] ? t.to : 'londres';
 // ---------- emblems, drawn in a box of 200 x 200 around the middle
@@ -26,7 +26,7 @@ export const keep = (G, t) => { G.fly = t; G.store.set({ fly: t }) };
 export const mine = G => { const t = ticket(G); return t && !t.back ? flights(G.hour).filter(f => f.in > .1 && f.code[0] == AIR[t.al].code && TO[dest(t)].re.test(f.to))[0] : null }; // the flight on the boards that this ticket is for
 const euro = n => '€' + n;
 export function buy(G, back, then, only, to) { // the fare is small; everything else is extra
-  if (back) to = G.room?.kind; if (!TO[to]) { const L = Object.entries(TO).filter(([, d]) => !only || !d.al || d.al == only); return G.street.ask('Where to?', 'Three places, and none of them asks you to answer an email.', [...L.map(([k, d]) => ({ t: d.n, s: euro(d.fare ?? 13), f: () => buy(G, 0, then, only || d.al, k) })), { t: 'Not now' }]) } const D = TO[to];
+  if (back) to = G.room?.kind; if (!TO[to]) { const L = Object.entries(TO).filter(([, d]) => !only || !d.al || d.al == only); return G.street.ask('Where to?', 'Four places, and none of them asks you to answer an email.', [...L.map(([k, d]) => ({ t: d.n, s: euro(d.fare ?? 13), f: () => buy(G, 0, then, only || d.al, k) })), { t: 'Not now' }]) } const D = TO[to];
   const go = a => G.street.ask(a.n, 'Would you like to choose your seat?', [{ t: 'A window seat', s: euro((D.fare ?? a.fare) + a.seat), f: () => pay(a, (D.fare ?? a.fare) + a.seat, 1) }, { t: 'Any seat, I am cheap', s: euro(D.fare ?? a.fare), f: () => pay(a, D.fare ?? a.fare, 0) }, { t: 'Not now' }]), pay = (a, n, win) => { if (!G.pay(n)) return; keep(G, { al: a.id, back: back ? 1 : 0, win, to }); G.snd.chime([784, 1175]); G.toast(back ? 'Ticket to Madrid' : D.go, back ? 'With ' + a.n : 'Security first, then gate ' + a.gate); then?.() };
   if (only) return go(AIR[only]); G.street.ask(back ? 'Fly to Madrid' : 'Fly to London', 'The cheapest way there is. You will notice.', [...Object.values(AIR).map(a => ({ t: a.n, s: `${a.apt} · ${euro(a.fare)}`, f: () => go(a) })), { t: 'Not now' }])
 }
