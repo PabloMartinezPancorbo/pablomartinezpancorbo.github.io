@@ -26,8 +26,8 @@ const FOR = { f: { skirt: 1, dress: 1, tunic: 1, own: 1, plain: 1, print: 1, ope
 const style = (k, f) => { const L = Object.entries(FOR[f ? 'f' : 'm']).map(([n, w]) => [n, w * S[n][0]]).concat(Object.entries(OWN[k] || {}).map(([n, w]) => [n, w[f ? 0 : 1]])); let v = Math.random() * L.reduce((a, b) => a + b[1], 0); return L.find(l => (v -= l[1]) < 0)?.[0] || 'plain' };
 // skin as the full characters show it (see Flesh.set in me.js)
 const flesh = h => { const s = lin(h), l = s[0] * .3 + s[1] * .5 + s[2] * .2, t = Math.min(1, Math.max(0, (l - .2) / .5)); return s.map(v => v ** (1 + t) * (1.15 - .4 * t)) }, COVERED = /^(m6|courier|f10)$/; // heads that already wear something
-export function cast(G, D, zone) { // D: the light bodies and heads there are
-  const src = G.people.src, has = (L, d) => L.filter(k => d[k] && src[k]), heads = has(Object.keys(D.h).filter(k => k != 'f10'), D.h), w = folk(G, null, { only: heads, ...(zone ? { zone } : {}) }), me = w.look.me, f = /^[fw]/.test(w.k), k = w.o.folk, old = w.o.old;
+export function cast(G, D, zone, o = {}) { // D: the light bodies and heads there are
+  const src = G.people.src, has = (L, d) => L.filter(k => d[k] && src[k]), heads = has(Object.keys(D.h).filter(k => k != 'f10'), D.h), w = folk(G, null, { only: heads, ...(zone ? { zone } : {}), ...o }), me = w.look.me, f = /^[fw]/.test(w.k), k = w.o.folk, old = w.o.old;
   const p = { f, old, body: '', top: '', leg: '', pc: '', pat: 0, cover: 0, bare: 0, drape: null, hat: null }, n = style(k, f); S[n][1](p); const all = has(f ? WOMEN : MEN, D.b); if (!p.body || !all.includes(p.body)) p.body = pick(all.filter(b => p.drape ? b != 'f5' : n == 'own' || !/^(suit|w1)$/.test(b))); if (p.pat && /^(suit|w1)$/.test(p.body)) p.body = f ? 'f9' : 'm3';
   if (p.body == 'f5' && !p.drape) p.drape = { hem: HEM.knee, c: p.leg || '#17181a', flare: 0 }; // its own skirt is narrow and hides under this one
   // build: from very thin to very large, and heights from short to tall
