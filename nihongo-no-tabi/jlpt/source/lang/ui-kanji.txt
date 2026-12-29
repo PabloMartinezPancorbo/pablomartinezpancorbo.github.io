@@ -1,0 +1,1341 @@
+# English|es|ru|de|zh|ar|hi|fr
+location; place|lugar|место|Ort; Platz|场所；地方|مكان؛ موقع|स्थान; जगह|lieu; endroit
+pass through; commute|pasar por; ir y venir|проходить; ездить регулярно|hindurchgehen; pendeln|通过；往返|يمرّ عبر؛ يتنقل يوميًا|गुज़रना; रोज़ आना-जाना|passer par; faire la navette
+carry; luck|llevar; suerte|нести; удача|tragen; Glück|搬运；运气|يحمل؛ حظ|ढोना; भाग्य|transporter; chance
+hurry; sudden|prisa; repentino|спешить; внезапный|eilen; plötzlich|急忙；突然|يسرع؛ مفاجئ|जल्दी करना; अचानक|se presser; soudain
+decide|decidir|решать|entscheiden|决定|يقرر|तय करना|décider
+heart; mind|corazón; mente|сердце; душа|Herz; Geist|心；心灵|قلب؛ عقل|हृदय; मन|cœur; esprit
+substitute; generation|sustituir; generación|замена; поколение|Ersatz; Generation|代替；世代|بديل؛ جيل|बदले में; पीढ़ी|remplacer; génération
+try; test|probar; prueba|пробовать; испытание|versuchen; Test|尝试；考试|يجرّب؛ اختبار|आज़माना; परीक्षा|essayer; test
+medicine; doctor|medicina; médico|медицина; врач|Medizin; Arzt|医学；医生|طب؛ طبيب|चिकित्सा; डॉक्टर|médecine; médecin
+research|investigar a fondo|исследовать|erforschen|研究|بحث|शोध|recherche
+polish; study|pulir; estudiar|шлифовать; изучать|schleifen; studieren|磨；研究|يصقل؛ يدرس|चमकाना; अध्ययन|polir; étudier
+begin|empezar|начинать|beginnen|开始|يبدأ|शुरू करना|commencer
+hold|tener; sostener|держать|halten|持有；拿|يمسك|पकड़ना; रखना|tenir
+collect|reunir|собирать|sammeln|收集；聚集|يجمع|इकट्ठा करना|rassembler
+ride|subir a; montar|ехать; садиться (в транспорт)|einsteigen; fahren mit|乘坐；骑|يركب|सवार होना|monter; prendre (un transport)
+say; extend|decir (humilde); extender|говорить (скромно); излагать|sagen (bescheiden); darlegen|说（谦语）；申述|يقول (بتواضع)؛ يمدّ|कहना (विनम्र); विस्तार करना|dire (humble); étendre
+craft; work|artesanía; trabajo|ремесло; работа|Handwerk; Arbeit|工艺；工作|حرفة؛ عمل|शिल्प; काम|artisanat; travail
+sell|vender|продавать|verkaufen|卖|يبيع|बेचना|vendre
+know|saber; conocer|знать|wissen; kennen|知道|يعرف|जानना|savoir; connaître
+think|pensar|думать|denken|想；思考|يفكر|सोचना|penser
+departure; emit|salida; emitir|отправление; испускать|Abfahrt; aussenden|出发；发出|انطلاق؛ يصدر|प्रस्थान; निकालना|départ; émettre
+escort; send|acompañar; enviar|провожать; посылать|begleiten; senden|送行；发送|يودّع؛ يرسل|विदा करना; भेजना|raccompagner; envoyer
+separate; different|separar; distinto|разделять; другой|trennen; anders|分开；不同|يفصل؛ مختلف|अलग करना; भिन्न|séparer; différent
+pour; pay attention|verter; prestar atención|наливать; обращать внимание|gießen; achtgeben|注入；注意|يصبّ؛ ينتبه|उड़ेलना; ध्यान देना|verser; faire attention
+test; effect|examinar; efecto|проверка; эффект|prüfen; Wirkung|检验；效果|اختبار؛ أثر|जाँच; असर|tester; effet
+plan; proposal|plan; propuesta|план; предложение|Plan; Vorschlag|方案；提案|خطة؛ اقتراح|योजना; प्रस्ताव|plan; proposition
+swim|nadar|плавать|schwimmen|游泳|يسبح|तैरना|nager
+change; transform|cambiar; transformarse|меняться; превращаться|sich ändern; verwandeln|变化；转化|يتغير؛ يتحول|बदलना; रूपांतरण|changer; transformer
+wake; rise|despertarse; levantarse|просыпаться; вставать|aufwachen; aufstehen|醒来；起来|يستيقظ؛ ينهض|जागना; उठना|se réveiller; se lever
+ward|distrito|район (города)|Stadtbezirk|区|حي إداري|वार्ड; ज़िला|arrondissement
+suffer; bitter|sufrir; amargo|страдать; горький|leiden; bitter|受苦；苦|يعاني؛ مُرّ|कष्ट सहना; कड़वा|souffrir; amer
+you (informal); ruler|tú (informal); soberano|ты; правитель|du; Herrscher|你（随意）；君主|أنت (غير رسمي)؛ حاكم|तुम; शासक|tu (familier); souverain
+finger; point|dedo; señalar|палец; указывать|Finger; zeigen|手指；指向|إصبع؛ يشير|उँगली; इशारा करना|doigt; montrer
+main; master|principal; dueño|главный; хозяин|hauptsächlich; Herr|主要；主人|رئيسي؛ سيّد|मुख्य; मालिक|principal; maître
+protect|proteger|защищать|schützen|保护|يحمي|रक्षा करना|protéger
+take|tomar; coger|брать|nehmen|拿；取|يأخذ|लेना|prendre
+live; dwell|vivir; residir|жить; проживать|wohnen; leben|居住|يسكن؛ يقيم|रहना; बसना|habiter; résider
+extinguish|apagar; borrar|гасить; стирать|löschen|熄灭；消除|يطفئ|बुझाना; मिटाना|éteindre; effacer
+god; spirit|dios; espíritu|бог; дух|Gott; Geist|神；精神|إله؛ روح|देवता; आत्मा|dieu; esprit
+rice field; rice paddy|arrozal|рисовое поле|Reisfeld|稻田；水田|حقل أرز|धान का खेत|rizière
+not; un-|no; in-|не; не-|nicht; un-|不；非|لا؛ غير|नहीं; अ-|ne pas; in-
+think; consider|pensar; considerar|думать; обдумывать|denken; überlegen|想；考虑|يفكر؛ يتأمل|सोचना; विचार करना|penser; considérer
+sea; ocean|mar; océano|море; океан|Meer; Ozean|海；海洋|بحر؛ محيط|समुद्र; महासागर|mer; océan
+wait; depend on|esperar; depender de|ждать; зависеть от|warten; abhängen von|等待；依靠|ينتظر؛ يعتمد على|इंतज़ार करना; निर्भर होना|attendre; dépendre de
+return home|volver a casa|возвращаться домой|heimkehren|回家|يعود إلى البيت|घर लौटना|rentrer chez soi
+rank|nivel; rango|уровень; разряд|Rang; Stufe|等级|رتبة|दर्जा|rang; niveau
+bend; music|doblar; pieza musical|сгибать; мелодия|biegen; Musikstück|弯曲；乐曲|ينحني؛ لحن|मोड़ना; धुन|courber; morceau de musique
+prefecture|prefectura|префектура|Präfektur|县（日本）|محافظة|प्रीफ़ेक्चर|préfecture
+lake|lago|озеро|See|湖|بحيرة|झील|lac
+poem|poema|стихотворение|Gedicht|诗|قصيدة|कविता|poème
+state; province|estado; provincia|штат; провинция|Bundesstaat; Provinz|州；省|ولاية؛ مقاطعة|राज्य; प्रांत|État; province
+heavy; important|pesado; importante|тяжёлый; важный|schwer; wichtig|重；重要|ثقيل؛ مهم|भारी; महत्वपूर्ण|lourd; important
+hot weather|calor (del tiempo)|жаркая погода|heißes Wetter|炎热|طقس حار|गरम मौसम|temps chaud
+power; strength|poder; fuerza|мощь; сила|Kraft; Stärke|力量；力气|قوة؛ قدرة|शक्ति; ताकत|pouvoir; force
+early; fast|temprano; rápido|рано; быстро|früh; schnell|早；快|مبكر؛ سريع|जल्दी; तेज़|tôt; rapide
+run|correr|бежать|laufen; rennen|跑|يركض|दौड़ना|courir
+older sister|hermana mayor|старшая сестра|ältere Schwester|姐姐|أخت كبرى|बड़ी बहन|grande sœur
+song; sing|canción; cantar|песня; петь|Lied; singen|歌；唱|أغنية؛ يغني|गाना; गीत|chanson; chanter
+I; private|yo; privado|я; личный|ich; privat|我；私人|أنا؛ خاص|मैं; निजी|je; privé
+autumn|otoño|осень|Herbst|秋天|خريف|पतझड़|automne
+lend|prestar|давать взаймы|leihen; verleihen|借出|يُعير|उधार देना|prêter
+fit; match|encajar; coincidir|подходить; совпадать|passen; übereinstimmen|合适；一致|يناسب؛ يطابق|मेल खाना; ठीक बैठना|convenir; correspondre
+present; appear|presente; aparecer|настоящее; появляться|gegenwärtig; erscheinen|现在；出现|حاضر؛ يظهر|वर्तमान; प्रकट होना|présent; apparaître
+attach|adjuntar; pegar|прикреплять|anheften; beifügen|附上；添加|يرفق|जोड़ना; लगाना|attacher; joindre
+become; complete|llegar a ser; completarse|становиться; завершаться|werden; vollenden|成为；完成|يصبح؛ يكتمل|बनना; पूरा होना|devenir; achever
+whole; all|entero; todo|целый; весь|ganz; alles|全部；所有|كامل؛ كل|पूरा; सब|entier; tout
+write down|anotar|записывать|aufschreiben|记录|يدوّن|लिख लेना|noter
+support; branch|apoyar; rama|поддерживать; ответвление|stützen; Zweig|支持；分支|يدعم؛ فرع|सहारा; शाखा|soutenir; branche
+surface; express|superficie; expresar|поверхность; выражать|Oberfläche; ausdrücken|表面；表达|سطح؛ يعبّر|सतह; व्यक्त करना|surface; exprimer
+need; main point|necesitar; punto clave|нуждаться; суть|brauchen; Hauptpunkt|需要；要点|يحتاج؛ نقطة أساسية|ज़रूरत; मुख्य बात|avoir besoin; point essentiel
+solve; undo|resolver; deshacer|решать; развязывать|lösen; auflösen|解决；解开|يحلّ؛ يفكّ|हल करना; खोलना|résoudre; défaire
+mix; exchange|mezclarse; intercambiar|смешивать; обменивать|mischen; austauschen|交叉；交换|يختلط؛ يتبادل|मिलना; अदला-बदली|mêler; échanger
+fix; decide|fijar; decidir|устанавливать; решать|festlegen; bestimmen|固定；决定|يحدد؛ يقرر|निश्चित करना; तय करना|fixer; décider
+idea; imagine|idea; imaginar|мысль; воображать|Idee; sich vorstellen|想法；想象|فكرة؛ يتخيل|विचार; कल्पना करना|idée; imaginer
+manner; Mr or Ms (polite)|manera; señor o señora (formal)|вид; господин или госпожа (вежливо)|Art und Weise; Herr oder Frau (höflich)|样子；先生或女士（敬称）|هيئة؛ السيد أو السيدة (بأدب)|ढंग; श्री या सुश्री (आदर)|manière; M. ou Mme (poli)
+so; naturally|así; natural|так; естественно|so; natürlich|如此；自然|هكذا؛ طبيعي|ऐसा; स्वाभाविक|ainsi; naturellement
+add|añadir|добавлять|hinzufügen|增加|يضيف|जोड़ना; मिलाना|ajouter
+discuss|debatir|обсуждать|beraten; diskutieren|讨论|يناقش|चर्चा करना|discuter
+pass through; manage|pasar por; gestionar|проходить; управлять|durchlaufen; verwalten|经过；经营|يمرّ؛ يدير|से होकर जाना; प्रबंध करना|passer par; gérer
+lack|faltar|недоставать|fehlen|缺少|ينقص|कमी होना|manquer
+each other; aspect|mutuo; aspecto|взаимный; облик|gegenseitig; Aussehen|互相；相貌|بعضهم بعضًا؛ مظهر|परस्पर; रूप|mutuel; aspect
+investigate; tune|investigar; afinar|исследовать; настраивать|untersuchen; stimmen|调查；调音|يتحرى؛ يضبط|जाँचना; सुर मिलाना|enquêter; accorder
+pass on; tell|transmitir; contar|передавать; сообщать|weitergeben; mitteilen|传达；告诉|ينقل؛ يخبر|पहुँचाना; बताना|transmettre; dire
+flow|fluir|течь|fließen|流动|يتدفق|बहना|couler
+hope; view|esperanza; vista|надежда; вид|Hoffnung; Aussicht|希望；眺望|أمل؛ منظر|आशा; दृश्य|espoir; vue
+single; simple|único; simple|одиночный; простой|einzeln; einfach|单一；简单|مفرد؛ بسيط|अकेला; सरल|unique; simple
+remember; wake|recordar; despertar|запоминать; просыпаться|sich merken; aufwachen|记住；醒来|يتذكر؛ يستيقظ|याद रखना; जागना|se souvenir; s’éveiller
+certain|seguro; cierto|достоверный|sicher; gewiss|确定|مؤكد|निश्चित|certain
+give birth; produce|dar a luz; producir|рожать; производить|gebären; erzeugen|生产；出产|تلد؛ ينتج|जन्म देना; उत्पादन|donner naissance; produire
+argue; theory|argumentar; teoría|рассуждать; теория|argumentieren; Theorie|论述；理论|يجادل؛ نظرية|तर्क करना; सिद्धांत|argumenter; théorie
+judge; seal|juzgar; sello|судить; печать|urteilen; Siegel|判断；印章|يحكم؛ ختم|निर्णय करना; मुहर|juger; sceau
+perform|actuar; interpretar|исполнять|aufführen|表演|يؤدي (عرضًا)|प्रदर्शन करना|jouer; interpréter
+gentle; excellent|amable; excelente|нежный; превосходный|sanft; hervorragend|温柔；优秀|لطيف؛ ممتاز|कोमल; उत्कृष्ट|doux; excellent
+differ|diferir|отличаться|sich unterscheiden|不同|يختلف|अलग होना|différer
+retreat; leave|retroceder; retirarse|отступать; уходить|zurückweichen; verlassen|后退；离开|يتراجع؛ يغادر|पीछे हटना; छोड़ना|reculer; se retirer
+suitable|adecuado|подходящий|geeignet|适当|مناسب|उपयुक्त|approprié
+straight; fix|recto; arreglar|прямой; исправлять|gerade; reparieren|直；修正|مستقيم؛ يصلح|सीधा; ठीक करना|droit; réparer
+lively; active|vivo; activo|живой; активный|lebhaft; aktiv|活跃；活动|حيوي؛ نشط|जीवंत; सक्रिय|vif; actif
+opposite; versus|opuesto; contra|противоположный; против|gegenüber; gegen|相对；对|مقابل؛ ضد|विपरीत; बनाम|opposé; contre
+war; battle|guerra; batalla|война; битва|Krieg; Kampf|战争；战斗|حرب؛ معركة|युद्ध; लड़ाई|guerre; bataille
+against; anti-|contra; anti-|против; анти-|gegen; anti-|反对；反|ضد؛ مناهض|विरुद्ध; विरोधी|contre; anti-
+choose|elegir|выбирать|wählen|选择|يختار|चुनना|choisir
+status; rule|estatus; norma|статус; правило|Status; Regel|资格；规格|مكانة؛ قاعدة|दर्जा; नियम|statut; règle
+connection; barrier|relación; barrera|связь; застава|Beziehung; Sperre|关系；关卡|علاقة؛ حاجز|संबंध; नाका|lien; barrière
+tell; announce|decir; anunciar|сообщать; объявлять|mitteilen; verkünden|告诉；宣告|يخبر؛ يعلن|बताना; घोषणा करना|dire; annoncer
+link; take along|enlazar; llevar consigo|связывать; брать с собой|verbinden; mitnehmen|连接；带着|يربط؛ يصطحب|जोड़ना; साथ ले जाना|relier; emmener
+cut off; refuse|cortar; rechazar|обрывать; отказывать|abschneiden; ablehnen|切断；拒绝|يقطع؛ يرفض|काटना; मना करना|couper; refuser
+view; observe|ver; observar|смотреть; наблюдать|betrachten; beobachten|观看；观察|ينظر؛ يراقب|देखना; अवलोकन करना|regarder; observer
+take in; income|recoger; ingresos|получать; доход|einnehmen; Einkommen|收取；收入|يستلم؛ دخل|ग्रहण करना; आय|recueillir; revenu
+spirit; fine|espíritu; refinado|дух; тонкий|Geist; fein|精神；精细|روح؛ دقيق|आत्मा; सूक्ष्म|esprit; raffiné
+light; shine|luz; brillar|свет; сиять|Licht; leuchten|光；发光|ضوء؛ يلمع|प्रकाश; चमकना|lumière; briller
+the people|el pueblo|народ|das Volk|人民|الشعب|जनता|le peuple
+group; assemble|grupo; montar|группа; собирать|Gruppe; zusammensetzen|小组；组装|مجموعة؛ يركّب|समूह; जोड़कर बनाना|groupe; assembler
+rank; position|rango; posición|ранг; положение|Rang; Position|地位；位置|رتبة؛ موضع|दर्जा; स्थिति|rang; position
+life; order|vida; orden|жизнь; приказ|Leben; Befehl|生命；命令|حياة؛ أمر|जीवन; आदेश|vie; ordre
+capital; metropolis|capital; metrópolis|столица; мегаполис|Hauptstadt; Metropole|首都；大都市|عاصمة؛ مدينة كبرى|राजधानी; महानगर|capitale; métropole
+request; seek|pedir; buscar|просить; искать|bitten; suchen|请求；寻求|يطلب؛ يسعى إلى|माँगना; खोजना|demander; rechercher
+promise; about|promesa; aproximadamente|обещание; примерно|Versprechen; ungefähr|约定；大约|وعد؛ حوالي|वादा; लगभग|promesse; environ
+nature; sex|naturaleza; sexo|природа; пол|Natur; Geschlecht|性质；性别|طبيعة؛ جنس|स्वभाव; लिंग|nature; sexe
+law; method|ley; método|закон; метод|Gesetz; Methode|法律；方法|قانون؛ طريقة|कानून; विधि|loi; méthode
+know; recognise|saber; reconocer|знать; распознавать|wissen; erkennen|知识；识别|يعرف؛ يميّز|जानना; पहचानना|savoir; reconnaître
+kind; seed|clase; semilla|вид; семя|Art; Samen|种类；种子|نوع؛ بذرة|प्रकार; बीज|espèce; graine
+kind; sort|tipo; clase|вид; сорт|Art; Sorte|种类；类别|نوع؛ صنف|प्रकार; किस्म|sorte; genre
+equal; etc.|igual; etc.|равный; и т. д.|gleich; usw.|相等；等等|متساوٍ؛ إلخ|बराबर; आदि|égal; etc.
+permit; forgive|permitir; perdonar|разрешать; прощать|erlauben; vergeben|允许；原谅|يسمح؛ يسامح|अनुमति देना; क्षमा करना|permettre; pardonner
+contain; appearance|contener; apariencia|вмещать; облик|enthalten; Aussehen|容纳；容貌|يحتوي؛ مظهر|समाना; रूप|contenir; apparence
+gain|obtener|получать|erlangen|得到|يكسب|पाना|obtenir
+continue|continuar|продолжать|fortsetzen|继续|يستمر|जारी रहना|continuer
+harm|daño|вред|Schaden|害处|ضرر|हानि|dommage
+exist; be located|existir; estar situado|существовать; находиться|existieren; sich befinden|存在；位于|يوجد؛ يقع في|मौजूद होना; स्थित होना|exister; se trouver
+fall over; knock down|caerse; derribar|падать; опрокидывать|umfallen; umstoßen|倒下；打倒|يسقط؛ يُسقط|गिरना; गिराना|tomber; renverser
+recognise; admit|reconocer; admitir|признавать; допускать|anerkennen; zugeben|认识；承认|يعترف؛ يقرّ|पहचानना; मानना|reconnaître; admettre
+condition; letter|estado; carta|состояние; письмо|Zustand; Brief|状态；信件|حالة؛ رسالة|दशा; पत्र|état; lettre
+climate; candidate|clima; candidato|климат; кандидат|Klima; Kandidat|气候；候选人|مناخ؛ مرشح|जलवायु; उम्मीदवार|climat; candidat
+be; live|estar; vivir|находиться; жить|da sein; wohnen|在；居住|يكون؛ يعيش|होना; रहना|être là; habiter
+poke; sudden|embestir; repentino|толкать; внезапный|stoßen; plötzlich|戳；突然|ينكز؛ مفاجئ|कोंचना; अचानक|piquer; soudain
+be lost|perderse|заблудиться|sich verirren|迷路|يضيع|भटकना|se perdre
+supply; pay|suministrar; paga|снабжать; платить|versorgen; Lohn|供给；工资|يزوّد؛ يدفع أجرًا|देना; वेतन|fournir; paie
+pile up|amontonar|накапливать|aufhäufen|堆积|يكدّس|ढेर लगाना|empiler
+come near; drop in|acercarse; pasarse por|приближаться; заходить|sich nähern; vorbeischauen|靠近；顺便去|يقترب؛ يمرّ على|पास आना; रुकते जाना|s’approcher; passer voir
+go over|cruzar; superar|переходить через|überqueren; übersteigen|越过|يتجاوز|पार करना|franchir
+get dark; live|anochecer; vivir|темнеть; жить|dunkel werden; leben|天黑；生活|يحلّ الظلام؛ يعيش|अँधेरा होना; जीवन बिताना|tomber (nuit); vivre
+carve; time|tallar; hora|вырезать; время|schnitzen; Zeitpunkt|雕刻；时刻|ينحت؛ وقت|तराशना; समय|graver; heure
+tear; break|rasgar; romper|рвать; ломать|zerreißen; brechen|撕破；打破|يمزق؛ يكسر|फाड़ना; तोड़ना|déchirer; briser
+ask; rely on|pedir; confiar en|просить; полагаться|bitten; sich verlassen auf|请求；依靠|يطلب؛ يعتمد على|अनुरोध करना; भरोसा करना|demander; compter sur
+times; turn|veces; girar|раз; вращаться|Male; drehen|次；转|مرات؛ يدور|बार; घूमना|fois; tourner
+subject; department|asignatura; departamento|предмет; отделение|Fach; Abteilung|科目；科|مادة؛ قسم|विषय; विभाग|matière; département
+without fail|sin falta|непременно|unbedingt|必定|لا بدّ|अवश्य|sans faute
+lose; bear|perder; cargar con|проигрывать; нести|verlieren; tragen|输；背负|يخسر؛ يتحمّل|हारना; उठाना|perdre; porter
+hand out|repartir|раздавать|verteilen|分配|يوزّع|बाँटना|distribuer
+fight; compete|pelear; competir|бороться; соперничать|kämpfen; wetteifern|争斗；竞争|يتشاجر؛ يتنافس|लड़ना; होड़ करना|se battre; rivaliser
+labour|trabajo; esfuerzo|труд|Arbeit; Mühe|劳动|عمل؛ كدّ|श्रम|labeur
+let go; release|soltar; liberar|отпускать; освобождать|loslassen; freilassen|放开；释放|يترك؛ يطلق|छोड़ना; मुक्त करना|lâcher; libérer
+raise; grow|criar; crecer|растить; расти|aufziehen; wachsen|养育；成长|يربّي؛ ينمو|पालना; बढ़ना|élever; grandir
+chase|perseguir|гнаться|verfolgen|追赶|يطارد|पीछा करना|poursuivre
+sun; positive|sol; positivo|солнце; положительный|Sonne; positiv|太阳；阳性|شمس؛ إيجابي|सूर्य; धनात्मक|soleil; positif
+die; gone|morir; desaparecido|умирать; исчезнувший|sterben; vergangen|死亡；消失|يموت؛ زائل|मरना; लुप्त|mourir; disparu
+kill|matar|убивать|töten|杀|يقتل|मारना|tuer
+heat; fever|calor; fiebre|жар; температура|Hitze; Fieber|热；发烧|حرارة؛ حمّى|गरमी; बुखार|chaleur; fièvre
+wish; request|deseo; petición|желание; просьба|Wunsch; Bitte|愿望；请求|أمنية؛ طلب|इच्छा; अनुरोध|souhait; demande
+visit (humble); take part|visitar (humilde); participar|посещать (скромно); участвовать|besuchen (bescheiden); teilnehmen|去（谦语）；参加|يزور (بتواضع)؛ يشارك|जाना (विनम्र); भाग लेना|se rendre (humble); participer
+cure; govern|curar; gobernar|лечить; управлять|heilen; regieren|治疗；治理|يعالج؛ يحكم|ठीक करना; शासन करना|soigner; gouverner
+word; resign|palabra; dimitir|слово; уйти с должности|Wort; kündigen|词语；辞职|كلمة؛ يستقيل|शब्द; त्यागपत्र देना|mot; démissionner
+exist; know|existir; saber|существовать; знать|existieren; wissen|存在；知道|يوجد؛ يعلم|मौजूद होना; जानना|exister; savoir
+explain; theory|explicar; teoría|объяснять; теория|erklären; Theorie|说明；学说|يشرح؛ نظرية|समझाना; सिद्धांत|expliquer; théorie
+surplus|excedente|излишек|Überschuss|剩余|فائض|अधिशेष|surplus
+funds; resources|fondos; recursos|средства; ресурсы|Mittel; Ressourcen|资金；资源|أموال؛ موارد|पूँजी; संसाधन|fonds; ressources
+entrust; duty|confiar; deber|поручать; обязанность|anvertrauen; Pflicht|委任；任务|يوكل؛ واجب|सौंपना; कर्तव्य|confier; devoir
+blame; responsibility|culpar; responsabilidad|винить; ответственность|vorwerfen; Verantwortung|责备；责任|يلوم؛ مسؤولية|दोष देना; ज़िम्मेदारी|blâmer; responsabilité
+occasion; edge|ocasión; borde|случай; край|Gelegenheit; Rand|时候；边际|مناسبة؛ حافة|अवसर; किनारा|occasion; bord
+put|poner; dejar|класть|stellen; legen|放置|يضع|रखना|poser
+expense|gasto|расход|Kosten|费用|نفقة|ख़र्च|dépense
+breathe in; suck|aspirar; chupar|вдыхать; сосать|einatmen; saugen|吸气；吮吸|يستنشق؛ يمتصّ|साँस लेना; चूसना|inspirer; aspirer
+job|empleo|работа; профессия|Beruf|职业|وظيفة|नौकरी|emploi
+divide; break|dividir; romper|делить; разбивать|teilen; zerbrechen|分割；打破|يقسم؛ يكسر|बाँटना; तोड़ना|diviser; casser
+teacher; master|profesor; maestro|учитель; мастер|Lehrer; Meister|老师；大师|معلم؛ أستاذ|शिक्षक; उस्ताद|enseignant; maître
+prepare; equip|preparar; equipar|готовить; оснащать|vorbereiten; ausrüsten|准备；配备|يجهّز؛ يزوّد|तैयार करना; लैस करना|préparer; équiper
+pull out|sacar; extraer|вытаскивать|herausziehen|拔出|ينتزع|खींच निकालना|extraire
+build; mind|construir; preocuparse|строить; беспокоиться|aufbauen; sich kümmern|构成；介意|يبني؛ يهتمّ|बनाना; परवाह करना|construire; se soucier
+get used to|acostumbrarse|привыкать|sich gewöhnen|习惯|يعتاد|आदी होना|s’habituer
+hang|colgar|вешать|hängen|挂|يعلّق|टाँगना|accrocher
+cut off; absolutely|cortar; absolutamente|прерывать; абсолютно|abbrechen; absolut|断绝；绝对|يقطع؛ إطلاقًا|काट देना; बिलकुल|rompre; absolument
+marriage|matrimonio|брак|Ehe|婚姻|زواج|विवाह|mariage
+change; still more|cambiar; aún más|менять; ещё больше|ändern; noch mehr|变更；更加|يغيّر؛ أكثر من ذلك|बदलना; और अधिक|changer; encore plus
+crowded; put in|lleno; meter|переполненный; вкладывать|voll; hineintun|拥挤；装入|مزدحم؛ يُدخل|भीड़ भरा; अंदर डालना|bondé; mettre dedans
+come down; get off|bajar; apearse|спускаться; выходить (из транспорта)|herabkommen; aussteigen|下降；下车|ينزل؛ يترجّل|नीचे आना; उतरना|descendre; débarquer
+work for|trabajar para|служить; работать в|angestellt sein bei|工作；任职|يعمل لدى|के यहाँ काम करना|travailler pour
+late; slow|tarde; lento|поздний; медленный|spät; langsam|晚；慢|متأخر؛ بطيء|देर; धीमा|tard; lent
+each other|mutuamente|друг друга|einander|互相|بعضهم بعضًا|एक-दूसरे|l’un l’autre
+pay|pagar|платить|bezahlen|支付|يدفع|भुगतान करना|payer
+hug; hold|abrazar; sostener|обнимать; держать|umarmen; halten|拥抱；抱|يعانق؛ يحمل|गले लगाना; थामना|serrer dans ses bras; tenir
+by chance; even number|por casualidad; número par|случайно; чётное число|zufällig; gerade Zahl|偶然；偶数|صدفة؛ عدد زوجي|संयोग से; सम संख्या|par hasard; nombre pair
+talent; years old|talento; años de edad|талант; … лет (возраст)|Talent; Jahre alt|才能；岁|موهبة؛ سنّ|प्रतिभा; वर्ष की आयु|talent; ans (âge)
+other|otro|другой|anderer|其他|آخر|अन्य|autre
+thanks; bow|agradecimiento; reverencia|благодарность; поклон|Dank; Verbeugung|感谢；行礼|شكر؛ انحناء|धन्यवाद; झुककर नमस्कार|remerciement; salut
+shape; form|forma; figura|форма; вид|Form; Gestalt|形状；形式|شكل؛ هيئة|आकार; रूप|forme; figure
+role; duty|papel; función|роль; обязанность|Rolle; Aufgabe|角色；职责|دور؛ مهمة|भूमिका; दायित्व|rôle; fonction
+horse|caballo|лошадь|Pferd|马|حصان|घोड़ा|cheval
+picture; drawing|cuadro; dibujo|картина; рисунок|Bild; Zeichnung|画；图画|صورة؛ رسم|चित्र; रेखाचित्र|image; dessin
+number; count|número; contar|число; считать|Zahl; zählen|数量；数|عدد؛ يعدّ|संख्या; गिनना|nombre; compter
+harmony; Japanese|armonía; japonés|гармония; японский|Harmonie; japanisch|和谐；日本的|وئام؛ ياباني|सामंजस्य; जापानी|harmonie; japonais
+cry; ring|cantar (animales); sonar|кричать (о животных); звенеть|rufen (Tiere); klingen|鸣叫；响|يصيح؛ يرنّ|बोलना (पशु-पक्षी); बजना|crier (animaux); sonner
+climb|escalar|подниматься|besteigen|攀登|يتسلق|चढ़ना|grimper
+good fortune|buena fortuna|счастье; удача|Glück|福气|حظ سعيد|सौभाग्य|bonne fortune
+thought; care|pensamiento; cuidado|мысль; забота|Gedanke; Sorgfalt|念头；留心|فكرة؛ عناية|विचार; सावधानी|pensée; soin
+fold; snap|doblar; partir|складывать; ломать|falten; abbrechen|折叠；折断|يطوي؛ يكسر|मोड़ना; तोड़ना|plier; casser
+art; skill|arte; técnica|искусство; мастерство|Kunst; Können|艺术；技术|فن؛ مهارة|कला; कौशल|art; technique
+row; line|fila; línea|ряд; очередь|Reihe; Linie|行列；排|صفّ؛ خط|पंक्ति; कतार|rangée; file
+be glad|alegrarse|радоваться|sich freuen|高兴|يفرح|प्रसन्न होना|se réjouir
+steep; risky|escarpado; arriesgado|крутой; опасный|steil; gefährlich|险峻；危险|شديد الانحدار؛ خطِر|खड़ी चढ़ाई; जोखिम भरा|escarpé; risqué
+observe; guess|observar; suponer|наблюдать; догадываться|beobachten; erahnen|观察；推测|يلاحظ؛ يخمّن|निरीक्षण; भाँपना|observer; deviner
+warn; guard|advertir; vigilar|предостерегать; охранять|warnen; bewachen|警告；警戒|يحذّر؛ يحرس|चेतावनी देना; पहरा देना|avertir; garder
+sit; seat|sentarse; asiento|сидеть; место|sitzen; Sitzplatz|坐；座位|يجلس؛ مقعد|बैठना; सीट|s’asseoir; siège
+smoke|humo|дым|Rauch|烟|دخان|धुआँ|fumée
+wealth|riqueza|богатство|Reichtum|财富|ثروة|धन|richesse
+be in trouble|estar en apuros|быть в затруднении|in Schwierigkeiten sein|困难；为难|يقع في مأزق|मुश्किल में होना|être en difficulté
+dream|sueño|сон; мечта|Traum|梦|حلم|सपना|rêve
+guilt|culpa; delito|вина; преступление|Schuld; Verbrechen|罪|ذنب|अपराध|faute; crime
+finish; settle|terminar; resolver|заканчивать; улаживать|beenden; erledigen|完成；了结|ينتهي؛ يسوّي|पूरा होना; निपटाना|finir; régler
+right; authority|derecho; autoridad|право; власть|Recht; Autorität|权利；权力|حق؛ سلطة|अधिकार; सत्ता|droit; autorité
+matter; case|asunto; caso|дело; случай|Angelegenheit; Fall|事件；件|مسألة؛ قضية|मामला; प्रकरण|affaire; cas
+value; price|valor; precio|стоимость; цена|Wert; Preis|价值；价格|قيمة؛ سعر|मूल्य; कीमत|valeur; prix
+give|dar|давать|geben|给予|يعطي|देना|donner
+invite|invitar|приглашать|einladen|邀请|يدعو|आमंत्रित करना|inviter
+visit|visitar|посещать|besuchen|访问|يزور|मिलने जाना|rendre visite
+get angry|enfadarse|сердиться|wütend werden|生气|يغضب|गुस्सा होना|se fâcher
+way; road|camino; vía|путь; дорога|Weg; Straße|途径；路途|سبيل؛ طريق|मार्ग; राह|voie; chemin
+deal with; place|tratar; lugar|разбираться с; место|behandeln; Ort|处理；处所|يتعامل مع؛ مكان|निपटना; स्थान|traiter; endroit
+push|empujar|толкать; нажимать|drücken|推；按|يدفع|धक्का देना; दबाना|pousser
+steal|robar|красть|stehlen|偷|يسرق|चोरी करना|voler; dérober
+remove|quitar|удалять|entfernen|除去|يزيل|हटाना|enlever
+miscellaneous|misceláneo|разный; смешанный|verschiedenes; gemischt|杂；各种|متنوّع|विविध|divers
+agree; praise|aprobar; elogiar|одобрять; хвалить|zustimmen; loben|赞成；赞美|يوافق؛ يمدح|सहमत होना; प्रशंसा|approuver; louer
+close|cerrar|закрывать|schließen|关闭|يغلق|बंद करना|fermer
+deny; no|negar; no|отрицать; нет|verneinen; nein|否定；否|ينكر؛ لا|इनकार करना; नहीं|nier; non
+go back|volver atrás|возвращаться|zurückkehren|返回|يرجع|वापस जाना|revenir
+arrive|llegar|прибывать|ankommen|到达|يصل|पहुँचना|arriver
+get tired|cansarse|уставать|müde werden|疲劳|يتعب|थकना|se fatiguer
+great; admirable|grande; admirable|великий; достойный восхищения|groß; bewundernswert|伟大；了不起|عظيم؛ جدير بالإعجاب|महान; प्रशंसनीय|grand; admirable
+receive (humble); top|recibir (humilde); cima|получать (скромно); вершина|erhalten (bescheiden); Gipfel|领受（谦语）；顶|يتلقى (بتواضع)؛ قمة|पाना (विनम्र); शिखर|recevoir (humble); sommet
+rice; America|arroz; Estados Unidos|рис; Америка|Reis; Amerika|米；美国|أرز؛ أمريكا|चावल; अमेरिका|riz; Amérique
+ship; boat|barco; bote|корабль; лодка|Schiff; Boot|船|سفينة؛ قارب|जहाज़; नाव|navire; bateau
+first|primero|первый|erster|最初|أول|पहला|premier
+clear weather|tiempo despejado|ясная погода|klares Wetter|晴天|طقس صحو|साफ़ मौसम|beau temps
+origin; plain|origen; llanura|источник; равнина|Ursprung; Ebene|原本；平原|أصل؛ سهل|मूल; मैदान|origine; plaine
+forget|olvidar|забывать|vergessen|忘记|ينسى|भूलना|oublier
+cross; hand over|cruzar; entregar|переправляться; передавать|überqueren; überreichen|渡过；交给|يعبر؛ يسلّم|पार करना; सौंपना|traverser; remettre
+belly|vientre|живот|Bauch|肚子|بطن|पेट|ventre
+cup; cupful|copa; taza llena|чаша; (счёт чашек)|Becher; Tassevoll|杯子；一杯|كوب؛ ملء كوب|प्याला; प्याला भर|coupe; tasse pleine
+float|flotar|плавать на поверхности|schweben; treiben|漂浮|يطفو|तैरते रहना|flotter
+search|buscar|искать|suchen|寻找|يبحث|खोजना|chercher
+want; desire|querer; deseo|хотеть; желание|wollen; Verlangen|想要；欲望|يريد؛ رغبة|चाहना; इच्छा|vouloir; désir
+he; that|él; aquel|он; тот|er; jener|他；那|هو؛ ذاك|वह (पुरुष); वह|il; celui-là
+shame|vergüenza|стыд|Scham|羞耻|خجل|शर्म|honte
+beginning; together|comienzo; juntos|начало; вместе|Anfang; zusammen|开端；一起|بداية؛ معًا|आरंभ; साथ|début; ensemble
+run away|huir|убегать|fliehen|逃跑|يهرب|भागना|fuir
+(honorific)|(honorífico)|(вежливая приставка)|(Höflichkeitsform)|（敬语）|(للتبجيل)|(आदरसूचक)|(honorifique)
+calculate|calcular|вычислять|berechnen|计算|يحسب|हिसाब लगाना|calculer
+word; part of speech|palabra; categoría gramatical|слово; часть речи|Wort; Wortart|词；词类|كلمة؛ قسم من الكلام|शब्द; पद-भेद|mot; classe de mots
+reform; change|reformar; cambiar|реформировать; менять|reformieren; ändern|改革；改变|يُصلح؛ يغيّر|सुधारना; बदलना|réformer; changer
+touch; join|tocar; unir|касаться; соединять|berühren; verbinden|接触；连接|يلمس؛ يصل|छूना; जोड़ना|toucher; joindre
+door|puerta|дверь|Tür|门|باب|दरवाज़ा|porte
+art; performance|arte; actuación|искусство; представление|Kunst; Darbietung|艺术；表演|فن؛ عرض|कला; प्रस्तुति|art; spectacle
+defend; prevent|defender; prevenir|оборонять; предотвращать|verteidigen; verhindern|防御；防止|يدافع؛ يمنع|बचाव करना; रोकना|défendre; prévenir
+replace; swap|reemplazar; intercambiar|заменять; менять|ersetzen; tauschen|替换；交换|يستبدل؛ يبادل|बदलना; अदल-बदल|remplacer; échanger
+knit; edit|tejer; editar|вязать; редактировать|stricken; redigieren|编织；编辑|يحيك؛ يحرّر (نصًّا)|बुनना; संपादन करना|tricoter; éditer
+belt; sash|cinturón; faja|пояс; кушак|Gürtel; Schärpe|带子；腰带|حزام؛ وشاح|पट्टी; कमरबंद|ceinture; écharpe
+skin; peel|piel; pelar|кожа; кожура|Haut; Schale|皮肤；皮|جلد؛ قشر|त्वचा; छिलका|peau; pelure
+order; sequence|orden; secuencia|порядок; последовательность|Ordnung; Reihenfolge|顺序；次序|ترتيب؛ تسلسل|क्रम; अनुक्रम|ordre; séquence
+standard; semi-|norma; semi-|стандарт; полу-|Standard; semi-|标准；准|معيار؛ شبه|मानक; अर्ध-|norme; semi-
+needle|aguja|игла|Nadel|针|إبرة|सुई|aiguille
+extreme; pole|extremo; polo|крайний; полюс|extrem; Pol|极端；极|أقصى؛ قطب|चरम; ध्रुव|extrême; pôle
+clean; pure|limpio; puro|чистый; непорочный|sauber; rein|清洁；纯净|نظيف؛ نقيّ|साफ़; शुद्ध|propre; pur
+pack in; stuff|empaquetar; llenar|упаковывать; набивать|einpacken; stopfen|装满；塞|يعبّئ؛ يحشو|भरना; ठूँसना|emballer; bourrer
+hate|odiar|ненавидеть|hassen|憎恨|يكره|नफ़रत करना|haïr
+melt; dissolve|derretir; disolver|таять; растворять|schmelzen; auflösen|融化；溶解|يذوب؛ يذيب|पिघलना; घुलना|fondre; dissoudre
+small wood|bosquecillo|роща|Wäldchen|树林|غابة صغيرة|छोटा जंगल|petit bois
+circumference; around|circunferencia; alrededor|окружность; вокруг|Umfang; ringsum|周围；四周|محيط؛ حول|परिधि; चारों ओर|circonférence; autour
+material; timber|material; madera|материал; древесина|Material; Bauholz|材料；木材|مادة؛ خشب|सामग्री; लकड़ी|matériau; bois
+total; general|total; general|весь; общий|gesamt; allgemein|总；总体|إجمالي؛ عام|कुल; सामान्य|total; général
+save; ministry|ahorrar; ministerio|экономить; министерство|einsparen; Ministerium|节省；省（部）|يوفّر؛ وزارة|बचाना; मंत्रालय|économiser; ministère
+vice-; secondary|vice-; secundario|вице-; вторичный|Vize-; neben-|副；次要|نائب؛ ثانوي|उप-; गौण|vice-; secondaire
+area; range|área; ámbito|область; предел|Gebiet; Bereich|区域；范围|منطقة؛ نطاق|क्षेत्र; दायरा|zone; domaine
+stop; halt|parar; detenerse|останавливать; остановка|anhalten; stoppen|停止；停留|يتوقف؛ وقوف|रुकना; ठहरना|arrêter; stopper
+waist; lower back|cintura; zona lumbar|талия; поясница|Taille; Kreuz|腰；腰部|خصر؛ أسفل الظهر|कमर; पीठ का निचला भाग|taille; bas du dos
+layer|capa|слой|Schicht|层|طبقة|परत|couche
+roll; volume|rollo; tomo|свиток; том|Rolle; Band|卷；册|لفافة؛ مجلد|लपेटना; खंड|rouleau; volume
+stamp; mark|sello; marca|печать; знак|Stempel; Zeichen|印章；标记|ختم؛ علامة|मुहर; निशान|sceau; marque
+small child|niño pequeño|маленький ребёнок|kleines Kind|幼儿|طفل صغير|छोटा बच्चा|petit enfant
+freeze|congelar|замерзать|gefrieren|冻结|يتجمد|जमना|geler
+line up|ponerse en fila|выстраиваться в ряд|sich aufreihen|排列|يصطفّ|कतार में लगना|s’aligner
+shine; illuminate|brillar; iluminar|светить; освещать|scheinen; beleuchten|照耀；照亮|يسطع؛ يضيء|चमकना; रोशन करना|briller; éclairer
+pick; adopt|recoger; adoptar|собирать; принимать|pflücken; übernehmen|采摘；采用|يقطف؛ يعتمد|चुनना; अपनाना|cueillir; adopter
+double; complex|doble; complejo|двойной; сложный|doppelt; komplex|重复；复杂|مزدوج؛ معقّد|दोहरा; जटिल|double; complexe
+back; reverse side|dorso; reverso|обратная сторона; изнанка|Rückseite; Kehrseite|背面；反面|خلف؛ الوجه الآخر|पिछला भाग; उलटी तरफ़|dos; envers
+publish|publicar|публиковать|veröffentlichen|出版|ينشر|प्रकाशित करना|publier
+thin; pale|fino; pálido|тонкий; бледный|dünn; blass|薄；淡|رقيق؛ باهت|पतला; फीका|mince; pâle
+wrap|envolver|заворачивать|einwickeln|包裹|يغلّف|लपेटना|envelopper
+ore; mineral|mena; mineral|руда; минерал|Erz; Mineral|矿石；矿物|خام؛ معدن|अयस्क; खनिज|minerai; minéral
+rough; wild|áspero; salvaje|грубый; дикий|rau; wild|粗糙；荒野|خشن؛ بري|खुरदरा; उजाड़|rude; sauvage
+drop; drip|gota; gotear|капля; капать|Tropfen; tropfen|水滴；滴下|قطرة؛ يقطر|बूँद; टपकना|goutte; goutter
+pinch; sandwich|sujetar entre dos; intercalar|зажимать; вставлять между|einklemmen; dazwischenlegen|夹；夹在中间|يمسك بين شيئين؛ يحشر|दबाकर पकड़ना; बीच में रखना|pincer; intercaler
+plough|arar|пахать|pflügen|耕|يحرث|हल चलाना|labourer
+finish; understand|terminar; comprender|заканчивать; понимать|beenden; verstehen|完了；明白|ينتهي؛ يفهم|समाप्त होना; समझना|terminer; comprendre
+banknote; tag|billete; etiqueta|банкнота; бирка|Geldschein; Schild|钞票；牌子|ورقة نقدية؛ بطاقة|नोट; पर्ची|billet; étiquette
+compete|competir|соревноваться|wetteifern|竞争|يتنافس|होड़ करना|rivaliser
+wheel; ring|rueda; anillo|колесо; кольцо|Rad; Ring|轮子；环|عجلة؛ حلقة|पहिया; छल्ला|roue; anneau
+graduate|graduarse|окончить учёбу|die Schule abschließen|毕业|يتخرّج|स्नातक होना|obtenir son diplôme
+harden; solid|endurecer; sólido|затвердевать; твёрдый|erhärten; fest|凝固；坚固|يتصلّب؛ صلب|कड़ा होना; ठोस|durcir; solide
+rock; boulder|roca; peñasco|скала; валун|Fels; Felsblock|岩石|صخرة؛ جلمود|चट्टान; बड़ा पत्थर|roche; rocher
+specialise|especializarse|специализироваться|sich spezialisieren|专门|يتخصّص|विशेषज्ञ होना|se spécialiser
+sheet; flat thing|hoja; cosa plana|лист; плоский предмет|Blatt; flacher Gegenstand|张；薄片|ورقة؛ شيء مسطح|पन्ना; चपटी चीज़|feuille; objet plat
+mix|mezclar|смешивать|mischen|混合|يخلط|मिलाना|mélanger
+disorder|desorden|беспорядок|Unordnung|混乱|فوضى|अव्यवस्था|désordre
+compare|comparar|сравнивать|vergleichen|比较|يقارن|तुलना करना|comparer
+suffer; wear|sufrir; llevar puesto|подвергаться; надевать|erleiden; tragen (Kleidung)|遭受；穿戴|يتعرض لـ؛ يرتدي|भुगतना; पहनना|subir; porter (vêtement)
+individual; piece|individuo; pieza|отдельный; штука|einzeln; Stück|个别；个|فرد؛ قطعة|व्यक्ति; नग|individu; pièce
+thick|grueso|толстый|dick|厚|سميك|मोटा|épais
+inspect|inspeccionar|проверять|inspizieren|检查|يفحص|जाँच करना|inspecter
+carry; take charge|cargar al hombro; encargarse|нести; брать на себя|schultern; übernehmen|扛；承担|يحمل؛ يتولّى|उठाना; ज़िम्मा लेना|porter; prendre en charge
+elephant; image|elefante; imagen|слон; образ|Elefant; Bild|大象；形象|فيل؛ صورة|हाथी; छवि|éléphant; image
+military|militar|военный|militärisch|武；军事|عسكري|सैन्य|militaire
+state; mention|exponer; mencionar|излагать; упоминать|darlegen; erwähnen|陈述；提及|يصرّح؛ يذكر|बयान करना; उल्लेख|énoncer; mentionner
+effective|eficaz|действенный|wirksam|有效|فعّال|प्रभावी|efficace
+return; restore|volver; restaurar|возвращаться; восстанавливать|zurückkehren; wiederherstellen|返回；恢复|يعود؛ يستعيد|लौटना; पुनर्स्थापित करना|revenir; rétablir
+save up|ahorrar; guardar|копить|ansparen|储蓄|يدّخر|जमा करना|épargner
+stab; thorn|clavar; espina|колоть; шип|stechen; Dorn|刺；刺儿|يطعن؛ شوكة|चुभोना; काँटा|piquer; épine
+occupy; tell fortunes|ocupar; adivinar el futuro|занимать; гадать|einnehmen; wahrsagen|占据；占卜|يحتلّ؛ يتنبأ بالحظ|कब्ज़ा करना; भविष्य बताना|occuper; prédire l’avenir
+thick; strong|espeso; intenso|густой; крепкий|dickflüssig; kräftig|浓；浓烈|كثيف؛ مركّز|गाढ़ा; तेज़|dense; fort
+move; shift|mover; trasladar|перемещать; сдвигать|bewegen; verlagern|移动；转移|ينقل؛ يحوّل|हटाना; स्थानांतरित करना|déplacer; transférer
+retainer; minister|vasallo; ministro|вассал; министр|Gefolgsmann; Minister|臣子；大臣|تابع؛ وزير|दरबारी; मंत्री|vassal; ministre
+abbreviate; outline|abreviar; esbozo|сокращать; набросок|abkürzen; Umriss|省略；概要|يختصر؛ ملخّص|संक्षिप्त करना; रूपरेखा|abréger; aperçu
+extend; delay|extender; aplazar|продлевать; откладывать|verlängern; verschieben|延长；推迟|يمدّد؛ يؤجّل|बढ़ाना; टालना|prolonger; reporter
+the following (day)|el (día) siguiente|следующий (день)|der folgende (Tag)|次（日）|(اليوم) التالي|अगला (दिन)|le (jour) suivant
+ordinary; common|corriente; común|обычный; распространённый|gewöhnlich; allgemein|普通；普遍|عادي؛ شائع|साधारण; सामान्य|ordinaire; commun
+sweep|barrer|подметать|fegen|打扫|يكنس|झाड़ू लगाना|balayer
+goods; coins|mercancía; monedas|товар; деньги|Güter; Münzen|货物；货币|بضائع؛ نقود معدنية|माल; सिक्के|marchandises; monnaie
+political party|partido político|политическая партия|politische Partei|政党|حزب سياسي|राजनीतिक दल|parti politique
+throw away|tirar; desechar|выбрасывать|wegwerfen|扔掉|يرمي|फेंकना|jeter
+agree to; receive|aceptar; recibir|соглашаться; принимать|zustimmen; empfangen|承诺；接受|يوافق على؛ يتلقى|स्वीकार करना; पाना|consentir à; recevoir
+commander; future|comandante; futuro|полководец; будущее|Befehlshaber; Zukunft|将领；将来|قائد؛ مستقبل|सेनापति; भविष्य|commandant; avenir
+sweet|dulce|сладкий|süß|甜|حلو|मीठा|sucré
+general; kind|general; clase|общий; вид|allgemein; Art|一般；种类|عام؛ نوع|आम; प्रकार|général; sorte
+recruit|reclutar|набирать (людей)|anwerben|招募|يجنّد|भर्ती करना|recruter
+traces; remains|huellas; restos|следы; остатки|Spuren; Überreste|痕迹；遗迹|آثار؛ بقايا|निशान; अवशेष|traces; vestiges
+scent|aroma|аромат|Duft|香气|عطر|सुगंध|parfum
+sign; trillion|señal; billón|признак; триллион|Anzeichen; Billion|征兆；兆|علامة؛ تريليون|संकेत; दस खरब|signe; billion
+lean; tilt|apoyarse; inclinar|наклоняться|sich neigen; kippen|倾斜；倾向|يميل؛ يُميل|झुकना; झुकाव|pencher; incliner
+exceed; super-|superar; super-|превышать; сверх-|übersteigen; super-|超过；超级|يتجاوز؛ فائق|पार करना; अति-|dépasser; super-
+crowd; flock|multitud; rebaño|толпа; стая|Menge; Schwarm|群众；群|حشد؛ قطيع|भीड़; झुंड|foule; troupeau
+pillar|pilar|столб; колонна|Säule|柱子|عمود|खंभा|pilier
+charcoal|carbón vegetal|древесный уголь|Holzkohle|木炭|فحم نباتي|लकड़ी का कोयला|charbon de bois
+dig|cavar|копать|graben|挖掘|يحفر|खोदना|creuser
+stay overnight|pasar la noche|ночевать|übernachten|住宿|يبيت|रात ठहरना|passer la nuit
+tube|tubo|труба; трубка|Röhre|筒|أنبوب|नली|tube
+polish|pulir|полировать|polieren|打磨|يلمّع|चमकाना|polir
+dull; blunt|torpe; desafilado|тупой; притуплённый|stumpf; dumpf|迟钝；钝|بليد؛ غير حادّ|मंद; भोथरा|terne; émoussé
+tatami mat; fold|tatami; plegar|татами; складывать|Tatami; zusammenfalten|榻榻米；折叠|حصيرة تاتامي؛ يطوي|तातामी चटाई; तह करना|tatami; plier
+livestock|ganado|домашний скот|Vieh|家畜|ماشية|पशुधन|bétail
+wither|marchitarse|увядать|verwelken|枯萎|يذبل|मुरझाना|se faner
+agree|asentir|соглашаться|zustimmen|同意|يوافق|सहमत होना|acquiescer
+ball; jewel|bola; joya|шар; драгоценность|Kugel; Juwel|球；玉石|كرة؛ جوهرة|गोला; रत्न|boule; joyau
+long time|mucho tiempo|долгое время|lange Zeit|长久|زمن طويل|लंबा समय|longtemps
+bamboo|bambú|бамбук|Bambus|竹子|خيزران|बाँस|bambou
+shellfish|marisco de concha|моллюск; ракушка|Muschel|贝|محار|सीप|coquillage
+wheat; barley|trigo; cebada|пшеница; ячмень|Weizen; Gerste|小麦；大麦|قمح؛ شعير|गेहूँ; जौ|blé; orge
+second|segundo (tiempo)|секунда|Sekunde|秒|ثانية|सेकंड|seconde
+double; times|doble; veces|вдвое; кратно|doppelt; -fach|两倍；倍|ضعف؛ أضعاف|दुगुना; गुना|double; fois
+statue; image|estatua; imagen|статуя; образ|Statue; Bild|雕像；图像|تمثال؛ صورة|मूर्ति; छवि|statue; image
+cooperate|cooperar|сотрудничать|zusammenarbeiten|合作|يتعاون|सहयोग करना|coopérer
+surround|rodear|окружать|umgeben|包围|يحيط|घेरना|entourer
+hope; rare|esperanza; raro|надежда; редкий|Hoffnung; selten|希望；稀少|أمل؛ نادر|आशा; दुर्लभ|espoir; rare
+skill|habilidad|навык; мастерство|Fertigkeit|技能|مهارة|कौशल|savoir-faire
+construct|construir; edificar|строить; возводить|bauen; errichten|建造|يشيّد|निर्माण करना|construire; bâtir
+prefecture; office|prefectura; oficina|префектура; ведомство|Präfektur; Amt|府；官府|محافظة؛ مكتب|प्रीफ़ेक्चर; कार्यालय|préfecture; bureau
+thin; fine|delgado; fino|тонкий; мелкий|dünn; fein|细；精细|نحيف؛ دقيق|पतला; महीन|mince; fin
+flourish|florecer; prosperar|процветать|gedeihen|繁荣|يزدهر|फलना-फूलना|prospérer
+bottom|fondo|дно|Boden; Grund|底|قاع|तला|fond
+instruction|instrucción|наставление|Unterweisung|训诫；教导|تعليم؛ إرشاد|शिक्षा; निर्देश|instruction
+pray|rezar|молиться|beten|祈祷|يصلّي|प्रार्थना करना|prier
+bake; burn|hornear; quemar|печь; жечь|backen; brennen|烤；烧|يخبز؛ يحرق|सेंकना; जलाना|cuire au four; brûler
+forbid|prohibir|запрещать|verbieten|禁止|يمنع|मना करना|interdire
+history; passage|historia; transcurso|история; ход времени|Geschichte; Verlauf|历史；经历|تاريخ؛ مرور|इतिहास; क्रम|histoire; cours du temps
+book counter|contador de libros|счётное слово для книг|Zählwort für Bücher|册（书的量词）|عدّاد للكتب|किताबें गिनने का शब्द|compteur de livres
+entwine; contact|enredar; contactar|запутывать; связываться|verwickeln; kontaktieren|缠绕；联络|يتشابك؛ يتواصل|उलझना; संपर्क|entrelacer; contacter
+quake; tremble|seísmo; temblar|землетрясение; дрожать|Beben; zittern|地震；颤抖|زلزال؛ يرتجف|भूकंप; काँपना|séisme; trembler
+entrust|encomendar|поручать; вверять|anvertrauen|委托|يعهد إلى|सौंपना|confier
+set up|establecer; instalar|устанавливать|einrichten|设立|يُنشئ|स्थापित करना|mettre en place
+manage; run|administrar; dirigir|управлять; вести дело|verwalten; betreiben|经营；运营|يدير؛ يشغّل|प्रबंध करना; चलाना|gérer; exploiter
+leather; reform|cuero; reforma|кожа (материал); реформа|Leder; Reform|皮革；改革|جلد مدبوغ؛ إصلاح|चमड़ा; सुधार|cuir; réforme
+guide; lead|guiar; dirigir|направлять; вести|leiten; führen|引导；领导|يرشد؛ يقود|मार्गदर्शन करना; ले चलना|guider; mener
+forehead; sum|frente; suma|лоб; сумма|Stirn; Betrag|额头；金额|جبين؛ مبلغ|माथा; राशि|front; somme
+deliver; reach|entregar; alcanzar|доставлять; дотягиваться|zustellen; erreichen|送达；够得到|يوصّل؛ يبلغ|पहुँचाना; पहुँच पाना|livrer; atteindre
+type; mould|tipo; molde|тип; форма (для литья)|Typ; Gussform|类型；模型|طراز؛ قالب|प्रकार; साँचा|type; moule
+pipe; control|tubo; controlar|труба; контролировать|Rohr; kontrollieren|管子；管理|أنبوب؛ يتحكم|पाइप; नियंत्रण|tuyau; contrôler
+include; contain|incluir; contener|включать; содержать|einschließen; enthalten|包含；含有|يشمل؛ يحتوي|शामिल करना; समाहित होना|inclure; contenir
+situation|situación|ситуация|Lage; Situation|情况|وضع|स्थिति|situation
+gigantic|gigantesco|гигантский|riesig|巨大|ضخم|विशाल|gigantesque
+navigate; sail|navegar; zarpar|вести судно; плыть|navigieren; segeln|航行|يلاحة؛ يُبحر|नौचालन; जलयात्रा|naviguer; faire voile
+stick; pole|palo; vara|палка; шест|Stock; Stange|棒；棍|عصا؛ عمود|डंडा; छड़|bâton; perche
+powder; flour|polvo; harina|порошок; мука|Pulver; Mehl|粉末；面粉|مسحوق؛ دقيق|चूर्ण; आटा|poudre; farine
+level; average|nivelado; media|ровный; средний|eben; Durchschnitt|均匀；平均|مستوٍ؛ متوسط|समतल; औसत|égal; moyenne
+respect; precious|respetar; valioso|уважать; драгоценный|achten; kostbar|尊敬；尊贵|يحترم؛ ثمين|आदर करना; अनमोल|respecter; précieux
+author; renowned|autor; renombrado|автор; известный|Autor; berühmt|著者；著名|مؤلف؛ مشهور|लेखक; प्रसिद्ध|auteur; renommé
+dress up; equip|ataviarse; equipar|наряжать; оснащать|sich kleiden; ausstatten|装扮；装备|يتأنّق؛ يجهّز|सजना; सुसज्जित करना|habiller; équiper
+introduce|presentar|представлять; знакомить|vorstellen|介绍|يقدّم (شخصًا)|परिचय कराना|présenter
+mediate|mediar|посредничать|vermitteln|介于；居中|يتوسّط|मध्यस्थता करना|servir d’intermédiaire
+copper|cobre|медь|Kupfer|铜|نحاس|ताँबा|cuivre
+former; old|anterior; antiguo|прежний; старый|ehemalig; alt|从前的；旧|سابق؛ قديم|पूर्व; पुराना|ancien; vieux
+heal; treat|curar; tratar|исцелять; лечить|heilen; behandeln|治愈；治疗|يشفي؛ يعالج|ठीक करना; इलाज करना|guérir; traiter
+rely on|depender de|полагаться на|sich stützen auf|依靠|يعتمد على|पर निर्भर होना|s’appuyer sur
+suffer from illness|padecer una enfermedad|болеть; страдать болезнью|an einer Krankheit leiden|患病|يعاني من مرض|बीमारी से पीड़ित होना|souffrir d’une maladie
+explode|explotar|взрываться|explodieren|爆炸|ينفجر|फटना|exploser
+inside; deep part|interior; fondo|внутренняя часть; глубина|Inneres; tiefer Teil|里面；深处|داخل؛ عمق|भीतर; गहरा भाग|intérieur; fond
+give a present|regalar|дарить|schenken|赠送|يهدي|उपहार देना|offrir un cadeau
+hire|contratar|нанимать|einstellen|雇用|يوظّف|नौकरी पर रखना|embaucher
+bury|enterrar|хоронить; закапывать|begraben|埋葬|يدفن|दफ़नाना|enterrer
+sharp|afilado|острый|scharf|锋利|حادّ|तीखा|aiguisé
+palace; lord|palacio; señor|дворец; господин|Palast; Herr|宫殿；大人|قصر؛ سيّد|महल; स्वामी|palais; seigneur
+ask humbly; visit|preguntar (humilde); visitar|спрашивать (скромно); посещать|bescheiden fragen; besuchen|请教（谦语）；拜访|يسأل بتواضع؛ يزور|विनम्रता से पूछना; मिलने जाना|demander humblement; rendre visite
+seal|sellar|запечатывать|versiegeln|封|يختم؛ يغلق|मुहरबंद करना|sceller
+soft; gentle|blando; suave|мягкий; нежный|weich; sanft|柔软；温和|طري؛ رقيق|मुलायम; कोमल|mou; doux
+animal counter|contador de animales|счётное слово для животных|Zählwort für Tiere|匹（动物的量词）|عدّاد للحيوانات|पशु गिनने का शब्द|compteur d’animaux
+grain; drop|grano; gota|зерно; капля|Korn; Tropfen|粒；滴|حبّة؛ قطرة|दाना; बूँद|grain; goutte
+cloudy|nublado|облачный|bewölkt|阴天|غائم|बादल छाए|nuageux
+damp|húmedo|влажный|feucht|潮湿|رطب|नम|humide
+hard; stiff|duro; rígido|твёрдый; жёсткий|hart; steif|硬；僵硬|صلب؛ قاسٍ|कड़ा; सख़्त|dur; raide
+bloom|florecer (flores)|цвести|blühen|开花|يُزهر|खिलना|fleurir
+paint; spread|pintar; untar|красить; намазывать|streichen; auftragen|涂；抹|يطلي؛ يدهن|पोतना; लगाना|peindre; étaler
+call; summon|llamar; convocar|звать; вызывать|rufen; vorladen|召唤；传唤|ينادي؛ يستدعي|बुलाना; तलब करना|appeler; convoquer
+boil|hervir|кипеть|kochen; sieden|沸腾|يغلي|उबलना|bouillir
+parched|reseco|пересохший|ausgetrocknet|干燥|جافّ جدًا|सूखा हुआ|desséché
+house counter; eaves|contador de casas; alero|счётное слово для домов; карниз|Zählwort für Häuser; Dachvorsprung|间（房屋的量词）；屋檐|عدّاد للبيوت؛ إفريز|घर गिनने का शब्द; छज्जा|compteur de maisons; avant-toit
+outskirts|afueras|пригород|Stadtrand|郊外|ضواحي|नगर के बाहरी इलाके|banlieue
+ship counter|contador de barcos|счётное слово для кораблей|Zählwort für Schiffe|艘（船的量词）|عدّاد للسفن|जहाज़ गिनने का शब्द|compteur de navires
+tie; result|atar; resultado|связывать; результат|binden; Ergebnis|系；结果|يربط؛ نتيجة|बाँधना; परिणाम|nouer; résultat
+keep; protect|conservar; proteger|сохранять; оберегать|bewahren; schützen|保持；保护|يحفظ؛ يحمي|बनाए रखना; रक्षा करना|garder; protéger
+secret; dense|secreto; denso|тайный; плотный|geheim; dicht|秘密；密集|سرّي؛ كثيف|गुप्त; घना|secret; dense
+sheep|oveja|овца|Schaf|羊|خروف|भेड़|mouton
+speech; valve; lunch|habla; válvula; almuerzo|речь; клапан; обед|Rede; Ventil; Mittagessen|辩论；阀；便当|كلام؛ صمّام؛ غداء|भाषण; वाल्व; दोपहर का खाना|parole; valve; déjeuner
+Mr; family name|señor; apellido|господин; фамилия|Herr; Familienname|先生；姓氏|السيد؛ اسم العائلة|श्री; कुलनाम|M.; nom de famille
+rate; lead|tasa; dirigir|доля; вести|Rate; anführen|比率；率领|معدّل؛ يقود|दर; नेतृत्व करना|taux; mener
+respond|responder|отвечать|antworten; reagieren|回应|يستجيب|जवाब देना|répondre
+alone; Germany|solo; Alemania|один; Германия|allein; Deutschland|独自；德国|وحيد؛ ألمانيا|अकेला; जर्मनी|seul; Allemagne
+number (first, second)|número (primero, segundo)|номер (первый, второй)|Nummer (erster, zweiter)|第（第一、第二）|رقم (الأول، الثاني)|क्रमांक (पहला, दूसरा)|numéro (premier, deuxième)
+master; repair|dominar; reparar|овладевать; чинить|meistern; reparieren|修习；修理|يتقن؛ يصلح|निपुण होना; मरम्मत करना|maîtriser; réparer
+thriving; heap up|próspero; servir a montones|процветающий; накладывать|blühend; aufhäufen|兴盛；盛满|مزدهر؛ يكوّم|फलता-फूलता; ढेर परोसना|florissant; amonceler
+pine|pino|сосна|Kiefer (Baum)|松树|صنوبر|चीड़|pin
+imitate; pattern|imitar; patrón|подражать; узор|nachahmen; Muster|模仿；花样|يقلّد؛ نمط|नक़ल करना; नमूना|imiter; motif
+cry|llorar|плакать|weinen|哭|يبكي|रोना|pleurer
+shake; swing|agitar; balancear|трясти; махать|schütteln; schwingen|摇；挥动|يهزّ؛ يلوّح|हिलाना; झुलाना|secouer; balancer
+era; chronicle|era; crónica|эпоха; летопись|Ära; Chronik|纪元；纪事|حقبة؛ سجلّ تاريخي|युग; इतिवृत्त|ère; chronique
+superfluous|superfluo|излишний|überflüssig|多余|زائد عن الحاجة|फ़ालतू|superflu
+outline; roughly|esbozo; a grandes rasgos|очерк; приблизительно|Umriss; ungefähr|概要；大概|ملخص؛ تقريبًا|रूपरेखा; मोटे तौर पर|aperçu; en gros
+empty; false|vacío; falso|пустой; ложный|leer; falsch|空虚；虚假|فارغ؛ زائف|खाली; झूठा|vide; faux
+bring up; nourish|criar; nutrir|воспитывать; питать|aufziehen; nähren|养育；滋养|يربّي؛ يغذّي|पालना; पोषण करना|élever; nourrir
+illusion|ilusión|иллюзия|Illusion|幻觉|وهم|भ्रम|illusion
+good; virtuous|bueno; virtuoso|добрый; добродетельный|gut; tugendhaft|善良；有德|خيّر؛ فاضل|अच्छा; सदाचारी|bon; vertueux
+govern; unite|gobernar; unificar|править; объединять|regieren; vereinen|统治；统一|يحكم؛ يوحّد|शासन करना; एक करना|gouverner; unir
+propose; carry|proponer; llevar en la mano|предлагать; нести в руке|vorschlagen; in der Hand tragen|提议；提着|يقترح؛ يحمل بيده|प्रस्ताव रखना; हाथ में ले जाना|proposer; porter à la main
+Zen|zen|дзэн|Zen|禅|زن|ज़ेन|zen
+encourage; strive|animar; esforzarse|поощрять; стараться|ermutigen; sich bemühen|鼓励；努力|يشجّع؛ يجتهد|प्रोत्साहित करना; प्रयास करना|encourager; s’efforcer
+season; joint|estación; articulación|время года; сустав|Jahreszeit; Gelenk|季节；关节|فصل؛ مفصل|ऋतु; जोड़|saison; articulation
+tiny; faint|diminuto; tenue|крошечный; слабый|winzig; schwach|微小；微弱|ضئيل؛ خافت|सूक्ष्म; हल्का|infime; ténu
+clique|camarilla|клика|Clique|派阀|زمرة|गुट|clique
+strike; attack|golpear; atacar|ударять; атаковать|schlagen; angreifen|打击；攻击|يضرب؛ يهاجم|प्रहार करना; हमला करना|frapper; attaquer
+scarce; poor|escaso; pobre|скудный; бедный|knapp; arm|缺乏；贫乏|شحيح؛ فقير|कम; ग़रीब|rare; pauvre
+dye|teñir|окрашивать|färben|染|يصبغ|रँगना|teindre
+different|diferente|иной|andersartig|不同；异|مختلف|भिन्न|différent
+criticise|criticar|критиковать|kritisieren|批评|ينتقد|आलोचना करना|critiquer
+infer; push|inferir; empujar|делать вывод; толкать|folgern; schieben|推断；推|يستنتج؛ يدفع|अनुमान लगाना; धकेलना|déduire; pousser
+source; origin|fuente; origen|источник; исток|Quelle; Ursprung|来源；源头|مصدر؛ أصل|स्रोत; उद्गम|source; origine
+inherit; continue|heredar; continuar|наследовать; продолжать|erben; fortführen|继承；继续|يرث؛ يواصل|विरासत पाना; जारी रखना|hériter; poursuivre
+wisteria|glicina|глициния|Glyzinie|紫藤|وستارية|विस्टेरिया|glycine
+demon|demonio|демон|Dämon|鬼|شيطان|राक्षस|démon
+get mixed up|mezclarse; confundirse|перемешаться; затеряться|sich vermischen; durcheinandergeraten|混淆|يختلط عليه|घुल-मिल जाना|se confondre
+cape (headland)|cabo (geográfico)|мыс|Kap (Landspitze)|海角|رأس (أرض بارزة في البحر)|अंतरीप|cap (promontoire)
+perish; destroy|perecer; destruir|гибнуть; уничтожать|untergehen; vernichten|灭亡；毁灭|يهلك؛ يدمّر|नष्ट होना; नाश करना|périr; détruire
+put in order|ordenar|приводить в порядок|ordnen|整理|يرتّب|व्यवस्थित करना|mettre en ordre
+haiku; actor|haiku; actor|хайку; актёр|Haiku; Schauspieler|俳句；演员|هايكو؛ ممثل|हाइकु; अभिनेता|haïku; acteur
+vessel; device|recipiente; aparato|сосуд; прибор|Gefäß; Gerät|器皿；器具|وعاء؛ جهاز|पात्र; उपकरण|récipient; appareil
+excellent|excelente|превосходный|hervorragend|优秀|ممتاز|उत्कृष्ट|excellent
+gentleman; expert|caballero; experto|благородный муж; специалист|Herr; Fachmann|士人；专业人士|رجل نبيل؛ خبير|सज्जन; विशेषज्ञ|gentilhomme; expert
+ring; surroundings|anillo; entorno|кольцо; окружение|Ring; Umgebung|环；周围|حلقة؛ محيط|वलय; परिवेश|anneau; environs
+vote; slip|voto; papeleta|голос; листок|Stimme; Zettel|选票；票据|صوت انتخابي؛ قصاصة|मत; पर्ची|vote; bulletin
+faction; group|facción; grupo|фракция; группа|Fraktion; Gruppe|派别；团体|فصيل؛ جماعة|गुट; समूह|faction; groupe
+catch; arrest|atrapar; arrestar|ловить; арестовывать|fangen; verhaften|抓住；逮捕|يمسك؛ يعتقل|पकड़ना; गिरफ़्तार करना|attraper; arrêter
+evaluate|evaluar|оценивать|bewerten|评价|يقيّم|मूल्यांकन करना|évaluer
+fatten; fertilise|engordar; abonar|откармливать; удобрять|mästen; düngen|变肥；施肥|يسمّن؛ يسمّد|मोटा करना; खाद देना|engraisser; fertiliser
+examine|examinar|проверять; осматривать|prüfen; untersuchen|检查|يفحص|परखना|examiner
+wring; strangle|escurrir; estrangular|выжимать; душить|auswringen; erwürgen|拧；勒|يعصر؛ يخنق|निचोड़ना; गला घोंटना|essorer; étrangler
+judge; examine|juzgar; examinar|судить; рассматривать|urteilen; prüfen|审判；审查|يحكم؛ يدقّق|न्याय करना; जाँचना|juger; examiner
+fellow; colleague|compañero; colega|товарищ; коллега|Kamerad; Kollege|同辈；伙伴|رفيق؛ زميل|साथी; सहकर्मी|compagnon; collègue
+justice; duty|justicia; deber|справедливость; долг|Gerechtigkeit; Pflicht|正义；义务|عدالة؛ واجب|न्याय; कर्तव्य|justice; devoir
+take off; escape|quitarse; escapar|снимать; вырываться|ausziehen; entkommen|脱；逃脱|يخلع؛ يفلت|उतारना; बच निकलना|ôter; s’échapper
+judge; cut cloth|juzgar; cortar tela|судить; кроить|richten; Stoff zuschneiden|裁判；裁剪|يقضي؛ يقصّ القماش|न्याय करना; कपड़ा काटना|juger; couper le tissu
+carry out; give|llevar a cabo; otorgar|осуществлять; подавать|durchführen; spenden|实施；施舍|ينفّذ؛ يمنح|लागू करना; दान देना|exécuter; donner
+health; peace|salud; paz|здоровье; покой|Gesundheit; Friede|健康；安康|صحة؛ سلام|स्वास्थ्य; शांति|santé; paix
+look at; regard|mirar; considerar|смотреть; рассматривать как|ansehen; betrachten als|看；视为|ينظر إلى؛ يعتبر|देखना; मानना|regarder; considérer
+unfold; exhibit|desplegar; exponer|разворачивать; выставлять|entfalten; ausstellen|展开；展览|يبسط؛ يعرض|फैलाना; प्रदर्शित करना|déployer; exposer
+young; childish|joven; infantil|юный; ребяческий|jung; kindisch|幼小；幼稚|صغير؛ طفولي|छोटा; बचकाना|jeune; puéril
+create|crear|создавать|erschaffen|创造|يبدع|सृजन करना|créer
+broad learning; gamble|amplio saber; apostar|обширные знания; азартная игра|breites Wissen; Glücksspiel|博学；赌博|علم واسع؛ يقامر|व्यापक ज्ञान; जुआ|vaste savoir; jeu d’argent
+obey; follow|obedecer; seguir|повиноваться; следовать|gehorchen; folgen|服从；跟随|يطيع؛ يتبع|आज्ञा मानना; अनुसरण करना|obéir; suivre
+troop|tropa|отряд|Truppe|队伍|فرقة|दल|troupe
+bend; yield|doblarse; ceder|сгибаться; уступать|sich beugen; nachgeben|弯曲；屈服|ينثني؛ يستسلم|झुकना; हार मानना|plier; céder
+be puzzled; misguide|desconcertarse; descarriar|быть в замешательстве; сбивать с пути|verwirrt sein; irreführen|迷惑；误导|يحتار؛ يضلّل|उलझन में पड़ना; बहकाना|être perplexe; égarer
+invite; tempt|invitar; tentar|приглашать; соблазнять|einladen; verlocken|邀请；引诱|يدعو؛ يغري|आमंत्रित करना; ललचाना|inviter; tenter
+tighten|apretar|затягивать|festziehen|系紧|يشدّ|कसना|serrer
+press close|apremiar; acercarse|надвигаться; теснить|bedrängen; näher rücken|逼近|يضغط مقتربًا|दबाव डालते पास आना|presser; approcher
+healthy|sano|здоровый|gesund|健康|سليم الصحة|स्वस्थ|en bonne santé
+inlet; big river|ensenada; gran río|залив; большая река|Bucht; großer Fluss|海湾；大河|خليج صغير؛ نهر كبير|खाड़ी; बड़ी नदी|crique; grand fleuve
+hold (an event); urge|celebrar (un acto); apremiar|проводить (мероприятие); торопить|veranstalten; drängen|举办；催促|يقيم (حدثًا)؛ يحثّ|आयोजन करना; उकसाना|organiser (un événement); presser
+examine (a patient)|examinar (a un paciente)|осматривать (больного)|(Patienten) untersuchen|诊察（病人）|يفحص (مريضًا)|(मरीज़ को) देखना|examiner (un patient)
+supervise; urge|supervisar; apremiar|надзирать; понукать|beaufsichtigen; antreiben|监督；督促|يشرف؛ يستحثّ|निगरानी करना; उकसाना|superviser; presser
+street; district|calle; barrio|улица; квартал|Straße; Viertel|街道；街区|شارع؛ حيّ|सड़क; मोहल्ला|rue; quartier
+banquet|banquete|банкет|Bankett|宴会|مأدبة|दावत|banquet
+look over|echar un vistazo|просматривать|durchsehen|浏览|يتصفّح|नज़र डालना|parcourir du regard
+bewitch|hechizar|очаровывать|bezaubern|迷住|يسحر|मोहित करना|envoûter
+leak|filtrarse; gotear|протекать; просачиваться|undicht sein; durchsickern|泄漏|يتسرّب|रिसना|fuir (liquide)
+thirst|sed|жажда|Durst|口渴|عطش|प्यास|soif
+system; lineage|sistema; linaje|система; род|System; Abstammung|系统；谱系|نظام؛ نسب|प्रणाली; वंश|système; lignée
+decorate|decorar|украшать|schmücken|装饰|يزيّن|सजाना|décorer
+take a photo|hacer una foto|фотографировать|fotografieren|拍照|يلتقط صورة|तस्वीर लेना|prendre une photo
+rescue|rescatar|спасать|retten|救援|ينقذ|बचाना|sauver
+inquire|inquirir|расспрашивать|sich erkundigen|询问|يستفسر|पूछताछ करना|s’enquérir
+interest; flourish|interés; prosperar|интерес; подъём|Interesse; aufblühen|兴趣；兴起|اهتمام؛ ينهض|रुचि; उभरना|intérêt; s’épanouir
+defend|defender|оборонять|verteidigen|防卫|يدافع|बचाव करना|défendre
+pay in; put away|pagar; guardar|вносить (плату); убирать на место|einzahlen; wegräumen|缴纳；收纳|يسدّد؛ يحفظ في مكانه|भुगतान जमा करना; रख देना|verser (une somme); ranger
+shoot|disparar|стрелять|schießen|射|يطلق النار|निशाना मारना|tirer
+path; diameter|sendero; diámetro|тропа; диаметр|Pfad; Durchmesser|小路；直径|ممرّ؛ قُطر|पगडंडी; व्यास|sentier; diamètre
+stagnate; stay|estancarse; permanecer|застаиваться; пребывать|stocken; sich aufhalten|停滞；逗留|يركد؛ يمكث|रुक जाना; ठहरना|stagner; séjourner
+virtue|virtud|добродетель|Tugend|德|فضيلة|सद्गुण|vertu
+reach; extend|alcanzar; extenderse|достигать; простираться|erreichen; sich erstrecken|达到；波及|يبلغ؛ يمتدّ|पहुँचना; फैलना|atteindre; s’étendre
+spy|espiar|шпионить|spionieren|侦探|يتجسّس|जासूसी करना|espionner
+resist|resistir|сопротивляться|widerstehen|抵抗|يقاوم|प्रतिरोध करना|résister
+a debt of kindness|deuda de gratitud|долг благодарности|Dankesschuld|恩情|دين المعروف|उपकार का ऋण|dette de gratitude
+bullet; bounce|bala; rebotar|пуля; отскакивать|Kugel (Geschoss); abprallen|子弹；弹起|رصاصة؛ يرتدّ|गोली; उछलना|balle; rebondir
+listen|escuchar|слушать|zuhören|倾听|يستمع|ध्यान से सुनना|écouter
+small coin|moneda pequeña|мелкая монета|kleine Münze|小钱；铜钱|قطعة نقد صغيرة|छोटा सिक्का|menue monnaie
+handle; treat|manejar; tratar|обращаться с; обслуживать|handhaben; behandeln|处理；对待|يتعامل؛ يعالج|संभालना; बरताव करना|manier; traiter
+hold back|contener; abstenerse|сдерживать|zurückhalten|控制；克制|يكبح|रोके रखना|retenir
+lungs|pulmones|лёгкие|Lunge|肺|رئتان|फेफड़े|poumons
+do both|hacer ambas cosas|совмещать|zugleich tun|兼任|يجمع بين أمرين|दोनों काम करना|cumuler
+spit; vomit|escupir; vomitar|плевать; рвать (о рвоте)|spucken; erbrechen|吐；呕吐|يبصق؛ يتقيأ|थूकना; उलटी करना|cracher; vomir
+catch (prey)|cazar (presa)|добывать (добычу)|(Beute) fangen|捕获（猎物）|يصطاد (فريسة)|(शिकार) पकड़ना|capturer (une proie)
+slave|esclavo|раб|Sklave|奴隶|عبد|दास|esclave
+abandon|abandonar|отказываться; бросать|aufgeben|放弃|يتخلّى|त्यागना|abandonner
+potato|patata|картофель; клубень|Kartoffel|薯；芋头|بطاطا|आलू|pomme de terre
+home village|pueblo natal|родная деревня|Heimatdorf|故乡|قرية الأهل|पैतृक गाँव|village natal
+slip; smooth|resbalar; liso|скользить; гладкий|rutschen; glatt|滑；光滑|ينزلق؛ أملس|फिसलना; चिकना|glisser; lisse
+refined; pure|refinado; puro|изысканный; чистый|raffiniert; rein|精致；纯粹|أنيق؛ خالص|परिष्कृत; शुद्ध|raffiné; pur
+leg|pierna|нога|Bein|腿|ساق|टाँग|jambe
+magnet; porcelain|imán; porcelana|магнит; фарфор|Magnet; Porzellan|磁；瓷器|مغناطيس؛ خزف|चुंबक; चीनी मिट्टी|aimant; porcelaine
+alone; orphan|solo; huérfano|одинокий; сирота|einsam; Waise|孤独；孤儿|وحيد؛ يتيم|अकेला; अनाथ|seul; orphelin
+sink; be absorbed|hundirse; absorberse|тонуть; погружаться (в дело)|versinken; vertieft sein|沉没；沉迷|يغرق؛ ينغمس|डूबना; तल्लीन होना|sombrer; être absorbé
+recommend|recomendar|рекомендовать|empfehlen|推荐|يوصي|सिफ़ारिश करना|recommander
+apologise; thank|disculparse; agradecer|извиняться; благодарить|sich entschuldigen; danken|道歉；感谢|يعتذر؛ يشكر|माफ़ी माँगना; धन्यवाद देना|s’excuser; remercier
+wield; conduct|blandir; dirigir (música)|размахивать; дирижировать|schwingen; dirigieren|挥舞；指挥|يلوّح؛ يقود (فرقة)|घुमाना; संचालन करना|brandir; diriger
+settle; reasonable|zanjar; razonable|улаживать; разумный|beilegen; angemessen|妥协；妥当|يسوّي؛ معقول|निपटाना; उचित|régler; raisonnable
+stubborn|terco|упрямый|stur|顽固|عنيد|ज़िद्दी|têtu
+bean|judía; legumbre|боб|Bohne|豆|فول|दाल; फली|haricot
+preside; officer|presidir; funcionario|руководить; чиновник|leiten; Beamter|主持；官员|يترأس؛ موظف مسؤول|संचालन करना; अधिकारी|présider; officier
+carve|tallar; esculpir|вырезать; ваять|schnitzen|雕刻|ينقش|नक़्क़ाशी करना|sculpter
+wade; deal with|vadear; tratar con|переходить вброд; вести дела|waten; verhandeln|涉水；交涉|يخوض؛ يتفاوض|पानी में चलकर पार करना; बातचीत करना|passer à gué; négocier
+building; hut|edificio; cabaña|здание; хижина|Gebäude; Hütte|房舍；棚屋|مبنى؛ كوخ|इमारत; झोपड़ी|bâtiment; cabane
+article; clause|artículo; cláusula|статья; пункт|Artikel; Klausel|条文；条款|مادة (قانونية)؛ بند|अनुच्छेद; धारा|article; clause
+misfortune|desgracia|несчастье|Unglück|厄运|سوء حظ|विपत्ति|malheur
+plan; measure|plan; medida|план; мера|Plan; Maßnahme|策略；对策|خطة؛ إجراء|योजना; उपाय|plan; mesure
+tortoise|tortuga|черепаха|Schildkröte|乌龟|سلحفاة|कछुआ|tortue
+condition; attitude|estado; actitud|состояние; отношение|Zustand; Haltung|状态；态度|حالة؛ موقف|दशा; रवैया|état; attitude
+congratulate|felicitar|поздравлять|gratulieren|祝贺|يهنّئ|बधाई देना|féliciter
+cedar|cedro|криптомерия; кедр|Zeder|杉树|أرز (شجر)|देवदार|cèdre
+trunk; main|tronco; principal|ствол; основной|Stamm; Haupt-|树干；主干|جذع؛ رئيسي|तना; मुख्य|tronc; principal
+soup; juice|sopa; jugo|суп; сок|Suppe; Saft|汤；汁|حساء؛ عصير|सूप; रस|soupe; jus
+flame; inflammation|llama; inflamación|пламя; воспаление|Flamme; Entzündung|火焰；炎症|لهب؛ التهاب|लपट; सूजन|flamme; inflammation
+load; publish|cargar; publicar|грузить; публиковать|laden; abdrucken|装载；刊登|يحمّل؛ ينشر|लादना; छापना|charger; publier
+bear|oso|медведь|Bär|熊|دبّ|भालू|ours
+accuse; appeal|acusar; apelar|обвинять; взывать|anklagen; appellieren|控告；诉说|يتّهم؛ يناشد|आरोप लगाना; अपील करना|accuser; faire appel
+hinder|obstaculizar|мешать|behindern|妨碍|يعيق|बाधा डालना|gêner
+what; Nara|qué; Nara|что; Нара|was; Nara|奈何；奈良|ماذا؛ نارا|क्या; नारा|quoi; Nara
+attack; discuss|atacar; debatir|атаковать; обсуждать|angreifen; erörtern|讨伐；讨论|يهاجم؛ يناقش|आक्रमण करना; चर्चा करना|attaquer; débattre
+sign; collect|señal; recaudar|признак; взимать|Zeichen; einziehen|征兆；征收|علامة؛ يجبي|संकेत; वसूलना|signe; percevoir
+benefit|beneficio|польза; выгода|Nutzen|利益|منفعة|लाभ|bénéfice
+offer up|ofrendar|преподносить|darbringen|奉献|يقدّم قربانًا|अर्पित करना|offrir (en hommage)
+urge|instar|побуждать|drängen|催促|يحثّ|उकसाना|inciter
+performing skill|arte escénico|исполнительское мастерство|Darstellungskunst|技艺；演技|مهارة الأداء|प्रदर्शन-कौशल|art de la scène
+deer|ciervo|олень|Hirsch|鹿|غزال|हिरण|cerf
+fierce|feroz|свирепый|heftig; wild|猛烈|شرس|उग्र|féroce
+search; rope|buscar; cuerda|разыскивать; верёвка|suchen; Seil|搜索；绳索|يبحث؛ حبل|खोज; रस्सी|rechercher; corde
+base (baseball)|base (béisbol)|база (в бейсболе)|Base (Baseball)|垒（棒球）|قاعدة (بيسبول)|बेस (बेसबॉल)|base (baseball)
+melt; finance|fundirse; finanzas|плавиться; финансы|schmelzen; Finanzen|融化；金融|ينصهر؛ مالية|पिघलना; वित्त|fondre; finance
+will; aim|voluntad; propósito|воля; стремление|Wille; Ziel|意志；志向|إرادة؛ هدف|इच्छाशक्ति; लक्ष्य|volonté; but
+ten days; in season|diez días; de temporada|декада; сезонный|zehn Tage; in Saison|旬（十天）；时令|عشرة أيام؛ في موسمه|दस दिन; मौसमी|dix jours; de saison
+be present; face|estar presente; afrontar|присутствовать; стоять перед|anwesend sein; gegenüberstehen|到场；面临|يحضر؛ يواجه|उपस्थित होना; सामना करना|être présent; faire face
+pledge|promesa solemne|обет; договор|Gelöbnis|契约|عهد|प्रतिज्ञा|engagement
+translate; reason|traducir; razón|переводить; причина|übersetzen; Grund|翻译；理由|يترجم؛ سبب|अनुवाद करना; कारण|traduire; raison
+muscle; logic|músculo; lógica|мышца; логика|Muskel; Logik|肌肉；条理|عضلة؛ منطق|मांसपेशी; तर्क|muscle; logique
+reel; repeat|devanar; repetir|наматывать; повторять|aufspulen; wiederholen|缠绕；反复|يلفّ؛ يكرّر|लपेटना; दोहराना|enrouler; répéter
+proclaim|proclamar|провозглашать|verkünden|宣告|يعلن|घोषित करना|proclamer
+on the contrary; reject|al contrario; rechazar|напротив; отклонять|im Gegenteil; zurückweisen|反而；驳回|على العكس؛ يردّ|उलटे; ठुकराना|au contraire; rejeter
+ripe; mature|maduro|спелый; зрелый|reif; ausgereift|成熟；熟|ناضج؛ مكتمل النضج|पका; परिपक्व|mûr; à maturité
+room; tassel|habitación; borla|комната; кисть (украшение)|Zimmer; Quaste|房间；流苏|غرفة؛ شرّابة|कमरा; फुँदना|chambre; gland (ornement)
+fee; wages|tarifa; salario|плата; заработок|Gebühr; Lohn|费用；工钱|أجرة؛ أجور|शुल्क; मज़दूरी|frais; salaire
+precious; noble|valioso; noble|драгоценный; благородный|wertvoll; edel|珍贵；高贵|ثمين؛ نبيل|अनमोल; कुलीन|précieux; noble
+fork in the road|bifurcación|развилка|Weggabelung|岔路|مفترق طريق|दोराहा|bifurcation
+shrink|encoger|сжиматься; садиться (о ткани)|schrumpfen|收缩|ينكمش|सिकुड़ना|rétrécir
+holy|sagrado|святой|heilig|神圣|مقدّس|पवित्र|saint
+rise; thrive|elevarse; prosperar|возвышаться; процветать|sich erheben; gedeihen|隆起；兴隆|يرتفع؛ يزدهر|उभरना; फलना-फूलना|s’élever; prospérer
+chess; shogi|ajedrez; shogi|шахматы; сёги|Schach; Shogi|棋；将棋|شطرنج؛ شوغي|शतरंज; शोगी|échecs; shogi
+abandon; abolish|abandonar; abolir|забрасывать; упразднять|aufgeben; abschaffen|废弃；废除|يهجر؛ يلغي|त्यागना; समाप्त करना|abandonner; abolir
+astringent; reluctant|astringente; reacio|терпкий; неохотный|herb; widerwillig|涩；不情愿|عفص؛ متردّد|कसैला; अनिच्छुक|âpre; réticent
+step on|pisar|наступать|treten auf|踩|يدوس|पैर रखना|marcher sur
+hermit|ermitaño|отшельник|Einsiedler|仙人|ناسك|संन्यासी|ermite
+make amends|compensar; reparar|возмещать; искупать|wiedergutmachen|补偿|يكفّر عن|भरपाई करना|réparer (une faute)
+send; use|enviar; usar|посылать; использовать|schicken; verwenden|派遣；使用|يرسل؛ يستخدم|भेजना; इस्तेमाल करना|envoyer; employer
+leap|saltar|прыгать|springen|跳跃|يقفز|छलाँग लगाना|bondir
+put up (a notice)|colgar (un aviso)|вывешивать (объявление)|(einen Aushang) anbringen|张贴（告示）|يعلّق (إعلانًا)|(सूचना) लगाना|afficher (un avis)
+medicine; agent|medicamento; agente|препарат; средство|Arznei; Mittel|药剂；制剂|دواء؛ مادة فعالة|दवा; कारक|médicament; agent
+name; call|nombre; llamar|название; именовать|Name; nennen|名称；称呼|اسم؛ يسمّي|नाम; पुकारना|nom; appeler
+go round|dar una vuelta|обходить|umhergehen|巡回|يطوف|चक्कर लगाना|faire le tour
+fill; enough|llenar; suficiente|наполнять; достаточный|füllen; genug|充满；充分|يملأ؛ كافٍ|भरना; पर्याप्त|remplir; suffisant
+grow thick|crecer frondoso|густо разрастаться|dicht wachsen|茂盛|ينمو بكثافة|घना उगना|pousser dru
+exempt|eximir|освобождать (от)|befreien (von)|免除|يعفي|छूट देना|dispenser
+transparent|transparente|прозрачный|durchsichtig|透明|شفّاف|पारदर्शी|transparent
+refuse|rechazar|отказывать|verweigern|拒绝|يرفض|इनकार करना|refuser
+next door|al lado|соседний; рядом|nebenan|隔壁|المجاور|पड़ोस में|à côté
+gallop; drive|galopar; conducir|мчаться; гнать|galoppieren; antreiben|奔驰；驱使|يعدو؛ يسوق|सरपट दौड़ना; हाँकना|galoper; conduire
+chant|entonar; recitar|распевать|im Chor sprechen; singen|吟唱|يرتّل|जपना|scander
+rapids; shallows|rápidos; aguas someras|быстрина; мелководье|Stromschnelle; Untiefe|急流；浅滩|منحدر النهر؛ مياه ضحلة|तेज़ धार; उथला पानी|rapides; haut-fond
+expel; exclude|expulsar; excluir|изгонять; исключать|ausstoßen; ausschließen|排出；排除|يطرد؛ يستبعد|निकालना; बाहर रखना|expulser; exclure
+withdraw|retirar|отводить; снимать|zurückziehen|撤回|يسحب|वापस हटाना|retirer
+carry with you|llevar consigo|носить с собой|mit sich führen|携带|يحمل معه|साथ रखना|porter sur soi
+basis; grounds|base; fundamento|основание; обоснование|Basis; Grundlage|根据；依据|أساس؛ سند|आधार; प्रमाण|base; fondement
+firefly|luciérnaga|светлячок|Glühwürmchen|萤火虫|يراعة|जुगनू|luciole
+dive; lurk|bucear; acechar|нырять; таиться|tauchen; lauern|潜水；潜伏|يغوص؛ يتربّص|गोता लगाना; घात में रहना|plonger; se tapir
+fist|puño|кулак|Faust|拳头|قبضة|मुट्ठी|poing
+humanity; kindness|humanidad; bondad|человечность; доброта|Menschlichkeit; Güte|仁；仁慈|إنسانية؛ طيبة|मानवता; दया|humanité; bonté
+invade|invadir|вторгаться|eindringen|侵犯|يغزو|आक्रमण करके घुसना|envahir
+overcome|superar; vencer|преодолевать|überwinden|克服|يتغلّب على|जीत पाना|surmonter
+shake|sacudir|качать; трясти|schütteln|摇动|يهزّ|हिलाना|secouer
+wise; philosophy|sabio; filosofía|мудрый; философия|weise; Philosophie|明智；哲学|حكيم؛ فلسفة|बुद्धिमान; दर्शन|sage; philosophie
+scorch; be impatient|chamuscar; impacientarse|подгорать; торопиться|anbrennen; ungeduldig sein|烧焦；焦急|يحرق قليلًا؛ يتلهّف|झुलसना; अधीर होना|roussir; s’impatienter
+mourning; lose|luto; perder|траур; терять|Trauer; verlieren|丧事；丧失|حداد؛ يفقد|शोक; खोना|deuil; perdre
+example; range|ejemplo; alcance|образец; диапазон|Vorbild; Bereich|范例；范围|مثال؛ مدى|उदाहरण; दायरा|exemple; étendue
+firm; solid|firme; sólido|крепкий; прочный|fest; solide|坚固；坚实|متين؛ صلب|मज़बूत; ठोस|ferme; solide
+liver; vital|hígado; vital|печень; жизненно важный|Leber; wesentlich|肝脏；关键|كبد؛ حيوي|जिगर; अत्यावश्यक|foie; vital
+arc|arco (curva)|дуга|Bogen (Kurve)|弧|قوس|चाप|arc
+tear; split|rasgar; partirse|разрывать; раскалывать|reißen; spalten|撕裂；裂开|يمزق؛ ينشقّ|फाड़ना; चिरना|déchirer; fendre
+raise; deep-fry|izar; freír|поднимать; жарить во фритюре|hochheben; frittieren|扬起；油炸|يرفع؛ يقلي|ऊपर उठाना; तलना|hisser; frire
+purify; study room|purificar; estudio|очищать; кабинет|reinigen; Studierzimmer|斋戒；书斋|يطهّر؛ غرفة مكتب|शुद्ध करना; अध्ययन-कक्ष|purifier; cabinet de travail
+dew; expose|rocío; revelar|роса; обнажать|Tau; enthüllen|露水；暴露|ندى؛ يكشف|ओस; उघाड़ना|rosée; dévoiler
+for a while|por un rato|некоторое время|eine Weile|暂时|لبعض الوقت|कुछ देर|un moment
+pasture|pastizal|пастбище|Weide (für Vieh)|牧场|مرعى|चरागाह|pâturage
+cheerful; clear|alegre; claro|бодрый; ясный|heiter; klar|开朗；明朗|مبتهج؛ صافٍ|प्रसन्न; साफ़|gai; clair
+analyse|analizar|анализировать|analysieren|分析|يحلّل|विश्लेषण करना|analyser
+lagoon|laguna|лагуна|Lagune|潟湖|بحيرة ساحلية|लैगून|lagune
+might; dignity|poderío; dignidad|мощь; достоинство|Macht; Würde|威力；威严|هيبة؛ وقار|पराक्रम; गरिमा|puissance; dignité
+investigate; twist|indagar; trenzar|расследовать; скручивать|untersuchen; drehen|纠察；绞合|يحقّق؛ يفتل|जाँच करना; बटना|enquêter; tordre
+edge; ties|borde; vínculos|край; узы|Rand; Bande|边缘；缘分|حافة؛ روابط|किनारा; नाता|bord; liens
+tribute|tributo|дань|Tribut|贡品|جزية|कर; भेंट|tribut
+distance|distancia|расстояние|Abstand|距离|مسافة|दूरी|distance
+be proud|enorgullecerse|гордиться|stolz sein|自豪|يفتخر|गर्व करना|être fier
+obstruct|obstruir|препятствовать|hemmen|阻碍|يعرقل|रोड़ा अटकाना|entraver
+comfort|consolar|утешать|trösten|安慰|يواسي|सांत्वना देना|consoler
+sticky|pegajoso|липкий|klebrig|黏|لزج|चिपचिपा|collant
+cordial|cordial|сердечный; радушный|herzlich|恳切|ودّي|हार्दिक|cordial
+deceive|engañar|обманывать|täuschen|欺骗|يخدع|धोखा देना|tromper
+store up|almacenar|запасать|aufspeichern|积蓄|يخزّن|संचय करना|stocker
+use up; exhaust|agotar; consumir|исчерпывать; истощать|aufbrauchen; erschöpfen|用尽；竭尽|يستنفد؛ ينهك|ख़त्म करना; पूरा लगा देना|épuiser; user jusqu’au bout
+peaceful|pacífico|мирный|friedlich|安泰|مسالم|शांतिपूर्ण|paisible
+threaten|amenazar|угрожать|bedrohen|威胁|يهدّد|धमकाना|menacer
+nourishing|nutritivo|питательный|nahrhaft|滋养|مغذٍّ|पौष्टिक|nourrissant
+hemp; numb|cáñamo; entumecido|конопля; онемевший|Hanf; taub (gefühllos)|麻；麻木|قنّب؛ خدِر|सन; सुन्न|chanvre; engourdi
+hearth; furnace|hogar (fuego); horno|очаг; печь|Feuerstelle; Ofen|炉子；熔炉|موقد؛ فرن|चूल्हा; भट्ठी|âtre; fourneau
+slanting|inclinado|косой; наклонный|schräg|倾斜|مائل|तिरछा|oblique
+koto; harp|koto; arpa|кото; арфа|Koto; Harfe|琴；竖琴|كوتو؛ قيثارة|कोतो; वीणा|koto; harpe
+cover; overturn|cubrir; volcar|накрывать; опрокидывать|bedecken; umkippen|覆盖；颠覆|يغطّي؛ يقلب|ढकना; पलटना|couvrir; retourner
+a tiny measure|medida diminuta|крошечная мера длины|winziges Maß|寸（极短的长度）|مقياس صغير جدًا|बहुत छोटी नाप|toute petite mesure
+separate|separar; aislar|отделять|trennen; absondern|隔开|يفصل|अलग करना|séparer
+dragon|dragón|дракон|Drache|龙|تنين|ड्रैगन|dragon
+vulgar; customs|vulgar; costumbres|вульгарный; обычаи|vulgär; Bräuche|俗气；风俗|مبتذل؛ عادات|फूहड़; रीति-रिवाज|vulgaire; coutumes
+moisten|humedecer|увлажнять|befeuchten|滋润|يرطّب|नम करना|humecter
+wing|ala|крыло|Flügel|翅膀|جناح|पंख|aile
+decline; weaken|decaer; debilitarse|приходить в упадок; слабеть|verfallen; schwächer werden|衰落；衰弱|يتدهور؛ يضعف|पतन होना; कमज़ोर पड़ना|décliner; s’affaiblir
+endure; sneak|soportar; colarse|терпеть; красться|ertragen; schleichen|忍耐；潜入|يتحمّل؛ يتسلّل|सहना; चुपके से जाना|endurer; se faufiler
+skilful|hábil|искусный|geschickt|巧妙|ماهر|कुशल|habile
+peach|melocotón|персик|Pfirsich|桃子|خوخ|आड़ू|pêche
+no good; pack horse|inútil; caballo de carga|негодный; вьючная лошадь|nichts wert; Packpferd|没用；驮马|لا فائدة منه؛ حصان حمولة|बेकार; लद्दू घोड़ा|bon à rien; cheval de bât
+amusement|diversión|развлечение|Vergnügen|娱乐|تسلية|मनोरंजन|divertissement
+correct (a text)|corregir (un texto)|исправлять (текст)|(einen Text) korrigieren|订正（文字）|يصحّح (نصًّا)|(लेख) सुधारना|corriger (un texte)
+ladle; the Dipper|cazo; la Osa Mayor|ковш; Большая Медведица|Schöpfkelle; Großer Wagen|斗；北斗七星|مغرفة؛ الدبّ الأكبر|कलछी; सप्तर्षि|louche; la Grande Ourse
+pierce|perforar|пронзать|durchbohren|贯穿|يخترق|भेदना|percer
+vermilion|bermellón|киноварь; алый|Zinnoberrot|朱红|قرمزي زنجفري|सिंदूरी|vermillon
+chain; close|cadena; cerrar|цепь; запирать|Kette; verschließen|锁链；封锁|سلسلة؛ يغلق|ज़ंजीर; बंद करना|chaîne; fermer
+swell|hincharse|раздуваться|anschwellen|膨胀|ينتفخ|फूलना|gonfler
+pear|pera|груша|Birne|梨|كمّثرى|नाशपाती|poire
+meet by chance|encontrarse por azar|случайно встретить|zufällig begegnen|偶遇|يلتقي صدفة|संयोग से मिलना|rencontrer par hasard
+I (said by men)|yo (dicho por hombres)|я (мужская речь)|ich (von Männern gesagt)|我（男性用语）|أنا (يقولها الرجال)|मैं (पुरुष बोलते हैं)|je (dit par les hommes)
+fine; slender|fino; esbelto|тонкий; изящный|fein; schlank|纤细；苗条|دقيق؛ رشيق|महीन; छरहरा|fin; svelte
+set in place|colocar en su sitio|устанавливать на место|fest aufstellen|安放|يثبّت في مكانه|जमाकर रखना|installer en place
+ordinary people|gente común|простой народ|einfache Leute|平民|عامة الناس|आम लोग|gens du peuple
+cannon|cañón|пушка|Kanone|大炮|مدفع|तोप|canon
+cruel; harsh|cruel; severo|жестокий; суровый|grausam; hart|残酷；严酷|قاسٍ؛ شديد|क्रूर; कठोर|cruel; dur
+offer; serve|ofrendar; servir|подносить; служить|darbringen; dienen|奉上；侍奉|يقدّم؛ يخدم|अर्पण करना; सेवा करना|offrir; servir
+spear|lanza|копьё|Speer|矛|رمح|भाला|lance
+head for|dirigirse a|направляться к|sich begeben nach|奔赴|يتوجّه إلى|की ओर जाना|se rendre à
+stiffen; be absorbed|agarrotarse; enfrascarse|затекать; увлекаться|sich versteifen; sich vertiefen|僵硬；专注|يتيبّس؛ ينهمك|अकड़ना; तल्लीन होना|se raidir; se passionner
+hunt|cazar|охотиться|jagen|狩猎|يصيد|शिकार करना|chasser
+be stuck; extreme|estar en un aprieto; extremo|зайти в тупик; предел|festsitzen; äußerst|穷困；极限|يعلق في ضيق؛ أقصى|फँस जाना; चरम|être acculé; extrême
+dare|atreverse|осмеливаться|wagen|敢于|يجرؤ|साहस करना|oser
+come true|hacerse realidad|сбываться|in Erfüllung gehen|实现（愿望）|يتحقّق|सच होना|se réaliser
+gaze|contemplar|любоваться; всматриваться|den Blick schweifen lassen|眺望|يتأمل بنظره|निहारना|contempler
+overflow; excess|desbordar; exceso|переливаться через край; чрезмерность|überfluten; Übermaß|泛滥；过度|يفيض؛ إفراط|उमड़ना; अति|déborder; excès
+table; outstanding|mesa; sobresaliente|стол; выдающийся|Tisch; herausragend|桌子；卓越|طاولة؛ بارز|मेज़; विशिष्ट|table; éminent
+code; classic|código; clásico|кодекс; классика|Kodex; Klassiker|法典；经典|مدوّنة؛ أثر كلاسيكي|संहिता; शास्त्रीय|code; classique
+risk; brave|arriesgar; desafiar|рисковать; бросать вызов|riskieren; trotzen|冒险；冒着|يخاطر؛ يتحدّى|जोखिम उठाना; सामना करना|risquer; braver
+black ink|tinta china|чёрная тушь|schwarze Tusche|墨|حبر أسود|काली स्याही|encre noire
+right; just so|correcto; justo así|верно; именно так|richtig; genau so|正确；是|صواب؛ هكذا تمامًا|सही; ठीक ऐसा|juste; exactement
+demon; magic|demonio; magia|демон; магия|Dämon; Magie|魔鬼；魔法|شيطان؛ سحر|राक्षस; जादू|démon; magie
+dormitory|residencia (estudiantes)|общежитие|Wohnheim|宿舍|سكن جماعي|छात्रावास|foyer; internat
+insect; elder|insecto; mayor|насекомое; старший|Insekt; älterer|昆虫；兄长|حشرة؛ الأكبر سنًّا|कीट; ज्येष्ठ|insecte; aîné
+tray; Bon festival|bandeja; festival de Bon|поднос; праздник Бон|Tablett; Bon-Fest|托盘；盂兰盆节|صينية؛ مهرجان بون|थाली; बोन उत्सव|plateau; fête de Bon
+space; mid-air|espacio; en el aire|космос; в воздухе|Weltraum; in der Luft|宇宙；空中|فضاء؛ في الهواء|अंतरिक्ष; अधर|espace; en l’air
+ridge; building|cumbrera; edificio|конёк крыши; корпус|Dachfirst; Gebäude|屋脊；栋|قمة السقف؛ مبنى|छत की मुँडेर; इमारत|faîte; bâtiment
+put on (shoes); carry out|calzarse; cumplir|обувать; исполнять|anziehen (Schuhe); ausführen|穿（鞋）；履行|ينتعل؛ ينفّذ|(जूते) पहनना; निभाना|chausser; accomplir
+peaceful; rather|apacible; más bien|спокойный; скорее|friedlich; vielmehr|安宁；宁可|هادئ؛ بالأحرى|शांत; बल्कि|paisible; plutôt
+pupil of the eye|pupila del ojo|зрачок|Pupille|瞳孔|بؤبؤ العين|आँख की पुतली|pupille de l’œil
+smelly|maloliente|вонючий|stinkend|臭|كريه الرائحة|बदबूदार|malodorant
+tax; lease|impuesto; arrendar|налог; аренда|Steuer; pachten|租税；租赁|ضريبة؛ يستأجر|कर; पट्टा|impôt; louer à bail
+raise; hold (an event)|levantar; celebrar (un acto)|поднимать; проводить (мероприятие)|heben; (Veranstaltung) abhalten|举起；举行|يرفع؛ يقيم (حدثًا)|उठाना; आयोजित करना|lever; tenir (un événement)
+plan; scheme|planear; tramar|планировать; замышлять|planen; aushecken|企划；图谋|يخطّط؛ يدبّر|योजना बनाना; साज़िश|projeter; manigancer
+habit; quirk|hábito; manía|привычка; причуда|Angewohnheit; Eigenart|习惯；癖好|عادة؛ طبع غريب|आदत; सनक|habitude; manie
+help; support|ayudar; apoyar|помогать; поддерживать|helfen; unterstützen|援助；支援|يساعد؛ يساند|सहायता; समर्थन|aider; soutenir
+refine; train|refinar; entrenar|закалять; тренировать|veredeln; trainieren|冶炼；锻炼|يصقل المعدن؛ يدرّب|परिष्कृत करना; अभ्यास कराना|affiner; entraîner
+look after; watch|cuidar; vigilar|ухаживать; наблюдать|pflegen; zusehen|看护；看|يعتني؛ يراقب|देखभाल करना; देखना|soigner; veiller
+emperor|emperador|император|Kaiser|皇帝|إمبراطور|सम्राट|empereur
+chrysanthemum|crisantemo|хризантема|Chrysantheme|菊花|أقحوان|गुलदाउदी|chrysanthème
+shares; stump|acciones; tocón|акции; пень|Aktien; Baumstumpf|股份；树桩|أسهم؛ جذع مقطوع|शेयर; ठूँठ|actions; souche
+smash|hacer añicos|разбивать вдребезги|zerschmettern|粉碎|يحطّم|चूर करना|fracasser
+shadow; image|sombra; imagen|тень; изображение|Schatten; Bild|影子；影像|ظلّ؛ صورة|परछाईं; छवि|ombre; image
+willow|sauce|ива|Weide (Baum)|柳树|صفصاف|बेद; विलो|saule
+assistant|ayudante|помощник|Gehilfe|辅佐|مساعد|सहायक|assistant
+fresh; vivid|fresco; vívido|свежий; яркий|frisch; lebhaft|新鲜；鲜明|طازج؛ زاهٍ|ताज़ा; चटकीला|frais; vif
+measure; a foot|medida; un pie|мера; фут|Maß; ein Fuß|尺度；尺|مقياس؛ قدم|नाप; फ़ुट|mesure; un pied
+belong to|pertenecer a|принадлежать к|gehören zu|属于|ينتمي إلى|से संबंधित होना|appartenir à
+sorrow|pesar; tristeza|печаль|Kummer|悲哀|حزن|दुख|chagrin
+hide|esconder|прятать|verstecken|隐藏|يخفي|छिपाना|cacher
+lip|labio|губа|Lippe|嘴唇|شفة|होंठ|lèvre
+grant; teach|otorgar; enseñar|даровать; преподавать|verleihen; lehren|授予；传授|يمنح؛ يعلّم|प्रदान करना; सिखाना|accorder; enseigner
+go; past|ir; pasado|идти туда; былое|hingehen; vergangen|前往；过往|يذهب؛ ماضٍ|जाना; बीता हुआ|aller; passé
+old woman|anciana|старуха|alte Frau|老太婆|عجوز (امرأة)|बूढ़ी औरत|vieille femme
+reason; late (dead)|razón; difunto|причина; покойный|Grund; verstorben|缘故；已故|سبب؛ الراحل|कारण; स्वर्गीय|raison; feu (défunt)
+grudge|rencor|обида; злоба|Groll|怨恨|ضغينة|मनमुटाव|rancune
+self; ego|uno mismo; ego|сам; эго|Selbst; Ego|自己；自我|ذات؛ أنا|स्वयं; अहं|soi; ego
+take a rest|tomar un descanso|отдыхать|Rast machen|休息|يأخذ استراحة|विश्राम करना|se reposer
+violent; intense|violento; intenso|бурный; интенсивный|heftig; intensiv|激烈；强烈|عنيف؛ شديد|उग्र; तीव्र|violent; intense
+insert|insertar|вставлять|einfügen|插入|يُدرج|घुसाना|insérer
+strange; suspicious|extraño; sospechoso|странный; подозрительный|seltsam; verdächtig|奇怪；可疑|غريب؛ مريب|अजीब; संदिग्ध|étrange; suspect
+cook rice|cocer arroz|варить рис|Reis kochen|煮饭|يطبخ الأرز|चावल पकाना|cuire du riz
+refreshing|refrescante|освежающий|erfrischend|清爽|منعش|ताज़गी भरा|rafraîchissant
+weave|tejer (tela)|ткать|weben|织|ينسج|कपड़ा बुनना|tisser
+take up (a job)|incorporarse (a un empleo)|приступать (к работе)|(eine Stelle) antreten|就任（工作）|يتولّى (وظيفة)|(काम) सँभालना|prendre (un poste)
+symptom|síntoma|симптом|Symptom|症状|عَرَض (مرضي)|लक्षण|symptôme
+snake|serpiente|змея|Schlange|蛇|ثعبان|साँप|serpent
+bowl; pot|cuenco; maceta|миска; горшок|Schale; Topf|钵；花盆|وعاء؛ أصيص|कटोरा; गमला|bol; pot
+strange; exquisite|curioso; exquisito|странный; изысканный|sonderbar; erlesen|奇妙；美妙|غريب؛ بديع|विचित्र; उत्तम|curieux; exquis
+starve|morir de hambre|голодать|hungern|饥饿|يجوع|भूखों मरना|mourir de faim
+watch over|vigilar|надзирать|überwachen|监视|يراقب|निगरानी रखना|surveiller
+ride a horse|montar a caballo|ездить верхом|reiten|骑马|يركب الخيل|घुड़सवारी करना|monter à cheval
+remember|recordar|вспоминать; помнить|sich erinnern|记忆|يتذكّر|याद करना|se souvenir
+male; heroic|macho; heroico|самец; героический|männlich; heldenhaft|雄性；英勇|ذكر؛ بطولي|नर; वीर|mâle; héroïque
+shine|resplandecer|сиять|strahlen|闪耀|يتألّق|जगमगाना|resplendir
+tower; cabinet|torre; gabinete|башня; кабинет министров|Turm; Kabinett|楼阁；内阁|برج؛ مجلس وزراء|मीनार; मंत्रिमंडल|tour; cabinet (ministériel)
+squad; group|escuadra; grupo|отделение; группа|Trupp; Gruppe|班；小组|فصيلة؛ مجموعة|टोली; समूह|escouade; groupe
+tense; tight|tenso; apretado|напряжённый; тугой|angespannt; straff|紧张；紧|متوتّر؛ مشدود|तना हुआ; कसा|tendu; serré
+chess piece; colt|pieza de ajedrez; potro|шахматная фигура; жеребёнок|Schachfigur; Fohlen|棋子；小马|قطعة شطرنج؛ مهر|शतरंज का मोहरा; बछेड़ा|pièce d’échecs; poulain
+noisy; fuss|ruidoso; alboroto|шумный; суматоха|laut; Aufruhr|吵闹；骚动|صاخب؛ ضجة|शोरगुल भरा; हंगामा|bruyant; agitation
+purple|morado|фиолетовый|lila; violett|紫色|بنفسجي|बैंगनी|violet
+vow|jurar|клясться|schwören|发誓|يُقسم|शपथ लेना|jurer
+arrest; stick to|detener; aferrarse|задерживать; упорно держаться|festnehmen; festhalten an|拘留；拘泥|يعتقل؛ يتمسّك بـ|हिरासत में लेना; अड़े रहना|arrêter; s’en tenir à
+grand; mighty|grandioso; poderoso|роскошный; могучий|prächtig; mächtig|豪华；强大|فخم؛ جبّار|भव्य; शक्तिशाली|grandiose; puissant
+foundation stone|piedra angular|краеугольный камень|Grundstein|基石|حجر الأساس|नींव का पत्थर|pierre de fondation
+model; appraise|modelo; tasar|образец; оценивать|Vorbild; begutachten|借鉴；鉴定|قدوة؛ يثمّن|आदर्श; परख करना|modèle; expertiser
+crane (bird)|grulla|журавль|Kranich|鹤|كركي (طائر)|सारस|grue (oiseau)
+be surprised|sorprenderse|удивляться|sich wundern; erschrecken|吃惊|يتفاجأ|चकित होना|être surpris
+mow; cut|segar; cortar|косить; стричь|mähen; schneiden|割；剪|يجزّ؛ يقصّ|घास काटना; काटना|faucher; tailler
+lament|lamentarse|скорбеть; сетовать|klagen|叹息|ينوح|विलाप करना|se lamenter
+sturdy|robusto|крепкий; стойкий|robust|刚强|متين البنية|मज़बूत|robuste
+pulse; vein|pulso; vena|пульс; жила|Puls; Ader|脉搏；血管|نبض؛ وريد|नब्ज़; शिरा|pouls; veine
+nun|monja|монахиня|Nonne|尼姑|راهبة|भिक्षुणी|nonne
+order; preface|orden; prefacio|порядок; предисловие|Reihenfolge; Vorwort|次序；序言|ترتيب؛ مقدّمة|क्रम; प्रस्तावना|ordre; préface
+boil; simmer|hervir; cocer a fuego lento|варить; тушить|kochen; köcheln|煮；炖|يسلق؛ يطهو على نار هادئة|उबालना; धीमी आँच पर पकाना|bouillir; mijoter
+to be (old)|ser (arcaico)|быть (стар.)|sein (alt)|是（古语）|يكون (قديم)|होना (पुराना)|être (ancien)
+keep (animals)|criar (animales)|держать (животных)|(Tiere) halten|饲养（动物）|يربّي (حيوانات)|(पशु) पालना|élever (des animaux)
+plot|conspirar|замышлять|sich verschwören|谋划|يتآمر|षड्यंत्र रचना|comploter
+soar|elevarse volando|взмывать|emporschweben|翱翔|يحلّق|ऊँचा उड़ना|s’envoler
+hang down|colgar hacia abajo|свисать|herabhängen|下垂|يتدلّى|लटकना|pendre
+majesty; palace steps|majestad; gradas del palacio|величество; ступени дворца|Majestät; Palaststufen|陛下；宫殿台阶|جلالة؛ درج القصر|महाराज; महल की सीढ़ियाँ|majesté; marches du palais
+pigeon|paloma|голубь|Taube|鸽子|حمامة|कबूतर|pigeon
+loyal|leal|верный|treu|忠诚|وفيّ|वफ़ादार|loyal
+mulberry|morera|шелковица|Maulbeerbaum|桑树|توت (شجر)|शहतूत|mûrier
+manor|señorío; finca|поместье|Landgut|庄园|ضيعة|जागीर|manoir
+spread|ampliar|расширять|ausweiten|扩展|يوسّع|फैलाना|étendre
+inferior|inferior|низший; худший|unterlegen|低劣|أدنى|घटिया|inférieur
+handle; operate|manejar; operar|управлять; работать с|handhaben; bedienen|操纵；操作|يتحكم؛ يشغّل|संचालित करना; चलाना|manier; faire fonctionner
+Italy; that|Italia; aquel|Италия; тот|Italien; jener|意大利；那|إيطاليا؛ ذاك|इटली; वह|Italie; celui-là
+lotus|loto|лотос|Lotus|莲花|لوتس|कमल|lotus
+honour publicly|honrar públicamente|публично отмечать заслуги|öffentlich ehren|表彰|يكرّم علنًا|सार्वजनिक सम्मान करना|honorer publiquement
+vague; desert|vago; desierto|смутный; пустыня|vage; Wüste|模糊；沙漠|مبهم؛ صحراء|अस्पष्ट; रेगिस्तान|vague; désert
+clear; bright|claro; luminoso|ясный; светлый|klar; hell|明亮；清楚|واضح؛ مضيء|स्पष्ट; उजला|clair; lumineux
+rot|pudrirse|гнить|verfaulen|腐烂|يتعفّن|सड़ना|pourrir
+rambling; cartoon|divagante; cómic|бессвязный; комикс|weitschweifig; Comic|漫无边际；漫画|مسترسل بلا نظام؛ رسوم هزلية|बेसिलसिला; कॉमिक|décousu; bande dessinée
+do; for the sake of|hacer; en aras de|делать; ради|tun; um … willen|做；为了|يفعل؛ من أجل|करना; के लिए|faire; pour le bien de
+consult|consultar|советоваться|um Rat fragen|咨询|يستشير|परामर्श करना|consulter
+patterned silk|seda estampada|узорчатый шёлк|gemusterte Seide|绫（有花纹的丝绸）|حرير منقوش|बूटेदार रेशम|soie à motifs
+prison|prisión|тюрьма|Gefängnis|监狱|سجن|कारागार|prison
+inscription|inscripción|надпись|Inschrift|铭文|نقش كتابي|अभिलेख|inscription
+sudden breeze|brisa repentina|внезапный порыв ветра|plötzliche Brise|飒（忽起的风）|نسمة مفاجئة|अचानक हवा का झोंका|brise soudaine
+drunk|borracho|пьяный|betrunken|醉|سكران|नशे में|ivre
+flip; translate|dar la vuelta; traducir|переворачивать; переводить|umdrehen; übersetzen|翻转；翻译|يقلب؛ يترجم|पलटना; अनुवाद करना|retourner; traduire
+falcon|halcón|сокол|Falke|隼|صقر|बाज़|faucon
+leave behind|dejar atrás|оставлять после себя|hinterlassen|遗留|يخلّف وراءه|पीछे छोड़ना|laisser derrière soi
+empress|emperatriz|императрица|Kaiserin|皇后|إمبراطورة|सम्राज्ञी|impératrice
+inn; restaurant|posada; restaurante|постоялый двор; ресторан|Gasthaus; Restaurant|亭；餐馆|نُزل؛ مطعم|सराय; रेस्तराँ|auberge; restaurant
+carp|carpa|карп|Karpfen|鲤鱼|شبّوط|कार्प मछली|carpe
+pick; point out|coger (fruta); señalar|срывать; указывать|pflücken; hinweisen auf|采摘；指出|يقطف؛ يشير إلى|तोड़ना; इंगित करना|cueillir; signaler
+scarlet|escarlata|алый|scharlachrot|绯红|قرمزي|लाल सुर्ख़|écarlate
+core; nuclear|núcleo; nuclear|ядро; ядерный|Kern; nuklear|核心；核|نواة؛ نووي|मूल; नाभिकीय|noyau; nucléaire
+burial mound|túmulo funerario|курган|Grabhügel|坟丘|تلّ جنائزي|समाधि का टीला|tumulus
+harbour|puerto|гавань|Hafen|港口|مرفأ|बंदरगाह|port
+cave|cueva|пещера|Höhle|洞穴|كهف|गुफ़ा|grotte
+maintain; fibre|mantener; fibra|поддерживать; волокно|aufrechterhalten; Faser|维持；纤维|يحافظ على؛ ليف|बनाए रखना; रेशा|maintenir; fibre
+foreign; barbarian|extranjero; bárbaro|чужеземный; варвар|fremd; Barbar|外来的；胡人|أجنبي؛ بربري|विदेशी; बर्बर|étranger; barbare
+horizon; limit|horizonte; límite|горизонт; предел|Horizont; Grenze|天际；尽头|أفق؛ حدّ|क्षितिज; सीमा|horizon; limite
+hollyhock|malvarrosa|мальва|Stockrose|蜀葵|خطمي|गुलख़ैरा|rose trémière
+epidemic|epidemia|эпидемия|Seuche|疫病|وباء|महामारी|épidémie
+carry out; hold on|ejecutar; aferrarse|исполнять; держаться за|ausführen; festhalten|执行；执着|ينفّذ؛ يتشبّث|कार्यान्वित करना; पकड़े रहना|exécuter; s’accrocher
+fast horse|caballo veloz|быстрый конь; скакун|schnelles Pferd|骏马|حصان سريع|तेज़ घोड़ा|cheval rapide
+shave; cut down|afeitar; recortar|строгать; урезать|abhobeln; kürzen|削；削减|يكشط؛ يقلّص|छीलना; घटाना|raboter; réduire
+understand|comprender|понимать; входить в положение|Verständnis haben|谅解|يتفهّم|समझना|comprendre
+county; district|condado; distrito|уезд; округ|Landkreis; Bezirk|郡；县|مقاطعة؛ ناحية|काउंटी; ज़िला|comté; district
+jasmine|jazmín|жасмин|Jasmin|茉莉|ياسمين|चमेली|jasmin
+explain|explicar|объяснять|erklären|解释|يفسّر|व्याख्या करना|expliquer
+avoid|evitar|избегать|vermeiden|避免|يتجنّب|बचना|éviter
+flatter; the sound “a”|adular; el sonido «a»|льстить; звук «а»|schmeicheln; der Laut „a“|阿谀；“a”音|يتملّق؛ الصوت «ا»|चापलूसी करना; «अ» ध्वनि|flatter; le son « a »
+pregnant|embarazada|беременная|schwanger|怀孕|حامل|गर्भवती|enceinte
+apricot|albaricoque|абрикос|Aprikose|杏|مشمش|ख़ुबानी|abricot
+call out|llamar a voces|громко звать|laut rufen|呼唤|يصيح مناديًا|पुकारना|appeler à voix haute
+madder red|rojo de rubia|красный (краситель из марены)|Krapprot|茜红|أحمر الفوّة|मजीठ लाल|rouge garance
+noble lady|dama noble|знатная дама|edle Dame|贵妇|سيدة نبيلة|कुलीन महिला|dame noble
+bring about; do|ocasionar; hacer|вызывать; делать|herbeiführen; tun|致使；做|يسبّب؛ يفعل|कारण बनना; करना|provoquer; faire
+bookmark|marcapáginas|закладка|Lesezeichen|书签|علامة كتاب|पुस्तक-चिह्न|marque-page
+play music|tocar música|играть музыку|musizieren|演奏|يعزف|संगीत बजाना|jouer de la musique
+chaste; faithful|casto; fiel|целомудренный; верный|keusch; treu|贞洁；忠贞|عفيف؛ مخلص|पतिव्रता; निष्ठावान|chaste; fidèle
+accompany|acompañar|сопровождать|begleiten|陪伴|يرافق|साथ देना|accompagner
+whirlpool|remolino|водоворот|Strudel|漩涡|دوّامة|भँवर|tourbillon
+join; put together|unir; juntar|соединять; объединять|vereinigen; zusammenlegen|合并；并在一起|يدمج؛ يضمّ|मिलाना; एक साथ रखना|joindre; réunir
+this; of (old)|esto; de (arcaico)|это; (стар. показатель родительного падежа)|dies; von (alt)|此；之（古语）|هذا؛ أداة إضافة (قديم)|यह; का (पुराना)|ceci; de (ancien)
+mercy; love|misericordia; amor|милосердие; любовь|Barmherzigkeit; Liebe|慈悲；慈爱|رحمة؛ محبة|दया; प्रेम|miséricorde; amour
+consider|tener en cuenta|принимать во внимание|bedenken|考虑|يراعي|ध्यान में रखना|prendre en considération
+hang; stake|colgar; apostar|висеть; ставить на кон|hängen; einsetzen|悬挂；悬赏|يتدلّى؛ يراهن بـ|लटकाना; दाँव लगाना|suspendre; mettre en jeu
+sparkle of a gem|destello de una gema|блеск самоцвета|Funkeln eines Edelsteins|玉的光彩|بريق جوهرة|रत्न की चमक|éclat d’une gemme
+mound|montículo|насыпь; холмик|Erdhügel|冢；土堆|رابية|टीला|tertre
+fall into; defect|caer en; defecto|впадать; изъян|hineingeraten; Mangel|陷入；缺陷|يقع في؛ عيب|फँसना; दोष|tomber dans; défaut
+draw; depict|dibujar; representar|рисовать; изображать|zeichnen; darstellen|描画；描写|يرسم؛ يصوّر|चित्र बनाना; चित्रण करना|dessiner; dépeindre
+board; tray|tablero; bandeja|доска; поднос|Brett; Tablett|盘；棋盘|لوح؛ صينية|पट्ट; थाली|plateau de jeu; plat
+embrace|estrechar en brazos|заключать в объятия|umfassen|拥抱|يحتضن|आलिंगन करना|étreindre
+maple|arce|клён|Ahorn|枫树|قيقب|मेपल|érable
+provide; bribe|proveer; soborno|снабжать; взятка|versorgen; bestechen|供应；贿赂|يموّن؛ رشوة|प्रबंध करना; रिश्वत|pourvoir; soudoyer
+good omen|buen augurio|доброе предзнаменование|gutes Omen|吉兆|فأل حسن|शुभ शकुन|bon présage
+how …! (old)|¡qué…! (arcaico)|как …! (стар.)|wie …! (alt)|哉（古语感叹）|ما أ…! (قديم)|कितना …! (पुराना)|comme … ! (ancien)
+tempt; hint|incitar; insinuar|подстрекать; намекать|anstiften; andeuten|唆使；暗示|يحرّض؛ يلمّح|उकसाना; संकेत करना|inciter; suggérer
+deep blue; pale|azul profundo; pálido|тёмно-синий; бледный|tiefblau; bleich|苍蓝；苍白|أزرق داكن؛ شاحب|गहरा नीला; पीला पड़ा|bleu profond; blême
+snatch|arrebatar|отнимать; выхватывать|entreißen|夺取|يخطف|छीनना|arracher
+fragrant|fragante|благоухающий|duftend|芬芳|عبِق|सुगंधित|parfumé
+shell; armour; A|caparazón; armadura; A|панцирь; доспехи; А|Panzer; Rüstung; A|甲壳；铠甲；甲|قوقعة؛ درع؛ أ|कवच; ज़िरह; ए|carapace; armure; A
+constant|constante|постоянный|beständig|恒常|ثابت|स्थिर|constant
+worth it|que vale la pena|стоящий усилий|lohnend|值得|يستحق العناء|सार्थक|qui en vaut la peine
+catalpa; printing block|catalpa; plancha de imprenta|катальпа; печатная доска|Trompetenbaum; Druckstock|梓树；印版|كتلبة؛ لوح طباعة|कैटल्पा; छपाई का ठप्पा|catalpa; planche d’impression
+rice plant|planta de arroz|рис (растение)|Reispflanze|稻子|نبتة الأرز|धान का पौधा|plant de riz
+moist; kind|húmedo; bondadoso|влажный; добрый|feucht; gütig|润泽；优厚|نديّ؛ لطيف|गीला; दयालु|humide; bienveillant
+give way; hand over|ceder; traspasar|уступать; передавать|nachgeben; abtreten|让步；转让|يتنازل؛ ينقل الملكية|रास्ता देना; सौंपना|céder; transmettre
+rising sun|sol naciente|восходящее солнце|aufgehende Sonne|旭日|شمس مشرقة|उगता सूरज|soleil levant
+lazy; inertia|perezoso; inercia|ленивый; инерция|träge; Trägheit|懒惰；惰性|كسول؛ خمول|आलसी; जड़ता|paresseux; inertie
+item; clause|punto; cláusula|пункт; статья|Punkt; Klausel|项目；条款|بند؛ فقرة|मद; धारा|point; clause
+dazzling fabric|tela deslumbrante|ослепительная ткань|schillernder Stoff|绚丽的织物|قماش باهر|चमचमाता कपड़ा|étoffe éclatante
+steel|acero|сталь|Stahl|钢|فولاذ|इस्पात|acier
+sweetfish|ayu (pez de río)|аю (речная рыба)|Ayu (Süßwasserfisch)|香鱼|سمك الأيو النهري|आयु मछली|ayu (poisson de rivière)
+look back|mirar atrás|оглядываться|zurückblicken|回顾|ينظر إلى الوراء|मुड़कर देखना|regarder en arrière
+pure; clean|puro; limpio|чистый; непорочный|rein; sauber|纯净；洁净|نقيّ؛ نظيف|शुद्ध; साफ़|pur; propre
+warn|amonestar|предостерегать|ermahnen|告诫|يحذّر|सावधान करना|mettre en garde
+follow|seguir|следовать|folgen|跟随|يتبع|पीछे चलना|suivre
+sign of the boar|signo del jabalí|знак Кабана|Zeichen des Ebers|亥（猪）|برج الخنزير البري|सूअर राशि|signe du sanglier
+quick; sensitive|rápido; sensible|быстрый; чуткий|flink; empfindlich|敏捷；敏感|سريع؛ حسّاس|फुर्तीला; संवेदनशील|vif; sensible
+spread out|extender por el suelo|расстилать|ausbreiten|铺开|يفرش|बिछाना|étendre au sol
+red; with care|rojo; con esmero|красный; тщательно|rot; sorgfältig|丹红；精心|أحمر؛ بعناية|लाल; ध्यान से|rouge; avec soin
+rocky shore|costa rocosa|скалистый берег|felsige Küste|礁石海岸|شاطئ صخري|चट्टानी तट|rivage rocheux
+permit|permitir|разрешать|erlauben|允许|يأذن|अनुमति देना|autoriser
+latitude|latitud|широта|Breitengrad|纬度|خط العرض|अक्षांश|latitude
+multiply|multiplicarse|размножаться|sich vermehren|繁殖|يتكاثر|वंश बढ़ाना|se multiplier
+collide|chocar|сталкиваться|zusammenstoßen|冲撞|يصطدم|टकराना|entrer en collision
+sign of the rabbit|signo del conejo|знак Кролика|Zeichen des Hasen|卯（兔）|برج الأرنب|खरगोश राशि|signe du lapin
+open; reveal|abrir; revelar|раскрывать; обнародовать|öffnen; offenbaren|披开；披露|يفتح؛ يُظهر|खोलना; प्रकट करना|ouvrir; révéler
+honour|honor|честь|Ehre|荣誉|شرف|सम्मान|honneur
+sign of the ox|signo del buey|знак Быка|Zeichen des Ochsen|丑（牛）|برج الثور (الصيني)|बैल राशि|signe du bœuf
+brocade|brocado|парча|Brokat|锦缎|ديباج|ज़रीदार कपड़ा|brocart
+associate; quasi-|asociado; cuasi-|младший; квази-|beigeordnet; quasi-|准；准于|مشارك؛ شبه|सह-; अर्ध|associé; quasi-
+pierce through; all the way|atravesar; hasta el final|пронизывать; до самого конца|durchdringen; bis zum Ende|贯彻；彻底|ينفذ؛ حتى النهاية|आर-पार जाना; अंत तक|transpercer; jusqu’au bout
+set aside; measure|dejar de lado; medida|отставить; мера|beiseitelegen; Maßnahme|搁置；措施|يضع جانبًا؛ إجراء|अलग रखना; उपाय|mettre de côté; mesure
+keep company|hacer compañía|составлять компанию|Gesellschaft leisten|陪伴；作伴|يؤنس|साथ बैठना|tenir compagnie
+admonish|reprender con consejo|наставлять|zurechtweisen|谕告；劝诫|ينصح مؤنّبًا|समझाना-बुझाना|sermonner
+aubergine|berenjena|баклажан|Aubergine|茄子|باذنجان|बैंगन|aubergine
+arrive; utmost|llegar; sumo|доходить; наивысший|gelangen; äußerst|到达；极致|يصل؛ أقصى حدّ|पहुँचना; परम|parvenir; suprême
+leader|líder|предводитель|Anführer|魁首|قائد|अगुआ|chef de file
+board; load|embarcar; cargar|садиться на борт; грузить|an Bord gehen; verladen|搭乘；装载|يصعد إلى المركبة؛ يحمّل|सवार होना; लादना|embarquer; charger
+fake|falso|поддельный|gefälscht|伪造的|مزيّف|नक़ली|faux
+victory song|canto de victoria|победная песнь|Siegeslied|凯歌|نشيد النصر|विजय गीत|chant de victoire
+commander|comandante|командующий|Oberbefehlshaber|统帅|قائد الجيش|सेनापति|commandant
+fragrance|fragancia|благоухание|Wohlgeruch|馨香|شذا|ख़ुशबू|fragrance
+grip|agarrar|сжимать; хватать|greifen|握|يقبض|मुट्ठी में पकड़ना|empoigner
+birch|abedul|берёза|Birke|桦树|بتولا|भोजपत्र वृक्ष|bouleau
+kidnap|secuestrar|похищать (людей)|entführen|拐骗|يختطف|अपहरण करना|kidnapper
+pivot; hinge|pivote; bisagra|ось; шарнир|Angelpunkt; Scharnier|枢纽；门轴|محور؛ مفصلة|धुरी; क़ब्ज़ा|pivot; charnière
+thatch reed|junco para techar|тростник для кровли|Schilf fürs Dach|茅草|قصب التسقيف|छप्पर की घास|chaume
+merit; medal|mérito; medalla|заслуга; орден|Verdienst; Orden|功勋；勋章|استحقاق؛ وسام|पराक्रम; पदक|mérite; médaille
+upright|íntegro|прямой; честный|aufrecht|刚直|مستقيم الخلق|खरा; ईमानदार|intègre
+net|red|сеть|Netz|网|شبكة|जाल|filet
+crest; pattern|blasón; dibujo|герб; узор|Wappen; Muster|纹章；花纹|شعار؛ نقش|कुलचिह्न; बूटा|blason; motif
+smile gently|sonreír dulcemente|мягко улыбаться|sanft lächeln|莞尔|يبتسم برفق|मंद मुस्कान|sourire doucement
+taste; interest|gusto; interés|вкус; интерес|Geschmack; Interesse|趣味；兴趣|ذوق؛ اهتمام|रुचि; रस|goût; intérêt
+wholesale|al por mayor|оптовый|Großhandel|批发|بالجملة|थोक|en gros (commerce)
+crag|peñasco|утёс|Felsklippe|巉岩|صخرة شاهقة|बड़ी खड़ी चट्टान|roc escarpé
+mountain peak|pico de montaña|горная вершина|Berggipfel|山岳|قمة جبل|पर्वत शिखर|sommet de montagne
+column; railing|columna; barandilla|колонка; перила|Spalte; Geländer|栏目；栏杆|عمود (صحيفة)؛ درابزين|स्तंभ; रेलिंग|colonne; rambarde
+glad|contento|радостный|froh|高兴|مسرور|ख़ुश|content
+punish|castigar|наказывать|bestrafen|惩罚|يعاقب|दंड देना|punir
+stray; let slip|desviarse; dejar escapar|отклоняться; упускать|abschweifen; entgehen lassen|散逸；错失|يشرد؛ يُفلت|भटकना; हाथ से जाने देना|s’égarer; laisser échapper
+resolute|resuelto|решительный|entschlossen|坚毅|حازم|दृढ़|résolu
+rub|frotar|тереть|reiben|摩擦|يفرك|रगड़ना|frotter
+visible; evident|visible; evidente|видимый; явный|sichtbar; offenkundig|显现；明显|مرئي؛ جليّ|दृश्य; ज़ाहिर|visible; manifeste
+solemn|solemne|торжественный|feierlich|肃穆|مهيب|गंभीर|solennel
+gist; tasty|esencia; sabroso|суть; вкусный|Kernaussage; lecker|要旨；美味|فحوى؛ لذيذ|सार; स्वादिष्ट|teneur; savoureux
+illness; swift|enfermedad; veloz|болезнь; стремительный|Krankheit; geschwind|疾病；疾速|مرض؛ سريع|रोग; तेज़|maladie; rapide
+mandarin tree|mandarino|мандариновое дерево|Mandarinenbaum|橘树|شجرة اليوسفي|नारंगी का पेड़|mandarinier
+sing; folk song|cantar; canción popular|петь; народная песня|singen; Volkslied|歌唱；民谣|يغنّي؛ أغنية شعبية|गाना; लोकगीत|chanter; chanson populaire
+go smoothly|marchar bien|идти гладко|glatt verlaufen|亨通|يسير بسلاسة|सुचारु चलना|bien se dérouler
+sickle|hoz|серп|Sichel|镰刀|منجل|हँसिया|faucille
+bud; sprout|brote; yema|почка; росток|Knospe; Spross|芽；萌芽|برعم؛ نبتة|कली; अंकुर|bourgeon; pousse
+put right|enderezar; rectificar|исправлять; выправлять|berichtigen|匡正|يقوّم|ठीक करना; सुधारना|redresser
+narrate; confer|narrar; conferir|повествовать; жаловать|erzählen; verleihen|叙述；授予|يروي؛ يمنح|वर्णन करना; प्रदान करना|narrer; conférer
+clear water|agua clara|прозрачная вода|klares Wasser|清澈的水|ماء صافٍ|साफ़ पानी|eau limpide
+unhurried|sin prisas|неторопливый|gemächlich|悠然|متمهّل|इत्मीनान भरा|sans hâte
+high; Emperor Yao|elevado; emperador Yao|высокий; император Яо|erhaben; Kaiser Yao|高；帝尧|عالٍ؛ الإمبراطور ياو|ऊँचा; सम्राट याओ|élevé; empereur Yao
+calm; suppress|calmar; reprimir|успокаивать; подавлять|beruhigen; niederschlagen|镇静；镇压|يهدّئ؛ يقمع|शांत करना; दबाना|calmer; réprimer
+evil; bad luck|maligno; mala suerte|злой; невезение|böse; Pech|凶恶；凶兆|شرّ؛ نحس|दुष्ट; अशुभ|mauvais; malchance
+paulownia|paulonia|павловния|Paulownie|梧桐；泡桐|بولونيا (شجر)|पॉलोनिया|paulownia
+fine; beautiful|excelente; bello|прекрасный; красивый|vortrefflich; schön|佳；美好|رائع؛ جميل|बढ़िया; सुंदर|excellent; beau
+young lady|señorita|барышня|junge Dame|小姐|آنسة|युवती|jeune fille
+rejoice|regocijarse|ликовать|frohlocken|欢庆|يبتهج|आनंद मनाना|exulter
+mourn|llorar una muerte|скорбеть по умершему|trauern um|哀悼|يندب|शोक मनाना|pleurer un mort
+naked|desnudo|голый|nackt|裸体|عارٍ|नग्न|nu
+marrow|médula|костный мозг|Knochenmark|骨髓|نخاع|मज्जा|moelle
+water parsley|perejil japonés|омежник (зелень)|Wasserfenchel; Seri|水芹|بقدونس الماء|जल-अजवाइन|persil japonais
+shade|sombra; penumbra|тень; затенённое место|Schatten|阴；背阴处|ظلّ|छाया|ombre
+accumulate|acumular|накапливаться|sich anhäufen|累积|يتراكم|जमा होते जाना|accumuler
+spirit; ghost|espíritu; fantasma|дух; призрак|Seele; Gespenst|灵魂；幽灵|روح؛ شبح|आत्मा; भूत|esprit; fantôme
+heal|sanar|исцелять|heilen|治愈|يشفي|घाव भरना; आरोग्य करना|guérir
+dark gem; nine|gema oscura; nueve|тёмный самоцвет; девять|dunkler Edelstein; neun|黑色美玉；九|جوهرة داكنة؛ تسعة|गहरा रत्न; नौ|gemme sombre; neuf
+earn|ganarse (dinero)|зарабатывать|verdienen|赚钱|يكسب المال|कमाना|gagner (de l’argent)
+enclosure; outline|recinto; contorno|ограда; контур|Umfriedung; Umriss|城郭；轮廓|سور؛ خطوط خارجية|घेरा; रूपरेखा|enceinte; contour
+chestnut|castaña|каштан|Kastanie|栗子|كستناء|शाहबलूत|châtaigne
+mad|loco|безумный|wahnsinnig|疯狂|مجنون|पागल|fou
+guest of honour|invitado de honor|почётный гость|Ehrengast|贵宾|ضيف الشرف|सम्मानित अतिथि|invité d’honneur
+the game of go|el juego del go|игра го|das Go-Spiel|围棋|لعبة غو|गो खेल|le jeu de go
+monk’s robe|hábito de monje|монашеское одеяние|Mönchsgewand|袈裟|رداء الراهب|भिक्षु का चोग़ा|robe de moine
+faint; ghostly|tenue; fantasmal|смутный; призрачный|schwach; geisterhaft|幽微；幽灵般|خافت؛ شبحي|धुँधला; भुतहा|vague; fantomatique
+jade tablet|tablilla de jade|нефритовая табличка|Jadetafel|玉圭|لوح من اليشم|जेड की पट्टिका|tablette de jade
+forge; train|forjar; entrenar|ковать; тренировать|schmieden; trainieren|锻造；锻炼|يطرق المعدن؛ يدرّب|गढ़ना; प्रशिक्षण देना|forger; entraîner
+blink; instant|parpadear; instante|моргать; мгновение|blinzeln; Augenblick|眨眼；瞬间|يرمش؛ لحظة|पलक झपकना; क्षण|cligner; instant
+katsura tree|árbol katsura|багрянник (дерево кацура)|Katsurabaum|桂树|شجرة كاتسورا|कात्सुरा वृक्ष|arbre katsura
+circulate|circular|циркулировать|zirkulieren|循环|يدور في حلقة|परिसंचरण करना|circuler
+be silent|callarse|молчать|schweigen|沉默|يصمت|चुप रहना|se taire
+straw bag|saco de paja|соломенный мешок|Strohsack|草袋|كيس من القش|पुआल का बोरा|sac de paille
+five; squad|cinco; escuadra|пять; отряд|fünf; Trupp|五；队伍|خمسة؛ فرقة|पाँच; टोली|cinq; escouade
+rub out; powder|borrar frotando; polvo|стирать; порошок|ausreiben; Pulver|抹去；粉末|يمحو؛ مسحوق|पोंछ देना; चूर्ण|effacer; poudre
+hang across; erect|tender un puente; erigir|перекидывать; возводить|überspannen; errichten|架设；搭起|يمدّ فوق؛ ينصب|आर-पार डालना; खड़ा करना|jeter en travers; ériger
+parasol tree|parasol chino (árbol)|фирмиана (дерево)|Schirmbaum|梧桐树|شجرة المظلة الصينية|चीनी छाता-वृक्ष|parasol chinois (arbre)
+plug; cork|tapón; corcho|затычка; пробка|Stöpsel; Korken|塞子；软木塞|سدادة؛ فلّينة|डाट; कॉर्क|bonde; bouchon
+swindle|estafar|мошенничать|betrügen|诈骗|يحتال|ठगना|escroquer
+coral|coral|коралл|Koralle|珊瑚|مرجان|मूँगा|corail
+beat; clap|compás; dar palmadas|такт; хлопать|Takt; klatschen|节拍；拍手|إيقاع؛ يصفّق|ताल; ताली बजाना|battement; applaudir
+crash|estrellarse|падать; разбиваться|abstürzen|坠落|يتحطّم ساقطًا|गिरकर टूटना|s’écraser
+delay; still|demora; aún|отсрочка; всё ещё|Aufschub; noch immer|犹豫；仍然|إمهال؛ لا يزال|विलंब; अब भी|délai; encore
+as if; like|como si; como|как будто; подобно|als ob; wie|如同；像|كأنّ؛ مثل|मानो; जैसा|comme si; tel
+preside; manage|presidir; dirigir|председательствовать; ведать|leiten; verwalten|主宰；主持|يترأس؛ يدير|अध्यक्षता करना; प्रबंधन|présider; diriger
+money; notes|dinero; billetes|деньги; банкноты|Geld; Scheine|货币；纸币|نقود؛ أوراق نقدية|मुद्रा; नोट|monnaie; billets
+lonely; quiet|solitario; silencioso|одинокий; тихий|einsam; still|寂寞；寂静|موحش؛ هادئ|सूना; शांत|esseulé; silencieux
+broad; spread|amplio; difundir|широкий; распространять|weit; verbreiten|宏大；弘扬|واسع؛ ينشر|विशाल; फैलाना|vaste; répandre
+sew|coser|шить|nähen|缝|يخيط|सिलना|coudre
+give; old China|dar; China antigua (Wu)|давать; древний Китай (У)|geben; altes China (Wu)|给；吴国|يعطي؛ الصين القديمة (وو)|देना; प्राचीन चीन (वू)|donner; Chine ancienne (Wu)
+humiliate|humillar|унижать|demütigen|羞辱|يُذلّ|अपमानित करना|humilier
+vast|inmenso|необъятный|unermesslich weit|浩大|شاسع|अपार|immense
+swift|veloz|стремительный|geschwind|迅速|خاطف السرعة|शीघ्र|prompt
+colouring|colorido|расцветка|Farbgebung|色彩|تلوين|रंग-बिरंगापन|coloris
+grain; cereal|grano; cereal|зерно; злаки|Korn; Getreide|谷物|حبوب؛ غلال|अन्न; अनाज|grain; céréale
+great bird; wild goose|ave grande; ganso salvaje|большая птица; дикий гусь|großer Vogel; Wildgans|鸿；大雁|طائر كبير؛ إوزّة برية|बड़ा पक्षी; जंगली हंस|grand oiseau; oie sauvage
+endure|aguantar|выносить; терпеть|aushalten|忍受|يصبر على|बर्दाश्त करना|endurer
+imperial tomb|tumba imperial|императорская гробница|Kaisergrab|皇陵|ضريح إمبراطوري|शाही मक़बरा|tombeau impérial
+craggy|escarpado|скалистый; кручёный|schroff|嵯峨|وعر|ऊबड़-खाबड़|escarpé
+cultivate|cultivar|возделывать|kultivieren|栽培|يزرع|खेती करना|cultiver
+abuse; our humble|abuso; nuestro (humilde)|злоупотребление; наш (скромно)|Missstand; unser (bescheiden)|弊病；敝（谦称）|إساءة؛ خاصتنا (بتواضع)|कुप्रथा; हमारा (विनम्र)|abus; notre (humble)
+accomplish|lograr|выполнять; достигать|vollbringen|完成；达成|يُنجز|सिद्ध करना|accomplir
+draw out|extraer; sacar|извлекать|herausziehen|抽出|يستخلص|निकालना|tirer; extraire
+have control over|tener bajo control|иметь в ведении|zuständig sein für|管辖|يسيطر على|अधिकार में रखना|avoir sous son contrôle
+new moon|luna nueva|новолуние|Neumond|朔（新月）|محاق|अमावस्या|nouvelle lune
+realise|darse cuenta|осознавать; прозревать|erkennen; begreifen|领悟|يدرك|बोध होना|prendre conscience
+string (of a bow)|cuerda (de arco)|тетива|Sehne (des Bogens)|弓弦|وتر (القوس)|(धनुष की) डोरी|corde (d’un arc)
+clear land|roturar tierras|осваивать земли|Land urbar machen|开垦|يستصلح أرضًا|भूमि को खेती योग्य बनाना|défricher
+bamboo grass|bambú enano|низкорослый бамбук|Bambusgras|小竹；竹叶|خيزران قزم|बौना बाँस|bambou nain
+take in; act for|absorber; actuar en nombre de|усваивать; действовать за|aufnehmen; stellvertretend handeln|摄取；代理|يمتصّ؛ ينوب عن|ग्रहण करना; की ओर से कार्य करना|absorber; agir au nom de
+marsh; fifth month|pantano; quinto mes|болото; пятый месяц|Sumpf; fünfter Monat|沼泽；五月|مستنقع؛ الشهر الخامس|दलदल; पाँचवाँ महीना|marais; cinquième mois
+soak|remojar|замачивать|einweichen|浸泡|ينقع|भिगोना|tremper
+squeeze|exprimir|выжимать|auspressen|榨|يعصر|निचोड़ना|presser
+pale; faint|pálido; tenue|бледный; слабый|blass; schwach|淡；清淡|باهت؛ خفيف|फीका; हल्का|pâle; léger
+you (old)|tú (arcaico)|ты (стар.)|du (alt)|尔（古语：你）|أنت (قديم)|तू (पुराना)|toi (ancien)
+monument|monumento|памятник|Denkmal|纪念碑|نصب تذكاري|स्मारक|monument
+sow seeds|sembrar|сеять|säen|播种|يبذر|बीज बोना|semer
+army officer|oficial del ejército|армейский офицер|Offizier|尉官|ضابط في الجيش|सेना अधिकारी|officier de l’armée
+conquer|conquistar|завоёвывать|erobern|征服|يفتح (بلادًا)|जीतना|conquérir
+evening tide|marea vespertina|вечерний прилив|Abendflut|夕潮|مدّ المساء|शाम का ज्वार|marée du soir
+craftsman|artesano|ремесленник|Handwerker|工匠|حِرفي|कारीगर|artisan
+think of fondly|recordar con cariño|вспоминать с нежностью|liebevoll gedenken|怀念|يتذكّر بحنين|प्यार से याद करना|se rappeler avec tendresse
+encourage|alentar|поощрять|fördern; ermutigen|奖励；鼓励|يشجّع|प्रोत्साहन देना|encourager
+robber|ladrón; bandido|разбойник|Räuber|盗贼|لصّ|डाकू|brigand
+gauze|gasa|газ (ткань)|Gaze|纱|شاش|जाली का कपड़ा|gaze
+ladle; tenth of a gō|cazo; décima parte de un gō|ковшик; десятая часть го|Schöpfkelle; Zehntel eines Gō|勺；十分之一合|مغرفة؛ عُشر الغو|कलछी; गो का दसवाँ भाग|louche; dixième d’un gō
+tank; tub|tanque; cuba|резервуар; чан|Tank; Bottich|槽；水槽|خزّان؛ حوض|टंकी; नाँद|réservoir; cuve
+sandbank; continent|banco de arena; continente|отмель; материк|Sandbank; Kontinent|沙洲；大洲|ضفة رملية؛ قارة|रेतीला टापू; महाद्वीप|banc de sable; continent
+court|tribunal; corte|двор (суд, дворец)|Hof (Gericht, Palast)|朝廷；法庭|بلاط؛ محكمة|दरबार; अदालत|cour (tribunal, palais)
+cut down|talar|вырубать|fällen|砍伐|يقطع (شجرًا)|काट गिराना|abattre
+pickle|encurtir|солить; мариновать|einlegen (Gemüse)|腌渍|يخلّل|अचार डालना|mariner
+finish building|terminar una obra|завершать строительство|einen Bau vollenden|竣工|يُتمّ البناء|निर्माण पूरा करना|achever une construction
+two mats of floor|dos tatamis de superficie|площадь в два татами|Fläche von zwei Tatami|坪（两张榻榻米）|مساحة حصيرتي تاتامي|दो तातामी जितना फ़र्श|surface de deux tatamis
+drift|ir a la deriva|дрейфовать|treiben|漂流|ينجرف|बहते जाना|dériver
+Emperor Shun; hibiscus|emperador Shun; hibisco|император Шунь; гибискус|Kaiser Shun; Hibiskus|帝舜；木槿|الإمبراطور شون؛ كركديه|सम्राट शुन; गुड़हल|empereur Shun; hibiscus
+track; rut|vía; rodada|путь; колея|Gleis; Spur|轨道；车辙|مسار؛ أثر العجلات|पटरी; लीक|voie; ornière
+pure; kind|puro; amable|чистый; добрый|rein; gütig|淳朴；敦厚|نقيّ؛ طيّب|निर्मल; दयालु|pur; bienveillant
+net; gauze|red; gasa|сеть; тонкая ткань|Netz; Gaze|罗网；薄纱|شبكة؛ قماش رقيق|जाल; महीन कपड़ा|filet; gaze
+be roused|enardecerse|воодушевляться|sich aufraffen|奋起|يتحمّس|जोश में आना|s’enflammer
+forgive|perdonar|прощать|verzeihen|宽恕|يصفح|क्षमा करना|pardonner
+look up; revere|mirar hacia arriba; venerar|смотреть вверх; почитать|aufblicken; verehren|仰望；敬仰|ينظر إلى أعلى؛ يجلّ|ऊपर देखना; श्रद्धा रखना|lever les yeux; vénérer
+quick; victory|ágil; victoria|проворный; победа|flink; Sieg|敏捷；胜利|سريع؛ نصر|फुर्तीला; विजय|prompt; victoire
+brew|elaborar (bebida)|варить (напитки)|brauen|酿造|يخمّر (شرابًا)|(मदिरा) बनाना|brasser
+grand; robust|grandioso; robusto|величественный; крепкий|großartig; robust|壮丽；强壮|عظيم؛ قويّ|भव्य; हृष्ट-पुष्ट|grandiose; vigoureux
+iris|iris|ирис|Schwertlilie|菖蒲|سوسن|आइरिस|iris
+banana plant|platanera|банановое растение|Bananenstaude|芭蕉|نبتة الموز|केले का पौधा|bananier
+clause; goodwill|cláusula; buena voluntad|статья договора; доброжелательность|Klausel; Wohlwollen|条款；诚意|بند؛ حسن نيّة|धारा; सद्भावना|clause; bienveillance
+carry; transport|acarrear; transportar|перевозить; транспортировать|befördern; transportieren|搬运；运输|يحمل؛ ينقل|ढोना; परिवहन|porter; transporter
+shout at|gritar a alguien|прикрикнуть|anbrüllen|大声呵斥|يصرخ في|डाँटना|crier sur
+rich harvest|cosecha abundante|богатый урожай|reiche Ernte|丰收|محصول وفير|भरपूर फ़सल|récolte abondante
+womb|útero|матка; утроба|Mutterleib|子宫；胎|رحم|गर्भ|utérus
+mysterious; dark|misterioso; oscuro|таинственный; тёмный|geheimnisvoll; dunkel|玄妙；黑色|غامض؛ داكن|रहस्यमय; गहरा|mystérieux; sombre
+ferment|fermentar|бродить; ферментировать|gären|发酵|يتخمّر|ख़मीर उठना|fermenter
+compensate|indemnizar|возмещать ущерб|entschädigen|赔偿|يعوّض|मुआवज़ा देना|indemniser
+hazel|avellano|лещина; орешник|Haselnuss|榛子|بندق|हेज़ल|noisetier
+fall into bad ways|ir por mal camino|сбиться с пути|auf Abwege geraten|堕落|ينحرف خلقيًا|बुरी राह पर पड़ना|mal tourner
+spout; erupt|brotar a chorro; entrar en erupción|бить струёй; извергаться|sprudeln; ausbrechen|喷出；喷发|يتدفّق بقوة؛ يثور|फूट निकलना; ज्वालामुखी फटना|jaillir; entrer en éruption
+Qin dynasty|dinastía Qin|династия Цинь|Qin-Dynastie|秦朝|سلالة تشين|छिन वंश|dynastie Qin
+bump; convex|protuberancia; convexo|выступ; выпуклый|Ausbuchtung; konvex|凸起；凸|نتوء؛ محدّب|उभार; उत्तल|bosse; convexe
+jade green|verde jade|нефритово-зелёный|jadegrün|翠绿|أخضر يشمي|जेड हरा|vert jade
+dent; concave|abolladura; cóncavo|вмятина; вогнутый|Delle; konkav|凹陷；凹|انبعاج؛ مقعّر|गड्ढा; अवतल|creux; concave
+weight; spindle|pesa; huso|гирька; веретено|Gewicht; Spindel|秤砣；纺锤|ثقل؛ مغزل|बटखरा; तकला|poids; fuseau
+state; display|exponer; mostrar|излагать; выставлять|darlegen; auslegen|陈述；陈列|يصرّح؛ يعرض|कथन करना; प्रदर्शन|exposer; étaler
+lapis lazuli|lapislázuli|лазурит|Lapislazuli|琉璃；青金石|لازورد|लाजवर्द|lapis-lazuli
+bulk; swell|volumen; crecer (agua)|объём; прибывать|Umfang; anschwellen|体积；上涨|حجم؛ يتزايد|आयतन; बढ़ना|volume; enfler
+biased; lean|sesgado; inclinarse|предвзятый; крениться|voreingenommen; sich neigen|偏颇；偏斜|متحيّز؛ يميل|पक्षपाती; झुकना|partial; pencher
+sulphur|azufre|сера|Schwefel|硫磺|كبريت|गंधक|soufre
+great (scholar)|gran (erudito)|великий (учёный)|großer (Gelehrter)|硕（大学者）|كبير (العلماء)|महान (विद्वान)|grand (érudit)
+pig iron|arrabio|чугун|Roheisen|生铁|حديد غفل|कच्चा लोहा|fonte brute
+lazy; boast|holgazán; presumir|ленивый; хвастаться|faul; prahlen|怠慢；自夸|متراخٍ؛ يتباهى|सुस्त; डींग मारना|indolent; se vanter
+lazy; neglect|perezoso; descuidar|ленивый; пренебрегать|faul; vernachlässigen|懒惰；疏忽|كسول؛ يُهمل|आलसी; लापरवाही करना|paresseux; négliger
+avoid; mourn|evitar; guardar luto|избегать; соблюдать траур|meiden; trauern|忌讳；服丧|يتجنّب؛ يحدّ|परहेज़ करना; शोक मनाना|éviter; porter le deuil
+bring together|reunir en uno|сводить воедино|zusammenführen|综合|يجمع معًا|एकत्र करना|réunir
+run into (trouble)|toparse con (problemas)|попасть (в беду)|(in Schwierigkeiten) geraten|遭遇（困难）|يصادف (متاعب)|(मुसीबत) में पड़ना|tomber sur (des ennuis)
+rush about|correr de un lado a otro|метаться; носиться|umherhetzen|奔走|يندفع هنا وهناك|भाग-दौड़ करना|courir en tous sens
+eyebrow paint|pintura de cejas|краска для бровей|Augenbrauenfarbe|黛（画眉颜料）|كحل الحواجب|भौंहों का रंग|fard à sourcils
+possessive; “of”|posesivo; «de»|притяжательная частица; «чей»|besitzanzeigend; „von“|表示所属；“的”|للملكية؛ «لـ»|संबंधसूचक; «का»|possessif; « de »
+tolerant|tolerante|терпимый; великодушный|tolerant|宽容|متسامح|उदार|tolérant
+sea bream|besugo|морской лещ|Meerbrasse|鲷鱼|دنيس (سمك)|सी-ब्रीम मछली|dorade
+enjoy; receive|disfrutar; recibir|наслаждаться; получать|genießen; empfangen|享受；享有|يتمتّع؛ يتلقى|आनंद लेना; पाना|jouir de; recevoir
+hawk|gavilán; azor|ястреб|Habicht|鹰|باز|शिकरा|faucon; autour
+feudal domain|dominio feudal|феодальное владение|Lehnsgebiet|藩|إقطاعية|सामंती रियासत|domaine féodal
+shop; pave|tienda; pavimentar|лавка; мостить|Laden; pflastern|店铺；铺路|دكّان؛ يعبّد|दुकान; सड़क पक्की करना|boutique; paver
+peck|picotear|клевать|picken|啄|ينقر|चोंच मारना|picorer
+polish a gem|pulir una gema|шлифовать самоцвет|einen Edelstein schleifen|琢磨玉石|يصقل جوهرة|रत्न तराशना|polir une gemme
+miserable|desdichado|жалкий; ужасный|elend|悲惨|بائس|दयनीय|misérable
+free; only|gratis; solo|бесплатно; только|gratis; nur|免费；只|مجاني؛ فقط|मुफ़्त; केवल|gratuit; seulement
+sign of the dragon|signo del dragón|знак Дракона|Zeichen des Drachen|辰（龙）|برج التنين|ड्रैगन राशि|signe du dragon
+replace|sustituir|сменять|ablösen|更迭|يستبدل|बदलना|remplacer
+enlighten; open|iluminar; abrir|просвещать; открывать|aufklären; öffnen|启蒙；开启|ينوّر؛ يفتح|ज्ञान देना; खोलना|éclairer; ouvrir
+southeast|sudeste|юго-восток|Südosten|东南|جنوب شرقي|दक्षिण-पूर्व|sud-est
+spine; chinquapin|columna vertebral; castaño japonés|позвонок; кастанопсис|Wirbel; Scheinkastanie|脊椎；锥栗树|فقرة؛ شجرة الشي|रीढ़; शी वृक्ष|vertèbre; châtaignier du Japon
+whale|ballena|кит|Wal|鲸鱼|حوت|व्हेल|baleine
+sandalwood|sándalo|сандаловое дерево|Sandelholz|檀香木|صندل (خشب)|चंदन|bois de santal
+plant; cultivate|plantar; cultivar|сажать; выращивать|pflanzen; anbauen|栽种；栽培|يغرس؛ يزرع|रोपना; उगाना|planter; cultiver
+wild boar|jabalí|дикий кабан|Wildschwein|野猪|خنزير بري|जंगली सूअर|sanglier
+flow freely|fluir con soltura|течь свободно|ungehindert fließen|畅流|يجري بحرية|निर्बाध बहना|couler librement
+furthermore; esteem|además; estimar|кроме того; почитать|außerdem; hochschätzen|而且；崇尚|علاوة على ذلك؛ يقدّر|इसके अलावा; आदर करना|de plus; estimer
+put into practice|poner en práctica|осуществлять на практике|in die Tat umsetzen|实践|يطبّق عمليًا|अमल में लाना|mettre en pratique
+pour drinks|servir bebidas|разливать напитки|Getränke einschenken|斟酒|يصبّ الشراب|पेय ढालना|verser à boire
+present; offer|presentar; ofrecer|преподносить; предлагать|überreichen; anbieten|呈现；呈上|يقدّم؛ يعرض|प्रस्तुत करना; भेंट करना|présenter; offrir
+zelkova|zelkova|дзельква|Zelkove|榉树|زلكوفا (شجر)|ज़ेल्कोवा वृक्ष|zelkova
+sparse; distant|escaso; distante|редкий; отдалённый|spärlich; entfremdet|稀疏；疏远|متناثر؛ بعيد|विरल; दूर का|clairsemé; distant
+ivy|hiedra|плющ|Efeu|常春藤|لبلاب|आइवी लता|lierre
+outstanding|sobresaliente|выдающийся|herausragend|杰出|متميّز|असाधारण|remarquable
+camellia|camelia|камелия|Kamelie|山茶花|كاميليا|कैमेलिया|camélia
+glassy stone|piedra vítrea|стекловидный камень|glasartiger Stein|琉璃；玻璃石|حجر زجاجي|काँच जैसा पत्थर|pierre vitreuse
+pongee silk|seda pongee|шёлк-сырец (понже)|Pongeeseide|茧绸|حرير خام منسوج|पोंगी रेशम|soie pongée
+clumsy|torpe|неумелый|ungeschickt|笨拙|أخرق|अनाड़ी|maladroit
+lie face down|tenderse boca abajo|лежать ничком|bäuchlings liegen|俯伏|ينبطح|औंधे लेटना|s’étendre face contre terre
+respect for elders|respeto a los mayores|почтение к старшим|Achtung vor Älteren|悌（敬重兄长）|احترام الكبار|बड़ों का आदर|respect des aînés
+mountain pass|puerto de montaña|горный перевал|Gebirgspass|山口|ممرّ جبلي|पहाड़ी दर्रा|col de montagne
+grieve; worry|afligirse; preocuparse|печалиться; тревожиться|sich grämen; sich sorgen|忧伤；忧虑|يحزن؛ يقلق|दुखी होना; चिंता करना|s’affliger; s’inquiéter
+blessed|bendito|благословенный|gesegnet|吉祥|مبارك|मंगलमय|béni
+serious; devoted|serio; devoto|серьёзный; преданный|ernst; hingebungsvoll|严重；笃诚|جادّ؛ متفانٍ|गंभीर; समर्पित|sérieux; dévoué
+grove|arboleda|роща|Hain|树林；杜|أيكة|उपवन|bosquet
+regret; spare|lamentar; escatimar|сожалеть; жалеть (беречь)|bedauern; sparen mit|惋惜；吝惜|يأسف؛ يضنّ بـ|अफ़सोस करना; कंजूसी करना|regretter; ménager
+sign of the tiger|signo del tigre|знак Тигра|Zeichen des Tigers|寅（虎）|برج النمر|बाघ राशि|signe du tigre
+the said; relevant|el citado; pertinente|данный; соответствующий|besagt; betreffend|该；相关|المذكور؛ ذو الصلة|उक्त; संबंधित|ledit; pertinent
+lacquer|laca|лак|Lack|漆|لكّ|लाख का रोग़न|laque
+sign of the rooster|signo del gallo|знак Петуха|Zeichen des Hahns|酉（鸡）|برج الديك|मुर्ग़ा राशि|signe du coq
+beside|junto a|возле|neben|旁边|بجانب|बग़ल में|auprès de
+captive|cautivo|пленник|Gefangener|俘虏|أسير|बंदी|captif
+reef|arrecife|риф|Riff|礁石|شعاب|जलमग्न चट्टान; रीफ़|récif
+dawn; master|amanecer; dueño|рассвет; хозяин|Morgendämmerung; Herr|黎明；主人|فجر؛ سيّد|भोर; मालिक|aube; maître
+kindly; sincere|afable; sincero|радушный; искренний|gütig; aufrichtig|敦厚；诚恳|لطيف؛ صادق|दयालु; सच्चा|bienveillant; sincère
+barracks|cuartel|казармы|Kaserne|兵营|ثكنة|छावनी|caserne
+calm sea|mar en calma|штиль на море|ruhige See|风平浪静|بحر هادئ|शांत समुद्र|mer calme
+mixed up|confundido|перепутанный|durcheinander|错乱|مختلط|गड्डमड्ड|embrouillé
+press; stamp|presionar; estampar|прижимать; ставить печать|drücken; stempeln|按；盖章|يضغط؛ يختم|दबाना; ठप्पा लगाना|presser; tamponner
+ship; vessel|buque; navío|корабль; судно|Schiff; Wasserfahrzeug|船舶|سفينة؛ مركب|जहाज़; जलयान|navire; bâtiment de mer
+imitate|imitar|имитировать|nachahmen|模仿|يحاكي|अनुकरण करना|imiter
+camphor tree|alcanforero|камфорное дерево|Kampferbaum|樟树|شجرة الكافور|कपूर का पेड़|camphrier
+bind|atar; ligar|связывать|fesseln; binden|捆绑|يقيّد|बाँधना|ligoter
+friendly|amistoso|дружный|freundschaftlich|和睦|ودود|मैत्रीपूर्ण|amical
+comma swirl|remolino en forma de coma|завиток в форме запятой|Kommawirbel|巴（逗点旋涡纹）|دوّامة على شكل فاصلة|अल्पविराम जैसा भँवर|tourbillon en virgule
+suffocate|asfixiar|задыхаться|ersticken|窒息|يختنق|दम घुटना|suffoquer
+quiet; leisure|tranquilo; ocio|тихий; досуг|ruhig; Muße|安静；闲暇|هادئ؛ فراغ|शांत; फ़ुरसत|calme; loisir
+bush clover|lespedeza|леспедеца|Buschklee|胡枝子|برسيم الشجيرات|झाड़ी तिपतिया|lespédèze
+sergeant|sargento|сержант|Feldwebel|军曹；中士|رقيب|हवलदार|sergent
+be fed up|estar harto|пресытиться|satt sein; überdrüssig sein|吃饱；厌倦|يملّ|ऊब जाना; अघाना|être rassasié; en avoir assez
+recite a poem|recitar un poema|декламировать стихи|ein Gedicht vortragen|咏诗|يُلقي قصيدة|कविता पाठ करना|réciter un poème
+holly|acebo|падуб|Stechpalme|柊树；冬青|بهشية|हॉली|houx
+cast metal|fundir metal en molde|отливать металл|Metall gießen|铸造|يسبك المعدن|धातु ढालना|couler le métal
+fine young man|joven apuesto|славный юноша|stattlicher junger Mann|俊彦|شابّ وسيم|सुंदर युवक|beau jeune homme
+revolve|girar|вращаться|kreisen|旋转|يدور|चक्कर काटना|tournoyer
+striped; spotted|a rayas; moteado|полосатый; пятнистый|gestreift; gefleckt|虎纹；斑纹|مخطّط؛ مرقّط|धारीदार; चित्तीदार|rayé; tacheté
+gorge|desfiladero|ущелье|Schlucht|峡谷|وادٍ ضيق|दर्रा; घाटी|gorge
+everywhere; times|por todas partes; veces|повсюду; раз|überall; Male|普遍；遍|في كل مكان؛ مرات|हर जगह; बार|partout; fois
+sub-; next to|sub-; que sigue a|суб-; следующий за|sub-; nächst|亚；次于|شبه؛ يلي|उप-; के बाद का|sub-; juste après
+sift out|cribar|отсеивать|aussieben|淘汰|يغربل|छाँटना|trier; éliminer
+inspect; review|inspeccionar; revisar|осматривать; просматривать|prüfen; durchsehen|检阅；审阅|يعاين؛ يراجع|निरीक्षण; समीक्षा|inspecter; passer en revue
+butterbur|petasita japonesa|белокопытник|Pestwurz|蜂斗菜|قفعاء يابانية|फ़ुकी (बटरबर)|pétasite
+blind|ciego|слепой|blind|盲|أعمى|अंधा|aveugle
+blue-green|verde azulado|сине-зелёный|blaugrün|碧绿|أخضر مزرقّ|नीला-हरा|bleu-vert
+pass away|fallecer|уходить из жизни|verscheiden|逝世|يرحل (يموت)|गुज़र जाना|s’éteindre (mourir)
+begin; great|empezar; grande|начинать; великий|beginnen; groß|开始；大|يبدأ؛ عظيم|आरंभ; महान|commencer; grand
+hide; anonymous|ocultar; anónimo|скрывать; анонимный|verbergen; anonym|隐匿；匿名|يخفي؛ مجهول الاسم|छिपाना; गुमनाम|cacher; anonyme
+be sorry; sigh|lamentar; suspirar|сокрушаться; вздыхать|bedauern; seufzen|感慨；叹气|يأسى؛ يتنهّد|खेद करना; आह भरना|déplorer; soupirer
+few; widowed|pocos; viudo|немногие; овдовевший|wenige; verwitwet|少；寡居|قليل؛ أرمل|थोड़े; विधवा या विधुर|peu nombreux; veuf ou veuve
+phoenix (male)|fénix (macho)|феникс (самец)|Phönix (männlich)|凤（雄性凤凰）|عنقاء (ذكر)|अमरपक्षी (नर)|phénix (mâle)
+mine; pit|mina; foso|шахта; яма|Mine; Grube|矿坑；坑|منجم؛ حفرة|खान; गड्ढा|mine; fosse
+play; joke|jugar; broma|играть; шутка|spielen; Scherz|游戏；玩笑|يلعب؛ مزحة|खेलना; मज़ाक|jouer; plaisanterie
+giant mythical bird|ave mítica gigante|гигантская мифическая птица|riesiger Sagenvogel|鹏（神话中的大鸟）|طائر أسطوري عملاق|विशाल पौराणिक पक्षी|oiseau mythique géant
+indigo|índigo|индиго|Indigo|蓝靛|نيلي|नील|indigo
+muddy; voiced|turbio; sonoro (fonética)|мутный; звонкий (звук)|trüb; stimmhaft|浑浊；浊音|عكِر؛ مجهور|गंदला; सघोष|trouble; sonore (phonétique)
+podocarpus tree|podocarpo|подокарп|Steineibe|罗汉松|بودوكاربوس (شجر)|पोडोकार्पस वृक्ष|podocarpe
+water’s edge; ridge|orilla; lindero|кромка воды; межа|Ufer; Feldrain|水边；田埂|حافة الماء؛ حاجز الحقل|जल का किनारा; मेड़|bord de l’eau; talus de champ
+rot; decay|pudrirse; deteriorarse|истлевать; ветшать|vermodern; verfallen|腐朽；衰败|يبلى؛ يتآكل|गलना; जर्जर होना|se décomposer; dépérir
+straight grain|veta recta|прямые волокна древесины|gerade Maserung|直木纹|عروق خشب مستقيمة|लकड़ी के सीधे रेशे|fil droit (du bois)
+shell; husk|cáscara; vaina|скорлупа; шелуха|Schale; Hülse|壳；外壳|قشرة؛ غلاف|खोल; भूसी|coquille; enveloppe
+ballad|balada|баллада|Ballade|歌谣|أغنية شعبية|गाथागीत|ballade
+dissect|diseccionar|вскрывать; препарировать|sezieren|解剖|يشرّح|चीर-फाड़ करना|disséquer
+torture|torturar|пытать|foltern|拷打|يعذّب|यातना देना|torturer
+musical score|partitura|ноты|Notenblatt|乐谱|نوتة موسيقية|स्वरलिपि|partition
+I (of old nobles)|yo (de antiguos nobles)|я (речь старой знати)|ich (alter Adliger)|我（古代贵族自称）|أنا (للنبلاء القدامى)|मैं (पुराने कुलीनों का)|je (des anciens nobles)
+valley with a stream|valle con arroyo|долина с ручьём|Tal mit Bach|溪谷|وادٍ فيه جدول|नाले वाली घाटी|vallon avec ruisseau
+sign of the snake|signo de la serpiente|знак Змеи|Zeichen der Schlange|巳（蛇）|برج الأفعى|साँप राशि|signe du serpent
+cheap; honest|barato; honrado|дешёвый; честный|billig; redlich|廉价；廉洁|رخيص؛ نزيه|सस्ता; ईमानदार|bon marché; honnête
+be indignant|indignarse|негодовать|empört sein|愤慨|يستنكر|क्षुब्ध होना|s’indigner
+ripen|madurar|созревать|reifen|成熟|ينضج|पकना|mûrir
+well up|manar|бить ключом|hervorquellen|涌出|ينبع|उमड़ आना|sourdre
+lock; tablet|cerradura; pastilla|замок; таблетка|Schloss; Tablette|锁；药片|قفل؛ قرص دواء|ताला; गोली (दवा)|serrure; comprimé
+muku tree; starling|árbol muku; estornino|дерево муку; скворец|Muku-Baum; Star (Vogel)|糙叶树；椋鸟|شجرة موكو؛ زرزور|मुकु वृक्ष; मैना|arbre muku; étourneau
+surpass; endure|aventajar; aguantar|превосходить; выдерживать|übertreffen; durchstehen|凌驾；忍受|يتفوّق؛ يصمد|आगे निकलना; झेलना|surpasser; endurer
+measuring box|caja de medir|мерная коробка|Messkasten|升（量具）|صندوق كيل|नापने का डिब्बा|boîte à mesurer
+eldest; Mencius|primogénito; Mencio|старший; Мэн-цзы|ältester; Menzius|长子；孟子|الابن الأكبر؛ منشيوس|ज्येष्ठ; मेंशियस|aîné; Mencius
+move; transition|trasladar; transición|перемещать; переход|verlegen; Übergang|迁移；变迁|ينتقل؛ تحوّل|स्थानांतरण; परिवर्तन|transférer; transition
+die for a cause|morir por una causa|погибнуть за дело|für eine Sache sterben|殉（为某事而死）|يموت في سبيل قضية|किसी ध्येय के लिए मरना|mourir pour une cause
+3.75 grams|3,75 gramos|3,75 грамма|3,75 Gramm|3.75克|3.75 غرامات|3.75 ग्राम|3,75 grammes
+recite|recitar|декламировать|rezitieren|吟诵|يتلو|पाठ करना|réciter
+impeach|destituir por acusación|привлекать к ответственности (импичмент)|(Amtsträger) anklagen|弹劾|يعزل بالاتهام|महाभियोग लगाना|destituer (procédure)
+question particle (old)|partícula interrogativa (arcaica)|вопросительная частица (стар.)|Fragepartikel (alt)|疑问助词（古语）|أداة استفهام (قديمة)|प्रश्नवाचक निपात (पुराना)|particule interrogative (ancienne)
+stop work; dismiss|cesar el trabajo; destituir|прекращать работу; увольнять|Arbeit einstellen; entlassen|罢工；罢免|يوقف العمل؛ يُقيل|काम रोकना; बर्ख़ास्त करना|cesser le travail; révoquer
+help (from heaven)|ayuda (del cielo)|помощь (небес)|Hilfe (des Himmels)|佑助（上天）|عون (من السماء)|(दैवी) सहायता|aide (du ciel)
+revere|venerar|почитать; преклоняться|verehren|崇敬|يبجّل|पूजना|révérer
+straighten; correct|enderezar; corregir|выпрямлять; исправлять|geradebiegen; korrigieren|矫正；纠正|يقوّم؛ يصحّح|सीधा करना; सुधारना|redresser; corriger
+soothe; pardon|apaciguar; indultar|умиротворять; миловать|besänftigen; begnadigen|安抚；宽宥|يهدّئ؛ يعفو|शांत करना; माफ़ करना|apaiser; gracier
+spin (thread)|hilar|прясть|spinnen (Garn)|纺（线）|يغزل|(सूत) कातना|filer (la laine)
+a certain|cierto; tal|некий|ein gewisser|某|أحدهم؛ معيّن|कोई; अमुक|un certain
+yuzu citrus|yuzu (cítrico)|юдзу (цитрус)|Yuzu (Zitrusfrucht)|柚子|يوزو (حمضيات)|युज़ु (नींबू वर्ग)|yuzu (agrume)
+lowly; mean|humilde; vil|низкий; подлый|niedrig; gemein|卑微；卑鄙|وضيع؛ دنيء|नीच; ओछा|humble; vil
+prisoner|preso|заключённый|Häftling|囚犯|سجين|क़ैदी|détenu
+despise|despreciar|презирать|verachten|侮辱；轻视|يحتقر|तुच्छ समझना|mépriser
+divine help|auxilio divino|божественная помощь|göttlicher Beistand|神佑|عون إلهي|ईश्वरीय सहायता|secours divin
+secrete|segregar|выделять (секрет)|absondern (Sekret)|分泌|يُفرز|स्रावित करना|sécréter
+gall; courage|bilis; valor|желчь; смелость|Galle; Mut|胆；胆量|مرارة؛ شجاعة|पित्त; साहस|bile; courage
+seaweed|alga|водоросли|Seetang; Alge|海藻|طحلب بحري|समुद्री शैवाल|algue
+dairy|lácteos|молочные продукты|Milchprodukte|乳制品|ألبان|दुग्ध उत्पाद|produits laitiers
+sparkle|centellear|сверкать|funkeln|闪耀|يتلألأ|झिलमिलाना|scintiller
+long for|anhelar|мечтать; стремиться душой|sich sehnen|憧憬|يتوق إلى|ललक होना|rêver de
+delusion; reckless|delirio; temerario|бред; безрассудный|Wahn; leichtsinnig|妄想；狂妄|وهم؛ متهوّر|भ्रांति; लापरवाह|délire; téméraire
+lotus; mallow|loto; malva|лотос; мальва|Lotus; Malve|芙蓉；木芙蓉|لوتس؛ خبّاز|कमल; मैलो|lotus; mauve
+diarrhoea|diarrea|диарея|Durchfall|腹泻|إسهال|दस्त|diarrhée
+barbarian|bárbaro|варвар|Barbar|野蛮人|بربري|बर्बर|barbare
+orchid; Holland|orquídea; Holanda|орхидея; Голландия|Orchidee; Holland|兰花；荷兰|أوركيد؛ هولندا|ऑर्किड; हॉलैंड|orchidée; Hollande
+one (on cheques)|uno (en cheques)|один (в чеках)|eins (auf Schecks)|壹（支票用）|واحد (في الشيكات)|एक (चेक पर)|un (sur les chèques)
+bother|molestar|беспокоить; досаждать|belästigen|烦扰|يزعج|परेशान करना|importuner
+rhyme|rima|рифма|Reim|韵|قافية|तुक|rime
+Ryukyu; gem|Ryukyu; gema|Рюкю; самоцвет|Ryukyu; Edelstein|琉球；宝玉|ريوكيو؛ جوهرة|र्यूक्यू; रत्न|Ryukyu; gemme
+frame; jetty|marco; embarcadero|рама; причал|Rahmen; Landungssteg|木框；栈桥|إطار؛ رصيف|चौखटा; जेटी|châssis; jetée
+audience with a king|audiencia con un rey|аудиенция у короля|Audienz beim König|谒见国王|مقابلة ملك|राजा से भेंट|audience auprès d’un roi
+edge; ridge|arista; cresta|ребро; гребень|Kante; Grat|棱角；山脊|حافة؛ حرف الجبل|धार; कगार|arête; crête
+yearn for|suspirar por|тосковать по|sich sehnen nach|思慕|يشتاق إلى|तरसना|languir de
+glossy; alluring|lustroso; seductor|глянцевый; обольстительный|glänzend; verführerisch|光泽；艳丽|لامع؛ فاتن|चमकदार; मोहक|lustré; séduisant
+tinkle of jewels|tintineo de joyas|звон драгоценных камней|Klingen von Juwelen|琳琅（玉石之声）|رنين الجواهر|रत्नों की खनक|tintement de joyaux
+frugal|frugal|бережливый|sparsam|节俭|مقتصد|मितव्ययी|frugal
+flourishing|floreciente|цветущий; процветающий|blühend|旺盛|مزدهر|फलता-फूलता|florissant
+Chinese unicorn|unicornio chino|китайский единорог (цилинь)|chinesisches Einhorn|麒麟|وحيد القرن الصيني|चीनी यूनिकॉर्न (छीलिन)|licorne chinoise
+at; in|en|в; у|bei; in|于；在|عند؛ في|पर; में|à; dans
+old man|anciano|старик|alter Mann|老翁|شيخ (رجل مسنّ)|बूढ़ा आदमी|vieil homme
+counter; item|contador; ítem|счётное слово; пункт|Zählwort; Posten|个（量词）；项|عدّاد؛ بند|गिनती का शब्द; मद|compteur; élément
+haze|bruma|дымка|Dunst|霞；薄雾|ضباب خفيف|धुंध|brume
+peak|pico; cumbre|пик; вершина|Gipfel|山峰|ذروة|चोटी|cime
+clear; sharp|nítido; agudo|ясный; острый (об уме)|klar; scharf|清澈；敏锐|صافٍ؛ حادّ الذهن|निर्मल; पैना|limpide; vif
+coffin|ataúd|гроб|Sarg|棺材|تابوت|ताबूत|cercueil
+be granted|ser agraciado con|быть пожалованным|verliehen bekommen|赐予；蒙赐|يُمنح|प्रदान किया जाना|se voir accorder
+tinkle of jade|tintineo del jade|звон нефрита|Klingen von Jade|玉声|رنين اليشم|जेड की खनक|tintement de jade
+axe; loaf of bread|hacha; pan de molde|топор; буханка хлеба|Axt; Laib Brot|斧；一条面包|فأس؛ رغيف خبز|कुल्हाड़ी; पावरोटी|hache; miche de pain
+old Japan|el antiguo Japón|древняя Япония|das alte Japan|倭（古代日本）|اليابان القديمة|प्राचीन जापान|le Japon ancien
+fear; risk|temor; riesgo|опасение; риск|Befürchtung; Risiko|忧虑；危险|خوف؛ خطر|आशंका; जोखिम|crainte; risque
+chick; doll|polluelo; muñeca|птенец; кукла|Küken; Puppe|雏鸟；人偶|فرخ؛ دمية|चूज़ा; गुड़िया|poussin; poupée
+span|abarcar|простираться|sich erstrecken|横亘|يمتدّ عبر|फैला होना|s’étendre sur
+mend|remendar|чинить; латать|ausbessern|修缮|يرقّع|रफ़ू करना|raccommoder
+urge to eat|instar a comer|угощать; уговаривать поесть|zum Essen auffordern|劝食|يحثّ على الأكل|खाने का आग्रह करना|inviter à manger
+marquis; feudal lord|marqués; señor feudal|маркиз; феодал|Markgraf; Lehnsherr|侯爵；诸侯|مركيز؛ سيد إقطاعي|मार्क्विस; सामंत|marquis; seigneur féodal
+inner heart; compromise|fuero interno; término medio|глубина души; компромисс|Innerstes; Kompromiss|内心；折衷|سريرة؛ حلّ وسط|अंतर्मन; समझौता|for intérieur; compromis
+instalment; endow|plazo (pago); dotar|взнос; наделять|Rate (Zahlung); ausstatten|分期付款；赋予|قسط؛ يهب|क़िस्त; प्रदान करना|versement; doter
+star of writing|estrella de la escritura|звезда словесности|Stern der Schreibkunst|奎星|نجم الكتابة|लेखन का तारा|étoile de l’écriture
+pick; dice|recoger; dados|собирать; игральные кости|pflücken; Würfel|采；骰子|يلتقط؛ نرد|चुनना; पासा|cueillir; dés
+towering mountains|montañas imponentes|высокие горы|hoch aufragende Berge|高峻的山|جبال شامخة|गगनचुंबी पर्वत|montagnes élancées
+stipend|estipendio|жалованье|Besoldung|俸禄|راتب|वृत्ति|traitement (salaire)
+silkworm|gusano de seda|шелкопряд|Seidenraupe|蚕|دودة القز|रेशम का कीड़ा|ver à soie
+arrow|flecha|стрела|Pfeil|箭|سهم|तीर|flèche
+comet|cometa|комета|Komet|彗星|مذنّب|धूमकेतु|comète
+bow (weapon)|arco (arma)|лук (оружие)|Bogen (Waffe)|弓（武器）|قوس (سلاح)|धनुष|arc (arme)
+the Pleiades|las Pléyades|Плеяды|die Plejaden|昴星团|الثريا|कृत्तिका तारापुंज|les Pléiades
+limb; option|extremidad; opción|конечность; вариант|Gliedmaße; Option|肢体；选项|طرف؛ خيار|अंग; विकल्प|membre; option
+lead (metal)|plomo|свинец|Blei|铅|رصاص (معدن)|सीसा|plomb
+noble title|título nobiliario|дворянский титул|Adelstitel|爵位|لقب نبالة|कुलीन उपाधि|titre de noblesse
+calm; late|sereno; tardío|спокойный; поздний|gelassen; spät|安宁；晚|هادئ؛ متأخر|शांत; विलंबित|serein; tardif
+acid; sour|ácido; agrio|кислота; кислый|Säure; sauer|酸；酸味|حمض؛ حامض|अम्ल; खट्टा|acide; aigre
+Confucian|confuciano|конфуцианский|konfuzianisch|儒家|كونفوشي|कन्फ़्यूशियसवादी|confucéen
+early morning|primeras horas de la mañana|раннее утро|früher Morgen|清晨|الصباح الباكر|भोर|petit matin
+guy; servant|tipo (persona); sirviente|тип (о человеке); слуга|Kerl; Diener|家伙；奴仆|شخص (بازدراء)؛ خادم|बंदा; नौकर|type (personne); serviteur
+obey|acatar|соблюдать; повиноваться|befolgen|遵守|يمتثل|पालन करना|se conformer à
+camp; battle line|campamento; línea de batalla|лагерь; боевой порядок|Lager; Schlachtreihe|阵营；战阵|معسكر؛ خط القتال|शिविर; युद्ध पंक्ति|camp; ligne de bataille
+early evening|primeras horas de la noche|ранний вечер|früher Abend|傍晚|أول المساء|साँझ|début de soirée
+axis|eje|ось|Achse|轴|محور|अक्ष|axe
+extract|extracto|выписка|Auszug|摘录|مقتطف|उद्धरण|extrait
+coconut palm|cocotero|кокосовая пальма|Kokospalme|椰子树|نخلة جوز الهند|नारियल का पेड़|cocotier
+saltpetre|salitre|селитра|Salpeter|硝石|ملح البارود|शोरा|salpêtre
+ball; burr|bola; erizo (de castaña)|мяч; колючая оболочка|Ball; Stachelhülle|球；毛刺壳|كرة؛ غلاف شوكي|गेंद; काँटेदार छिलका|balle; bogue
+tide|marea|прилив и отлив|Gezeiten|潮汐|مدّ وجزر|ज्वार-भाटा|marée
+imperial edict|edicto imperial|императорский эдикт|kaiserliches Edikt|诏书|مرسوم إمبراطوري|शाही फ़रमान|édit impérial
+glittering water|agua reluciente|сверкающая вода|glitzerndes Wasser|水波闪光|ماء متلألئ|झिलमिलाता पानी|eau scintillante
+marsh|ciénaga|болото|Sumpf|沼泽|مستنقع|दलदल|marécage
+firewood|leña|дрова|Brennholz|柴火|حطب|जलाऊ लकड़ी|bois de chauffage
+truly|verdaderamente|поистине|wahrlich|确实|حقًّا|सचमुच|vraiment
+blade|filo; hoja (cuchillo)|лезвие|Klinge|刀刃|نصل|धार; फल|lame
+ridge in a field|caballón del campo|грядка; борозда|Ackerfurche; Beet|田垄|خطّ محراث مرتفع|खेत की मेड़|billon (champ)
+samurai; serve|samurái; servir|самурай; прислуживать|Samurai; dienen|武士；侍奉|ساموراي؛ يخدم|सामुराई; सेवा करना|samouraï; servir
+deep and wide|hondo y ancho|глубокий и широкий|tief und weit|深广|عميق وواسع|गहरा और चौड़ा|profond et vaste
+repel|repeler|отталкивать|abstoßen|排斥|يصدّ|दूर हटाना|repousser
+soul|alma|душа|Seele|灵魂|نفس؛ روح|आत्मा|âme
+rinse the mouth|enjuagarse la boca|полоскать рот|den Mund ausspülen|漱口|يتمضمض|कुल्ला करना|se rincer la bouche
+model in clay|modelar en arcilla|лепить из глины|in Ton formen|塑造（泥塑）|يشكّل بالطين|मिट्टी से गढ़ना|modeler dans l’argile
+cram school|academia de repaso|вечерние курсы; репетиторская школа|Nachhilfeschule|补习班|مدرسة تقوية|कोचिंग स्कूल|cours du soir (soutien)
+channel; waterway|canal; vía navegable|протока; фарватер|Fahrrinne; Wasserweg|水道；航道|قناة؛ ممرّ مائي|जलधारा; जलमार्ग|chenal; voie navigable
+but; provided that|pero; siempre que|но; при условии что|aber; vorausgesetzt|但是；但书|لكن؛ بشرط أن|परंतु; बशर्ते|mais; à condition que
+ditch|zanja|канава|Graben|沟|خندق|नाली|fossé
+bonfire|hoguera|костёр|Freudenfeuer|篝火|نار كبيرة|अलाव|feu de joie
+chase; one by one|perseguir; uno por uno|гнать; один за другим|verfolgen; einer nach dem anderen|追逐；逐一|يطارد؛ واحدًا تلو الآخر|पीछा करना; एक-एक करके|chasser; un par un
+ear of grain|espiga|колос|Ähre|谷穗|سنبلة|बाली|épi
+legitimate (heir)|legítimo (heredero)|законный (наследник)|rechtmäßig (Erbe)|嫡系（继承人）|شرعي (وريث)|वैध (उत्तराधिकारी)|légitime (héritier)
+beautiful jewel|joya hermosa|прекрасный самоцвет|schönes Juwel|美玉|جوهرة جميلة|सुंदर रत्न|beau joyau
+palm; control|palma; controlar|ладонь; управлять|Handfläche; beherrschen|手掌；掌管|راحة اليد؛ يسيطر|हथेली; नियंत्रण|paume; contrôler
+imperial order|orden imperial|императорский указ|kaiserlicher Befehl|敕令|أمر إمبراطوري|शाही आदेश|ordre impérial
+white and clear|blanco y claro|белый и ясный|weiß und klar|皓白|أبيض صافٍ|श्वेत और स्वच्छ|blanc et clair
+torso|torso|торс|Rumpf|躯干|جذع (الجسم)|धड़|torse
+We (the emperor)|Nos (el emperador)|Мы (император о себе)|Wir (der Kaiser)|朕（皇帝自称）|نحن (الإمبراطور)|हम (सम्राट)|Nous (l’empereur)
+mouth organ|órgano de boca|губной орган (сё)|Mundorgel|笙|أرغن فموي|मुख-वाद्य (शो)|orgue à bouche
+seedling|plántula|саженец; рассада|Setzling|幼苗|شتلة|पौध|jeune plant
+smallpox|viruela|оспа|Pocken|天花|جدري|चेचक|variole
+thick silk thread|hilo grueso de seda|толстая шёлковая нить|dicker Seidenfaden|粗丝线|خيط حرير سميك|मोटा रेशमी धागा|gros fil de soie
+dried meat; master|carne seca; dominar (un saber)|сушёное мясо; овладевать|Trockenfleisch; meistern|肉干；修习|لحم مجفف؛ يتقن|सूखा मांस; निपुण होना|viande séchée; maîtriser
+stem; stalk|tallo; caña|стебель; ствол растения|Stängel; Halm|茎；秆|ساق النبات؛ عود|तना; डंठल|tige; pied (de plante)
+two (on cheques)|dos (en cheques)|два (в чеках)|zwei (auf Schecks)|贰（支票用）|اثنان (في الشيكات)|दो (चेक पर)|deux (sur les chèques)
+urine|orina|моча|Urin|尿|بول|मूत्र|urine
+distribute|distribuir|распространять|austeilen|颁发|يوزّع|वितरण करना|distribuer
+violet|violeta (flor)|фиалка|Veilchen|紫罗兰；堇菜|بنفسج (زهرة)|बनफ़्शा|violette (fleur)
+butterfly|mariposa|бабочка|Schmetterling|蝴蝶|فراشة|तितली|papillon
+third; C|tercero; C|третий; третья категория|dritter; C|第三；丙|ثالث؛ ج|तीसरा; सी|troisième; C
+intestines|intestinos|кишечник|Darm|肠|أمعاء|आँतें|intestins
+patient; tedious|paciente; prolijo|терпеливый; занудный|geduldig; langatmig|谆谆；冗长|صبور؛ مملّ|धैर्यवान; उबाऊ|patient; fastidieux
+cocoon|capullo de seda|кокон|Kokon|茧|شرنقة|रेशम का कोया|cocon
+second; stylish|segundo; con estilo|второй; изящный|zweiter; pfiffig|第二；别致|ثانٍ؛ أنيق|दूसरा; सजीला|second; chic
+wear out|desgastar|изнашивать|abnutzen|耗损|يُبلي|घिसना|user
+female|hembra|самка|weiblich (Tier)|雌性|أنثى|मादा|femelle
+smelt metal|fundir metal|плавить металл|Metall schmelzen|冶炼|يصهر المعدن|धातु गलाना|fondre le métal
+son-in-law|yerno|зять|Schwiegersohn|女婿|صهر|दामाद|gendre
+praise in verse|alabar en verso|воспевать в стихах|in Versen preisen|颂扬（诗）|يمدح شعرًا|पद्य में स्तुति करना|louer en vers
+kiln|horno de cerámica|печь для обжига|Brennofen|窑|فرن الفخار|भट्ठा|four à céramique
+dawn; dark|alba; oscuro|рассвет; тёмный|Morgengrauen; dunkel|黎明；黑|فجر؛ معتم|उषाकाल; अँधेरा|aube; sombre
+water’s edge|orilla del agua|берег; кромка воды|Uferrand|水边；渚|حافة الماء|जल का किनारा|bord de l’eau
+cold and dignified|frío y digno|холодный и величавый|kühl und würdevoll|凛然|بارد ومهيب|शीतल और गरिमामय|froid et digne
+a tiny amount|cantidad ínfima|ничтожно малое количество|winzige Menge|厘（微量）|مقدار ضئيل|नाममात्र मात्रा|quantité infime
+treetop|copa del árbol|верхушка дерева|Baumwipfel|树梢|قمة الشجرة|पेड़ की फुनगी|cime d’un arbre
+eyebrow|ceja|бровь|Augenbraue|眉毛|حاجب|भौंह|sourcil
