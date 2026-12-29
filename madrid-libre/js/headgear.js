@@ -3,6 +3,7 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { HEAD, crown, EXTRA } from './wear.js';
+import { MASK, cloth } from './mask.js';
 const PI = Math.PI, CO = new T.Color(), tint = (g, c) => { g = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(g.attributes)) if (!/^(position|normal)$/.test(k)) g.deleteAttribute(k); CO.set(c); const n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([CO.r, CO.g, CO.b], i * 3); g.setAttribute('color', new T.BufferAttribute(a, 3)); return g }, J = L => mergeGeometries(L.map(([g, c]) => tint(g, c || '#ffffff')));
 const surf = (nu, nv, f) => { const p = [], ix = []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) p.push(...f(i / nu, j / nv)); for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i, b = a + nu + 1; ix.push(a, b, a + 1, b, b + 1, a + 1) } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals(); return g };
 // everything is placed on a head at rest; f: a woman's head, which stands a little lower
@@ -36,6 +37,7 @@ Object.assign(MAKE, {
 const FINE = {}; export const fine = (k, f) => FINE[k + f] ||= MAKE[k](f, 2); // for one full character, in the place of a head at rest
 for (const k of ['ghutra', 'ghutrar', 'bucket', 'bush', 'ushanka', 'beret', 'flat']) EXTRA[k] = f => fine(k, f);
 export const HATS = Object.keys(MAKE);
+MAKE.mask = f => { const h = HEAD[f ? 'f' : 'm']; return cloth(MASK.head[f ? 'f' : 'm'], h.eye[0], h.ear, .009) }; // the light copies share one
 export class Gear {
   constructor(scene, n) { this.scene = scene; this.n = n; this.L = {}; this.mat = new T.MeshStandardMaterial({ vertexColors: true, roughness: .85, side: T.DoubleSide }); this.dark = new T.MeshStandardMaterial({ vertexColors: true, roughness: .25 }) }
   kind(k, f) { return this.L[k + f] ||= (() => { const o = new T.InstancedMesh(MAKE[k](f), /glasses|sun|phones/.test(k) ? this.dark : this.mat, this.n); o.count = 0; o.frustumCulled = false; o.castShadow = false; o.receiveShadow = true; o.instanceMatrix.setUsage(T.DynamicDrawUsage); o.setColorAt(0, CO); this.scene.add(o); return o })() }

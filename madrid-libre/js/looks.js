@@ -1,5 +1,6 @@
 // Who is in the crowd and what they wear. Any outfit goes with any head of the same sex, on every build and height, with prints, coats, skirts, dresses, tunics, robes,
 // hats, beards and glasses. Returns the look of the full character and, with the same colours and shapes, what the light copy needs.
+import { MASK, tint } from './mask.js';
 import * as T from 'three';
 import { folk } from './folk.js';
 import { SKIN, HAIR } from './me.js';
@@ -49,7 +50,7 @@ export function cast(G, D, zone, o = {}) { // D: the light bodies and heads ther
 export function light(a) { // from the look of a person to the numbers of the light copy
   const L = a.w.look, me = L.me, f = /^[fw]/.test(me.hd), fx = me.fx || {}, D = L.drape, sk = flesh(me.skin || SKIN[5]), hair = lin(me.hair || HAIR[1]), c = v => v ? lin(v) : [-1, 0, 0], g = a.gear = []; a.b = L.body; a.h = me.hd; a.f = f; a.s = me.h / (f ? 1.7 : 1.8); a.cs = sk; a.ch = fx.ht == 'bald' ? sk.map(v => v * .97) : /buzz|fade/.test(fx.ht || '') ? hair.map((v, i) => v * .55 + sk[i] * .3) : hair;
   a.ct = c(L.top); a.cu = c(L.leg); a.c2 = lin(L.pc || '#1c2947'); a.cut = L.cut || [0, 0, 0]; a.fat = me.fat || 0; a.mus = me.mus || 0; a.hem = D ? D.hem : 0; a.cd = D ? lin(D.c) : [0, 0, 0]; a.dp = D ? (D.pat || 0) : 0; a.sleek = L.hat && L.hat != 'none' ? 1 : 0; const bd = fx.bd || 0; a.beard = bd >= 10 ? 1 : bd == 7 || bd == 6 ? .75 : bd == 4 || bd == 5 ? .4 : bd ? .2 : 0;
-  if (L.hat) g.push([L.hat, lin(L.hatc || '#222222')]); for (const [k, c] of L.on || []) g.push([k, lin(c)]); if (/^(afro|tall|curls)$/.test(fx.ht || '')) g.push(['afro', hair, fx.ht == 'curls' ? .84 : fx.ht == 'tall' ? .9 : 1]); if (me.gl) g.push([me.gl == 'sun' ? 'sun' : 'glasses', me.gl == 'sun' ? [.01, .01, .012] : [.02, .018, .018]]); if (me.x?.includes('phones')) g.push(['phones', [.03, .03, .035]]); return a
+  if (L.hat) g.push([L.hat, lin(L.hatc || '#222222')]); for (const [k, c] of L.on || []) g.push([k, lin(c)]); if (/^(afro|tall|curls)$/.test(fx.ht || '')) g.push(['afro', hair, fx.ht == 'curls' ? .84 : fx.ht == 'tall' ? .9 : 1]); if (me.gl) g.push([me.gl == 'sun' ? 'sun' : 'glasses', me.gl == 'sun' ? [.01, .01, .012] : [.02, .018, .018]]); if (me.x?.includes('phones')) g.push(['phones', [.03, .03, .035]]); if (MASK.on) g.push(['mask', lin(tint())]); return a
 }
 export function crew(a) { // cabin crew on their way to a flight, in the same navy blue, men and women
   const L = a.w.look, me = L.me, f = a.f, c = '#17233f', sk = f && Math.random() < .5; if (me.hd == 'f10') me.hair = c; if (me.hd == 'm6' || me.hd == 'courier') me.hd = a.w.k = 'm9'; me.fx = { ...me.fx, ht: me.fx?.ht == 'tall' ? '' : me.fx?.ht }; me.x = (me.x || []).filter(v => v != 'phones'); a.w = { ...a.w, look: { body: f ? 'w1' : 'suit', top: c, leg: sk ? '#2a2422' : c, shoe: '#101114', pat: 0, pc: '#d8d4cc', cut: [0, 0, 0], drape: sk ? { hem: HEM.knee, c, flare: 0, f, fat: Math.max(0, me.fat) } : null, me } }; a.crew = 1; return light(a)
