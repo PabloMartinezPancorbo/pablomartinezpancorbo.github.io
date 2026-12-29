@@ -27,6 +27,8 @@ if(n<5.5)return p.z>1.27-.0*ax?k:c; // two colours
 if(n<6.5){vec2 q=p.xz*7.;vec2 f=fract(q)-.5;float i=mod(floor(q.x)+floor(q.y),2.);float l=length(f);float r=smoothstep(.02,.06,abs(l-.3)-.05),e=smoothstep(.02,.06,abs(abs(f.x)+abs(f.y)-.42)-.04);k=mix(k,c,i>.5?1.-r:1.-e);return mix(k,vec3(.92,.72,.12),(1.-smoothstep(.1,.14,l))*.95);} // wax prints
 if(n<7.5)return mix(k,c,smoothstep(.36,.44,abs(fract(p.x*26.)-.5))*.55); // thin stripes from top to bottom
 if(n<8.5)return ax<.185?c*(.82+.18*smoothstep(.0,.25,abs(fract(p.z*17.)-.5))):k; // a padded waistcoat
+if(n>10.5){vec2 q=vec2(p.x,p.z-1.24);float r=length(q),a=atan(q.y,q.x),st=1.-smoothstep(.0,.008,r-(.062+.026*cos(a*5.-1.57))),ri=1.-smoothstep(.0,.006,abs(r-.112)-.007);return p.y<.02?mix(k,c,max(st,ri)*step(ax,.15)):k;} // an invented badge on the chest
+if(n>9.5)return mix(k,c,step(1.02,p.z)*step(p.z,1.2)); // a broad sash
 float b=smoothstep(.055,.045,abs(p.x*.86+(p.z-1.2)*.62));return mix(k,mix(c,vec3(.9,.7,.2),step(.82,b)*step(b,.98)),max(b,step(1.37,p.z))); // a long scarf across the chest
 }`;
 const G0 = () => { const g = new T.BufferGeometry(), n = RINGS * SEG, a = new Float32Array(n * 3), r = new Float32Array(n * 3); for (let j = 0; j < RINGS; j++) for (let i = 0; i < SEG; i++) r.set([Math.cos(i / SEG * PI2), Math.sin(i / SEG * PI2), 1.03 - j / (RINGS - 1) * .95], (j * SEG + i) * 3); g.setAttribute('position', new T.BufferAttribute(a, 3).setUsage(T.DynamicDrawUsage)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(n * 3), 3).setUsage(T.DynamicDrawUsage)); g.setAttribute('aR', new T.BufferAttribute(r, 3)); return g };
