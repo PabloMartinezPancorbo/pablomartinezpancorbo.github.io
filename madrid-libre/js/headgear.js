@@ -1,0 +1,32 @@
+// What the light crowd wears on the head: caps, beanies, straw and felt hats, turbans, headwraps, afros, glasses and headphones. Few triangles, one batch of copies per kind.
+// Full characters wear the detailed versions of the same things (wear.js), of the same colour.
+import * as T from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { HEAD, crown } from './wear.js';
+const PI = Math.PI, CO = new T.Color(), tint = (g, c) => { g = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(g.attributes)) if (!/^(position|normal)$/.test(k)) g.deleteAttribute(k); CO.set(c); const n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([CO.r, CO.g, CO.b], i * 3); g.setAttribute('color', new T.BufferAttribute(a, 3)); return g }, J = L => mergeGeometries(L.map(([g, c]) => tint(g, c || '#ffffff')));
+const surf = (nu, nv, f) => { const p = [], ix = []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) p.push(...f(i / nu, j / nv)); for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i, b = a + nu + 1; ix.push(a, b, a + 1, b, b + 1, a + 1) } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals(); return g };
+// everything is placed on a head at rest; f: a woman's head, which stands a little lower
+const at = f => { const h = HEAD[f ? 'f' : 'm'], tilt = z => z * .19; return { h, dome: (H, gap, p = 2.6, y0 = 0, n = 5) => surf(16, n, (u, v) => { const t = v, r = crown(t, p), a = -u * PI * 2; return [Math.cos(a) * (h.a + gap) * r, h.line + y0 + t * H + tilt(Math.sin(a) * h.b * (1 - t)), h.c + Math.sin(a) * (h.b + gap) * r] }), ring: (r0, r1, y0, y1, front = 0) => surf(20, 1, (u, v) => { const a = -u * PI * 2, w = r0 + (r1 - r0) * v; return [Math.cos(a) * (h.a + w), h.line + y0 + (y1 - y0) * v + tilt(Math.sin(a) * h.b) - Math.max(0, Math.sin(a)) * front * v, h.c + Math.sin(a) * (h.b + w)] }) } };
+const MAKE = {
+  cap: f => { const { h, dome } = at(f); return J([[dome(.105, .012, 2.5)], [surf(8, 1, (u, v) => { const a = PI / 2 - (u - .5) * 2.1, e = Math.abs(u - .5) * 2, L = .075 * (1 - e ** 2.3) * v; return [Math.cos(a) * (h.a + .01), h.line + .016 - v * .012, h.c + Math.sin(a) * (h.b + .01) + L] }).toNonIndexed(), '#c8c8c8']]) },
+  beanie: f => { const { dome, ring } = at(f); return J([[dome(.128, .014, 2.2, -.012, 6)], [ring(.02, .017, -.03, .016), '#dcdcdc']]) },
+  straw: f => { const { dome, ring } = at(f); return J([[dome(.112, .01, 3.6)], [ring(.013, .1, .004, -.014), '#f0ead8'], [ring(.013, .012, .003, .03), '#39436a']]) },
+  fedora: f => { const { dome, ring } = at(f); return J([[dome(.115, .01, 4)], [ring(.013, .066, .004, .0, .012)], [ring(.013, .012, .003, .028), '#777777']]) },
+  turban: f => { const { h, dome } = at(f); const L = [[dome(.125, .02, 2.4, .0, 6)]]; for (let i = 0; i < 5; i++) { const s = i % 2 ? 1 : -1; L.push([new T.TorusGeometry(1, .17, 5, 18).rotateX(PI / 2).scale(h.a + .022 - i * .004, .1, h.b + .022 - i * .004).rotateZ(s * (.2 - i * .02)).rotateX(-.19).translate(0, h.line + .012 + i * .02, h.c), i % 2 ? '#e2e2e2' : '#ffffff']) } return J(L) },
+  wrap: f => { const { h, dome } = at(f); return J([[dome(.12, .016, 2.2, -.014, 6)], [new T.SphereGeometry(.052, 9, 7).scale(1.1, .9, 1).translate(0, h.line + .125, h.c - .012), '#ececec'], [new T.TorusGeometry(1, .14, 5, 18).rotateX(PI / 2).scale(h.a + .02, .11, h.b + .02).rotateX(-.19).translate(0, h.line + .012, h.c), '#dedede']]) },
+  kufi: f => { const { dome, ring } = at(f); return J([[dome(.082, .008, 5, .012, 4)], [ring(.012, .011, .004, .022), '#c9c9c9']]) },
+  afro: f => { const { h } = at(f), g = new T.IcosahedronGeometry(1, 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + .05 * Math.sin(x * 19 + y * 7) * Math.sin(z * 17 + y * 11), fr = z > .35 && y < .28 ? .55 : 1; p.setXYZ(i, x * .137 * k, y * .13 * k, z * .137 * k * fr) } g.computeVertexNormals(); return J([[g.translate(0, h.line + .02, h.c - .012)]]) },
+  bun: f => { const { h } = at(f); return J([[new T.IcosahedronGeometry(.045, 1).translate(0, h.line + .105, h.c - .045)], [new T.TorusGeometry(.03, .009, 5, 12).rotateX(PI / 2 - .5).translate(0, h.line + .075, h.c - .035), '#999999']]) },
+  glasses: f => { const { h } = at(f), [y, z] = h.eye, L = []; for (const s of [-1, 1]) { L.push([new T.TorusGeometry(.021, .0024, 4, 12).scale(1.12, .9, 1).translate(s * .032, y - .002, z - .001)]); L.push([new T.BoxGeometry(.003, .004, .1).translate(s * .073, y + .004, z - .058)]) } L.push([new T.BoxGeometry(.018, .003, .003).translate(0, y + .003, z + .002)]); return J(L) },
+  sun: f => { const { h } = at(f), [y, z] = h.eye, L = []; for (const s of [-1, 1]) { L.push([new T.BoxGeometry(.052, .036, .006).translate(s * .031, y - .002, z)]); L.push([new T.BoxGeometry(.003, .006, .1).translate(s * .073, y + .004, z - .058)]) } return J(L) },
+  phones: f => { const { h } = at(f), [y, z] = h.ear, t = h.line + .098; return J([[new T.TorusGeometry(1, .07, 5, 16, PI).scale(.092, t - y, .11).translate(0, y, z)], ...[-1, 1].map(s => [new T.CylinderGeometry(.034, .034, .03, 12).rotateZ(PI / 2).translate(s * .094, y, z), '#e8e8e8'])]) }
+};
+export const HATS = Object.keys(MAKE);
+export class Gear {
+  constructor(scene, n) { this.scene = scene; this.n = n; this.L = {}; this.mat = new T.MeshStandardMaterial({ vertexColors: true, roughness: .85, side: T.DoubleSide }); this.dark = new T.MeshStandardMaterial({ vertexColors: true, roughness: .25 }) }
+  kind(k, f) { return this.L[k + f] ||= (() => { const o = new T.InstancedMesh(MAKE[k](f), /glasses|sun|phones/.test(k) ? this.dark : this.mat, this.n); o.count = 0; o.frustumCulled = false; o.castShadow = false; o.receiveShadow = true; o.instanceMatrix.setUsage(T.DynamicDrawUsage); o.setColorAt(0, CO); this.scene.add(o); return o })() }
+  begin() { for (const k in this.L) this.L[k].count = 0 }
+  put(k, f, m, c) { const o = this.kind(k, f ? 1 : 0); if (o.count >= this.n) return; const i = o.count++; o.setMatrixAt(i, m); o.instanceColor.setXYZ(i, ...c) }
+  end() { for (const k in this.L) { const o = this.L[k]; o.visible = o.count > 0; if (o.count) o.instanceMatrix.needsUpdate = o.instanceColor.needsUpdate = true } }
+  dispose() { for (const k in this.L) { const o = this.L[k]; o.removeFromParent(); o.geometry.dispose(); o.dispose() } this.mat.dispose(); this.dark.dispose() }
+}

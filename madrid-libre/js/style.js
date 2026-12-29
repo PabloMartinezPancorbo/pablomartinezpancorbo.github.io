@@ -5,6 +5,7 @@ import { STATIONS } from './lines.js';
 const Z = (la, lo, r, k, run = 0) => { const [x, z] = ll(la, lo); return { x, z, r, k, run } };
 // shares of origins by area (the city average is in folk.js)
 export const MIX = {
+  airport: { medi: 30, latino: 18, black: 15, asian: 13, fair: 11, mix: 3, north: 6, south: 7 }, // the whole world changes planes here
   lavapies: { medi: 20, latino: 27, black: 24, asian: 23, fair: 2, mix: 4 },
   usera: { medi: 26, latino: 32, black: 5, asian: 33, fair: 1, mix: 3 },
   sur: { medi: 38, latino: 38, black: 10, asian: 6, fair: 3, mix: 5 },
