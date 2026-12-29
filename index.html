@@ -16,10 +16,18 @@
   <script>
     document.documentElement.classList.add('js');
     try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
+    // If a file fails to load, ask for it once more. Without its stylesheet the page falls back to the plain style below.
+    function styleAgain(link) { if (link.dataset.again) return document.documentElement.classList.add('plain'); link.dataset.again = 1; link.href += '&again=' + Date.now(); }
+    function scriptAgain(old) { const go = () => { const s = document.createElement('script'); s.src = old.src + '&again=' + Date.now(); document.head.append(s); }; document.readyState === 'loading' ? addEventListener('DOMContentLoaded', go) : go(); }
   </script>
-  <link rel="stylesheet" href="assets/portfolio.css?v=17">
-  <script defer src="assets/portfolio.js?v=9"></script>
-  <script defer src="assets/knot.js?v=2"></script>
+  <style>
+    .plain body{max-width:46rem;margin:0 auto;padding:1.2rem;background:#fbfaf5;color:#3e555a;font:1.05rem/1.6 Arial,sans-serif}
+    .plain h1,.plain h2,.plain h3{color:#0b2931;font-family:Georgia,serif;font-weight:400;line-height:1.15}
+    .plain a{color:#006862}.plain img,.plain svg,.plain canvas,.plain video{max-width:100%;height:auto}.plain nav a,.plain .footlinks a{display:inline-block;margin:.3rem 1rem .3rem 0}.plain [hidden],.plain button,.plain .experiment{display:none}
+  </style>
+  <link rel="stylesheet" href="assets/portfolio.css?v=17" onerror="styleAgain(this)">
+  <script defer src="assets/portfolio.js?v=9" onerror="scriptAgain(this)"></script>
+  <script defer src="assets/knot.js?v=3" onerror="scriptAgain(this)"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
