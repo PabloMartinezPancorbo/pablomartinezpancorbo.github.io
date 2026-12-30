@@ -7,7 +7,7 @@ import { person, specs, FOLK } from './people.js?v=17';
 import { HEADS } from './strangers.js?v=3';
 import { ROOM, inside } from './rooms.js?v=15';
 import * as KAO from './kao.js?v=4';
-const PI = Math.PI, FILES = { kana: new URL('manga/page-kana.json?v=1', import.meta.url), n5: new URL('manga/page-n5.json?v=1', import.meta.url), n4: new URL('manga/page-n4.json?v=1', import.meta.url), n3: new URL('manga/page-n3.json?v=1', import.meta.url), n2: new URL('manga/page-n2.json?v=1', import.meta.url), n1: new URL('manga/page-n1.json?v=1', import.meta.url) };
+const PI = Math.PI, FILES = { kana: new URL('manga/page-kana.json?v=1', import.meta.url), n5: new URL('manga/page-n5.json?v=1', import.meta.url), n4: new URL('manga/page-n4.json?v=2', import.meta.url), n3: new URL('manga/page-n3.json?v=1', import.meta.url), n2: new URL('manga/page-n2.json?v=1', import.meta.url), n1: new URL('manga/page-n1.json?v=1', import.meta.url) };
 export const levelOf = s => s < 11 ? 'kana' : s < 32 ? 'n5' : s < 54 ? 'n4' : s < 124 ? 'n3' : s < 192 ? 'n2' : 'n1';
 // ---------- the players. Everybody keeps the same face and clothes from one story to the next
 const INK = '#1b1830', P = (i, o) => k => person(k, { ...HEADS[i], feet: '#1c1a1e', sole: '#f4f2ec', suit: 1, ...o });

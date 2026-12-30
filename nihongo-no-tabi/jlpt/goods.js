@@ -222,7 +222,37 @@ hotaru|charm|renzoku|0|+120|蛍籠|ほたるかご|Firefly cage|Jaula de luciér
 yozakura|outfit|renzoku|0|+180|夜桜の衣|よざくらの ころも|Night blossom robes|Ropas de cerezo nocturno
 hoo|bag|renzoku|0|+365|鳳凰の翼|ほうおうの つばさ|Phoenix wings|Alas de fénix
 ryunoko|charm|renzoku|0|+730|龍の子|りゅうの こ|Baby dragon|Cría de dragón
-amanogawa|outfit|renzoku|0|+1095|天の川の衣|あまのがわの ころも|Milky Way robes|Ropas de la Vía Láctea`;
+amanogawa|outfit|renzoku|0|+1095|天の川の衣|あまのがわの ころも|Milky Way robes|Ropas de la Vía Láctea
+sobabou|hat|matsuri|0|@omisoka|年越しそばの帽子|としこしそばの ぼうし|Noodle bowl hat|Sombrero de fideos
+joyanokane|charm|matsuri|0|@omisoka2|除夜の鐘|じょやの かね|Year-end bell|Campana de fin de año
+kagamimochi|hat|matsuri|0|@shogatsu|鏡餅の冠|かがみもちの かんむり|New Year rice cake crown|Corona de mochi de Año Nuevo
+hatsuhinode|outfit|matsuri|0|@shogatsu2|初日の出の衣|はつひのでの ころも|First sunrise robes|Ropas del primer amanecer
+oninotsuno|hat|matsuri|0|@setsubun|鬼の角|おにの つの|Demon horns|Cuernos de demonio
+fukumame|charm|matsuri|0|@setsubun2|福豆の枡|ふくまめの ます|Box of lucky beans|Caja de judías de la suerte
+hinakanmuri|hat|matsuri|0|@hina|雛の冠|ひなの かんむり|Doll’s crown|Corona de muñeca
+juunihitoe|outfit|matsuri|0|@hina2|十二単|じゅうにひとえ|Twelve-layer robes|Ropas de doce capas
+sakurakanmuri|hat|matsuri|0|@hanami|桜の花冠|さくらの はなかんむり|Cherry blossom crown|Corona de cerezo
+sakuraeda|bag|matsuri|0|@hanami2|桜の枝|さくらの えだ|Branch of blossom|Rama de cerezo
+kabutoori|hat|matsuri|0|@gw|新聞紙の兜|しんぶんしの かぶと|Newspaper helmet|Casco de papel de periódico
+koinobori|bag|matsuri|0|@gw2|鯉のぼり|こいのぼり|Carp streamers|Carpas al viento
+kaerubou|hat|matsuri|0|@tsuyu|蛙の雨帽子|かえるの あまぼうし|Frog rain hat|Gorro de rana para la lluvia
+teruteru|charm|matsuri|0|@tsuyu2|てるてる坊主|てるてるぼうず|Fair weather doll|Muñeco del buen tiempo
+hoshikazari|hat|matsuri|0|@tanabata|星の髪飾り|ほしの かみかざり|Crown of stars|Corona de estrellas
+negaizasa|bag|matsuri|0|@tanabata2|願いの笹|ねがいの ささ|Wishing bamboo|Bambú de los deseos
+uchiwamaki|hat|matsuri|0|@hanabi|祭りの鉢巻|まつりの はちまき|Festival headband|Cinta de fiesta
+hanabiyukata|outfit|matsuri|0|@hanabi2|花火の浴衣|はなびの ゆかた|Firework kimono|Kimono de fuegos artificiales
+chochinkasa|hat|matsuri|0|@obon|提灯の笠|ちょうちんの かさ|Lantern hat|Sombrero de farolillos
+kyuriuma|charm|matsuri|0|@obon2|きゅうりの馬|きゅうりの うま|Cucumber horse|Caballo de pepino
+tsukiusagi|hat|matsuri|0|@tsukimi|月うさぎの耳|つきうさぎの みみ|Moon rabbit ears|Orejas del conejo lunar
+tsukimidango|charm|matsuri|0|@tsukimi2|月見団子|つきみ だんご|Moon-viewing dumplings|Dango de luna
+kabochaatama|hat|matsuri|0|@halloween|南瓜の頭|かぼちゃの あたま|Pumpkin head|Cabeza de calabaza
+majomanto|outfit|matsuri|0|@halloween2|魔女の外套|まじょの マント|Witch’s cloak|Capa de bruja
+ohanakanzashi|hat|matsuri|0|@shichigosan|花かんざし|はなかんざし|Flower hairpins|Horquillas de flores
+chitoseame|charm|matsuri|0|@shichigosan2|千歳飴|ちとせあめ|Thousand-year sweets|Caramelos de los mil años
+momijikanmuri|hat|matsuri|0|@koyo|紅葉の冠|もみじの かんむり|Maple crown|Corona de arce
+momijigoromo|outfit|matsuri|0|@koyo2|紅葉の衣|もみじの ころも|Autumn robes|Ropas de otoño
+santabou|hat|matsuri|0|@xmas|サンタの帽子|サンタの ぼうし|Santa hat|Gorro de Papá Noel
+okurimono|bag|matsuri|0|@xmas2|贈り物の袋|おくりものの ふくろ|Sack of presents|Saco de regalos`;
   // what is said at the counter: [who speaks, right answer, wrong, wrong, meaning of the right answer in English, in Spanish]
   const TALK = [
     [['You want this one. What do you say?', 'これを ください。', 'おはよう ございます。', 'これは なんですか。', 'This one, please.', 'Este, por favor.'], ['You want to know the price.', 'いくらですか。', 'なんじですか。', 'どこですか。', 'How much is it?', '¿Cuánto cuesta?'], ['Someone gives you your things. Thank them.', 'ありがとう ございます。', 'ごめんなさい。', 'いただきます。', 'Thank you.', 'Gracias.'], ['You want one of them.', 'ひとつ ください。', 'ひとりです。', 'いちじです。', 'One, please.', 'Uno, por favor.'], ['You want two.', 'ふたつ ください。', 'ふたりです。', 'ふつかです。', 'Two, please.', 'Dos, por favor.'], ['You want to see that one over there.', 'あれを みせて ください。', 'あれを たべて ください。', 'ここに きて ください。', 'Please show me that one.', 'Enséñeme aquel, por favor.'], ['You like it.', 'これが すきです。', 'これが きらいです。', 'これは ほんです。', 'I like this one.', 'Me gusta este.'], ['You call the shopkeeper.', 'すみません。', 'おやすみなさい。', 'ただいま。', 'Excuse me.', 'Disculpe.']],
@@ -234,7 +264,7 @@ amanogawa|outfit|renzoku|0|+1095|天の川の衣|あまのがわの ころも|Mi
   const LINES = [[['いらっしゃいませ！', 'Welcome!', '¡Bienvenido!'], ['かいます', 'Buy', 'Comprar'], ['ありがとう ございました！', 'Thank you very much!', '¡Muchas gracias!'], ['おかねが たりません。', 'Not enough money.', 'No tienes bastante dinero.']], [['いらっしゃいませ。何が欲しいですか。', 'Welcome. What would you like?', 'Bienvenido. ¿Qué desea?'], ['買う', 'Buy', 'Comprar'], ['ありがとうございました。また来てください。', 'Thank you. Please come again.', 'Gracias. Vuelva pronto.'], ['お金が足りません。', 'Not enough money.', 'No tienes bastante dinero.']], [['いらっしゃいませ。何かお探しでしょうか。'], ['購入する'], ['お買い上げ、ありがとうございました。'], ['所持金が足りません。']], [['ようこそお越しくださいました。どうぞごゆっくりご覧くださいませ。'], ['買い求める'], ['誠にありがとうございます。またのお越しを心よりお待ちしております。'], ['恐れ入りますが、残高が不足しております。']]];
   const SLOTS = ['mask', 'skin', 'hat', 'hair', 'dye', 'outfit', 'shoes', 'sword', 'bag', 'charm', 'ride', 'trick'], NONE = { mask: 'kitsune', skin: 'hada3', hat: 'yaregasa', hair: 'nagagami', dye: 'kuro', outfit: 'boro', shoes: 'hadashi', sword: 'tsue', bag: '', charm: '', ride: '', trick: '' };
   const shops = SHOPS.split('\n').map(l => { const [id, tier, jp, kana, en, es] = l.split('|'); return { id, tier: +tier, jp, kana, en, es } });
-  const goods = GOODS.split('\n').map(l => { const [id, slot, shop, tier, price, jp, kana, en, es] = l.split('|'); return { id, slot, shop, tier: +tier, prize: price === '*', days: price[0] === '+' ? +price.slice(1) : 0, price: /^[*+]/.test(price) ? 0 : +price, jp, kana, en, es } }), byId = Object.fromEntries(goods.map(g => [g.id, g]));
+  const goods = GOODS.split('\n').map(l => { const [id, slot, shop, tier, price, jp, kana, en, es] = l.split('|'); return { id, slot, shop, tier: +tier, prize: price === '*', days: price[0] === '+' ? +price.slice(1) : 0, fest: price[0] === '@' ? price.slice(1) : '', price: /^[*+@]/.test(price) ? 0 : +price, jp, kana, en, es } }), byId = Object.fromEntries(goods.map(g => [g.id, g]));
 
   const fresh = () => ({ own: [], wear: {}, spent: 0, bonus: 0, meal: '', eaten: 0, chosen: false, lang: '', tongue: '' }), whole = x => Number.isInteger(x) && x >= 0 && x < 1e9;
   function read(k) { const o = fresh(); if (!k || typeof k !== 'object') return o; if (Array.isArray(k.own)) o.own = [...new Set(k.own.filter(x => byId[x]))]; for (const s of SLOTS) { const w = k.wear?.[s]; if (w === '' ? !NONE[s] : byId[w]?.slot === s) o.wear[s] = w } for (const n of ['spent', 'bonus', 'eaten']) if (whole(k[n])) o[n] = k[n]; if (byId[k.meal]?.slot === 'food') o.meal = k.meal; o.chosen = k.chosen === true; if (k.lang === 'es' || k.lang === 'en') o.lang = k.lang; if (/^(en|es|fr|it|de|ru|ar|he|hi|zh|ko|th|sw)$/.test(k.tongue || '')) o.tongue = k.tongue; const f = readFace(k.face); if (f) o.face = f; const b = k.body; if (b && ['neutral', 'female', 'male'].includes(b.type) && ['skinny', 'slim', 'average', 'athletic', 'muscular'].includes(b.build)) o.body = { type: b.type, build: b.build }; return o }
@@ -243,11 +273,13 @@ amanogawa|outfit|renzoku|0|+1095|天の川の衣|あまのがわの ころも|Mi
   // points come from study; a stamp and a passed barrier bring more
   const earned = (points, stamps, gates, k) => Math.floor(points / 2) + stamps * 30 + gates * 250 + k.bonus, purse = (points, stamps, gates, k) => Math.max(0, earned(points, stamps, gates, k) - k.spent);
   // the stick is only for someone with nothing better
-  const armed = k => k.own.some(x => byId[x]?.slot === 'sword'), has = (k, g, tier) => g.id === 'tsue' ? !armed(k) : g.shop === 'start' || (g.prize ? tier >= g.tier : k.own.includes(g.id)), open = (g, tier) => g.shop !== 'start' && g.shop !== 'tama' && !g.prize && !g.days && tier >= g.tier;
+  const armed = k => k.own.some(x => byId[x]?.slot === 'sword'), has = (k, g, tier) => g.id === 'tsue' ? !armed(k) : g.shop === 'start' || (g.prize ? tier >= g.tier : k.own.includes(g.id)), open = (g, tier) => g.shop !== 'start' && g.shop !== 'tama' && !g.prize && !g.days && !g.fest && tier >= g.tier;
   const bestSword = k => k.own.filter(x => byId[x]?.slot === 'sword' && x !== 'kosen').sort((a, b) => byId[b].tier - byId[a].tier)[0] || 'tsue', worn = k => ({ ...NONE, ...k.wear, ...((k.wear.sword || 'tsue') === 'tsue' && armed(k) && { sword: bestSword(k) }), ...k.face?.on && { face: k.face }, ...k.body && { body: k.body } }), stage = tier => tier < 2 ? 0 : tier < 3 ? 1 : tier < 7 ? 2 : 3;
   function buy(k, id, coins, tier) { const g = byId[id]; if (g?.slot === 'food' && g.prize && tier >= g.tier && !k.meal) { k.meal = id; return true } if (!g || !open(g, tier) || coins < g.price || (g.slot !== 'food' && has(k, g, tier)) || (g.slot === 'food' && k.meal)) return false; k.spent += g.price; if (g.slot === 'food') k.meal = id; else { k.own.push(id); if (g.slot !== 'gem') k.wear[g.slot] = id } return true }
   // gifts for days in a row: never sold, never won by passing a level. Gives every one due after n days, once
   const GIFTS = goods.filter(g => g.days).sort((a, b) => a.days - b.days), gifts = (k, n) => { const l = GIFTS.filter(g => g.days <= n && !k.own.includes(g.id)).map(g => g.id); k.own.push(...l); return l };
+  // gifts of the festivals (fest.js): the first for its game, the second for coming back while it lasts. Gives it once
+  const feast = (k, key) => { const g = goods.find(g => g.fest === key); if (!g || k.own.includes(g.id)) return null; k.own.push(g.id); return g };
   // the seven jewels: which are his, and letting them go once the wishes are made
   const gems = k => goods.filter(g => g.slot === 'gem').map(g => k.own.includes(g.id)), spendGems = k => { k.own = k.own.filter(id => byId[id].slot !== 'gem') };
   // a meal pays off after the next lesson or review: twice its price, or 60 for a golden one
@@ -260,6 +292,6 @@ amanogawa|outfit|renzoku|0|+1095|天の川の衣|あまのがわの ころも|Mi
   const PART = { は: 'wa', へ: 'e', を: 'o', が: 'ga', に: 'ni', の: 'no' }, KEEP = /^(この|その|あの|どの|.*もの|.*おに|かに|さすが|あけぼの|おおきに)$/, ALONE = { は: 'wa', へ: 'e', を: 'o', では: 'dewa', には: 'ni wa' };
   const romaji = t => t.replace(/([^ 「])「/g, '$1 「').replace(/」(?=[ぁ-んァ-ヶ])/g, '」 ').split(' ').map(w => { const [, q9, a, b] = w.match(/^(「*)(.*?)([。、！？…「」]*)$/); let x; if (q9) return '“' + romaji(a + b).replace(/」/g, '”'); if (ALONE[a]) x = ALONE[a]; else if (/^(こんにち|こんばん|では$)/.test(a)) x = sound(a.slice(0, -1)) + 'wa'; else if (a.length > 1 && PART[a.at(-1)] && !KEEP.test(a)) x = sound(a.slice(0, -1)) + ' ' + PART[a.at(-1)]; else x = sound(a).replace(/^(kore|are|sore|doko|kocchi)(wa|ga)?(nan|dou|doko)/, (m, p, q, r) => p + (q ? ' ' + q : '') + ' ' + r).replace(/^koreha/, 'kore wa ').replace(/(\w)desu(ka|ne|yo)?$/, (m, p, q) => p + ' desu' + (q ? ' ' + q : '')).replace(/^desu(ka|ne|yo)$/, 'desu $1').replace(/masu(ka|ne|yo)$/, 'masu $1').replace(/masen(ka)$/, 'masen $1'); return x + sound(b) }).join(' ').replace(/  +/g, ' ').replace(/「/g, '“').replace(/」/g, '”').replace(/ ([.,!?])/g, '$1');
   const KN = '〇一二三四五六七八九'; function kanjiNumber(n) { if (!n) return KN[0]; let o = ''; for (const [v, u] of [[10000, '万'], [1000, '千'], [100, '百'], [10, '十'], [1, '']]) { const d = Math.floor(n / v); n %= v; if (d) o += (d === 1 && v > 1 && v < 10000 ? '' : d > 9 ? kanjiNumber(d) : KN[d]) + u } return o }
-  const api = { GIFTS, gifts, SHOPS: shops, GOODS: goods, SLOTS, TALK, LINES, byId, fresh, read, earned, purse, has, open, worn, stage, buy, gems, spendGems, digest, romaji, kanjiNumber };
+  const api = { GIFTS, gifts, feast, SHOPS: shops, GOODS: goods, SLOTS, TALK, LINES, byId, fresh, read, earned, purse, has, open, worn, stage, buy, gems, spendGems, digest, romaji, kanjiNumber };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Goods = api;
 })(typeof window === 'object' ? window : globalThis);

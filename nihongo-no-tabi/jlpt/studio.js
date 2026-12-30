@@ -1,12 +1,13 @@
 // The dressing room: the traveller on a turntable, and small pictures of everything on sale.
+import { FRAME } from './festwear.js?v=1';
 import * as T from './vendor/three.module.min.js';
 import { kit, merge } from './landmarks.js?v=10';
 import { painter } from './paint.js?v=7';
-import { ronin } from './ronin.js?v=38'; import { own as ownHead } from './ownhead.js?v=11';
+import { ronin } from './ronin.js?v=39'; import { own as ownHead } from './ownhead.js?v=12';
 import { buildMask, roomLight } from './masks.js?v=11';
 import { MOTO } from './moto.js?v=3';
 import { jewel } from './dragon.js?v=8';
-import { HEADS, SHOE, BAG, CHARM, FOOD, hat, hair, scroll, blade, scabbard } from './gear.js?v=19';
+import { HEADS, SHOE, BAG, CHARM, FOOD, hat, hair, scroll, blade, scabbard } from './gear.js?v=20';
 export function studio(calm) {
   const canvas = document.createElement('canvas'), ren = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true }), scene = new T.Scene(), small = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .05, 60), { U, paint, inkLine, steps } = painter(); ren.outputColorSpace = T.SRGBColorSpace; const env = roomLight(ren), mat = paint({ vertexColors: true, side: T.DoubleSide }, true), ink = inkLine(.0075), inkS = inkLine(.008); U.lamps.value = .8;
   for (const s of [scene, small]) { const a = new T.DirectionalLight('#ffe9cc', 2.7), b = new T.DirectionalLight('#9ab0ff', .9); a.position.set(-3, 5, 5); b.position.set(4, 2, -4); s.add(new T.HemisphereLight('#dfe4ff', '#7a5a6a', 1.7), a, b) }
@@ -31,6 +32,6 @@ export function studio(calm) {
     else if (g.slot === 'hat') { put(k => hat(k, g.id)); const H9 = HEADS[g.id]; aim = [0, H9 ? H9.full ? .08 : 0 : .1, 0]; from = H9 ? H9.full ? [1.2, .5, -2.9] : [1.0, .3, -1.7] : [.6, 1.1, -3] } else if (g.slot === 'shoes') { put(k => SHOE[g.id](k)); G.rotation.y = -.95; G.scale.setScalar(2.9); aim = [0, .05, 0]; from = [0, .9, -2.9] } else if (g.slot === 'sword') { put(k => blade(k, g.id)); G.children.forEach(m => { m.position.set(0, .09, .45); m.rotation.x = .3 }); const n = G.children.length; put(k => scabbard(k, g.id)); G.children.slice(n).forEach(m => { m.position.set(.1, -.1, -.3); m.rotation.x = .3 }); aim = [0, 0, 0]; from = [-2.7, .5, -.4]; if (g.id === 'tsugi') { G.children.slice(n).forEach(m => m.visible = false); aim = [0, .3, -.3]; from = [-4.3, .7, -.5] } }
     else if (g.slot === 'ride') { const m = machine(g.id); G.add(m); done.push(() => m.traverse(x => x.geometry?.dispose())); aim = [0, .55, 0]; from = [-4.2, 1.5, -3.6] }
     else if (g.slot === 'bag') { put(BAG[g.id]); aim = [0, 0, 0]; from = [.8, .5, 2] } else if (g.slot === 'charm') { put(CHARM[g.id]); from = [.4, .35, -3.1] } else if (g.slot === 'gem') { put(k => jewel(k, +g.id.at(-1) - 1)); aim = [0, .3, 0]; from = [.3, .75, -1.9]; G.rotation.y = Math.PI } else if (g.slot === 'trick') { put(k => scroll(k, g.id)); from = [.5, .5, -2.9] } else { put(FOOD[g.id]); aim = [0, -.05, 0]; from = [.4, 1.5, -2.6] }
-    small.add(G); c.position.set(...from); c.lookAt(...aim); r2.render(small, c); small.remove(G); done.forEach(f => f()); const url = can2.toDataURL('image/webp', .9); pics.set(key, url); return url };
+    { const f = FRAME[g.id]; if (f) { aim = [aim[0], f[0], aim[2]]; from = [from[0] * f[1], f[0] + (from[1] - aim[1]) * .6 * f[1], from[2] * f[1]] } } small.add(G); c.position.set(...from); c.lookAt(...aim); r2.render(small, c); small.remove(G); done.forEach(f => f()); const url = can2.toDataURL('image/webp', .9); pics.set(key, url); return url };
   const dead = S.dead; S.dead = () => { dead(); r2?.dispose(); r2?.forceContextLoss() }; return S;
 }

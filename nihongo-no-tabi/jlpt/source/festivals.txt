@@ -1,0 +1,345 @@
+@omisoka|大晦日|New Year’s Eve|よいお年を！|Have a good New Year! (said before it comes)
+w大晦日|New Year’s Eve
+w鐘|temple bell
+w年越しそば|New Year’s Eve noodles
+w大掃除|the big clean
+w今年|this year
+w来年|next year
+r十二月三十一日は大晦日です。|The 31st of December is New Year’s Eve.
+r家をきれいに掃除します。|People clean their homes well.
+r夜、そばを食べます。|At night they eat buckwheat noodles.
+rお寺の鐘が百八回鳴ります。|The temple bell rings a hundred and eight times.
+R大晦日は、一年を締めくくる日です。|New Year’s Eve is the day that rounds off the year.
+R細く長いそばには、長生きの願いが込められていると言われます。|The long, thin noodles are said to hold a wish for a long life.
+R夜中になると、お寺では除夜の鐘が鳴り始めます。|Towards midnight, the temples begin to ring the year-end bell.
+R百八という数は、人の悩みや欲の数だとされています。|A hundred and eight is held to be the number of human worries and desires.
+q大晦日はいつですか。=When is New Year’s Eve?|十二月三十一日|一月一日|十二月二十五日|一月一日 is the next day, New Year’s Day.
+q夜、何を食べますか。=What do people eat at night?|そば|ケーキ|おすし|年越しそば: “noodles for crossing into the year”.
+q鐘は何回鳴りますか。=How many times does the bell ring?|百八回|八回|百回|百八回: 百 is a hundred, 八 is eight.
+q十二月三十一日に、何と言いますか。=What do you say on 31 December?|よいお年を|おやすみなさい|いただきます|よいお年を is for before the New Year. After midnight it is あけましておめでとうございます.
+Qそばを食べるのはなぜだと言われているか。|長生きを願うため|鐘を鳴らすため|掃除で疲れるから|細く長い: thin and long, like the life one hopes for.
+Q百八という数は何を表すとされているか。|人の悩みや欲|一年の日数|お寺の数|～とされている: it is held to be.
+Q「締めくくる」に最も近い意味はどれか。|終わらせる|始める|忘れる|締めくくる: to bring to a proper close.
+Q年が明ける前に使うあいさつはどれか。|よいお年をお迎えください|あけましておめでとうございます|暑中お見舞い申し上げます|よいお年をお迎えください: may you greet a good year. It is only said before.
+@shogatsu|お正月|New Year|あけましておめでとうございます！|Happy New Year!
+wお正月|New Year
+wお年玉|New Year’s money for children
+wお雑煮|soup with rice cakes
+w初詣|first shrine visit of the year
+w年賀状|New Year’s card
+w門松|pine and bamboo by the gate
+r一月一日はお正月です。|The first of January is New Year.
+r家族でおせち料理を食べます。|Families eat special New Year food together.
+r子供はお年玉をもらいます。|Children receive New Year’s money.
+r神社へ行って、お願いをします。|People go to a shrine and make a wish.
+R年が明けて初めて神社やお寺にお参りすることを、初詣と言います。|The first visit to a shrine or temple in the new year is called hatsumode.
+R玄関に飾る門松は、年神様を迎える目印です。|The pine by the door is a sign that welcomes the god of the year.
+Rおせち料理は、一品ずつにめでたい意味があります。|Each dish of the New Year food has a happy meaning.
+R例えば、黒豆には「まめに働く」という願いが込められています。|Black beans, for example, hold the wish to work diligently.
+q子供は何をもらいますか。=What do children receive?|お年玉|年賀状|門松|お年玉 is money in a small envelope.
+q家族で何を食べますか。=What do families eat together?|おせち料理|そば|カレー|おせち料理 comes in stacked boxes. そば is for the night before.
+qどこへ行って、お願いをしますか。=Where do people go to make a wish?|神社|学校|銀行|The first visit of the year is called 初詣.
+qお正月に会った人に、何と言いますか。=What do you say to someone you meet at New Year?|あけましておめでとうございます|よいお年を|おやすみなさい|よいお年を is for before New Year.
+Q門松は何のために飾るか。|年神様を迎えるため|泥棒を防ぐため|雪を避けるため|目印: a sign, so that the god can find the house.
+Q初詣とは何か。|新年に初めてお参りすること|年末に掃除すること|初めて旅行すること|初 is first; 詣でる is to visit a shrine or temple.
+Q黒豆に込められた願いはどれか。|よく働けるように|よく眠れるように|背が高くなるように|A pun: まめ is a bean, and まめに is diligently.
+Q目上の人に使う新年のあいさつはどれか。|本年もよろしくお願い申し上げます|今年もよろしくね|よいお年を|お願い申し上げます is humble and formal.
+@setsubun|節分|Setsubun, the end of winter|鬼は外！福は内！|Demons out! Luck in!
+w節分|the day before spring
+w豆|bean
+w鬼|demon
+w福|good luck
+w春|spring
+w年の数|the number of your years
+r二月に節分があります。|Setsubun is in February.
+r「鬼は外、福は内」と言って、豆をまきます。|You throw beans and say “Demons out, luck in”.
+rお父さんが鬼になります。|Father plays the demon.
+r年の数だけ豆を食べます。|You eat as many beans as your years.
+R節分は、もともと季節の分かれ目を指す言葉です。|Setsubun was originally a word for the point where the seasons part.
+R暦の上では、翌日の立春から春が始まります。|By the old calendar, spring begins the next day, at risshun.
+R鬼は病気や災いを表し、豆をまいて追い払います。|The demon stands for illness and misfortune, and is driven off with beans.
+Rその年の縁起の良い方角を向いて、黙って太巻きを食べる習慣もあります。|There is also a custom of eating a thick sushi roll in silence, facing the lucky direction of the year.
+q何をまきますか。=What do you throw?|豆|米|水|豆: roasted soya beans.
+q「鬼は外、福は」の次は何ですか。=What comes after 鬼は外、福は?|内|上|前|外 is outside, 内 is inside.
+q豆をいくつ食べますか。=How many beans do you eat?|年の数だけ|百八|三つだけ|だけ here: just as many as.
+q節分は何月ですか。=Which month is Setsubun?|二月|四月|七月|It is on the 2nd, 3rd or 4th of February.
+Q「節分」のもともとの意味は何か。|季節の分かれ目|豆の種類|鬼の名前|節 season, 分 to divide.
+Q鬼は何を表しているか。|病気や災い|昔の王様|冬の山|災い: misfortune.
+Q節分の翌日は何と呼ばれるか。|立春|大晦日|夏至|立春: the start of spring.
+Q太巻きを食べる時の決まりはどれか。|黙って食べる|歌いながら食べる|家族と話しながら食べる|黙る: to say nothing.
+@hina|ひな祭り|Hinamatsuri, the dolls’ festival|ひな祭り、おめでとう！|Happy Hinamatsuri!
+wひな祭り|the dolls’ festival
+w人形|doll
+w桃の花|peach blossom
+w女の子|girl
+w飾る|to put on display
+wひな壇|the steps the dolls sit on
+r三月三日はひな祭りです。|The third of March is the dolls’ festival.
+r女の子の日です。|It is the girls’ day.
+r人形と桃の花を飾ります。|Dolls and peach blossom are put on display.
+rちらし寿司を食べます。|People eat scattered sushi.
+Rひな祭りは、女の子の健やかな成長を願う行事です。|Hinamatsuri is an event to wish that girls grow up in good health.
+R一番上の段には、男びなと女びなが並びます。|The emperor and empress dolls sit side by side on the top step.
+R昔は、人の災いを移した紙の人形を川に流していました。|Long ago, paper dolls that had taken on people’s misfortune were set adrift on rivers.
+R祭りが終わったら早く片付けないと、お嫁に行くのが遅れるという言い伝えもあります。|There is also a saying that if the dolls aren’t put away soon, the girl will marry late.
+qひな祭りはいつですか。=When is Hinamatsuri?|三月三日|五月五日|七月七日|三月三日: the third day of the third month.
+q何の花を飾りますか。=Which blossom is put on display?|桃|桜|梅|It is also called 桃の節句, the peach festival.
+qひな祭りはだれの日ですか。=Whose day is it?|女の子|男の子|お母さん|女の子の日. The children’s day is 5 May.
+q何を食べますか。=What do people eat?|ちらし寿司|そば|月見だんご|ちらし寿司: toppings scattered over rice.
+Q一番上の段に並ぶのはだれか。|男びなと女びな|三人の楽人|お年寄り|The couple is dressed like the imperial court of old.
+Q昔、紙の人形をどうしていたか。|川に流した|火で焼いた|土に埋めた|流す: to let the water carry it away.
+Q人形を早く片付けるのはなぜか。|結婚が遅れると言われるから|人形が高いから|雨が降るから|言い伝え: a saying handed down.
+Q「健やか」に最も近い意味はどれか。|元気で健康な|とても静かな|少し寂しい|健やか shares its kanji with 健康.
+@hanami|お花見|Hanami, cherry blossom time|きれいですね。満開です！|How beautiful. They’re in full bloom!
+wお花見|going to see the blossom
+w桜|cherry tree
+w満開|full bloom
+wお弁当|packed lunch
+w花びら|petal
+w散る|to fall, to scatter
+r春に桜が咲きます。|Cherry trees flower in spring.
+r友達と桜の下でお弁当を食べます。|You eat a packed lunch with friends under the trees.
+r桜の花はすぐに散ります。|Cherry blossom soon falls.
+rごみは持って帰りましょう。|Let’s take our litter home.
+R桜の開花の知らせは、南から北へと移っていきます。|News of the first blossom moves from the south to the north.
+R満開の時期は一週間ほどしか続きません。|Full bloom lasts only about a week.
+Rそのはかなさが、人の心を引きつけるのでしょう。|It must be that brevity which draws people’s hearts.
+R会社の新人が、朝早くから場所取りを任されることもあります。|New recruits at a company are sometimes given the job of saving a place from early morning.
+q桜はいつ咲きますか。=When do cherry trees flower?|春|夏|秋|春 is spring.
+qどこでお弁当を食べますか。=Where do you eat lunch?|桜の下|川の中|家の中|下: under.
+q桜の花はどうなりますか。=What happens to the blossom?|すぐに散る|一年中咲く|赤くなる|散る: petals falling one by one.
+qごみはどうしますか。=What do you do with your litter?|持って帰る|川に捨てる|人にあげる|持って帰る: to take home.
+Q桜はどのような順に咲いていくか。|南から北へ|北から南へ|東から西へ|The warm south flowers first.
+Q満開はどのくらい続くか。|一週間ほど|一か月ほど|一日だけ|～ほどしか: only about.
+Q「はかない」に最も近い意味はどれか。|長く続かない|とても美しい|数が多い|はかない: gone almost as soon as it comes.
+Q新人が朝早くから任されるのは何か。|場所を取っておくこと|お弁当を作ること|桜を植えること|場所取り: saving a spot.
+@gw|ゴールデンウィーク|Golden Week|よい連休を！|Have a good holiday!
+w連休|holidays in a row
+wこいのぼり|carp streamer
+wかぶと|samurai helmet
+wこどもの日|Children’s Day
+w休み|day off
+w渋滞|traffic jam
+r四月の終わりから五月の初めに、休みが続きます。|From the end of April to the beginning of May there are holidays in a row.
+r五月五日はこどもの日です。|The fifth of May is Children’s Day.
+r空にこいのぼりを上げます。|Carp streamers are raised in the sky.
+r道も電車も人でいっぱいです。|Roads and trains are full of people.
+Rゴールデンウィークには、祝日がいくつも重なります。|Several public holidays come together in Golden Week.
+R憲法記念日、みどりの日、こどもの日が三日続きます。|Constitution Day, Greenery Day and Children’s Day fall on three days in a row.
+Rこいのぼりには、滝を登る鯉のようにたくましく育ってほしいという願いが込められています。|The streamers hold the wish that children grow strong, like the carp that climbs a waterfall.
+R帰省や旅行の人が集中するため、高速道路は大渋滞になります。|With everyone going home or travelling at once, the motorways jam badly.
+qこどもの日はいつですか。=When is Children’s Day?|五月五日|三月三日|四月一日|五月五日: 五日 is read いつか.
+q空に何を上げますか。=What is raised in the sky?|こいのぼり|花火|風船|こい is a carp, のぼり a banner.
+q道はどうなりますか。=What are the roads like?|人と車でいっぱいになる|静かになる|暗くなる|いっぱい: full.
+q連休とは何ですか。=What is 連休?|続いている休み|短い休み|雨の日の休み|連 is to link, 休 is rest.
+Qこいのぼりに込められた願いは何か。|子供がたくましく育つこと|魚がたくさんとれること|雨が降ること|たくましい: strong and sturdy.
+Qみどりの日はいつか。|五月四日|五月三日|四月二十九日|3 May is Constitution Day, 4 May Greenery Day, 5 May Children’s Day.
+Q高速道路が渋滞する原因は何か。|移動する人が集中するから|工事が多いから|雪が降るから|集中する: to come all at once.
+Q「帰省」の意味はどれか。|ふるさとに帰ること|会社に戻ること|外国へ行くこと|帰省: going back to the family home.
+@tsuyu|梅雨|Tsuyu, the rainy season|よく降りますね。|It does keep raining, doesn’t it?
+w梅雨|rainy season
+w雨|rain
+w傘|umbrella
+wあじさい|hydrangea
+wかえる|frog
+wてるてる坊主|paper doll that asks for sun
+r六月は雨がたくさん降ります。|It rains a lot in June.
+rあじさいがきれいに咲きます。|The hydrangeas flower beautifully.
+rかえるは雨が大好きです。|Frogs love rain.
+r子供はてるてる坊主を作ります。|Children make little paper dolls to ask for sun.
+R梅の実が熟すころに降る雨なので、「梅雨」と書くと言われます。|It is said to be written “plum rain” because it falls when plums ripen.
+R梅雨の間は湿気が多く、食べ物が傷みやすくなります。|In the rainy season it is humid, and food goes off easily.
+Rてるてる坊主は、翌日の晴れを願って窓辺につるします。|The paper doll is hung by the window in the hope of sun the next day.
+Rうっとうしい季節ですが、米作りには欠かせない雨です。|It is a gloomy season, but the rain is vital for growing rice.
+q六月の天気はどうですか。=What is the weather like in June?|雨が多い|雪が多い|とても寒い|雨がたくさん降ります.
+q何の花が咲きますか。=Which flower blooms?|あじさい|桜|ひまわり|あじさい turns blue, purple or pink.
+q雨が大好きなのは何ですか。=Who loves the rain?|かえる|ねこ|とり|かえるは雨が大好きです.
+qてるてる坊主を作るのはどうしてですか。=Why do children make てるてる坊主?|晴れてほしいから|雨がほしいから|誕生日だから|てる: to shine.
+Q「梅雨」と書く理由はどれだと言われるか。|梅の実が熟すころの雨だから|梅の花が咲くころの雨だから|梅の色をしているから|熟す: to ripen.
+Q梅雨の間、食べ物はどうなりやすいか。|悪くなりやすい|おいしくなりやすい|安くなりやすい|傷む: to go off.
+Qこの雨が必要なのは何のためか。|米を作るため|花見をするため|雪を溶かすため|欠かせない: cannot do without.
+Q「うっとうしい」に最も近い気持ちはどれか。|気分が晴れない|とても楽しい|少し怖い|うっとうしい: gloomy, oppressive.
+@tanabata|七夕|Tanabata, the star festival|願いがかないますように。|May your wish come true.
+w七夕|the star festival
+w星|star
+w短冊|strip of paper for a wish
+w笹|bamboo with leaves
+w願い|wish
+w天の川|the Milky Way
+r七月七日は七夕です。|The seventh of July is Tanabata.
+r紙に願いを書きます。|You write a wish on paper.
+r紙を笹につけます。|You tie the paper to bamboo.
+r夜、星を見ます。|At night you look at the stars.
+R織姫と彦星は、天の川をはさんで離れて暮らしています。|Orihime and Hikoboshi live apart, with the Milky Way between them.
+R二人が会えるのは、一年に一度、七夕の夜だけです。|They can meet only once a year, on the night of Tanabata.
+R雨が降ると川の水が増え、渡れなくなると言われています。|If it rains, they say, the river rises and they cannot cross.
+R仙台では、ひと月遅れの八月に、華やかな七夕まつりが開かれます。|In Sendai a splendid Tanabata festival is held a month later, in August.
+q七夕はいつですか。=When is Tanabata?|七月七日|五月五日|八月八日|七月七日 is read しちがつ なのか.
+q紙に何を書きますか。=What do you write on the paper?|願い|名前だけ|値段|願い: a wish.
+q紙を何につけますか。=What do you tie the paper to?|笹|桜|窓|笹: bamboo with its leaves on.
+q夜、何を見ますか。=What do you look at that night?|星|花火|雪|星: stars.
+Q織姫と彦星はどのくらい会えるか。|一年に一度|一か月に一度|毎晩|一年に一度: once a year.
+Q雨が降ると、二人はどうなると言われるか。|会えなくなる|結婚する|けんかをする|渡れなくなる: they can no longer cross.
+Q仙台の七夕まつりはいつ開かれるか。|八月|七月|九月|ひと月遅れ: a month later.
+Q願いを書いた短冊に合う文はどれか。|試験に受かりますように|試験に受かりました|試験を受けてください|～ますように: how a wish is written.
+@hanabi|花火大会|Summer fireworks|たまや！かぎや！|Tamaya! Kagiya! (shouted at fireworks)
+w花火|fireworks
+w浴衣|summer kimono
+wお祭り|festival
+w屋台|food stall
+wかき氷|shaved ice
+w金魚すくい|goldfish scooping
+r夏に花火大会があります。|There are fireworks shows in summer.
+r浴衣を着て行きます。|People go in summer kimono.
+r屋台でかき氷を買います。|You buy shaved ice at a stall.
+r大きい花火が空で開きます。|Great fireworks open in the sky.
+R日本の夏の夜を彩るのが花火大会です。|It is fireworks that colour the summer nights of Japan.
+R「たまや」「かぎや」という掛け声は、江戸時代の花火屋の名前に由来します。|The shouts “Tamaya” and “Kagiya” come from the names of firework makers of the Edo period.
+R打ち上げ花火は、職人が一つ一つ手作業で作っています。|The aerial shells are made one by one, by hand, by craftsmen.
+R終了後は駅が大変混雑するので、早めに帰る人もいます。|Stations are very crowded afterwards, so some people leave early.
+q花火大会はいつありますか。=When are the fireworks?|夏|冬|春|夏: summer.
+q何を着て行きますか。=What do people wear?|浴衣|コート|スーツ|浴衣: a light cotton kimono.
+qどこでかき氷を買いますか。=Where do you buy shaved ice?|屋台|銀行|駅|屋台: a stall on the street.
+q花火はどこで開きますか。=Where do fireworks open?|空|川の中|家|空で開きます.
+Q「たまや」とは、もともと何か。|花火屋の名前|花火の色|川の名前|由来する: to come from.
+Q打ち上げ花火はどのように作られるか。|一つずつ手で|機械で大量に|水の中で|手作業: work by hand.
+Q早めに帰る人がいるのはなぜか。|駅が混むから|雨が降るから|花火が小さいから|混雑する: to be crowded.
+Q「夜を彩る」に最も近い意味はどれか。|夜を華やかにする|夜を静かにする|夜を長くする|彩る: to add colour to.
+@obon|お盆|Obon, when the ancestors come home|お盆は実家に帰ります。|I’m going to my parents’ home for Obon.
+wお盆|the festival for the ancestors
+w先祖|ancestor
+wお墓|grave
+w盆踊り|Bon dance
+wちょうちん|paper lantern
+wふるさと|home town
+r八月にお盆があります。|Obon is in August.
+r家族でお墓に行きます。|Families visit the grave together.
+r夜、みんなで踊ります。|At night everyone dances.
+rちょうちんがとてもきれいです。|The lanterns are very beautiful.
+Rお盆は、先祖の霊が家に帰ってくるとされる期間です。|Obon is the time when the spirits of the ancestors are said to come home.
+R迎え火を焚いて霊を迎え、送り火で見送ります。|A fire is lit to welcome them, and another to see them off.
+Rきゅうりの馬には早く来てほしい、なすの牛にはゆっくり帰ってほしいという気持ちが表れています。|The cucumber horse shows a wish that they come quickly; the aubergine cow, that they go back slowly.
+R京都の五山送り火は、八月十六日の夜に行われます。|The Gozan fires of Kyoto are held on the night of 16 August.
+qお盆は何月ですか。=Which month is Obon?|八月|三月|十一月|It is in July in some places, as in parts of Tokyo.
+q家族でどこへ行きますか。=Where do families go?|お墓|海|学校|お墓: the family grave.
+q夜、何をしますか。=What do people do at night?|踊る|泳ぐ|勉強する|盆踊り: a dance in a circle.
+q何がきれいですか。=What is beautiful?|ちょうちん|雪|桜|ちょうちん: a paper lantern.
+Qお盆に帰ってくるとされるのは何か。|先祖の霊|星の神様|山の鬼|霊: spirit.
+Q送り火は何のためにあるか。|霊を見送るため|料理をするため|虫を追い払うため|見送る: to see off.
+Qなすの牛に込められた気持ちはどれか。|ゆっくり帰ってほしい|早く来てほしい|たくさん食べてほしい|The horse is quick, the cow is slow.
+Q五山送り火はいつ行われるか。|八月十六日|七月七日|八月一日|It marks the end of Obon.
+@tsukimi|お月見|Tsukimi, moon viewing|月がきれいですね。|The moon is beautiful, isn’t it?
+wお月見|moon viewing
+w月|moon
+wだんご|dumpling
+wうさぎ|rabbit
+wすすき|pampas grass
+w秋|autumn
+r秋の夜、月を見ます。|On an autumn night you look at the moon.
+r白いだんごを食べます。|You eat white dumplings.
+r月にうさぎがいます。|There is a rabbit on the moon.
+rうさぎは餅をついています。|The rabbit is pounding rice cakes.
+R旧暦八月十五日の月を「中秋の名月」と呼びます。|The moon of the 15th day of the eighth month in the old calendar is called the harvest moon.
+R日付は年によって変わります。|The date changes from year to year.
+Rだんごとすすきを供え、秋の実りに感謝します。|Dumplings and pampas grass are offered in thanks for the harvest.
+R日本では、月の模様が餅をつくうさぎに見えると言われています。|In Japan the pattern on the moon is said to look like a rabbit pounding rice.
+q何を見ますか。=What do you look at?|月|花|山|月見: looking at the moon.
+q何を食べますか。=What do you eat?|だんご|ケーキ|おせち料理|白いだんご, round like the moon.
+q月に何がいますか。=Who is on the moon?|うさぎ|きつね|かえる|うさぎがいます.
+qお月見はいつですか。=When is moon viewing?|秋の夜|夏の朝|冬の昼|秋: autumn. 夜: night.
+Q「中秋の名月」の日付について正しいのはどれか。|年によって変わる|毎年九月十五日だ|毎月ある|旧暦 follows the moon, so the date moves.
+Qすすきとだんごを供えるのはなぜか。|実りに感謝するため|うさぎに食べさせるため|雨を降らせるため|実り: harvest.
+Q月の模様は何に見えると言われるか。|餅をつくうさぎ|踊る人|大きな魚|模様: pattern.
+Q「供える」の意味はどれか。|神様などに差し上げる|隣の人に配る|自分で食べる|供える: to offer to a god or a spirit.
+@halloween|ハロウィン|Halloween|トリック・オア・トリート！|Trick or treat!
+wかぼちゃ|pumpkin
+wお化け|ghost
+wお菓子|sweets
+w仮装|fancy dress
+w魔女|witch
+w怖い|scary
+r十月三十一日はハロウィンです。|The 31st of October is Halloween.
+rみんなで面白い服を着ます。|Everyone wears funny clothes.
+r子供はお菓子をもらいます。|Children get sweets.
+r町にかぼちゃがたくさんあります。|There are pumpkins all over town.
+R日本のハロウィンは、仮装を楽しむ日として広まりました。|In Japan Halloween spread as a day for enjoying fancy dress.
+R駅前や商店街は、オレンジと黒の飾りで埋め尽くされます。|Station squares and shopping streets fill up with orange and black.
+R一方で、ごみや騒音が問題になった街もあります。|On the other hand, litter and noise became a problem in some areas.
+Rそのため、路上での飲酒を禁止した所もあります。|For that reason some places have banned drinking in the street.
+qハロウィンはいつですか。=When is Halloween?|十月三十一日|十二月二十四日|十一月三日|十月: October.
+q子供は何をもらいますか。=What do children get?|お菓子|お年玉|花|お菓子: sweets.
+q町に何がたくさんありますか。=What is there a lot of in town?|かぼちゃ|こいのぼり|雪|かぼちゃ: pumpkin.
+qみんなは何をしますか。=What does everyone do?|面白い服を着る|早く寝る|本を読む|仮装: dressing up.
+Q日本でハロウィンはどのように広まったか。|仮装を楽しむ日として|先祖をまつる日として|家族で食事をする日として|～として: as.
+Q問題になったのは何か。|ごみや騒音|かぼちゃの値段|お菓子の味|騒音: noise.
+Q「一方で」の働きはどれか。|違う面を述べる|理由を述べる|例を挙げる|一方で: on the other hand.
+Q路上での飲酒を禁止したのはなぜか。|迷惑が問題になったから|お酒が高いから|道が狭いから|そのため points back to litter and noise.
+@shichigosan|七五三|Shichi-Go-San, seven-five-three|大きくなりましたね。おめでとうございます。|How you’ve grown! Congratulations.
+w七五三|the festival for ages 7, 5 and 3
+w着物|kimono
+w神社|shrine
+w千歳飴|long “thousand-year” sweet
+w写真|photograph
+w成長|growing up
+r十一月十五日は七五三です。|The 15th of November is Shichi-Go-San.
+r七歳と五歳と三歳の子供の日です。|It is a day for children of seven, five and three.
+r子供は着物を着て、神社へ行きます。|Children put on kimono and go to a shrine.
+r長いあめをもらって、写真を撮ります。|They get a long sweet and have a photo taken.
+R七五三は、子供の成長を祝い、これからの健康を祈る行事です。|Shichi-Go-San celebrates children’s growth and prays for their health to come.
+R昔は幼い子供が亡くなることが多く、無事に育つことは大きな喜びでした。|In the past many small children died, so growing up safely was a great joy.
+R千歳飴が細長いのは、長生きを願うからです。|The sweet is long and thin because it wishes for a long life.
+R最近は、混雑を避けて十月にお参りする家庭も増えています。|These days more families go in October to avoid the crowds.
+q七五三は何歳の子供の日ですか。=Which ages is it for?|七歳、五歳、三歳|一歳、二歳、三歳|八歳、九歳、十歳|The ages are in the name: 七、五、三.
+q子供は何を着ますか。=What do children wear?|着物|制服|水着|着物: kimono.
+qどこへ行きますか。=Where do they go?|神社|海|病院|神社: a shrine.
+q何をもらいますか。=What do they get?|長いあめ|お年玉|豆|千歳飴: “a thousand years” sweet.
+Q千歳飴が細長いのはなぜか。|長生きを願うから|作りやすいから|安いから|千歳: a thousand years.
+Q十月にお参りする家庭が増えたのはなぜか。|混雑を避けるため|暖かいから|料金が安いから|避ける: to avoid.
+Q昔、子供が育つことが喜びだったのはなぜか。|幼くして亡くなる子が多かったから|子供が少なかったから|学校がなかったから|無事に: safely.
+Q「祈る」に最も近い意味はどれか。|神様に願う|人に頼む|自分で決める|祈る: to pray.
+@koyo|紅葉狩り|Autumn leaves|山が真っ赤ですね。|The mountains are bright red.
+w紅葉|autumn leaves
+wもみじ|maple
+w葉|leaf
+w山|mountain
+w赤い|red
+w落ち葉|fallen leaves
+r秋になると、木の葉が赤や黄色になります。|In autumn the leaves turn red and yellow.
+r山へ紅葉を見に行きます。|People go to the mountains to see them.
+rお寺の庭もきれいです。|Temple gardens are lovely too.
+r落ち葉の上を歩きます。|You walk on fallen leaves.
+R「紅葉狩り」と言っても、葉を取るわけではありません。|Though it’s called “leaf hunting”, nobody picks the leaves.
+R美しい葉を求めて野山を歩き、眺めて楽しむことを指します。|It means walking the hills in search of lovely leaves and enjoying the sight.
+R昼と夜の気温の差が大きいほど、色が鮮やかになります。|The greater the difference between day and night, the brighter the colours.
+R桜とは反対に、紅葉は北から南へと進みます。|Unlike cherry blossom, autumn colour moves from north to south.
+q秋に、葉は何色になりますか。=What colour do leaves turn in autumn?|赤や黄色|青や白|黒|赤: red. 黄色: yellow.
+qどこへ紅葉を見に行きますか。=Where do people go to see them?|山|海|銀行|山: mountain.
+q何の上を歩きますか。=What do you walk on?|落ち葉|雪|水|落ち葉: leaves that have fallen.
+qお寺の庭はどうですか。=What about temple gardens?|きれい|うるさい|暗い|庭もきれい: they are lovely too.
+Q「紅葉狩り」とは何をすることか。|葉を眺めて楽しむこと|葉を集めて売ること|動物をとること|～わけではない: it doesn’t mean that.
+Q色が鮮やかになる条件はどれか。|昼と夜の気温の差が大きい|雨が続く|一日中暖かい|～ほど: the more… the more.
+Q紅葉はどの方向に進むか。|北から南へ|南から北へ|西から東へ|The cold north turns first.
+Q「眺める」に最も近い意味はどれか。|ゆっくり見る|急いで取る|小さい声で読む|眺める: to gaze at.
+@xmas|クリスマス|Christmas|メリークリスマス！|Merry Christmas!
+wクリスマス|Christmas
+wプレゼント|present
+wケーキ|cake
+wイルミネーション|lights
+w雪|snow
+w恋人|boyfriend or girlfriend
+r十二月二十五日はクリスマスです。|The 25th of December is Christmas.
+r日本では休みの日ではありません。|In Japan it isn’t a day off.
+rいちごのケーキとチキンを食べます。|People eat strawberry cake and chicken.
+r町の光がとてもきれいです。|The lights in town are very beautiful.
+R日本のクリスマスは、恋人や家族と過ごす行事として定着しました。|In Japan Christmas has settled in as a time to spend with a partner or family.
+Rフライドチキンは、何週間も前から予約が必要な店もあります。|Some shops need fried chicken to be ordered weeks ahead.
+Rいちごのケーキは、二十四日の夜に最もよく売れます。|Strawberry cakes sell best on the evening of the 24th.
+R二十六日になると、街は一夜にして正月の飾りに変わります。|On the 26th the town changes overnight to New Year decorations.
+qクリスマスはいつですか。=When is Christmas?|十二月二十五日|一月一日|十月三十一日|十二月: December.
+q日本では休みの日ですか。=Is it a day off in Japan?|いいえ|はい|学校だけ休み|休みの日ではありません.
+q何のケーキを食べますか。=Which cake do people eat?|いちご|チョコ|お茶|いちご: strawberry, with cream.
+q何がきれいですか。=What is beautiful?|町の光|海|星だけ|光: light.
+Q日本のクリスマスはだれと過ごす行事か。|恋人や家族|会社の上司|先生|過ごす: to spend time.
+Qフライドチキンについて正しいのはどれか。|予約が必要な店もある|どこでも売っていない|正月に食べる|予約: ordering ahead.
+Q二十六日になると、街はどうなるか。|正月の飾りに変わる|もっと光が増える|店が全部閉まる|一夜にして: overnight.
+Q「定着する」に最も近い意味はどれか。|広く根づく|急に消える|高くなる|定着する: to take root.
