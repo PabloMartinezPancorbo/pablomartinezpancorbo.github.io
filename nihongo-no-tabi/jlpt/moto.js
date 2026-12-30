@@ -1,6 +1,6 @@
 // Four motorcycles of a Tokyo that isn't built yet, each named after a creature of legend: the thunder beast and the kingfisher (N2), the white tiger and the three-legged crow (N1).
 // They face -z, like the rider. parts: [draw, x, y, z], and the wheels turn on their own. r: wheel radius. seat: [height of his hips, z]; bars and peg: where his right hand and foot go (the left ones mirror them). light: colour of the trail; tail: where it starts
-import { slab } from './relics.js?v=1';
+import { slab } from './relics.js?v=2';
 const PI = Math.PI, INK = ['#0c0d16', '#2c2f42'], TYRE = ['#121219', '#383844'], STEEL = ['#7f879c', '#eef2fb'], SEAT = ['#1a1418', '#4a3a3e'], X = [PI / 2, 0, 0], AX = [0, 0, PI / 2], WH = [0, PI / 2, 0];
 const T = (k, P, r, c, o = {}) => k.tube(P, r, c, { n: 12, ...o }), both = f => { for (const s of [-1, 1]) f(s) };
 const tyre = (k, R, w) => k.turn([[R - .07, -w * .5], [R - .015, -w * .46], [R, -w * .2], [R + .004, 0], [R, w * .2], [R - .015, w * .46], [R - .07, w * .5], [R - .085, 0], [R - .07, -w * .5]], TYRE, { r: AX, n: 44 });
