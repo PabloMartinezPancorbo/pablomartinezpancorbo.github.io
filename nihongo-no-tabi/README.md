@@ -14,6 +14,7 @@ Learn kana, N5 and N4 on a 3D walk along the Tokaido, the old road from Edo to K
 - `jlpt/world.js`: the 3D road, drawn with three.js (kept in `jlpt/vendor`).
 - `jlpt/ronin.js`: the traveller, his walk, scarf and sword.
 - `jlpt/nudge.js`, `jlpt/nudge-words.js`, `jlpt/foxface.js`: reminders. One plan for the next two months (what the fox says, when, and with which face), his lines, and the logo in fourteen moods. `sw.js` shows them in the background; `icons/mood` holds the pictures.
+- `jlpt/juice.js`, `jlpt/juice.css`: the feel of the app. It watches every page for right and wrong answers, coins and finished lessons, and adds light, sound and touch. No page has to know about it.
 - `jlpt/moto.js`: the four motorcycles, two for N2 and two for N1.
 - `jlpt/relics.js`, `jlpt/relicfx.js`: the two great swords of N2 and N1. The first file draws them; the second makes the whip, the giant centipede, the ring of shards and the sword that falls from the sky.
 - `jlpt/landmarks.js`: the landmark at each stop, built from simple shapes.

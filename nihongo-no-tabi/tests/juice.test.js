@@ -1,0 +1,4 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { heat, PRAISE, inKanji } from '../jlpt/juice.js'; import { readFileSync } from 'node:fs';
+test('praise grows with the run, and never repeats', () => { let h = 0; for (let n = 0; n < 60; n++) { assert.ok(heat(n) >= h && heat(n) <= 4); h = heat(n) } assert.equal(heat(2), 0); assert.equal(heat(20), 4); assert.equal(new Set(PRAISE.map(p => p[1])).size, PRAISE.length); assert.ok(PRAISE.every((p, i) => !i || p[0] > PRAISE[i - 1][0])) });
+test('numbers in kanji', () => { assert.deepEqual([3, 10, 11, 20, 47, 100].map(inKanji), ['三', '十', '十一', '二十', '四十七', '百']) });
+test('all movement stops with reduced motion', () => { const css = readFileSync(new URL('../jlpt/juice.css', import.meta.url), 'utf8'), out = css.slice(0, css.indexOf('@media')); assert.doesNotMatch(out, /animation|transition/) });
