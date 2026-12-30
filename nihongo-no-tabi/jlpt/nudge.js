@@ -1,0 +1,48 @@
+// Reminders with a guilty conscience. This file decides what the fox will say, when, and with which face, for the next two months; everyone else just follows that plan:
+// the page (a card on the road, the icon in the tab), the service worker (a notification when the phone lets it look), and the Android app, if it is there (a notification at the exact time, and the icon on the home screen).
+import { SAYS, fillIn } from './nudge-words.js?v=1'; import { asURL } from './foxface.js?v=1'; import { pay, run } from './streak.js?v=3';
+const HOUR = 36e5, DAY = 864e5;
+// days without studying → [face, what he says]
+export const STEPS = [[2, 'teary', 'd1'], [3, 'sobbing', 'd2'], [4, 'cracked', 'd3'], [5, 'angry', 'd4'], [8, 'cobweb', 'd7'], [11, 'frozen', 'd10'], [15, 'ghost', 'd14'], [22, 'gone', 'd21']];
+const lastDay = days => Math.max(-1, ...Object.keys(days).map(Number).filter(d => days[d] > 0));
+// local midnight that starts study day d
+const start = d => { const x = new Date(d * DAY); return new Date(x.getUTCFullYear(), x.getUTCMonth(), x.getUTCDate()).getTime() };
+const step = gap => STEPS.findLast(s => gap >= s[0]);
+// the face for this moment
+export function mood(p, today, hour = 12) { const last = lastDay(p.days), n = run(p.days, today), gap = today - last; if (last < 0) return 'calm'; if (gap <= 0) return n >= 30 ? 'gold' : n >= 7 ? 'fire' : 'happy'; if (gap === 1) return hour >= 22 || hour < 4 ? 'sulky' : hour >= 18 ? 'waiting' : 'calm'; return step(gap)[1] }
+const pick = (pool, d, o) => { const l = SAYS[pool]; return fillIn(l[(d * 7 + (pool === 'eve' ? 0 : 3)) % l.length], o) };
+// everything to come if he never opens the app again: { at, mood, say?: { jp, kana, en } }. Entries without words only change the icon
+export function plan(p, today, now = Date.now(), { hour = 19, words = true } = {}) {
+  const last = lastDay(p.days); if (last < 0) return []; const out = [], n = run(p.days, today) || run(p.days, last), yen = '¥' + pay(run(p.days, last) + 1).total.toLocaleString('en-GB'), o = { n: run(p.days, last), yen }, put = (at, mood, pool, d) => { if (at > now) out.push({ at, mood, ...pool && words ? { say: pick(pool, d, o) } : {} }) };
+  const d1 = last + 1; put(start(d1) + 4 * HOUR, 'calm'); put(start(d1) + hour * HOUR, 'waiting', 'eve', d1); if (hour < 22) put(start(d1) + 22 * HOUR, 'sulky', o.n > 1 ? 'last' : '', d1);
+  for (let g = 2; g <= 60; g++) { const [, face, pool] = step(g), d = last + g, speak = g < 9 || (g < 23 ? g % 2 : g % 7 === 0); put(start(d) + 4 * HOUR + 1, face); if (speak) put(start(d) + hour * HOUR, face, pool, d) }
+  return out.filter((x, i, l) => x.say || !i || l[i - 1].mood !== x.mood).slice(0, 120) }
+export const welcome = (d, gap) => fillIn(SAYS.back[(d + gap) % SAYS.back.length]);
+
+// ---------- on the page
+const KEY = 'jj-nudge', STORE = 'tabi-nudge';
+export function nudges({ el, btn, get, today, reader, romaji, calm, start: study, say, tier }) {
+  const conf = () => { try { return { on: false, asked: 0, hour: 19, ...JSON.parse(localStorage.getItem(KEY) || '{}') } } catch { return { on: false, asked: 0, hour: 19 } } }, keep = o => { try { localStorage.setItem(KEY, JSON.stringify({ ...conf(), ...o })) } catch { } };
+  let port = null, was = '', away = 0; const inApp = () => !!port, hourNow = () => new Date().getHours(), can = 'Notification' in window && 'serviceWorker' in navigator;
+  // the plan goes to whoever can keep it. The Android app says hello first and hands over a line to talk on
+  const share = async () => { const p = get(), c = conf(), t = today(), l = plan(p, t, Date.now(), { hour: c.hour, words: c.on }), m = { v: 1, on: c.on, mood: mood(p, t, hourNow()), low: tier() < 3, plan: l.map(x => ({ at: x.at, mood: x.mood, ...x.say })) }; try { const s = await caches.open(STORE); await s.put('nudge-plan', new Response(JSON.stringify({ ...m, on: m.on && !port }), { headers: { 'Content-Type': 'application/json' } })) } catch { } try { port?.postMessage(JSON.stringify(m)) } catch { } };
+  addEventListener('message', e => { if (e.data !== 'fox:hello' || !e.ports?.[0] || !(e.origin === location.origin || e.origin.startsWith('android-app://'))) return; port = e.ports[0]; if (!conf().asked) keep({ on: true, asked: Date.now() }); port.onmessage = () => share(); share(); S.changed?.() });
+  let wait = 0; const S = {
+    conf, inApp,
+    // after every save: the icon in the tab, and a fresh plan
+    saved() { { const p = get(), t = today(), l = lastDay(p.days); if (l >= 0 && l < t) away = t - l } const m = mood(get(), today(), hourNow()); if (m !== was) { was = m; for (const l of document.querySelectorAll('link[rel=icon]')) { l.type = 'image/svg+xml'; l.href = asURL(m, { size: 64, round: 110 }) } document.dispatchEvent(new CustomEvent('fox', { detail: m })) } clearTimeout(wait); wait = setTimeout(share, 900) },
+    async allow() { if (port) { keep({ on: true, asked: Date.now() }); share(); return true } if (!can) return false; const r = await Notification.requestPermission(); const on = r === 'granted'; keep({ on, asked: Date.now() }); if (on) { const reg = await navigator.serviceWorker.ready; try { await reg.periodicSync?.register('tabi-nudge', { minInterval: 6 * HOUR }) } catch { } } share(); return on },
+    off() { keep({ on: false, asked: Date.now() }); share(); navigator.serviceWorker?.ready.then(r => r.periodicSync?.unregister('tabi-nudge')).catch(() => { }) },
+    at(hour) { keep({ hour }); share() },
+    picture(m, size = 96) { const i = el('img', 'nu-fox'); i.src = asURL(m, { size, round: 110 }); i.alt = `The fox is ${m}`; return i },
+    // back on the road after days away, or late in the day with a run at stake: he has something to say
+    greet() { const p = get(), t = today(), last = lastDay(p.days), gap = t - last, h = hourNow(); if (last < 0 || gap < 1 || document.querySelector('.nu-card,.jj-talk,.q-cine,.nt-film,.jj-sheet:not([hidden])')) return; const key = `${t}-${gap === 1 ? h >= 18 ? 'e' : '' : 'd'}`; if (gap === 1 && h < 18 && h >= 4) return; if (conf().met === key) return; keep({ met: key }); const m = mood(p, t, h), x = gap === 1 ? pick(h >= 22 || h < 4 ? 'last' : 'eve', t, { n: run(p.days, t), yen: '¥' + pay(run(p.days, t) + 1).total.toLocaleString('en-GB') }) : pick(step(gap)[2], t, { n: run(p.days, last), yen: '' }); card(m, x, 'Study now', study) },
+    // on the closing screen of the first lesson after days away: all is forgiven. Otherwise, once, the offer to be reminded
+    reward(end) { const p = get(), t = today(); if (p.days[t] > 0 && away > 1) { const d = el('div', 'nu-offer back'), w = el('div'); d.append(S.picture('happy', 84), w); w.append(reader.line(welcome(t, away), 'p')); end.append(d); away = 0 } else S.offer(end) },
+    // in the settings
+    panel() { const box = el('div', 'nu-set'), draw = () => { box.innerHTML = ''; const c = conf(), row = el('div', 'nu-row'), t = el('div'); row.append(S.picture(mood(get(), today(), hourNow()), 72), t); t.append(el('b', '', c.on ? 'The fox will find you' : 'The fox is quiet'), el('p', '', c.on ? 'If you haven’t studied by the hour you choose, he writes. The longer you stay away, the worse he takes it.' : 'Turn this on and he writes when you haven’t studied. He is not above making you feel bad.')); box.append(row); if (!can && !port) { box.append(el('p', '', 'This browser can’t show notifications. The fox still changes his face here in the app.')); return } const w = el('div', 'jj-pick row'); for (const [v, n] of [[true, 'On'], [false, 'Off']]) { const b = btn('', n, async () => { if (v) { if (!await S.allow()) { box.append(el('p', '', 'Your phone is blocking notifications for this app. Allow them in its settings, then try again.')); return } } else S.off(); draw() }); b.setAttribute('aria-pressed', c.on === v); w.append(b) } box.append(w); if (c.on) { const h = el('div', 'jj-pick row'); for (const [v, n] of [[8, '8:00'], [13, '13:00'], [19, '19:00'], [21, '21:00']]) { const b = btn('', n, () => { S.at(v); draw() }); b.setAttribute('aria-pressed', c.hour === v); h.append(b) } box.append(h) } box.append(el('small', '', port ? 'You’re in the Android app: reminders come on time, and the icon on your home screen changes with his mood.' : 'In a browser or an installed web page, the phone decides when he may speak, so reminders can come late or not at all. The icon on your home screen changes only in the Android app.')) }; S.changed = () => box.isConnected && draw(); draw(); return box },
+    // offered once, after a lesson, when there is something to lose
+    offer(end) { const c = conf(); if (!can || port || c.on || c.asked || run(get().days, today()) < 2) return; keep({ asked: Date.now() }); const d = el('div', 'nu-offer'), t = el('div'); d.append(S.picture('waiting', 64), t); t.append(el('b', '', 'Shall the fox remind you?'), el('p', '', 'He writes only on days you haven’t studied.')); const b = btn('jj-go quiet', 'Yes, remind me', async () => { const ok = await S.allow(); b.replaceWith(el('p', '', ok ? 'He will. You can turn it off in Settings.' : 'Notifications are blocked. You can change that in Settings.')) }); t.append(b); end.append(d) }
+  };
+  const card = (m, x, label, go) => { const d = el('div', 'nu-card ' + m), t = el('div', 'nu-say'); d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'The fox has something to say'); d.append(S.picture(m, 132), t); t.append(reader.line(x, 'p')); const b = btn('jj-go', label, () => { out(); go?.() }), c = btn('nu-x', '✕', () => out()); c.setAttribute('aria-label', 'Close'); const out = () => { if (calm) return d.remove(); d.classList.add('out'); setTimeout(() => d.remove(), 350) }; t.append(b); d.append(c); document.body.append(d); say?.(x.jp); b.focus({ preventScroll: true }) };
+  return S }

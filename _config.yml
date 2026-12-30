@@ -20,3 +20,6 @@ markdown_ext: "markdown,mkdown,mkdn,mkd,md"
 theme: jekyll-theme-dinky
 plugins:
   - jekyll-feed
+
+# the file that says which Android app belongs to this site
+include: [".well-known"]
