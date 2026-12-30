@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What’s inside Español Visual | Pablo Martinez Pancorbo</title>
+<meta name="description" content="A free Spanish course you walk through: forty stops across Madrid, 39 real-life scenes, thirteen games and a full practice exam for every level from A1 to C1.">
+<link rel="canonical" href="https://pablomartinezpancorbo.github.io/espanol-visual/notes/">
+<meta property="og:title" content="What’s inside Español Visual">
+<meta property="og:description" content="Learn Spanish by walking through Madrid, from your first “hola” to C1.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pablomartinezpancorbo.github.io/espanol-visual/notes/">
+<meta property="og:image" content="https://pablomartinezpancorbo.github.io/espanol-visual/notes/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#bcd7f5">
+<link rel="icon" type="image/svg+xml" href="../../assets/mark.svg?v=2">
+<link rel="preload" as="font" type="font/woff2" href="fonts/sansita-700.woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+<script type="module" src="page.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#words">Skip the road</a>
+<main>
+<section class="walk" id="walk">
+  <header><a href="../../">Pablo Martinez Pancorbo</a><a class="go" href="../">Open the app</a></header>
+  <div class="intro">
+    <h1>Learn Spanish by walking through Madrid</h1>
+    <p>Español Visual is a free course from your first “hola” to C1. Each of its forty stops teaches ten words and a piece of grammar.</p>
+  </div>
+  <figure class="view" id="view"><img id="pic" src="img/r00.webp" width="1040" height="585" alt="The road at Puerta del Sol in the app"></figure>
+  <div class="ride">
+    <button id="back" aria-label="Previous stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="rail"><input type="range" id="road" min="0" max="39" value="0" step="1" aria-label="Walk along the road"><ol aria-hidden="true"><li>A1</li><li>A2</li><li>B1</li><li>B2</li><li>C1</li></ol></div>
+    <button id="on" aria-label="Next stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <p class="hint">Drag to walk. It’s morning at Puerta del Sol, and night by the time you reach the towers.</p>
+  <div class="stop" id="stop">
+    <p class="sign"><b id="place">Puerta del Sol</b><span id="count">A1 · 1/8</span></p>
+    <p class="says"><q lang="es" id="line">¡Hola! Bienvenido a Madrid. ¿Cómo te llamas?</q></p>
+    <dl><div><dt>You learn</dt><dd id="topic">Greetings</dd></div><div><dt>Grammar</dt><dd id="grammar">Ser: who you are</dd></div><div><dt>Words</dt><dd lang="es" id="ten">hola, buenos días, buenas tardes, buenas noches, adiós, por favor, gracias, perdón, ¿qué tal?, hasta luego</dd></div></dl>
+  </div>
+</section>
+
+<section class="words" id="words">
+  <div class="two">
+    <div>
+      <h2>Words come back before they fade</h2>
+      <p>Get a word right and the app leaves it alone for longer: a day, then three, then a week, up to four months. Get it wrong and it returns sooner. You only review what’s due today.</p>
+      <p>Questions change as a word gets stronger. First you match it to a picture or its meaning. Later you recognise it by ear and type it. Forget an accent and it lets you off, but not if you write <i lang="es">ano</i> for <i lang="es">año</i>.</p>
+    </div>
+    <div class="deck" aria-live="polite">
+      <p class="card"><span id="emoji" aria-hidden="true">👋</span><b lang="es" id="es">hola</b><span id="en">hello</span></p>
+      <div class="pair"><button class="yes" id="knew">I knew it</button><button id="missed">I’d forgotten</button></div>
+      <div class="steps" id="steps" aria-hidden="true"></div>
+      <p class="when" id="when">Try it: did you know this one?</p>
+      <button class="text" id="another">Another word from this stop</button>
+    </div>
+  </div>
+</section>
+
+<section class="talk">
+  <div class="wide">
+    <h2>Then you talk to people</h2>
+    <p class="lead">In Vida real, you use your Spanish to get something done. There are 39 scenes. Here’s part of the one at the supermarket.</p>
+    <div class="till">
+      <img src="img/super.webp" width="1280" height="720" loading="lazy" alt="Yaiza, the cashier, behind the till of a supermarket in the app">
+      <div class="chat" id="chat"><p class="who">Yaiza, from Tenerife <button class="hear" id="hear" aria-label="Hear what she says"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button></p><p class="line" lang="es" id="q" aria-live="polite">¡Hola! ¿Tienes tarjeta de socio?</p><p class="gloss" id="g">Hi! Do you have a loyalty card?</p><div class="answers" id="answers"></div></div>
+    </div>
+    <dl class="themes">
+      <div><dt>Getting by</dt><dd>Buy a metro ticket, order at the bar, find clothes that fit, follow a pharmacist’s advice, take a taxi, put the rubbish in the right container.</dd></div>
+      <div><dt>When it goes wrong</dt><dd>Explain your symptoms in A&amp;E, report a robbery, stand up to someone who won’t leave you alone.</dd></div>
+      <div><dt>Work and paperwork</dt><dd>Ask for a job, survive the first shift, do an interview, negotiate a pay rise, read a payslip, query the electricity bill.</dd></div>
+      <div><dt>Fitting in</dt><dd>Make friends, share tapas, laugh at a TV sketch, learn how people talk in other parts of Spain, read Cervantes or Lorca aloud.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="trips">
+  <div class="wide">
+    <h2>Take the train out of Madrid</h2>
+    <p class="lead">Buy a ticket at Atocha and go to Barcelona, Sevilla or Valencia. There’s plenty to do when you arrive.</p>
+    <figure class="big"><img src="img/sevillanas.webp" width="1280" height="616" loading="lazy" alt="A woman dances with a red fan in a striped tent at the Feria in Sevilla"><figcaption>Learn the steps of the sevillanas in a tent at the April Fair.</figcaption></figure>
+    <div class="row">
+      <figure><img src="img/paella.webp" width="960" height="720" loading="lazy" alt="A big paella over a wood fire on a beach"><figcaption>Swim, then cook paella over orange wood in Valencia.</figcaption></figure>
+      <figure><img src="img/tomatina.webp" width="960" height="720" loading="lazy" alt="A street covered in tomato, with a lorry full of tomatoes"><figcaption>Throw tomatoes at the Tomatina in Buñol. The clean-up is included.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="play">
+  <div class="wide">
+    <h2>Play what people play here</h2>
+    <p class="lead">Thirteen games, each with a short tutorial in Spanish and a rival who likes to talk.</p>
+    <ul class="games">
+      <li><img src="../3d/j-parchis.webp" width="640" height="400" loading="lazy" alt=""><b lang="es">El parchís</b><span>Bring your pieces home first</span></li>
+      <li><img src="../3d/j-petanca.webp" width="640" height="400" loading="lazy" alt=""><b lang="es">La petanca</b><span>Get your boules closest</span></li>
+      <li><img src="../3d/j-brisca.webp" width="640" height="400" loading="lazy" alt=""><b lang="es">La brisca</b><span>Win tricks with the Spanish deck</span></li>
+      <li><img src="../3d/j-peonza.webp" width="640" height="400" loading="lazy" alt=""><b lang="es">La peonza</b><span>Keep your top spinning longest</span></li>
+      <li><img src="../3d/j-fronton.webp" width="640" height="400" loading="lazy" alt=""><b lang="es">La pelota vasca</b><span>Bare hands against a wall</span></li>
+      <li><img src="../3d/j-skate.webp" width="640" height="400" loading="lazy" alt=""><b lang="es">El skate</b><span>Land the tricks they shout</span></li>
+    </ul>
+    <p class="after">The coins you earn buy hats, glasses, fans and even swords in six shops, where asking properly closes the deal. Then you can take on five giants and wizards from old tales of chivalry. Your best weapon is good Spanish.</p>
+  </div>
+</section>
+
+<section class="exam">
+  <div class="two">
+    <div>
+      <h2>Sit a full exam at every level</h2>
+      <p>Each one has four timed papers, laid out like the DELE. Reading and listening are marked for you. For writing and speaking, you compare your answer with a model and tick what you managed.</p>
+      <p>Already speak some Spanish? Pass a level’s 20-question test and skip ahead.</p>
+      <p class="note">The exams were written for this course. They’re not official.</p>
+    </div>
+    <table>
+      <caption>Minutes for each paper</caption>
+      <thead><tr><th scope="col">Level</th><th scope="col">Reading</th><th scope="col">Listening</th><th scope="col">Writing</th><th scope="col">Speaking</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A1</th><td>45</td><td>20</td><td>25</td><td>10</td></tr>
+        <tr><th scope="row">A2</th><td>50</td><td>25</td><td>45</td><td>12</td></tr>
+        <tr><th scope="row">B1</th><td>60</td><td>30</td><td>60</td><td>15</td></tr>
+        <tr><th scope="row">B2</th><td>65</td><td>35</td><td>80</td><td>20</td></tr>
+        <tr><th scope="row">C1</th><td>80</td><td>40</td><td>80</td><td>20</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="tongues">
+  <div class="wide">
+    <h2>Get help in your own language</h2>
+    <p class="lead">Meanings, grammar notes and buttons come in nine languages. Pick one to see how the stop you chose above looks in it.</p>
+    <div class="tabs" id="langs" role="group" aria-label="Language"></div>
+    <div class="slip" id="slip"><p class="topic" id="ltopic">Greetings</p><h3 id="ltitle">Ser: who you are</h3><p id="lwhy">Use ser for name, origin and job.</p><dl id="lwords"></dl></div>
+  </div>
+</section>
+
+<section class="know">
+  <div class="two">
+    <h2>Good to know</h2>
+    <div>
+      <p><strong>Voices.</strong> The Spanish is read aloud by your phone or computer, so it sounds different on each one. The regional accents are in the words people choose, not in the sound.</p>
+      <p><strong>Your progress.</strong> It stays in your browser, with no account. To move to another device, copy your backup across.</p>
+      <p><strong>Translations.</strong> The help in languages other than English was written with AI and hasn’t been checked by native speakers.</p>
+      <p><strong>How it’s made.</strong> I directed it, and AI coding agents, mainly Claude, wrote the code. Much of the city comes from <a href="../../madrid-libre/making/">Madrid Libre</a>, my open-world game.</p>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <h2 lang="es">¿Empezamos?</h2>
+  <p>It runs in your browser, on a phone or a computer. There’s nothing to install.</p>
+  <p><a class="go big" href="../">Start walking</a></p>
+  <p class="links"><a href="https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/tree/main/espanol-visual">Read the source</a><a href="../../#projects">More of my projects</a></p>
+</section>
+</main>
+<footer><p>Characters: Microsoft Rocketbox (MIT). Building data for the Cibeles palace: Ayuntamiento de Madrid and Catastro, via the Madrid Interactive Atlas by Daniel Almazán. 3D: three.js. Full list in the <a href="https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/blob/main/espanol-visual/NOTICE.md">notices</a>.</p><p>All pictures are frames from the app. The guides’ lines are set in Playwrite España, based on the handwriting taught in Spanish schools.</p></footer>
+</body>
+</html>
