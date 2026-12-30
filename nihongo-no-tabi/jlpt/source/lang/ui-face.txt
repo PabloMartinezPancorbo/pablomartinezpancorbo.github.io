@@ -79,3 +79,11 @@ None|Ninguno|Нет|Keiner|无|بدون|कोई नहीं|Aucun
 Soft|Suave|Мягкая|Dezent|淡|خفيف|हल्की|Léger
 Strong|Intenso|Яркая|Kräftig|浓|قوي|गहरी|Intense
 Lipstick colour|Color del pintalabios|Цвет помады|Lippenstiftfarbe|口红颜色|لون أحمر الشفاه|लिपस्टिक का रंग|Couleur du rouge
+Samurai and shaved|Samurái y rapados|Самурайские и бритые|Samurai und geschoren|武士发型与光头|ساموراي ومحلوق|समुराई और मुंडे सिर|Samouraï et rasés
+African|Africanos|Африканские|Afrikanisch|非洲发型|أفريقية|अफ़्रीकी|Africaines
+European|Europeos|Европейские|Europäisch|欧洲发型|أوروبية|यूरोपीय|Européennes
+Indigenous American|Indígenas americanos|Коренных народов Америки|Indigene Völker Amerikas|美洲原住民发型|الشعوب الأصلية في الأمريكتين|अमेरिका के मूल निवासी|Autochtones d’Amérique
+Indian|De la India|Индийские|Indisch|印度发型|هندية|भारतीय|Indiennes
+Persian|Persas|Персидские|Persisch|波斯发型|فارسية|फ़ारसी|Perses
+Egyptian|Egipcios|Египетские|Ägyptisch|埃及发型|مصرية|मिस्री|Égyptiennes
+Greek|Griegos|Греческие|Griechisch|希腊发型|يونانية|यूनानी|Grecques

@@ -1,7 +1,7 @@
 // Anime heads for everyone he meets, made beforehand in a separate head workshop and kept one to a file: shape, picture, and how the face moves.
 // A person is drawn with a plain head first; the finer one takes its place as soon as it has arrived. Nothing breaks if it never does.
 import * as T from './vendor/three.module.min.js'; import { merge } from './landmarks.js?v=10'; import { seat } from './human.js?v=3';
-const LIST = new URL('faces.json?v=2', import.meta.url), got = new Map(), MOST = 40; let list = null;
+const LIST = new URL('faces.json?v=3', import.meta.url), got = new Map(), MOST = 40; let list = null;
 const names = () => list ||= fetch(LIST).then(r => r.ok ? r.json() : {}).catch(() => { list = null; return {} });
 // a file: sizes, limits, then the packed shape, then the picture. The top bit of the second number says that it also holds the profile, seen from the side
 export async function unpack(buf) { const d = new DataView(buf), n = d.getUint32(0, true), t0 = d.getUint32(4, true), z = d.getUint32(8, true), im = d.getUint32(12, true), more = t0 >>> 31, H = more ? 56 : 52, t = t0 & 0x7fffffff, f = Array.from({ length: 9 + more }, (_, i) => d.getFloat32(16 + i * 4, true)), raw = new Uint8Array(await new Response(new Blob([new Uint8Array(buf, H, z)]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); let at = 0;
