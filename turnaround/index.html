@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Turnaround 3D scanner</title>
-<meta name="claude:search" content="Turnaround is a photogrammetry app that turns a video or a set of photos of an object into a textured 3D model, entirely on the device. Pick a clip, watch it solve the camera path, adjust smoothness and triangle count, then save a GLB for a game engine or an STL for printing. A 3D viewer on a golden cookie-brown backdrop. Also known as a 3D scanner or object capture tool.">
+<meta name="claude:search" content="Turnaround is a photogrammetry app that turns a video or a set of photos of an object into a textured 3D model, entirely on the device. Pick a clip, watch it solve the camera path, adjust smoothness and triangle count, then save a GLB for a game engine or an STL for printing. A flash mode makes a rough model from as little as one photo. A 3D viewer on a golden cookie-brown backdrop. Also known as a 3D scanner or object capture tool.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +29,7 @@ section{display:grid;gap:14px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{f
 label.f{display:grid;gap:4px;font-weight:600}label.f output{font-weight:400;color:var(--soft);float:right}
 select,input[type=number],input[type=text]{min-height:46px;width:100%;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 input[type=range]{width:100%;height:32px;accent-color:var(--act);margin:0}label.c{display:flex;gap:10px;align-items:center;min-height:44px}label.c input{width:22px;height:22px;accent-color:var(--act)}
-#msg{padding:14px;border-radius:12px;background:light-dark(#ffe9e2,#3b1c15)}ul{margin:0;padding-left:20px;display:grid;gap:6px}hr{width:100%;border:0;border-top:1px solid var(--line);margin:0}
+#shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}#shots label{display:grid;gap:6px}#shots canvas{width:100%;height:130px;object-fit:contain;border-radius:10px;background:var(--cookie)}#msg{padding:14px;border-radius:12px;background:light-dark(#ffe9e2,#3b1c15)}ul{margin:0;padding-left:20px;display:grid;gap:6px}hr{width:100%;border:0;border-top:1px solid var(--line);margin:0}
 @media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 400px;min-height:100vh}#stage{height:100vh;max-height:none;position:sticky;top:0}#panel{padding:28px 24px 48px}}
 </style>
 <main>
@@ -41,13 +41,20 @@ input[type=range]{width:100%;height:32px;accent-color:var(--act);margin:0}label.
 <section><p>Walk once around an object while filming. Get back a textured 3D model for your game. Nothing you film leaves this device.</p>
 <p id="msg" role="alert" hidden></p>
 <div class="row"><button class="main" id="pv">Choose a video</button><button class="alt" id="pp">Choose photos</button></div>
-<input type="file" id="fv" accept="video/*" hidden><input type="file" id="fp" accept="image/*" multiple hidden>
+<button class="alt" id="pf">Flash model from 1 to 7 photos</button>
+<p class="soft">Flash is quick and always gives you a model, but it guesses what your photos don’t show. We always recommend at least 8 photos, all the way round, to keep artifacts down, and 25 or more for a true high-fidelity scan.</p>
+<input type="file" id="fv" accept="video/*" hidden><input type="file" id="fp" accept="image/*" multiple hidden><input type="file" id="ff" accept="image/*" multiple hidden>
 <div class="row"><label class="f" for="qual">Quality<select id="qual"><option value="fast">Fast</option><option value="balanced" selected>Balanced</option><option value="high">High (slower)</option></select></label>
 <label class="f" for="motion">What moved?<select id="motion"><option value="auto">Work it out</option><option value="cam">I walked around it</option><option value="turn">It spun one full turn</option></select></label></div></section>
+<section id="flash" hidden><hr><h2>Which side is each photo?</h2><p class="soft">Say where you stood. Best with the camera level with the object, not looking down.</p>
+<div id="shots"></div>
+<label class="f" for="back">Sides nobody photographed<select id="back"><option value="mirror">Copy the opposite side, mirrored</option><option value="plain">Leave plain (better for faces)</option></select></label>
+<button class="main" id="go">Make the flash model</button></section>
 <section id="edit" hidden><hr><h2>Shape it</h2>
 <label class="f" for="smooth"><span>Smoothing <output id="smootho"></output></span><input type="range" id="smooth" min="0" max="8" step="1" value="3"></label>
 <label class="f" for="detail"><span>Surface detail <output id="detailo"></output></span><input type="range" id="detail" min="0" max="100" step="5" value="100"></label>
 <p class="soft">Turn detail down if a shiny or plain object looks lumpy.</p>
+<label class="f" for="depth" id="depthl" hidden><span>Thickness, front to back <output id="deptho"></output></span><input type="range" id="depth" min="20" max="160" step="5" value="100"></label>
 <label class="f" for="trim"><span>Trim the base <output id="trimo"></output></span><input type="range" id="trim" min="0" max="40" step="1" value="0"></label>
 <div class="row"><label class="f" for="tris">Triangles<select id="tris"><option value="2000">2,000, background prop</option><option value="6000">6,000, mobile game</option><option value="15000" selected>15,000, main object</option><option value="50000">50,000, close-up</option></select></label>
 <label class="f" for="texs">Texture<select id="texs"><option value="1024">1024 px</option><option value="2048" selected>2048 px</option></select></label></div>
@@ -57,7 +64,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--act);margin:0}label.
 <button class="main" id="pack">Save game pack (ZIP)</button><p class="soft">The full model, two lighter copies for distance and a simple collision shape, all as standard GLB files in metres. Blender, Godot, Unreal and three.js open them directly; Unity needs its free glTFast package.</p>
 <div class="row"><button class="alt" id="glb">Model only (GLB)</button><button class="alt" id="stl">3D printing (STL)</button></div><p class="soft" id="saved" role="status"></p></section>
 <section><p><a href="../#projects" style="color:var(--act)">Back to Pablo’s projects</a></p></section>
-<section><hr><h2>Getting a clean scan</h2><ul><li>Take 30 to 60 seconds for one slow loop, with the whole object always in frame.</li><li>Soft, even light. Matte, patterned things scan best.</li><li>Put it on a patterned cloth or newspaper: that helps find your position.</li><li>Glass, mirrors, hair and moving things won't work.</li><li>The underside is never seen, so it is filled in.</li></ul>
+<section><hr><h2>Getting a clean scan</h2><ul><li>For a flash model, shoot level with the object, with nothing in front of it.</li><li>Take 30 to 60 seconds for one slow loop, with the whole object always in frame.</li><li>Soft, even light. Matte, patterned things scan best.</li><li>Put it on a patterned cloth or newspaper: that helps find your position.</li><li>Glass, mirrors, hair and moving things won't work.</li><li>The underside is never seen, so it is filled in.</li></ul>
 <p class="soft">Example photos: Buddha dataset by S. Gasparini, F. Castan and Y. Lanthony, CC BY 4.0. Cut-outs: U²-Net-p, Apache 2.0. Simplifier: meshoptimizer, MIT.</p></section>
 </div></main>
 <script data-engine="meshopt">
@@ -1048,6 +1055,13 @@ var MeshoptSimplifier = (function () {
     }
     return { F, C };
   }
+  // Share of the cut-outs' pixels that the hull covers (above the table, when there is one).
+  function maskFill(grid, H, views, table) {
+    const { nx, ny, nz, vox, lo } = grid, each = [];
+    for (const v of views) { const R = v.R, B = new Uint8Array(v.w * v.h); for (let z = 1; z < nz - 1; z++) for (let y = 1; y < ny - 1; y++) for (let x = 1, i = (z * ny + y) * nx + 1; x < nx - 1; x++, i++) { if (H[i] <= .5) continue; const X = lo[0] + x * vox, Y = lo[1] + y * vox, Z = lo[2] + z * vox, pz = R[6] * X + R[7] * Y + R[8] * Z + v.t[2], u = Math.round(v.f * (R[0] * X + R[1] * Y + R[2] * Z + v.t[0]) / pz + v.cx), q = Math.round(v.f * (R[3] * X + R[4] * Y + R[5] * Z + v.t[1]) / pz + v.cy), r = Math.ceil(v.f * vox / pz * .7); for (let b = Math.max(0, q - r); b <= Math.min(v.h - 1, q + r); b++) for (let a = Math.max(0, u - r); a <= Math.min(v.w - 1, u + r); a++) B[b * v.w + a] = 1; }
+      let a = 0, t = 0; for (let i = 0; i < B.length; i++) if (v.mask[i] > .6) { t++; a += B[i]; } each.push(a / Math.max(1, t)); }
+    T.lastFills = each; return T.median(each); // the typical photo: a few bad cut-outs must not sink a good solution
+  }
   // How much of every photo's outline a shape still fills. Reflections fool stereo into digging holes; this catches it.
   function outlineFill(grid, F, H, views) {
     const { nx, ny, nz, vox, lo } = grid; let hit = 0, tot = 0; const st = Math.max(1, Math.round(views.length / 14));
@@ -1081,7 +1095,7 @@ var MeshoptSimplifier = (function () {
     const { nx, ny, nz, vox, lo } = grid, s = (X, Y, Z) => { const a = Math.min(nx - 1.01, Math.max(0, (X - lo[0]) / vox)), b = Math.min(ny - 1.01, Math.max(0, (Y - lo[1]) / vox)), c = Math.min(nz - 1.01, Math.max(0, (Z - lo[2]) / vox)), i = a | 0, j = b | 0, k = c | 0, u = a - i, v = b - j, w = c - k, p = (k * ny + j) * nx + i, q = p + nx * ny; return ((F[p] * (1 - u) + F[p + 1] * u) * (1 - v) + (F[p + nx] * (1 - u) + F[p + nx + 1] * u) * v) * (1 - w) + ((F[q] * (1 - u) + F[q + 1] * u) * (1 - v) + (F[q + nx] * (1 - u) + F[q + nx + 1] * u) * v) * w; };
     const e = vox * .8; return T.unit([s(x + e, y, z) - s(x - e, y, z), s(x, y + e, z) - s(x, y - e, z), s(x, y, z + e) - s(x, y, z - e)]);
   }
-  Object.assign(T, { makeGrid, carve, bounds, largest, hullDepth, fuse, outlineFill, smoothField, surfaceNets, gradient });
+  Object.assign(T, { makeGrid, carve, bounds, largest, hullDepth, fuse, maskFill, outlineFill, smoothField, surfaceNets, gradient });
 })(typeof self !== 'undefined' ? self : globalThis);
 </script>
 <script data-engine="mesh">
@@ -1146,7 +1160,7 @@ var MeshoptSimplifier = (function () {
     const zx = Math.round((u + .5) * zb.s - .5), zy = Math.round((s + .5) * zb.s - .5); let mn = 1e9; for (let j = Math.max(0, zy - 1); j <= Math.min(zb.h - 1, zy + 1); j++) for (let i = Math.max(0, zx - 1); i <= Math.min(zb.w - 1, zx + 1); i++) if (zb.Z[j * zb.w + i] < mn) mn = zb.Z[j * zb.w + i]; if (pz > mn + eps / Math.max(.3, c)) return 0;
     const ix = u | 0, iy = s | 0, fx = u - ix, fy = s - iy, q = iy * v.w + ix, a = M[q]; if (a < .75) return 0; const I = v.rgb;
     for (let k = 0; k < 3; k++) out[k] = (I[q * 3 + k] * (1 - fx) + I[q * 3 + 3 + k] * fx) * (1 - fy) + (I[(q + v.w) * 3 + k] * (1 - fx) + I[(q + v.w) * 3 + 3 + k] * fx) * fy;
-    const res = v.f / pz; return c * c * (a - .7) * res * res;
+    const res = v.f / pz; return c * c * (a - .7) * res * res * (v.weight || 1);
   }
   function bake(m, views, grid, F, size, onProgress = () => { }) {
     const nv = views.length, N = m.nor, eps = grid.vox * 2.2, zs = views.map(v => zbuffer(m, v, Math.min(1, 320 / Math.max(v.w, v.h)))), M = views.map(v => T.blur(v.mask, v.w, v.h, Math.max(1, v.w / 250))), n = m.pos.length / 3, c = [0, 0, 0];
@@ -1186,6 +1200,84 @@ var MeshoptSimplifier = (function () {
   Object.assign(T, { bake });
 })(typeof self !== 'undefined' ? self : globalThis);
 </script>
+<script data-engine="flash">
+// flash.js: a model from too few photos (even one). Nothing can be measured, so the missing parts are assumed:
+//   - each photo looks at the object level, from the side the person says (or evenly spaced);
+//   - all photos show the same height, and the camera was far enough away to ignore perspective;
+//   - a side nobody photographed is as deep as it is wide, with rounded edges;
+//   - an unseen back looks like the front, mirrored, or stays plain.
+(function (g) {
+  const T = (g.TA = g.TA || {}); const DIST = 9;
+  const camAt = deg => { const a = deg * Math.PI / 180, s = Math.sin(a), c = Math.cos(a); return { R: [c, 0, -s, 0, -1, 0, -s, 0, -c], t: [0, 0, DIST] }; };
+  // Puff an outline up like a balloon: a long shape gets round cross-sections, a disc becomes a ball. Returns height squared, in units.
+  function inflate(mask, w, h, unit) {
+    const S = Math.min(1, 150 / Math.max(w, h)), W = Math.max(8, Math.round(w * S)), H = Math.max(8, Math.round(h * S)), m = T.resize(mask, w, h, W, H), u = new Float32Array(W * H); let x0 = W, x1 = 0, y0 = H, y1 = 0; for (let i = 0; i < u.length; i++) if (m[i] > .5) { const x = i % W, y = i / W | 0; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    const a = Math.min(x1 - x0, y1 - y0) / Math.max(1, x1 - x0, y1 - y0), px = unit / S, f = (2 + 2 * a * a) * px * px, om = 1.94; // a: 1 for a ball, near 0 for a rod
+    for (let it = 0; it < 420; it++) for (let c = 0; c < 2; c++) for (let y = 1; y < H - 1; y++) for (let x = 1 + ((y + c) & 1); x < W - 1; x += 2) { const i = y * W + x; if (m[i] > .5) u[i] += om * ((u[i - 1] + u[i + 1] + u[i - W] + u[i + W] + f) / 4 - u[i]); }
+    return T.resize(T.blur(u, W, H, .8), W, H, w, h);
+  }
+  function relief(v) { const n = v.w * v.h, l = new Float32Array(n), s = Math.max(v.w, v.h) / 220; let sum = 0, k = 0; for (let i = 0; i < n; i++) if (v.mask[i] > .6) { l[i] = .3 * v.rgb[i * 3] + .59 * v.rgb[i * 3 + 1] + .11 * v.rgb[i * 3 + 2]; sum += l[i]; k++; } const av = sum / Math.max(1, k); for (let i = 0; i < n; i++) if (v.mask[i] <= .6) l[i] = av; const a = T.blur(l, v.w, v.h, 1.1 * s), b = T.blur(l, v.w, v.h, 7 * s), o = new Float32Array(n); for (let i = 0; i < n; i++) o[i] = Math.tanh((a[i] - b[i]) / 34); return o; }
+
+  // photos: [{w,h,rgba,mask}], angles in degrees (0 front, 90 from its right-hand side as you look at it, 180 back).
+  function flash(photos, angles, opts = {}) {
+    const q = T.QUALITY[opts.quality || 'balanced'], res = Math.min(170, q.grid + 10), boxes = photos.map(p => { const b = T.maskBox(p.mask, p.w, p.h); if (b.area < .002 || b.y1 - b.y0 < 8) throw new Error('NO_OBJECT'); return b; });
+    const rig = (i, deg) => { const b = boxes[i], ppu = (b.y1 - b.y0 + 1) / 2; return { cam: camAt(deg), K: { f: ppu * DIST, cx: (b.x0 + b.x1) / 2, cy: (b.y0 + b.y1) / 2, k1: 0 }, half: (b.x1 - b.x0 + 1) / 2 / ppu }; };
+    const wide = Math.max(...photos.map((_, i) => rig(i, 0).half)), one = new Set(angles.map(a => Math.round(((a % 180) + 180) % 180 / 12) % 15)).size === 1, R0 = one ? Math.max(wide, Math.min(wide, 1) * 1.75) : wide, lo = [-R0, -1, -R0].map(v => v - .04), hi = [R0, 1, R0].map(v => v + .04);
+    const views = photos.map((p, i) => { const r = rig(i, angles[i]), c = T.camCenter(r.cam), v = T.cropView(p, r.cam, r.K, lo.map(x => x * 1.02), hi.map(x => x * 1.02), 420); v.C = c; v.deg = angles[i]; v.edge = {}; v.soft = T.blur(v.mask, v.w, v.h, 1); v.rel = relief(v); v.h2 = inflate(v.mask, v.w, v.h, DIST / v.f); return v; });
+    const grid = T.makeGrid(lo, hi, res);
+    // More than one direction: puff up the clearest view, then stretch and shift its thickness, height by height, to match
+    // what the other photos show. rows: [known, middle, thickness factor] along the main view's line of sight.
+    let rows = null, main = 0; const dirs = new Set(angles.map(a => Math.round(((a % 180) + 180) % 180 / 12) % 15)).size;
+    if (!one) {
+      const size = v => { let c = 0; for (const m of v.mask) if (m > .5) c++; return c * (DIST / v.f) ** 2; }, A = views.map(size); main = A.indexOf(Math.max(...A)); const m = views[main], ny = grid.ny; rows = new Float32Array(ny * 3);
+      const span = (v, Y) => { const r = Math.round(v.cy - Y * v.f / DIST); if (r < 0 || r >= v.h) return null; let l = -1, e = -1, t = 0; for (let x = 0; x < v.w; x++) if (v.soft[r * v.w + x] > .5) { if (l < 0) l = x; e = x; t = Math.max(t, v.h2[r * v.w + x]); } const k = DIST / v.f; return l < 0 ? null : { c: ((l + e) / 2 - v.cx) * k, w: (e - l + 1) / 2 * k, t: Math.sqrt(t) }; };
+      const raw = []; for (let y = 0; y < ny; y++) {
+        const Y = grid.lo[1] + y * grid.vox, a = span(m, Y); if (!a || !(a.t > .004)) { raw.push(null); continue; } let sw = 0, c = 0, d = 0;
+        for (const v of views) { const th = (v.deg - m.deg) * Math.PI / 180, si = Math.sin(th), co = Math.cos(th), q = Math.abs(si) > .45 && span(v, Y); if (!q) continue; const w = si * si * si * si; sw += w; c += w * (a.c * co - q.c) / si; d += w * Math.sqrt(Math.max(.02 * q.w * q.w, q.w * q.w - a.w * a.w * co * co)) / Math.abs(si); }
+        raw.push(sw ? [c / sw, d / sw, a.t] : [0, a.t, a.t]);
+      }
+      // Smooth over height: a cut-out's wobble must not become ridges.
+      const S = 5; for (let y = 0; y < ny; y++) { if (!raw[y]) continue; let W = 0, c = 0, d = 0, t = 0; for (let j = -2 * S; j <= 2 * S; j++) { const r = raw[y + j]; if (!r) continue; const w = Math.exp(-j * j / (2 * S * S)); W += w; c += w * r[0]; d += w * r[1]; t += w * r[2]; } rows.set([1, c / W, Math.min(3, Math.max(.15, d / t)) * (dirs > 2 ? 1.12 : 1.03)], y * 3); }
+      let f = -1; for (let y = 0; y < ny; y++) if (rows[y * 3]) f = y; else if (f >= 0) rows.set([1, rows[f * 3 + 1], rows[f * 3 + 2]], y * 3); for (let y = ny - 1; y >= 0; y--) if (rows[y * 3]) f = y; else rows.set([1, rows[f * 3 + 1], rows[f * 3 + 2]], y * 3);
+    }
+    // Paint: real photos first, then stand-ins for the sides nobody saw.
+    const tex = photos.map((p, i) => { const r = rig(i, angles[i]), v = T.cropView(p, r.cam, r.K, lo, hi, q.tex); v.weight = 1; v.deg = angles[i]; return v; });
+    const gap = (a, b) => { const d = Math.abs(((a - b) % 360 + 540) % 360 - 180); return d; };
+    for (const v of tex.slice()) if (!angles.some(a => gap(a, v.deg + 180) < 75)) {
+      const { w, h } = v, m = { ...camAt(v.deg + 180), w, h, f: v.f, cx: w - 1 - v.cx, cy: v.cy, edge: v.edge, weight: .02, deg: v.deg + 180, rgb: new Float32Array(w * h * 3), mask: new Float32Array(w * h) }; m.C = T.camCenter(m); let src = v.rgb;
+      if (opts.back === 'plain') { const wt = T.blur(v.mask, w, h, w / 14); src = new Float32Array(w * h * 3); for (let c = 0; c < 3; c++) { const ch = new Float32Array(w * h); for (let i = 0; i < w * h; i++) ch[i] = v.rgb[i * 3 + c] * v.mask[i]; const b = T.blur(ch, w, h, w / 14); for (let i = 0; i < w * h; i++) src[i * 3 + c] = b[i] / Math.max(1e-3, wt[i]); } }
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const a = y * w + x, b = y * w + w - 1 - x; m.mask[a] = v.mask[b]; for (let c = 0; c < 3; c++) m.rgb[a * 3 + c] = src[b * 3 + c]; } tex.push(m);
+    }
+    const R = { grid, tex, table: null, autoTrim: 0, autoDetail: .15, autoDepth: 1, views, rows, main, one, times: {}, scene: { cams: views.map(v => ({ R: v.R, t: v.t })) }, stats: { flash: true, placed: photos.length, total: photos.length, unplaced: [], error: 0 } };
+    R.fuse = (detail, depth) => field(R, detail, depth); return R;
+  }
+  // Signed field, negative inside: outlines, rounding and a little relief from the photo's light and shade.
+  function field(R, detail, depth) {
+    const { grid, views, rows, main, one } = R, { nx, ny, nz, vox, lo } = grid, F = new Float32Array(grid.n).fill(1), k2 = depth * depth, amp = .035 * detail;
+    for (let y = 0; y < ny; y++) {
+      const Y = lo[1] + y * vox, mid = rows ? rows[y * 3 + 1] : 0, kk = rows ? rows[y * 3 + 2] ** 2 * k2 : k2;
+      for (let z = 0; z < nz; z++) for (let x = 0; x < nx; x++) {
+        const X = lo[0] + x * vox, Z = lo[2] + z * vox; let sd = -1e9, rel = 0, rw = 0;
+        for (const v of views) {
+          const r = v.R, side = r[6] * X + r[8] * Z, k = v.f / DIST, u = (r[0] * X + r[2] * Z) * k + v.cx, s = -Y * k + v.cy; if (u < 0 || s < 0 || u >= v.w - 1 || s >= v.h - 1) { sd = 1; break; }
+          const ix = u | 0, iy = s | 0, fx = u - ix, fy = s - iy, q = iy * v.w + ix, at = A => (A[q] * (1 - fx) + A[q + 1] * fx) * (1 - fy) + (A[q + v.w] * (1 - fx) + A[q + v.w + 1] * fx) * fy, a = at(v.soft); sd = Math.max(sd, (.5 - a) * 2.6 / k); if (a < .02) { sd = 1; break; }
+          if (one || v === views[main]) { const h = at(v.h2) * kk, gx = (v.h2[q + 1] - v.h2[q]) * k * kk, gy = (v.h2[q + v.w] - v.h2[q]) * k * kk, sm = side - mid; sd = Math.max(sd, (sm * sm - h) / Math.sqrt(gx * gx + gy * gy + 4 * sm * sm + 1e-4)); }
+          if (amp && side < 0) { const w = side * side; rel += at(v.rel) * w; rw += w; }
+        }
+        if (rw) sd -= amp * rel / rw; F[(z * ny + y) * nx + x] = Math.max(-1, Math.min(1, sd / (3 * vox)));
+      }
+    }
+    return { F, C: new Float32Array(grid.n) };
+  }
+  // Loop direction is unknown when photos are only numbered: keep the one whose outlines agree better with each other.
+  function flashAuto(photos, angles, opts) {
+    if (photos.length < 3) return flash(photos, angles, opts); let best = null;
+    for (const s of [1, -1]) { const R = flash(photos, angles.map(a => a * s), { ...opts, quality: 'fast' }), { F } = R.fuse(0, 1), H = new Float32Array(F.length); let fill = 0; for (const v of R.views) { const cov = new Uint8Array(v.w * v.h), G = R.grid, r = Math.ceil(v.f / DIST * G.vox * .6); for (let i = 0; i < G.n; i++) if (F[i] < 0) { const X = G.lo[0] + i % G.nx * G.vox, Y = G.lo[1] + (i / G.nx | 0) % G.ny * G.vox, Z = G.lo[2] + (i / (G.nx * G.ny) | 0) * G.vox, k = v.f / DIST, u = Math.round((v.R[0] * X + v.R[2] * Z) * k + v.cx), w = Math.round(-Y * k + v.cy); for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) { const q = (w + b) * v.w + u + a; if (q >= 0 && q < cov.length) cov[q] = 1; } } let c = 0, t = 0; for (let i = 0; i < cov.length; i++) if (v.mask[i] > .5) { t++; c += cov[i]; } fill += c / t / R.views.length; } if (!best || fill > best.fill + .002) best = { s, fill }; }
+    const R = flash(photos, angles.map(a => a * best.s), opts); R.stats.fill = best.fill; return R;
+  }
+  Object.assign(T, { flash, flashAuto });
+})(typeof self !== 'undefined' ? self : globalThis);
+</script>
 <script data-engine="pipeline">
 // pipeline.js: photos in, game-ready mesh out. Pure computation: runs in a Web Worker or in Node.
 (function (g) {
@@ -1196,14 +1288,23 @@ var MeshoptSimplifier = (function () {
     const q = QUALITY[opts.quality || 'balanced'], t0 = Date.now(), times = {}, mark = k => { times[k] = Date.now() - t0; }, { w, h } = frames[0], long = Math.max(w, h);
     const boxes = frames.map(f => T.maskBox(f.mask, f.w, f.h));
     const feats = frames.map((f, i) => { progress('Finding landmarks', i / frames.length * .2); return T.detect(T.toGray(f.rgba, f.w * f.h), f.w, f.h, f.mask, opts.features || 900); }); mark('features');
-    const sol = T.solveCameras(feats, { f: opts.f || long * .85, cx: (w - 1) / 2, cy: (h - 1) / 2, k1: 0 }, { ...opts, masks: boxes, outlines: T.outlines(frames), fSigma: opts.f ? .06 : .15, onProgress: p => progress('Working out where each photo was taken', .2 + p * .2) }); mark('cameras');
-    if (sol.count < 6) throw new Error('NO_CAMERAS');
-    const sc = T.normalizeScene(sol, frames, boxes), use = sc.ids.filter(i => boxes[i].area > .004);
+    const rough = [1.7, 1.7, 1.7], outl = T.outlines(frames);
+    // Truth test: with the right cameras, the shape carved from all outlines still fills every outline. Wrong ones leave gaps.
+    const attempt = ordered => {
+      const sol = T.solveCameras(feats, { f: opts.f || long * .85, cx: (w - 1) / 2, cy: (h - 1) / 2, k1: 0 }, { ...opts, ordered, masks: boxes, outlines: outl, fSigma: opts.f ? .06 : .15, onProgress: p => progress('Working out where each photo was taken', .2 + p * .2) }); if (sol.count < 6) return { fill: 0 };
+      const sc = T.normalizeScene(sol, frames, boxes), use = sc.ids.filter(i => boxes[i].area > .004); if (use.length < 5) return { fill: 0 }; const vs = use.map(i => T.cropView(frames[i], sc.cams[i], sc.K, rough.map(v => -v), rough, 160)), grid = T.makeGrid(rough.map(v => -v), rough, 64), H = T.carve(grid, vs, sc.table, opts.slack); T.largest(grid, H);
+      return { sol, sc, use, grid, H, fill: T.maskFill(grid, H, vs, sc.table), mean: T.lastFills.reduce((a, b) => a + b, 0) / T.lastFills.length };
+    };
+    let A = attempt(opts.ordered !== false); const tried = [[opts.ordered !== false, A.fill, A.mean, A.sol ? A.sol.count : 0]];
+    if (opts.ordered === false && (A.fill < .95 || A.sol.count < frames.length * .7)) { const B = attempt(true); tried.push([true, B.fill, B.mean, B.sol ? B.sol.count : 0]); const val = q => q.sol ? q.fill * (.7 + .3 * q.sol.count / frames.length) : 0; if (val(B) > val(A)) A = B; } mark('cameras');
+    if (opts.debug) console.log('fill', JSON.stringify(tried));
+    // Few photos leave slack in the shape, so a right answer should then fill the outlines almost completely.
+    const bar = n => .72 + .2 * Math.min(1, Math.max(0, (20 - n) / 4)); if (!A.sol || A.sol.count < 8 || A.fill < bar(A.sol.count)) throw new Error('NO_CAMERAS'); const { sol, sc, use } = A;
     // A film moves steadily. If two neighbouring frames land far apart, look-alike sides were confused: say so.
     let jump = false; if (opts.ordered !== false) { const a = []; for (let i = 1; i < sc.ids.length; i++) { const p = sc.ids[i - 1], q = sc.ids[i]; a.push(Math.acos(Math.max(-1, Math.min(1, T.dot(T.unit(T.camCenter(sc.cams[p])), T.unit(T.camCenter(sc.cams[q])))))) * 57.3 / (q - p)); } jump = Math.max(...a) > Math.max(32, 3.5 * T.median(a)); }
     // Rough hull, tight box, then the real grid.
-    let lo = [-1.7, -1.7, -1.7], hi = [1.7, 1.7, 1.7]; const crop = (size, s) => use.map(i => T.cropView(frames[i], sc.cams[i], sc.K, lo, hi, size, s));
-    progress('Carving the outline', .42); let grid = T.makeGrid(lo, hi, 64), H = T.carve(grid, crop(160), sc.table, opts.slack); T.largest(grid, H); const b = T.bounds(grid, H); if (b.count < 30) throw new Error('NO_SHAPE'); const pad = grid.vox * 1.5; lo = b.lo.map(v => v - pad); hi = b.hi.map(v => v + pad);
+    let lo = rough.map(v => -v), hi = rough; const crop = (size, s) => use.map(i => T.cropView(frames[i], sc.cams[i], sc.K, lo, hi, size, s));
+    progress('Carving the outline', .42); let { grid, H } = A; const b = T.bounds(grid, H); if (b.count < 30) throw new Error('NO_SHAPE'); const pad = grid.vox * 1.5; lo = b.lo.map(v => v - pad); hi = b.hi.map(v => v + pad);
     const views = crop(q.depth, true); grid = T.makeGrid(lo, hi, q.grid); H = T.carve(grid, views, sc.table, opts.slack); T.largest(grid, H); mark('hull');
     const near = T.partners(views, q.partners + 2); let maps = views.map((v, i) => { progress('Measuring depth', .45 + .33 * i / views.length); const p = near[i].slice(0, q.partners); if (!p.length) return null; const [a, z] = T.hullDepth(grid, H, v); return T.sweep(v, p.map(j => views[j]), a, z, q.planes); }); mark('depth');
     progress('Fusing the surface', .8); const checked = T.crossCheck(views, maps, near, grid.vox * 2.2), agree = checked.reduce((a, m) => { if (m) for (let i = 0; i < m.w.length; i++) { if (m.depth[i]) { a[1]++; if (m.w[i]) a[0]++; } } return a; }, [0, 1]);
@@ -1215,12 +1316,12 @@ var MeshoptSimplifier = (function () {
     // On a turntable nothing shows where the base ends, so the outline tapers to a point below it. Suggest a flat cut.
     let autoTrim = 0; if (sc.table === null) { const A = new Float64Array(grid.ny); for (let i = 0; i < grid.n; i++) if (H[i] > .5) A[(i / grid.nx | 0) % grid.ny]++; const k = Math.ceil(grid.ny * .2), m = Math.max(...A.slice(0, k)); let y = 0; while (y < k && A[y] < m * .6) y++; autoTrim = Math.max(0, (y - 2) / (grid.ny - 5)); }
     const views2 = views.map(({ rgb, gray, ...v }) => v);
-    return { grid, H, views: views2, maps: checked, evidence, autoDetail, autoTrim, fused, fills, tex, table: sc.table, times, stats: { jump, placed: sol.count, total: frames.length, unplaced: sol.cams.map((c, i) => c ? -1 : i).filter(i => i >= 0), error: sol.error, turntable: sol.turntable, orbit: !!sol.orbit, agree: agree[0] / agree[1], focal: sol.K.f, k1: sol.K.k1 }, scene: sc };
+    return { grid, H, views: views2, maps: checked, evidence, autoDetail, autoTrim, fused, fills, tex, table: sc.table, times, stats: { fill: A.fill, jump, placed: sol.count, total: frames.length, unplaced: sol.cams.map((c, i) => c ? -1 : i).filter(i => i >= 0), error: sol.error, turntable: sol.turntable, orbit: !!sol.orbit, agree: agree[0] / agree[1], focal: sol.K.f, k1: sol.K.k1 }, scene: sc };
   }
   // Fast second half: re-run it whenever the person changes smoothness, triangle budget, size or trim.
   function finish(R, opts = {}, progress = () => { }) {
-    const { smooth = 3, triangles = 15000, texture = 2048, trim = R.autoTrim, detail = R.autoDetail } = opts, G = R.grid;
-    if (!R.fused || R.fused.detail !== detail) { progress('Fusing the surface', .82); R.fused = { detail, ...T.fuse(G, R.H, R.views, R.maps, detail < .02 ? 1e6 : .8 / detail ** 3) }; }
+    const { smooth = 3, triangles = 15000, texture = 2048, trim = R.autoTrim, detail = R.autoDetail, depth = R.autoDepth || 1 } = opts, G = R.grid;
+    if (R.fuse) { if (!R.fused || R.fused.detail !== detail || R.fused.depth !== depth) { progress('Shaping', .4); R.fused = { detail, depth, ...R.fuse(detail, depth) }; } } else if (!R.fused || R.fused.detail !== detail) { progress('Fusing the surface', .82); R.fused = { detail, ...T.fuse(G, R.H, R.views, R.maps, detail < .02 ? 1e6 : .8 / detail ** 3) }; }
     let F = Float32Array.from(R.fused.F);
     if (trim > 0) { const cut = trim * (G.ny - 5) + 2; for (let i = 0; i < G.n; i++) { const y = (i / G.nx | 0) % G.ny; F[i] = Math.max(F[i], Math.min(1, (cut - y) * .5)); } }
     progress('Smoothing', .85); F = T.smoothField(G, F, R.fused.C, 1 + smooth * 2); for (let i = 0; i < G.n; i++) F[i] = -F[i]; T.largest(G, F, 0); for (let i = 0; i < G.n; i++) F[i] = -F[i];
@@ -1228,7 +1329,7 @@ var MeshoptSimplifier = (function () {
     progress('Simplifying and unwrapping', .88); const low = T.simplify(m, triangles), N = new Float32Array(low.pos.length), fn = T.normals(low); for (let i = 0; i < N.length; i += 3) { let v = T.gradient(G, F, low.pos[i], low.pos[i + 1], low.pos[i + 2]); const f = [fn[i], fn[i + 1], fn[i + 2]]; if (!(T.dot(v, f) > .4)) v = f; N.set(v, i); }
     const u = T.unwrap(low, texture); u.nor = new Float32Array(u.pos.length); u.src.forEach((s, i) => u.nor.set(N.subarray(s * 3, s * 3 + 3), i * 3)); for (let i = 0; i < u.src.length; i++) { const n = [...u.nor.subarray(i * 3, i * 3 + 3)], t = [...u.tan.subarray(i * 4, i * 4 + 3)]; u.tan.set(T.unit(T.sub(t, T.scale(n, T.dot(n, t)))), i * 4); }
     const maps = T.bake(u, R.tex, G, F, texture, p => progress('Painting from your photos', .9 + p * .09));
-    return { trim, detail, mesh: u, dense, maps, texture, tris: u.idx.length / 3 };
+    return { trim, detail, depth, mesh: u, dense, maps, texture, tris: u.idx.length / 3 };
   }
   // Place the pivot under the object and scale to real height in metres.
   function toWorld(mesh, height) { const P = Float32Array.from(mesh.pos), a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (let i = 0; i < P.length; i++) { a[i % 3] = Math.min(a[i % 3], P[i]); b[i % 3] = Math.max(b[i % 3], P[i]); } const s = height / (b[1] - a[1]), c = [(a[0] + b[0]) / 2, a[1], (a[2] + b[2]) / 2]; for (let i = 0; i < P.length; i++) P[i] = (P[i] - c[i % 3]) * s; return { ...mesh, pos: P, size: b.map((v, i) => (v - a[i]) * s) }; }
@@ -1289,11 +1390,11 @@ var MeshoptSimplifier = (function () {
   }
   // The 35mm-equivalent focal length most phones store: a head start for the lens solver.
   async function focal35(file) { try { const d = new DataView(await file.slice(0, 131072).arrayBuffer()); if (d.getUint16(0) !== 0xFFD8) return null; let p = 2; while (p < d.byteLength - 10) { const m = d.getUint16(p), L = d.getUint16(p + 2); if (m === 0xFFE1 && d.getUint32(p + 4) === 0x45786966) { const b = p + 10, le = d.getUint16(b) === 0x4949, U = o => d.getUint16(b + o, le), V = o => d.getUint32(b + o, le), find = (o, tag) => { const n = U(o); for (let i = 0; i < n; i++) if (U(o + 2 + i * 12) === tag) return o + 2 + i * 12 + 8; return 0; }; const e = find(V(4), 0x8769); if (!e) return null; const f = find(V(e), 0xA405); return f ? U(f) || null : null; } p += 2 + L; } } catch (e) { } return null; }
-  async function fromPhotos(files, long, onFrame) {
+  async function fromPhotos(files, long, onFrame, free) { // free: photos may differ in shape (flash mode)
     files = [...files].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })); const out = [], F = []; let W = 0, H = 0, dropped = 0;
     for (let i = 0; i < files.length; i++) {
       let b; try { b = await createImageBitmap(files[i], { imageOrientation: 'from-image' }); } catch (e) { dropped++; continue; }
-      if (!W) { const s = Math.min(1, long / Math.max(b.width, b.height)); W = Math.round(b.width * s); H = Math.round(b.height * s); }
+      if (!W || free) { const s = Math.min(1, long / Math.max(b.width, b.height)); W = Math.round(b.width * s); H = Math.round(b.height * s); }
       const a = b.width / b.height, turn = Math.abs(a - W / H) > .02 && Math.abs(1 / a - W / H) < .02; if (!turn && Math.abs(a - W / H) > .02) { dropped++; b.close(); continue; }
       const c = canvasOf(W, H), x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; if (turn) { x.translate(W, 0); x.rotate(Math.PI / 2); x.drawImage(b, 0, 0, H, W); } else x.drawImage(b, 0, 0, W, H); b.close(); out.push(c); F.push(await focal35(files[i])); onFrame && onFrame(c, i, files.length);
     }
@@ -1323,7 +1424,7 @@ precision mediump float;uniform vec4 c;out vec4 o;void main(){vec2 q=gl_PointCoo
     const P = prog(VS, FS), L = prog(LV, LF), U = (p, n) => gl.getUniformLocation(p, n); let model = null, dots = null, mode = 0, yaw = .5, pitch = .25, dist = 1, spin = true, dirty = true, showDots = false, paused = false; const still = matchMedia('(prefers-reduced-motion: reduce)').matches; if (still) spin = false;
     const buf = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; };
     const texture = src => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); const e = gl.getExtension('EXT_texture_filter_anisotropic'); if (e) gl.texParameterf(gl.TEXTURE_2D, e.TEXTURE_MAX_ANISOTROPY_EXT, 4); return t; };
-    function setModel(m, color, normal, cams) {
+    function setModel(m, color, normal, cams, front) { if (front) { yaw = .35; pitch = .12; dist = 1; }
       if (model) { model.bufs.forEach(b => gl.deleteBuffer(b)); model.tex.forEach(t => gl.deleteTexture(t)); gl.deleteVertexArray(model.vao); } const n = m.idx.length, ex = (A, s) => { const o = new Float32Array(n * s); for (let i = 0; i < n; i++) for (let k = 0; k < s; k++) o[i * s + k] = A[m.idx[i] * s + k]; return o; }, vao = gl.createVertexArray(), bary = new Float32Array(n * 3); for (let i = 0; i < n; i++) bary[i * 3 + i % 3] = 1; gl.bindVertexArray(vao); const bufs = [];
       for (const [k, a, s] of [['p', ex(m.pos, 3), 3], ['n', ex(m.nor, 3), 3], ['t', ex(m.tan, 4), 4], ['u', ex(m.uv, 2), 2], ['b', bary, 3]]) { bufs.push(buf(a)); const l = gl.getAttribLocation(P, k); if (l < 0) continue; gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, s, gl.FLOAT, false, 0, 0); } gl.bindVertexArray(null);
       const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < m.pos.length; i++) { lo[i % 3] = Math.min(lo[i % 3], m.pos[i]); hi[i % 3] = Math.max(hi[i % 3], m.pos[i]); }
@@ -1402,9 +1503,15 @@ let R = null; const post = (type, d, t) => self.postMessage({ type, ...d }, t ||
 self.onmessage = async e => {
   const { cmd, frames, opts, finish } = e.data;
   try {
-    await MeshoptSimplifier.ready; if (cmd === 'solve') R = TA.reconstruct(frames, opts, prog);
+    await MeshoptSimplifier.ready; let rescued = false;
+    if (cmd === 'flash') { prog('Imagining the missing sides', .1); R = (opts.auto ? TA.flashAuto : TA.flash)(frames, opts.angles, opts); }
+    if (cmd === 'solve') try { R = TA.reconstruct(frames, opts, prog); } catch (x) {
+      // Never leave empty-handed: assume one even loop and build a flash model from eight of the views.
+      if (x.message !== 'NO_CAMERAS' && x.message !== 'NO_SHAPE') throw x; rescued = true; prog('No clear camera path, making a flash model', .5);
+      const good = frames.filter(f => TA.maskBox(f.mask, f.w, f.h).area > .004), n = Math.min(8, good.length); if (!n) throw new Error('NO_OBJECT'); const pick = Array.from({ length: n }, (_, i) => good[Math.floor(i * good.length / n)]); R = TA.flashAuto(pick, pick.map((_, i) => i * 360 / n), { ...opts, back: 'mirror' });
+    }
     const M = TA.finish(R, finish, prog), P = M.mesh.pos, a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (let i = 0; i < P.length; i++) { a[i % 3] = Math.min(a[i % 3], P[i]); b[i % 3] = Math.max(b[i % 3], P[i]); }
-    post('done', { fresh: cmd === 'solve', mesh: { pos: P, nor: M.mesh.nor, tan: M.mesh.tan, uv: M.mesh.uv, idx: M.mesh.idx }, color: M.maps.color, normal: M.maps.normal, coverage: M.maps.coverage, size: M.texture, trim: M.trim, detail: M.detail, stats: R.stats, cams: R.scene.cams.filter(Boolean).map(TA.camCenter), lo: a, hi: b }, [M.maps.color.buffer, M.maps.normal.buffer]);
+    post('done', { fresh: cmd !== 'finish', rescued, mesh: { pos: P, nor: M.mesh.nor, tan: M.mesh.tan, uv: M.mesh.uv, idx: M.mesh.idx }, color: M.maps.color, normal: M.maps.normal, coverage: M.maps.coverage, size: M.texture, trim: M.trim, detail: M.detail, depth: M.depth, stats: R.stats, cams: R.scene.cams.filter(Boolean).map(c => R.stats.flash ? TA.scale(TA.camCenter(c), .45) : TA.camCenter(c)), lo: a, hi: b }, [M.maps.color.buffer, M.maps.normal.buffer]);
   } catch (x) { post('error', { message: x.message || String(x) }); }
 };
 </script>
@@ -1413,17 +1520,31 @@ self.onmessage = async e => {
 {
 const $=i=>document.getElementById(i),T=TA,V=T.createViewer($('view'));let W=null,cur=null,job=0,saver=null,hosted=false;
 if(window.claude?.use){hosted=true;claude.use('downloads').then(d=>{saver=d})}
-const say=(t)=>{$('msg').hidden=!t;$('msg').textContent=t||''},stage=(t,p)=>{$('stg').textContent=t;if(p!=null)$('bar').firstChild.style.width=Math.round(p*100)+'%'},busy=b=>{$('work').hidden=!b;V&&V.setPaused(b);for(const i of['pv','pp','apply','pack','glb','stl'])$(i).disabled=b};
+const say=(t)=>{$('msg').hidden=!t;$('msg').textContent=t||''},stage=(t,p)=>{$('stg').textContent=t;if(p!=null)$('bar').firstChild.style.width=Math.round(p*100)+'%'},busy=b=>{$('work').hidden=!b;V&&V.setPaused(b);for(const i of['pv','pp','pf','go','apply','pack','glb','stl'])$(i).disabled=b};
 if(!V)say('This browser has no WebGL 2, which the 3D view needs. Try an up-to-date Chrome or Safari.');
-const ERR={NO_CAMERAS:"I couldn't work out where the photos were taken from. Move more slowly, overlap each view with the last, and put the object on something patterned. If it spun on a turntable, choose that under What moved.",NO_SHAPE:"I couldn't find one solid object shared by the photos. Keep the whole object in frame with a clear gap around it.",TF_LOAD:"The cut-out engine didn't load. Check your connection and try again.",MEDIA:"This browser can't read that video. An MP4 filmed in the normal camera app works best."};
+const ERR={NO_CAMERAS:"I couldn't work out where the photos were taken from. Move more slowly, overlap each view with the last, and put the object on something patterned. If it spun on a turntable, choose that under What moved.",NO_OBJECT:"I couldn't pick out an object in those photos. Try one with the object in the middle and a plain background.",NO_SHAPE:"I couldn't find one solid object shared by the photos. Keep the whole object in frame with a clear gap around it.",TF_LOAD:"The cut-out engine didn't load. Check your connection and try again.",MEDIA:"This browser can't read that video. An MP4 filmed in the normal camera app works best."};
 const bytes=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 T.readGLB(bytes($('hero').textContent.trim())).then(m=>{if(cur)return;cur={...m,height:.3,example:true};V&&V.setModel(m.mesh,m.color,m.normal)}).catch(()=>{});
 function engine(){if(W)W.terminate();const src=[...document.querySelectorAll('script[data-engine]')].map(s=>s.textContent).join('\n;\n')+'\n;'+$('workersrc').textContent;W=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));W.onmessage=e=>onmsg(e.data);W.onerror=e=>fail(e.message||'The engine stopped.');return W}
 function fail(m){busy(false);say(ERR[m]||(/memory|alloc/i.test(m)?'This device ran out of memory. Try the Fast setting.':'Something went wrong: '+m))}
-const settings=first=>({smooth:+$('smooth').value,triangles:+$('tris').value,texture:+$('texs').value,...(first?{}:{trim:$('trim').value/100,detail:$('detail').value/100})});
-const labels=()=>{$('smootho').textContent=$('smooth').value;$('detailo').textContent=$('detail').value+'%';$('trimo').textContent=$('trim').value+'%'};for(const i of['smooth','detail','trim'])$(i).oninput=labels;labels();
+const settings=first=>({smooth:+$('smooth').value,triangles:+$('tris').value,texture:+$('texs').value,...(first?{}:{trim:$('trim').value/100,detail:$('detail').value/100,depth:$('depth').value/100})});
+const labels=()=>{$('smootho').textContent=$('smooth').value;$('detailo').textContent=$('detail').value+'%';$('trimo').textContent=$('trim').value+'%';$('deptho').textContent=$('depth').value+'%'};for(const i of['smooth','detail','trim','depth'])$(i).oninput=labels;labels();
+// Flash: cut out each photo, ask which side it shows, then build with assumptions.
+let shots=[];const SIDES=[[0,'Front'],[45,'Front, to your right'],[90,'Right side'],[135,'Back, from the right'],[180,'Back'],[225,'Back, from the left'],[270,'Left side'],[315,'Front, to your left']],GUESS={1:[0],2:[0,90],3:[0,90,180],4:[0,90,180,270],5:[0,45,90,180,270],6:[0,45,90,180,270,315],7:[0,45,90,135,180,270,315]};
+async function flash(files){
+  const id=++job,extra=files.length-7;say('');$('flash').hidden=true;busy(true);$('strip').replaceChildren();stage('Reading your photos',.02);
+  try{const cap=await T.fromPhotos(files.slice(0,7),960,()=>{},true);if(id!==job)return;if(!cap.canvases.length)throw new Error('NO_OBJECT');shots=[];let missed=0;
+    for(let i=0;i<cap.canvases.length;i++){stage('Cutting out the object, '+(i+1)+' of '+cap.canvases.length,.1+.8*i/cap.canvases.length);await new Promise(r=>setTimeout(r));const c=cap.canvases[i],mask=await T.cutout(c);if(id!==job)return;const b=T.maskBox(mask,c.width,c.height);if(b.area<.004){missed++;continue}
+      const im=c.getContext('2d').getImageData(0,0,c.width,c.height),w=b.x1-b.x0+1,h=b.y1-b.y0+1,t=document.createElement('canvas');t.width=w;t.height=h;const o=t.getContext('2d').createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const s=(y+b.y0)*c.width+x+b.x0,d=(y*w+x)*4;for(let k=0;k<3;k++)o.data[d+k]=im.data[s*4+k];o.data[d+3]=255*mask[s]}t.getContext('2d').putImageData(o,0,0);shots.push({w:c.width,h:c.height,rgba:im.data,mask,t})}
+    if(!shots.length)throw new Error('NO_OBJECT');busy(false);const g=GUESS[shots.length];$('shots').replaceChildren(...shots.map((s,i)=>{const l=document.createElement('label'),q=document.createElement('select');q.id='side'+i;q.setAttribute('aria-label','Side shown in photo '+(i+1));for(const[v,n]of SIDES)q.add(new Option(n,v));q.value=g[i];s.q=q;l.append(s.t,q);return l}));
+    const note=[extra>0?'Flash uses up to 7 photos, so I kept the first 7. With '+files.length+', Choose photos can do a full scan.':'',missed?missed+' photo'+(missed>1?'s':'')+' had no clear object and '+(missed>1?'were':'was')+' left out.':''].filter(Boolean).join(' ');say(note);$('flash').hidden=false;
+    if(shots.length===1)makeFlash();else $('flash').scrollIntoView({behavior:'smooth',block:'start'})
+  }catch(e){if(id===job)fail(e&&e.message||String(e))}
+}
+function makeFlash(){const a=shots.map(s=>+s.q.value);if(new Set(a).size<a.length){say('Two photos are set to the same side. Give each one its own.');return}say('');busy(true);$('strip').replaceChildren();stage('Imagining the missing sides',.1);engine().postMessage({cmd:'flash',frames:shots.map(({w,h,rgba,mask})=>({w,h,rgba,mask})),opts:{angles:a,back:$('back').value,quality:$('qual').value},finish:{smooth:+$('smooth').value,triangles:+$('tris').value,texture:+$('texs').value}})}
+$('go').onclick=makeFlash;
 async function run(kind,files){
-  const id=++job,q=$('qual').value,N={fast:40,balanced:48,high:64}[q],long={fast:720,balanced:960,high:1200}[q];if(kind==='p'&&files.length<8){say('Pick at least 8 photos, ideally 25 or more, taken all the way round.');return}
+  const id=++job,q=$('qual').value,N={fast:40,balanced:48,high:64}[q],long={fast:720,balanced:960,high:1200}[q];if(kind==='p'&&files.length<8)return flash(files);$('flash').hidden=true;
   say('');busy(true);$('strip').replaceChildren();stage('Reading your '+(kind==='v'?'video':'photos'),.01);
   const thumb=c=>{const t=document.createElement('canvas');t.width=88;t.height=116;const s=Math.max(88/c.width,116/c.height);t.getContext('2d').drawImage(c,44-c.width*s/2,58-c.height*s/2,c.width*s,c.height*s);$('strip').append(t)};
   try{
@@ -1442,12 +1563,12 @@ const canvasFrom=(d,n)=>{const c=document.createElement('canvas');c.width=c.heig
 function onmsg(d){
   if(d.type==='progress')return stage(d.stage,.33+d.p*.67);if(d.type==='error')return fail(d.message);
   busy(false);const color=canvasFrom(new Uint8ClampedArray(d.color),d.size),normal=canvasFrom(new Uint8ClampedArray(d.normal.buffer),d.size);cur={mesh:d.mesh,color,normal};
-  V&&V.setModel(d.mesh,color,normal,d.cams);$('camb').hidden=false;$('edit').hidden=false;if(d.fresh){$('name').value='scan';$('high').value='20'}$('trim').value=Math.round(d.trim*100);$('detail').value=Math.round(d.detail*100);labels();
+  V&&V.setModel(d.mesh,color,normal,d.cams,d.fresh);$('camb').hidden=false;$('edit').hidden=false;if(d.fresh){$('name').value='scan';$('high').value='20'}$('trim').value=Math.round(d.trim*100);$('detail').value=Math.round(d.detail*100);labels();
   $('facts').textContent=(d.mesh.idx.length/3).toLocaleString()+' triangles. '+d.stats.placed+' of '+d.stats.total+' views placed. '+Math.round(d.coverage*100)+'% of the surface was seen.';
-  say(d.stats.jump?'The camera path has a sudden jump in it, so this shape may be wrong. Film one slower, unbroken loop with the object on something patterned, or choose High quality.':d.stats.placed<d.stats.total*.75?'Only '+d.stats.placed+' of '+d.stats.total+' views could be placed, so some sides may be guesses. A slower loop on a patterned surface will help.':'');
+  $('depthl').hidden=!d.stats.flash;$('depth').value=Math.round((d.depth||1)*100);labels();if(d.stats.flash){const n=d.stats.total,no=d.rescued;$('facts').textContent=(d.mesh.idx.length/3).toLocaleString()+' triangles. Flash model, '+(no?'made without a camera path.':'guessed from '+n+' photo'+(n>1?'s':'')+'.');say((no?"I couldn't work out where the camera was, so I assumed one even loop at the object's height and made a flash model. ":n===1?'This is a guess: I assumed the object is about as deep as it is wide, with rounded sides, and filled in the back. Set the thickness under Shape it. ':'Part of this is a guess: I assumed level photos, rounded sides and filled in whatever they don\'t show. ')+'We always recommend at least 8 photos, all the way round, to keep artifacts down, and 25 or more for a true high-fidelity scan.')}else say(d.stats.jump?'The camera path has a sudden jump in it, so this shape may be wrong. Film one slower, unbroken loop with the object on something patterned, or choose High quality.':d.stats.placed<d.stats.total*.75?'Only '+d.stats.placed+' of '+d.stats.total+' views could be placed, so some sides may be guesses. A slower loop on a patterned surface will help.':d.stats.total<25?'Scanned from '+d.stats.total+' photos. Check it from every side: with fewer than 25, some parts can come out wrong.':'');
 }
-$('pv').onclick=()=>$('fv').click();$('pp').onclick=()=>$('fp').click();$('fv').onchange=e=>{const f=[...e.target.files];e.target.value='';f.length&&run('v',f)};$('fp').onchange=e=>{const f=[...e.target.files];e.target.value='';f.length&&run('p',f)};
-$('stop').onclick=()=>{job++;if(W){W.terminate();W=null}$('edit').hidden=true;busy(false)};
+$('pv').onclick=()=>$('fv').click();$('pp').onclick=()=>$('fp').click();$('pf').onclick=()=>$('ff').click();$('ff').onchange=e=>{const f=[...e.target.files];e.target.value='';f.length&&flash(f)};$('fv').onchange=e=>{const f=[...e.target.files];e.target.value='';f.length&&run('v',f)};$('fp').onchange=e=>{const f=[...e.target.files];e.target.value='';f.length&&run('p',f)};
+$('stop').onclick=()=>{job++;if(W){W.terminate();W=null}$('edit').hidden=true;$('flash').hidden=true;busy(false)};
 $('apply').onclick=()=>{if(!W)return;busy(true);$('strip').replaceChildren();stage('Reshaping',.8);W.postMessage({cmd:'finish',finish:settings()})};
 for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>{V&&V.setMode(+b.dataset.m);document.querySelectorAll('[data-m]').forEach(q=>q.setAttribute('aria-pressed',q===b))};
 $('camb').onclick=()=>{const on=$('camb').getAttribute('aria-pressed')!=='true';$('camb').setAttribute('aria-pressed',on);V&&V.setCameras(on)};
