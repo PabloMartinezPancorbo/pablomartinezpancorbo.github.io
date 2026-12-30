@@ -1,5 +1,5 @@
 // What the traveller can wear and carry, built from simple shapes. Each builder draws around its own origin, facing -z like he does.
-import * as T from './vendor/three.module.min.js'; import { foot } from './human.js?v=2';
+import * as T from './vendor/three.module.min.js'; import { foot } from './human.js?v=3';
 const PI = Math.PI, GOLD = '#e8b040', INK = '#1b1830', STRAW = ['#c9974a', '#f6d793'], STEEL = ['#c9d6f4', '#fff'], CYAN = '#24f0ff', PINK = '#ff2fa8', LEAF = '#7dff9a'; let SKIN = '#f0c3a4';
 export const TONE = { hada1: '#fbe3d6', hada2: '#f6cfb8', hada3: '#f0c3a4', hada4: '#dda478', hada5: '#c08355', hada6: '#99603c', hada7: '#6f432b', hada8: '#4a2c20' }, setSkin = c => SKIN = c || TONE.hada3;
 
