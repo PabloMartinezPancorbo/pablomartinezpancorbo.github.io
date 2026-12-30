@@ -157,7 +157,7 @@ li::marker { color:var(--teal) }
 .collection { column-gap:4% }
 .collection img { border:1px solid var(--line); display:block; width:100%; height:auto; border-radius:12px; margin-bottom:1.3em }
 /* a card with two pictures: the second fades in and out over the first, three times, while the card is on screen */
-.collection .duo { display:block; position:relative; overflow:hidden; aspect-ratio:16/9; border:1px solid var(--line); border-radius:12px; margin-bottom:1.3em }
+.collection .duo { display:block; box-sizing:content-box; position:relative; overflow:hidden; aspect-ratio:16/9; border:1px solid var(--line); border-radius:12px; margin-bottom:1.3em }
 .collection .duo img { position:absolute; inset:0; height:100%; object-fit:cover; border:0; border-radius:0; margin:0 }
 .collection .duo img + img { opacity:0 }
 .duo.on img { animation:duo-zoom 12s ease-in-out 3 }
