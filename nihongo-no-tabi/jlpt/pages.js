@@ -1,6 +1,6 @@
 // One page to read for every stop from N4 on: a magazine page or a letter, at the level of the stop, with two questions of the kind the exams ask.
 // The texts are in source/reading.txt; the pages the app reads are in pages/*.json. {…} in a text is the grammar taught at that very stop. The photographs are taken here, by the press of manga.js, in colour.
-import { levelOf, lineOf, press } from './manga.js?v=3';
+import { levelOf, lineOf, press } from './manga.js?v=4';
 const FILES = { n4: new URL('pages/read-n4.json?v=1', import.meta.url), n3: new URL('pages/read-n3.json?v=1', import.meta.url), n2: new URL('pages/read-n2.json?v=1', import.meta.url), n1: new URL('pages/read-n1.json?v=1', import.meta.url) }, LV = { n4: 2, n3: 3, n2: 4, n1: 5 };
 export const has = s => s > 31 && s < 280 && ![54, 124, 192].includes(s);
 // 'ことが{よくある}。' as [text, marked] pairs

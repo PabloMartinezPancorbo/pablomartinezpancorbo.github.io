@@ -1,5 +1,5 @@
 // 映画館: short films with characters of the road, the longer talks and the recorded stories. The picture is on top; below, the words light up as they are spoken.
-import { stage3, T, mix } from './stage3.js?v=10';
+import { stage3, T, mix } from './stage3.js?v=11';
 import { subtitles, load, cut, spans } from './subs.js?v=1';
 const SPEEDS = [1, .75, .5], TIMES = [1, 2, 3, 1e6], bare = t => String(t).replace(/[\s　]+/g, '');
 // the places. s: sky, g: ground, l: light, b: what stands behind [name, x, z, size, turn]

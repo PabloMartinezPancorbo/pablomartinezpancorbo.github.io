@@ -2,8 +2,8 @@
 import { FRAME } from './festwear.js?v=1';
 import * as T from './vendor/three.module.min.js';
 import { kit, merge } from './landmarks.js?v=10';
-import { painter } from './paint.js?v=7';
-import { ronin } from './ronin.js?v=40'; import { own as ownHead } from './ownhead.js?v=13';
+import { painter } from './paint.js?v=8';
+import { ronin } from './ronin.js?v=41'; import { own as ownHead } from './ownhead.js?v=13';
 import { buildMask, roomLight } from './masks.js?v=11';
 import { MOTO } from './moto.js?v=3';
 import { jewel } from './dragon.js?v=8';
