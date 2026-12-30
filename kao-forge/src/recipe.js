@@ -1,10 +1,10 @@
 // recipe.js: what a character is made of (plain JSON), the starting cast, and the randomiser.
-import { rng } from './surface.js?v=53ac2839';
-import { FRINGES, BACKS, BEARDS } from './hair.js?v=53ac2839';
-import { STYLES } from './styles.js?v=53ac2839';
-import { IRIS_STYLES, MARKS, shade } from './paint.js?v=53ac2839';
-import { TOPS } from './wear.js?v=53ac2839';
-import { SCARS, PAINTS } from './marks.js?v=53ac2839';
+import { rng } from './surface.js?v=426c137f';
+import { FRINGES, BACKS, BEARDS } from './hair.js?v=426c137f';
+import { STYLES } from './styles.js?v=426c137f';
+import { IRIS_STYLES, MARKS, shade } from './paint.js?v=426c137f';
+import { TOPS } from './wear.js?v=426c137f';
+import { SCARS, PAINTS } from './marks.js?v=426c137f';
 
 export const BASE = {
   name: 'Kaito', sculpt: 0, cel: 0, eyeDrop: 0, profNose: .5, profTip: .3, profLip: .5, profChin: .5, profBrow: .4, profSlope: .3, profSoft: .4, jawBone: .5, gaunt: 0, noseLine: 0, chinWidth: .4, earY: 0, noseInk: .7, inkWeight: 1, brow: .5, cheekbone: .5, hollow: .4, chin: .5, cleft: 0, muscle: .5, adam: 0, age: 0, noseHump: 0, noseTip: 0, earOut: 0, lipTint: .35, edge: 0, jawEdge: 0, eyeEdge: 0, faceLines: 0, eyeBags: 0, fangs: 0, teethLines: .5, hairSharp: 0, faceWidth: 0, faceLength: 0, cheeks: 0, jawWidth: 0, chinPoint: 0, chinForward: 0, cranium: 0, neck: 0,
