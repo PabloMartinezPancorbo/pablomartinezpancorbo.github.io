@@ -1,0 +1,7 @@
+// Keeps Kao Forge working offline. VERSION and FILES are filled in when the folder is built.
+const NAME = 'kao-forge-5c345e57', FILES = ["./", "app.webmanifest", "icons/192.png", "icons/512.png", "vendor/three.module.min.js", "fonts/dela.woff2", "fonts/zen-500.woff2", "fonts/zen-700.woff2", "fonts/zen-900.woff2", "src/app.js?v=5c345e57", "src/bake.js?v=5c345e57", "src/character.js?v=5c345e57", "src/exporter.js?v=5c345e57", "src/face.js?v=5c345e57", "src/hair.js?v=5c345e57", "src/kit.js?v=5c345e57", "src/marks.js?v=5c345e57", "src/paint.js?v=5c345e57", "src/perform.js?v=5c345e57", "src/recipe.js?v=5c345e57", "src/styles.js?v=5c345e57", "src/surface.js?v=5c345e57", "src/wear.js?v=5c345e57"];
+self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('kao-forge-') && n !== NAME).map(n => caches.delete(n)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || !u.href.startsWith(self.registration.scope)) return;
+  const page = e.request.mode === 'navigate'; // the page itself: newest first, the saved copy when offline
+  e.respondWith(page ? fetch(e.request).catch(() => caches.open(NAME).then(c => c.match('./'))) : caches.open(NAME).then(c => c.match(e.request)).then(r => r || fetch(e.request))); });

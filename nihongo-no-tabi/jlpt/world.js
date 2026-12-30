@@ -1,7 +1,7 @@
 // The road in 3D: a swordsman walks it, and each stop has its own landmark, light and weather.
 import * as T from './vendor/three.module.min.js';
 import { landmark, roofGeo, blob, kit, merge } from './landmarks.js?v=10';
-import { ronin } from './ronin.js?v=38';
+import { ronin } from './ronin.js?v=39';
 import { FOLK, WALL, bigFolk } from './people.js?v=17';
 import { TALL, signSheet, signQuads } from './signs.js?v=1';
 import * as KAO from './kao.js?v=4'; import { giant, bell, reel, hook, trainee, TEAM, HOLDS } from './giant.js?v=9';
