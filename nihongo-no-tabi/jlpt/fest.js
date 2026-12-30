@@ -1,6 +1,6 @@
 // The festivals of the Japanese year. While one lasts, the road is dressed for it (festdeco.js), and it has its own page: something to read, a game with its own picture (festart.js), and two gifts that no shop sells (festwear.js).
 // The calendar is plain arithmetic and knows nothing about the screen. The texts are written in source/festivals.txt and built into festivals.json.
-import { paint } from './festart.js?v=1'; import { lineOf } from './manga.js?v=2';
+import { paint } from './festart.js?v=1'; import { lineOf } from './manga.js?v=3';
 const FILE = new URL('festivals.json?v=1', import.meta.url), num = (y, m, d) => Math.floor(Date.UTC(y, m - 1, d) / 864e5), yearOf = day => new Date(day * 864e5).getUTCFullYear();
 // two of them move. Setsubun is the day before spring by the sun; the harvest moon follows the old calendar
 const SETSUBUN = y => y % 4 === 1 ? 2 : 3, MOON = { 2026: [9, 25], 2027: [9, 15], 2028: [10, 3], 2029: [9, 22], 2030: [9, 12], 2031: [10, 1], 2032: [9, 19], 2033: [9, 8], 2034: [9, 27], 2035: [9, 16], 2036: [10, 4], 2037: [9, 24], 2038: [9, 13], 2039: [10, 2], 2040: [9, 20] };

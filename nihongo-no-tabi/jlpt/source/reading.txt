@@ -1,0 +1,1470 @@
+@32 m|くらし|heya,haha|火事に気をつけましょう|Beware of fire
+冬は火事が多い季節です。台所で火を使っているとき、電話が{来たら}、どうしますか。|Winter is the season with many fires. If the phone rings while you are cooking, what do you do?
+少しの時間でも、必ず火を消してください。火を{消せば}、安心して話せます。|Even for a moment, always turn the heat off. If you turn it off, you can talk without worry.
+もし火事に{なったら}、大きい声で近所の人に知らせましょう。|If there is a fire, tell the neighbours in a loud voice.
+?台所で電話が来たら、何をしますか。|火を消す|すぐに電話に出る|近所の人に知らせる|窓を開ける|必ず火を消してください: turn it off first, even for a moment.
+?この文章は何について書いていますか。|火事を起こさない方法|新しい台所の作り方|冬の料理|電話のかけ方|The title and every line are about not starting a fire.
+@33 l|ゆいさん|マリア|お花見の場所|A place for the blossom
+ゆいさん、日曜日のお花見の場所を考えました。駅の東の公園{なら}、広くて静かです。|Yui, I’ve been thinking about where to see the blossom on Sunday. If we choose the park east of the station, it’s big and quiet.
+駅を出て右に{曲がると}、すぐ見えます。歩いて五分です。|When you leave the station and turn right, you’ll see it at once. It’s five minutes on foot.
+雨が{降っても}、大きい屋根があるから大丈夫です。お弁当は私が作ります。飲み物をお願いします。|Even if it rains we’ll be fine, because there’s a big roof. I’ll make the lunch. Please bring the drinks.
+?ゆいさんは何を持って行きますか。|飲み物|お弁当|傘|何も持って行かない|飲み物をお願いします is a request to Yui. Maria makes the lunch.
+?雨が降ったら、どうしますか。|同じ公園でお花見をする|雨が やむまで 駅で 待つ|駅で会う|家で食べる|降っても…大丈夫: the rain changes nothing.
+@34 m|健康|heya,ken|よく寝ていますか|Are you sleeping well?
+早く{寝たのに}、朝とても眠い。そんな人はいませんか。|“I went to bed early, and yet I’m very sleepy in the morning.” Does that sound like you?
+寝る前に長い時間、携帯電話を見ている{ので}、よく眠れない人が多いそうです。|They say many people sleep badly because they look at their phones for a long time before bed.
+寝る一時間前から画面を見ないで、本を読んだり、静かな音楽を聞いたりしてみましょう。|From an hour before bed, stop looking at the screen, and try reading a book or listening to quiet music.
+?よく眠れない人が多いのは、どうしてですか。|寝る前に携帯電話を見るから|早く寝るから|本を読むから|音楽を聞くから|見ているので gives the reason.
+?寝る前に何をするといいですか。|本を読む|携帯電話を見る|仕事をする|テレビを見る|本を読んだり、音楽を聞いたり are the two suggestions.
+@35 m|店|kafe,mei|新しいパン屋|A new bakery
+駅の前に新しいパン屋ができました。安い{し}、おいしい{し}、朝早くからたくさんの人が並んでいます。|A new bakery has opened in front of the station. It’s cheap and it’s good, and many people queue from early morning.
+特に、りんごのパンがとても{おいしそうです}。でも、昼までに全部売れてしまいます。|The apple bread looks especially delicious. But it all sells out by noon.
+欲しい人は、十時より前に行ってください。|If you want one, go before ten.
+?どうしてたくさんの人が並んでいますか。|安くておいしいから|朝 早くから 開いて いるから|昼から開くから|りんごが安いから|～し、～し lists the reasons.
+?りんごのパンが欲しい人は、どうしたらいいですか。|朝早く行く|昼に行く|電話をする|夕方に行く|昼までに全部売れてしまいます, so go before ten.
+@36 l|けんさん|田中|週末の天気|Weekend weather
+けんさん、日曜日の山登りのことですが、天気予報によると、午後から雨が降る{そうです}。|Ken, about climbing the mountain on Sunday: according to the forecast, it will rain from the afternoon.
+土曜日は一日中晴れる{ようです}から、土曜日に変えませんか。|It seems Saturday will be fine all day, so shall we change to Saturday?
+土曜日は道がすいている{らしい}ので、私の車で行きましょう。返事を待っています。|I hear the roads will be quiet on Saturday, so let’s go in my car. I’ll wait for your answer.
+?田中さんはどうして土曜日に変えたいのですか。|日曜日に雨が降りそうだから|日曜日に 仕事が 入って しまったから|車がないから|土曜日は電車が安いから|午後から雨が降るそうです: that is why.
+?二人は何で行きますか。|車|電車|バス|自転車|私の車で行きましょう.
+@37 m|動物|koen,girl|犬の年|A dog’s age
+犬の一歳は、人の十五歳ぐらいだと言われています。では、十歳の犬は何歳ぐらいでしょうか。|It is said that one year for a dog is about fifteen for a person. Then how old is a ten-year-old dog?
+体の大きさによって違いますが、五十五歳ぐらい{かもしれません}。|It depends on its size, but it may be about fifty-five.
+年をとった犬は、前より長く歩けない{はずです}。散歩は短くして、ゆっくり歩いてあげましょう。|An old dog surely can’t walk as far as before. Make its walks short, and walk slowly for it.
+?年をとった犬の散歩は、どうするといいですか。|短く、ゆっくりする|長く、速くする|毎日しない|人が走る|散歩は短くして、ゆっくり.
+?犬の年について、正しいのはどれですか。|体の大きさで違う|人と同じだ|どの犬も同じだ|十歳で大人になる|体の大きさによって違います: it depends on size.
+@38 l|お母さん|さくら|夏休みの予定|Summer holiday plans
+お母さん、元気ですか。今年の夏休みは、八月十日に帰る{つもりです}。|Mum, how are you? This summer I plan to come home on 10 August.
+友達のレポートが終わったら、一緒に帰ろうと思います。その友達はブラジルから来た留学生で、日本の家に泊まったことがありません。|When my friend finishes her report, I think we’ll come together. She is a student from Brazil and has never stayed in a Japanese home.
+二人で一週間{泊まろうと思います}が、いいですか。|We are thinking of staying for a week, the two of us. Is that all right?
+?さくらさんはお母さんに何を聞いていますか。|友達と一緒に泊まってもいいか|友達の 国へ 一緒に 行っても いいか|レポートの書き方|ブラジルに行ってもいいか|二人で一週間…いいですか is the question.
+?友達はどんな人ですか。|日本の家に泊まったことがない人|お母さんが知っている人|八月に国へ帰る人|日本人の学生|泊まったことがありません.
+@39 m|町|toori,oba|車のない生活|Life without a car
+木村さんは七十五歳です。去年、車の運転をやめる{ことにしました}。|Mr Kimura is seventy-five. Last year he decided to stop driving.
+初めは不便だと思いましたが、毎日歩くので、体が丈夫になって、よく眠れる{ようになりました}。|At first he thought it inconvenient, but as he walks every day he has grown strong and now sleeps well.
+来月から、町の小さいバスが家の近くにも来る{ことになりました}。木村さんはとても喜んでいます。|From next month it has been settled that the town’s small bus will come near his house too. He is very glad.
+?木村さんはどうしてよく眠れるようになりましたか。|毎日歩いているから|バスに乗るから|車を買ったから|仕事をやめたから|毎日歩くので gives the reason.
+?来月から何が変わりますか。|バスが家の近くに来る|新しい バスの 駅が 家の 前に できる|バスが大きくなる|家が駅の近くになる|来ることになりました: it has been decided.
+@40 m|健康|byoin,doc|注射がこわい子供|Children who fear injections
+注射がこわい子供は多いです。子供を安心させる{ために}、先生たちは色々なことをしています。|Many children are afraid of injections. To reassure them, doctors do various things.
+ある病院では、注射の前に、丁寧に説明する{ようにしています}。「少し痛いけれど、すぐ終わるよ」と、本当のことを言うのです。|At one hospital they make a point of explaining carefully beforehand. They tell the truth: “It hurts a little, but it’s soon over.”
+「痛くないよ」と言うと、次から信じてもらえないからです。|That’s because if they say “It doesn’t hurt”, the child won’t believe them next time.
+?この病院の先生は、注射の前に何と言いますか。|少し痛いけれど、すぐ終わる|泣かなかったら、いい 物を あげる|泣いてはいけない|とても痛い|本当のことを言う: the truth, kindly told.
+?「痛くないよ」と言わないのはどうしてですか。|次から信じてもらえなくなるから|子供が笑うから|説明が長くなるから|病院の決まりだから|信じてもらえないからです.
+@41 l|先生|リン|宿題のこと|About my homework
+先生、おはようございます。リンです。昨日、電車に宿題を忘れて{しまいました}。|Good morning, sir. This is Lin. Yesterday I left my homework on the train.
+駅の人に聞きましたが、まだ見つかっていません。今日の授業に間に合う{ように}、もう一度書いています。|I asked the station staff, but it hasn’t been found. I’m writing it again so that it’s ready for today’s class.
+でも、時間が足りません。明日出してもいいでしょうか。すみませんが、よろしくお願いいたします。|But I haven’t enough time. May I hand it in tomorrow? I’m sorry for the trouble.
+?リンさんは今、何をしていますか。|宿題をもう一度書いている|駅で宿題を探している|電車に乗っている|授業を受けている|もう一度書いています.
+?リンさんは先生に何を頼んでいますか。|明日出させてもらうこと|宿題を探してもらうこと|駅に電話してもらうこと|授業を休ませてもらうこと|明日出してもいいでしょうか.
+@42 l|アパートの皆さん|大家|ごみの出し方|Putting out the rubbish
+来週はお祭りなので、ごみの日が変わります。燃えるごみは火曜日ではなく、水曜日の朝に出してください。|Next week is the festival, so the rubbish days change. Please put burnable rubbish out on Wednesday morning, not Tuesday.
+場所は、門の前に紙を貼って{あります}から、見て{おいて}ください。|The place is shown on a paper put up by the gate, so please look at it beforehand.
+古い家具を捨てたい人は、市役所に電話して{みて}ください。私には連絡しなくてもいいです。|Anyone who wants to throw away old furniture, please try phoning the city office. You needn’t contact me.
+?来週、燃えるごみはいつ出しますか。|水曜日の朝|火曜日の朝|お祭りの日の夜|いつでもいい|火曜日ではなく、水曜日: not A but B.
+?古い家具を捨てたい人は、どうしますか。|市役所に電話する|門の 前の 紙に 名前を 書く|門の前に置く|水曜日に出す|市役所に電話してみてください.
+@43 l|おばあちゃん|ひろし|プレゼントをありがとう|Thank you for the present
+おばあちゃん、誕生日に時計を送って{くれて}ありがとう。とても軽くて、毎日使っています。|Granny, thank you for sending me a watch for my birthday. It’s very light, and I use it every day.
+昨日は友達がケーキを作って{くれました}。甘すぎて驚きましたが、もちろん全部食べました。|Yesterday a friend made me a cake. I was surprised at how sweet it was, but of course I ate it all.
+今度帰ったら、おばあちゃんの好きな料理を作って{あげます}。楽しみにしていてください。|When I come home next, I’ll cook your favourite dish for you. Look forward to it.
+?友達は誕生日に何をしましたか。|ケーキを作った|時計を送った|料理を習った|手紙を書いた|作ってくれました: the friend did it for him.
+?ひろしさんは今度何をしますか。|おばあさんに料理を作る|おばあさんに時計を送る|ケーキを習う|友達と帰る|作ってあげます: he will do it for her.
+@44 m|旅|jinja,yui|神社で踊ろう|Dance at the shrine
+山の上の神社で、毎年九月に珍しい踊りが{見られます}。二百年前から続いている踊りです。|At the shrine on the mountain you can see a rare dance every September. It has gone on for two hundred years.
+見るだけでなく、一緒に踊ることもできます。町の人に教えて{もらいました}が、少し難しくて、一回では覚えられませんでした。|You can join in, not only watch. The townspeople taught me, but it was a little hard and I couldn’t learn it in one go.
+写真を撮るときは、「撮らせて{いただけませんか}」と聞いてください。|When you take a photo, please ask, “Could I possibly take your picture?”
+?この踊りについて、正しいのはどれですか。|見に来た人も踊れる|毎月見られる|去年始まった|だれでもすぐ覚えられる|一緒に踊ることもできます.
+?写真を撮りたいとき、どうしますか。|先に聞く|お金を払う|神社に手紙を書く|撮ってはいけない|「撮らせていただけませんか」と聞いてください.
+@45 m|仕事|mise,staff|アルバイトの一日目|First day at a part-time job
+初めてのアルバイトの日、私はお客さんに水をかけてしまい、店長に{注意されました}。|On my first day at a part-time job I spilt water on a customer, and the manager told me off.
+泣きそうな私に、店長は言いました。「私も最初の日に、お皿を十枚割って{怒られた}よ。」|I was close to tears. The manager said, “On my first day I broke ten plates and was told off too.”
+その後、店長は私に何度も水の運び方を{練習させました}。今は、一度も失敗しません。|After that he had me practise carrying water again and again. Now I never fail.
+?店長はどうして自分の話をしましたか。|この人を元気にしたかったから|お客さんに 店の ことを 教えたかったから|水が足りなかったから|お客さんが怒ったから|He tells her that he failed too: a kindness.
+?今、この人はどうですか。|水を上手に運べる|よく水をかける|店をやめた|店長になった|今は、一度も失敗しません.
+@46 l|社長|山本|休みのお願い|Asking for time off
+山本です。来週の木曜日と金曜日、休ま{せてください}。|This is Yamamoto. Please let me take next Thursday and Friday off.
+祖父が入院しました。働き{すぎて}、体を悪くしたようです。祖母だけでは大変なので、旅館の仕事を手伝いたいです。|My grandfather has gone into hospital. He seems to have harmed his health by working too much. It’s hard for my grandmother alone, so I want to help at the inn.
+今している仕事は、水曜日までに終わらせます。急にすみませんが、よろしくお願いします。|I’ll finish my present work by Wednesday. I’m sorry it’s so sudden.
+?山本さんはどうして休みたいのですか。|旅館の仕事を手伝うため|旅行に行くため|自分が病気だから|仕事が多すぎるから|祖母だけでは大変なので、手伝いたい.
+?山本さんは水曜日までに何をしますか。|今の仕事を終わらせる|祖父の 病院に お見舞いに 行く|旅館に泊まる|祖母に電話する|水曜日までに終わらせます.
+@47 m|勉強|kyositsu,ken|言葉を覚える方法|How to learn words
+新しい言葉は忘れ{やすい}ものです。では、どうしたら忘れ{にくく}なりますか。|New words are easy to forget. Then how can you make them harder to forget?
+ある先生は、一度にたくさん覚えるより、少しずつ何度も見るほうがいいと言います。|One teacher says it’s better to look at a few many times than to learn many at once.
+今日覚えた言葉を、寝る前と、次の朝と、一週間後に見ます。一か月続けると、知らない言葉が{減りはじめます}。|Look at today’s words before bed, the next morning, and a week later. After a month of this, the words you don’t know begin to grow fewer.
+?この先生がいいと言っている方法はどれですか。|少しの言葉を何度も見る|一日に できるだけ たくさん 覚える|寝ながら聞く|本を一冊書く|少しずつ何度も見るほうがいい.
+?今日覚えた言葉を、いつ見ますか。|寝る前と次の朝と一週間後|一か月後だけ|毎時間|試験の前だけ|All three times are listed.
+@48 l|店長|小川|引っ越しのお知らせ|News of a move
+店長、お久しぶりです。先週、大阪に引っ越した{ばかりです}。|Hello, it’s been a while. I moved to Osaka only last week.
+今、やっと荷物を片付けた{ところです}。引き出しの中から、店の皆さんの写真が出てきて、うれしくなりました。|I’ve just now finished putting my things away. A photo of everyone at the shop turned up in a drawer, and it made me happy.
+新しい町は、店も病院も近くて便利です。大阪においでになるときは、ぜひ連絡してください。|My new town is handy, with shops and a hospital close by. When you come to Osaka, please do get in touch.
+?小川さんはどうしてうれしくなりましたか。|写真を見つけたから|店長が来たから|仕事が見つかったから|荷物が少なかったから|写真が出てきて、うれしくなりました.
+?小川さんについて、正しいのはどれですか。|最近大阪に来た|前から大阪に住んでいる|今、荷物を片付けている|もうすぐ引っ越す|引っ越したばかり: only just moved.
+@49 m|天気|toori,dai|傘を持って行く？|Take an umbrella?
+朝、傘を持って行く{かどうか}、いつも迷いませんか。天気予報の「雨40%」とは、どういう意味でしょう。|In the morning, don’t you always wonder whether to take an umbrella? What does “rain 40%” in a forecast mean?
+同じ天気の日が百回あったら、四十回は雨が降るという意味です。雨の強さではありません。|It means that if there were a hundred days with the same weather, it would rain on forty of them. It isn’t how hard it rains.
+窓を開けた{まま}出かけると、部屋がぬれるかもしれません。40%の日は、窓を閉めて、小さい傘を持って行きましょう。|If you go out with the window left open, your room may get wet. On a 40% day, close the window and take a small umbrella.
+?「雨40%」の意味はどれですか。|百回のうち四十回降る|一日の うち 四十分だけ 降る|雨が少し弱い|町の四十人がぬれる|百回あったら、四十回は雨が降る.
+?雨40%の日は、どうするといいですか。|窓を閉めて、小さい傘を持つ|窓を 開けて、大きい 傘を 持つ|出かけない|傘を持たない|The last line gives the advice.
+@50 l|ご家族の皆様|小学校|運動会のお知らせ|Sports day notice
+運動会は十月八日の土曜日です。お弁当と水を持って来てください。|Sports day is Saturday 8 October. Please bring a packed lunch and water.
+学校の前には、自転車{しか}止められません。車では来ないでください。|Only bicycles can be parked in front of the school. Please don’t come by car.
+去年は、写真を撮って{ばかり}いて、応援をしない方がいました。子供たちは「声が聞きたかった」{と言っていました}。どうぞ大きい声で応援してください。|Last year some people did nothing but take photos, and didn’t cheer. The children said, “We wanted to hear your voices.” Please cheer loudly.
+?学校へ何で行ってもいいですか。|自転車|車|車と自転車|バイク|自転車しか止められません: bicycles and nothing else.
+?子供たちは何をしてほしいと思っていますか。|応援|写真|お弁当|競争|声が聞きたかった.
+@51 m|人|kaigi,senpai|よく聞く先輩|A colleague who listens
+私の会社に、とても人気がある先輩がいます。話が上手な人だと思うかもしれませんが、先輩は私たち{ほど}話し{ません}。|In my company there is a very popular senior colleague. You may think she’s a good talker, but she doesn’t talk as much as we do.
+その代わり、いつも最後まで話を聞いてくれます。先輩に相談すると、心が軽くなります。|Instead she always listens to the end. When I talk something over with her, my heart feels lighter.
+「お客様が{お帰りになった}後で、少し話しましょう。」先輩のこの言葉が、私は大好きです。|“After the customers have gone, let’s talk a little.” I love those words of hers.
+?先輩が人気なのは、どうしてですか。|話をよく聞いてくれるから|話が上手だから|仕事が早いから|お金を払ってくれるから|最後まで話を聞いてくれます.
+?「私たちほど話しません」とは、どういう意味ですか。|私たちのほうがたくさん話す|先輩の ほうが ずっと たくさん 話す|同じぐらい話す|だれも話さない|AほどBない: less than A.
+@52 l|木村様|山田旅行|旅行のご案内|Travel information
+木村様、お元気でいらっしゃいますか。来月の京都旅行について{お知らせします}。|Dear Mr Kimura, I hope you are well. Here is information about next month’s trip to Kyoto.
+朝八時に、東京駅の南の入り口でお待ちして{おります}。私、山田が一緒に{まいります}。|We’ll be waiting at the south entrance of Tokyo Station at eight in the morning. I, Yamada, will come with you.
+寺をたくさん歩きますので、歩きやすい靴で{いらっしゃって}ください。昼ご飯はこちらで用意いたします。|We’ll walk round many temples, so please come in comfortable shoes. We will provide lunch.
+?木村さんは何を用意しますか。|歩きやすい靴|昼ご飯|切符|傘|歩きやすい靴で. Lunch is provided.
+?だれが京都へ行きますか。|木村さんと山田さん|木村さんだけ|山田さんだけ|寺の人|私、山田が一緒にまいります: まいる is humble for “go”.
+@53 m|文化|washitsu,oba|お茶をめしあがれ|Have some tea
+日本の家に行くと、よくお茶が出ます。「どうぞ、{めしあがって}ください」と言われたら、「いただきます」と言って飲みます。|When you visit a Japanese home, tea is often served. If you’re told “Please have some”, you say “itadakimasu” and drink.
+熱いお湯で入れると、お茶は苦くなります。少し冷ました湯で入れると、甘くなります。|Made with very hot water, tea turns bitter. Made with water cooled a little, it turns sweet.
+私の祖母は「心も同じだよ。熱くならないで、少し待ちなさい」と{申していました}。|My grandmother used to say, “The heart is the same. Don’t heat up; wait a little.”
+?甘いお茶を飲みたいとき、どうしますか。|少し冷ました湯を使う|熱い お湯に 砂糖を 入れて 飲む|砂糖を入れる|長い時間待って飲む|少し冷ました湯で入れると、甘くなります.
+?祖母が言いたかったことは何ですか。|すぐ怒らないほうがいい|お茶は熱いほうがいい|早く飲んだほうがいい|湯は大切だ|熱くなる here also means to lose your temper.
+@55 m|文化|toori,yui|合図の意味|What a gesture means
+手を上下に動かす合図は、国{によって}意味が違う。日本では「こちらへ来て」という意味だが、「あちらへ行け」と受け取る国もある。|Waving the hand up and down means different things depending on the country. In Japan it means “come here”, but in some countries people take it as “go away”.
+初めて会う人と話すときは、合図だけに頼らず、言葉も合わせて使ったほうがいい。|When you talk to someone for the first time, it is better not to rely on gestures alone but to use words with them.
+分からないときは、笑顔で「すみません、どういう意味ですか」と聞こう。|When you don’t understand, smile and ask, “Sorry, what does that mean?”
+?日本で、手を上下に動かすとどういう意味になるか。|こちらへ来て|あちらへ行け|静かにして|さようなら|日本では「こちらへ来て」という意味だ.
+?筆者が勧めていることは何か。|言葉も一緒に使う|合図をしない|笑わないで話す|外国へ行かない|言葉も合わせて使ったほうがいい.
+@56 l|佐藤先生|元学生・キム|お礼の手紙|A letter of thanks
+先生、ごぶさたしております。おかげさまで、四月から日本の会社で働いています。|Dear teacher, it has been a long time. Thanks to you, I have been working at a Japanese company since April.
+私{にとって}、先生の授業は特別でした。先生はどの学生{に対して}も、同じように親切でした。|To me, your classes were special. You were equally kind to every student.
+会社では、間違えることを恐れずに話すようにしています。「間違いは勉強の種だ」という先生の言葉が、今の私を支えています。|At work I try to speak without fearing mistakes. Your words, “Mistakes are the seeds of learning”, hold me up today.
+?キムさんは先生のどんなところがよかったと言っているか。|だれにも同じように親切だった|できる学生に特に親切だった|仕事を紹介してくれた|授業が短かった|どの学生に対しても、同じように親切.
+?「間違いは勉強の種だ」とはどういう意味か。|間違えることで学べる|間違えてはいけない|勉強すれば間違えない|間違いは小さい|A seed grows: something comes of each mistake.
+@57 m|仕事|lab,sensei|機械の機嫌|The machine’s mood
+ある工場{において}、面白い調査が行われた。古い機械に名前を付けて、毎朝あいさつをするのだ。|An interesting study was done at a certain factory. They gave names to the old machines and greeted them each morning.
+すると、故障が三割減った。機械の機嫌が良くなったわけではない。|As a result, breakdowns fell by thirty per cent. It wasn’t that the machines were in a better mood.
+あいさつの時に音や色をよく見るようになり、小さな変化に早く気づけたのである。|When greeting them, workers came to notice sounds and colours, and could spot small changes early.
+?故障が減ったのはなぜか。|小さな変化に早く気づいたから|高い機械に全部取り替えたから|機械の機嫌が良くなったから|働く人が増えたから|早く気づけたのである explains the result.
+?この文章に合う題はどれか。|よく見ることの力|新しい工場の作り方|あいさつの歴史|機械の名前の由来|The point is noticing.
+@58 l|新人の皆さん|人事部|研修のご案内|Training for new staff
+新人研修を四月十日に行います。今年は、先輩二名が指導係{として}参加します。|Training for new staff will be held on 10 April. This year two senior colleagues will take part as instructors.
+当日は、社員カードに名前を記入して、九時までに三階の会議室に来てください。筆記用具は会社で用意します。|On the day, fill in your name on your staff card and come to the third-floor meeting room by nine. The company will provide pens.
+なお、大阪支店の方は、画面を通して参加できます。希望する方は、今週中にご連絡ください。|Those at the Osaka branch can join on screen. If you wish to, please contact us this week.
+?研修に来る人がしなければならないことは何か。|社員カードに名前を書く|筆記用具を買う|先輩に電話する|会議室を予約する|社員カードに名前を記入して.
+?大阪支店の人が画面で参加したい場合、どうするか。|今週中に連絡する|三階に行く|四月十日に電話する|何もしなくていい|希望する方は、今週中にご連絡ください.
+@59 m|くらし|mise,haha|紙の本と電子の本|Paper books and e-books
+電子書籍{に比べて}、紙の本は重いし、場所も取る。それでも紙を選ぶ人が多いのはなぜだろう。|Compared with e-books, paper books are heavy and take up space. Even so, why do many people choose paper?
+読んだ内容{について}聞くと、紙で読んだ人のほうが、話の順番をよく覚えていたという調査がある。|One study found that when asked about what they’d read, those who read on paper remembered the order of the story better.
+ページの厚さが「今どの辺りか」を手に教えてくれるからだ、と解釈する研究者もいる。|Some researchers interpret this as being because the thickness of the pages tells the hand where you are.
+?紙で読んだ人がよく覚えていたのは何か。|話の順番|本の重さ|本の値段|作者の名前|話の順番をよく覚えていた.
+?一部の研究者は、その理由をどう考えているか。|厚さで場所が分かるから|紙の色で大事な所が分かるから|本が軽いから|画面が暗いから|ページの厚さが…手に教えてくれる.
+@60 l|お客様|旅の宿・山水|予約の変更について|Changing a booking
+この度はご予約ありがとうございます。宿泊{に関して}、お知らせがあります。|Thank you for your booking. We have some news about your stay.
+ご到着の日、台風が近づくと予測されています。そのため、変更や取り消しの料金はいただきません。|A typhoon is forecast to approach on the day you arrive. So we will not charge for changes or cancellations.
+お越しになる場合は、夕方五時までに着くようにご出発ください。それより遅いと、山の道が閉まる恐れがあります。|If you do come, please set out so as to arrive by five. Any later, and the mountain road may be closed.
+?宿は、変更する客にどうすると言っているか。|料金を取らない|半分の料金を取る|次の予約を断る|台風の後に電話する|変更や取り消しの料金はいただきません.
+?五時までに着いたほうがいいのはなぜか。|道が通れなくなるかもしれないから|夕食の時間が早くなるかもしれないから|部屋がなくなるから|料金が上がるから|山の道が閉まる恐れ: it may be closed.
+@61 m|人|heya,boy|子供の「なぜ」|A child’s “why”
+息子は散歩の{たびに}「なぜ空は青いの」「なぜ雲は落ちないの」と聞く。私は答えられず、少々疲れていた。|Every time we go for a walk my son asks, “Why is the sky blue?”, “Why don’t clouds fall?” I couldn’t answer and was a little tired of it.
+ある日、「君はどう思う」と聞き返してみた。すると息子は、十分も自分の考えを話し続けた。|One day I asked back, “What do you think?” Then he went on for ten minutes about his own ideas.
+答えを教える能力より、一緒に考える時間のほうが大切なのかもしれない。質問してくれる{うちに}、もっと話しておこう。|Perhaps time to think together matters more than the ability to give answers. I’ll talk with him more while he still asks.
+?筆者が「君はどう思う」と聞いたら、どうなったか。|息子が自分の考えを話した|息子が泣いた|息子が質問をやめた|息子が本を読んだ|自分の考えを話し続けた.
+?筆者は今、何が大切だと考えているか。|一緒に考えること|正しい答えを教えること|早く散歩すること|質問をやめさせること|一緒に考える時間のほうが大切.
+@62 l|妻|夫|夕食のメモ|A note about dinner
+おかえり。食料を買いに行ってくるから、その{間に}、ご飯を炊いておいてくれる？|Welcome home. I’m off to buy food; while I’m out, would you put the rice on?
+書斎の電気がついたままだったよ。電気代も経済のうち、だからね。|The study light was still on. Electricity is part of the household economy, you know.
+子供たちは七時に友達の家から帰る。それまでに戻るつもりだけど、遅くなったら、先に食べていてください。|The children come back from their friend’s at seven. I mean to be back by then, but if I’m late, please start without me.
+?夫は妻に何を頼んでいるか。|ご飯を炊くこと|食料を買うこと|子供を迎えに行くこと|書斎を掃除すること|炊いておいてくれる？ is the request.
+?夫が七時までに帰らなかったら、どうするか。|先に食べる|夫を待つ|迎えに行く|電話をかける|遅くなったら、先に食べていてください.
+@63 m|科学|daigaku,mei|くしゃみの速さ|How fast is a sneeze?
+授業の{最中に}、くしゃみが出そうになることがある。我慢する人もいるが、体には良くないらしい。|Sometimes you feel a sneeze coming right in the middle of a class. Some hold it in, but that seems to be bad for the body.
+くしゃみは、鼻に入ったほこりなどを外に出す、身体の大切な働きだ。無理に止めると、耳や喉を傷めることもある。|A sneeze is an important function of the body that throws out dust and the like from the nose. Stopping it by force may hurt the ears or throat.
+音が気になるなら、止めるのではなく、ひじの内側で口を押さえるといい。|If the noise bothers you, don’t stop it but cover your mouth with the inside of your elbow.
+?くしゃみを我慢しないほうがいいのはなぜか。|耳や喉を傷めることがあるから|ほこりが鼻の奥に残ることがあるから|ほこりが増えるから|音が大きくなるから|無理に止めると…傷めることもある.
+?音が気になる人は、どうすればいいか。|ひじの内側で口を押さえる|できるだけ長く息を止める|外へ走る|水を飲む|The last sentence says how.
+@64 l|兄さん|弟・健太|もう少しで|A near miss
+兄さん、昨日は危ない{ところだった}。駅で電車のドアが閉まろうとした時、走って乗ろうとしたんだ。|Brother, yesterday I had a close call. As the train doors were closing at the station, I ran to get on.
+足を出し{たとたん}、知らない人に腕を引っ張られた。怒った表情だったけど、後で「けがをしたら、家族が悲しむよ」と言ってくれた。|The moment I put my foot out, a stranger pulled my arm. He looked angry, but then he said, “If you got hurt, your family would grieve.”
+あの人に救われたと思う。次の電車は、三分後に来たよ。|I think he saved me. The next train came three minutes later.
+?健太さんは何をしようとしたか。|閉まるドアに走って入ろうとした|知らない人を助けようとした|電車を降りようとした|腕を引っ張ろうとした|走って乗ろうとした.
+?「次の電車は、三分後に来たよ」に込められた気持ちはどれか。|急ぐ必要はなかった|電車が遅くて困った|もっと早く走ればよかった|三分は長すぎた|Only three minutes: not worth the danger.
+@65 m|仕事|kaigi,dai|三分スピーチ|The three-minute speech
+会議の{ついでに}、週に一人が三分間のスピーチをする会社がある。題は自由だ。|There is a company where, on the back of a meeting, one person a week gives a three-minute speech. The subject is free.
+初めは嫌がる人が多かったが、「失敗を話す」と決めたら、みんなが笑って聞くようになった。|At first many disliked it, but once they decided to “talk about failures”, everyone came to listen and laugh.
+つまり、上手に話す必要はないのだ。自分を良く見せない人の話は、聞く人の心に残る。|In other words, there’s no need to speak well. The words of those who don’t show off stay in people’s hearts.
+?みんなが笑って聞くようになったのはいつからか。|失敗を話すと決めてから|題を自由にしてから|会議をやめてから|三分に短くしてから|「失敗を話す」と決めたら.
+?筆者の考えに合うのはどれか。|上手に話さなくてもいい|失敗は隠すべきだ|スピーチは長いほうがいい|会議は必要ない|上手に話す必要はない.
+@66 l|町の皆様|青空市場|開店一周年のお礼|One year open
+皆様の{おかげで}、当店は一周年を迎えました。心よりお礼申し上げます。|Thanks to all of you, our shop has reached its first anniversary. We thank you from the heart.
+お客様から「値段が安い」という評判をいただく一方、「駐車場が狭い」という批判もありました。|While customers praised our low prices, there was also criticism that the car park is small.
+そこで来月、隣の土地に二十台分の駐車場を作ります。工事中の一週間は、自転車か徒歩でお越しください。|So next month we will build a car park for twenty on the land next door. During the week of building, please come by bicycle or on foot.
+?店はどうして駐車場を作るのか。|狭いという声があったから|自転車が増えて危ないという声があったから|値段を上げるから|自転車が多いから|批判もありました。そこで… connects the two.
+?工事中、客はどうすればいいか。|車で来ないようにする|店に行かない|隣の店に行く|二十台で来る|自転車か徒歩で.
+@67 m|人|toori,mei|雨の{せいで}|Because of the rain
+雨の{せいで}遠足が中止になった、と娘が泣いた。ところが次の日、娘は学校から笑って帰ってきた。|“The outing was cancelled because of the rain,” my daughter cried. But the next day she came home from school smiling.
+「教室でお弁当を食べて、机を並べて船にしたの。すごく楽しかった！」|“We ate our packed lunches in the classroom and lined up the desks to make a ship. It was such fun!”
+昨日はあんなに泣いていた{くせに}、と笑ってしまったが、あいにくの雨も使い方次第なのだと教えられた。|“And after crying so much yesterday,” I laughed. But she taught me that even unwelcome rain is what you make of it.
+?次の日、娘が笑っていたのはなぜか。|教室での遊びが楽しかったから|先生が新しい傘をくれたから|雨が止んだから|船に乗ったから|机を並べて船にした: a ship of desks.
+?筆者が娘から教えられたことは何か。|悪いことも使い方で楽しくなる|雨の日は無理に遊ばないほうがいい|泣いてはいけない|遠足は必要ない|使い方次第: it depends on how you use it.
+@68 l|同じ組の皆さん|幹事・中村|同窓会について|About the reunion
+同窓会の会場が変わりました。前の店が閉店したので、その{代わりに}、駅前のホテルで行います。|The place for our reunion has changed. The former restaurant has closed, so instead we’ll hold it at the hotel by the station.
+会費は一人五千円です。当日は混みますので、私が先に預かります。今月末までに送ってください。|The fee is 5,000 yen each. It will be crowded on the day, so I’ll take it in advance. Please send it by the end of this month.
+なお、今年で引退される山田先生もいらっしゃいます。先生への寄せ書きを作りますので、一言ずつ書いてきてください。|Our teacher Mr Yamada, who retires this year, is coming too. We’re making a card for him, so please bring a few words each.
+?会場が変わったのはなぜか。|前の店がなくなったから|人数が増えたから|会費が高いから|先生が引退するから|前の店が閉店したので.
+?参加者が今月中にすることは何か。|会費を送る|ホテルを予約する|先生に電話する|会場へ行く|今月末までに送ってください.
+@69 m|健康|koen,chichi|歩けば歩くほど|The more you walk
+運動は、すれ{ば}する{ほど}体に良いのだろうか。実は、そうとも言えない。|Is exercise better for you the more you do? In fact, that can’t quite be said.
+毎日二万歩歩いた人が、八千歩の人より健康だとは言えなかったという調査がある。八千歩{ほど}効果が上がる量は{ない}、と医者は言う。|One study could not say that people who walked 20,000 steps a day were healthier than those who walked 8,000. No amount pays as well as 8,000 steps, one doctor says.
+最高を目指すより、汗をかくくらいの速さで続けること。それが、最も体に合うらしい。|Rather than aiming for the most, keep going at a pace that makes you sweat. That seems to suit the body best.
+?二万歩歩いた人について、どんなことが分かったか。|八千歩の人より健康とは言えなかった|八千歩の人よりずっと長生きだった|すぐに病気になった|汗をかかなかった|より健康だとは言えなかった.
+?筆者が勧めているのはどれか。|ちょうどよい量を続ける|できるだけ多く歩く|歩くのをやめる|週に一度だけ走る|最高を目指すより…続けること.
+@70 l|選挙委員会の皆さん|三年・林|立候補を迷っています|Whether to stand
+私は生徒会の選挙に出るかどうか、迷っています。人前では、自分の名前{さえ}うまく言えないからです。|I can’t decide whether to stand for the student council. In front of people I can’t even say my own name properly.
+それでも出たい理由があります。図書室が四時に閉まるので、部活の後に使えないのです。|Even so, I have a reason to. The library closes at four, so we can’t use it after club activities.
+意外かもしれませんが、同じ意見の人が八十人もいました。話すのは苦手でも、聞くことならできます。締め切りはいつでしょうか。|It may surprise you, but eighty people think the same. I’m bad at speaking, but I can listen. When is the deadline?
+?林さんが変えたいことは何か。|図書室が早く閉まること|部活の時間|選挙の方法|生徒の人数|四時に閉まるので…使えない.
+?林さんはこの手紙で何を尋ねているか。|いつまでに申し込むか|だれに何を頼めばいいか|どう話せばいいか|何人必要か|締め切りはいつでしょうか.
+@71 m|くらし|heya,yui|鍵{さえ}あれば|If only you have a key
+鍵{さえ}あれ{ば}家に入れる。では、その鍵をなくしたら？　一時に三つの鍵を作っておくといい、とある広告にあった。|As long as you have your key you can get in. And if you lose it? Make three at a time, said one advert.
+一つは自分、一つは家族、もう一つは信用できる友人に渡す。家の前の植木の下はやめよう。泥棒が最初に見る場所だからだ。|One for you, one for your family, one for a friend you trust. Not under the plant by the door: it’s the first place a thief looks.
+ただし、友人とけんかをしたら、すぐに返してもらうこと。これは冗談ではない。|But if you quarrel with that friend, get it back at once. That is no joke.
+?鍵を置かないほうがいい場所はどこか。|植木の下|友人の家|家族のかばん|自分のポケット|泥棒が最初に見る場所.
+?友人とけんかをしたら、どうするべきか。|鍵を返してもらう|友人の家の鍵も作っておく|家を変える|鍵を捨てる|すぐに返してもらうこと.
+@72 l|農家の皆様|消費者・石井|お米をありがとう|Thank you for the rice
+毎日食べるもの{こそ}、だれが作ったかを知りたい。そう思って、このお手紙を書いています。|It is precisely the things we eat every day that make me want to know who made them. With that thought I am writing to you.
+昨年の夏は暑さ{ばかりでなく}、大雨もあったと聞きました。収穫が減ったのに、値段をほとんど上げなかったそうですね。|I heard that last summer there was not only heat but heavy rain. The harvest fell, and yet you hardly raised the price.
+今に私たちが困ることのないよう、来年は正しい値段で売ってください。少し高くても、買い続けます。|So that we don’t suffer for it before long, please sell at a fair price next year. Even if it’s a little more, I’ll go on buying.
+?石井さんは農家に何を望んでいるか。|無理をせず正しい値段で売ること|もっと安く売ること|量を増やすこと|作るのをやめること|正しい値段で売ってください.
+?昨年の夏について、正しいのはどれか。|暑さも大雨もあった|雨が降らなかった|収穫が増えた|値段が二倍になった|暑さばかりでなく、大雨も: not only A but B.
+@73 m|仕事|kafe,clerk|印象は三秒で|Three seconds
+人の印象は三秒で決まると言われる。服{だけでなく}、声の高さや姿勢も見られているそうだ。|It’s said that an impression is made in three seconds. Not only your clothes but your voice and posture are noticed too.
+しかし、ある会社の面接官はこう話す。「最初の印象は、十五分後に半分ぐらい変わります。精々、入り口の看板のようなものです。」|But one company’s interviewer says: “The first impression has changed by about half fifteen minutes later. At most it’s like the sign over the door.”
+看板を磨くのもいいが、店の中に何があるかは、もっと大切だろう。|Polishing the sign is fine, but what’s inside the shop surely matters more.
+?「看板」は何のことか。|最初の印象|会社の名前|面接の場所|店の値段|入り口の看板のようなもの refers to 最初の印象.
+?筆者が最も言いたいことは何か。|中身のほうが大切だ|三秒で決めるべきだ|服にお金をかけるべきだ|面接は短いほうがいい|店の中に何があるかは、もっと大切.
+@74 l|旅館の皆様|観光客・リサ|忘れられない梅|Unforgettable plums
+先月、二日間お世話になったリサです。お料理{はもちろん}、朝の庭の景色も忘れられません。|This is Lisa, who stayed with you for two days last month. The food goes without saying, but I can’t forget the morning view of the garden either.
+日光の中で梅の花が光っていて、写真を撮るのも忘れていました。|The plum blossom shone in the sunlight, and I forgot even to take photos.
+一つだけ、お願いがあります。お風呂の使い方の説明が日本語しかありませんでした。欠点というほどではありませんが、英語もあると安心です。|I have just one request. The bath instructions were only in Japanese. I wouldn’t call it a fault, but English would be reassuring.
+?リサさんのお願いは何か。|英語の説明を付けること|料理を増やすこと|庭を広くすること|写真を送ること|英語もあると安心です.
+?梅の写真を撮らなかったのはなぜか。|見とれていたから|カメラがなかったから|撮ってはいけなかったから|花が咲いていなかったから|撮るのも忘れていました: she was too taken with it.
+@75 m|社会|mirai,neko|速い配達は必要か|Do we need fast delivery?
+注文した翌日に荷物が届く。便利{というより}、当たり前になった。しかし、その速度を支えているのは人である。|You order, and it arrives the next day. It’s not so much convenient as normal. But it is people who hold up that speed.
+「三日後でもいい」と選べるようにした店がある。選んだ客には、十円を森を守る団体へ送る。すると、六割の人が三日後を選んだ。|One shop let customers choose “three days is fine”. For those who chose it, ten yen went to a group that protects forests. Sixty per cent chose it.
+急がなくてもいい荷物は、思ったより多い{に違いない}。|There must be more parcels that needn’t hurry than we thought.
+?この店は何をしたか。|遅い配達を選べるようにした|届ける日を早くできるようにした|配達を無料にした|森で商品を売った|「三日後でもいい」と選べるようにした.
+?筆者の考えに合うのはどれか。|急ぐ必要のない荷物は多い|配達はもっと速くすべきだ|客は速さだけを求めている|配達の人は足りている|思ったより多いに違いない.
+@76 l|両親|留学中の息子|都会の生活|City life
+こちらの都会の生活にも、少しずつ慣れてきました。最初に起きた困ったことは、朝の電車です。|I’m getting used to life in the city here, little by little. My first trouble was the morning train.
+駅員さんが人を押して入れるのです。教わった「すみません」を十回言いました。混むのは、みんなが同じ時間に働き始めるからで、つまり、三十分早く出ればいい{わけだ}と気づきました。|Station staff push people in. I said the “sorry” I’d been taught ten times. It’s crowded because everyone starts at the same time; so, I realised, one only has to leave thirty minutes earlier.
+今は毎朝、穏やかに座って本を読んでいます。心配しないでください。|Now I sit calmly each morning and read. Please don’t worry.
+?息子はどうやって問題を解決したか。|早い時間の電車に乗る|自転車で行く|駅員さんに頼む|家を引っ越す|三十分早く出ればいい.
+?今、息子は電車の中で何をしているか。|本を読んでいる|立って寝ている|謝っている|人を押している|座って本を読んでいます.
+@77 m|人|kafe,neo|静かな人|Quiet people
+静かな人は、何も考えていない{わけではない}。むしろ、考えすぎて言葉が遅れるのだ。|It isn’t that quiet people think nothing. Rather, they think so much that their words come late.
+ある調査では、会議で黙っていた人の案が、後で最も良い変化を及ぼしたという。声の大きさと、案の良さは関係がない。|In one study, the idea of someone who had stayed silent in the meeting later brought the best change. Loudness has nothing to do with the quality of an idea.
+性格を変えられる{わけがない}し、変える必要もない。会議の前に、紙に書いてもらえばいいのである。|There’s no way to change their nature, and no need to. One can simply have them write it down before the meeting.
+?静かな人がすぐに話さないのはなぜか。|よく考えているから|何も考えていないから|会議が嫌いだから|声が出ないから|考えすぎて言葉が遅れる.
+?筆者はどうすればいいと言っているか。|先に紙に書いてもらう|大きな声の練習をさせる|会議をなくす|性格を変えさせる|会議の前に、紙に書いてもらえばいい.
+@78 l|部長|営業部・岡|会議の開始時間|When the meeting starts
+明日の会議の件です。九時開始の予定でしたが、十時に変更していただけないでしょうか。|About tomorrow’s meeting. It was to start at nine, but could you possibly move it to ten?
+朝、取引先の会計の方が急に来られることになりました。相手は遠くから来られるので、断る{わけにはいきません}。|It has been settled that the client’s accountant will come suddenly in the morning. They’re coming from far away, so I can’t very well refuse.
+外出はしませんので、もし変更が難しければ、会議の資料は石田さんに説明してもらいます。|I won’t be going out, so if the change is hard, I’ll have Ishida explain the material.
+?岡さんの第一の希望は何か。|会議を一時間遅くする|会議を休む|取引先へ行く|石田さんに来てもらう|十時に変更していただけないでしょうか.
+?変更できない場合、どうなるか。|石田さんが説明する|会議が中止になる|岡さんが外出する|取引先が帰る|石田さんに説明してもらいます.
+@79 m|勉強|kyositsu,sensei|できない日もある|Some days you can’t
+毎日三時間学習すると決めたのに、一日休んでしまった。そこで諦める人が多い。だが、落ち込む{ことはない}。|You decided to study three hours a day, and missed one. Many give up there. But there’s no need to be downhearted.
+続ける人は、休まない人ではなく、休んだ次の日に戻る人だという。|People who keep going, it’s said, are not those who never rest but those who come back the day after.
+「三時間」を「十分」にする許可を、自分に出そう。十分なら、疲れた日でも机に座れる。|Give yourself permission to make “three hours” “ten minutes”. For ten minutes, you can sit at your desk even when tired.
+?続けられる人はどんな人か。|休んでも次の日に戻る人|一日も休まずに続ける人|三時間以上する人|疲れない人|休んだ次の日に戻る人.
+?疲れた日にはどうすればいいか。|十分だけする|三時間する|次の週まで休む|机を片付ける|「三時間」を「十分」にする.
+@80 l|社員の皆さん|総務課|歩きスマホについて|Phones while walking
+先日、階段で携帯電話を見ていた人が転び、手を骨折しました。大きな損害はなくても、同じことは二度と起こす{べきではありません}。|The other day someone looking at a phone on the stairs fell and broke a hand. Even without great damage, it should never happen again.
+階段や廊下では、立ち止まってから画面を見る{ことになっています}。急に人が飛び出すこともあります。|The rule is to stop before looking at a screen on stairs or in corridors. People may also dart out suddenly.
+賢い使い方をお願いします。なお、骨折した方は、来週から仕事に戻る予定です。|Please use them wisely. The person who was hurt is due back at work next week.
+?階段で画面を見たいとき、どうするか。|止まって見る|歩きながら見る|人に見てもらう|走って降りる|立ち止まってから画面を見る.
+?けがをした人について、正しいのはどれか。|来週仕事に戻る|会社をやめる|足を折った|会社に怒っている|来週から仕事に戻る予定.
+@81 m|くらし|mise,senpai|買いすぎない方法|How not to overbuy
+店に行くと、つい予定より多く買ってしまう。そんな人は、買う前に一度店を出る{ようにする}といい。|You go to a shop and buy more than you meant to. If that’s you, try to make a habit of leaving the shop once before buying.
+店の中では「今だけ」「あと三つ」という言葉が、欲しい気持ちを増す。外の空気を吸うと、半分の物は要らないと気づく。|In the shop, words like “only now” and “three left” increase your desire. When you breathe the air outside, you see that you don’t need half of it.
+我慢するのではない。「欲しい」と「必要だ」を分ける時間を作るのである。|It isn’t about enduring. It is about making time to separate “want” from “need”.
+?筆者が勧める方法はどれか。|買う前に外へ出る|店に行かない|安い物だけ買う|三つまで買う|一度店を出る.
+?その方法で何ができるか。|本当に必要か考えられる|もっと安い店が見つけられる|値段が安くなる|店の人と話せる|「欲しい」と「必要だ」を分ける.
+@82 l|留学生の皆さん|学生課|アルバイトの前に|Before a part-time job
+アルバイトを始めたい人は、必ず学生課で手続きをしてください。許可が出{てからでないと}、働くことはできません。|If you want to start a part-time job, be sure to go through the student office. You cannot work until permission is given.
+手続きには二週間かかります。働ける時間は、一週間に二十八時間までです。|It takes two weeks. You may work up to twenty-eight hours a week.
+また、勉強と仕事の間隔も考えましょう。夜遅い仕事を選んで、朝の授業に出られなくなった先輩がいます。|Think too about the gap between study and work. One former student chose late-night work and could no longer attend morning classes.
+?アルバイトを始める前に何が必要か。|許可をもらうこと|二週間働くこと|授業を減らすこと|先輩に相談すること|許可が出てからでないと: not until.
+?先輩の話は何のために書かれているか。|無理な時間に働かないよう注意するため|夜の仕事のほうが給料が高いと教えるため|授業の時間を変えるため|先輩を紹介するため|It is a warning about late work.
+@83 m|健康|heya,dai|つけ{っぱなし}の電気|Lights left on
+電気をつけ{っぱなし}で寝ると、よく眠れないという。目を閉じていても、光は体に届いているからだ。|It is said you sleep badly with the light left on. Even with eyes closed, light reaches the body.
+疲れた日は、本を読みながら、気づか{ないうちに}寝てしまう。そんな時のために、一時間で消える小さい電気を使うのもいい。|On tired days you fall asleep over a book without noticing. For such times, a small lamp that goes off after an hour is a good idea.
+突然の地震に備えて、足元に靴を置くことも忘れずに。貴重な眠りは、安心から始まる。|And don’t forget shoes at your feet in case of a sudden earthquake. Precious sleep begins with feeling safe.
+?電気をつけて寝るとよく眠れないのはなぜか。|光が体に届くから|電気代が心配だから|目が開くから|本を読むから|光は体に届いている.
+?靴を足元に置くのは何のためか。|地震に備えるため|早く起きるため|足を温めるため|本を取るため|突然の地震に備えて.
+@84 l|隣の部屋の方へ|202号室・森|泥{だらけ}の犬|A muddy dog
+昨日は大変失礼しました。うちの犬が泥{だらけ}で廊下を走り、ドアを汚してしまいました。|I’m very sorry about yesterday. My dog ran down the corridor covered in mud and dirtied your door.
+すぐに拭きましたが、まだ跡が残っているかもしれません。その場合は、遠慮なく言ってください。|I wiped it at once, but there may still be marks. If so, please tell me without hesitation.
+おわびに、小さいお菓子を置いておきます。休暇中はこちらで犬の足を洗う場所を作るつもりです。|As an apology I’m leaving some small sweets. During my holiday I plan to make a place here to wash his feet.
+?森さんはどうして謝っているか。|犬がドアを汚したから|犬がうるさかったから|お菓子を食べたから|廊下を走ったから|泥だらけで…ドアを汚してしまいました.
+?森さんは休みの間に何をするつもりか。|犬の足を洗う場所を作る|ドアを新しくする|旅行に行く|犬を友人に預ける|足を洗う場所を作るつもり.
+@85 m|お金|mise,oba|忘れ{がち}な出費|Costs we forget
+一人暮らしを始めると、家賃や食費は考えるが、小さい出費は忘れ{がち}だ。毎日の飲み物、使っていない動画の料金。|When you start living alone you think of rent and food, but tend to forget small costs: a drink each day, a video service you don’t use.
+一つは五百円でも、十個あれば、一か月で五千円になる。子供{っぽい}と思うかもしれないが、箱を二つ用意して、お金を分けるのが一番分かりやすい。|One may be 500 yen, but ten make 5,000 a month. It may seem childish, but preparing two boxes and dividing your money is the clearest way.
+「使うお金」の箱が空になったら、その月はおしまいである。|When the “spending” box is empty, that month is over.
+?筆者が言う「小さい出費」の例はどれか。|毎日の飲み物|家賃|食費|引っ越しの金額|毎日の飲み物、使っていない動画の料金.
+?箱を使うと、どんないいことがあるか。|使える金額がすぐ分かる|使わないお金が毎月増えていく|家賃が安くなる|銀行に行かなくていい|一番分かりやすい: you can see what’s left.
+@86 l|図書館の皆様|利用者・井上|読み{かけ}の本|A half-read book
+先日、読み{かけ}の本を図書館の机に忘れてしまいました。青い表紙で、自分の本です。|The other day I left a half-read book on a desk in the library. It has a blue cover and is my own.
+間に、都市の絵のはがきが挟んであります。亡くなった祖父が送ってくれた物で、本よりも大切なのです。|Inside is a postcard with a picture of a city. My late grandfather sent it, and it matters more to me than the book.
+図書館の本と区別がつかず、棚に戻されたのかもしれません。見つかったら、お電話をいただけないでしょうか。|It may have been put back on a shelf, mistaken for a library book. If you find it, could you please phone me?
+?井上さんが最も心配している物は何か。|祖父のはがき|青い表紙の本|図書館の本|電話番号|本よりも大切なのです.
+?本は今どこにあるかもしれないと考えているか。|図書館の棚|祖父の家|自分の机|電車の中|棚に戻されたのかもしれません.
+@87 m|人|toori,ken|走り{きった}人|The one who finished
+首都のマラソン大会で、最後の選手が着いたのは、一位から五時間後だった。片付けが始まった道を、彼は走り{きった}。|At the capital’s marathon, the last runner arrived five hours after the first. He ran to the very end along a road already being cleared.
+三年前の病気で、右の足が不自由になったという。訓練は、家の廊下を往復することから始まった。|An illness three years ago left his right leg impaired. His training began with walking up and down his hallway.
+「一位の人には、応援の声がずっと聞こえます。私には、最後に一番大きく聞こえました。」|“The winner hears cheering all the way. I heard it loudest at the end.”
+?この選手の訓練は何から始まったか。|家の廊下を歩くこと|病院で走ること|五時間走ること|道を片付けること|家の廊下を往復すること.
+?最後の言葉から分かることは何か。|たくさんの人が最後まで応援した|最後まで残った人は少なかった|一位になりたかった|声が聞こえなかった|最後に一番大きく聞こえました.
+@88 l|設計部の皆さん|工事担当・西|図面の件|About the drawing
+先週いただいた図面ですが、現場で話し{合った}結果、階段の幅を{直して}いただきたい点が出ました。|About the drawing you gave us last week: after talking it over on site, a point came up where we would like the width of the stairs corrected.
+今の幅では、荷物を持った人が二人すれ違えません。建築の決まりには合っていますが、毎日配達の人が通る場所です。|At the present width, two people carrying things cannot pass. It meets the building rules, but delivery people use it every day.
+二十センチ広げられるか、検討をお願いいたします。水曜日までにお返事をいただければ、工事は予定どおり進みます。|Please consider whether it can be twenty centimetres wider. If we have your answer by Wednesday, the work will go ahead as planned.
+?西さんは何を頼んでいるか。|階段を広くすること|工事を遅らせること|配達をやめること|図面を送ること|二十センチ広げられるか、検討をお願い.
+?今の図面の問題は何か。|荷物を持つ人がすれ違えない|建築の決まりに合わない|階段の数が足りない|工事に時間がかかる|二人すれ違えません.
+@89 m|仕事|ofisu,bucho|教えない先輩|The senior who won’t teach
+後輩が失敗した時、すぐに答えを言う先輩がいる。親切だが、後輩は考えなくなる。|When a junior makes a mistake, some seniors give the answer at once. It’s kind, but the junior stops thinking.
+野球のあるコーチは、こう言った。「私が言ってほしいのは『教えてください』ではなく、『こう考えましたが、どうですか』なんです。」|One baseball coach said, “What I want to hear isn’t ‘Please teach me’ but ‘This is what I thought. How is it?’”
+後者の聞き方なら、教える側も楽しい。後輩に自分で考え{てほしい}なら、まず三分、黙って待とう。|Asked the second way, teaching is a joy too. If you want your juniors to think for themselves, first wait three minutes in silence.
+?コーチが望んでいる聞き方はどれか。|自分の考えを言ってから聞く|先輩の答えを先に聞いてから話す|何も聞かない|三分間話し続ける|「こう考えましたが、どうですか」.
+?筆者は先輩にどうするように言っているか。|少し待つ|すぐに答えを教える|何も教えない|きびしく叱る|まず三分、黙って待とう.
+@90 l|ひろ君|姉・ゆき|さびしいのは同じ|Lonely too
+元気？　寮に入って一週間、家が静かで、{さびしくてたまらない}よ。お母さんは、毎晩まちがえて四人分のご飯を作っています。|How are you? It’s a week since you moved into the dormitory; the house is quiet, and I miss you terribly. Every night Mum cooks for four by mistake.
+悲しむ顔を見せたくないのか、「胡椒を入れすぎた」と言って涙をふいていました。|Perhaps not wanting to look sad, she said “I put in too much pepper” and wiped her tears.
+電話は週に一度でいいから、声を聞かせてあげて。腰の痛いお父さんも、電話のそばから動きません。|Once a week is enough: let them hear your voice. Dad, with his bad back, won’t move from beside the phone either.
+?お母さんが泣いた本当の理由は何か。|息子がいなくてさびしいから|夫と電話でけんかをしたから|ご飯が余ったから|腰が痛いから|悲しむ顔を見せたくないのか: the pepper is an excuse.
+?姉は弟に何を頼んでいるか。|家に電話すること|家に帰ること|ご飯を作ること|薬を送ること|声を聞かせてあげて.
+@91 m|料理|heya,haha|材料を買わ{ずに}|Without buying anything
+冷蔵庫の残り物が気になって{しかたがない}。そんな日は、何も買わ{ずに}一食作ってみよう。|You can’t stop thinking about the leftovers in the fridge. On such a day, try making a meal without buying anything.
+疑問に思うかもしれないが、材料が少ないほど、頭は働く。野菜の皮もスープになるし、固いパンも牛乳に浸せばお菓子になる。|You may doubt it, but the fewer the ingredients, the more your head works. Vegetable peel makes soup, and hard bread soaked in milk becomes a sweet.
+今後は、週に一度「買わない日」を決めるのもいい。冷蔵庫は軽くなるが、財布は軽くならない。|From now on, you might set a “no shopping day” once a week. Your fridge gets lighter, but your purse doesn’t.
+?固いパンはどう使えるか。|牛乳に入れてお菓子にする|スープの皿にする|冷蔵庫で冷やす|そのまま捨てる|牛乳に浸せばお菓子になる.
+?筆者が提案しているのはどれか。|週に一度、買い物をしない日を作る|週に一度、まとめて買い物をする|材料をたくさん買う|冷蔵庫を大きくする|「買わない日」を決める.
+@92 l|夫へ|妻より|三十回目の結婚記念日|Thirty years married
+三十年前、あなたは「二度とけんかはする{まい}」と言いましたね。その夜に、テレビのことでけんかをしました。|Thirty years ago you said, “We shall never quarrel again.” That very night we quarrelled over the television.
+私たちは似ていない夫婦です。私は花を部屋に挿し、あなたは「庭にあるほうがいい」と言う。|We are not an alike couple. I put flowers in the room, and you say, “They’re better in the garden.”
+でも、私が病気を治す間、あなたは毎日、庭の花を切って持ってきてくれました。それだけで、三十年分です。|But while I was getting well, you cut a flower from the garden and brought it every day. That alone was worth thirty years.
+?結婚した日の夜、二人はどうしたか。|けんかをした|花を買った|テレビを見て笑った|庭で話した|テレビのことでけんかをしました.
+?「それだけで、三十年分です」とはどういう意味か。|とてもうれしかった|花が高かった|三十年待った|けんかが多かった|One kindness outweighs all the years.
+@93 m|健康|heya,mei|寝た{ふり}でもいい|Even pretending to sleep
+眠れない夜、時計を見ると、もっと眠れなくなる。そんな時は、目を閉じて寝た{ふりをする}だけでもいい。|On a sleepless night, looking at the clock makes it worse. At such times, just closing your eyes and pretending to sleep is enough.
+医者の言う{とおりに}試した人の話では、「眠らなくても体は休める」と思った結果、かえって早く眠れたそうだ。|One person who tried it just as the doctor said thought, “My body rests even if I don’t sleep”, and as a result fell asleep sooner.
+見事な方法だが、授業中には使わないでほしい。先生には、必ず分かる。|A splendid method, but please don’t use it in class. The teacher always knows.
+?眠れない時、どうするといいか。|目を閉じている|時計を見る|起きて働く|先生に相談する|目を閉じて寝たふりをする.
+?早く眠れたのはなぜだと考えられるか。|眠らなければと思わなくなったから|時計を見て安心することができたから|薬を飲んだから|授業が終わったから|「眠らなくても体は休める」と思った: the pressure went.
+@94 l|受付の方へ|清掃係・平田|洗剤についてのお願い|About the cleaning liquid
+三階のトイレの洗剤が、なくなっている{みたいです}。昨日の夜は半分ありました。|The cleaning liquid in the third-floor toilet seems to have run out. Last night it was half full.
+だれかが無駄に使ったのではなく、ふたが壊れて、流れてしまったようです。床が滑りますので、「注意」の紙を貼っておきました。|It seems no one wasted it: the lid broke and it ran out. The floor is slippery, so I’ve put up a “Caution” sign.
+新しい物を二本と、ふたの丈夫な入れ物を注文していただけますか。無料の見本がまだあれば、それでも結構です。|Could you order two new ones and a container with a strong lid? If there are still free samples, those will do.
+?洗剤がなくなったのはなぜか。|ふたが壊れて流れたから|だれかが使いすぎたから|注文を忘れたから|無料だったから|ふたが壊れて、流れてしまった.
+?平田さんがもうしたことは何か。|注意の紙を貼った|洗剤を注文した|入れ物を買った|床を直した|紙を貼っておきました.
+@95 m|人|kaigi,dai|もしも断られたら|If they say no
+人に物を頼むのが苦手な人がいる。もしも断られたら、と考えてしまうからだ。|Some people find it hard to ask others for things. They think, “What if they refuse?”
+ある会社では、新人に「一日一回、断られてきなさい」{と言う}そうだ。断られることに慣れるためである。|One company, it’s said, tells its new staff to “go and be refused once a day”. It’s to get used to being refused.
+ところが、多くの人は失敗する。頼んでみると、ほとんどの人が「いいよ」と言ってしまうからだ。人に任せないのは、もったいない。|But many of them fail, because when they ask, almost everyone says “Sure.” Not relying on others is a waste.
+?「多くの人は失敗する」とはどういう意味か。|断ってもらえない|仕事ができない|頼むのを忘れる|会社をやめる|Their task was to be refused, but people said yes.
+?筆者が言いたいことは何か。|もっと人に頼んでいい|人に頼んではいけない|断る練習が必要だ|新人は一人で働くべきだ|人に任せないのは、もったいない.
+@96 l|孫のみなさん|祖父|屋根の上の思い出|Memories of a roof
+テレビがない{と言っても}、昔の子供は退屈しなかった{ものだ}。夏の夜は、兄と屋根に上って、星の数を競争した。|Though we had no television, children in the old days were never bored. On summer nights my brother and I would climb on the roof and compete at counting stars.
+一度、兄が「百！」と叫んで、足を滑らせた。下は柔らかい畑で助かったが、二人とも、父に朝まで怒られたよ。|Once my brother shouted “A hundred!” and slipped. Below was a soft field, so he was safe, but Father scolded us both till morning.
+勇気と危険は、似ているが違う。君たちには、地面から星を見てほしい。|Courage and danger look alike but are different. I’d like you to look at the stars from the ground.
+?兄がけがをしなかったのはなぜか。|下が畑だったから|父が助けたから|屋根が低かったから|星を見ていなかったから|下は柔らかい畑で助かった.
+?祖父が伝えたいことは何か。|危ないことをしないでほしい|兄弟で助け合って暮らしてほしい|テレビを見てほしい|兄と仲良くしてほしい|勇気と危険は違う; look from the ground.
+@97 m|社会|toori,clerk|夜中の仕事|Work at midnight
+店の棚は、夜中に誰かが並べる{ものだから}、朝にはきれいになっている。私たちは、それを忘れやすい。|Someone fills the shop shelves at midnight, which is why they are tidy in the morning. We easily forget that.
+道路の工事、病院、パン屋。世の中の「当たり前」は、眠らない人たちが備えている。|Roadworks, hospitals, bakeries. The world’s “of course” is prepared by people who don’t sleep.
+ある技師は言う。「朝、誰も何も気づかない。それが一番いい仕事なんです。」|One engineer says, “In the morning nobody notices anything. That’s the best work of all.”
+?「眠らない人たち」とはだれのことか。|夜に働く人|朝早く起きる人|よく眠れない人|店の客|They work while others sleep.
+?技師の考えに合うのはどれか。|問題がないことが良い仕事の印だ|夜の仕事はもっと感謝されるべきだ|夜の仕事はよくない|朝の仕事がしたい|誰も何も気づかない: nothing went wrong.
+@98 l|住民の皆様|警察署|自転車の盗難について|Bicycle thefts
+駅の駐輪場{をはじめ}、市内で自転車の盗難が続いています。先週、三人が逮捕されましたが、まだ注意が必要です。|Bicycle thefts continue in the city, at the station bike park and elsewhere. Three people were arrested last week, but care is still needed.
+盗まれた自転車の七割に、鍵がかかっていませんでした。「すぐ戻るから」という五分が、狙われています。|Seventy per cent of those stolen weren’t locked. It’s the five minutes of “I’ll be right back” that thieves are after.
+鍵は二つかけ、番号を写真に撮っておきましょう。番号が分かると、見つかった時に早くお返しできます。|Use two locks, and keep a photo of the number. If we know the number, we can return it quickly when it’s found.
+?盗まれた自転車の多くは、どんな状態だったか。|鍵がかかっていなかった|駅から遠かった|番号がなかった|古くて壊れていた|七割に、鍵がかかっていませんでした.
+?番号の写真は何の役に立つか。|見つかった時に早く返してもらえる|新しい自転車を買う時に安くなる|鍵が開く|安く買える|早くお返しできます.
+@99 m|社会|kafe,yui|写真{を通じて}|Through photographs
+若い人{を中心に}、使い捨てカメラが人気だという。二十四枚しか撮れないのに、なぜだろう。|Disposable cameras are said to be popular, especially among the young. They take only twenty-four pictures. Why?
+撮る前に「これは絶対に残したいか」と考えるからだ、と高校生は言う。|Because before taking one you ask, “Do I absolutely want to keep this?”, one high school student says.
+すぐ見られないのも良いそうだ。写真{を通じて}、彼らは「待つ」という時間を買っているのかもしれない。|They also like not being able to look at once. Through photographs, perhaps they are buying time to wait.
+?高校生が良いと言っている点は何か。|撮る前によく考えること|撮った写真をすぐに友達に送れること|すぐに見られること|何枚でも撮れること|「絶対に残したいか」と考えるから.
+?筆者は、若い人が何を買っていると考えているか。|待つ時間|新しいカメラ|古いアルバム|友人との約束|「待つ」という時間を買っている.
+@100 l|実習生の皆さん|農園主・原|一時間{ごとに}水を|Water every hour
+明日は私が町へ出るので、イチゴの世話をお願いします。気温が三十度を超えたら、一時間{ごとに}窓を開けて、水をやってください。|I’m going to town tomorrow, so please look after the strawberries. If it goes over thirty degrees, open the windows and water them every hour.
+赤い実は取らずに、そのままにしておいてください。土曜日に、イチゴ狩りのお客様を迎えます。|Don’t pick the red ones; leave them as they are. On Saturday we welcome visitors for strawberry picking.
+もう一つの課題は鳥です。私の真似をして、大きな声を出すと逃げます。|The other challenge is the birds. Copy me and shout loudly, and they’ll fly away.
+?赤いイチゴを取らないのはなぜか。|お客様が取るから|まだおいしくないから|鳥が食べるから|町で売るから|土曜日に、イチゴ狩りのお客様を迎えます.
+?三十度を超えたら、何をするか。|窓を開けて水をやる|窓を閉める|大きな声を出す|実を取る|一時間ごとに窓を開けて、水を.
+@101 m|くらし|densha,mei|五分{おきに}時計を見る人|The clock-watcher
+通勤の途中、五分{おきに}時計を見る人がいる。遅刻しそうなのだろう。だが、見ても電車は速くならない。|On the way to work, some people look at the clock every five minutes. They must be about to be late. But looking doesn’t make the train faster.
+私は遅れた日、まず会社に連絡をして、後は本を読む{に決まっている}。興奮しても、着く時間は同じだからだ。|When I’m late I first contact the office, and then of course I read. Getting worked up won’t change when I arrive.
+後悔は、次の日の目覚まし時計に任せよう。|Leave regret to tomorrow’s alarm clock.
+?筆者は遅れた時、最初に何をするか。|会社に連絡する|時計を見る|本を読む|走り出す|まず会社に連絡をして.
+?最後の文の意味に近いのはどれか。|明日早く起きればいい|自分を責め続ければ、もう遅れない|後悔し続けるべきだ|遅刻は仕方がない|Regret is of use only for getting up earlier next time.
+@102 l|山の会の皆さん|隊長・北川|中止のお知らせ|Cancelled
+明日の登山は、中止にする{しかない}と判断しました。楽しみにしていた皆さん、すみません。|I have judged that we have no choice but to cancel tomorrow’s climb. I’m sorry to everyone who was looking forward to it.
+そして、理由は雨ではありません。偶然、山小屋の方と話したところ、熊が子供を連れて歩いているそうです。|And the reason isn’t the rain. By chance I spoke to someone at the mountain hut, and a bear is said to be walking about with her young.
+そこで、明日は私の家に集まりませんか。登山の動画を見ながら、鍋をしましょう。象のような食欲の方も、歓迎します。|So why not gather at my house tomorrow? Let’s have a hotpot while watching climbing videos. Those with an elephant’s appetite are welcome too.
+?登山が中止になった理由は何か。|熊がいるから|雨が降るから|山小屋が休みだから|人が集まらないから|熊が子供を連れて歩いている.
+?明日、行ける人はどうするか。|隊長の家で食事をする|山小屋に泊まる|動画を撮りに行く|象を見に行く|私の家に集まりませんか.
+@103 m|人|kafe,oba|「大丈夫」の使い方|Using “daijōbu”
+「大丈夫です」は便利な{ものの}、誤解も多い。「お水は？」「大丈夫です。」これは、要るのか、要らないのか。|“Daijōbu desu” is handy, but there are many misunderstandings. “Water?” “Daijōbu desu.” Is that yes or no?
+若い人は「要らない」の意味で使うことが多いが、他人にはっきり断らないための礼儀でもあるらしい。|Young people often use it to mean “no, thanks”, but it also seems to be a courtesy, so as not to refuse others outright.
+困ったら、「お水、お持ちしましょうか」と、「はい」か「いいえ」で答えられる形で聞けばいい。相手を尊重しながら、損をしない方法である。|If in doubt, ask in a form that can be answered yes or no: “Shall I bring you some water?” It’s a way to respect the other person and lose nothing.
+?若い人は「大丈夫です」をどんな意味で使うことが多いか。|要らない|欲しい|分からない|危ない|「要らない」の意味で使うことが多い.
+?筆者が勧める方法はどれか。|はい・いいえで答えられる質問をする|若い人に「大丈夫」を使わないように頼む|何も聞かない|水を必ず出す|「はい」か「いいえ」で答えられる形で聞けばいい.
+@104 l|母さんへ|息子・亮|初めての一人鍋|My first hotpot alone
+米を炊いてみたら、硬い{上に}、下が黒くなりました。水が多少少なかったようです。|I tried cooking rice, and it was hard, and what’s more, black at the bottom. There seems to have been rather too little water.
+{一方で}、母さんに教わった味噌汁は、友達が三杯も飲みました。母さんの役割が、離れてから分かってきました。|On the other hand, friends drank three bowls of the miso soup you taught me. Now that I’m away I’ve come to see what you do for us.
+来月帰ります。宝物の作り方を、全部教えてください。だけど、まずは米からお願いします。|I’m coming home next month. Teach me how to make all your treasures. But rice first, please.
+?米が硬くなったのはなぜだと考えているか。|水が少なかったから|火にかける時間が長すぎたから|米が古かったから|友達が食べたから|水が多少少なかった.
+?「母さんの役割が分かってきた」とはどういうことか。|母のありがたさを感じている|母の仕事を手伝いたい|母の料理が嫌いだった|母が忙しくなった|He sees her worth from far away.
+@105 m|旅|ryokan,staff|{お}待ち{ください}の力|The power of “please wait”
+列に並ぶ時、理由も時間も分からないと、待つのがたまらない。|When you stand in a queue and know neither the reason nor the time, waiting is unbearable.
+ある旅館は、受付に「あと十分ほど{お}待ち{ください}。その間に、足湯へどうぞ」と書いた。すると、文句が玉のように転がって消えたという。|One inn wrote at reception: “Please wait about ten minutes. Meanwhile, do try the foot bath.” The complaints, they say, rolled away like balls.
+待つ時間は同じでも、黙って待たせるのと、伝えて待たせるのは違う。試しに、家族にも使ってみてはどうだろう。|The wait is the same, but keeping people waiting in silence differs from telling them. Why not try it on your family?
+?旅館がしたことは何か。|待つ時間を知らせて、足湯を勧めた|待っている客の部屋を先に安くした|部屋を安くした|列をなくした|あと十分ほど…足湯へどうぞ.
+?筆者が言いたいことは何か。|待つ人に説明することが大切だ|客が待たないように人を増やすべきだ|旅館は足湯が必要だ|家族は待たせていい|黙って待たせるのと、伝えて待たせるのは違う.
+@106 l|お客様各位|喫茶・森の音|閉店のご挨拶|We are closing
+三十年続けてまいりましたが、今月末で店を閉め{させていただきます}。|We have run this café for thirty years, but with your leave we will close at the end of this month.
+父親から受け継いだ中古の机も、お客様の笑顔で磨かれました。中学生だった方が、お子さんを連れて来てくださった日のことは忘れません。|Even the second-hand tables I took over from my father were polished by your smiles. I won’t forget the day someone who had been a schoolchild brought their own child.
+最後の週は、昔の値段でコーヒーをお出しします。ちゃんと、三十年前と同じ味です。|In the last week we’ll serve coffee at the old price. It tastes just as it did thirty years ago.
+?最後の週に何があるか。|コーヒーが昔の値段になる|机を売る|父親が来る|新しい店を開く|昔の値段でコーヒーをお出しします.
+?「机も、お客様の笑顔で磨かれました」に込められた気持ちはどれか。|客への感謝|机への不満|父親への怒り|新しい机が欲しい|Thirty years of customers made the place what it is.
+@107 m|勉強|kyositsu,girl|暗記の順番|What to learn first
+電話帳を全部暗記できる{はずがない}。人の頭は、意味のない物を次々に捨てるからだ。|Nobody could possibly learn a whole phone book. The human head throws away meaningless things one after another.
+では、英語の単語はどうか。知らない単語でも、自分の話の中で三回使う{くらい}で、頭は「要る物」だと考え始めるという。|Then what about English words? Even an unknown word: use it about three times in your own talk, they say, and your head starts to think it is needed.
+繰り返し書くより、下手でもいいから使うこと。紙に包んだ道具は、いつまでも手に慣れない。|Rather than writing it over and over, use it, however badly. A tool wrapped in paper never comes to fit the hand.
+?新しい単語を覚えるには、どうするといいか。|自分の話の中で使う|電話帳を読む|何回も紙に書く|きれいに包む|下手でもいいから使うこと.
+?「紙に包んだ道具」は何を表しているか。|覚えただけで使わない単語|使いすぎて意味が変わった単語|古い教科書|友人への贈り物|A tool never used, like a word never spoken.
+@108 l|編集部の皆様|読者・千葉|列車の中の出来事|Something on a train
+試験に落ちて、列車で泣いていた{ところに}、隣の男の人が手品を見せてくれました。|I was crying on a train after failing an exam, when the man beside me showed me a trick.
+空のコップから、鉄の小さな鍵が出てきたのです。「できれば、これは開く場所を自分で探してください」と言って、次の駅で降りました。|A small iron key came out of an empty cup. “If you can, find for yourself what this opens,” he said, and got off at the next stop.
+あれから五年。私は今、子供たちに芸術を教えています。あの方に、鍵は合いましたと伝えたくて、お便りします。|That was five years ago. Now I teach art to children. I’m writing because I want to tell him that the key fitted.
+?男の人は何をくれたか。|鍵|コップ|切符|手紙|空のコップから、鉄の小さな鍵が出てきた.
+?「鍵は合いました」とはどういう意味か。|自分の道が見つかった|家のドアが開いた|鍵を返したい|男の人に会えた|The key stands for finding what she wanted to do.
+@109 m|旅|toori,ken|大人{向き}の遠足|An outing for grown-ups
+もし一日だけ自由になる{としたら}、どこへ行くか。遠い国を選ばなくても、冒険はできる。|Supposing you were free for just one day, where would you go? You can have an adventure without choosing a far country.
+「地図を見ない」と決めて、知らない駅で降りる。同僚とこれをやってみたら、童謡に出てくるような小さな橋を見つけた。|Decide not to look at a map, and get off at an unknown station. When I did this with a colleague, we found a small bridge like one in a nursery song.
+道に迷うと、同時に目が開く。時間に追われる大人{向き}の遊びである。|When you lose your way, your eyes open at the same time. It’s a game suited to adults chased by time.
+?この遊びの決まりは何か。|地図を見ないこと|遠い国へ行くこと|一人で行くこと|橋を渡ること|「地図を見ない」と決めて.
+?筆者は、道に迷うことをどう考えているか。|新しい物に気づける|時間の無駄だ|危険なので避ける|子供だけがすることだ|同時に目が開く.
+@110 l|図書館利用者の皆様|市立図書館|冷房について|About the cooling
+館内が「{まるで}冷蔵庫の{ようだ}」というご意見が、とにかく多く届きました。申し訳ございません。|A great many comments have reached us saying it’s “just like a fridge” in the library. We apologise.
+本の紙は湿気に弱く、年月が経つほど傷みます。そのため、奥の部屋の温度は変えられません。|The paper in books is weak against damp and wears out as the years go by. So we cannot change the temperature in the back room.
+その代わり、入り口の近くの席を暖かくし、ひざかけをお貸しします。寒いと感じたら、我慢せず、係の者にお知らせください。|Instead, we’ll keep the seats near the entrance warm and lend blankets. If you feel cold, don’t put up with it: tell a member of staff.
+?奥の部屋の温度を変えないのはなぜか。|本を守るため|電気代を節約するため|機械が壊れているため|利用者が少ないため|本の紙は湿気に弱く.
+?寒い人は、どうすればいいか。|入り口の近くに座る|我慢して奥の部屋で本を読む|本を借りて帰る|冷房を消す|入り口の近くの席を暖かくし.
+@111 m|人|heya,chichi|怒る前に六つ数える|Count to six
+私は腹が立った時、六つ数える{ことにしている}。怒りの山は六秒ほどで過ぎると聞いたからだ。|When I’m angry I make it a rule to count to six. I heard that the peak of anger passes in about six seconds.
+先日、仲間が大事な花瓶を割った。一、二、三……。数えながら眺めると、彼の手も震えていた。|The other day a friend broke a vase I treasured. One, two, three… As I looked at him while counting, his hands were shaking too.
+六まで数えた時、口から出たのは「けがはない？」だった。中身のない花瓶より、そちらのほうが大切だと、六秒で思い出したのである。|When I reached six, what came out was “Are you hurt?” In six seconds I had remembered that this mattered more than an empty vase.
+?筆者が六つ数えるのはなぜか。|怒りが小さくなるのを待つため|相手に謝る時間を与えるため|相手を怖がらせるため|数を忘れないため|怒りの山は六秒ほどで過ぎる.
+?数えている間に、筆者は何に気づいたか。|仲間の手が震えていること|花瓶が安かったこと|自分がけがをしたこと|仲間が笑っていること|彼の手も震えていた.
+@112 l|先生|父母・大川|娘の返事|My daughter’s answers
+娘が家で学校のことを話してくれません。聞{こうとする}と「普通」と答えて、部屋に入ってしまいます。|My daughter won’t tell us about school at home. When I try to ask, she says “fine” and goes to her room.
+日中の様子が分からないので、心配し{ようがない}と言われればそれまでですが、やはり気になります。|I can’t see how she is during the day, so you may say there’s no way for me even to worry; still, it is on my mind.
+先生から見て、娘は笑っていますか。苦手な科目より、それだけを知りたいのです。|From what you see, does she laugh? More than her weak subjects, that is the one thing I want to know.
+?この親が最も知りたいことは何か。|娘が学校で笑っているか|娘の成績がなぜ下がったか|苦手な科目|家に帰る時間|それだけを知りたいのです.
+?娘は家でどんな様子か。|学校のことを話さない|よく笑う|勉強ばかりしている|友達を連れてくる|「普通」と答えて、部屋に入ってしまいます.
+@113 m|旅|koen,yui|なんと静かな{ことか}|How quiet it was
+電気を使わない宿に泊まった。夜、窓から外を覗くと、星がどれほど多い{ことか}。言葉が出なかった。|I stayed at an inn without electricity. At night I peeped out of the window, and how many stars there were! I had no words.
+招いてくれた主人は、「一泊だけでは、耳が慣れませんよ」と笑った。確かに、二日目の夜、初めて川の音が聞こえた。|The host who had invited me laughed: “One night isn’t enough for your ears.” Indeed, on the second night I heard the river for the first time.
+音は、初めからあったのだ。私の中が、うるさかっただけである。|The sound had been there from the start. It was only that I was noisy inside.
+?川の音が一日目に聞こえなかったのはなぜか。|自分の心が落ち着いていなかったから|川に水がなかったから|窓が閉まっていたから|主人が話していたから|私の中が、うるさかっただけ.
+?この宿の特徴は何か。|電気を使わない|川の中にある|一泊しかできない|耳の悪い人のためにある|電気を使わない宿.
+@114 l|市長様|市民・大竹|拍手が起きた日|The day people clapped
+雪の朝、バスが坂で動かなくなりました。莫大な費用のかかる機械{なんて}要りません。乗っていた全員が降りて、道の雪を掃いたのです。|One snowy morning the bus got stuck on a slope. No hugely expensive machine was needed: everyone on board got off and swept the snow from the road.
+十五分後、バスが動いた時、知らない人同士で拍手をしました。|Fifteen minutes later, when the bus moved, strangers clapped together.
+坂の下に、ほうきを十本置いていただけないでしょうか。値段を計れば、小さなものです。でも、あの朝の私たちには、それだけが足りませんでした。|Could you please put ten brooms at the bottom of the slope? The cost is small. But that was the only thing we lacked that morning.
+?大竹さんは市長に何を頼んでいるか。|ほうきを置くこと|新しいバスを買うこと|坂をなくすこと|機械を買うこと|ほうきを十本置いていただけないでしょうか.
+?バスが動いた時、人々はどうしたか。|拍手をした|怒って帰った|写真を撮った|雪を投げた|知らない人同士で拍手をしました.
+@115 m|くらし|mise,ken|一つ{ずつ}減らす|Fewer, one at a time
+片付けが苦手な人は、「一日で全部」と考える。棚{とか}机{とか}、場所を決めて、毎日一つ{ずつ}捨てればいい。|People who are bad at tidying think “all in one day”. Choose a place, a shelf or a desk or such, and throw away one thing each day.
+私は一年で三百六十五個を捨てた。困ったことは、一度もなかった。|I threw away three hundred and sixty-five things in a year. Not once did I miss any.
+ただ一つ、発見があった。捨てた物の半分は、安いから買った物だった。働きのない「お得」は、場所を取るだけなのだ。|I did make one discovery. Half of what I threw away were things I had bought because they were cheap. A “bargain” that does no work only takes up space.
+?筆者の方法はどれか。|毎日一つ捨てる|一日で全部捨てる|安い物を買う|棚を増やす|毎日一つずつ捨てればいい.
+?筆者は何を発見したか。|捨てた物の半分は安いから買った物だった|高かった物ほど早くいらなくなっていた|棚が足りなかった|高い物は壊れやすい|安いから買った物だった.
+@116 l|編集長|新人・相馬|原稿が遅れます|My article is late
+申し訳ありません。動画の販売についての記事ですが、今日中には終わりません。|I’m very sorry. My article on selling videos won’t be finished today.
+言う{までもない}ことですが、締め切りは守るべきものです。ただ、二つの店の数字を比較したところ、一方が間違っていました。|It goes without saying that deadlines must be kept. But when I compared the figures of the two shops, one was wrong.
+確かめるのに、あと一日ください。間違ったままぴったり間に合うより、正しい記事を出したいのです。|Please give me one more day to check. I’d rather hand in a correct article than one that is wrong but exactly on time.
+?原稿が遅れるのはなぜか。|数字の間違いを確かめるから|店の人と連絡が取れなくなったから|店が休みだから|体の具合が悪いから|一方が間違っていました.
+?相馬さんが大切にしていることは何か。|正しいこと|早いこと|長いこと|面白いこと|正しい記事を出したい.
+@117 m|健康|byoin,chichi|体重計に乗らない|Off the scales
+毎朝、体重計に乗るのが不幸の始まりだった。数字は増える{ばかりだ}し、鏡を見るのが嫌で{ならなかった}。|Stepping on the scales each morning was where my misery began. The number only went up, and I couldn’t bear to look in the mirror.
+医者は、服装を聞いた。「去年のズボンは、はけますか。」はけた。「では、体重計をしまいましょう。」|The doctor asked about my clothes. “Can you get into last year’s trousers?” I could. “Then put the scales away.”
+今は、階段で息が切れないかどうかで見ている。体は、数字の袋ではないのだから。|Now I judge by whether I get out of breath on the stairs. A body is not a bag of numbers.
+?医者は何を確かめたか。|去年のズボンがはけるか|体重が何キロか|何を食べているか|鏡を見ているか|去年のズボンは、はけますか.
+?筆者は今、健康をどうやって見ているか。|階段で息が切れるかどうか|去年のズボンがはけるかどうか|服の値段|医者の言葉|階段で息が切れないかどうか.
+@118 l|技術部・関様|営業部・野村|試作品のブレーキ|The trial brakes
+試作品の自転車に乗ってみました。軽い{かわりに}、ブレーキが硬いです。指の力が弱い人は、触れるだけでは止まれません。|I rode the trial bicycle. It’s light, but in exchange the brakes are stiff. People with weak fingers can’t stop with just a touch.
+色と雰囲気は最高で、店の人も「すぐ売れる」と言っていました。|The colour and feel are superb, and the shop staff said it would sell at once.
+ただ、六十代のお客様に試していただいた時の表情が、気になっています。もう一度、ブレーキの分析をお願いできませんか。|But the look on the faces of customers in their sixties when they tried it troubles me. Could you analyse the brakes once more?
+?この自転車の問題は何か。|ブレーキが硬い|重い|色が悪い|値段が高い|ブレーキが硬いです.
+?野村さんがもう一度調べてほしいと思ったのはなぜか。|六十代の客が困っていたから|店の人が反対したから|売れなかったから|色を変えたいから|表情が、気になっています.
+@119 m|文化|toori,sensei|あの人、誰だ{っけ}|Who was that again?
+「あの人、誰だ{っけ}。」顔は分かるのに、名前が出ない。年のせいだと思っていないだろうか。|“Who was that again?” You know the face but the name won’t come. Do you put it down to age?
+顔には、頬の線、目の形など多くの情報がある。一方、名前はほぼ音だけだ。忘れて当然なのである。|A face has much information: the line of the cheeks, the shape of the eyes. A name, on the other hand, is almost only sound. It’s natural to forget.
+初めて会った時に、「堀さん、堀の近くに住む堀さん」と絵にすると、忘れにくい。本人に言うかどうかは、保証しない。|If you turn it into a picture when you first meet, “Mr Hori, who lives by the hori (moat)”, it’s harder to forget. Whether to tell him, I can’t say.
+?名前が顔より忘れやすいのはなぜか。|情報が少ないから|年を取ったから|会う人が多いから|字が難しいから|名前はほぼ音だけだ.
+?名前を忘れないために、どうするといいか。|絵を思い浮かべる|初めて会った時に名前を何度も書く|写真を撮る|手に書く|絵にすると、忘れにくい.
+@120 l|新入生の皆さん|写真部|部員募集|Join the photo club
+「写真は難しそう」と言われます。でも、大切なのは高いカメラではありません。真っ赤な夕日を見て、足が止まった{ことから}、写真は始まるのです。|People tell us photography looks hard. But what matters isn’t an expensive camera. Photography begins from the moment a bright red sunset stops you in your tracks.
+見学はいつでも歓迎です。入部を決める{上で}、心配なことは何でも聞いてください。|Visitors are always welcome. Ask us anything that worries you as you decide.
+毎週水曜日は街へ出て、同じ場所を全員で撮ります。撮った写真を並べると、人の数だけ街があります。|Every Wednesday we go into town and all photograph the same place. Lay the photos side by side and there are as many towns as people.
+?写真部が大切だと言っているのは何か。|心が動くこと|高いカメラ|難しい技術|赤い色|足が止まったことから、写真は始まる.
+?「人の数だけ街があります」とはどういう意味か。|見方は人によって違う|街に人が多い|街の数が増えた|写真が足りない|The same place, seen differently by each.
+@121 m|社会|kafe,dai|便利の{限り}|The limits of convenience
+私の知る{限り}、祖母はエスカレーターに乗らない。「足があるうちは、足を使う」と言う。|As far as I know, my grandmother never takes an escalator. “While I have legs, I’ll use them,” she says.
+私は逆に、ストレスを減らすために便利な物を増やしてきた。ところが、物の使い方を覚えることが、新しいストレスになった。|I, on the contrary, had been adding handy things to reduce stress. But learning how to use them became a new stress.
+便利は、進行すると不便になる。それは、祖母の足が教えてくれた真理かもしれない。|Convenience, as it advances, turns inconvenient. That may be the truth my grandmother’s legs have taught me.
+?祖母がエスカレーターに乗らないのはなぜか。|自分の足を使いたいから|怖いから|遅いから|使い方が分からないから|足があるうちは、足を使う.
+?筆者に起きたことは何か。|便利な物で、かえって疲れた|便利な物のおかげで、よく眠れた|祖母とけんかした|物を全部捨てた|使い方を覚えることが、新しいストレスになった.
+@122 l|担任の先生|高橋|本当の理由|The real reason
+学校を休んだ本当の理由を書きます。風邪{というのは}、うそでした。|I’ll write the real reason I was away. That it was a cold was a lie.
+発表が怖かったのです。話せ{ないことはない}のですが、手が震えるのを見られるのが嫌でした。|I was afraid of the presentation. It isn’t that I can’t speak, but I didn’t want people to see my hands shake.
+チャイムが鳴る前に、先生だけに聞いてもらえませんか。一度話せたら、自信が強まると思います。データとデザインは、もうできています。|Before the bell, could you alone listen to it? If I can do it once, I think my confidence will grow. The data and design are ready.
+?高橋さんが休んだのはなぜか。|発表が怖かったから|風邪を引いたから|準備ができなかったから|先生が嫌いだから|発表が怖かったのです.
+?高橋さんは先生に何を頼んでいるか。|先に一人で聞いてもらうこと|発表をやめること|データを作ってもらうこと|クラスに説明すること|先生だけに聞いてもらえませんか.
+@123 m|人|koen,oba|急いで決める{べきではない}|Don’t decide in a hurry
+大きな病気や別れの後、人は急に家を売ったり、仕事を辞めたりする。だが、心が疲れている時に、大きなことを決める{べきではない}。|After a serious illness or a parting, people suddenly sell their house or leave their job. But one should not decide big things when the heart is tired.
+友人は夫を亡くした後、「一年は何も変えない」と紙に書いて、冷蔵庫に貼った。|After losing her husband, a friend wrote “Change nothing for a year” and put it on the fridge.
+一年後、彼女は家を売らず、庭に木を植えた。悲しみは消えなかったが、深めた根のように、彼女を立たせている。|A year later she had not sold the house but planted a tree in the garden. The sorrow hadn’t gone, but like deepened roots it keeps her standing.
+?友人は冷蔵庫に何を貼ったか。|一年は何も変えないという言葉|夫の写真|家の値段|木の植え方|「一年は何も変えない」と紙に書いて.
+?筆者の考えに合うのはどれか。|つらい時は決めるのを待つ|悲しい時は場所を変えるといい|仕事は早く辞めるべきだ|木を植えると忘れられる|大きなことを決めるべきではない.
+@125 l|ご利用のお客様|鉄道会社|新線開業のお知らせ|A new line opens
+新線の開業{に際して}、ご利用の皆様にお知らせいたします。四月一日より、直線の新しい線路に切り替わり、所要時間が十二分短縮されます。|On the opening of the new line, we have news for our passengers. From 1 April trains switch to the new straight track, and the journey becomes twelve minutes shorter.
+これに伴い、現在の曲線区間にある二つの駅は、三月末をもって営業を終了いたします。長年のご愛顧に、心より感謝申し上げます。|With this, the two stations on the present curved section will close at the end of March. We thank you sincerely for your many years of custom.
+なお、両駅の周辺には、一時間に二本のバスを走らせます。定期券は、そのままバスでもお使いいただけます。|Two buses an hour will run around both stations. Your season ticket may be used on the bus as it is.
+?二つの駅が閉まるのはなぜか。|線路が別の場所に移るから|住民が閉めてほしいと頼んだから|古くて危険だから|バスのほうが速いから|直線の新しい線路に切り替わり: the old curve is no longer used.
+?定期券について正しいのはどれか。|バスでも使える|買い直す必要がある|三月末まで使えない|料金が返される|そのままバスでもお使いいただけます.
+@126 m|仕事|ofisu,senpai|辞める前に書くこと|Before you resign
+転職する{にあたって}、多くの人は次の会社の条件を調べる。だが、それ{に先立って}すべきことがある。今の仕事の「短所」ではなく、「自分が何に時間を忘れたか」を書き出すことだ。|When changing jobs, many people look into the next company’s terms. But there is something to do first: to write down not your present job’s faults but what made you lose track of time.
+不満は、離れれば消える。しかし、夢中になれるものを知らずに移れば、次の館でも同じ窓を探すことになる。|Dissatisfaction vanishes when you leave. But if you move without knowing what absorbs you, you’ll be looking for the same window in the next building.
+短期の感情で決めた転職ほど、短期で終わりやすい。|The more a move is decided on a short-lived feeling, the more likely it is to be short-lived.
+?筆者が、転職の前にすべきだと言っていることは何か。|夢中になったことを書き出す|会社の短所を書き出す|給料を比べる|すぐに辞める|「自分が何に時間を忘れたか」を書き出すこと.
+?「次の館でも同じ窓を探す」とはどういうことか。|場所が変わっても同じ悩みを持つ|前より広くて明るい会社に入れる|古い会社に戻る|窓のある会社を選ぶ|Without knowing yourself, the same lack follows you.
+@127 l|山本様|人事課・田口|面接日程のご連絡|Your interview
+この度は、当社の求人にご応募いただき、ありがとうございます。書類を拝見し、ぜひ直接お会いしたく、ご連絡いたしました。|Thank you for applying for a post with us. Having read your documents, we would very much like to meet you in person.
+面接は六月三日または五日を予定しております。ご都合のよい日が決まり{次第}、このメールにご返信ください。|The interview is planned for 3 or 5 June. As soon as you have settled on a convenient day, please reply to this email.
+当日は、五階の応接室へお越しください。接続に問題がなければ画面越しでも可能ですので、遠方の場合はお申し付けください。|On the day, please come to the reception room on the fifth floor. If your connection allows, it can also be done on screen, so tell us if you live far away.
+?山本さんがまずしなければならないことは何か。|都合のよい日を返信する|書類を送る|五階へ行く|会社に電話する|決まり次第、このメールにご返信ください.
+?会社へ行けない場合はどうなるか。|画面を通して面接を受けられる|面接は中止になる|田口さんが家に来る|書類だけで決まる|画面越しでも可能です.
+@128 m|社会|toori,oba|防犯カメラより挨拶|A greeting beats a camera
+町内の防犯は、住民の工夫{次第で}大きく変わる。ある地区では、カメラを増やす代わりに、「庭の水やりは子供の下校時刻に」と各自に頼んだ。|A neighbourhood’s safety varies greatly with its residents’ ingenuity. One district, instead of adding cameras, asked everyone to “water your garden when the children come home from school”.
+始め{て以来}、空き巣の被害は一件もない。泥棒が最も嫌うのは、機械の目ではなく、人の目だからである。|Since they began, there hasn’t been one burglary. What thieves hate most is not a machine’s eye but a human one.
+思わぬ効果もあった。名前も知らなかった隣同士が、野菜を分け合うようになったという。|There was an unexpected effect too. Neighbours who hadn’t known each other’s names began to share vegetables.
+?この地区が行ったことは何か。|水やりの時間を子供の下校に合わせた|防犯カメラを子供の通る道に増やした|警官を呼んだ|庭をなくした|庭の水やりは子供の下校時刻に.
+?「思わぬ効果」とは何か。|隣同士が親しくなったこと|野菜の値段が下がったこと|泥棒が捕まったこと|水が節約できたこと|野菜を分け合うようになった.
+@129 l|父へ|娘より|離れてみて|From a distance
+お父さん。一人で暮らし{てはじめて}、お父さんが毎朝、皆より早く起きて風呂を洗っていた意味が分かりました。|Dad. Only after living alone did I understand why you got up before everyone each morning and washed the bath.
+あの日、「好きにすればいい」と言っ{たきり}、一度も電話をくれませんでしたね。怒っているのだと思っていました。|That day you said “Do as you like”, and since then you haven’t phoned once. I thought you were angry.
+でも昨日、お母さんから聞きました。お父さんが、こちらの天気予報を毎晩見ていると。来週、帰ります。風呂は、私が洗います。|But yesterday Mum told me: you watch the weather forecast for here every night. I’m coming home next week. I’ll wash the bath.
+?娘は父が電話をしない理由をどう思っていたか。|怒っているから|忙しいから|電話が壊れているから|娘を忘れたから|怒っているのだと思っていました.
+?父の本当の気持ちはどう読み取れるか。|娘を心配している|娘に腹を立てている|天気に興味がある|娘に帰ってほしくない|Watching her weather every night says it for him.
+@130 m|科学|mirai,sensei|猫は液体か|Are cats liquid?
+箱を置く{か}置か{ないかのうちに}、猫はもう中にいる。狭い場所に入ると落ち着くのは、体の両側が守られているからだと言われる。|No sooner have you put a box down than the cat is in it. They are said to feel calm in tight places because both sides of the body are protected.
+では、温帯の家で暮らす猫が、なぜ真夏にも箱を好むのか。温度ではなく、「見られずに見る」ことが目的だからだという。|Then why do cats living in temperate homes like boxes even in midsummer? Because, it is said, the aim isn’t warmth but “to see without being seen”.
+値段の高いベッドを買った人が、その空き箱に入る猫を眺める。その光景も、これで説明がつく。|People who bought an expensive cat bed gaze at the cat in its empty box. That scene, too, is thus explained.
+?猫が箱に入ると落ち着くのはなぜだと言われているか。|体の両側が守られるから|箱が柔らかいから|涼しいから|食べ物があるから|両側が守られているから.
+?「その光景」とはどのような光景か。|猫がベッドではなく箱を選ぶ|猫が人を見ている|人が箱を捨てる|猫が夏に寝ている|The costly bed is ignored; its box is not.
+@131 m|旅|jinja,mei|写真を撮らない旅|A trip without photos
+景色を眺め{つつ}、頭の中では投稿する言葉を考えている。そんな自分に気づき、私は半日だけ、携帯電話を宿に置いて出た。|While gazing at the view, I was thinking up the words to post. Noticing this in myself, I went out for half a day leaving my phone at the inn.
+初めの一時間は、手が落ち着かなかった。だが、消え{つつある}夕日の色を、私は今も正確に思い出せる。撮った写真は、開かなければ思い出せないのに。|For the first hour my hands were restless. But I can still recall exactly the colour of that fading sunset, though photos I have taken I can’t recall without opening them.
+旅の料金には、「忘れる自由」も含まれているのだろう。|The price of a trip must include the freedom to forget.
+?筆者が携帯電話を宿に置いたのはなぜか。|景色より投稿のことを考えていたから|旅の間に会社から連絡が来るのが嫌だったから|なくすのが心配だったから|宿の決まりだったから|投稿する言葉を考えている…そんな自分に気づき.
+?筆者が気づいたことは何か。|撮らなかった景色のほうがよく覚えている|写真に撮ったほうが色を正確に思い出せる|夕日は撮りにくい|旅の料金が高い|今も正確に思い出せる.
+@132 l|利用者の皆様|市民プール|水の事故を防ぐために|Preventing accidents
+気温が上がる{にしたがって}、利用者が増えております。混雑時の事故を防ぐため、次の点にご協力ください。|As the temperature rises, the number of users is growing. To prevent accidents when it’s crowded, please help us with the following.
+まず、泳ぐ前に足元のシャワーを浴び、水に体を慣らしてください。急に冷やすと、血圧が大きく変わります。|First, shower your feet before swimming and let your body get used to the water. Sudden cooling changes blood pressure greatly.
+また、小学三年生以下のお子様は、当てはまる年齢の方の付き添いが必要です。腕の届く距離でお見守りください。携帯電話の「少しだけ」が、事故につながります。|Also, children in the third year of primary school or below must be accompanied by an adult. Please watch from within arm’s reach. “Just a moment” on the phone leads to accidents.
+?泳ぐ前にシャワーを浴びるのは何のためか。|体を水の温度に慣らすため|プールを冷やすため|足を洗うだけのため|順番を待つため|水に体を慣らしてください.
+?付き添う大人はどうするべきか。|手が届く近さで見る|子供が呼んだらすぐに行く|一緒に写真を撮る|係の人に任せる|腕の届く距離でお見守りください.
+@133 m|くらし|heya,oba|増える紙袋|The growing pile of bags
+引っ越しが近づく{につれて}、押し入れの奥から、きれいな紙袋が次々に出てきた。いつか使うだろう。そう言い出したのは、私である。|As the move drew near, one pretty paper bag after another came out of the back of the cupboard. “We’ll use them some day.” It was I who had begun saying that.
+数えると、百二十枚。年を重ねる{に伴って}、物は静かに分量を増す。袋の中に袋を入れる安易さが、その原因だった。|I counted a hundred and twenty. As the years pile up, things quietly grow in volume. The ease of putting a bag in a bag was the cause.
+五枚だけ残した。それでも、使ったのは一枚である。「いつか」には、日付がない。|I kept only five. Even so, I have used one. “Some day” has no date.
+?紙袋が増えた原因は何か。|袋の中に簡単にしまえたから|引っ越しのたびに店でもらったから|引っ越しが多かったから|家族が集めていたから|袋の中に袋を入れる安易さが、その原因.
+?「『いつか』には、日付がない」とはどういう意味か。|結局使わないままになる|すぐに使う|日付を書いておくべきだ|いつでも買える|With no date, the day never comes.
+@134 l|研究室の皆様|留学生・アマル|帰国の挨拶|Going home
+三月末で帰国いたします。来日した当初、私は正しい敬語を覚えること{とともに}、「沈黙」の読み方を覚えなければなりませんでした。|I return home at the end of March. When I first came to Japan, together with learning correct polite speech I had to learn how to read silence.
+会議の後で「検討します」と言われ、一旦喜んだこともあります。清書した計画書を、机で眠らせました。|After a meeting I was told “We’ll consider it”, and for a time I was glad. My neatly copied plan went to sleep in my desk.
+今では、皆さんの目を見れば分かります。一流の研究だけでなく、言わないことを聞く耳を、いただきました。|Now I can tell by looking at your eyes. You gave me not only first-class research but ears for what isn’t said.
+?「検討します」と言われた時、アマルさんはどう思ったか。|認められたと思った|断られたと思った|怒られたと思った|質問されたと思った|一旦喜んだ: she took it for a yes.
+?アマルさんが日本で学んだことは何か。|言葉にしない意味を理解すること|計画書の書き方だけ|会議で黙っていること|大きな声で話すこと|言わないことを聞く耳.
+@135 m|仕事|kaigi,clerk|席を固定しない|No fixed desks
+社員の席を毎日変える会社が増えた。仕事の内容{に応じて}場所を選べるので、部署を越えた会話が生まれると期待されたのである。|More companies change desks daily. As people can choose a place according to their work, it was hoped that talk across departments would arise.
+ところが、実際の記録{に基づいて}調べると、会話はむしろ減っていた。誰がどこにいるか分からず、探すより送信するほうが早いからだ。|But when checked on the basis of actual records, talk had if anything decreased. Not knowing who was where, people found it quicker to send a message than to look.
+結局、効果があったのは、共用の湯沸かしを一台だけにしたことだった。人は、湯を待つ間に話す。|In the end, what worked was having only one shared kettle. People talk while they wait for the water.
+?席を毎日変えた結果、どうなったか。|会話が減った|仕事が早くなった|会話が増えた|社員が辞めた|会話はむしろ減っていた.
+?湯沸かしを一台にしたのがよかったのはなぜか。|待つ間に人が話すから|電気代が減ったから|お茶がおいしくなったから|席が増えたから|湯を待つ間に話す.
+@136 l|参加者の皆様|歩く会|川沿いの道について|The river path
+次回は、川{に沿って}十キロ歩きます。先日の雨で、途中の道が一部崩れました。羨ましいほどの景色の場所ですが、今回は橋の手前で折り返します。|Next time we walk ten kilometres along the river. In the recent rain part of the path gave way. It’s a spot with enviable views, but this time we’ll turn back before the bridge.
+休憩所の売り上げは、道の修理に使われます。お弁当を持参の方も、お茶だけでも買っていただけると助かります。|The takings of the rest house go towards repairing the path. Even those bringing lunch: it would help if you bought at least a tea.
+なお、携帯電話の電波が届かない区間があります。必ず二人以上で歩いてください。|There is also a stretch with no phone signal. Be sure to walk in twos or more.
+?今回、橋の手前で折り返すのはなぜか。|道が崩れているから|景色が見えないから|時間がないから|橋が新しいから|途中の道が一部崩れました.
+?会がお茶を買うよう頼んでいるのはなぜか。|道の修理の費用になるから|売り上げが少ないと休憩所が閉まるから|暑いから|休憩所が閉まるから|売り上げは、道の修理に使われます.
+@137 m|文化|washitsu,girl|子供{向けに}書くこと|Writing for children
+児童{向けに}書かれた科学の本を読んで、専門家が感心することがある。「なぜ煙突から出る湯気は白いのか」を、専門用語なしで説明しなければならないからだ。|Specialists sometimes admire science books written for children. That’s because they have to explain “why the steam from a chimney is white” with no technical terms.
+ある作家は、厳しい編集者{のもとで}修業した。原稿を小学生の前で読み、一人でもあくびをしたら書き直したという。|One writer trained under a strict editor. She read her manuscript to schoolchildren, and if even one yawned, she rewrote it.
+易しい文は、低い文ではない。高い所まで登った人だけが、階段を作れるのである。|An easy sentence isn’t a low one. Only those who have climbed high can build the stairs.
+?作家はどんな時に書き直したか。|子供があくびをした時|編集者が笑った時|専門家が感心した時|用語が足りない時|一人でもあくびをしたら書き直した.
+?最後の文の意味に近いのはどれか。|深く理解した人だけが易しく説明できる|難しい文のほうが価値がある|子供は階段が好きだ|専門用語は必要だ|The stairs are the easy explanation.
+@138 l|応募者の皆様|市民劇団|出演者募集|Actors wanted
+経験の有無{を問わず}、秋の公演の出演者を募集します。年齢の上限もありません。昨年は、八十二歳の方が木の役で舞台に立ちました。|We are looking for performers for our autumn show, with or without experience. There is no upper age limit either. Last year an eighty-two-year-old went on stage as a tree.
+練習は毎週土曜、屋外の広場で行います。お茶のお代わりは自由ですが、送り仮名の間違いより、声の小さいことのほうを厳しく直します。|We practise every Saturday in the outdoor square. Tea refills are free, but we correct small voices more strictly than spelling.
+申し込みは八月末まで。志望の動機は、一行で結構です。「なんとなく」も、立派な動機です。|Apply by the end of August. One line is enough for your reason. “Just because” is a fine reason too.
+?この劇団に応募できるのはどんな人か。|だれでも|経験のある人だけ|八十歳以下の人|声の大きい人だけ|経験の有無を問わず: regardless of experience.
+?「『なんとなく』も、立派な動機です」から、どんな気持ちが分かるか。|気軽に応募してほしい|理由をよく考えてほしい|応募者が多すぎる|動機のない人は困る|A light door, wide open.
+@139 m|人|kafe,yui|失恋の科学|The science of heartbreak
+理由{にかかわらず}、恋を失えば胸が痛む。比喩ではない。脳の、体の痛みを感じる場所が、実際に働いているという報告がある。|Whatever the reason, when love is lost the chest hurts. This is no metaphor. There are reports that the part of the brain which feels bodily pain is actually at work.
+{にもかかわらず}、私たちは「気の持ちようだ」と言う。骨を折った人には、決して言わない言葉である。|And yet we say, “It’s all in how you take it.” Those are words we would never say to someone with a broken bone.
+だから、座布団に顔を埋めて泣く友人には、助言より、温かい飲み物を。治るまでの時間は、恋しい気持ちの分布と同じく、人によって違う。|So for a friend crying into a cushion, a warm drink rather than advice. The time to heal, like longing itself, differs from person to person.
+?筆者が「骨を折った人」の例を出したのはなぜか。|心の痛みも本当の痛みだと示すため|失恋すると骨が弱くなると説明するため|恋は危険だと言うため|病院を勧めるため|The two pains deserve the same respect.
+?友人が泣いている時、筆者はどうするのがよいと言っているか。|飲み物を出す|助言をする|病院に連れて行く|早く忘れさせる|助言より、温かい飲み物を.
+@140 l|市議会御中|市民・女性の会|温室の跡地について|The old greenhouse
+駅前の温室の跡地{をめぐって}、意見が分かれていると伺いました。駐車場にする案と、公園にする案です。|We hear that opinion is divided over the site of the old greenhouse by the station: one plan is for a car park, the other a park.
+私どもは、第三の案を申し上げます。骨組みを残し、屋根のある広場にすることです。雨の日に子供を連れて行ける場所が、この町には一つもありません。|We would like to offer a third. Keep the frame, and make it a roofed square. There isn’t a single place in this town to take children on a rainy day.
+壊す費用がかからない分、予算の面でも恩恵があります。御一考いただければ幸いです。|As it saves the cost of demolition, it benefits the budget too. We would be glad of your consideration.
+?この会が提案しているのは何か。|屋根のある広場|駐車場|新しい温室|広い公園|骨組みを残し、屋根のある広場にする.
+?提案の利点として挙げられていないのはどれか。|駅が近くなる|費用が抑えられる|雨の日に使える|子供を連れて行ける|Nothing is said about the station coming closer.
+@141 m|社会|byoin,staff|献血の列|The queue to give blood
+事故のニュース{をきっかけに}、輸血用の血液を提供する人が急に増えることがある。善意の列は、長く伸びる。|News of an accident sometimes brings a sudden rise in people giving blood. The queue of goodwill grows long.
+しかし、血液は長く保存できない。種類によっては、わずか数日である。過去の記録{をもとに}計算すると、足りなくなるのは事故の直後ではなく、皆が忘れた二か月後だという。|But blood cannot be kept long; some kinds only a few days. Calculated from past records, the shortage comes not just after an accident but two months later, when everyone has forgotten.
+腰掛けて待つ人は、却って迷惑になるのではと心配する必要はない。ただ、手帳の二か月後にも、印を付けておいてほしい。|Those sitting waiting needn’t worry that they’re in the way. Only, please mark your diary for two months later too.
+?血液が足りなくなるのはいつか。|事故の二か月ほど後|事故の直後|事故の前|一年中|皆が忘れた二か月後.
+?筆者が読者に頼んでいることは何か。|時間を置いてまた提供すること|事故が起きたらすぐに列に並ぶこと|事故を防ぐこと|血液を保存すること|二か月後にも、印を付けておいて.
+@142 l|卒業生の皆さん|学年主任・沢田|確率の話|About probability
+卒業おめでとう。心{をこめて}、最後の授業をします。|Congratulations on graduating. With all my heart, here is my last lesson.
+英語{をはじめとして}、君たちは多くの教科で点数を付けられてきました。点数は、下降もします。しかし、再三言ってきたとおり、それは「その日の学力」の記録にすぎません。|You have been given marks in many subjects, English first among them. Marks also fall. But as I’ve told you again and again, they are only a record of “that day’s ability”.
+サイコロを振って一が出る確率は、六分の一です。でも、出るまで振る人にとっては、いつか必ず出るのです。振り続けなさい。|The chance of throwing a one is one in six. But for someone who throws until it comes, it always comes some day. Keep throwing.
+?先生は点数をどのようなものだと言っているか。|その日の力の記録|一生の価値|将来の確率|教師の評価|「その日の学力」の記録にすぎません.
+?サイコロの話で伝えたいことは何か。|諦めずに続ければできる|運がすべてだ|数学は大切だ|一度で決めるべきだ|出るまで振る人にとっては、いつか必ず出る.
+@143 m|くらし|densha,dai|定期券の外側|Outside the season ticket
+使う道具{からして}、旅行者と通勤客は違う。旅行者は地図を持ち、通勤客は定期券を持つ。だから、毎日通る駅のことを、私たちは最も知らない。|Travellers and commuters differ, starting with their tools. Travellers carry a map, commuters a season ticket. So it is the station we pass every day that we know least.
+試しに、いつも降りる駅の、反対側の出口に出てみた。並木があり、小さな学級の子供たちが歌いながら並行して歩いていた。|As an experiment I left by the opposite exit of my usual station. There was an avenue of trees, and the children of a small class were walking along it, singing.
+十一年間、壁一枚の向こうに、別の町があったのである。|For eleven years there had been another town, just beyond one wall.
+?筆者が試したことは何か。|いつもと違う出口に出ること|いつもより一つ手前の駅で降りること|別の駅で降りること|旅行に行くこと|反対側の出口に出てみた.
+?筆者が感じたことに近いのはどれか。|身近な場所をよく知らなかった|十一年の間に町がすっかり変わった|通勤が嫌になった|旅行のほうが楽しい|十一年間、壁一枚の向こうに、別の町が.
+@144 l|編集部様|読者・医師|見出しについて|About your headline
+貴誌の先月号を拝見しました。「この果物で風邪は治る」という見出しには、医師の立場{からすると}、賛成できません。|I read last month’s issue. From a doctor’s standpoint I cannot agree with the headline “This fruit cures colds”.
+空っぽの胃に効く食べ物が、すべての人に効くとは限りません。実績のある雑誌だ{からといって}、読者が内容を確かめるわけではないのです。むしろ逆でしょう。|Food that is good for an empty stomach isn’t good for everyone. That a magazine has a good record doesn’t mean readers check what it says. If anything, the reverse.
+記事の中身は正確でした。それだけに、見出しだけを読んで薬をやめる方が出ないか、心配です。|The article itself was accurate. All the more, I worry that someone may read only the headline and stop their medicine.
+?この医師が問題にしているのは何か。|見出しの書き方|記事の長さ|果物の値段|雑誌の歴史|見出しには…賛成できません; the article was accurate.
+?医師が心配しているのはどんな人か。|見出しだけ読んで薬をやめる人|病気でもないのに果物を食べすぎる人|記事を全部読む人|風邪を引かない人|見出しだけを読んで薬をやめる方.
+@145 m|人|byoin,mei|看病が下手な人|A poor nurse
+看病が上手な人がやさしい{とは限らない}。逆に、下手な人が冷たい{とは限らない}。|Those good at nursing aren’t necessarily kind, nor are those who are bad at it cold.
+熱を出した私に、兄は黙って漫画を十冊置いて出て行った。水も、薬もない。純粋に腹が立った。|When I had a fever, my brother silently put down ten comics and left. No water, no medicine. I was simply angry.
+だが漫画の間には、「退屈だろうから」という紙と、口紅のように赤い飴が一つ挟んであった。器具も知識もない人の、精いっぱいだったのだ。二十年経つが、薬の味は忘れても、あの飴の味は覚えている。|But between the comics was a note, “You must be bored”, and one sweet as red as lipstick. It was the best that someone with neither tools nor knowledge could do. Twenty years on, I’ve forgotten the medicine, but I remember that sweet.
+?筆者が最初に腹を立てたのはなぜか。|水も薬も持ってこなかったから|眠っていたのに部屋に入ってきたから|兄がうるさかったから|飴が一つだったから|水も、薬もない。純粋に腹が立った.
+?筆者は今、兄の行動をどう思っているか。|不器用な優しさだった|冷たい人だった|冗談だった|間違った看病だった|精いっぱいだったのだ.
+@146 l|組合の皆様|漁師・波田|休業の提案|A proposal to rest
+海が元に戻る{ものなら}、私は喜んで三年休みます。今の獲り方を続けて、子供に船を継がせられる{ものですか}。|If the sea could be put right, I’d gladly rest for three years. How could we let our children take over the boats if we go on fishing like this?
+夕刊に、隣の県の例がありました。三年間休業したところ、魚の大きさが一・五倍になったそうです。獲る量は減っても、値段は上がりました。|The evening paper told of the next prefecture. After three years’ rest, the fish had grown one and a half times bigger. The catch was smaller but the price rose.
+もちろん、その間の給与をどうするかが問題です。県の休養資金の強化を、皆で求めませんか。|Of course, the question is what to do about pay in the meantime. Shall we ask together for the prefecture to strengthen its rest fund?
+?波田さんが提案していることは何か。|しばらく魚を獲らないこと|船を売ること|隣の県で獲ること|値段を下げること|三年休みます, with support for pay.
+?隣の県ではどうなったか。|魚が大きくなり、値段も上がった|魚は増えたが、値段は下がった|魚がいなくなった|給与が下がった|魚の大きさが一・五倍に…値段は上がりました.
+@147 m|仕事|kafe,clerk|苦情は宝か|Are complaints treasure?
+苦情は宝だ、とよく言われる。だが、朝から晩まで受ける人の身になれば、そうきれいには言えない{ものだ}。|Complaints are treasure, it’s often said. But put yourself in the place of those who take them all day, and one can’t put it so prettily.
+ある店では、苦情を三つに区切って記録した。「直せること」「説明すれば分かること」「ただ寂しい人」。三つ目が、意外に多かった。|One shop recorded complaints in three groups: “can be fixed”, “fine once explained”, and “simply lonely”. The third were surprisingly many.
+以来、その電話には、くしゃみ一つにも「お大事に」と返す。解決を急がない。すると、切る前に「ありがとう」と言われるようになったという。|Since then, on those calls they answer even a sneeze with “Bless you”. They don’t hurry to solve anything. And callers, they say, now thank them before hanging up.
+?この店が三つ目の人にしていることは何か。|急がずに話を聞く|すぐに電話を切る|商品を送る|店に来てもらう|解決を急がない.
+?筆者は「苦情は宝だ」という言葉をどう思っているか。|簡単には言えない|完全に正しい|意味が分からない|客に失礼だ|そうきれいには言えないものだ.
+@148 l|弟へ|兄・健|金を貸す前に|Before you lend money
+友人に金を貸すなら、返ってこなくてもいい額にする{ことだ}。これは、三十年前に父から配られた、唯一の遺産だ。|If you lend a friend money, make it a sum you can afford to lose. That is the only inheritance Father handed out to me, thirty years ago.
+驚いた{ことに}、父自身は守れなかった。友人の借金を背負って、畑を手放した。くどい説明はしなかったよ。「金に区分を付けられなかった」とだけ言った。|Surprisingly, Father himself couldn’t keep to it. He took on a friend’s debt and gave up his field. He didn’t explain at length. He only said, “I couldn’t draw a line with money.”
+お前が貸したい気持ちは分かる。工夫して、別の形で助けられないか、もう一晩考えてみてくれ。|I understand that you want to lend it. Think for one more night whether you can’t find another way to help.
+?父が畑を手放したのはなぜか。|友人の借金を引き受けたから|年を取ったから|兄に渡したから|高く売れたから|友人の借金を背負って.
+?兄は弟に何を求めているか。|もう一度よく考えること|父の遺産を友人に分けること|友人と別れること|畑を買うこと|もう一晩考えてみてくれ.
+@149 m|社会|eki,ekiin|止まる{ことなく}|Without stopping
+この街の地下では、夜も水が休む{ことなく}流れている。下水の管は、つなげば地球を何周もする長さだという。|Beneath this city, water flows without rest even at night. The sewer pipes, joined end to end, are said to be long enough to circle the earth many times.
+管を守る人々は、終電の後に働く。下駄の音も消えた街で、改札の横の小さな扉から降りていくのだ。|Those who look after them work after the last train. In a town where even footsteps have gone, they go down through a small door beside the ticket gate.
+「月給が上がっても、削られても、水は待ってくれませんから。」見えない仕事は、壊れた時にだけ見える。|“Whether our pay goes up or is cut, the water won’t wait.” Unseen work is seen only when it breaks.
+?この人々が夜に働くのはなぜだと考えられるか。|電車や人が動いていない時間だから|夜のほうが水の量が少なくて安全だから|水が止まるから|給料が高いから|終電の後に働く.
+?最後の文の意味に近いのはどれか。|普段は気づかれない仕事だ|壊れやすい仕事だ|だれにも必要ない|見えないので危険だ|We notice it only when it fails.
+@150 l|受験生の君へ|予備校講師・原|競馬ではない|Not a horse race
+試験は、隣の人に勝てばいい{というものではない}。競馬なら順位で決まるが、君の相手は去年の合格点だ。|An exam isn’t a matter of beating the person next to you. A horse race is decided by order, but your opponent is last year’s pass mark.
+顕微鏡をのぞくように、間違えた一問を見なさい。「うっかり」と書くのは謙遜でも反省でもない。原理が分からなかったのだと認める。それが、力がつく{というものだ}。|Look at the one question you got wrong as if through a microscope. Writing “careless” is neither modesty nor reflection. Admit you hadn’t understood the principle. That is what gaining strength means.
+限度まで眠らずにやるのは、厳重に禁止する。懸命と無謀は違う。|I strictly forbid going without sleep to the limit. Earnest and reckless are different things.
+?講師は、間違えた問題をどうするように言っているか。|なぜ間違えたかを詳しく調べる|同じ問題を何度も紙に書き写す|隣の人に聞く|何度も書き写す|顕微鏡をのぞくように…見なさい.
+?講師が禁止しているのは何か。|寝ないで勉強すること|去年の問題を解くこと|休むこと|隣の人と話すこと|眠らずにやるのは、厳重に禁止.
+@151 m|人|kyositsu,sensei|校庭の「なぜ」|Why the playground
+子供が校則を破る口実を考えるのは、規則が嫌いだからではない。理由が書かれていないから{にほかならない}。|Children think up excuses for breaking school rules not because they dislike rules. It is nothing other than that no reason is written.
+ある学校では、「校庭に入る前に止まる」という決まりに、一行を加えた。「見えない所から自転車が来ます。」すると、公式の注意をしなくても、皆が止まるようになった。|One school added a line to the rule “Stop before entering the playground”: “Bicycles come from where you can’t see.” Then everyone stopped, without any formal warning.
+高度な教育ではない。交代で当番をしていた教師の、小さな思いつきである。|It isn’t advanced education. It was the small idea of a teacher taking a turn on duty.
+?子供が決まりを守るようになったのはなぜか。|理由が分かったから|厳しく叱られたから|規則が減ったから|自転車がなくなったから|一行を加えた: the reason.
+?筆者が言いたいことは何か。|規則には理由を示すべきだ|子供には厳しい規則が必要だ|教師を増やすべきだ|校庭は危険だ|理由が書かれていないからにほかならない.
+@152 l|落とし主の方へ|島の食堂|小さな財布|A small purse
+五月三日のお昼に、小遣い入れのような小さな財布を忘れた方。お心当たりがあれば、ご連絡ください。|To the person who left a small purse, like a child’s pocket-money purse, at lunch on 3 May: if you have any idea about it, please contact us.
+中身は百二十円{にすぎません}が、「おばあちゃんとたべる」と書いた紙が入っていました。大切な物{に相違ない}と思い、干した魚と一緒に、棚の上に置いています。|It holds no more than 120 yen, but there was a paper in it that said “to eat with Granny”. It must surely be precious, so I’ve put it on the shelf along with the dried fish.
+取りに来られた時は、ごちそうさせてください。こちらこそ、良い物を見せていただきました。|When you come for it, let me treat you to a meal. It’s I who should thank you, for letting me see something good.
+?店の人が財布を大切に保管しているのはなぜか。|気持ちのこもった物だと思うから|大金が入っているから|有名な人の物だから|警察に言われたから|「おばあちゃんとたべる」と書いた紙が.
+?「良い物」とは何のことか。|紙に書かれた言葉|百二十円|干した魚|島の景色|The child’s note moved the owner.
+@153 m|社会|toori,neo|消える公衆電話|Vanishing phone boxes
+公衆電話の数は減り続け、町によっては撤去せ{ざるを得ない}状況だ。利用者が減れば、維持の費用だけが転がり込む。|Phone boxes keep decreasing, and some towns have no choice but to remove them. With fewer users, only the cost of upkeep rolls in.
+ところが、災害の日、携帯電話がつながらない中で、最後まで通じたのはこの紺色の箱だった。コンクリートの駅に、長い列ができた。|But on the day of a disaster, when mobiles wouldn’t connect, it was this dark-blue box that worked to the end. A long queue formed in the concrete station.
+増減の数字だけを見れば、不要に見える。傘を捨てるなら、せめて晴れた日が永遠に続くと確かめてからにしたい。|Look only at the figures and it seems needless. If we’re to throw away the umbrella, let us at least first be sure that fine days will last for ever.
+?災害の日に何が起こったか。|公衆電話だけがつながった|携帯電話のほうが早くつながった|携帯電話が売れた|駅が閉まった|最後まで通じたのはこの紺色の箱.
+?「傘」は何を表しているか。|公衆電話|雨の日|携帯電話|駅|Needless in good weather, needed in bad.
+@154 l|著者・宮下様|読者・八十歳|先程読み終えました|Just finished
+先程、御本を読み終えました。書か{ないではいられず}、厚かましくも、筆を取りました。|I have just finished your book. I could not help writing, and so, impudent as it is, I took up my pen.
+作者の方に申し上げ{かねる}のですが、最後の一ページは、なかったほうがよかったと思います。主人公が帰ったかどうか、私はもう、自分で決めておりましたので。|It is hard for me to say to the author, but I think it would have been better without the last page. For I had already decided for myself whether the hero went home.
+索引で名前を探りながら、若い頃の友人を何人も思い出しました。削除なさらずとも結構です。あの一頁は、糊で貼っておきました。|Searching the index for names, I remembered many friends of my youth. You needn’t delete it. I have pasted that page shut.
+?読者が最後のページを必要ないと思うのはなぜか。|結末を自分で想像したかったから|字が小さかったから|内容が間違っていたから|長すぎたから|私はもう、自分で決めておりましたので.
+?この手紙から分かる読者の気持ちはどれか。|本を深く楽しんだ|本に腹を立てた|本を返したい|作者に会いたい|書かないではいられず: moved, and fondly critical.
+@155 m|健康|byoin,doc|朝食を抜くと|Skipping breakfast
+「朝食を抜くと太り{かねない}」という記事を読んだサラリーマンの友人が、無理に食べ始めた。騒がしい朝に、パンを二つ。一か月後、彼は太った。|A salaried friend read an article saying “Skip breakfast and you may well put on weight”, and forced himself to eat. Two rolls, on a noisy morning. A month later he had put on weight.
+朝食を抜く人に病気の{おそれがある}という調査は、確かにある。しかし、そうした人は、睡眠も短く、担ぐ仕事も多い。朝食だけが原因だとは言えないのだ。|There are indeed studies saying that people who skip breakfast are at risk of illness. But such people also sleep less and carry more work. One can’t say breakfast alone is the cause.
+数字が並ぶ記事ほど、さわやかに言い切る。体の規律は、自分で確かめるしかない。|The more figures an article has, the more breezily it asserts. The rules of your own body you can only find out for yourself.
+?友人が太ったのはなぜか。|必要以上に食べるようになったから|朝食を抜いた分、夜に食べすぎたから|よく眠ったから|仕事を辞めたから|無理に食べ始めた.
+?筆者は調査についてどう考えているか。|ほかの原因も考えるべきだ|全部うそだ|そのまま信じるべきだ|朝食は不要だ|朝食だけが原因だとは言えない.
+@156 l|実行委員各位|顧問・佐久間|信じ{がたい}ミス|A hard-to-believe mistake
+信じ{がたい}ことですが、駅伝の時計が、始めから三分ずれていました。磁石の付いた看板の横に置いたことが原因だと思われます。|It’s hard to believe, but the clock for the relay race was three minutes out from the start. The cause seems to be that it was set beside a sign with magnets.
+幸い、全員が同じ時計で計られていたため、順位は変わりません。ただし、大会の記録としては認められません。|Fortunately, as everyone was timed by the same clock, the order doesn’t change. But the times cannot be recognised as records.
+自習時間を削って走った選手に、下書きのような謝罪文は送れません。私が一校ずつ伺います。皆さんは、時計を二つにする案を考えてください。|To runners who gave up study time to run, we can’t send an apology like a rough draft. I will visit each school. You, please draw up a plan for using two clocks.
+?順位が変わらないのはなぜか。|全員が同じ条件で計られたから|走り終わった順番を先生が覚えていたから|選手が少なかったから|もう一度走るから|全員が同じ時計で計られていた.
+?顧問はこれから何をするか。|学校を回って謝る|記録を直す|時計を買う|謝罪文を郵送する|私が一校ずつ伺います.
+@157 l|妹へ|姉・晶子|無理な節約|Too much saving
+財布の紐を縛るのはいいけれど、昼食を抜く生活が長く続き{っこない}よ。お札を数えて、しみじみため息をつくのはもうやめて。|Tightening your purse strings is fine, but a life without lunch can’t possibly last. Stop counting your notes and sighing over them.
+節約にも、失敗は起こり{得る}。絞りすぎた風船が、最後に割れるのと同じ。月に一度だけ刺身を食べる日を作ってごらん。楽しみのない計画は、立派でも続かないから。|Even saving can fail. It’s like a balloon squeezed too tight that bursts in the end. Try making one day a month when you eat sashimi. A plan without pleasure, however fine, doesn’t last.
+足りない時は、黙ってしぼむ前に言うこと。|If you run short, tell me before you quietly wither.
+?姉が妹に勧めていることは何か。|たまに楽しみの日を作ること|食費をもっと細かく計算すること|毎日刺身を食べること|お札を数えること|月に一度だけ刺身を食べる日を作ってごらん.
+?姉が心配しているのはなぜか。|妹が無理な節約をしているから|妹が無駄遣いをしているから|妹が働きすぎているから|妹が結婚するから|昼食を抜く生活が長く続きっこない.
+@158 m|社会|toori,clerk|下りたままのシャッター|Shutters that stay down
+商店街の店は減る{一方だ}。社説は大型店を責めるが、本当にそれだけだろうか。|The shops in the arcade just keep decreasing. The editorials blame the big stores, but is that really all?
+ある町が、閉めた店の主人に理由を聞いて録音した。最も多かったのは「客がいない」ではなく、「継ぐ人がいない」だった。黒字のまま閉めた店が、半分近くあったのである。|One town asked the owners of closed shops why, and recorded it. The commonest answer was not “no customers” but “no one to take over”. Nearly half had closed while still in profit.
+それなら、必要なのは客を呼ぶ祭りより、店を譲りたい人と始めたい人を会わせる場だ。じゃんけんで決めるわけにはいかない。|If so, what’s needed is less a festival to draw customers than a place where those who want to hand on a shop meet those who want to start one. It can’t be settled by rock-paper-scissors.
+?店が閉まった理由で最も多かったのは何か。|後を継ぐ人がいないこと|近くに大型店ができて客が減ったこと|大型店ができたこと|祭りがないこと|「継ぐ人がいない」だった.
+?筆者が必要だと考えているのは何か。|譲る人と始める人が出会う場|遠くからも客を呼べる大きな祭り|新しい大型店|新しい社説|会わせる場だ.
+@159 m|仕事|ofisu,yui|略しすぎた伝言|A message cut too short
+短い文は読みやすい{反面}、誤解も生む。「出張の件、だめでした。」主語も目的語も略されたこの一行で、部署は大騒ぎになった。|Short sentences are easy to read, but on the other hand they breed misunderstanding. “The trip: no good.” With subject and object left out, this one line threw the department into uproar.
+だめ{どころか}、実は「日程がだめなので、一週間延ばす」という朗報だったのである。準備が間に合わず困っていたのだから。|Far from being bad, it was in fact good news: “the dates are no good, so it’s put off a week”. They had been in trouble because preparations were late.
+略していいのは、相手も知っていることだけだ。受話器を取る三分を惜しむと、一時間を失う。|You may leave out only what the other person already knows. Grudge three minutes on the phone and you lose an hour.
+?「だめでした」とは、本当は何がだめだったのか。|日程|出張そのもの|部署|電話|日程がだめなので、一週間延ばす.
+?筆者の考えに合うのはどれか。|相手が知らないことは略さない|文は短いほどいい|電話は使わないほうがいい|出張は減らすべきだ|略していいのは、相手も知っていることだけ.
+@160 l|商店会の皆様|会計・山根|花見の件|About the blossom party
+四月上旬の花見ですが、今年は宴会{どころではない}状況になりました。会計の符号を一つ、間違えていたのです。|About the blossom party in early April: this year we’re in no position for a feast. I had one sign wrong in the accounts.
+黒字だと申し上げた二十万円は、赤字でした。小数点ならまだしも、プラスとマイナスです。言い訳のしようもありません。|The two hundred thousand yen I told you was a surplus was a loss. A decimal point would be one thing, but this was plus and minus. I have no excuse.
+そこで、食事は各自持参とし、酒の代わりに私がお茶をお入れします。桜は、今年も無料です。|So everyone will bring their own food, and instead of sake I will make the tea. The cherry blossoms are free this year too.
+?何が起こったか。|黒字だと思ったら赤字だった|桜が早く散った|酒が高くなった|花見の日を間違えた|黒字だと申し上げた二十万円は、赤字でした.
+?花見はどうなるか。|食べ物を持ち寄って行う|店に頼んで安い料理を用意する|店で行う|来年に延ばす|食事は各自持参.
+@161 m|文化|washitsu,oba|白髪の一年生|A white-haired beginner
+七十歳で書道を始めた祖母は、字が下手な{ばかりか}、墨で畳まで汚した。先生は笑って言った。「素人の線は、いい。」|My grandmother, who took up calligraphy at seventy, not only wrote badly but stained even the tatami with ink. Her teacher laughed: “A beginner’s line is good.”
+うまくなった{ばかりに}、線が人の目を気にし始める。初歩の人の線には、それがないという。|Precisely because one has got better, the line begins to mind what people think. A beginner’s line has none of that, he says.
+十年後、祖母の字は整った。展覧会でも選ばれた。だが玄関に飾ってあるのは、今も、最初の日の曲がった「一」である。|Ten years on, her writing was neat, and was chosen for exhibitions. But what hangs in the hall is still the crooked “one” of the first day.
+?先生が素人の線を「いい」と言ったのはなぜか。|人の目を気にしていないから|まっすぐで整っているから|墨が濃いから|若々しいから|初歩の人の線には、それがない.
+?祖母が最初の「一」を飾っているのはなぜだと考えられるか。|上手になると失われるものがあるから|先生に最初に褒めてもらった字だから|畳を汚したから|先生が書いたから|The free line of the first day.
+@162 l|部員のみんな|主将・水野|引き受けた以上|Having taken it on
+主将を引き受けた{上は}、言いにくいことも言います。昨日の合宿の炊事、三人だけで四十人分を作っていました。|Now that I’ve taken on the captaincy, I’ll say what’s hard to say too. At yesterday’s camp, three people cooked for forty.
+水泳は一人で泳ぐ競技です。でも、水平な水面を保つには、皆でコースロープを張らなければならない。見えない準備を同じ人に任せる部は、強くなりません。|Swimming is a sport you do alone. But to keep the water level, everyone has to stretch the lane ropes. A club that leaves unseen preparation to the same people doesn’t get strong.
+明日から当番を表にします。私の名前は、一番上に書きました。|From tomorrow there’ll be a rota. I’ve written my own name at the top.
+?主将は何を問題だと言っているか。|準備をする人が偏っていること|泳ぐのが遅い人が練習を休むこと|泳ぐのが遅いこと|合宿が短いこと|三人だけで四十人分.
+?主将が自分の名前を一番上に書いたのはなぜだと考えられるか。|自分から手本を示すため|泳ぐのが一番速いから|名前の順だから|料理が得意だから|言いにくいことを言う以上、まず自分が.
+@163 m|人|heya,haha|スタートの前に|Before the start
+子供にピアノを習わせる{からには}一流に、と母は意気込んだ。先生を三回替え、高い楽器を買い、口論した{あげく}、娘は弾くのをやめてしまった。|If her child was to learn the piano, then it must be first-class, the mother resolved. She changed teachers three times, bought an expensive instrument, and after all the quarrels, her daughter stopped playing.
+五年後。母が台所で下手な鼻歌を歌っていると、隣の部屋から、それに合わせる音がした。|Five years later, as the mother was humming badly in the kitchen, from the next room came notes that joined in.
+甘やかすのと、待つのは違う。ステージに立たなくても、音楽は続いていたのだ。|To spoil and to wait are different. Even without going on stage, the music had been going on.
+?娘がピアノをやめたのはなぜだと考えられるか。|母の期待が重かったから|先生が替わって練習が厳しくなったから|楽器が壊れたから|鼻歌が嫌いだから|一流に、と母は意気込んだ.
+?「音楽は続いていた」とはどういうことか。|娘は音楽が好きなままだった|娘は母に隠れて毎日練習していた|娘は先生になった|隣の人が弾いていた|She plays along once no one demands it.
+@164 l|取引先各位|家具製作所・木下|寸法の変更について|A change of size
+三年に及ぶ検討の{末に}、当社の椅子の寸法を改めることにいたしました。座面を一センチ低くします。|After three years of study, we have decided to revise the size of our chairs. We will lower the seat by one centimetre.
+たった一センチですが、足の裏が床に着く方は、調査した五百人のうち、六割から九割に増えました。体が傾かないため、長く座っても疲れにくくなります。|It’s only one centimetre, but of the five hundred people we studied, those whose soles reach the floor rose from six in ten to nine in ten. As the body doesn’t lean, long sitting tires you less.
+従来の高さをお望みの場合は、今後も制作いたします。ご注文の際に、お知らせください。|If you wish the previous height, we will go on making it. Please tell us when ordering.
+?椅子を低くした理由は何か。|足が床に着く人を増やすため|材料を減らすため|値段を下げるため|早く作るため|足の裏が床に着く方は…六割から九割に.
+?今までの高さの椅子が欲しい人はどうするか。|注文の時に伝える|ほかの会社で買う|自分で直す|三年待つ|ご注文の際に、お知らせください.
+@165 m|仕事|kaigi,bucho|冗談{ぬきで}|No joking
+「冗談{ぬきで}聞いてください」と始まる会議は、たいてい長い。ある会社は、椅子を全部片付けた。|Meetings that begin “Listen, no joking” are usually long. One company took away all the chairs.
+立ったままなら短くなる、と考えたのである。前後の一か月を比べると、時間は三割減った。だが、話し{ぬいた}議題も減っていた。難しい話を、皆が避けるようになったのだ。|They thought that standing would make them shorter. Comparing the months before and after, the time fell by thirty per cent. But so did the topics that were talked through to the end. Everyone had begun to avoid the hard ones.
+結局、椅子は戻った。代わりに、入り口に「今日決めることは何か」と書いた紙がある。|In the end the chairs came back. Instead there is a sheet at the door: “What do we decide today?”
+?椅子をなくして起きた問題は何か。|難しい話が避けられた|立っているので皆が早口になった|社員が疲れて休んだ|冗談が増えた|難しい話を、皆が避けるようになった.
+?今、この会社の会議はどうなっているか。|座って、決めることを先に示す|立ったまま、難しい話から始める|会議をなくした|冗談だけを話す|椅子は戻った…「今日決めることは何か」.
+@166 l|友へ|信夫|送別会の夜|The farewell party
+昨夜の送別会、君は寂し{げ}な顔で、一番騒いでいた。だから、僕は何も聞けなかった。|At last night’s farewell party you were the noisiest, with a lonely look on your face. So I couldn’t ask anything.
+祖母の葬式の日も、君は台所で皿を洗い続けていたね。悲しいと言う代わりに、手を動かす人だ。|On the day of your grandmother’s funeral too, you kept washing dishes in the kitchen. You’re someone who moves your hands instead of saying you’re sad.
+新しい町で皿が山になったら、電話をくれ。何も話さなくていい。こちらも、洗いながら聞く。送料はかからないから。|If the dishes pile up in your new town, phone me. You needn’t say anything. I’ll listen while washing mine. There’s no postage to pay.
+?「君」はどんな人だと書かれているか。|悲しみを言葉にしない人|騒ぐのが嫌いな人|家事が苦手な人|よく泣く人|悲しいと言う代わりに、手を動かす人.
+?「皿が山になったら」とは、どんな時を指しているか。|つらい時|忙しい時|客が多い時|引っ越す時|He washes dishes when he is sad.
+@167 m|健康|byoin,mei|風邪{気味}の午後|An afternoon with a slight cold
+風邪{気味}だと思ったら、どうするか。「それはいけませんね」と言われても、仕事を休む人は少ない。|If you think you have a touch of a cold, what do you do? Even if someone says “That’s no good”, few take the day off.
+ある会社が調べたところ、休んだ人の損失は一日分だったが、無理に出た人は、本人が三日間、普段の半分しか働けず、周りの二人にもうつした。元気な{わりに}仕事が進まない時は、体が先に気づいているのかもしれない。|One company found that someone who stayed home cost a day, but someone who forced themselves in worked at half strength for three days and gave it to two others. When work goes slowly for how well you feel, your body may have noticed first.
+休むのも、仕事の一つなのである。|Resting, too, is part of the job.
+?無理に出社した人について、正しいのはどれか。|仕事が進まず、人にもうつした|休んだ人より損失が少なかった|普段より働いた|周りに感謝された|半分しか働けず、周りの二人にもうつした.
+?筆者の主張はどれか。|早めに休むほうがいい|風邪でも働くべきだ|会社を調べるべきだ|三日は休むべきだ|休むのも、仕事の一つ.
+@168 l|研修生へ|農家・滝本|田植えの出来|Your rice planting
+初めて{にしては}、よくできました。列が曲がっているのは、足元ばかり見ていたからです。顔を上げて、向こうの木を見て進むと、まっすぐになります。|For a first time, you did well. The rows are bent because you looked only at your feet. Raise your face, look at the tree beyond as you go, and they come out straight.
+たとえ半分が倒れた{としても}、慌てて植え直さないでください。土が軟らかいうちは、根が自分で立ち上がります。ただし、水は絶えず見ること。|Even if half of them fall over, don’t rush to replant. While the soil is soft, the roots stand up by themselves. But keep a constant eye on the water.
+人の手がすることと、待つことの区別。それが、私の五十年です。|To tell what hands must do from what must be waited for: that is my fifty years.
+?列をまっすぐにするにはどうすればいいか。|遠くを見て進む|足元をよく見る|ゆっくり歩く|水を減らす|向こうの木を見て進む.
+?苗が倒れたら、まずどうするべきか。|そのまま待つ|すぐ植え直す|土を足す|水を止める|慌てて植え直さないでください.
+@169 m|人|kafe,ken|断定しない人|He never quite asserts
+賛成する{にしろ}反対する{にしろ}、早く言い切る人は頼もしく見える。力強い声に、私たちは近寄りたくなる。|Whether for or against, someone who states it quickly looks reliable. We want to draw near a powerful voice.
+しかし、地震の予測を仕事にする研究者は、決して「来ます」と断定しない。「三十年以内に七割」と言う。無責任に聞こえるだろうか。|But researchers whose job is forecasting earthquakes never assert “It will come”. They say “seventy per cent within thirty years”. Does it sound irresponsible?
+逆である。分からない部分の大きさまで、正確に伝えているのだ。「たぶん」にも、誠実な「たぶん」がある。|The opposite. They are conveying precisely even the size of what isn’t known. Among “perhapses”, too, there are honest ones.
+?研究者が断定しないのはなぜか。|分からない部分も正確に伝えるため|自信がないため|責任を取りたくないため|地震が来ないため|分からない部分の大きさまで、正確に.
+?筆者は、早く言い切る人をどう見ているか。|頼もしく見えるが、正しいとは限らない|地震の研究者よりも信頼できる|近寄りたくない|研究者に向いている|頼もしく見える…しかし.
+@170 l|美術館御中|来館者・長田|彫刻の置き方|How the sculpture stands
+先日、貴館の新しい彫刻を拝見しました。予想{に反して}、最も心を打たれたのは、作品ではなく影でした。|The other day I saw your new sculpture. Contrary to expectation, what moved me most was not the work but its shadow.
+午後三時、長方形の窓から入る光で、床の影が鳥の形になるのです。どなたかが光を調節なさったのか、偶然なのか、教えていただけませんか。|At three in the afternoon, in the light from the oblong window, the shadow on the floor takes the shape of a bird. Did someone adjust the light, or is it chance? Could you tell me?
+もし偶然でしたら、作品の説明{に加えて}、「三時の影」とお書きになってはいかがでしょう。長女は、もう三回通いました。|If it is chance, how about writing “the shadow at three” in addition to the description? My eldest daughter has been three times already.
+?長田さんが感動したのは何か。|床にできた影|窓の形|彫刻の大きさ|作品の説明|作品ではなく影でした.
+?長田さんが美術館に提案していることは何か。|影のことも案内に書く|窓を大きくする|彫刻を動かす|三時に閉館する|「三時の影」とお書きになっては.
+@171 m|くらし|toori,ekiin|急いでいる日{に限って}|Only on days you hurry
+急いでいる日{に限って}、信号は赤になり、道は突き当たりになる。そう感じるのは、あなただけではない。|Only on days when you’re in a hurry do the lights turn red and the road come to a dead end. You’re not alone in feeling so.
+ただし、これは運のせいではない。急がない日の赤信号を、人は覚えていないのだ。数えてみると、赤の回数は、どちらの日もほぼ同じだった。|But it isn’t luck. People don’t remember the red lights of unhurried days. Counted, the number of reds was about the same on both.
+記憶は、事実ではなく感情を集めている。不運な月日を振り返る前に、普通の日を三つ、書き出してみよう。|Memory collects feelings, not facts. Before looking back on unlucky days and months, write down three ordinary days.
+?急ぐ日に赤信号が多いと感じるのはなぜか。|その時の赤だけを覚えているから|実際に多いから|道を間違えるから|運が悪いから|急がない日の赤信号を、人は覚えていない.
+?「記憶は、事実ではなく感情を集めている」とはどういうことか。|気持ちが動いた時のことが残る|うれしかったことはすぐに忘れてしまう|感情はすぐに忘れる|記録は必要ない|What stirred us is what stays.
+@172 l|買い主様|時計職人・手塚|手入れについて|Care of your clock
+祖父の時計の修理が、出来上がりました。古い時計は、毎日同じ時刻にねじを巻く{に限ります}。強く巻く必要はありません。|The repair of your grandfather’s clock is finished. With an old clock, nothing beats winding it at the same time each day. You needn’t wind hard.
+この時計は、止まっ{てからというもの}、四十年間、引き出しの中にいたそうですね。中から、小さな紙が出てきました。「昭和四十八年、孫生まれる」と書いてあります。|Ever since it stopped, I hear, this clock spent forty years in a drawer. From inside came a small paper. It says: “Showa 48 (1973), grandchild born.”
+部品ではありませんが、元の場所に戻しておきました。音が、少しやさしくなった気がします。|It isn’t a part, but I put it back where it was. I feel the sound has grown a little gentler.
+?時計はどのように巻くのがいいか。|毎日決まった時刻に巻く|できるだけ強く巻く|四十年に一度巻く|止まった時だけ巻く|毎日同じ時刻にねじを巻くに限ります.
+?紙が時計の中にあったのはなぜだと考えられるか。|祖父が大切な記念として入れたから|職人が書いたから|部品の説明だから|間違えて落としたから|「孫生まれる」: a keepsake of a birth.
+@173 m|健康|byoin,sensei|笑いの伝染|Laughter is catching
+電車で誰かがあくびをすると、自分もしたくて{しょうがない}。あくびは伝染する。では、笑いはどうか。|When someone yawns on a train, you’re dying to yawn too. Yawns are catching. What about laughter?
+一人で動画を見る時より、誰かといる時のほうが、人はずっと多く笑うという。面白さは同じでも、笑いの量が違うのだ。笑いは、面白さへの反応というより、「私はあなたと一緒にいる」という信号なのである。|People are said to laugh far more with someone else than when watching a video alone. The fun is the same but the amount of laughter differs. Laughter is less a reaction to fun than a signal: “I’m with you.”
+面白くない部長の話に笑うのも、うそとばかりは言えない。|So laughing at the boss’s unfunny stories can’t be called just a lie.
+?一人の時と誰かといる時では、何が違うか。|笑う量|面白さ|動画の長さ|あくびの数|笑いの量が違う.
+?筆者は笑いをどのようなものだと述べているか。|相手とのつながりを示すもの|話の面白さを正確に測るもの|うそをつくためのもの|病気を治すもの|「私はあなたと一緒にいる」という信号.
+@174 l|新入社員の皆さん|広報・都築|特売日の失敗|A mistake on sale day
+皆さんも社員である{以上は}、社外で話す内容に注意してください。私の、特殊な失敗をお話しします。|As you are employees, please take care what you say outside the company. Let me tell you about a peculiar mistake of mine.
+都心の喫茶店で、同僚に新商品の名前を小声で言いました。隣の客が立ち上がった{かと思うと}、笑顔で名刺を出したのです。競争相手の会社の方でした。|In a café in the city centre, I said a new product’s name to a colleague in a low voice. No sooner had the customer beside us stood up than he smiled and held out his card. He was from a rival company.
+「私も気をつけます」と言って、その方は席を移られました。全員が、そういう人だとは限りません。|“I’ll be careful too,” he said, and moved seats. Not everyone is that kind of person.
+?隣の客はどんな人だったか。|競争相手の会社の社員|都築さんの会社の昔の社員|喫茶店の主人|新商品の客|競争相手の会社の方でした.
+?都築さんが伝えたいことは何か。|外で仕事の秘密を話してはいけない|名刺を持ち歩くべきだ|喫茶店に行ってはいけない|小声なら安全だ|社外で話す内容に注意してください.
+@175 m|人|heya,yui|好きだ{からこそ}|Because I love you
+「あなたのためを思う{からこそ}言うのよ。」懐かしい言葉だ。だが、慰めにも、命令にも使える、便利な言葉でもある。|“It’s precisely because I care about you that I say this.” Words I remember fondly. But handy ones too: they can comfort or command.
+見分け方が一つある。その後に「どうする？」と続くか、「だから、こうしなさい」と続くかだ。前者は相手を見ており、後者は自分の安心を見ている。|There is one way to tell. Does “What will you do?” follow, or “so do this”? The first is looking at the other person; the second at the speaker’s own peace of mind.
+なにしろ、私自身が、昨日子供に後者を言ったばかりである。撫でた手を、斜めに払われた。|I should know: only yesterday I said the second to my child. The hand I stroked her with was brushed aside.
+?筆者によると、相手のことを本当に思っている言い方はどれか。|後に「どうする？」と続くもの|後に「こうしなさい」と続くもの|何も言わないもの|懐かしい言葉を使うもの|前者は相手を見ており.
+?昨日、筆者はどうしたか。|子供に命令するように言った|子供の話を最後まで聞いてから答えた|子供に謝った|子供に相談した|昨日子供に後者を言ったばかり.
+@176 l|母へ|入社一年目・俊|冬のコート|My winter coat
+着てみ{ないことには}分からないと言われ、送ってもらったコートを着ました。狭い{ながらも}日の当たる部屋で、鏡の前に立っています。|You said I couldn’t tell until I tried it on, so I put on the coat you sent. In my small but sunny room I’m standing before the mirror.
+袖が、三センチ長くなっていますね。学生の頃より腕が伸びたはずはないのに、と考えて、やっと気づきました。いつも手袋を忘れる僕のために、縫い直してくれたのですね。|The sleeves are three centimetres longer. My arms can’t have grown since I was a student, I thought, and at last I understood. You re-sewed them for me, who always forget my gloves.
+次の休みの日時が決まったら、すぐ知らせます。手は、温かいです。|When I know the date of my next leave I’ll tell you at once. My hands are warm.
+?母がコートの袖を長くしたのはなぜか。|息子の手が寒くないように|息子の腕が学生の頃より長くなったから|流行の形だから|間違えたから|いつも手袋を忘れる僕のために.
+?「手は、温かいです」に込められた気持ちはどれか。|母への感謝|コートへの不満|仕事のつらさ|冬への期待|Said plainly, it is his thanks.
+@177 m|文化|koen,neko|十七音の呑気な散歩|A stroll of 17 sounds
+俳句は、日本{に限らず}、世界の国々で作られている。言葉が違えば音の数え方も違うのに、なぜだろう。|Haiku are made not only in Japan but in countries around the world. Languages differ, and so does the way of counting sounds; so why?
+外国の愛好者に聞くと、「短いから」ではなく、「一つの物を、五分見るようになったから」と言う。虫が這うのを見る。看板の文字が剥がれるのを見る。|Ask enthusiasts abroad and they say not “because it’s short” but “because I’ve come to look at one thing for five minutes”. They watch an insect crawl. They watch the letters peel off a sign.
+作ること以上に、見ることが変わる。秤で測れないほど軽い趣味だが、一日の重さが違ってくるのだ。|More than the making, the looking changes. A hobby too light for any scale, yet it alters the weight of a day.
+?外国の愛好者が俳句を好む理由は何か。|物をよく見るようになるから|短くて簡単だから|日本語が学べるから|音を数えるのが楽しいから|一つの物を、五分見るようになった.
+?「一日の重さが違ってくる」とはどういう意味か。|毎日が深く感じられる|仕事が増える|荷物が重くなる|時間が足りなくなる|Looking closely makes a day fuller.
+@178 l|ご近所の皆様|花火師・北見|三日間{にわたる}花火|Three days of fireworks
+音を出すこと{にかけては}町一番の私どもですが、今年は、静かな花火をお目にかけます。三日間{にわたって}、毎晩二十分です。|When it comes to making noise we are the best in town, but this year we’ll show you quiet fireworks. For three days, twenty minutes each night.
+昨年、話し合いの席で、「犬が震えて眠れない」「子供の耳がつらい」というお話を伺いました。甚だしいご迷惑だったと、反省しております。|Last year at our talks we heard that “the dog shakes and can’t sleep” and “it hurts the children’s ears”. We regret the severe trouble we caused.
+音を抑えると、高くは上がりません。その分、色が近くに見えます。橋の上が、最もよい場所です。|With less sound they don’t go so high. In return, the colours look near. The best spot is on the bridge.
+?今年の花火を静かにする理由は何か。|犬や子供への影響を減らすため|高く上がる花火は費用がかかるため|高く上げるため|橋を守るため|犬が震えて眠れない・子供の耳がつらい.
+?静かな花火の特徴は何か。|低いが、色が近くに見える|高く上がる|色が少ない|一晩だけ見られる|高くは上がりません…色が近くに見えます.
+@179 m|旅|densha,mei|日帰りの引き返し方|Turning back
+計画どおりに進む旅は、安全である{のみならず}、忘れやすい。記憶に残るのは、引き返した道のほうだ。|A trip that goes to plan is not only safe but easy to forget. It’s the road where you turned back that stays in memory.
+日帰りの山で、頂上まであと三十分の所で雨が降り出した。迷ったが、下りた。日陰の茶店で、びしょぬれの客四人が、一つの火を囲んだ。|On a day trip in the mountains it began to rain thirty minutes from the top. I hesitated, but went down. In a tea house in the shade, four soaked customers sat round one fire.
+今も年賀状が届くのは、その三人からである。頂上に着いた旅で知り合った人は、一人もいない。|It’s from those three that New Year cards still come. From the trips on which I reached the top, I know no one.
+?筆者はなぜ引き返したか。|雨が降ったから|道に迷ったから|茶店で待ち合わせたから|日が暮れたから|雨が降り出した.
+?筆者がこの旅で得たものは何か。|人とのつながり|頂上からの景色|計画の立て方|新しい火のつけ方|今も年賀状が届くのは、その三人から.
+@180 l|通り会の皆様|文房具店・目黒|人通りについて|About the footfall
+売り上げ{はともかく}、人通りが戻ってきました。休日{はもとより}、平日の夕方にも、立ち止まる方がいます。|Leaving sales aside, the footfall is back. On holidays of course, but on weekday evenings too, people stop.
+理由は、店の前に置いた椅子一つです。ひと休みする方のために出したのですが、座った人の独り言に、隣の人が返事をする。そこに、また人が集まるのです。|The reason is one chair put out before the shop. I put it out for people to rest, but when someone sitting there talks to himself, the person beside him answers. And there people gather again.
+一軒に一つ、椅子を出しませんか。壊れかけでも、ひとりでに直ります。誰かが、直してくれますから。|Shall we each put out one chair? Even a half-broken one mends by itself: somebody mends it.
+?人通りが戻った理由は何か。|椅子を置いたこと|安売りをしたこと|休日を増やしたこと|広告を出したこと|店の前に置いた椅子一つ.
+?目黒さんは皆に何を提案しているか。|各店が椅子を出すこと|椅子を直すこと|平日に休むこと|売り上げを報告すること|一軒に一つ、椅子を出しませんか.
+@181 m|社会|toori,boy|便箋一枚の約束|A promise on one sheet
+迷子の犬を探す{べく}、少年は雨も構わず、付近の家を一軒ずつ回った。便箋に描いた絵は下手で、犬というより、膨らんだ風船に見えた。|To find his lost dog, a boy went round the nearby houses one by one, heedless of the rain. The picture he had drawn on writing paper was poor; it looked less like a dog than a swollen balloon.
+ところが、三日後に犬は見つかった。写真入りの立派な貼り紙は、誰も覚えていなかったのに、あの絵は、皆が覚えていたのである。人目{も構わず}頭を下げる姿とともに。|Yet three days later the dog was found. No one remembered the fine printed notices with photographs, but everyone remembered that picture, and the boy bowing without caring who saw.
+情報は、正確なら届くとは限らない。|Information doesn’t always arrive because it is accurate.
+?犬が見つかったのはなぜだと考えられるか。|少年の絵と姿が人の心に残ったから|写真入りの貼り紙を多くの人が見たから|雨がやんだから|犬が自分で帰ったから|あの絵は、皆が覚えていた.
+?筆者が言いたいことは何か。|気持ちのこもったものは伝わりやすい|貼り紙には写真が必要だ|絵は上手に描くべきだ|雨の日は外に出ないほうがいい|正確なら届くとは限らない.
+@182 l|登山者の皆様|山小屋主人・蓑田|吹雪の前に|Before the blizzard
+この山の天気の変わり方には、驚くべき{ものがあります}。麓で青空でも、二時間後に吹雪ということが、年に何度も起こります。|There is something astonishing in how the weather changes on this mountain. Blue sky at the foot, a blizzard two hours later: it happens many times a year.
+雲が低くなり、鳥の声が消えたら、迷わず戻ってください。小屋まであと少し、という場所での判断が、最も難しいものです。|If the clouds come low and the birds’ voices vanish, turn back without hesitation. The hardest judgement is made at the point where the hut is just a little further.
+予約の取り消しに、料金はかかりません。来られなかった方の分のスープは、次の方のために温めておきます。|There is no charge for cancelling. The soup of those who couldn’t come we’ll keep warm for the next.
+?どんな時に戻るべきだと書いてあるか。|雲が低くなり、鳥が鳴かなくなった時|小屋に着いた時|空が青い時|料金が高い時|雲が低くなり、鳥の声が消えたら.
+?予約の取り消しが無料なのはなぜだと考えられるか。|無理に登らせないため|客が少ないため|スープが余るため|天気がいつもよいため|No fee means no reason to push on.
+@183 m|仕事|ofisu,dai|定年{を契機に}|On retiring
+定年{を契機に}、父は毎朝、文房具を鞄に入れて図書館へ通い始めた。月曜日{を除いて}、平日と変わらぬ時刻に家を出る。|On retiring, my father began going to the library every morning with his stationery in his bag. Except on Mondays, he leaves home at the same hour as on a working day.
+何を書いているのかと聞くと、「分類」だと言う。四十年分の手帳を読み返し、「うれしかった日」だけを抜き出しているのだ。|Asked what he’s writing, he says “sorting”. He is rereading forty years of diaries and picking out only the happy days.
+平凡な会社員だったから、すぐ終わると思っていたそうだ。二年経つ今、まだ十一年目だという。|He had been an ordinary office worker, so he thought it would soon be done. Two years later, he’s still on year eleven.
+?父が図書館でしていることは何か。|手帳からうれしかった日を選ぶこと|四十年分の手帳を書き直すこと|仕事の続きをすること|文房具を売ること|「うれしかった日」だけを抜き出している.
+?「まだ十一年目だ」から何が分かるか。|うれしい日が思ったより多かった|忙しくて図書館に行けない日が多かった|父が怠けている|手帳がなくなった|He expected few, and found many.
+@184 l|会員の皆様|体育館長|閉館のお知らせ|The gym is closing
+当館は、三月三十一日{をもって}閉館いたします。五十二年間、朗らかな声を響かせてくださった皆様に、御礼申し上げます。|This gym will close as of 31 March. We thank all of you who made it ring with cheerful voices for fifty-two years.
+最終日は、保健室から体育倉庫まで、すべての部屋を開放します。壁に残した身長の印や、坊っちゃん刈りの頃の写真を、どうぞ探してください。|On the last day every room will be open, from the sick bay to the store. Please look for the height marks you left on the walls, and photographs from your boyhood-haircut days.
+なお、残金の返金は、二月末までに受付へお申し出ください。それ以降は、お返しできません。|For refunds of remaining fees, please apply at reception by the end of February. After that we cannot return them.
+?返金を受けたい人はどうするか。|二月末までに受付へ言う|三月三十一日に来る|手紙を出す|四月に電話する|二月末までに受付へお申し出ください.
+?最終日には何ができるか。|すべての部屋に入れる|無料で会員になれる|新しい写真を撮ってもらえる|身長を測ってもらえる|すべての部屋を開放します.
+@185 m|人|eki,girl|何もなかった{かのように}|As if nothing happened
+待合室で、若い人がコーヒーをこぼした。隣の老人の、真っ白な靴に。空気が凍った。|In a waiting room a young woman spilled coffee: onto the pure white shoes of the old man beside her. The air froze.
+老人は何もなかった{かのように}新聞を畳み、それで床を拭いた。「弁償せ{ずにはすみません}」と真っ青な顔で言う彼女に、一言。「柄が欲しかったところです。」|As if nothing had happened, the old man folded his newspaper and wiped the floor with it. To her, saying with a pale face that she must pay for them, he had one line: “I was just wanting a pattern.”
+列車が来て、二人は別々の車両に乗った。私は真っ先に、自分の先週の怒り方を思い出した。|The train came and the two got into different carriages. The first thing I recalled was how I had lost my temper last week.
+?老人の言葉の意図は何か。|相手の気持ちを楽にすること|汚れた靴の代金を払ってもらうこと|柄のある靴を勧めること|怒りを伝えること|「柄が欲しかったところです。」: a joke to put her at ease.
+?筆者はこの場面を見て、どう思ったか。|自分を反省した|老人に腹を立てた|靴が欲しくなった|列車が遅いと思った|自分の先週の怒り方を思い出した.
+@186 l|後輩へ|先輩・岬|体を壊し{てまで}|At the cost of your health
+体を壊し{てまで}守る締め切りはない。昨日、君が机で寝ているのを見て、そう書くことにした。|There is no deadline worth ruining your health for. Yesterday I saw you asleep at your desk and decided to write that.
+私は五年前、水着も持たずに海へ行くような無計画さで、仕事を引き受け続けた。断ると、人に見下ろされる気がしたのだ。倒れて初めて、代わりはいくらでもいると知った。惨めだったが、楽になった。|Five years ago I kept taking on work as recklessly as someone going to the sea without a swimsuit. I felt that if I refused, people would look down on me. Only when I collapsed did I learn that there are plenty who could replace me. It was wretched, but it was a relief.
+代わりがいるのは、仕事のほうだけだ。君自身には、いない。|It’s only the work that has a replacement. You yourself have none.
+?先輩が仕事を断れなかったのはなぜか。|低く見られると思ったから|自分がいないと仕事が止まると思ったから|給料がよかったから|代わりがいなかったから|人に見下ろされる気がした.
+?先輩が最も伝えたいことは何か。|自分の体を大切にしてほしい|締め切りを守ってほしい|海に行ってほしい|仕事を代わってほしい|君自身には、[代わりは]いない.
+@187 m|旅|hoteru,neo|名物のない町|A town with no speciality
+この町の名物{といえば}、何もない。役場の人がそう言うのだから、本当だろう。名所も、名作の舞台も、ない。|Speaking of this town’s speciality, there is none. The town hall itself says so, so it must be true. No famous sights, no setting of a famous novel.
+空気が澄んでいる{とかで}、夜、無数の星が見えると聞いた。行ってみると、あいにくの曇り。宿の姪だという少女が、気の毒そうに言った。「でも、静かでしょう。」|The air is said to be clear or some such thing, and I heard you could see countless stars at night. I went; it was cloudy, alas. A girl, the innkeeper’s niece, said with pity, “But it’s quiet, isn’t it?”
+翌朝、客は皆、寝坊していた。名物は、あったのである。|Next morning every guest had overslept. There was a speciality after all.
+?筆者が見られなかったものは何か。|星|名所|少女|静かな夜|行ってみると、あいにくの曇り.
+?筆者が気づいたこの町の「名物」とは何か。|静けさ|星空|朝食|名作|「でも、静かでしょう。」 and everyone overslept.
+@188 l|お客様|菓子店主・小島|お詫び|An apology
+お忙しい{ところを}、わざわざお電話くださり、ありがとうございました。箱の数が一つ足りなかったとのこと、誠に申し訳ございません。|Thank you for taking the trouble to telephone when you were busy. I am truly sorry that there was one box too few.
+昨日は注文が重なり、儲かることに気を取られて、数え直しを省きました。目次のない本を売ったようなものです。|Yesterday orders overlapped, and my mind on the profit, I skipped the second count. It’s like selling a book without its contents page.
+本日中に、足りない分をお持ちします。もしかしたらお留守かとも思いますので、ご都合のよい時間をお知らせください。お代は、結構です。|I’ll bring the missing one today. You may perhaps be out, so please tell me a convenient time. There is no charge.
+?店主が失敗した原因は何か。|数を確かめなかったこと|注文が多すぎて箱がなくなったこと|目次を忘れたこと|住所を間違えたこと|数え直しを省きました.
+?客が次にすることは何か。|都合のよい時間を知らせる|代金を払う|店へ取りに行く|箱を送り返す|ご都合のよい時間をお知らせください.
+@189 m|健康|byoin,clerk|薬は少ない{に越したことはない}|The fewer the better
+薬は少ない{に越したことはない}。そう思って、自分で勝手に減らす人がいる。火傷の薬と飲み薬を、同じように考えてはいけない。|The fewer medicines the better. Thinking so, some people cut them down by themselves. You must not think of burn cream and pills in the same way.
+急にやめると、かえって悪くなる薬もある。減らす{にしても}、順番があるのだ。薬局では、余った薬の相談にも乗ってくれる。|Some medicines make things worse if stopped suddenly. Even if you reduce them, there is an order. Pharmacies will advise on leftover medicines too.
+「飲んでいません」と言うのは、恥ずかしいだろうか。医師にとって最も困るのは、飲まない人ではない。飲んだと言う人である。|Is it embarrassing to say “I haven’t been taking it”? What troubles doctors most isn’t those who don’t take it. It’s those who say they did.
+?薬を減らしたい時、どうするべきか。|医師や薬局に相談する|自分で少しずつやめる|急にやめる|人にあげる|減らすにしても、順番がある; 薬局で相談.
+?医師が最も困るのはどんな人か。|飲んでいないのに飲んだと言う人|薬が多すぎると言って勝手に減らす人|薬局で相談する人|薬を余らせる人|飲んだと言う人である.
+@190 l|宴会係の皆様|幹事・吉田|断る{わけにもいかない}|Can’t very well refuse
+部長の歌を、断る{わけにもいきません}。例年どおり、一曲目にお願いします。ただし、予備のマイクは隠しておいてください。|We can’t very well refuse the department head’s song. As every year, please put it first. But hide the spare microphone.
+二曲目からは、余計な心配をせず、くじで決めます。欲張って三曲歌った人が、昨年は二人いました。|From the second song on, let’s not worry needlessly but draw lots. Last year two people greedily sang three songs each.
+酔っ払いが出た場合に備え、余所の店ではなく、駅前の会場にしました。漸く予約が取れたので、時間は厳守でお願いします。|In case anyone gets drunk, I chose the place by the station rather than elsewhere. I got the booking at long last, so please be strictly on time.
+?予備のマイクを隠すのはなぜだと考えられるか。|部長が続けて歌うのを防ぐため|マイクが壊れて歌えなくなるのを防ぐため|数が足りないため|くじに使うため|One song, and no second microphone.
+?会場を駅前にした理由は何か。|酔った人が帰りやすいから|料金が安いから|部長の家に近いから|歌が歌えるから|酔っ払いが出た場合に備え.
+@191 m|人|koen,chichi|留守番の達人|Master of staying home
+この犬{ぬきには}、父の晩年は語れない。臨時の留守番のつもりで預かったのが、十四年になった。|One cannot tell of my father’s last years without this dog. He took it in for a temporary spell, and it became fourteen years.
+警察で働いていた{だけあって}、賢い犬だった。だが父の家で覚えたのは、仕事ではなく、怠けることだった。煉瓦の道の両側の匂いを、一時間かけて嗅ぐ。父はレインコートを着て、ただ待った。|As you’d expect of one that had worked with the police, it was a clever dog. But what it learned at my father’s was not work but idling. It took an hour to sniff both sides of the brick path. My father, in his raincoat, simply waited.
+「こいつは、引退の先生だ」と、父は言っていた。|“This fellow is my teacher in retirement,” he used to say.
+?父が犬から学んだことは何か。|急がずに過ごすこと|仕事の仕方|留守番の方法|匂いの嗅ぎ方|「引退の先生」: how to idle.
+?この犬について正しいのはどれか。|以前は警察で働いていた|仕事をやめてからも警察に通った|父の家で仕事を覚えた|すぐに返された|警察で働いていただけあって.
+@193 l|平和学習の生徒の皆さん|広島の語り部|水を一杯|A cup of water
+皆さん{あっての}、私の話です。聞く人がいなければ、記憶は私とともに消えてしまいますから。|It is because of you that I have a story to tell. With no one to listen, the memory would vanish with me.
+あの夏、見知らぬ人に水を求められ、何もできなかったと、母は生涯悔やんでいました。以来、わが家では、客人にまず水を出します。暑さ寒さにかかわらず、です。|That summer a stranger begged her for water and she could do nothing; my mother regretted it all her life. Since then, in our house, we first offer a guest water, whether it is hot or cold.
+団結や平和という大きな言葉は、時に手から滑り落ちます。だから私は、一杯の水の話をするのです。人と人との結び付きは、そこから始まると信じて。|Big words such as unity and peace sometimes slip from the hand. So I tell the story of a cup of water, believing that the ties between people begin there.
+?母はなぜ悔やんでいたのか。|水を求めた人を助けられなかったから|客を招かなかったから|話を聞かなかったから|水をこぼしたから|水を求められ、何もできなかった.
+?この人が「一杯の水」の話をするのはなぜか。|身近なことから平和を考えてほしいから|広島では水がとても大切にされているから|母が水を好んだから|大きな言葉が正しくないから|人と人との結び付きは、そこから始まる.
+@194 m|社会|kaigi,girl|語彙と権力|Words and power
+言葉の選び方{いかんによっては}、同じ事実が別の顔を見せる。「値上げ」を「価格の見直し」と呼ぶのが、その好例だ。|Depending on the choice of words, the same fact shows another face. Calling a “price rise” a “price review” is a fine example.
+権力を持つ側だけの手法ではない。遅刻の弁解をする時、私たちも「寝坊した」とは言わず、「電車が」と口走る。|It isn’t only a technique of those in power. When excusing our lateness, we too don’t say “I overslept” but blurt out “the train…”.
+言論の自由とは、好きなことを言う自由であると同時に、言い換えを見抜く責任でもあるのだろう。語彙は、武器にも、眼鏡にもなる。|Freedom of speech must be the freedom to say what you like and, at once, the duty to see through rewording. A vocabulary can be a weapon, or a pair of glasses.
+?「価格の見直し」の例で、筆者が示しているのは何か。|言い換えで印象が変わること|企業は値段を正直に知らせていること|企業が正直なこと|語彙が足りないこと|同じ事実が別の顔を見せる.
+?「眼鏡にもなる」とはどういう意味か。|真実を見分ける助けになる|文字が大きく見える|人を攻撃できる|おしゃれに見える|言い換えを見抜く責任.
+@195 l|受講者各位|市民講座事務局|改修工事に伴う休講|Classes cancelled
+会館の改修工事のため、来月の講座はすべて休講といたします。理由の{いかんにかかわらず}、納入済みの受講料は全額お返しいたします。|Owing to renovation of the hall, all classes next month are cancelled. Whatever the reason, fees already paid will be returned in full.
+なお、修了証の取得に必修の「実習」のみ、隣町の工作室をお借りして行います。日程は別紙をご覧ください。|However, only the practical, which is compulsory for the certificate, will be held in a workshop we are borrowing in the next town. See the separate sheet for dates.
+返金の手続きは不要です。登録された口座に、今月末までに振り込みます。口座を変更された方のみ、十五日までにご連絡をお願いいたします。|You need not apply for the refund. It will be paid into your registered account by the end of this month. Only those who have changed accounts should contact us by the fifteenth.
+?来月行われるものはどれか。|実習|すべての講座|修了式|会館での講義|必修の「実習」のみ.
+?十五日までに連絡しなければならないのはだれか。|口座を変えた人|返金が欲しい人全員|実習に出る人|受講をやめる人|口座を変更された方のみ.
+@196 l|恩師・柄本先生|教え子・大友|お礼{かたがた}|With thanks
+ご無沙汰しております。昨年のお礼{かたがた}、近況をご報告申し上げます。おかげさまで、店は好調とまではいかないものの、常連の方が付くようになりました。|It has been a long time. By way of thanks for last year, let me also report how I am. Thanks to you, the shop, though I can’t say it’s thriving, now has its regulars.
+先生は、小柄な私に「声だけは大柄になれ」とおっしゃいましたね。人柄は声に出る、とも。毎朝、店先で「おはようございます」と言うたびに思い出します。|You told me, small as I am, to “be big in voice at least”. And that character shows in the voice. I remember it every morning when I say good morning at the shopfront.
+味については一概に申せませんが、声だけは、町内一だと言われております。|Of the taste I can’t say anything sweeping, but my voice, they tell me, is the best in the neighbourhood.
+?この手紙の主な目的は何か。|感謝を伝え、近況を知らせること|店が忙しいので手伝いを頼むこと|借金を頼むこと|料理の味を尋ねること|お礼かたがた、近況をご報告.
+?大友さんは先生の教えをどのように生かしているか。|店で大きな声で挨拶をしている|小柄なことを気にしないようにしている|味を研究している|生徒に教えている|毎朝、店先で「おはようございます」.
+@197 m|仕事|kafe,staff|本業の{かたわら}|Alongside the day job
+会社勤めの{かたわら}、週末だけパンを焼いて売る人がいる。利益はほとんどない。それでも続ける理由を問うと、「失敗しても、誰にも報告しなくていいから」と告白した。|There is a man who, alongside his office job, bakes and sells bread only at weekends. It makes almost no profit. Asked why he goes on, he confessed: “Because when I fail, I needn’t report it to anyone.”
+資料を提示し、数字で説明し、許可を得る。平日の彼は、そうして生きている。焦げたパンは、彼にとって、説明の要らない唯一の結果なのだ。|Present the documents, explain in figures, get permission. That is how he lives on weekdays. A burnt loaf is, for him, the one result that needs no explaining.
+副業を「収入の足し」とだけ見ると、この極楽を見落とす。|See a side job only as “a bit extra” and you overlook this paradise.
+?この人がパン作りを続ける理由は何か。|自由に失敗できるから|よく売れるから|会社を辞めたいから|家族に頼まれたから|失敗しても、誰にも報告しなくていい.
+?「この極楽」とは何を指すか。|だれにも説明しなくてよい時間|会社に認められて収入が増えた喜び|増えた収入|平日の仕事|説明の要らない唯一の結果.
+@198 m|くらし|koen,ken|散歩{がてら}の投票|Voting on a stroll
+散歩{がてら}投票に行く、と言う人がいる。不真面目だと眉をひそめる向きもあろうが、私は悪くないと思う。|Some people say they’ll vote while out for a stroll. Some may frown on it as frivolous, but I don’t think it’s bad.
+義務だと言われて出かける道は遠い。だが、角のパン屋の匂いを嗅ぎ、犬に挨拶し、その途中に小学校の体育館があるなら、乏しい気力でも足は向く。|The road is long when you go because you’re told it’s a duty. But if you smell the corner bakery, greet a dog, and the school gym is on the way, your feet will take you there on little energy.
+大切な習慣ほど、別の楽しみの隣に置くといい。個性のない提案だが、歯磨きも運動も、私はこうして続いている。|The more important the habit, the better to put it beside some other pleasure. An unoriginal proposal, but it’s how I keep up tooth-brushing and exercise.
+?筆者は散歩のついでの投票をどう思っているか。|よい方法だと思っている|不真面目だと思っている|禁止すべきだと思っている|意味がないと思っている|私は悪くないと思う.
+?筆者の提案はどれか。|続けたいことを楽しいことと組み合わせる|大切な習慣は一番先に済ませる|朝早く起きる|パン屋で投票する|別の楽しみの隣に置くといい.
+@199 m|仕事|ofisu,clerk|五時の鐘|The five o’clock bell
+終業の鐘が鳴る{が早いか}席を立つ新人を、昔の上司は叱った。今は、鳴っても立てない社員を、会社が心配する。|The old bosses scolded a newcomer who rose the moment the closing bell rang. Now companies worry about staff who can’t rise even when it does.
+変わったのは、働く人の細やかな気遣いの向きである。「先に帰って悪い」とごまかす代わりに、「明日の朝、ここから続けます」と一言込めて帰る。それだけで、残る人の不安は消える。|What has changed is the direction of people’s fine consideration. Instead of fudging it with “Sorry to go first”, they leave with one line: “I’ll carry on from here tomorrow morning.” With that alone, the worry of those who stay disappears.
+早く帰る技術とは、逃げ足の速さではない。仕事を受け継げる形で置いていく、後始末の技術なのだ。|The art of leaving early isn’t speed of flight. It is the art of clearing up: leaving work in a form that can be taken over.
+?昔と今で、何が変わったか。|早く帰ることへの見方|鐘の鳴る時刻|新人の人数|仕事の量|昔は叱り、今は立てない社員を心配する.
+?筆者の言う「早く帰る技術」とは何か。|続きが分かるようにしておくこと|終業の鐘と同時に席を立つこと|上司に謝ること|仕事を人に押し付けること|受け継げる形で置いていく.
+@200 m|科学|lab,sensei|開け{たが最後}|Once opened
+その箱は、開け{たが最後}、二度と元に戻せない。地下に眠る遺跡のことだ。土から出た瞬間、色は失われ始める。|Once opened, that box can never be put back. I mean remains asleep under the ground. The moment they come out of the soil, their colours begin to be lost.
+だから、発見しても掘らない、という選択がある。未来の技術なら、壊さずに中を見られるかもしれないからだ。功を焦って掘り返せば、情報は永遠に滅びる。|So there is a choice: to find and not dig. For future technology may let us see inside without destroying it. Dig it up in haste for glory, and the information perishes for ever.
+根本にあるのは、「自分の代で答えを出さなくてよい」という考えである。整然と埋め戻された土は、次の世代への手紙なのだ。|At its root lies the thought that “the answer needn’t come in my generation”. The neatly refilled earth is a letter to the next.
+?遺跡を掘らない理由は何か。|将来もっとよい方法で調べられるから|掘り出した物を置く場所が足りないから|価値がないから|場所が分からないから|未来の技術なら、壊さずに中を見られる.
+?「次の世代への手紙」とは何のことか。|掘らずに残した遺跡|研究者が書いた本|遺跡から出た文字|新しい技術|埋め戻された土.
+@201 m|人|kafe,mei|悪い評判を信じる癖|Believing bad reviews
+人は、よい話より悪い話を重く見る{きらいがある}。好評が九十九あっても、不評が一つあれば、その店を避けてしまう。|People tend to give bad news more weight than good. With ninety-nine good reviews and one bad, we avoid the shop.
+危険を見逃さないために身に付いた癖だという。森で生き延びるには役立ったが、昼食を選ぶ時には、少々大げさだ。|It’s said to be a habit acquired so as not to miss danger. It served to survive in the forest, but for choosing lunch it’s a little excessive.
+試しに、書評で「退屈だ」と切り捨てられた小説を読んでみた。確かに、何も起こらない。だが、何も起こらない午後の美しさを、これほど書けた本を、私はほかに知らない。|As a test I read a novel which a review had dismissed as “boring”. True, nothing happens. But I know no other book that writes so well of the beauty of an afternoon on which nothing happens.
+?悪い話を重く見る癖は、なぜ身に付いたと言われるか。|危険を避けるため|安い店を選ぶため|本を楽しむため|人と仲良くするため|危険を見逃さないために.
+?筆者は「退屈だ」と言われた小説をどう思ったか。|静かな美しさがある|書評のとおり退屈だ|事件が多すぎる|読む価値がない|何も起こらない午後の美しさ.
+@202 l|管理組合御中|三〇二号室・佐野|夜中の物音|Noises at night
+突然のお手紙をお許しください。上の階の足音について、先日「迷惑{極まりない}」と申し上げた者です。|Please forgive this sudden letter. I am the one who said the other day that the footsteps upstairs were an utter nuisance.
+昨夜、雑談の折に管理人さんから、上の方が、寝たきりのお母様を夜通しお世話なさっていると伺いました。事情も察せず、体裁を気にして文句だけを書いた自分を、恥じております。|Last night, while chatting, I heard from the caretaker that the person above looks after a bedridden mother all night. I am ashamed of myself, who guessed nothing and only wrote complaints.
+苦情は、取り下げます。それから、差し支えなければ、日曜の買い物はこちらでお引き受けすると、お伝えいただけますか。|I withdraw my complaint. And, if it’s no trouble, would you tell them that I will take on the Sunday shopping?
+?佐野さんが苦情を取り下げたのはなぜか。|足音の理由を知ったから|足音が消えたから|引っ越すから|管理人に叱られたから|お母様を夜通しお世話なさっていると伺いました.
+?佐野さんは何を申し出ているか。|買い物を手伝うこと|母親の世話をすること|管理人を代わること|部屋を交換すること|日曜の買い物はこちらでお引き受けする.
+@203 m|自然|koen,sensei|川の{ごとく}働く|Working like a river
+川は、光の{ごとく}まっすぐには進まない。岩に当たれば曲がり、低い方を選び、遠回りを繰り返して海に着く。|A river does not go straight like light. Where it meets rock it bends, chooses the lower way, and by detour after detour reaches the sea.
+かつて、洪水を防ごうと、曲がった川をまっすぐに直す工事が各地で行われた。理屈の上では正しかった。水は早く流れたが、下流の町では、かえって水があふれやすくなった。|Once, to prevent floods, works to straighten winding rivers were carried out in many places. In theory it was right. The water ran faster, but in towns downstream it overflowed all the more easily.
+今、一部の川は、わざわざ元の曲線に戻されている。従来の「無駄」には、力を逃がす役目があったのだ。会議室で、時々この川のことを思い出す。|Now some rivers are being deliberately returned to their old curves. What had been thought waste had the role of letting force escape. In meeting rooms I sometimes think of these rivers.
+?川をまっすぐにした結果、何が起きたか。|下流で水があふれやすくなった|水の流れが遅くなって川が浅くなった|魚が増えた|海が遠くなった|かえって水があふれやすくなった.
+?最後の文で、筆者は何を言いたいのか。|無駄に見えるものにも役割がある|会議は早く終えるべきだ|会議室は川の近くがいい|理屈は常に正しい|「無駄」には、力を逃がす役目があった.
+@204 l|来場者の皆様|実行委員長・式部|不慣れな{こととて}|Being new to this
+初めての開催、不慣れな{こととて}、ご不便をおかけしましたこと、深くお詫びいたします。開場が四十分も遅れました。|It was our first time, and being new to it we caused you inconvenience, for which we apologise deeply. The doors opened as much as forty minutes late.
+しかしながら、列に並んでくださった皆様が、寒さの中で歌を歌い始めたと聞き、一同、涙が出ました。催し物より、列のほうが楽しかったというお声まで頂戴しています。|And yet we heard that those of you in the queue began to sing in the cold, and we were all moved to tears. Some even told us the queue was more fun than the event.
+来年も主催いたします。入場は早めますが、歌の時間も、式次第に加えるつもりです。|We will hold it again next year. We’ll open earlier, but we also mean to add time for singing to the programme.
+?主催者は何について謝っているか。|始まるのが遅れたこと|歌が下手だったこと|会場が狭かったこと|来年は開かないこと|開場が四十分も遅れました.
+?来年、新しく加えようとしているものは何か。|皆で歌う時間|長い列|寒さ対策|別の会場|歌の時間も、式次第に加える.
+@205 m|社会|mise,yui|買う{ことなしに}|Without buying
+着飾る楽しみを、服を買う{ことなしに}味わう人が増えている。友人同士で装飾品を交換したり、一着を四人で共有したりするのだ。|More people enjoy dressing up without buying clothes. Friends swap accessories, or share one outfit between four.
+購買をけなすつもりはない。ただ、買った瞬間の輝きは、驚くほど早く煙る。心理学では、手に入れた喜びが日常になる速さを、繰り返し確かめてきた。|I don’t mean to disparage buying. Only, the shine of the moment of purchase dulls surprisingly fast. Psychology has confirmed again and again how quickly the joy of getting becomes ordinary.
+借りた首飾りは、返す日が決まっている。だから、最後の日まで輝くのである。終わりを決める決断は、案外、贅沢なのかもしれない。|A borrowed necklace has a day to be returned. So it shines till the last. Deciding on an ending may, surprisingly, be a luxury.
+?借りた首飾りが輝き続けるのはなぜか。|返す日が決まっているから|高価だから|よく磨くから|四人で使うから|返す日が決まっている。だから….
+?筆者は買い物についてどう考えているか。|喜びは長続きしない|絶対にするべきではない|四人でするべきだ|早く決断するべきだ|買った瞬間の輝きは…早く煙る.
+@206 l|弟へ|姉・尊子|冷蔵庫の件|The fridge
+犬の番を頼んだだけなのに、犬は太り、鍵はなくなり、とうとう冷蔵庫まで壊れる{しまつだ}。何があったのか、順に説明しなさい。|All I asked was that you mind the dog, and the dog is fat, the key is gone and in the end even the fridge is broken. Explain in order what happened.
+ただし、犬が毎晩、あなたの足元で眠っていたことは、隣の方から聞きました。守衛のように、玄関を離れなかったことも。|However, I heard from next door that the dog slept at your feet every night. And that you, like a guard, never left the hall.
+修理代は、半分納めなさい。残りの半分は、犬が、うれしそうだった分です。尊い犠牲だと思うことにします。|Pay half the repair. The other half is for how happy the dog looked. I’ll consider it a noble sacrifice.
+?姉が修理代の半分を払うのはなぜか。|犬が喜んでいたから|自分が壊したから|弟にお金がないから|隣の人に頼まれたから|犬が、うれしそうだった分です.
+?姉の気持ちに最も近いのはどれか。|怒りながらも感謝している|弟が犬の世話をしなかったと思っている|犬を心配していない|隣の人に怒っている|She scolds, and lets half of it go.
+@207 m|くらし|heya,oba|よいこと{ずくめ}の日|A day of only good things
+朝から、よいこと{ずくめ}だった。宝くじが当たり、旧友から便りが届き、医者には「異常なし」と言われた。弾むような足取りで帰ると、妻が言った。「気味が悪いわね。」|From morning it was nothing but good things. I won on the lottery, a letter came from an old friend, and the doctor said “Nothing wrong”. I came home with a bounce in my step, and my wife said, “It’s creepy.”
+とかく人は、幸運が続くと、請求書が来るのを待つ。釣り合いを信じているのだ。だが、サイコロは前の目を覚えていない。よい日の次に、悪い日が来る義理はない。|People tend, when luck continues, to wait for the bill. They believe in balance. But dice don’t remember the last throw. A bad day has no duty to follow a good one.
+その夜、遠回りをして、少し高い菓子を買った。請求書は、自分で書くに限る。|That night I took the long way round and bought some rather expensive cakes. The bill is best written by oneself.
+?妻が「気味が悪い」と言ったのはなぜか。|よいことが続くと悪いことが来ると思うから|夫が何かを隠していると気づいたから|宝くじが偽物だから|菓子が高いから|幸運が続くと、請求書が来るのを待つ.
+?「請求書は、自分で書く」とは、ここではどういうことか。|自分から進んでお金を使うこと|借金を返すこと|医者に払うこと|妻に手紙を書くこと|He spends a little on his own terms.
+@208 l|編集者様|作家・川田|言わ{ずじまい}|Never said
+あの日、とっさに言えず、結局言わ{ずじまい}になったことを書きます。私の三作目を、「売れません」と突き返してくださって、ありがとうございました。|I write what I couldn’t say on the spot that day, and in the end never said. Thank you for handing back my third book with the words “This won’t sell”.
+周囲は皆、気兼ねをして「よかった」と言いました。私は賞を獲得した身だから、もう直されないのだと、寂しく思っていたのです。|Everyone around me held back and said “It was good”. I had won a prize, so I’d never be corrected again, I thought, and felt lonely.
+書き直した原稿を、同封いたします。まだ、土手の場面が弱いと、自分でも思います。どうか、特権などないものとして、お読みください。|I enclose the rewritten manuscript. The scene on the riverbank is still weak, I think myself. Please read it as if I had no privileges at all.
+?作家が編集者に感謝しているのはなぜか。|正直に評価してくれたから|賞が取れるように書き直してくれたから|賞をくれたから|原稿をほめてくれたから|「売れません」と突き返してくださって.
+?作家はこれから、どう扱われることを望んでいるか。|遠慮なく直してほしい|特別に扱ってほしい|すぐに出版してほしい|ほめてほしい|特権などないものとして、お読みください.
+@209 m|社会|heya,boy|孤独{すら}測る時代|Measuring loneliness
+歩数や睡眠はもちろん、孤独{すら}数字で測る時代になった。「週に何回、人と話しますか」。答えを入れると、点数が出る。|We have reached an age when not only steps and sleep but even loneliness is measured in numbers. “How many times a week do you talk to people?” Enter the answers, and out comes a score.
+孤立した人を早く見つけるために、取り組む価値はある。だが、週に一度しか話さない私の叔父は、点数の上では沈没寸前でも、毎朝、鳥に名前を付けて楽しんでいる。|It is worth doing, to find isolated people early. But my uncle, who talks only once a week, though by the score he is about to sink, enjoys himself each morning giving names to birds.
+孤立は外から見える。孤独は、本人にしか見えない。両者を取り違えた親切は、時に、静かな幸福を没収してしまう。|Isolation is visible from outside. Loneliness only the person can see. Kindness that mistakes the one for the other sometimes confiscates a quiet happiness.
+?叔父の例は何を示しているか。|人と話さなくても寂しいとは限らない|孤立した人は早く見つけなければならない|鳥は人の代わりになる|点数は正確だ|点数の上では沈没寸前でも…楽しんでいる.
+?筆者は孤独を測ることについてどう考えているか。|価値はあるが、限界もある|完全に無意味だ|もっと増やすべきだ|法律で決めるべきだ|取り組む価値はある。だが….
+@210 l|孫へ|祖母|聞く{そばから}|As soon as I hear it
+教わった{そばから}忘れてしまうので、電話の使い方を、また紙に書いてください。今度は、大きな字で。|As soon as I’m taught I forget, so please write out how to use the telephone again. In big letters this time.
+内緒ですが、本当は、もう使えるのです。度忘れのふりをすると、あなたが来てくれるでしょう。とんだ祖母だと、内心、笑っていますか。|It’s a secret, but really I can already use it. When I pretend it has slipped my mind, you come, don’t you? Are you laughing inside at what a grandmother you have?
+でも、交渉をしましょう。月に一度、顔を見せてくれたら、私も「忘れる」のをやめます。条約の印に、柿を送りました。|But let us negotiate. If you show me your face once a month, I’ll stop “forgetting”. As the seal of our treaty, I’ve sent persimmons.
+?祖母が使い方を忘れたふりをしたのはなぜか。|孫に会いたいから|電話が嫌いだから|字が小さいから|柿を送りたいから|ふりをすると、あなたが来てくれるでしょう.
+?祖母が提案している「条約」の内容は何か。|孫が月に一度会いに来ること|祖母が電話の使い方を覚え直すこと|祖母が毎月柿を送ること|祖母が字を習うこと|月に一度、顔を見せてくれたら.
+@211 m|仕事|seigyo,ken|急い{だところで}|Even if you hurry
+車で急い{だところで}、街中では、着く時刻は数分しか変わらないという。信号が、差を縮めてしまうからだ。|Even if you hurry by car, in town the time you arrive is said to change by only a few minutes. The traffic lights close the gap.
+製鉄所で四十年働いた人から、似た話を聞いた。若い頃は、早く冷まそうと風を当てた。だが、急に冷えた鉄は、見た目は同じでも、もろい。「鉄は、冷める時間も材料なんです。」|From a man who worked forty years at an ironworks I heard something similar. When young, he blew air on the iron to cool it fast. But iron cooled suddenly, though it looks the same, is brittle. “With iron, the time it takes to cool is an ingredient too.”
+何気ない一言だが、以来、返事を書く前に、一晩置くことにしている。|A casual remark, but since then I leave a letter overnight before I answer it.
+?鉄を急に冷やすとどうなるか。|壊れやすくなる|色が変わる|重くなる|強くなる|急に冷えた鉄は…もろい.
+?筆者は鉄の話から何を学んだか。|時間をかけることの大切さ|早く返事をすること|車を使わないこと|風を当てる方法|返事を書く前に、一晩置く.
+@212 m|文化|jinja,sensei|想像{だに}しなかった|Never even imagined
+百年前の人は、手のひらの板で世界中の人と話せるとは、想像{だに}しなかっただろう。では、私たちは、何を想像し損ねているのか。|People a hundred years ago can never even have imagined talking to the whole world on a slab in the palm. Then what are we failing to imagine?
+古い未来予想図を見ると、空飛ぶ車はあっても、台所に立つ父親は描かれていない。技術の変化は極端なまでに描けても、暮らしの「当たり前」が変わることには、気づきにくいのだ。|Look at old pictures of the future, and there are flying cars but no father standing in the kitchen. We can draw technical change to extremes, but find it hard to notice that the “of course” of daily life will change.
+有益な予想とは、何だか似通った未来の機械を並べることではない。今の常識のどれがナンセンスになるかを、問うことである。|A useful forecast isn’t lining up future machines that all look alike. It is asking which of today’s common sense will become nonsense.
+?古い未来予想図に欠けていたものは何か。|生活の習慣の変化|空飛ぶ車|新しい機械|極端な技術|台所に立つ父親は描かれていない.
+?筆者の言う「有益な予想」とは何か。|今の常識を疑うこと|機械の性能を当てること|過去を調べること|絵を上手に描くこと|今の常識のどれがナンセンスになるか.
+@213 l|合唱団の皆さん|指揮者・志村|一音{たりとも}|Not a single note
+一音{たりとも}間違えるな、とは言いません。間違えた音は、三十分で忘れられます。忘れられないのは、迷った音です。|I don’t say you mustn’t get a single note wrong. A wrong note is forgotten in half an hour. What isn’t forgotten is a hesitant one.
+昨日の三曲目、厳密には、音程は正確でした。にも関わらず、届かなかった。皆さんが、隣の人の声を確かめてから歌っていたからです。|In yesterday’s third song the pitch was, strictly, accurate. And yet it didn’t reach. That’s because you were singing after checking the voice next to you.
+入賞は志すものではなく、付いてくるものです。明日は、楽譜の微妙なニュアンスを忘れて、客席の一番後ろの、眠そうな人に向けて歌いましょう。|A prize isn’t something to aim for but something that follows. Tomorrow, forget the fine nuances of the score, and sing to the sleepy person at the very back.
+?指揮者は、昨日の三曲目の問題は何だと言っているか。|自信を持って歌わなかったこと|隣の人の声が大きくて聞こえなかったこと|声が大きすぎたこと|楽譜を忘れたこと|隣の人の声を確かめてから歌っていた.
+?明日、指揮者は何を求めているか。|客に届くように歌うこと|間違えないこと|必ず賞を取ること|楽譜を細かく守ること|一番後ろの、眠そうな人に向けて.
+@214 m|社会|mise,oba|持ち{つ}持たれ{つ}の値引き|Give-and-take discounts
+市場の値引き交渉は、勝ち負けではない。追い{つ}追われ{つ}の駆け引きに見えて、実は、持ち{つ}持たれ{つ}の関係を育てているのだ。|Bargaining at a market isn’t winning or losing. It looks like a chase to and fro, but in fact it grows a relationship of give and take.
+八百屋の主人は、熱意のある客には、形の悪い野菜をおまけに付ける。客は、雨の日も通うことで返す。運賃も賃金も上がる中、店が残った理由を聞くと、「計算できないものを、計算しなかったから」と言う。|The greengrocer throws in misshapen vegetables for a keen customer. The customer repays by coming on rainy days too. Asked why his shop survived while fares and wages rose, he says, “Because I didn’t count what can’t be counted.”
+未熟なトマトを二つもらった。三日待て、という意味である。|I was given two unripe tomatoes. It means: wait three days.
+?筆者は値引き交渉をどのようなものだと考えているか。|人との関係を育てるもの|客が必ず勝つもの|店が損をするもの|古くて無駄なもの|持ちつ持たれつの関係を育てている.
+?「計算できないもの」とは、ここでは何を指すか。|客との信頼|野菜の値段|店の家賃|運賃|The loyalty that comes back on rainy days.
+@215 l|町民の皆様|町長・望月|廃止か存続か|To close or keep
+賛成{であれ}反対{であれ}、来月の説明会に、ぜひお越しください。町営バスの廃止案について、ご意見を伺います。|Whether for or against, do come to next month’s briefing. We will hear your opinions on the proposal to end the town bus.
+赤字は年に八百万円です。ただし、この数字には、バスがなくなった場合に、病院へ通えなくなる方の費用が含まれておりません。それを逃したまま決めるのは、望ましくないと考えました。|The loss is eight million yen a year. However, this figure doesn’t include the cost to those who could no longer get to hospital if the bus went. I judged it undesirable to decide while missing that.
+会場までは、そのバスを終日無料で走らせます。まずは、乗ってみてください。|To get to the venue, that very bus will run free all day. First of all, please try riding it.
+?町長が問題だと考えているのは何か。|赤字の数字だけで決めること|病院へ行くバスの本数が少ないこと|バスが古いこと|病院が遠いこと|それを逃したまま決めるのは、望ましくない.
+?説明会の日、バスはどうなるか。|無料で乗れる|走らない|本数が減る|病院だけに行く|終日無料で走らせます.
+@216 l|卒業生一同へ|校長・恵|願っ{てやまない}|I never cease to wish
+皆さんの前途に幸多かれと、願っ{てやみません}。と、ここまでは、毎年同じ文章です。|I never cease to wish you all happiness in the days ahead. Up to here, it’s the same text every year.
+今年は、一つだけ加えます。三年間で最も著しい成長を見せたのは、優勝したチームではなく、敗北の翌朝、グラウンドを配分どおりに整備していた数名でした。名前は、本人たちが知っています。|This year I add just one thing. Those who showed the most remarkable growth in three years weren’t the team that won but the few who, the morning after a defeat, were tending the ground as assigned. They know who they are.
+恵まれた日には、人をいたわる余裕があります。恵まれない日に、それができるかどうか。私も、まだ練習中です。|On fortunate days one has room to be kind. Whether one can be so on unfortunate days: I, too, am still practising.
+?校長が最も成長したと考えているのはだれか。|負けた後も仕事を続けた生徒|優勝したチーム|成績が一番の生徒|毎年の卒業生|敗北の翌朝、グラウンドを…整備していた数名.
+?校長が伝えたいことは何か。|つらい時こそ人を思いやってほしい|努力すれば必ず優勝できると信じてほしい|文章を覚えてほしい|運動を続けてほしい|恵まれない日に、それができるかどうか.
+@217 m|文化|ryokan,staff|古さ{と相まって}|Together with its age
+この宿の廊下は、歩くと鳴る。建物の古さ{と相まって}、客は「味がある」と喜ぶ。だが、三代目の主人は、意図して直さずにいるのだという。|The corridor of this inn creaks when you walk. Together with the age of the building, guests delight in its “character”. But the third-generation owner says he leaves it unrepaired on purpose.
+足の運びで、客の具合が分かるからだ。昨夜より重い音なら、朝食を柔らかいものに替える。充実した設備では補えない、耳のもてなしである。|Because he can tell a guest’s condition by the footsteps. If the sound is heavier than last night, he changes breakfast to something soft. It is hospitality by ear, which no fine equipment can make up for.
+「いびきまで聞こえますけどね」と、彼は笑った。欠点を免れることはできない。使い道を、見つけるだけだ。|“I can hear the snoring too, though,” he laughed. Faults can’t be escaped. One only finds a use for them.
+?主人が廊下を直さないのはなぜか。|音で客の様子を知るため|古い建物は法律で直せないため|客が反対したため|歴史的な建物だから|足の運びで、客の具合が分かる.
+?筆者が言いたいことに最も近いのはどれか。|欠点も使い方で長所になる|古い建物は直すべきだ|設備は多いほどよい|客は音を嫌う|使い道を、見つけるだけだ.
+@218 m|仕事|kaigi,dai|三連休{とあって}|Being a long weekend
+三連休{とあって}、受け付けには長い列ができていた。その日、係は一人しかいなかった。|It being a three-day weekend, a long queue had formed at the counter. That day there was only one clerk.
+普通なら怒号が飛ぶところだ。だが彼女は、手を止めずに言い続けた。「あと八人です」「今、確認の電話をしています」。根拠のある言葉は、薬に似ている。列は長いまま、静かになった。|Normally there would be shouting. But she kept saying, without stopping her hands, “Eight more people”, “I’m making a call to check now.” Words with grounds are like medicine. The queue, still long, grew quiet.
+苦情を受け止める技術とは、頭を下げる角度ではないらしい。携わる仕事の「今」を、見せることなのだ。|The art of taking complaints, it seems, isn’t the angle of the bow. It is showing the “now” of the work you’re engaged in.
+?列が静かになったのはなぜか。|状況が分かって安心したから|三連休が終わって客が帰ったから|係が増えたから|薬をもらったから|「あと八人です」「今、確認の電話を」.
+?筆者によると、苦情を減らすのに大切なことは何か。|今の状態を伝えること|深く謝ること|早口で話すこと|休日に休むこと|「今」を、見せること.
+@219 l|夫へ|妻|孫のため{とあれば}|If it’s for the grandchild
+孫のため{とあれば}、あなたは何でも作るのですね。雨天でも庭で木を切り、裏返しに着たシャツにも気づかず、もう三日です。|If it’s for the grandchild, you’ll make anything, won’t you? Cutting wood in the garden even in the rain, not noticing your shirt is inside out: three days now.
+その木馬、少し揺らぎますよ。焦らないで、足を五ミリ削ってください。昔、あの子の父親に作った椅子も、同じ所が傾いていました。|That wooden horse wobbles a little. Don’t rush; plane five millimetres off the leg. The chair you once made for his father leaned in the same place.
+うぬぼれと言われるでしょうが、私の目は、生まれつき確かなのです。椅子は今も、台所で使っています。傾いたまま。|You’ll call it conceit, but my eye has been true from birth. The chair is still in use in the kitchen. Leaning as ever.
+?妻は木馬について何と言っているか。|足を少し削るとよい|もう捨てたほうがよい|色を塗るべきだ|雨の日に作るべきだ|足を五ミリ削ってください.
+?傾いた椅子を今も使っていることから、何が分かるか。|妻が夫の作った物を大切にしている|新しい椅子が買えない|妻が椅子に気づいていない|椅子が高価だった|She sees the fault and keeps it anyway.
+@220 m|文化|kafe,mei|声{といい}間{といい}|Voice and pause
+声{といい}間{といい}、その朗読は見事だった。読まれたのは詩ではない。家電の説明書である。|Voice and timing alike, that reading was superb. What was read was not a poem. It was the manual of an appliance.
+「本製品を、水の近くで、使用しないでください。」俳優が明朗な声で読むと、ただの注意が、まるで別れの手紙のように響いた。客席からは、すすり泣きさえ聞こえた。|“Please do not use this product near water.” Read in the actor’s clear voice, a mere caution rang like a letter of farewell. Even sobbing was heard from the seats.
+私たちは、言葉の意味に感動していると信じている。だが実は、その半分以上は、映像の後ろで流れる音楽のように、声に動かされているのかもしれない。会議の前に、試してみたい。|We believe that we are moved by the meaning of words. But perhaps more than half of it is that we are moved by the voice, like the music behind a film. I’d like to try it before a meeting.
+?俳優が読んだものは何か。|電気製品の説明書|別れの手紙|有名な詩|会議の資料|家電の説明書である.
+?筆者がこの体験から考えたことは何か。|人は声の力に動かされる|説明書は詩である|俳優は会議に出るべきだ|言葉の意味がすべてだ|半分以上は…声に動かされている.
+@221 m|仕事|ofisu,senpai|専門家{といえども}|Even an expert
+専門家{といえども}、間違える。むしろ、経験が長いほど、間違いに気づきにくいこともある。大空を何千時間も飛んだ操縦士が、目の前の警告を見落とした事故が、その証拠だ。|Even an expert makes mistakes. Indeed, the longer the experience, the harder it can be to notice one. Accidents in which a pilot with thousands of hours in the sky missed a warning before his eyes are proof.
+航空業界は、これを個人の責めにせず、副操縦士が「機長、おかしいです」と言える訓練を始めた。上下の壁が、安全を阻んでいたからである。|The airline industry did not blame the individual, but began training co-pilots to be able to say “Captain, something’s wrong”. For the wall between ranks had been blocking safety.
+おおげさに聞こえるかもしれないが、会議で新人が黙っている部屋は、少し高い所を飛んでいる。|It may sound exaggerated, but a room where the newcomers sit silent in meetings is flying rather high.
+?航空業界が始めたことは何か。|部下が意見を言う訓練|機長を減らすこと|機械を新しくすること|個人を罰すること|「機長、おかしいです」と言える訓練.
+?最後の文で、筆者は何を伝えたいのか。|意見が言えない職場は危険だ|新人は経験を積むまで黙っているべきだ|新人は黙っているべきだ|飛行機は安全だ|A silent crew is a crew at risk.
+@222 l|同期のみんなへ|入社三年目・平井|恥ずかしい{といったらない}|Utterly embarrassing
+昨日の発表、恥ずかしい{といったらなかった}。遅くとも五分で終わるはずの説明が、頭が麻痺して、二十分。しかも、資料が一枚、逆さまだった。|Yesterday’s presentation was mortifying beyond words. An explanation meant to end in five minutes at most took twenty, my brain numb. And one slide was upside down.
+落ち込んで席に戻ると、部長が言ったんだ。「逆さまの表を見て初めて、数字の傾斜に気づいた。来月、続きを頼む。」おだてられたのか、本気なのか、今も分からない。|I went back to my seat crushed, and the boss said: “Only on seeing the chart upside down did I notice how the figures slope. Do the follow-up next month.” Flattery or meant, I still don’t know.
+落ち着きのない僕の失敗が、皆の気休めになれば幸いです。|If my jittery failure is some comfort to you all, I’ll be glad.
+?発表で起きた失敗でないものはどれか。|部長が怒った|時間が延びた|資料が逆さまだった|頭が働かなくなった|The boss asked for a follow-up; he was not angry.
+?部長が逆さまの表について言ったことは何か。|新しい発見があった|見にくかった|作り直すべきだ|面白くなかった|逆さまの表を見て初めて…気づいた.
+@223 m|人|byoin,oba|忘れた{と思いきや}|You’d think she’d forgotten
+記憶の衰えた祖母は、私の名を忘れた{と思いきや}、時々、思いがけない形で呼ぶ。「おまけの子」。|My grandmother’s memory is failing. You’d think she had forgotten my name, but now and then she calls me by it in an unexpected form: “the bonus child”.
+意味が分からず、母に聞いた。三人目は無理だと医者に言われた後に、私が生まれたのだという。祖母はお宮に毎日通い、「おまけを頂いた」と近所中に触れ回ったそうだ。|Not understanding, I asked my mother. I was born, she said, after the doctor had told her a third was impossible. Grandmother had gone to the shrine every day, and went round the whole neighbourhood announcing, “We were given a bonus.”
+老衰は、覚えたことを新しい順に消していくという。最後まで残っている呼び名が、それだった。|Old age is said to erase what we’ve learned, newest first. The name that has stayed to the last was that one.
+?祖母はなぜ「おまけの子」と呼ぶのか。|思いがけず授かった大切な子だから|三人兄弟の中で一番体が小さいから|お宮で拾ったから|名前が覚えにくいから|「おまけを頂いた」と近所中に.
+?最後の文から、何が分かるか。|孫の誕生は祖母の深い喜びだった|祖母は新しいことのほうをよく覚えている|祖母は最近その名を付けた|母が祖母に教えた|What lasts longest lies deepest.
+@224 l|本社改革推進部様|支店・海老名|うちの支店{ときたら}|As for our branch
+うちの支店{ときたら}、外観は古く、エレベーターは止まり、会見用の部屋は物置です。改革の対象になるのも、当然かと存じます。|As for our branch, it looks old, the lift has stopped and the press room is a storeroom. I dare say it’s natural that it should be up for reform.
+ただ、離職した者が、七年間一人もおりません。待遇は、本社より劣ります。理由を調べましたところ、「階段で全員に会うから」という回答が、最多でした。|However, in seven years not one person has left. Conditions are poorer than at head office. When I looked into why, the most common answer was “because we meet everyone on the stairs”.
+エレベーターの修理は、急がなくて結構です。階段の電球だけ、至急お願いいたします。|There’s no hurry to repair the lift. Only the light bulbs on the stairs, please, urgently.
+?この支店で辞める人がいない理由は何だと考えられるか。|階段で顔を合わせる機会が多いから|給料が高いから|建物が新しいから|仕事が少ないから|「階段で全員に会うから」が最多.
+?海老名さんが本社に頼んでいることは何か。|階段の電球を替えること|エレベーターをすぐ直すこと|支店を閉めること|会見の部屋を作ること|階段の電球だけ、至急.
+@225 m|旅|eki,ekiin|駅員がいる{ところを見ると}|Judging by the stationmaster
+小さな駅に着いた。花壇が手入れされている{ところを見ると}、無人駅ではないらしい。だが、窓口には誰もいない。|I arrived at a little station. Judging by the tended flower bed, it seemed not to be unmanned. But there was no one at the window.
+ベンチの老人に聞くと、十年前に駅員はいなくなったという。「わしは、赴任したことのない駅長でね。」毎朝一番列車を見送り、時刻表を拭き、具合の悪い客を介抱する。誰に頼まれたわけでもない。|I asked an old man on the bench: the staff had gone ten years before. “I’m the stationmaster who was never appointed.” Each morning he sees off the first train, wipes the timetable, looks after anyone unwell. No one asked him to.
+奉仕、と言うと叱られた。「道楽だよ。」|When I called it service, he scolded me. “It’s a hobby.”
+?筆者が無人駅ではないと思ったのはなぜか。|花壇がきれいだったから|窓口に人がいたから|列車が多かったから|老人が制服を着ていたから|手入れされているところを見ると.
+?老人が「道楽だよ」と言ったのはなぜだと考えられるか。|好きでしているだけだと思っているから|本当は駅員として給料をもらっているから|給料をもらっているから|筆者をからかいたいから|He will not have it called a sacrifice.
+@226 m|文化|kafe,yui|結末が無料{とは}|The ending, for free!
+小説の結末を、無料で公開する{とは}。ある出版社の賭けに、業界は驚いた。冒頭ではない。最後の十ページである。|To publish a novel’s ending free of charge! The trade was astonished at one publisher’s gamble. Not the opening: the last ten pages.
+常識では、結末が分かれば読む気が失せる。ところが、売り上げは倍になった。「なぜこの人が、崖の上で笑っているのか」。読者は、答えではなく、道筋を買ったのだ。|By common sense, if you know the ending you lose the urge to read. Yet sales doubled. “Why is this person laughing on top of a cliff?” Readers bought not the answer but the way there.
+推理小説でも同じ手が使えるかは、まだ確定していない。ただ、人生も結末だけは全員が知っている。それでも、続きを読まずにはいられない。|Whether the same trick works for mysteries isn’t settled. But life, too, is a story whose ending everyone knows. Still, we can’t help reading on.
+?売り上げが伸びたのはなぜか。|そこに至る理由を知りたくなったから|無料の部分だけで満足できたから|冒頭が面白かったから|結末が変わったから|答えではなく、道筋を買った.
+?筆者が人生について述べていることは何か。|結末が分かっていても過程に意味がある|結末は変えられる|早く終わらせたい|だれも結末を知らない|それでも、続きを読まずにはいられない.
+@227 l|元部下の君へ|元上司・勝|若い{とはいえ}|Young though you are
+退職の知らせ、受け取った。若い{とはいえ}、もう履歴の一行を自分で選べる年だ。勝手だとは思わない。|I received word that you’re resigning. Young though you are, you’re old enough to choose a line of your own history. I don’t think it selfish.
+かつて、私も同じ年で辞表を書いた。机に入れたまま、三十年経った。勇気がなかったのではない。鍵をなくしたのだ。|I once wrote a letter of resignation at the same age. It has lain in my desk for thirty years. It wasn’t that I lacked courage. I lost the key.
+という冗談を、送別の席で言うつもりだったが、君は来ないそうだな。だから、ここに書いておく。活発に、宙返りでもするつもりでやれ。|That was the joke I meant to make at your farewell, but I hear you’re not coming. So I write it here. Go at it boldly, as if you meant to turn a somersault.
+?元上司は退職についてどう思っているか。|応援している|勝手だと怒っている|やめさせたい|うらやましくて許せない|勝手だとは思わない…活発に…やれ.
+?「鍵をなくした」とは、どのような言葉だと考えられるか。|辞められなかったことを隠す冗談|部下に机の鍵を捜させるための言葉|部下への注文|会社への苦情|という冗談を、送別の席で.
+@228 m|健康|byoin,staff|任せて{とばかりに}|As if to say “leave it to me”
+夜の病棟で、看護師が眠れない患者の横に、「任せて」{とばかりに}椅子を引いて座った。三分間、何も言わず、窓の外を見ていた。|On the ward at night, a nurse drew up a chair beside a sleepless patient, as if to say “Leave it to me”. For three minutes she said nothing and looked out of the window.
+過労が問題になる職場で、三分は長い。それでも、この病院が「座る看護」を始めてから、夜間の呼び出しは、かえって減ったという。立ったままの「大丈夫ですか」を、患者は会話と数えていなかったのだ。|In a workplace where overwork is an issue, three minutes is long. Even so, since this hospital began “sitting care”, calls in the night are said to have fallen. Patients hadn’t been counting a standing “Are you all right?” as a conversation.
+カルテには「変わりなし」とだけ書かれる。光沢のない、確かな仕事である。|The chart says only “No change”. Work without gloss, and sure.
+?「座る看護」の結果、どうなったか。|夜の呼び出しが減った|看護師の仕事が増えた|患者が増えた|会話がなくなった|夜間の呼び出しは、かえって減った.
+?それまで患者は「大丈夫ですか」をどう感じていたか。|会話だとは思っていなかった|忙しい中でよく話してくれると思っていた|とてもうれしかった|意味が分からなかった|会話と数えていなかった.
+@229 l|町内会の皆様|会長・隠岐|八十{ともなると}|When you get to eighty
+八十{ともなると}、会長の椅子は、座るより立つほうが大変です。慣例では、次の議案は会長が決めることになっておりますが、今回は、皆様にお任せいたします。|When one gets to eighty, the chairman’s chair is harder to get out of than to sit in. By custom the chairman decides the next proposal, but this time I leave it to you.
+元来、口を出すのが好きな男です。隠居すると言いながら、夏祭りには必ず関与するでしょう。そういう時は、遠慮なく、綿あめの係に回してください。|By nature I’m a man who likes to interfere. While claiming to be retired, I shall surely meddle in the summer festival. When I do, don’t hesitate to put me on candyfloss.
+鮮やかな引き際とは申せませんが、ともあれ、感無量です。|I can’t call it a brilliant exit, but in any case I am deeply moved.
+?会長がこの手紙で伝えていることは何か。|会長をやめること|祭りを中止すること|新しい慣例を作ること|議案に反対すること|隠居する・引き際.
+?会長は、祭りで口を出したらどうしてほしいと言っているか。|別の仕事を任せてほしい|意見に従ってほしい|家に帰してほしい|会長に戻してほしい|綿あめの係に回してください.
+@230 m|くらし|heya,haha|完璧とは言え{ないまでも}|If not perfect
+完璧とは言わ{ないまでも}、せめてきちっと片付けたい。そう思う人ほど、部屋が散らかっている。始める前に、疲れてしまうからだ。|If not perfectly, I’d like at least to tidy properly. The more people think so, the messier their rooms. They’re tired before they start.
+片付けの上手な友人は、「きっかり四分」しかしない。砂時計が落ちたら、途中でもきっぱりやめる。余暇を削らないから、毎日続く。続くから、結局は片付く。|A friend who’s good at tidying does exactly four minutes. When the sandglass runs out, she stops dead, even midway. It doesn’t eat into her leisure, so it goes on daily. Because it goes on, it gets tidy in the end.
+規定の時間を守るべきなのは、始める時ではなく、やめる時なのかもしれない。|Perhaps the time to be strict about is not when to start but when to stop.
+?片付けたいのにできない人は、どんな人か。|きちんとやろうとしすぎる人|物が多すぎて捨てられない人|物が少ない人|砂時計を持たない人|始める前に、疲れてしまう.
+?友人の方法の特徴は何か。|途中でも時間が来たらやめる|砂時計が落ちるまでに全部終わらせる|休日にまとめてする|人に手伝ってもらう|途中でもきっぱりやめる.
+@231 l|監督へ|元選手・浜辺|戻れ{ないものでもない}|I might come back
+休学してから、球を触っていません。ですが、条件次第では、戻れ{ないものでもありません}。生意気を承知で、三つ書きます。|Since taking leave from university I haven’t touched a ball. But depending on conditions, it isn’t impossible that I’d return. Knowing it’s cheeky, I’ll write three.
+一、給食のような弁当を、選手も食べられる量にすること。二、攻めの失敗を、怒鳴らないこと。三、浜辺で走る日を、残すこと。|One: make the packed lunches an amount players can actually eat. Two: don’t shout at failures in attack. Three: keep the day we run on the beach.
+究極を言えば、三つ目だけで構いません。あの日、監督が靴を脱いで一緒に走ったのを、僕は、忘れていないのです。|In the end, the third alone will do. I haven’t forgotten the day you took off your shoes and ran with us.
+?元選手が最も望んでいることは何か。|浜辺で走る日を残すこと|弁当を増やすこと|監督が辞めること|試合に勝つこと|三つ目だけで構いません.
+?元選手の気持ちはどう読み取れるか。|本当は戻りたい|二度と戻りたくない|監督を憎んでいる|球が嫌いになった|戻れないものでもありません: a shy yes.
+@232 m|社会|toori,clerk|涙{ながらに}|In tears
+記者会見で、社長が涙{ながらに}謝罪した。翌日、ある新聞は涙を、別の新聞は数字を、大きく載せた。|At a press conference the president apologised in tears. Next day one paper ran the tears large; another, the figures.
+共鳴しやすいのは、前者である。だが、緊急に知るべきなのは、なぜ事故が起き、どんな協定で防ぐのかだろう。涙は、業務の改善を約束しない。|It is the first that strikes a chord. But what we urgently need to know is surely why the accident happened and what agreement will prevent it. Tears don’t promise better practice.
+もちろん、感情と事実は共存できる。ただ、私は、記事に添えられた写真を一度隠してから読むことにしている。昔{ながらの}、祖父の読み方である。|Of course feeling and fact can coexist. But I make it a rule to cover the accompanying photo once before I read. It’s my grandfather’s way of reading, just as in the old days.
+?筆者が重要だと考えている情報は何か。|事故の原因と対策|社長の涙|写真の大きさ|新聞の名前|なぜ事故が起き、どんな協定で防ぐのか.
+?筆者が写真を隠して読むのはなぜか。|感情に引っ張られないため|写真があると記事が短くなってしまうため|字が小さいため|社長が嫌いなため|共鳴しやすいのは、前者.
+@233 l|社員の皆さん|創業者・富岡|失敗{なくして}|Without failure
+失敗{なくして}、今の会社はありません。などと言うと、立派に聞こえますが、当時は、ただ空腹でした。|Without failure, the company of today would not exist. That sounds fine, but at the time I was simply hungry.
+最初の印鑑を作る金もなく、契約書に、芋を彫って押したことがあります。取引先は、食い違う点をいくつも指摘した後、その芋の印だけは、褒めてくれました。|I hadn’t the money for a first seal, and once stamped a contract with one carved from a potato. The client, having pointed out any number of discrepancies, praised only that potato seal.
+勤勉は大切です。ですが、油断より禁物なのは、面白がる空間をなくすことです。来月、本社に、使い道を決めない部屋を一つ作ります。芋は、各自ご持参ください。|Diligence matters. But more to be avoided even than carelessness is losing the space to find things amusing. Next month we’ll make one room at head office with no fixed use. Please bring your own potatoes.
+?創業者が芋を使ったのはなぜか。|印鑑を買えなかったから|芋が好きだったから|取引先に頼まれたから|契約を断るためだったから|印鑑を作る金もなく.
+?新しい部屋を作る目的は何か。|自由な発想を大切にするため|芋を保存するため|契約をするため|社員を休ませないため|面白がる空間をなくすこと is what he fears.
+@234 m|科学|mirai,neko|断り{なしに}来る客|A guest who comes unasked
+群れで暮らす犬と違い、猫は君主も家来も持たない。飼育の歴史は長いが、「人が猫を飼い始めた」というより、猫が断り{なしに}住み着いた、と見る研究者もいる。|Unlike dogs, which live in packs, cats have neither lord nor vassal. They have long been kept, but some researchers see it less as people beginning to keep cats than as cats settling in without asking.
+穀物の倉に鼠が集まり、鼠を追って猫が来た。双方に都合がよかった。軽快な同盟である。|Mice gathered at grain stores, and cats came after the mice. It suited both sides. A light-footed alliance.
+九千年ほどの経過を経て、今、鼠のいない部屋で、猫は垂れた尻尾を振り、食事を待っている。契約は、いつ書き換えられたのだろう。|Some nine thousand years on, in rooms with no mice, the cat waits for its meal, waving a drooping tail. When, I wonder, was the contract rewritten?
+?一部の研究者は、猫と人の関係の始まりをどう見ているか。|猫のほうから近づいてきた|人が鼠を捕らせるために野生の猫を捕まえた|犬が連れてきた|君主が命じた|猫が断りなしに住み着いた.
+?「契約は、いつ書き換えられたのだろう」には、どんな気持ちが込められているか。|猫が働かずに食べていることへのおかしさ|猫への怒り|鼠への同情|契約書への不安|No mice left, and still the dinner comes.
+@235 l|文化財課御中|左官・大沢|この土地{ならではの}土|Clay only from here
+蔵の壁の修復に、他県の土をお使いになると伺い、筆を執りました。あの壁の色は、この土地{ならではの}ものです。|I hear you’ll use clay from another prefecture to restore the storehouse wall, so I take up my pen. The colour of that wall is one only this place has.
+昔から伝来の方法では、裏山の土を、三年寝かせてから塗ります。今から寝かせていては、工期に間に合わない。それは承知しております。|By the method handed down, the clay of the hill behind is laid to rest for three years before it’s used. If we began now it couldn’t meet the schedule. I’m well aware of that.
+実は、四年前から、頼まれもせずに寝かせてある土が、うちの庭にございます。漠然と、こんな日が来る気がしておりました。どうぞ、お問い合わせください。|The truth is that in my garden there is clay I’ve been resting for four years, unasked. I had a vague feeling that such a day would come. Please get in touch.
+?普通にすると、間に合わないのはなぜか。|土を三年寝かせる必要があるから|裏山の土は雨の多い年しか取れないから|職人がいないから|他県が遠いから|三年寝かせてから塗ります.
+?左官の申し出は何か。|準備しておいた土を使ってほしい|工事をやめてほしい|他県の土を買ってほしい|三年待ってほしい|四年前から…寝かせてある土が、うちの庭に.
+@236 m|人|heya,girl|言う{なり}泣いた|No sooner said than she cried
+「しくじった」と言う{なり}、娘は玄関で泣き出した。料理の試験で、塩と砂糖を間違えたという。|No sooner had she said “I blew it” than my daughter burst into tears in the hall. In a cookery exam she had mixed up the salt and sugar.
+私は慰めの言葉を探したが、父は違った。「どんな味だった」と聞いたのだ。娘は泣きながら、「……意外と、おいしかった」。|I searched for words of comfort, but my father didn’t. He asked, “What did it taste like?” Through her tears she said, “…Surprisingly nice, actually.”
+その夜、三人で同じものを作った。甘い焼き魚は、わが家の嗜好に合わず、しかし思考の役には立った。失敗を、結果ではなく、材料として扱う仕組みを、父は持っていたのである。|That night the three of us made the same thing. Sweet grilled fish wasn’t to our family’s taste, but it did serve our thinking. My father had a way of treating failure not as a result but as an ingredient.
+?祖父は、泣いている娘に何をしたか。|味について聞いた|叱った|慰めた|一人にした|「どんな味だった」と聞いた.
+?「失敗を材料として扱う」とはどういうことか。|失敗から新しいことを学ぶ|失敗を隠す|失敗した物を捨てる|失敗を人のせいにする|Not an end, but something to make things with.
+@237 l|娘へ|父|電話{なり}手紙{なり}|By phone or by letter
+電話{なり}手紙{なり}、方法は任せるから、無事だけは知らせなさい。愛想のない返事でも、構わない。|By phone or by letter, I leave the method to you; only let us know you’re safe. A curt reply is fine.
+下心を白状すると、母さんが、郵便受けを日に四回見に行くのを、見ていられないのだ。合間に洗濯をしているのか、洗濯の合間に見に行くのか、もう分からない。|To confess my ulterior motive: I can’t bear to watch your mother go to the letter box four times a day. Whether she does the laundry in between, or goes to look in between the laundry, I can no longer tell.
+なお、これは父親の自尊心にかけて言うが、私は、一日に二回しか見ていない。|And, I say this on a father’s pride: I myself look only twice a day.
+?父が娘に求めていることは何か。|無事を知らせること|家に帰ること|愛想よくすること|洗濯をすること|無事だけは知らせなさい.
+?最後の文から分かる父の気持ちは何か。|自分も心配している|郵便が嫌いだ|母に怒っている|娘に関心がない|“Only” twice a day gives him away.
+@238 m|勉強|kyositsu,boy|自分{なりに}まとめる|In your own way
+授業のノートを、先生の板書どおりに写す生徒と、自分{なりに}書き直す生徒がいる。美しいのは前者だ。だが、二週間後の試験では、後者が圧倒した。|Some pupils copy the board exactly; others rewrite it in their own way. The first is the more beautiful. But in an exam two weeks later, the second far outdid them.
+書き直すには、何を捨てるかを決めなければならない。その圧力が、理解を生む。当て字だらけの、呆気ないほど短いノートが、最も役に立つのである。|To rewrite, one must decide what to throw away. That pressure gives birth to understanding. Notes full of makeshift characters and almost disappointingly short are the most useful.
+ちなみに、この話を聞いた息子は、あっさり言った。「じゃあ、白紙が最強だね。」|By the way, my son, hearing this, said flatly, “Then a blank page is the strongest.”
+?成績がよかったのはどんな生徒か。|自分の言葉で書き直した生徒|きれいに写した生徒|何も書かなかった生徒|長く書いた生徒|後者が圧倒した.
+?書き直すことが理解につながるのはなぜか。|大切なことを選ぶ必要があるから|字がきれいになるから|時間がかかるから|先生が喜ぶから|何を捨てるかを決めなければならない.
+@239 l|隊員各位|隊長・荒木|非常時{にあって}は|In an emergency
+非常時{にあって}は、正しい命令より、早い命令が人を救う。先代の隊長は、そう教えました。私は、少し改めたいと思います。|In an emergency, a quick order saves people rather than a correct one: so the previous commander taught. I would like to amend it slightly.
+早い命令が荒っぽくならないのは、予め争いを済ませてあるからです。平時に、遠慮なく反対し合ってください。配慮は、訓練の日には要りません。|A quick order doesn’t turn rough only because the arguing has been done beforehand. In ordinary times, oppose one another without reserve. On training days, consideration isn’t needed.
+その代わり、出動の日、私が「右」と言ったら、右です。理由は、帰ってから、熱い茶を飲みながら話しましょう。|In return, on the day we’re called out, if I say right, it’s right. The reason we’ll discuss when we’re back, over hot tea.
+?隊長が普段の訓練で求めていることは何か。|意見を遠慮なく言うこと|命令に黙って従うこと|早く動くこと|お茶を用意すること|平時に、遠慮なく反対し合ってください.
+?出動の日にはどうするべきか。|すぐに命令に従う|理由を尋ねる|全員で話し合う|自分で決める|私が「右」と言ったら、右です.
+@240 m|社会|kafe,dai|昼食{に至っては}|As for lunch
+何事も効率よく、という友人は、移動中に仕事を済ませ、映画は倍の速さで見る。昼食{に至っては}、立ったまま、四分で終える。|A friend whose motto is efficiency in all things finishes work while travelling and watches films at double speed. As for lunch, he does it standing, in four minutes.
+いかにも有能そうだが、生かした時間で何をしているのか尋ねると、幾多の用事を挙げた末に、「疲れたから、寝ている」と答えた。|He looks thoroughly capable, but when I asked what he does with the time saved, he listed any number of errands and finally said, “I’m tired, so I sleep.”
+倍速で見た映画の題名を、彼は覚えていない。時間は、縮めると、味から先に消えるらしい。|He doesn’t remember the titles of the films he saw at double speed. Time, when shortened, seems to lose its flavour first.
+?友人は、節約した時間で何をしているか。|寝ている|映画を見ている|昼食を食べている|仕事を増やしている|「疲れたから、寝ている」.
+?「味から先に消える」とはどういう意味か。|経験の深さが失われる|食事がまずくなる|時間が足りなくなる|記憶がよくなる|He cannot even recall the titles.
+@241 m|仕事|mise,staff|箸の先{に至るまで}|Down to the chopstick tips
+その料理店は、箸の先の細さ{に至るまで}、客ごとに替えるという。手の大きさや、噛む力を、最初の茶の飲み方で見るのだそうだ。|That restaurant is said to vary, guest by guest, even down to the fineness of the chopstick tips. They read the size of the hand and the strength of the bite from how the first tea is drunk.
+驚くべき手法だが、客には何も知らせない。気づかれた時点で、もてなしは「上演」になってしまう、と店主は言う。守備に徹する野手のように、何も起こらないことを、生き甲斐にしているのだ。|An astonishing technique, but they tell the guests nothing. Once noticed, says the owner, hospitality becomes a performance. Like a fielder devoted to defence, he lives for nothing to happen.
+取材を終えて、ふと見ると、私の箸だけ、少し長かった。|The interview over, I happened to look: my chopsticks alone were a little longer.
+?店が客に説明しないのはなぜか。|知られると、もてなしが見せ物になるから|忙しいから|秘密の技術を守るため|客が怒るから|もてなしは「上演」になってしまう.
+?最後の文は何を示しているか。|筆者も気づかないうちにもてなされていた|店が箸を間違えた|筆者の箸は高価だった|取材が失敗した|He, too, had been read over the tea.
+@242 l|課長へ|諸君一同|出張{にかこつけて}|On the pretext of a trip
+先月、出張{にかこつけて}、課長が温泉に寄られた件、職員一同、存じております。領収書は除外してありましたので、職務上の問題はございません。|We, all your staff, are aware that last month, on the pretext of a business trip, you stopped at a hot spring. The receipt had been left out of the claim, so there is no official problem.
+助言を一つ申し上げます。次回は、有給をお取りください。課長が休まれないので、我々も、休みにくいのです。|We offer one piece of advice. Next time, please take paid leave. As you never take time off, we too find it hard to.
+土産の饅頭は、大変おいしゅうございました。所在を隠すおつもりなら、箱に温泉の名のないものを、お選びください。|The souvenir buns were delicious. If you mean to hide your whereabouts, please choose a box without the name of the hot spring on it.
+?部下たちが課長に求めていることは何か。|堂々と休みを取ること|領収書を出すこと|土産を増やすこと|出張をやめること|次回は、有給をお取りください.
+?部下たちは、なぜ温泉のことを知ったと考えられるか。|土産の箱に名前があったから|出張の領収書に温泉の代金が入っていたから|課長が話したから|一緒に行ったから|箱に温泉の名のないものを、お選びください.
+@243 m|人|byoin,chichi|想像に{かたくない}|Not hard to imagine
+突然の転勤で、友人もない町に来た新人の心情は、想像{にかたくない}。そう書きかけて、私は手を止めた。|The feelings of a new recruit suddenly posted to a town without a friend are not hard to imagine. I had begun to write that, and stopped.
+本当に、想像しただろうか。便利な言い回しは、想像を省くためにも使われる。頻繁に「お気持ちは分かります」と言う人ほど、相手に質問をしない。|Had I really imagined? A handy phrase is also used to skip the imagining. The more often people say “I know how you feel”, the fewer questions they ask.
+電話をして、聞いてみた。彼女は笑って言った。「やっと一人になれて、最高です。」真実は、たいてい、想像の隣の部屋にいる。|I telephoned and asked. She laughed: “I’m on my own at last. It’s wonderful.” The truth is usually in the room next door to what we imagine.
+?新人は実際にはどう感じていたか。|一人になれてうれしい|寂しくてつらい|仕事を辞めたい|友人に会いたい|「やっと一人になれて、最高です。」.
+?筆者が言いたいことは何か。|想像で済ませず、聞いてみるべきだ|転勤した人の寂しさを忘れてはいけない|転勤はよいことだ|電話は迷惑だ|便利な言い回しは、想像を省くためにも使われる.
+@244 l|会員各位|将棋クラブ会長|規則{に即して}|In line with the rules
+先日の対局で、九十歳の会員が、二時間の持ち時間を超えました。規則{に即して}申せば、負けです。|In the other day’s match, a ninety-year-old member went over the two-hour limit. Speaking in line with the rules, it is a loss.
+しかし、相手の小学生が、こう言いました。「途中で、薬を飲む時間がありました。それは、考える時間じゃないと思います。」ずばり、そのとおりです。|But his opponent, a primary-school child, said: “In the middle there was time for him to take his medicine. I don’t think that’s thinking time.” Exactly so.
+以後、服薬の間は時計を止める措置を取ります。なお、再開した対局は、小学生が勝ちました。手加減は、一切なかったそうです。|From now on, we shall stop the clock while medicine is taken. The resumed game, by the way, was won by the child. He showed, I hear, no mercy at all.
+?小学生の意見は何か。|薬を飲む時間は数えるべきではない|九十歳の人には持ち時間を長くするべきだ|時計は要らない|規則を守るべきだ|それは、考える時間じゃないと思います.
+?クラブはどのような変更をしたか。|薬を飲む間、時計を止める|持ち時間を増やす|年齢で分ける|子供の参加をやめる|服薬の間は時計を止める措置.
+@245 m|人|heya,ken|信ずる{に足る}友|A friend worth trusting
+聞く{にたえない}歌を、毎晩歌う隣人がいた。青春を音楽にかけ、生計を立てようと挑んでいるのだと、管理人から聞いた。|I had a neighbour who sang every night, songs not fit to be heard. He was staking his youth on music, trying to make a living at it, I heard from the caretaker.
+ある晩、歌が止んだ。静けさは、私が望んだもののはずだった。三日目、私は薬と蜜柑を持って、扉を叩いた。喉を痛めただけだった。|One night the singing stopped. The silence should have been what I wanted. On the third day I took medicine and mandarins and knocked at his door. He had only hurt his throat.
+あれから二十年、彼は今も、うまくない。だが、悪い知らせを最初に話す相手は、いつも彼だ。信頼する{に足る}人とは、音程の正しい人のことではない。|Twenty years on he is still no good. But the person I first tell bad news is always him. One worth trusting isn’t one who sings in tune.
+?歌が止んだ時、筆者はどうしたか。|心配して訪ねた|喜んでよく眠った|管理人に文句を言った|引っ越した|薬と蜜柑を持って、扉を叩いた.
+?筆者は隣人を今どう思っているか。|心から信頼している|歌が上手になったと思う|迷惑に思っている|もう忘れている|悪い知らせを最初に話す相手は、いつも彼.
+@246 l|兄へ|弟・岳|昔{にひきかえ}|Compared with then
+口の達者だった兄さん{にひきかえ}、僕は、親戚の集まりでお世辞の一つも言えない子供でした。覚えていますか。|In contrast to you, who were so quick with words, I was a child who couldn’t manage a single compliment at family gatherings. Do you remember?
+先月、父さんの手術の説明を聞いた時、兄さんは、一言も話しませんでしたね。代わりに、僕が質問をしました。切開の場所、日数、痛み。切実な時に限って、言葉は、僕のほうに来るようです。|Last month, when we heard the explanation of Father’s operation, you didn’t say a word. I asked the questions instead: where they’d cut, how many days, the pain. Only at pressing times, it seems, do words come to me.
+帰り道、兄さんは三回、「助かった」と言いました。お世辞ではないと、分かりました。|On the way home you said three times, “You saved me.” I could tell it wasn’t a compliment.
+?手術の説明の時、何が起きたか。|弟が兄の代わりに質問した|弟が難しい言葉を兄に説明した|弟が黙っていた|父が話した|代わりに、僕が質問をしました.
+?「お世辞ではないと、分かりました」から、何が読み取れるか。|兄が心から感謝していた|兄が医師の説明に満足していた|弟が兄を疑っている|兄が得意になっている|He was thanked, and it was meant.
+@247 m|仕事|ofisu,bucho|才能{にもまして}|Even more than talent
+才能{にもまして}大切なのは、前例を疑う力だと、この会社の採用係は言う。面接の前に、応募者は、わざと壊れた椅子のある部屋で待つ。|Even more important than talent is the power to doubt precedent, says this company’s recruiter. Before the interview, applicants wait in a room with a deliberately broken chair.
+座って転ぶ人、立って待つ人。どちらも普通に合格する。ただ、年に一人ほど、椅子を直す人がいる。もっと少ないのは、「なぜ直さないのですか」と受付に尋ねる人だ。|Some sit and fall; some stand and wait. Both pass as normal. But about one a year mends the chair. Rarer still is the one who asks reception, “Why don’t you mend it?”
+前途を決めるのは、先天的な能力だけではない。そこにある不便を、「そういうもの」と思わないことである。|It isn’t only innate ability that decides the way ahead. It is not taking the inconvenience before you as “just how things are”.
+?会社が壊れた椅子を置くのは何のためか。|応募者が不便にどう反応するかを見るため|応募者を減らすため|椅子を買う金がないため|けがの対応を見るため|前例を疑う力.
+?採用係が最も珍しいと言っているのはどんな人か。|直さない理由を聞く人|壊れた椅子を自分から直す人|立って待つ人|椅子を直す人|もっと少ないのは、「なぜ直さないのですか」.
+@248 l|受賞者より|農業・外山|光栄{の至り}|A great honour
+この度の賞、誠に光栄{の至り}に存じます。それゆえ、申し上げにくいのですが、賞状の名前が、違っております。|This prize is the greatest of honours to me. For that very reason it is hard to say, but the name on the certificate is wrong.
+「外山」が「外方」と書かれておりました。妻は「ひねくれ者だから、ぴったりだ」と申します。凶作の年にも、皆に背いて、新しい種を試し続けた男ですので。|“Toyama” was written with the characters for “soppo”, the way one looks when turning away. My wife says it suits me, contrary as I am; for I’m a man who, even in years of bad harvest, went against everyone and kept on trying new seed.
+お直しいただくには及びません。このまま、納屋の壁に掛けておきます。若気{の至り}で始めた米作りも、来年で五十年になります。|There’s no need to correct it. I’ll hang it as it is on the barn wall. The rice-growing I began in youthful folly will be fifty years old next year.
+?外山さんは賞状の間違いをどうすると言っているか。|そのまま飾る|直してもらう|送り返す|捨てる|このまま、納屋の壁に掛けておきます.
+?妻が「ぴったりだ」と言ったのはなぜか。|夫が人と違うことをする人だから|作物の出来が悪い年に賞をもらったから|名前が長いから|賞に満足していないから|皆に背いて、新しい種を試し続けた.
+@249 m|旅|hoteru,mei|贅沢{の極み}|The height of luxury
+贅沢{の極み}とうたう宿に泊まった。銀の匙、三種類の枕、専用の庭。だが、共稼ぎで疲れた私たちが、最も長く過ごしたのは、浴室の前の、冷たい床だった。|We stayed at an inn that billed itself as the height of luxury: silver spoons, three kinds of pillow, a private garden. But my wife and I, both weary from work, spent the longest time on the cold floor before the bathroom.
+湯上がりに、二人で並んで寝転んだのである。会話は、待望の夕食のことでも、台無しになった去年の旅のことでもなく、天井の染みが何に見えるか、だった。|After the bath we lay down side by side. We talked not of the long-awaited dinner, nor of last year’s ruined trip, but of what the stain on the ceiling looked like.
+対等に、くだらない話をする時間。それは、台本にも、料金表にも、なかった。|Time to talk nonsense as equals. It was in neither the script nor the price list.
+?二人が最も長く過ごした場所はどこか。|浴室の前の床|専用の庭|食堂|銀の匙のある部屋|浴室の前の、冷たい床だった.
+?筆者にとって本当の贅沢とは何か。|何でもない話をする時間|銀の匙と三種類の枕|高い料理|広い部屋|対等に、くだらない話をする時間.
+@250 l|劇団の皆|演出・沈|台詞{はおろか}|Let alone the lines
+本番で、台詞{はおろか}、自分の役の名前まで忘れた件、多数決で許すことになりました。賛成七、反対一。反対は、忘れた本人です。|Regarding the performance at which someone forgot not just the lines but even the name of their own part: by majority vote it is forgiven. For, seven; against, one. The one against is the culprit.
+あの長い沈黙の間、客席では、誰も立ち去りませんでした。瞬き一つせず、待っていた。計った者によれば、四十秒です。|During that long silence no one in the audience left. They waited without so much as a blink. By the count of someone who timed it, forty seconds.
+次の公演では、あの場面に、本当に四十秒の沈黙を入れます。達成できるかどうかは、忘れずにいられるかに、かかっています。|In the next show we’ll put a real forty-second silence in that scene. Whether we manage it depends on remembering not to forget.
+?反対に票を入れたのはだれか。|台詞を忘れた人|演出家|観客|時間を計った人|反対は、忘れた本人です.
+?演出家は失敗をどう生かそうとしているか。|沈黙を場面に取り入れる|台詞を忘れないように練習を増やす|役を替える|公演を中止する|本当に四十秒の沈黙を入れます.
+@251 m|社会|koen,clerk|入る{べからず}|Keep out
+「芝生に入る{べからず}」という看板を、公園の管理人が外した。代わりに、断面の図を立てた。芝の下で、根がどれほど短いかを示す絵である。|A park keeper took down the sign “Keep off the grass”. In its place he put up a diagram: a picture showing how short the roots are beneath the turf.
+断然、効いた。踏む人は、三分の一に減ったという。短気な命令は、読む人を子供扱いする。理由は、読む人を味方にする。|It worked decidedly better. Those treading on it are said to have fallen to a third. A short-tempered order treats the reader as a child. A reason makes the reader an ally.
+もっとも、図に見入って、つい芝生に入ってしまう人も、時折現れるそうだ。|Mind you, now and then someone gets so absorbed in the diagram that they step onto the grass.
+?管理人は何をしたか。|看板を図に替えた|芝生をなくした|命令を厳しくした|公園を閉めた|代わりに、断面の図を立てた.
+?図のほうが効果があったのはなぜか。|理由が分かって協力したくなるから|絵のほうが遠くからでもよく見えるから|字が読めない人が多いから|看板が小さかったから|理由は、読む人を味方にする.
+@252 l|着工を待つ皆様|橋梁課・木田|望む{べくもない}|More than we could hope
+一年での完成は、望む{べくもありません}。川の流れが変わるため、着手できるのは、水の少ない四か月だけなのです。|Completion in a year is more than we could hope for. As the river’s flow changes, we can only work in the four months when the water is low.
+迅速に、というご要望は承知しております。ですが、前の橋が落ちたのは、急いだからでした。私の父が、その現場におりました。|We are aware of your request for speed. But the last bridge fell because it was hurried. My father was at that site.
+三年、お待ちください。その間、渡し舟を出します。着席は六名まで。茶の間のような舟ですので、お菓子を、お忘れなく。|Please wait three years. Meanwhile we’ll run a ferry, seating up to six. It’s a boat like a living room, so don’t forget your sweets.
+?一年で完成できないのはなぜか。|工事のできる時期が限られているから|お金が足りないから|住民が反対しているから|働く人がいないから|着手できるのは、水の少ない四か月だけ.
+?木田さんが急がない理由として挙げているのは何か。|前の橋が急いだために落ちたこと|渡し舟があれば橋は必要がないこと|父が反対したこと|雨が多いこと|前の橋が落ちたのは、急いだから.
+@253 m|人|kyositsu,sensei|教師にある{まじき}一言|Unfit for a teacher
+「先生も、分かりません。」教師にある{まじき}発言だと、当時の私は思った。著名な大学を出た人が、直感で答えることさえせず、黒板の前で首をかしげている。|“I don’t know either.” A remark unbecoming a teacher, I thought at the time. A graduate of a famous university, not even answering by intuition, stood tilting her head before the blackboard.
+翌日、先生は三冊の著書を抱えて来た。「昨夜、調べました。三人とも、違うことを言っています。」教室に、不思議な興奮が広がった。|Next day she came carrying three books. “I looked it up last night. All three say different things.” A strange excitement spread through the classroom.
+答えのない問いに直面した大人を、私は初めて見たのだ。あの日から、学ぶことは、覚えることではなくなった。|It was the first time I had seen an adult face a question without an answer. From that day, learning was no longer memorising.
+?当時の筆者は、先生の言葉をどう思ったか。|教師にふさわしくない|正直で、かえって信頼できる|冗談だ|自分への問題だ|教師にあるまじき発言だと、当時の私は思った.
+?筆者の学びに対する考えはどう変わったか。|覚えるだけのものではないと分かった|早く答えることが大切だと分かった|本は信用できないと分かった|教師は必要ないと分かった|学ぶことは、覚えることではなくなった.
+@254 l|勤め先の皆様|陶器部・杉田|だめなら辞める{までです}|If not, I’ll simply go
+新しい釉薬の件、これで売れなければ、私が辞める{までです}。と、会議で告げましたが、撤回いたします。|Regarding the new glaze: if this doesn’t sell, I shall simply resign. So I announced at the meeting, but I withdraw it.
+冷淡な反応に、つい、意地を張りました。帰って妻に話すと、「あなたが辞めても、器は売れないわよ」と言われました。付け加える言葉もございません。|At the cold reaction, I dug my heels in. When I told my wife at home, she said, “Your resigning won’t sell the pots.” I have nothing to add.
+つきましては、試しに使ってくださる方を、十名募ります。割れたら割れたと、努めて正直に、教えてください。|I am therefore seeking ten people to try them out. If they break, please make every effort to tell me honestly that they broke.
+?杉田さんが取り消したのは何か。|仕事を辞めるという発言|新しい商品|会議の予定|妻との約束|私が辞めるまでです、と…撤回いたします.
+?杉田さんが今、求めているのはどんな人か。|使った感想を正直に言ってくれる人|売れなかった時に代わりに責任を取る人|代わりに働く人|釉薬を作れる人|割れたら割れたと…正直に、教えてください.
+@255 m|自然|koen,boy|泥{まみれ}の適性|A gift for mud
+泥{まみれ}で帰ってくる子を、昔の親は叱り、今の親は写真に撮る。それほど、泥が珍しくなったのだ。|A child who came home covered in mud was scolded by parents once; parents now take a photograph. So rare has mud become.
+土を手掛ける造園家によれば、よい土は、握ると固まり、つつくと崩れる。その手軽な見分け方を、彼は五歳で、無邪気に泥団子を作りながら覚えたという。教わったのではない。|According to a landscape gardener who works with soil, good soil holds when squeezed and crumbles when poked. That easy test he learned at five, innocently making mud balls. No one taught him.
+洗濯の手数を思えば、勘弁してほしいのも本音だろう。だが、服の汚れは一晩で落ち、手が覚えたことは、一生落ちない。|Thinking of the laundry, parents may honestly wish to be spared. But the dirt comes out in a night; what the hands have learned never comes out.
+?よい土の特徴は何か。|握ると固まり、つつくと崩れる|いつも固い|色が黒い|水を通さない|握ると固まり、つつくと崩れる.
+?筆者の考えに合うのはどれか。|泥遊びから学ぶことは大きい|泥で遊ばせるなら、安い服を着せるべきだ|写真を撮るべきだ|洗濯は親の仕事だ|手が覚えたことは、一生落ちない.
+@256 l|田園便り読者へ|移住者・村田|春{めく}頃に|As it turns to spring
+日差しが春{めいて}きました。都会から田園に転回して、一年です。奮闘の記録を、と頼まれましたが、奮闘したのは、主に隣の家の方々でした。|The sunlight has taken on a look of spring. It’s a year since I made my turn from the city to the country. I was asked for a record of my struggles, but it was mainly my neighbours who struggled.
+水道が凍れば、頼む前に人が来る。連休には、手分けして屋根を直してくれる。私は、お茶を入れる係です。|If the pipes freeze, people come before I ask. In the holidays they share out the work and mend my roof. I am in charge of tea.
+この暮らしが軌道に乗ったのは、「すみません」を「ありがとう」に替えた日からでした。謝られると、次に来にくいのだそうです。|This life got on track from the day I changed “I’m sorry” to “thank you”. When you’re apologised to, I’m told, it’s harder to come again.
+?「奮闘したのは、主に隣の家の方々」とはどういう意味か。|隣の人がたくさん助けてくれた|隣の人との付き合いに苦労した|隣の人も移住してきた|隣の人が記録を書いた|頼む前に人が来る.
+?暮らしがうまくいくようになったきっかけは何か。|お礼を言うようにしたこと|屋根を直したこと|お茶を習ったこと|都会に戻ったこと|「すみません」を「ありがとう」に.
+@257 m|仕事|mise,ken|味{もさることながら}|The taste, of course, but also
+この店は、味{もさることながら}、詫び方がいいと評判だ。運搬中に菓子の角が欠けると、割引ではなく、欠けた訳を書いた紙を添える。|This shop is known for its taste, of course, but also for the way it apologises. If a corner of a cake chips in transit, it doesn’t give a discount but adds a note saying how it chipped.
+「坂道で、猫が飛び出しました。悪者は、猫です。」客は笑い、中には、わざわざ欠けた品を頼む人まで現れた。|“On the hill, a cat jumped out. The villain is the cat.” Customers laugh, and some have even begun to ask for chipped ones on purpose.
+失敗を隠すと、信用が欠ける。語れば、物語が一つ増える。もちろん、猫が三週続けて飛び出した時は、さすがに配達係が呼び出されたそうだ。|Hide a mistake and trust chips. Tell it, and there’s one more story. Of course, when the cat had jumped out three weeks running, the delivery man was duly sent for.
+?商品が欠けた時、店は何をするか。|理由を書いた紙を付ける|おわびとして値段を少し下げる|新しい物と替える|黙って売る|欠けた訳を書いた紙を添える.
+?配達係が呼び出されたのはなぜだと考えられるか。|本当の理由を疑われたから|猫を助けて配達に遅れたから|客が減ったから|紙が足りなくなったから|猫が三週続けて飛び出した: too good to be true.
+@258 l|亡き友へ|北村|言ってくれればよかった{ものを}|If only you’d told me
+借金があると、一言言ってくれればよかった{ものを}。君の部屋を片付けながら、何度もそう思った。|If only you had said one word, that you had debts. I thought so again and again while clearing your room.
+発掘するように箱を開けると、僕宛ての、出さなかった手紙が七通あった。どれも、用件の手前で終わっていた。最後の一通には、蜂蜜の瓶の絵だけが描いてあった。|Opening boxes as if on a dig, I found seven letters to me, never sent. Each ended just short of the point. The last had only a drawing of a jar of honey.
+学生の頃、二人で一瓶を分け合ったね。発言の苦手な君が、これで伝わると思ったのなら、そのとおりだ。伝わったよ。遅すぎたのは、僕のほうだ。|As students we shared one jar between us. If you, who were so bad at speaking up, thought this would say it, you were right. It reached me. It was I who was too late.
+?七通の手紙に共通することは何か。|大切なことが書かれていない|借金の額が書いてある|蜂蜜の絵がある|出した日付がある|どれも、用件の手前で終わっていた.
+?北村さんの気持ちに最も近いのはどれか。|気づけなかったことを悔やんでいる|借金のことを隠していた友に怒っている|借金を返してほしい|手紙を捨てたい|遅すぎたのは、僕のほうだ.
+@259 m|くらし|densha,girl|座る{や否や}眠る人|Asleep on sitting down
+始発の電車で、座る{や否や}眠る人がいる。怠慢ではない。揺れと低い音が、眠りを誘うのだと説明される。|On the first train some people fall asleep the moment they sit. It isn’t laziness. The swaying and the low sound, it’s explained, invite sleep.
+不思議なのは、降りる駅で、必ず目を覚ますことだ。筋書きのあるシナリオのように、扉が開く直前に立ち上がる。しぶとい睡魔より、さらにしぶとい習慣が、体の中で起きているらしい。|What’s odd is that they always wake at their station. As if following a scripted scenario, they rise just before the doors open. A habit even more stubborn than stubborn sleep seems to stay awake inside the body.
+もっとも、終点で駅員に起こされる私には、この説を語る資格がない。|Though I, who am woken by the staff at the terminus, am not qualified to speak of this theory.
+?電車で眠くなる理由は何だと説明されているか。|揺れと低い音|疲れと空腹|暖かい席|朝の光|揺れと低い音が、眠りを誘う.
+?最後の文から、筆者について何が分かるか。|いつも乗り過ごしてしまう|駅で働いている|電車では眠らない|睡眠の研究をしている|終点で駅員に起こされる私.
+@260 l|集落の皆様|道路課・永田|私有地{ゆえに}|Because it is private land
+私有地{ゆえに}、これまで舗装できずにおりました十字路の先の道が、この秋、公道となります。|The road beyond the crossroads, which we had been unable to pave because it was private land, becomes a public road this autumn.
+終始反対なさっていた地主の大原様が、土地をお譲りくださいました。理由を伺うと、「孫の三輪車が、転んだ」とのことです。市の説得は十八年、三輪車は一日でした。|Mr Ohara, the landowner who had opposed it throughout, has made the land over. Asked why, he said, “My grandchild’s tricycle tipped over.” The city’s persuasion took eighteen years; the tricycle, one day.
+工事の周期は二か月、日曜は休みます。なお、大原様のご希望により、桜の根のところだけ、道が少し曲がります。|The works run in two-month cycles, with Sundays off. At Mr Ohara’s wish, the road bends a little only where the cherry’s roots are.
+?地主が考えを変えたきっかけは何か。|孫が道で転んだこと|市が高い金を払ったこと|桜が枯れたこと|工事が早く終わること|「孫の三輪車が、転んだ」.
+?道が少し曲がるのはなぜか。|桜の根を守るため|土地が足りないため|車の速度を落とすため|十字路があるため|桜の根のところだけ.
+@261 m|人|mise,haha|あの人{をおいて}|No one but her
+この味を継げるのは、あの人{をおいて}ほかにいない。店主がそう言った相手は、弟子ではなく、三十年通った客だった。|There is no one but her who can take over this taste. The person of whom the owner said so was not an apprentice but a customer of thirty years.
+作り方を、彼女は知らない。だが、塩が一つまみ足りない日も、店主が疲れていた日も、一口で言い当てた。疲労は、味に比例して現れるのだそうだ。|She doesn’t know how it’s made. But she could tell from one mouthful the day it was a pinch short of salt, or the day the owner was tired. Fatigue, she says, shows in the taste in proportion.
+昼飯だけを楽しみに出社していた会社員は、今、厨房に立つ。最初の客は、引退した店主である。「まだ、薄い。」|The office worker who went to work only for the lunch now stands in the kitchen. Her first customer is the retired owner. “Still too weak.”
+?店主が客を後継者に選んだのはなぜか。|味の違いがよく分かるから|店で長く働いて作り方を知っていたから|弟子がいなかったから|お金を持っていたから|一口で言い当てた.
+?最後の場面で、二人の関係はどう変わったか。|作る人と食べる人が入れ替わった|店主が客に料理を教えるようになった|二人とも店を辞めた|けんかをした|最初の客は、引退した店主.
+@262 l|部下一同へ|退任する部長|涙{を禁じ得ない}|I can’t hold back tears
+送別の映像を拝見し、涙{を禁じ得ませんでした}。ただし、半分は、笑い過ぎた涙です。私の「なるほど」を、百二十回つなげるとは。|Watching your farewell video I couldn’t hold back my tears. Half, though, were from laughing too much. To string together my “I see” a hundred and twenty times!
+不況の年も、過疎の支店でも、皆さんは不可欠な存在でした。それを、その時に言わなかったのが、唯一の不覚です。|In years of recession, in the branch where no one was left, you were indispensable. That I didn’t say so at the time is my one failing.
+「なるほど」は、正直に申せば、分かっていない時の口癖です。百二十回、分からないまま、皆さんを信じました。間違いでは、ありませんでした。|“I see”, to be honest, is what I say when I don’t understand. A hundred and twenty times, without understanding, I trusted you. I was not wrong to.
+?部長の「なるほど」は、本当はどんな時の言葉か。|理解できていない時|感心した時|怒っている時|話を終わらせたい時|分かっていない時の口癖です.
+?部長が後悔していることは何か。|感謝をその時に伝えなかったこと|部下を信じたこと|支店を閉めたこと|映像を見たこと|その時に言わなかったのが、唯一の不覚.
+@263 m|文化|jinja,mei|一体{を皮切りに}|Starting with one
+寺の仏像が、一体{を皮切りに}、次々と盗まれる事件があった。不動産のように登記もなく、持ち主が不明になりやすいのだ。|There was a case in which, starting with one, the Buddhist statues of temples were stolen one after another. Unlike real estate they aren’t registered, and their owners easily become unknown.
+そこで、ある町の高校生が、本物そっくりの複製を機械で作り、寺に納めた。素朴な疑問が残る。人々は、偽物に手を合わせるのか。|So high-school students in one town made exact copies by machine and gave them to the temples. A simple question remains: will people join their hands before a fake?
+半年後、複製の足元には、花が絶えなかったという。物体としては複製でも、祈りのほうは、すべて本物だったのである。|Half a year later, they say, there were always flowers at the feet of the copies. As objects they were copies; but the prayers were all real.
+?高校生が複製を作ったのは何のためか。|本物が盗まれるのを防ぐため|複製を寺に売って町の収入を増やすため|技術を自慢するため|古い仏像を捨てるため|次々と盗まれる事件…そこで.
+?筆者が伝えたいことは何か。|大切なのは祈る人の心だ|偽物に価値はない|仏像は売るべきだ|機械は信用できない|祈りのほうは、すべて本物.
+@264 l|班員各位|給食室・石川|反省{を踏まえて}|In light of what we learned
+先週の反省{を踏まえて}、カレーの分担を改めます。粉末の香辛料を、二人が別々に入れたことが、あの「記録的な辛さ」の原因でした。|In light of last week’s lessons, we’ll revise who does what for the curry. Two people each adding the powdered spice was the cause of that “record heat”.
+今後は、入れた人が、札を裏返します。文書での報告は要りません。湯気の中で、紙は役に立ちませんので。|From now on, whoever adds it turns over a tag. No written report is needed; in the steam, paper is no use.
+なお、六年生から、「またあれを」という要望が、十二件届いています。水をふんだんに用意した上で、年に一度、行事として検討中です。|By the way, twelve requests have come from the sixth years: “that one again”. With plenty of water laid on, we are considering it as a yearly event.
+?カレーが辛くなった原因は何か。|香辛料を二回入れたこと|水が少なかったこと|香辛料の種類を間違えたこと|六年生が作ったこと|二人が別々に入れた.
+?これからどうやって失敗を防ぐか。|札を使って入れたことを示す|報告書を書く|一人で全部作る|香辛料をやめる|入れた人が、札を裏返します.
+@265 m|自然|koen,sensei|避難{を余儀なくされる}|Forced to leave
+洪水で移転{を余儀なくされた}村が、六年後に戻ってきた。防火と治水の専門家が並べた方式の中から、村人が選んだのは、最も古い案だった。|A village forced by floods to move came back six years later. From among the schemes set out by experts in fire and flood, the villagers chose the oldest.
+家を高い石の上に載せ、軒に舟を吊るす。水を防ぐのではなく、水が来たら浮かぶのだ。封建の世から伝わる知恵だという。|Set the house on high stones and hang a boat from the eaves. Not to keep the water out but, when it comes, to float. It’s wisdom handed down from feudal times, they say.
+水の後の土は肥え、翌年は豊作だった。「川は、時々、借りた土地を見に来るだけ」と、村長は言う。|After the water the soil was rich, and the next year’s harvest was good. “The river just comes now and then to look at the land it has lent us,” says the headman.
+?村人が選んだ方法の特徴は何か。|水が来ることを前提にしている|堤防を高くして水を完全に止める|村を高い山に移す|最新の技術を使う|防ぐのではなく、水が来たら浮かぶ.
+?村長の言葉から分かる考え方はどれか。|土地は川からの借り物だ|川は敵だ|村は川を所有している|洪水は二度と来ない|借りた土地を見に来るだけ.
+@266 l|母校の後輩へ|卒業生・松永|反対{をものともせずに}|Undaunted by opposition
+周囲の反対{をものともせずに}進んだ、と紹介されましたが、訂正させてください。私は、大いに気にしました。|I was introduced as having gone ahead undaunted by the opposition around me, but let me correct that. I minded it a great deal.
+反対した一人が、募金箱を置いてくれました。もう一人は、綻びた旗を縫ってくれました。今思えば、あれは反対ではなく、心配だったのです。|One of those who opposed me put out a collection box. Another mended our fraying flag. Thinking of it now, it wasn’t opposition but worry.
+普遍の法則とまでは言いませんが、本当に無関心な人は、反対すらしません。反対されたら、まず、お茶に誘ってください。均衡を保つ重りは、たいてい、反対側にあります。|I won’t call it a universal law, but people who truly don’t care don’t even oppose you. If you’re opposed, first ask them to tea. The weight that keeps a balance is usually on the opposite side.
+?卒業生は、反対した人たちをどう理解しているか。|自分を心配してくれた人|自分の敵|無関心な人|お金が目的の人|あれは反対ではなく、心配だった.
+?後輩への助言は何か。|反対する人と話してみること|反対する人が諦めるまで進み続けること|反対されたらやめること|募金を集めること|反対されたら、まず、お茶に誘って.
+@267 m|人|kafe,chichi|本日{を以て}閉店|Closing as of today
+「本日{を以て}閉店します。」貼り紙の前で、常連が足を止めた。店主は、本音を隠して「年ですから」と笑った。|“We close as of today.” Before the notice the regulars stopped. The owner, hiding his true feelings, laughed: “It’s my age.”
+最後の客が、代金と一緒に、一枚の紙を置いた。「この店の本質は、珈琲ではなく、あなたが客の名を呼ばないことでした。名を呼ばれると、私は、部長に戻ってしまうので。」|The last customer left a paper with his money. “The essence of this shop wasn’t the coffee but that you never called a customer by name. When I’m called by name, I turn back into a department head.”
+店主は扉の札を裏返し、初めて、その人の名を呼んだ。もう、客ではなかったからである。|The owner turned the sign on the door and, for the first time, called him by name. For he was no longer a customer.
+?客がこの店を好んだ理由は何か。|名前を呼ばれず、自分に戻れたから|店主がいつも名前を覚えていてくれたから|値段が安かったから|店主が年を取っていたから|あなたが客の名を呼ばないこと.
+?店主が最後に名前を呼んだのはなぜか。|客と店主の関係が終わったから|代金が足りなかったから|名前を忘れそうだったから|部長だと知ったから|もう、客ではなかったから.
+@268 l|楽団員各位|作曲・真下|勝た{んがため}の音|Notes in order to win
+勝た{んがために}、難しい曲を選んだのは、私の誤りでした。楽譜を解剖するように練習しましたが、音が、一度も交わりませんでした。|It was my mistake to choose a difficult piece in order to win. We practised as if dissecting the score, but not once did our sounds meet.
+待ち合わせの時間に、誰かが口笛で吹いていた古い歌を、覚えていますか。気づくと、全員が加わっていました。しかも、笑っていました。|Do you remember the old song someone was whistling when we were waiting to meet? Before we knew it, everyone had joined in; what’s more, we were laughing.
+曲を替えます。三割増しで易しくなり、審査では、不利になるでしょう。それでも、次の練習が、私は、待ち遠しいのです。|I’m changing the piece. It’ll be thirty per cent easier and, with the judges, a disadvantage. Even so, I can hardly wait for the next practice.
+?作曲者は何を自分の誤りだと言っているか。|勝つために難しい曲を選んだこと|口笛で吹いた歌を練習に取り入れたこと|楽譜をなくしたこと|口笛を吹いたこと|難しい曲を選んだのは、私の誤り.
+?曲を替える理由は何か。|皆で楽しく音を合わせたいから|易しい曲のほうが審査で高く評価されるから|楽譜が高いから|時間がないから|全員が加わって…笑っていました.
+@269 m|旅|ryokan,oba|泣か{んばかりに}|As if about to weep
+泣か{んばかりに}頼まれ、予定のない駅で降りた。隣の席の老婦人が、「一人では、見落とすから」と言うのだ。|Begged by someone all but in tears, I got off at an unplanned station. The old lady in the next seat said, “On my own I’ll miss it.”
+着いたのは、丘の上の、真ん丸い池だった。五十年前、ここで見合いをし、お互いに気に入らず、池ばかり見ていたという。その相手と、四十年連れ添った。|We came to a perfectly round pond on a hill. Fifty years before, she’d had an arranged meeting here; neither had liked the other, and they had looked only at the pond. With that man she spent forty years.
+「変わったのは、池のほうね」と彼女は言った。変遷を知らない私には、ただ、きれいな池だった。だが、二人で見ると、確かに、見落とさずに済んだ。|“It’s the pond that has changed,” she said. To me, who didn’t know its history, it was just a pretty pond. But looking together, we surely did not miss it.
+?老婦人がここに来たかった理由は何か。|亡き夫と出会った場所だから|池が有名だから|宿があるから|見合いの相手を探すため|五十年前、ここで見合いをし.
+?「二人で見ると、見落とさずに済んだ」とは何を見落とさなかったということか。|場所に込められた思い出|五十年の間に変わった池の形|帰りの電車|丘への道|Not the pond, but what it meant to her.
+@270 l|見習い諸君|親方・見城|直さ{ずにはおかない}|I will have it put right
+手を抜いた仕事は、必ず直さ{ずにはおきません}。客に見えない裏側でも、です。卑しい仕事は、身なりより先に、釘の打ち方に出ます。|Slipshod work I will without fail have put right, even on the back where the customer can’t see. Base work shows in the way a nail is driven before it shows in the clothes.
+昨日、三番の棚を外したのは、私です。侮辱だと思ったなら、結構。その悔しさは、見積もりに載らない、いちばん高い材料です。|It was I who took down shelf number three yesterday. If you took it as an insult, good. That vexation is the most expensive material of all, and it never appears in an estimate.
+私の最初の棚は、師匠に七回外されました。八回目の棚は、今も、師匠の家にあります。外す口実が、見つからなかったそうです。|My first shelf was taken down by my master seven times. The eighth is still in his house. He couldn’t, he said, find an excuse to take it down.
+?親方が棚を外したのはなぜか。|仕事が雑だったから|客が断ったから|場所が違ったから|材料が安かったから|手を抜いた仕事は、必ず直さずにはおきません.
+?師匠の家に八回目の棚があることは、何を示しているか。|親方の仕事が認められた|師匠が弟子の棚を安く買ってくれた|親方が弟子をやめた|棚が外せないほど重い|外す口実が、見つからなかった.
+@271 m|仕事|ofisu,clerk|休ん{でもさしつかえない}|You may well rest
+「休ん{でもさしつかえありません}」という返事が、休みにくくさせることがある。許可であって、勧めではないからだ。|The answer “There’s no objection to your resting” can make it harder to rest. For it is a permission, not a recommendation.
+ある会社は、文面を「休んでください。会議は、こちらで無断で進めます」に替えた。無茶な冗談だが、取得率は上がった。自分がいないと空しい、という憧れを、軽く笑い飛ばしてくれるからだろう。|One company changed the wording to “Please rest. We’ll carry on with the meeting without your permission.” An outrageous joke, but more people took leave. Perhaps because it laughs off our longing to believe that without us all is empty.
+無能だから休むのではない。戻ってくる人だから、休めるのである。|One doesn’t rest because one is incompetent. One can rest because one is coming back.
+?「さしつかえありません」という返事の問題は何か。|積極的に勧めているように聞こえない|意味が分からない|命令に聞こえる|長すぎる|許可であって、勧めではない.
+?新しい文面が効果的だったのはなぜだと筆者は考えているか。|自分がいなくても大丈夫だと笑って思えるから|会議が減って、休んでも仕事が遅れなくなるから|罰がないから|給料が増えるから|軽く笑い飛ばしてくれる.
+@272 l|面会の皆様|療養所・森田|聞く{ともなく}|Half listening
+窓辺で、聞く{ともなく}鳥の声を聞いております。目途の立たぬ療養も、三年目。皆様の面会が、何よりの薬です。|By the window I’m half listening to the birds. My convalescence, with no end in sight, is in its third year. Your visits are the best medicine of all.
+一つ、申し入れをいたします。「早くよくなって」ではなく、「今日は何を見た」と聞いてください。前者には、返す言葉が、ないのです。後者なら、一時間でも話せます。|I have one request. Please ask not “Get well soon” but “What did you see today?” To the first I have no words to return. With the second I could talk for an hour.
+今朝は、雀が、面目なさそうに雨宿りをしておりました。誰{からともなく}、廊下で歌が始まりました。いい日です。|This morning a sparrow was sheltering from the rain, looking ashamed of itself. In the corridor, begun by no one in particular, a song started up. It’s a good day.
+?森田さんは面会の人に何を望んでいるか。|今日見たことを聞いてほしい|早く治るよう祈ってほしい|薬を持ってきてほしい|一時間以内に帰ってほしい|「今日は何を見た」と聞いてください.
+?「早くよくなって」と言われると困るのはなぜか。|どう答えればよいか分からないから|うそだと思うから|声が聞こえないから|何度も言われるから|前者には、返す言葉が、ない.
+@273 m|社会|heya,dai|電池が切れれ{ばそれまで}|If the battery dies
+どれほど便利な鍵でも、電池が切れれ{ばそれまでだ}。友人は、携帯電話で開く玄関の前で、一晩を明かした。|However handy a key, if the battery dies that’s that. A friend spent a night before a front door that opens with his phone.
+物好きな彼は、懲りずに予備を三つ買った。私は、隣の家に鍵を預けることを勧めた。機械の脆さを、機械で補うのは、どこか物足りない。|Curious fellow that he is, undaunted he bought three spares. I advised leaving a key with the neighbours. To make up for a machine’s frailty with a machine leaves something wanting.
+「隣と、もめたらどうする」「電池より、長持ちするように付き合うんだよ。」もはや、郷愁に聞こえるかもしれないが、停電の夜、点いていたのは、隣の蝋燭だった。|“And if I fall out with them?” “You get on with them so it lasts longer than a battery.” It may sound like nostalgia by now, but on the night of the power cut, what was alight was the neighbour’s candle.
+?筆者が友人に勧めたことは何か。|隣の人に鍵を預けること|電池が切れにくい鍵に替えること|鍵を替えること|引っ越すこと|隣の家に鍵を預けることを勧めた.
+?筆者が最も言いたいことは何か。|人とのつながりは機械より頼りになる|便利な機械ほど、予備を用意しておくべきだ|電池は三つ必要だ|停電は危険だ|停電の夜、点いていたのは、隣の蝋燭.
+@274 l|兄へ|妹・夕子|周囲の心配{をよそに}|Heedless of our worry
+周囲の心配{をよそに}、七十歳で自動二輪の免許を取ったと聞きました。月賦で買ったそうですね。優位に立ったつもりでしょうが、私は去年、空を飛ぶ免許を取りました。|I hear that, heedless of everyone’s worry, you’ve got a motorcycle licence at seventy. On monthly payments, they say. You must think you have the upper hand, but last year I got a licence to fly.
+子供の頃から、兄さんのすることを、模倣してきました。木登りも、家出も。心配を和らげる方法も、兄さんから教わったのです。必ず、夕暮れまでに帰ること。|Since childhood I’ve copied what you do: climbing trees, running away from home. How to ease people’s worry I learned from you too: always be home by dusk.
+次の日曜、上を見てください。手を振ります。|Next Sunday, look up. I’ll wave.
+?妹が去年したことは何か。|飛行の免許を取った|自動二輪を買った|家出をした|木に登った|空を飛ぶ免許を取りました.
+?兄から教わった「心配を和らげる方法」とは何か。|暗くなる前に帰ること|行き先を家族に詳しく伝えること|月賦で買うこと|手を振ること|必ず、夕暮れまでに帰ること.
+@275 m|人|kafe,oba|約束した{手前}|Having promised
+孫に「泳げる」と言った{手前}、今更、泳げないとは言えない。六十八歳の知人は、密かに教室に通い始めた。|Having told her grandchild “I can swim”, she could hardly say now that she can’t. A sixty-eight-year-old friend secretly began lessons.
+浴室で息を止める練習をし、用品を洗濯物の下に隠した。要するに、うそをついたのだが、彼女はそれを、「少し早めに言っただけ」と呼ぶ。|She practised holding her breath in the bath, and hid her kit under the laundry. In short she had lied, but she calls it “just saying it a little early”.
+夏、海で、彼女は十五メートル泳いだ。孫は言ったそうだ。「おばあちゃん、下手だね。」予感はあったという。見栄は、時に、人を前へ押す。|In summer, in the sea, she swam fifteen metres. The grandchild said, I hear, “Granny, you’re bad at it.” She’d had a feeling. Vanity sometimes pushes us forward.
+?知人が水泳を習い始めたのはなぜか。|泳げると言ってしまったから|海で孫の安全を守りたいと思ったから|孫に頼まれたから|海の近くに住むから|孫に「泳げる」と言った手前.
+?筆者は知人のうそをどう見ているか。|努力のきっかけになったと認めている|許せないと怒っている|孫に謝るべきだと思っている|無意味だったと思っている|見栄は、時に、人を前へ押す.
+@276 l|来場の皆様|版画家・利根|うれしい{限りです}|I couldn’t be happier
+雨の中のご来場、うれしい{限りです}。八十年描いて、初めての個展となりました。楽観的な性格ゆえ、「まだ早い」と、思い続けておりました。|I couldn’t be happier that you came through the rain. After eighty years of drawing, this is my first solo show. Being an optimist, I had gone on thinking it was still a little early.
+絵に値段は付けておりません。お気に召した一枚の前で、ランプを点けてください。最も長く灯った絵を、最後の日に、その方にお渡しします。|The pictures have no price. Please switch on the lamp in front of the one you like. On the last day, the picture lit longest will be given to the person who lit it.
+理性的な計算ではありません。ですが、この年になると、絵の利息は、見られた時間で受け取りたいのです。|It isn’t a rational calculation. But at this age I’d like to receive the interest on my pictures in time spent looking.
+?絵はどうやって渡されるか。|長く見てくれた人に無料で渡す|最も高い値段を付けた人に売る|くじで決める|家族に残す|最も長く灯った絵を…お渡しします.
+?「絵の利息は、見られた時間で受け取りたい」とはどういう意味か。|お金より、じっくり見てもらえることがうれしい|絵の値段が上がるまで、売らずに待ちたい|銀行に預けたい|見る人からお金を取りたい|Time spent looking is his reward.
+@277 m|仕事|eki,ekiin|誰が何と言おう{とも}|Whatever anyone says
+誰が何と言おう{とも}、発車の前に一度、振り返る。旅客の安全のためだと、規則にはある。だが、その車掌の理論は、少し違った。|Whatever anyone says, before departure he looks back once. It’s for passengers’ safety, the rule says. But this conductor’s theory was a little different.
+「走ってくる人は、見えません。見えるのは、走るのを諦めた人です。」その人のために、三秒だけ待つ。定時と両立する、ぎりぎりの長さだという。|“You can’t see people who are running. What you see is people who’ve given up running.” For them he waits just three seconds. It’s the very most that can be reconciled with being on time.
+ルーズだと叱られたこともある。しかし、その三秒に乗った一人が、今の彼の妻である。|He has been told off as sloppy. But one person who boarded in those three seconds is now his wife.
+?車掌が三秒待つのは何のためか。|走るのを諦めた人を乗せるため|走ってくる人が転ばないように注意するため|規則を破るため|妻を探すため|その人のために、三秒だけ待つ.
+?車掌の行動について正しいのはどれか。|時刻を守れる範囲で待っている|いつも電車を遅らせている|規則に反している|だれにも叱られたことがない|定時と両立する、ぎりぎりの長さ.
+@278 l|新人諸君|稽古場主・大石|これくらいで泣く{ようでは}|If you cry at this
+これくらいで泣く{ようでは}、舞台には立てない。昔、私はそう怒鳴られ、反感を力に変えて、今日まで来ました。|If you cry at this much, you’ll never stand on a stage. That is how I was shouted at long ago; I turned resentment into strength and have come this far.
+ですから、同じことを諸君に言うつもりでした。昨日、腫れた目で、それでも原っぱで一人、台詞を繰り返す者を見るまでは。|So I intended to say the same to you; until yesterday, when I saw one of you, eyes swollen, alone in the field and still repeating the lines.
+泣いて、続ける。それは、泣かずに耐えた私より、ずっと強い。腹立ちまぎれの教えは、私の代で終わりにします。明日は、九時に。目は、冷やしておきなさい。|To cry and go on: that is far stronger than I, who bore it without crying. Teaching out of temper ends with my generation. Tomorrow at nine. Put something cold on your eyes.
+?稽古場主の考えが変わったのはなぜか。|泣いても練習を続ける人を見たから|自分も昔、原っぱで一人で泣いていたから|昔の先生に会ったから|新人が辞めたから|それでも原っぱで一人、台詞を繰り返す者.
+?稽古場主がこれからやめることは何か。|感情に任せて怒鳴る指導|朝の練習|舞台に立つこと|台詞の練習|腹立ちまぎれの教えは…終わりに.
+@279 l|旅を終えるあなたへ|日本語の旅|作法{に則って}|According to custom
+作法{に則って}、最後の手紙は、拝啓で始めるべきなのでしょう。ですが、久しい友に書くように、書きます。|According to custom, a last letter ought to begin with “Dear Sir or Madam”. But I will write as one writes to an old friend.
+最初の駅で、あなたは「あ」を引っ掻くように書いていました。左利きの子供のように、ぎこちなく。汗びっしょりで、ひたすら前を向いて。|At the first station you wrote あ as if scratching it, awkward as a child with a pen in the wrong hand. Soaked in sweat, you looked only ahead.
+今、あなたは、この手紙を読んでいます。何気ないことですが、日頃の一歩が、これほど比重の大きいものだったと、後で気づくでしょう。旅は、ここで終わります。言葉は、ここから始まります。|Now you are reading this letter. It seems a small thing, but later you’ll see how much weight each daily step carried. The journey ends here. The words begin here.
+?この手紙は、だれに宛てて書かれているか。|日本語を学んできた人|左利きの子供|昔の駅員|手紙を書く先生|旅を終えるあなたへ.
+?最後の二文が伝えていることは何か。|これからが、日本語を使う本番だ|旅が終わっても、毎日手紙を書いてほしい|旅は失敗だった|手紙を返してほしい|言葉は、ここから始まります.
