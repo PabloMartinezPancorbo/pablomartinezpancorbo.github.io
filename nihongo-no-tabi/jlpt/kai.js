@@ -1,12 +1,13 @@
 // The sword's true self: what each blade turns into while it is released. A solid heart, and round it an edge that moves: waves, flames, lightning, wind, frost, petals, moons or northern lights.
 import * as T from './vendor/three.module.min.js';
-import { RELIC } from './relics.js?v=1';
+import { edged } from './gear.js?v=18';
+import { RELIC } from './relics.js?v=2';
 const PI = Math.PI, V = (...a) => new T.Vector3(...a);
 // k: which edge (see the shader); w: how wide it stands; n: how strong the solid part glows
 export const KAI = { mizu: { k: 0, w: .34 }, honoo: { k: 1, w: .42 }, kaminari: { k: 2, w: .34 }, kaze: { k: 3, w: .4 }, yuki: { k: 4, w: .3 }, hana: { k: 5, w: .42 }, tsuki: { k: 6, w: .4 }, hikariken: { k: 7, w: .36 }, katana: { k: 8, w: .26 }, tsue: { k: 9, w: .26 }, bokuto: { k: 9, w: .3 }, mukade: { k: 10, w: .36, L: 1.3 }, tsugi: { k: 11, w: .3, L: 1.16 } };
 export const LONG = 1.62;
 // the heart of the blade, along -z from the hand. The edge looks down (-y)
-const steel = (k, c, r = .03, bend = .1, L = LONG) => { k.tube([[0, 0, .14], [0, 0, -.12]], .027, '#1a1428', { n: 6 }); for (let i = 0; i < 6; i++) k.ring(.029, .007, c[1], { p: [0, 0, .11 - i * .042], r: [0, i % 2 ? .5 : -.5, 0], n: 10 }); k.tube([[0, 0, -.14], [0, .012, -L * .35], [0, bend * .5, -L * .7], [0, bend, -L]], r, c, { n: 26, k: [.55, 1, 1], glow: .55 }).cone(r * .95, .13, c[1], { p: [0, bend + .012, -L - .055], r: [-PI / 2 + .14, 0, 0], k: [.55, 1, 1], n: 8, glow: .7 }) };
+const steel = (k, c, r = .03, bend = .1, L = LONG) => { k.tube([[0, 0, .14], [0, 0, -.12]], .027, '#1a1428', { n: 6 }); for (let i = 0; i < 6; i++) k.ring(.029, .007, c[1], { p: [0, 0, .11 - i * .042], r: [0, i % 2 ? .5 : -.5, 0], n: 10 }); const h = r * 1.5, y = u => bend * u * (.35 + .65 * u), t = u => u < .92 ? 1 : Math.sqrt(Math.max(0, 1 - ((u - .92) / .08) ** 2)); edged(k, { a: .14, L: L + .1, w: r * .8, back: u => y(u) + h * t(u), edge: u => y(u) - h * (1 + .35 * Math.sin(u * PI)) * t(u) + (1 - t(u)) * h, c, shine: [c[1], '#ffffff'], glow: .7 }); return k };
 const crown = (k, n, r, col, f) => { for (let i = 0; i < n; i++) { const a = i / n * PI * 2; f(Math.cos(a) * r, Math.sin(a) * r, a, i) } };
 export const HEART = {
   mukade: k => RELIC.mukade.blade(k, 1), tsugi: k => RELIC.tsugi.blade(k, 1),
@@ -23,13 +24,13 @@ export const HEART = {
   // a crescent as long as his arm, held at its lower horn
   tsuki: k => { k.tube([[0, 0, .14], [0, 0, -.18]], .027, '#1a1040', { n: 6 }); const P = Array.from({ length: 15 }, (_, i) => { const a = -.15 + i / 14 * 2.75; return [0, .62 - Math.cos(a) * .72, -.2 - Math.sin(a) * .78 - i * .035] }); for (let i = 0; i < 14; i++) { const w = Math.sin((i + .6) / 14.2 * PI) * .085 + .012, [, a, b] = P[i], [, c, d] = P[i + 1]; k.box(.03, w, Math.hypot(c - a, d - b) + .02, ['#a07aff', '#fffbe0'], { p: [0, (a + c) / 2, (b + d) / 2], r: [Math.atan2(c - a, -(d - b)), 0, 0], glow: .7 }) } k.ring(.09, .015, '#fff6c8', { p: [0, 0, -.16], n: 24, glow: .6 }) },
   // three bars of light side by side
-  hikariken: k => { k.tube([[0, 0, .14], [0, 0, -.16]], .032, ['#0c0a16', '#3a3658'], { n: 6 }); for (const [y, c, L] of [[-.055, '#ff2fa8', 1.35], [0, '#eaffff', 1.7], [.055, '#24f0ff', 1.35]]) k.tube([[0, y, -.18], [0, y * 1.4, -L]], .016, [c, '#ffffff'], { n: 4, glow: 1 }); k.box(.05, .26, .05, ['#1a1630', '#5a5488'], { p: [0, 0, -.17] }) },
+  hikariken: k => { k.tube([[0, 0, .14], [0, 0, -.16]], .032, ['#0c0a16', '#3a3658'], { n: 6 }); for (const [y, c, L] of [[-.055, '#ff2fa8', 1.35], [0, '#eaffff', 1.7], [.055, '#24f0ff', 1.35]]) edged(k, { a: .18, L, w: .012, back: u => y * (1 + .4 * u) + .021 * (u > .94 ? (1 - u) / .06 : 1), edge: u => y * (1 + .4 * u) - .021 * (u > .94 ? (1 - u) / .06 : 1), c: [c, c], shine: [c, '#ffffff'], glow: 1 }); k.box(.05, .26, .05, ['#1a1630', '#5a5488'], { p: [0, 0, -.17] }) },
   // long, black at the back and white at the edge, with a red cord
   katana: k => { steel(k, ['#101018', '#5a5a78'], .038, .14, 1.78); k.tube([[0, -.03, -.16], [0, -.018, -.62], [0, .03, -1.2], [0, .1, -1.76]], .014, ['#dfe8ff', '#ffffff'], { n: 24, glow: .9 }); k.box(.16, .16, .02, ['#1a1428', '#e2b04a'], { p: [0, 0, -.14], r: [0, 0, PI / 4] }); for (const a of [-1, 1]) k.tube([[a * .02, 0, .14], [a * .06, -.12, .2], [a * .04, -.32, .26]], .012, ['#e8403a', '#8f1020'], { n: 9, sway: .06, hang: true }) },
   // still a stick. A very big one
   tsue: k => { k.tube([[0, 0, .16], [.02, .01, -.5], [-.03, .06, -1.1], [.02, .16, -1.7]], .042, ['#4a2e1a', '#9a7248'], { n: 20 }); for (let i = 0; i < 6; i++) { const z = -.35 - i * .24, s = i % 2 ? 1 : -1; k.tube([[0, .03, z], [s * .1, .12, z - .1], [s * .2, .16, z - .22]], .015, ['#4a2e1a', '#9a7248'], { n: 7 }); for (let j = 0; j < 3; j++) k.blob(.05, ['#3a8a3a', '#b8e07a'], { p: [s * (.14 + j * .04), .14 + j * .02, z - .14 - j * .05], k: [1, .35, 1.6], d: 1, sway: .04 }) } },
   // the wooden sword remembers the shrine tree: rope, and white paper streamers
-  bokuto: k => { k.tube([[0, 0, .16], [0, 0, -.5], [0, .04, -1.05], [0, .14, -1.62]], .04, ['#8a5428', '#f0c890'], { n: 20, k: [.6, 1, 1] }); for (let j = 0; j < 3; j++) { const z = -.3 - j * .4, y = .01 + j * .035; k.ring(.052, .02, ['#c8b070', '#fff0c0'], { p: [0, y, z], n: 16 }); for (const s of [-1, 1]) for (let i = 0; i < 3; i++) k.box(.05, .06, .006, '#ffffff', { p: [s * (.06 + (i % 2) * .025), y - .06 - i * .055, z], r: [0, 0, s * .5 * (i % 2 ? 1 : -1)], sway: .05, hang: true }) } }
+  bokuto: k => { k.tube([[0, 0, .16], [0, 0, -.12]], .03, ['#8a5428', '#f0c890'], { n: 4 }); edged(k, { a: .1, L: 1.7, w: .045, back: u => .15 * u * u + .05 * (u > .94 ? Math.sqrt((1 - u) / .06) : 1), edge: u => .15 * u * u - .05 * (u > .94 ? Math.sqrt((1 - u) / .06) : 1), c: ['#8a5428', '#f0c890'], shine: ['#c88c4c', '#ffe8c0'] }); for (let j = 0; j < 3; j++) { const z = -.3 - j * .4, y = .01 + j * .035; k.ring(.052, .02, ['#c8b070', '#fff0c0'], { p: [0, y, z], n: 16 }); for (const s of [-1, 1]) for (let i = 0; i < 3; i++) k.box(.05, .06, .006, '#ffffff', { p: [s * (.06 + (i % 2) * .025), y - .06 - i * .055, z], r: [0, 0, s * .5 * (i % 2 ? 1 : -1)], sway: .05, hang: true }) } }
 };
 // the moving edge: a strip that turns to face whoever is looking, drawn round the heart
 export function edge(id, ink) {
