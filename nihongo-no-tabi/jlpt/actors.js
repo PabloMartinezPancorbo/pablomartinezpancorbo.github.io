@@ -1,6 +1,6 @@
 // People at work or on their way in the background: each is a few drawn pieces and a small clockwork that moves them.
-import { person, at, FOLK } from './people.js?v=16';
-import { flat } from './creatures.js?v=7'; import './foes.js?v=14'; import './rooms.js?v=14'; import { GUARDS } from './guards.js?v=12'; import { NOW } from './modern.js?v=4'; import { ROADSIDE } from './giant.js?v=8'; import { strangers } from './strangers.js?v=2'; import { STALL } from './kitchen.js?v=8';
+import { person, at, FOLK } from './people.js?v=17';
+import { flat } from './creatures.js?v=7'; import './foes.js?v=15'; import './rooms.js?v=15'; import { GUARDS } from './guards.js?v=13'; import { NOW } from './modern.js?v=4'; import { ROADSIDE } from './giant.js?v=9'; import { strangers } from './strangers.js?v=3'; import { STALL } from './kitchen.js?v=9';
 const PI = Math.PI, INK = '#1b1830', GOLD = '#e8b040', SKIN = ['#c08058', '#e2ab84'], WHITE = ['#e9e4dc', '#fffdf6'], WOOD = ['#6a4028', '#a8744a'], STONE = ['#6d6a72', '#a5a09c'], IRON = ['#3a3842', '#8a8896'];
 const soft = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x) }, frac = x => x - Math.floor(x);
 // a bare forearm and a hammer reaching forward (+z) from the shoulder
@@ -69,13 +69,16 @@ export const ACTS = { itamae: STALL, kyojin: { who: 'kyojin', ...ROADSIDE },
   kaisha: { who: 'kaisha', walks: 1.7, pieces: { me: { draw: FOLK.kaisha } }, tick(g, t) { g.me.position.y = Math.abs(Math.sin(t * 7)) * .05; g.me.rotation.x = .08 } }
 };
 // the look of a stop, from the road of old to the city of tomorrow. A few old corners stay as they are, even at the very end
-export const OLD_CORNER = [193, 208, 238, 246, 261, 270];
+export const OLD_CORNER = [193, 238];
 export function streetOf(s, name = '', wet = false) {
   if (s < 54 || OLD_CORNER.includes(s)) return '';
   if (s < 124) return (s % 3 === 1 || s >= 88 && s % 12 === 9) && !/^(real:|water|falls|rope)/.test(name) ? 'brick' : '';
-  if (s < 192) return !wet && !/^(real:(yomeimon|haguro|konjikido|onsen|takada)|falls|isles|cliff|moonfield|horse|salt)/.test(name) && ([0, 2, 7, 9].includes(s % 12) || (s * 5 + 2) % 9 / 9 < (s - 124) / 67 * 1.1) ? 'city' : '';
-  return s >= 221 || s >= 203 && s % 3 !== 1 ? 'mirai' : 'city';
+  if (s < 192) return !wet && !/^(real:(yomeimon|haguro|konjikido|onsen|takada)|falls|isles|cliff|moonfield|horse|salt)/.test(name) && ([0, 2, 7, 9].includes(s % 12) || (s * 5 + 2) % 9 / 9 < .72 + (s - 124) / 90) ? s >= 140 && s % 4 !== 1 ? 'mirai' : 'city' : '';
+  return 'mirai';
 }
+// neon wants the dark: in the cities of N2 and N1 most days have already turned to evening
+const EVENING = { day: 'night', sea: 'night', gold: 'dusk', dawn: 'dusk', sakura: 'dusk', maple: 'dusk', mist: 'rain', snow: 'snight', storm: 'rain' };
+export const lateIn = (stops, base) => base < 124 ? stops : stops.map((q, i) => { const s = i + base, kind = streetOf(s, q[0]); return kind && EVENING[q[1]] && !(kind === 'city' && s % 4 === 1) ? [q[0], EVENING[q[1]], ...q.slice(2)] : q });
 // who is about at a stop: chosen by its light, what stands on the road, and what kind of street it is
 export function castOf(s, mood, block = '', wet = false, era = 0, kind = '') {
   if (s === 193) return []; // Hiroshima’s park is left in peace

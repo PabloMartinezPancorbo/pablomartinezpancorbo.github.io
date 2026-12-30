@@ -1,6 +1,6 @@
 // The sword's true self: what each blade turns into while it is released. A solid heart, and round it an edge that moves: waves, flames, lightning, wind, frost, petals, moons or northern lights.
 import * as T from './vendor/three.module.min.js';
-import { edged } from './gear.js?v=18';
+import { edged } from './gear.js?v=19';
 import { RELIC } from './relics.js?v=2';
 const PI = Math.PI, V = (...a) => new T.Vector3(...a);
 // k: which edge (see the shader); w: how wide it stands; n: how strong the solid part glows
