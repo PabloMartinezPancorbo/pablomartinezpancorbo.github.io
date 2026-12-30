@@ -14,6 +14,9 @@ from `nihongo-no-tabi/jlpt/source`; run `node --test nihongo-no-tabi/tests/*.tes
 And Ice Cream World in `ice-cream-world/`: a 3D ice cream factory that explains AWS networking. Read its
 `README.md` first; run `node ice-cream-world/tests/sim.test.mjs` after changing `js/sim.js`.
 
+And Turnaround in `turnaround/`: a photo and video to 3D model app. `turnaround/index.html` is a built file; don't edit it by
+hand. Its source is in a separate repository, which builds it with `python3 build.py --site`.
+
 ## Retro RL Gym research
 
 Before changing how an agent learns or is evaluated, read `gym/RESEARCH.md`. It holds:
