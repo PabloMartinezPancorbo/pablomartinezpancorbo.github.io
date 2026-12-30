@@ -13,6 +13,7 @@ Learn kana, N5 and N4 on a 3D walk along the Tokaido, the old road from Edo to K
 - `jlpt/data.js`: the words, kanji, grammar, sentences, memory hooks and scenes. Edit the notes in `jlpt/source`, then run `tools/build.py`.
 - `jlpt/world.js`: the 3D road, drawn with three.js (kept in `jlpt/vendor`).
 - `jlpt/ronin.js`: the traveller, his walk, scarf and sword.
+- `jlpt/classes.js`, `jlpt/classes.css`: the classroom. A short lesson comes before the cards of each stop, and all of them are under Study > Lessons. The lessons are in `jlpt/classes/`, one file for each level; `plan.json` says which stop each belongs to. Edit those files directly, and raise the number after `?v=` in `classes.js`.
 - `jlpt/nudge.js`, `jlpt/nudge-words.js`, `jlpt/foxface.js`: reminders. One plan for the next two months (what the fox says, when, and with which face), his lines, and the logo in fourteen moods. `sw.js` shows them in the background; `icons/mood` holds the pictures.
 - `jlpt/juice.js`, `jlpt/juice.css`: the feel of the app. It watches every page for right and wrong answers, coins and finished lessons, and adds light, sound and touch. No page has to know about it.
 - `jlpt/moto.js`: the four motorcycles, two for N2 and two for N1.
