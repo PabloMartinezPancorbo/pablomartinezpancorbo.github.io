@@ -238,3 +238,11 @@ if (check) {
   check.addEventListener('input', () => { check.classList.remove('play', 'armed'); judge(); });
   render(presets[0]);
 }
+
+// Cards with two pictures (.duo) fade between them only while they are on screen, and not at all when less motion is asked for.
+if (!calm && 'IntersectionObserver' in window) {
+  const seen = new IntersectionObserver(entries => {
+    for (const entry of entries) entry.target.classList.toggle('on', entry.isIntersecting);
+  }, { threshold: .35 });
+  document.querySelectorAll('.duo').forEach(card => seen.observe(card));
+}

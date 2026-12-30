@@ -156,6 +156,14 @@ li::marker { color:var(--teal) }
 .filters button:hover { border-color:var(--teal) }
 .collection { column-gap:4% }
 .collection img { border:1px solid var(--line); display:block; width:100%; height:auto; border-radius:12px; margin-bottom:1.3em }
+/* a card with two pictures: the second fades in and out over the first, three times, while the card is on screen */
+.collection .duo { display:block; position:relative; overflow:hidden; aspect-ratio:16/9; border:1px solid var(--line); border-radius:12px; margin-bottom:1.3em }
+.collection .duo img { position:absolute; inset:0; height:100%; object-fit:cover; border:0; border-radius:0; margin:0 }
+.collection .duo img + img { opacity:0 }
+.duo.on img { animation:duo-zoom 12s ease-in-out 3 }
+.duo.on img + img { animation:duo-fade 12s ease-in-out 3,duo-zoom 12s ease-in-out -6s 4 }
+@keyframes duo-fade { 0%,42% { opacity:0 } 52%,90% { opacity:1 } 100% { opacity:0 } }
+@keyframes duo-zoom { 50% { transform:scale(1.08) } }
 .collection a { padding:1.65em 0; border-top:1px solid var(--line); font-size:.94em }
 .collection .project { border-top:1px solid var(--line); font-size:.94em }
 .collection .project a { display:block; border:0; padding:1.65em 0 0; font-size:1em }
@@ -327,7 +335,7 @@ footer .email { font-size:clamp(1rem,1.5vw,1.5rem); margin-bottom:.9em; color:#9
   body { font-size:10pt }
   .wrap { width:100% }
   nav,.actions,.socials,.mini,.figure,.filters,.js .filters,#menu,.js #menu,.copy,.footlinks,.js .experiment,.js .rd-track input,.js .rd-tabs,.textlink,summary:after,.out:after { display:none }
-  .collection img { display:none }
+  .collection img,.collection .duo { display:none }
   .block,.intro,.split,.feature,.collection,.highlights { display:block; padding:10pt 0; margin:0 }
   .aside { position:static; margin-bottom:12pt }
   h1,h1 span,.aside h2,h2,h3 { font-size:18pt; margin:.35em 0 }
