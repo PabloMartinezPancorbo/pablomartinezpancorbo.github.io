@@ -24,7 +24,7 @@
   const lift = x => { if (/[一-龯]/.test(x.jp) || !x.kana) return x.jp; let s = x.jp; for (const [k, j] of WORDS) s = s.replace(new RegExp(`(^|[\\s。、！？「])(お?)${k}(?=$|[\\s。、！？」]|[はがをにへでともの]|です)`, 'g'), (m, a, b) => a + b + j); return s };
   // which kanji are new to the reader. learned(k): he has met this kanji's card. level(k): 5 for N5 … 1 for N1
   function parts(x, mode, { learned = () => true, level = () => 0, tier = 0 } = {}) {
-    if (mode.kj === 'off') return [[/＿/.test(x.jp) && !/＿/.test(x.kana || '') ? x.jp : x.kana || x.jp, '']]; const jp = lift(x), l = ruby(jp, x.kana); if (!l) return [[jp, '']]; const s = step(tier);
+    if (mode.kj === 'off') return [[/＿/.test(x.jp) && !/＿/.test(x.kana || '') ? x.jp : x.kana || x.jp, '']]; const jp = lift(x), l = x.rb && jp === x.jp ? x.rb : ruby(jp, x.kana); if (!l) return [[jp, '']]; const s = step(tier);
     return l.map(([t, y]) => { if (!y) return [t, '']; const ks = [...t].filter(c => /[一-龯]/.test(c)); if (mode.kj === 'known' && ks.length && !ks.every(learned)) return [y, '']; if (mode.fu === 'off') return [t, '']; if (mode.fu === 'new' && !ks.some(k => { const v = level(k); return !v || v <= 5 - s || !learned(k) && v <= 6 - s })) return [t, '']; return [t, y] });
   }
   // ---------- on screen. get(): the tier, the reader's own choices, what he has learned, and the language of the translations
