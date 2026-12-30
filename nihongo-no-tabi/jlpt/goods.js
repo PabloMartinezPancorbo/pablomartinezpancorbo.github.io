@@ -14,6 +14,7 @@ kaji|1|刀鍛冶|かたなかじ|Swordsmith|Forja de espadas
 nin|2|忍具屋|にんぐや|Ninja supplies|Artículos ninja
 kotto|3|骨董屋|こっとうや|Curiosities|Antigüedades
 yohin|4|洋品店|ようひんてん|Western outfitter|Moda occidental
+garage|5|単車屋|たんしゃや|Motorcycle garage|Taller de motos
 omocha|5|玩具店|おもちゃや|Toy shop|Juguetería
 denno|7|電脳街|でんのうがい|Neon market|Mercado de neón`;
   // id|slot|shop|tier|price|Japanese|reading|English|Spanish     price * = a prize for passing that part of the road
@@ -125,6 +126,10 @@ kago|bag|komono|2|220|背負い籠|せおいかご|Basket for the back|Cesta par
 kusuri|bag|komono|3|420|薬箱|くすりばこ|Medicine pedlar’s chest|Cofre de boticario
 ryukku|bag|yohin|5|800|革のリュック|かわの リュック|Leather rucksack|Mochila de cuero
 soraryukku|bag|denno|7|1900|発光リュック|はっこう リュック|Light-up rucksack|Mochila luminosa
+raiju|ride|garage|5|3000|雷獣|らいじゅう|Thunder beast motorcycle|Moto bestia del trueno
+kawasemi|ride|garage|6|3800|翡翠|かわせみ|Kingfisher motorcycle|Moto martín pescador
+byakko|ride|garage|7|6000|白虎|びゃっこ|White tiger motorcycle|Moto tigre blanco
+yata|ride|garage|8|8000|八咫烏|やたがらす|Three-legged crow motorcycle|Moto cuervo de tres patas
 suzu|charm|komono|0|30|鈴|すず|Little bell|Cascabel
 omamori|charm|komono|0|60|お守り|おまもり|Luck charm|Amuleto de la suerte
 hyotan|charm|komono|1|80|瓢箪|ひょうたん|Drinking gourd|Calabaza para beber
@@ -186,7 +191,7 @@ amanogawa|outfit|renzoku|0|+1095|天の川の衣|あまのがわの ころも|Mi
   ];
   // [welcome, buy, thanks] per stage: Japanese, then English and Spanish for the first two
   const LINES = [[['いらっしゃいませ！', 'Welcome!', '¡Bienvenido!'], ['かいます', 'Buy', 'Comprar'], ['ありがとう ございました！', 'Thank you very much!', '¡Muchas gracias!'], ['おかねが たりません。', 'Not enough money.', 'No tienes bastante dinero.']], [['いらっしゃいませ。何が欲しいですか。', 'Welcome. What would you like?', 'Bienvenido. ¿Qué desea?'], ['買う', 'Buy', 'Comprar'], ['ありがとうございました。また来てください。', 'Thank you. Please come again.', 'Gracias. Vuelva pronto.'], ['お金が足りません。', 'Not enough money.', 'No tienes bastante dinero.']], [['いらっしゃいませ。何かお探しでしょうか。'], ['購入する'], ['お買い上げ、ありがとうございました。'], ['所持金が足りません。']], [['ようこそお越しくださいました。どうぞごゆっくりご覧くださいませ。'], ['買い求める'], ['誠にありがとうございます。またのお越しを心よりお待ちしております。'], ['恐れ入りますが、残高が不足しております。']]];
-  const SLOTS = ['mask', 'skin', 'hat', 'hair', 'dye', 'outfit', 'shoes', 'sword', 'bag', 'charm', 'trick'], NONE = { mask: 'kitsune', skin: 'hada3', hat: 'yaregasa', hair: 'nagagami', dye: 'kuro', outfit: 'boro', shoes: 'hadashi', sword: 'tsue', bag: '', charm: '', trick: '' };
+  const SLOTS = ['mask', 'skin', 'hat', 'hair', 'dye', 'outfit', 'shoes', 'sword', 'bag', 'charm', 'ride', 'trick'], NONE = { mask: 'kitsune', skin: 'hada3', hat: 'yaregasa', hair: 'nagagami', dye: 'kuro', outfit: 'boro', shoes: 'hadashi', sword: 'tsue', bag: '', charm: '', ride: '', trick: '' };
   const shops = SHOPS.split('\n').map(l => { const [id, tier, jp, kana, en, es] = l.split('|'); return { id, tier: +tier, jp, kana, en, es } });
   const goods = GOODS.split('\n').map(l => { const [id, slot, shop, tier, price, jp, kana, en, es] = l.split('|'); return { id, slot, shop, tier: +tier, prize: price === '*', days: price[0] === '+' ? +price.slice(1) : 0, price: /^[*+]/.test(price) ? 0 : +price, jp, kana, en, es } }), byId = Object.fromEntries(goods.map(g => [g.id, g]));
 
