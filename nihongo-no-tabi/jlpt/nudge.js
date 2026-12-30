@@ -1,6 +1,6 @@
 // Reminders with a guilty conscience. This file decides what the fox will say, when, and with which face, for the next two months; everyone else just follows that plan:
 // the page (a card on the road, the icon in the tab), the service worker (a notification when the phone lets it look), and the Android app, if it is there (a notification at the exact time, and the icon on the home screen).
-import { SAYS, fillIn } from './nudge-words.js?v=1'; import { asURL } from './foxface.js?v=1'; import { pay, run } from './streak.js?v=3';
+import { SAYS, fillIn } from './nudge-words.js?v=1'; import { asURL } from './foxface.js?v=1'; import { pay, run } from './streak.js?v=4';
 const HOUR = 36e5, DAY = 864e5;
 // days without studying → [face, what he says]
 export const STEPS = [[2, 'teary', 'd1'], [3, 'sobbing', 'd2'], [4, 'cracked', 'd3'], [5, 'angry', 'd4'], [8, 'cobweb', 'd7'], [11, 'frozen', 'd10'], [15, 'ghost', 'd14'], [22, 'gone', 'd21']];

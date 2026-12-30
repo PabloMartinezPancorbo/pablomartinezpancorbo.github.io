@@ -16,7 +16,7 @@ kotto|3|骨董屋|こっとうや|Curiosities|Antigüedades
 yohin|4|洋品店|ようひんてん|Western outfitter|Moda occidental
 garage|5|単車屋|たんしゃや|Motorcycle garage|Taller de motos
 omocha|5|玩具店|おもちゃや|Toy shop|Juguetería
-denno|7|電脳街|でんのうがい|Neon market|Mercado de neón`;
+denno|6|電脳街|でんのうがい|Neon market|Mercado de neón`;
   // id|slot|shop|tier|price|Japanese|reading|English|Spanish     price * = a prize for passing that part of the road
   const GOODS = `kitsune|mask|start|0|0|白狐の面|しろぎつねの めん|White fox|Zorro blanco
 kurogitsune|mask|start|0|0|黒狐の面|くろぎつねの めん|Black fox|Zorro negro
@@ -46,6 +46,10 @@ hisui|mask|prize|6|*|翡翠の獅子|ひすいの しし|Jade lion|León de jade
 ryu|mask|prize|7|*|黄金の龍|おうごんの りゅう|Golden dragon|Dragón dorado
 denki|mask|prize|8|*|電光の狐|でんこうの きつね|Neon fox|Zorro de neón
 shura|mask|prize|9|*|極光の鬼|きょっこうの おに|Aurora oni|Oni de la aurora
+hagane|mask|men|5|1100|鋼の半面|はがねの はんめん|Steel half mask|Media máscara de acero
+okamiago|mask|denno|6|1500|狼の顎|おおかみの あご|Wolf’s jaw|Mandíbula de lobo
+dokumasuku|mask|denno|6|1300|防毒マスク|ぼうどく マスク|Respirator|Máscara antigás
+denkoago|mask|denno|7|1900|電光の口|でんこうの くち|Mouth of neon|Boca de neón
 hada1|skin|start|0|0|磁器色|じきいろ|Porcelain|Porcelana
 hada2|skin|start|0|0|桃色|ももいろ|Peach|Melocotón
 hada3|skin|start|0|0|小麦色|こむぎいろ|Wheat|Trigo
@@ -75,6 +79,14 @@ shugasa|hat|kasa|4|800|朱塗りの笠|しゅぬりの かさ|Vermilion hat with
 kingasa|hat|kasa|5|1600|金箔の笠|きんぱくの かさ|Gold leaf hat|Sombrero de pan de oro
 hikarigasa|hat|denno|7|2400|光輪の笠|こうりんの かさ|Halo hat|Sombrero halo
 taiyogasa|hat|denno|8|3000|太陽光の笠|たいようこうの かさ|Solar hat|Sombrero solar
+nekomimi|hat|omocha|5|700|猫耳ヘッドホン|ねこみみ ヘッドホン|Cat-ear headphones|Auriculares con orejas de gato
+nekoatama|hat|omocha|5|900|大きな猫の頭|おおきな ねこの あたま|Giant cat head|Cabeza de gato gigante
+kumaatama|hat|omocha|5|900|大きな熊の頭|おおきな くまの あたま|Giant bear head|Cabeza de oso gigante
+onigiriatama|hat|omocha|5|700|おにぎりの頭|おにぎりの あたま|Rice ball head|Cabeza de bola de arroz
+ebiatama|hat|omocha|6|800|海老天の頭|えびてんの あたま|Fried prawn head|Cabeza de gamba frita
+dennobuto|hat|denno|6|1700|電脳ヘルメット|でんのう ヘルメット|Cyber helmet|Casco cibernético
+onibuto|hat|denno|7|2500|鬼のヘルメット|おにの ヘルメット|Oni helmet|Casco de oni
+hikaributo|hat|denno|8|3200|光速ヘルメット|こうそく ヘルメット|Light-speed helmet|Casco velocidad luz
 boro|outfit|start|0|0|ぼろ着|ぼろぎ|Worn-out rags|Harapos
 momen|outfit|gofuku|1|160|木綿の着物|もめんの きもの|Plain cotton kimono|Kimono sencillo de algodón
 tabishozoku|outfit|gofuku|1|320|旅装束|たびしょうぞく|Traveller’s cloak|Capa de viajero
@@ -89,6 +101,13 @@ saiba|outfit|denno|7|3200|電脳コート|でんのう コート|Cyberpunk coat|
 yako|outfit|tama|5|0|夜行の衣|やこうの ころも|Suit of the night march|Traje de la marcha nocturna
 neo|outfit|denno|7|3600|ネオ江戸|ネオ えど|Neo-Edo streetwear|Moda urbana neo-Edo
 sora|outfit|denno|8|4200|太陽の衣|たいようの ころも|Solarpunk robe|Túnica solarpunk
+suihei|outfit|yohin|5|1500|水兵襟の上着|すいへいえりの うわぎ|Sailor-collar jacket|Chaqueta de cuello marinero
+meido|outfit|omocha|5|1400|喫茶店の制服|きっさてんの せいふく|Café apron dress|Uniforme de cafetería
+kyoryu|outfit|omocha|5|1200|恐竜の着ぐるみ|きょうりゅうの きぐるみ|Dinosaur costume|Disfraz de dinosaurio
+neonbomba|outfit|denno|6|2100|ネオンジャンパー|ネオン ジャンパー|Neon bomber jacket|Cazadora de neón
+keiko|outfit|denno|6|1900|蛍光レインコート|けいこう レインコート|Fluorescent raincoat|Impermeable fluorescente
+denko|outfit|denno|7|3600|電光スーツ|でんこう スーツ|Suit of light lines|Traje de líneas de luz
+gaikokkaku|outfit|denno|8|4800|外骨格スーツ|がいこっかく スーツ|Powered exosuit|Exoesqueleto
 nagagami|hair|start|0|0|結び髪|むすびがみ|Tied back|Recogido
 mijikai|hair|kami|1|60|短髪|たんぱつ|Short cut|Corte corto
 chonmage|hair|kami|1|90|髷|まげ|Topknot|Moño alto
@@ -96,6 +115,13 @@ oroshi|hair|kami|1|90|下ろし髪|おろしがみ|Long and loose|Largo y suelto
 mitsuami|hair|kami|2|140|三つ編み|みつあみ|Braid|Trenza
 futatsu|hair|kami|3|160|二つ結び|ふたつむすび|Two tails|Dos coletas
 tsunge|hair|kami|4|240|逆立てた髪|さかだてた かみ|Wild spikes|Puntas salvajes
+bobu|hair|kami|5|300|おかっぱ|おかっぱ|Sharp bob|Melena recta
+togari|hair|kami|5|350|尖った二つ結び|とがった ふたつむすび|Spiked twin tails|Coletas de púas
+kariage|hair|kami|6|380|刈り上げ|かりあげ|Undercut|Lados rapados
+poni|hair|kami|6|420|高い一つ結び|たかい ひとつむすび|High ponytail|Coleta alta
+mohikan|hair|kami|7|480|モヒカン|モヒカン|Mohawk|Cresta
+doreddo|hair|kami|7|520|光る編み髪|ひかる あみがみ|Locks with light rings|Rastas con anillos de luz
+honoogami|hair|kami|8|640|炎のような髪|ほのおのような かみ|Hair like a flame|Pelo como una llama
 kuro|dye|start|0|0|黒髪|くろかみ|Black|Negro
 kogecha|dye|start|0|0|焦茶|こげちゃ|Dark brown|Castaño oscuro
 kuri|dye|start|0|0|栗色|くりいろ|Chestnut|Castaño
@@ -106,6 +132,16 @@ beni|dye|kami|3|160|紅色|べにいろ|Crimson|Carmesí
 ai|dye|kami|3|160|藍色|あいいろ|Indigo|Índigo
 sakurairo|dye|kami|4|200|桜色|さくらいろ|Cherry pink|Rosa cerezo
 hikari|dye|kami|7|900|光る青緑|ひかる あおみどり|Glowing teal|Verde azulado brillante
+uraaka|dye|kami|5|350|黒と赤|くろと あか|Black, red inside|Negro con rojo dentro
+uraao|dye|kami|5|350|黒と青|くろと あお|Black, blue inside|Negro con azul dentro
+uramidori|dye|kami|5|350|黒と緑|くろと みどり|Black, green inside|Negro con verde dentro
+keikopinku|dye|kami|6|500|蛍光ピンク|けいこう ピンク|Fluorescent pink|Rosa fluorescente
+keikomidori|dye|kami|6|500|蛍光の緑|けいこうの みどり|Fluorescent green|Verde fluorescente
+keikoki|dye|kami|6|500|蛍光の黄色|けいこうの きいろ|Fluorescent yellow|Amarillo fluorescente
+keikodai|dye|kami|7|600|蛍光オレンジ|けいこう オレンジ|Fluorescent orange|Naranja fluorescente
+keikomurasaki|dye|kami|7|600|蛍光の紫|けいこうの むらさき|Fluorescent purple|Morado fluorescente
+gyakko|dye|kami|7|900|ネオン二色|ネオン にしょく|Two-tone neon|Neón de dos tonos
+niji|dye|kami|8|1200|虹色のネオン|にじいろの ネオン|Rainbow neon|Neón arcoíris
 tsue|sword|start|0|0|木の枝|きの えだ|A stick|Un palo
 bokuto|sword|kaji|1|90|木刀|ぼくとう|Wooden kendo sword|Espada de kendo de madera
 mizu|sword|kaji|1|380|水の刀|みずの かたな|Water blade|Hoja de agua
@@ -118,6 +154,8 @@ hana|sword|kaji|5|1400|花の刀|はなの かたな|Blossom blade|Hoja de flore
 tsuki|sword|kaji|6|1800|月の刀|つきの かたな|Moon blade|Hoja de luna
 kosen|sword|tama|5|0|光線銃|こうせんじゅう|Ray gun|Pistola de rayos
 hikariken|sword|denno|7|2800|光子刀|こうしとう|Photon blade|Hoja de fotones
+kidanju|sword|denno|6|2800|電磁ライフル|でんじ ライフル|Rail rifle|Rifle electromagnético
+purizumu|sword|denno|8|4600|虹の大砲|にじの たいほう|Prism cannon|Cañón prisma
 mukade|sword|kaji|5|2600|百足丸|むかでまる|Centipede blade|Hoja ciempiés
 tsugi|sword|kaji|7|5000|継ぎ太刀|つぎたち|Mended greatsword|Espadón reparado con oro
 furoshiki|bag|komono|0|50|風呂敷包み|ふろしきづつみ|Cloth bundle|Hatillo de tela
@@ -130,6 +168,9 @@ raiju|ride|garage|5|3000|雷獣|らいじゅう|Thunder beast motorcycle|Moto be
 kawasemi|ride|garage|6|3800|翡翠|かわせみ|Kingfisher motorcycle|Moto martín pescador
 byakko|ride|garage|7|6000|白虎|びゃっこ|White tiger motorcycle|Moto tigre blanco
 yata|ride|garage|8|8000|八咫烏|やたがらす|Three-legged crow motorcycle|Moto cuervo de tres patas
+kurogane|ride|garage|7|7000|黒鉄|くろがね|Black iron, the heavy one|Hierro negro, la pesada
+suzaku|ride|garage|7|9000|朱雀|すざく|Vermilion bird, long and low|Pájaro bermellón, larga y baja
+suisei|ride|garage|8|12000|彗星|すいせい|Comet, wheels of light|Cometa, ruedas de luz
 suzu|charm|komono|0|30|鈴|すず|Little bell|Cascabel
 omamori|charm|komono|0|60|お守り|おまもり|Luck charm|Amuleto de la suerte
 hyotan|charm|komono|1|80|瓢箪|ひょうたん|Drinking gourd|Calabaza para beber

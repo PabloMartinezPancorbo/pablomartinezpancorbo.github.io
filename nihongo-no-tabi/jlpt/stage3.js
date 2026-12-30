@@ -2,7 +2,7 @@
 import * as KAO from './kao.js?v=4'; import * as T from './vendor/three.module.min.js';
 import { kit, merge, landmark } from './landmarks.js?v=10';
 import { painter } from './paint.js?v=7';
-import { FOLK } from './people.js?v=16'; import './foes.js?v=14'; import './guards.js?v=12';
+import { FOLK } from './people.js?v=17'; import './foes.js?v=15'; import './guards.js?v=13';
 import { rig, RIGS } from './creatures.js?v=7'; import { AIR } from './pelt.js?v=4';
 export { T, kit, merge };
 export const soft = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x) }, mix = (a, b, t) => a + (b - a) * t;

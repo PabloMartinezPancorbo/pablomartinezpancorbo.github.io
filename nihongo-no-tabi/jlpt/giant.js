@@ -1,5 +1,5 @@
 // The mountain giant of the old tales, who scooped out lakes and piled up hills, and the young climbers who train on him with hook and rope.
-import { person, at, FOLK } from './people.js?v=16';
+import { person, at, FOLK } from './people.js?v=17';
 const PI = Math.PI, INK = '#1b1830', GOLD = '#e8b040', ROPE = ['#a8763c', '#ecc98a'], STEEL = ['#6d7488', '#d4dcea'], BAMBOO = ['#8a9a3a', '#d8e08a'], WOOD = ['#6a4028', '#a8744a'], PINE = ['#1f5a40', '#6ab87a'], MOSS = ['#3f7a44', '#9ad07a'];
 export const K = 8.7, TALL = 1.9 * K;
 // a pine about as tall as a person, so his size can be read

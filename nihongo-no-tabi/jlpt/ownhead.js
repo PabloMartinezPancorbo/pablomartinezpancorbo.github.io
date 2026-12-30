@@ -1,10 +1,10 @@
 // The traveller's own anime head: what he chose, made into a shape by the head workshop, and kept on the device so it is made only once.
-import { ready } from './kao.js?v=4'; import { TONE, DYE } from './gear.js?v=18';
+import { ready } from './kao.js?v=4'; import { TONE, oneDye } from './gear.js?v=19';
 const STORE = 'tabi-head', got = new Map(), MOST = 6; let shop = null;
 export const workshop = () => shop ||= import('./vendor/heads.min.js?v=5').catch(e => { shop = null; throw e });
 // with a hairdresser’s style (old) the workshop draws only the fringe and short hair beneath: ronin.js hangs the style on it
 // skin always follows the body; hair follows the hairdresser's dye unless he picked another colour
-export const colours = (f, look) => ({ skin: TONE[look.skin] || TONE.hada3, ...f.dye !== false && { hair: DYE[look.dye] || DYE.kuro } });
+export const colours = (f, look) => ({ skin: TONE[look.skin] || TONE.hada3, ...f.dye !== false && { hair: oneDye(look.dye) } });
 const sum = t => { let h = 2166136261, g = 5381; for (let i = 0; i < t.length; i++) { h = Math.imul(h ^ t.charCodeAt(i), 16777619); g = Math.imul(g, 33) + t.charCodeAt(i) | 0 } return (h >>> 0).toString(36) + (g >>> 0).toString(36) };
 export const recipe = (W, f, look) => { const c = colours(f, look), r = { ...W.full(f.r), ...c }; if (c.hair) r.tip = W.shade(c.hair, .12); if (f.old) r.back = 'Buzz'; return r };
 async function make(f, look, key) {

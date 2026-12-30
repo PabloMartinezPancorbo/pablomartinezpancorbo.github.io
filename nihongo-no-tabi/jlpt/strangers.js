@@ -1,6 +1,6 @@
 // Strangers on the road: a pool of heads, a wardrobe for each age, and things to carry. Mixed anew at every stop, so hardly anybody is met twice.
 // Use: strangers(stop, how many, 'edo' | 'meiji' | 'city' | 'mirai') gives one drawing function for each person.
-import { person } from './people.js?v=16';
+import { person } from './people.js?v=17';
 const PI = Math.PI, INK = '#1b1830', WOOD = ['#5a3420', '#9a6440'], GOLD = ['#c8902a', '#ffe28a'], SKINS = [['#e3ab87', '#f6cfb2'], ['#dba07a', '#f0c4a2'], ['#ecbc9c', '#fbdcc6'], ['#c88a62', '#e4b088'], ['#a8683f', '#d0946a'], ['#e6b290', '#f8d6bc']], WHO = [];
 // ---------- the heads. face: the name of its file; when: where they may be met
 const add = (when, n, f) => { for (let i = 0; i < n; i++) WHO.push({ when, face: 'x' + WHO.length, skin: SKINS[(WHO.length * 5 + (WHO.length / 6 | 0)) % 6], ...f(i) }) }, of = (l, i) => l[i % l.length], NIGHT = [INK, '#2a1c18', '#1c1a1e', '#33241c', '#141826'], GREY = ['#cfd0dc', '#a4a2ac', '#dfe0ea', '#8a868e'];
