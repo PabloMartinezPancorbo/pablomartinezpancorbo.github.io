@@ -10,7 +10,7 @@ async function ask(u, n = 3) { for (let i = 1; ; i++) { try { const r = await fe
 let busy = null;
 function stock() { return busy ||= (async () => {
   const c = await caches.open(CORE), page = await ask(HOME); if (!page.ok) throw Error('page'); const html = await page.clone().text(), want = new Set(), queue = [...named(html, HOME), SOUNDS]; let done = 0;
-  const one = async () => { while (queue.length) { const u = queue.shift(); if (want.has(u)) continue; want.add(u); let r = await c.match(u); if (!r) { r = await ask(u); if (!r.ok) throw Error(u); await c.put(u, r.clone()) } if (/\.js(\?|$)/.test(u)) queue.push(...named(await r.text(), u)); done++; tell({ core: done, of: done + queue.length }) } };
+  const one = async () => { while (queue.length) { const u = queue.shift(); if (want.has(u)) continue; want.add(u); let r = await c.match(u); if (!r) { r = await ask(u); if (!r.ok) throw Error(u); await c.put(u, r.clone()) } if (/\.js(\?|$)/.test(u)) queue.push(...named(await r.text(), u)); if (/\/faces\.json/.test(u)) for (const [k, v] of Object.entries(await r.json())) queue.push(new URL(`faces/${k}.bin?v=${v}`, u).href); done++; tell({ core: done, of: done + queue.length }) } };
   // a few at a time; whoever finishes early waits for names that are still being read
   while (queue.length) await Promise.all([one(), one(), one(), one()]);
   await c.put(HOME, plain(page)); for (const k of await c.keys()) if (k.url !== HOME && !want.has(k.url)) await c.delete(k); tell({ ready: true, needs: named(html, HOME) })

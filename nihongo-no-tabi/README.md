@@ -47,6 +47,7 @@ There is no build step. Run the checks with `node --test tests/*.test.js`.
 - `jlpt/scars.js`: what fights leave on the ground, by element. Cracks, burns and cuts stay for good (saved on the phone); water dries and frost melts.
 - `jlpt/arrive.js`: how monsters come. Demons in a pillar of their own fire, frogs and ninja out of smoke.
 - `jlpt/human.js` and `flesh.js`: how a person is drawn. Heads (man, woman, child, elder), hands and feet are sculpted by `tools/sculpt/people.py`; eyes, brows and mouth are ink that follows the skin, so moods are options (`smile`, `mood`, `blush`, `old`). `people.js` dresses them.
+- `jlpt/kao.js`, `faces.json` and `faces/`: the anime head of each person. They come from the author’s own anime head generator, made beforehand and stored one to a file (about 50 KB: shape, picture, and how lids and mouth move). `human.js` leaves a mark where each head goes, and the plain head stays until the finer one has loaded. A change to a person’s hair, skin, mood, age or robe gives them a new key, so their head has to be made again; `tests/kao.test.js` says who is missing one.
 
 - `jlpt/watch.js`, `subs.js` and `stage3.js`: the films. A small 3D stage, and subtitles that light up word by word with the voice. New films go in `jlpt/source/shorts.txt`; then run `tools/subs.py`, which cuts every line into words with reading and meaning and finds each phrase in the recordings. Wrong readings are corrected in `tools/subs-fix.txt`.
 
