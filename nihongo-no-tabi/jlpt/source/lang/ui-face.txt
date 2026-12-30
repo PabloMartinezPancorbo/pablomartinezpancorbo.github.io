@@ -26,7 +26,6 @@ Eye colour|Color de ojos|Цвет глаз|Augenfarbe|眼睛颜色|لون الع
 Beard|Barba|Борода|Bart|胡子|اللحية|दाढ़ी|Barbe
 Marks on the face|Marcas en la cara|Отметины на лице|Zeichen im Gesicht|脸上的印记|علامات على الوجه|चेहरे के निशान|Marques sur le visage
 Extras|Accesorios|Дополнения|Extras|配饰|إضافات|अतिरिक्त|Accessoires
-Lips|Labios|Губы|Lippen|嘴唇|الشفتان|होंठ|Lèvres
 Shape|Forma|Форма|Form|形状|الشكل|आकार|Forme
 Width of the face|Anchura de la cara|Ширина лица|Breite des Gesichts|脸的宽度|عرض الوجه|चेहरे की चौड़ाई|Largeur du visage
 Length of the face|Largo de la cara|Длина лица|Länge des Gesichts|脸的长度|طول الوجه|चेहरे की लंबाई|Longueur du visage
@@ -56,3 +55,27 @@ More hair colours|Más colores de pelo|Ещё цвета волос|Mehr Haarfar
 Tips of the hair|Puntas del pelo|Кончики волос|Haarspitzen|发梢|أطراف الشعر|बालों के सिरे|Pointes des cheveux
 One moment…|Un momento…|Минутку…|Einen Moment…|请稍等…|لحظة…|एक पल…|Un instant…
 The face designer needs a connection the first time.|El diseñador de caras necesita conexión la primera vez.|В первый раз для редактора лица нужен интернет.|Der Gesichtseditor braucht beim ersten Mal eine Verbindung.|第一次使用捏脸功能需要联网。|يحتاج مصمّم الوجوه إلى اتصال في المرة الأولى.|पहली बार चेहरा बनाने के लिए इंटरनेट चाहिए।|Le créateur de visages a besoin d’une connexion la première fois.
+Body|Cuerpo|Тело|Körper|身体|الجسم|शरीर|Corps
+Figure|Figura|Фигура|Figur|体型|القوام|काया|Silhouette
+Neutral|Neutra|Нейтральная|Neutral|中性|محايد|तटस्थ|Neutre
+Female|Femenina|Женская|Weiblich|女性|أنثوي|स्त्री|Féminine
+Male|Masculina|Мужская|Männlich|男性|ذكوري|पुरुष|Masculine
+Build|Complexión|Телосложение|Statur|体格|البنية|कद-काठी|Carrure
+Skinny|Muy delgada|Худощавое|Dünn|瘦削|نحيف جدًا|दुबला|Maigre
+Slim|Delgada|Стройное|Schlank|苗条|نحيف|छरहरा|Mince
+Average|Media|Среднее|Durchschnittlich|普通|متوسط|औसत|Moyenne
+Athletic|Atlética|Спортивное|Sportlich|健美|رياضي|कसरती|Athlétique
+Muscular|Musculosa|Мускулистое|Muskulös|肌肉发达|مفتول العضلات|मांसल|Musclée
+With a young face, the figure stays plain.|Con una cara joven, la figura no cambia.|С юным лицом фигура остаётся простой.|Mit einem jungen Gesicht bleibt die Figur schlicht.|使用年少的脸时，体型保持不变。|مع وجه صغير السن يبقى القوام بسيطًا.|कम उम्र के चेहरे के साथ काया सादी रहती है।|Avec un visage jeune, la silhouette reste simple.
+The Face tab shows faces that go with your figure first.|La pestaña Cara muestra primero las caras que van con tu figura.|Во вкладке «Лицо» сначала идут лица, подходящие к фигуре.|Der Reiter „Gesicht“ zeigt zuerst passende Gesichter.|“脸”标签会先显示与体型相配的脸。|يعرض تبويب الوجه أولًا الوجوه المناسبة لقوامك.|चेहरा टैब पहले आपकी काया से मेल खाते चेहरे दिखाता है।|L’onglet Visage montre d’abord les visages assortis à ta silhouette.
+Scars|Cicatrices|Шрамы|Narben|伤疤|ندوب|दाग़|Cicatrices
+Traditional face paint|Maquillaje tradicional|Традиционный грим|Traditionelle Gesichtsbemalung|传统脸妆|طلاء وجه تقليدي|पारंपरिक चेहरे की रंगत|Maquillage traditionnel
+Lashes|Pestañas|Ресницы|Wimpern|睫毛|الرموش|पलकें|Cils
+Natural|Naturales|Естественные|Natürlich|自然|طبيعية|प्राकृतिक|Naturels
+Longer|Más largas|Длиннее|Länger|更长|أطول|लंबी|Plus longs
+Full|Abundantes|Густые|Voll|浓密|كثيفة|घनी|Fournis
+Lipstick|Pintalabios|Помада|Lippenstift|口红|أحمر الشفاه|लिपस्टिक|Rouge à lèvres
+None|Ninguno|Нет|Keiner|无|بدون|कोई नहीं|Aucun
+Soft|Suave|Мягкая|Dezent|淡|خفيف|हल्की|Léger
+Strong|Intenso|Яркая|Kräftig|浓|قوي|गहरी|Intense
+Lipstick colour|Color del pintalabios|Цвет помады|Lippenstiftfarbe|口红颜色|لون أحمر الشفاه|लिपस्टिक का रंग|Couleur du rouge
