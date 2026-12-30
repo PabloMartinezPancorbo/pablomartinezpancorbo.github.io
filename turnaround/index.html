@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Turnaround 3D scanner</title>
-<meta name="claude:search" content="Turnaround is a photogrammetry app that turns a video or a set of photos of an object into a textured 3D model, entirely on the device. Pick a clip, watch it solve the camera path, adjust smoothness and triangle count, then save a GLB for a game engine or an STL for printing. A 3D viewer on a coral studio backdrop. Also known as a 3D scanner or object capture tool.">
+<meta name="claude:search" content="Turnaround is a photogrammetry app that turns a video or a set of photos of an object into a textured 3D model, entirely on the device. Pick a clip, watch it solve the camera path, adjust smoothness and triangle count, then save a GLB for a game engine or an STL for printing. A 3D viewer on a golden cookie-brown backdrop. Also known as a 3D scanner or object capture tool.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--stage:light-dark(#ee6c4d,#7c2f20);--floor:light-dark(#d9573a,#5f2217);--bg:light-dark(#fff,#1b1110);--ink:light-dark(#24110d,#fbeae5);--soft:light-dark(#70554e,#c9aaa2);--line:light-dark(#ead9d4,#49302b);--act:light-dark(#1b3fbf,#a9bbff);--on:light-dark(#fff,#0d1a52)}
+:root{color-scheme:light dark;--cookie:radial-gradient(120% 75% at 50% 34%,light-dark(#fbe7c2,#94623a),transparent 70%),linear-gradient(light-dark(#efcd98,#6e4527),light-dark(#d39a5c,#4a2b17) 58%,light-dark(#8f5229,#2a170c));--floor:light-dark(#8a4f28,#3a2011);--bg:light-dark(#fff,#1b1110);--ink:light-dark(#24110d,#fbeae5);--soft:light-dark(#70554e,#c9aaa2);--line:light-dark(#ead9d4,#49302b);--act:light-dark(#1b3fbf,#a9bbff);--on:light-dark(#fff,#0d1a52)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,p{margin:0}h2{font-size:20px;line-height:1.2}button,input,select{font:inherit}button{cursor:pointer}[hidden]{display:none!important}
@@ -13,9 +13,9 @@ h1,h2,p{margin:0}h2{font-size:20px;line-height:1.2}button,input,select{font:inhe
 </style></head><body>
 <style>
 main{display:grid;grid-template-columns:minmax(0,1fr)}
-#stage{position:relative;height:min(62svh,620px);min-height:360px;background:linear-gradient(var(--stage) 0 62%,var(--floor));color:#fff;overflow:hidden}
+#stage{position:relative;height:min(62svh,620px);min-height:360px;background:var(--cookie);color:#fff;overflow:hidden}
 #view{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
-#stage h1{position:absolute;left:16px;top:14px;font-size:clamp(32px,7vw,46px);line-height:1;font-stretch:118%;font-weight:750;letter-spacing:-.02em;color:#24110d;pointer-events:none}
+#stage h1{position:absolute;left:16px;top:14px;font-size:clamp(32px,7vw,46px);line-height:1;font-stretch:118%;font-weight:750;letter-spacing:-.02em;color:light-dark(#24110d,#fbe7c2);pointer-events:none}
 #facts{position:absolute;left:16px;right:16px;bottom:66px;font-size:14px;color:#fff;text-shadow:0 1px 3px #0008;pointer-events:none}
 #modes{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap}
 #modes button{min-height:44px;padding:0 13px;border:0;border-radius:22px;background:#24110dbb;color:#fff;font-size:15px}#modes button[aria-pressed=true]{background:#fff;color:#24110d}
