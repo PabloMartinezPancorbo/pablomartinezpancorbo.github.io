@@ -1,7 +1,7 @@
 // Clearing a stop: the final challenge and its stars, what blocks the road, the walk to the next stop, and the people met on it.
 import { greeting } from './greet.js?v=1';
 import { real } from './real.js?v=4';
-import { duel } from './duel.js?v=8';
+import { duel } from './duel.js?v=9';
 import { phone } from './phone.js?v=1';
 const T = window.Trail, G = window.Goods;
 const HELP = { bush: ['Bushes block the road', 'Tap each bush, or cut them all at once. They never grow back.'], ferry: ['A big green frog waits by the river', 'There is no bridge, but nobody jumps further. Ask nicely in Japanese, climb on, and hold tight.'], demon: ['A demon stands in the road', 'It won’t step aside. Dodge its club, strike back, and beat it to go on.'], station: ['The road ends at a station', 'From here the line goes under the hills. Buy a ticket in Japanese.'], bridge: ['The bridge is out', 'The carpenter can build it, for a price. Or help him yourself: get three answers right.'], lock: ['The gate is locked', 'Someone dropped the key near here. Look for something shining, and tap it.'], pass: ['The guard wants to see your pass', 'The merchant by the road has one. Talk to him in Japanese, and he’ll give it to you.'], train: ['A cliff blocks the road', 'Nobody can climb it, and no sword will cut it. A train goes through. Buy a ticket in Japanese.'], boat: ['The water is too wide to cross', 'There’s no bridge here. Talk to the boatman, and pay your fare.'], frog: ['A giant toad is asleep on the road', 'Wake him politely, and ask him to let you through.'] };

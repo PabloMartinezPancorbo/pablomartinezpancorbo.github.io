@@ -117,6 +117,8 @@ hana|sword|kaji|5|1400|花の刀|はなの かたな|Blossom blade|Hoja de flore
 tsuki|sword|kaji|6|1800|月の刀|つきの かたな|Moon blade|Hoja de luna
 kosen|sword|tama|5|0|光線銃|こうせんじゅう|Ray gun|Pistola de rayos
 hikariken|sword|denno|7|2800|光子刀|こうしとう|Photon blade|Hoja de fotones
+mukade|sword|kaji|5|2600|百足丸|むかでまる|Centipede blade|Hoja ciempiés
+tsugi|sword|kaji|7|5000|継ぎ太刀|つぎたち|Mended greatsword|Espadón reparado con oro
 furoshiki|bag|komono|0|50|風呂敷包み|ふろしきづつみ|Cloth bundle|Hatillo de tela
 kinchaku|bag|komono|1|130|肩かけ袋|かたかけ ぶくろ|Side bag|Bolsa cruzada
 kago|bag|komono|2|220|背負い籠|せおいかご|Basket for the back|Cesta para la espalda
