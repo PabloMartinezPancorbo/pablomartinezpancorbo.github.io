@@ -1,6 +1,6 @@
 // People at work or on their way in the background: each is a few drawn pieces and a small clockwork that moves them.
-import { person, at, FOLK } from './people.js?v=15';
-import { flat } from './creatures.js?v=7'; import './foes.js?v=13'; import './rooms.js?v=13'; import { GUARDS } from './guards.js?v=11'; import { NOW } from './modern.js?v=4'; import { ROADSIDE } from './giant.js?v=7'; import { STALL } from './kitchen.js?v=7';
+import { person, at, FOLK } from './people.js?v=16';
+import { flat } from './creatures.js?v=7'; import './foes.js?v=14'; import './rooms.js?v=14'; import { GUARDS } from './guards.js?v=12'; import { NOW } from './modern.js?v=4'; import { ROADSIDE } from './giant.js?v=8'; import { strangers } from './strangers.js?v=1'; import { STALL } from './kitchen.js?v=8';
 const PI = Math.PI, INK = '#1b1830', GOLD = '#e8b040', SKIN = ['#c08058', '#e2ab84'], WHITE = ['#e9e4dc', '#fffdf6'], WOOD = ['#6a4028', '#a8744a'], STONE = ['#6d6a72', '#a5a09c'], IRON = ['#3a3842', '#8a8896'];
 const soft = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x) }, frac = x => x - Math.floor(x);
 // a bare forearm and a hammer reaching forward (+z) from the shoulder
@@ -10,6 +10,7 @@ const SAGE = ['#4a6a4a', '#86a878'], SK9 = ['#e3ab87', '#f6cfb2'];
 const aim9 = (o, d) => { o.rotation.order = 'YXZ'; o.rotation.y = Math.atan2(d[0], d[2]); o.rotation.x = -Math.asin(Math.max(-1, Math.min(1, d[1]))) }, limb = (u, f, s, h, a, b, out) => { const d = h.map((x, i) => x - s[i]), L = Math.min(a + b - .002, Math.hypot(...d)), n = d.map(x => x / Math.hypot(...d)), k = (a * a - b * b + L * L) / (2 * L), r = Math.sqrt(Math.max(0, a * a - k * k)), q = out.reduce((m, x, i) => m + x * n[i], 0), p = out.map((x, i) => x - n[i] * q), m = Math.hypot(...p) || 1, e = s.map((x, i) => x + n[i] * k + p[i] / m * r); aim9(u, e.map((x, i) => (x - s[i]) / a)); f.position.set(...e); aim9(f, h.map((x, i) => (x - e[i]) / b)) };
 const lift = (p, up) => p < .7 ? Math.sin(p / .7 * PI / 2) * up : Math.cos((p - .7) / .3 * PI / 2) * up; // slowly up, quickly down
 
+const walkers = (s, n, age) => Object.fromEntries(strangers(s, n, age).map((draw, i) => ['p' + i, { draw }])), stroll = (g, t) => { for (let i = 0; g['p' + i]; i++) g['p' + i].rotation.z = Math.sin(t * (4 + i * .85) + i) * .025 };
 export const ACTS = { itamae: STALL, kyojin: { who: 'kyojin', ...ROADSIDE },
   // two smiths in fire-blower masks take a glowing bar and beat it into a sword
   kaji: { wide: 1, who: 'kaji', x: 3.5, turn: -.3, pieces: {
@@ -62,7 +63,9 @@ export const ACTS = { itamae: STALL, kyojin: { who: 'kyojin', ...ROADSIDE },
   // he missed the last train again
   neoki: { who: 'neoki', x: 2.7, z: -4.4, turn: -1.25, pieces: { me: { draw: GUARDS.neoki } }, tick(g, t) { g.me.scale.y = 1 + Math.sin(t * 1.5) * .035; g.me.rotation.z = Math.sin(t * .75) * .012 } },
   // passers-by, each at their own pace
-  machi: { who: 'kaisha', crowd: 1, pieces: Object.fromEntries([['#2a2f40', '#4a5268', '#1c1a1e'], ['#c5506a', '#f0a0b4', '#5a3420'], ['#2a6a8a', '#7ac0dc', '#1c1a1e'], ['#e0d8c8', '#fffaf0', '#8a5230'], ['#3a5a3a', '#8ab08a', '#2a1c18']].map(([a, b, h], i) => ['p' + i, { draw: k => { person(k, { suit: 1, robe: [a, b], tie: i ? b : '#c5202c', hair: h, style: i % 2 ? 'long' : '', feet: '#1c1a1e', sole: '#f4f2ec', smile: i % 2 }); if (i === 2) k.box(.26, .3, .1, ['#8a5a30', '#c89058'], { p: [.36, .74, .14] }); if (i === 4) k.turn([[.62, -.1], [.45, .14], [.02, .3]], ['#dfe8f4', '#ffffff'], { p: [.3, 2.15, .3], n: 18 }).cyl(.014, .014, 1.1, '#5a5264', { p: [.34, 1.75, .34], n: 5 }) } }])), tick(g, t) { for (let i = 0; i < 5; i++) g['p' + i].rotation.z = Math.sin(t * (4 + i * .85) + i) * .025 } },
+  // passers-by: other people at every stop
+  machi: { who: 'kaisha', crowd: 1, pieces: walkers(1, 5, 'city'), of: (s, age) => walkers(s, 5, age), tick: stroll },
+  tabibito: { who: 'sho', crowd: 1, pieces: walkers(1, 2, 'edo'), of: (s, age) => walkers(s, 2, age), tick: stroll },
   kaisha: { who: 'kaisha', walks: 1.7, pieces: { me: { draw: FOLK.kaisha } }, tick(g, t) { g.me.position.y = Math.abs(Math.sin(t * 7)) * .05; g.me.rotation.x = .08 } }
 };
 // the look of a stop, from the road of old to the city of tomorrow. A few old corners stay as they are, even at the very end
@@ -80,6 +83,6 @@ export function castOf(s, mood, block = '', wet = false, era = 0, kind = '') {
   if ([15, 36, 75, 156, 268].includes(s)) return ['itamae']; // the vegan master chef and his stall: Life.CHEF
   const out = [], tight = /lock|pass|frog|bridge|barrier|task|train|boat|demon/.test(block), free = !wet && !tight, city = kind === 'city', next = kind === 'mirai', pick = l => l[(s * 7 + (s >> 3)) % l.length];
   const a = next ? pick(free ? ['yatai', 'hobado', 'inu', 'robo', 'hobado', 'yatai', 'inu'] : ['hobado', 'robo', 'inu']) : city ? pick(free ? ['ryoko', 'jitensha', 'kaisha', 'kodomo', 'jitensha', 'kaisha', 'ryoko'] : ['jitensha', 'kaisha']) : pick(wet ? ['furi', 'none'] : tight ? ['furi', 'furi', 'none'] : ['kaji', 'kusushi', 'komuso', 'keiko', 'kodomo', 'furi', 'miko', 'keiko', 'kusushi']);
-  if (ACTS[a] && s % 6 !== 5) out.push(a); if (!wet && !kind && s % 5 === 2 && s < 192) out.push('ninja'); if (free && !kind && s < 124 && s % 7 === 3) { if (ACTS[out[0]]?.walks) out.shift(); out.push('umakata') } if ((city || next) && !wet) out.push('machi'); if (kind && free && !block) out.push('kuruma'); if (next && s % 3 !== 0) out.push('doron');
+  if (ACTS[a] && s % 6 !== 5) out.push(a); if (!wet && !kind && s % 5 === 2 && s < 192) out.push('ninja'); if (free && !kind && s < 124 && s % 7 === 3) { if (ACTS[out[0]]?.walks) out.shift(); out.push('umakata') } if ((city || next) && !wet) out.push('machi'); else if (free && !out.includes('umakata')) out.push('tabibito'); if (kind && free && !block) out.push('kuruma'); if (next && s % 3 !== 0) out.push('doron');
   if (free && s >= 54 && s <= 191 && [0, 2, 7, 9].includes(s % 12)) out.push('konbini'); if (free && s >= 124 && !next && s % 8 === 5) out.push('neoki'); if (!wet && era > .55 && s % 13 === 6) out.push('daruma'); if (free && era > .5 && s % 7 === 3 && !out.some(x => ACTS[x].wide)) out.push('kenkyu'); return out;
 }
