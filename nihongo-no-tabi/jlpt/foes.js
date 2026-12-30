@@ -1,5 +1,5 @@
 // The spirits of the elements, the giants, and the challengers of the road. All of them are designs of this game, after creatures of old Japanese tales.
-import { person, FOLK, bigFolk } from './people.js?v=11';
+import { person, FOLK, bigFolk } from './people.js?v=12';
 const PI = Math.PI, INK = '#1b1830', GOLD = '#e8b040', WOOD = ['#4a3020', '#8a6040'], WHITE = ['#e9e4dc', '#fffdf6'], RED = ['#a8261c', '#e0432c'];
 // a face carved, burning or dripping: two eyes and a mouth
 const face = (k, y, z, w, eye, mouth, o = {}) => { for (const a of [-1, 1]) { k.blob(w * .26, eye, { p: [a * w * .42, y, z], k: [1.1, o.sad ? .6 : .85, .5], d: 2, rough: 0, glow: o.glow ?? 1, r: [0, 0, a * (o.sad ? .35 : -.4)] }); if (o.pupil) k.ball(w * .1, INK, { p: [a * w * .4, y, z + w * .13] }); if (o.brow) k.tube([[a * w * .16, y + w * .3, z + .02], [a * w * .45, y + w * .42, z], [a * w * .72, y + w * .3, z - .05]], w * .07, o.brow, { n: 7 }) } k.tube([[-w * .4, y - w * .52, z], [-w * .15, y - w * .66, z + .04], [w * .15, y - w * .6, z + .04], [w * .42, y - w * .46, z]], w * .07, mouth, { n: 10 }) };
