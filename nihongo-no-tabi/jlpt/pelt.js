@@ -8,7 +8,7 @@ export function read(b) {
   for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) { p[i * 3 + j] = lo[j] + q[i * 3 + j] / 65535 * (hi[j] - lo[j]); nm[i * 3 + j] = S[i * 4 + j] / 127; h[i * 3 + j] = K[i * 4 + j] / 127 } const rgb = new Uint8Array(n * 3); for (let i = 0; i < n; i++) { rgb.set([C[i * 4], C[i * 4 + 1], C[i * 4 + 2]], i * 3); ao[i] = N[i * 4 + 3]; len[i] = C[i * 4 + 3] }
   const A = (k, a, s, norm) => g.setAttribute(k, new T.BufferAttribute(a, s, norm)); A('position', p, 3); A('normal', nm, 3); A('tint', rgb, 3, true); A('comb', h, 3); A('shade', ao, 1, true); A('hair', len, 1, true); A('skinIndex', new Uint8Array(I), 4); A('skinWeight', new Uint8Array(W), 4, true); g.setIndex(new T.BufferAttribute(n > 65535 ? new Uint32Array(b, o, m) : new Uint16Array(b, o, m), 1)); g.userData.fur = fur; return g
 }
-export const skin = n => got[n] ||= fetch(FILES[n]).then(r => { if (!r.ok) throw Error(n); return r.arrayBuffer() }).then(read).catch(e => { delete got[n]; throw e });
+export const skin = n => got[n] ||= fetch(FILES[n]).then(r => { if (!r.ok) throw Error(n); return r.arrayBuffer() }).then(read).then(g => { g.userData.kept = true; return g }).catch(e => { delete got[n]; throw e });
 // shared by every coat: time, wind, and how the ash eats a creature away (0 whole, 1 gone)
 export const AIR = { t: { value: 0 }, wind: { value: 1 } };
 export const NOISE = 'float pH(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}float pN(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(pH(i),pH(i+vec3(1,0,0)),f.x),mix(pH(i+vec3(0,1,0)),pH(i+vec3(1,1,0)),f.x),f.y),mix(mix(pH(i+vec3(0,0,1)),pH(i+vec3(1,0,1)),f.x),mix(pH(i+vec3(0,1,1)),pH(i+vec3(1,1,1)),f.x),f.y),f.z);}';

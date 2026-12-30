@@ -1,5 +1,5 @@
 // How a monster comes. A demon: the ground splits, a pillar of its own fire stands up out of the crack, and there he is. A frog, a ninja: a bang, and a great roll of white smoke, as in the old plays.
-import * as T from './vendor/three.module.min.js'; import { NOISE } from './pelt.js?v=3';
+import * as T from './vendor/three.module.min.js'; import { NOISE } from './pelt.js?v=4';
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), PI = Math.PI, clamp = T.MathUtils.clamp, soft = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x) };
 export const FIRE = { oni: ['#fff0b0', '#ff6a14', '#8a0c04'], aoni: ['#f0ffff', '#3aa4ff', '#0a2a8a'], kioni: ['#ffffe0', '#ffd21a', '#a85a00'] };
 const PIL = new T.CylinderGeometry(1, 1, 1, 48, 24, true).translate(0, .5, 0), DISC = new T.PlaneGeometry(2, 2).rotateX(-PI / 2);

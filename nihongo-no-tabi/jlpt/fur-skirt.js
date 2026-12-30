@@ -1,6 +1,6 @@
 // A piece of hide or cloth that hangs from a belt: a net of points with weight, held together by threads that don't stretch, pushed by the legs under it, blown by the wind and left behind when its owner turns.
 // Nothing here knows about demons: give it the bone it hangs from and the limbs it must not pass through.
-import * as T from './vendor/three.module.min.js'; import { glowing } from './light.js?v=1'; import { AIR, NOISE } from './pelt.js?v=3';
+import * as T from './vendor/three.module.min.js'; import { glowing } from './light.js?v=1'; import { AIR, NOISE } from './pelt.js?v=4';
 const V = () => new T.Vector3(), PI = Math.PI, clamp = T.MathUtils.clamp, mix = T.MathUtils.lerp;
 // belt: [half width, half depth] of the ring it hangs from. drop(u): how long it is at u, 0 to 1 from one edge to the other. flare: how much wider the hem is. lap: how far the edges overlap, in turns. from: where the opening is
 export function skirt({ cols = 44, rows = 13, belt = [.335, .27], y0 = .1, z0 = 0, drop = () => .6, flare = 1.5, lap = .09, from = .35, limbs, floor = .025, layers = 6, fur = .024, look }) {

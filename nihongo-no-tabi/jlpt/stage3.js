@@ -2,8 +2,8 @@
 import * as T from './vendor/three.module.min.js';
 import { kit, merge, landmark } from './landmarks.js?v=10';
 import { painter } from './paint.js?v=5';
-import { FOLK } from './people.js?v=13'; import './foes.js?v=11'; import './guards.js?v=9';
-import { rig, RIGS } from './creatures.js?v=6'; import { AIR } from './pelt.js?v=3';
+import { FOLK } from './people.js?v=14'; import './foes.js?v=12'; import './guards.js?v=10';
+import { rig, RIGS } from './creatures.js?v=7'; import { AIR } from './pelt.js?v=4';
 export { T, kit, merge };
 export const soft = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x) }, mix = (a, b, t) => a + (b - a) * t;
 const V = (...a) => new T.Vector3(...a);
@@ -18,7 +18,7 @@ export function stage3(calm) {
     open({ sky = ['#7ab8e8', '#fbe6cc'], ground = '#a8c078', light = ['#fff0d8', 2.6], from = [-6, 11, 8], far = 90, lamps = .3, fog = true, reach = 9 } = {}) {
       S.clear(); S.gen = (S.gen || 0) + 1; scene = new T.Scene(); const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), q = g.createLinearGradient(0, 0, 0, 256); q.addColorStop(0, sky[0]); q.addColorStop(.62, sky[1]); q.addColorStop(1, sky[1]); g.fillStyle = q; g.fillRect(0, 0, 4, 256); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; scene.background = t; if (fog) scene.fog = new T.Fog(sky[1], far * .35, far);
       sun = new T.DirectionalLight(...light); sun.position.set(...from); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); const k = sun.shadow.camera; k.left = k.bottom = -reach; k.right = k.top = reach; k.far = 60; sun.shadow.bias = -.0006; sun.shadow.normalBias = .04; scene.add(sun, sun.target, new T.HemisphereLight('#e6ecff', '#8a7466', 1.75)); U.lamps.value = lamps; if (ground) { const m = new T.Mesh(new T.CircleGeometry(far, 48).rotateX(-Math.PI / 2), S.flat(ground)); m.receiveShadow = true; scene.add(m) } S.sun = sun; return S },
-    clear() { tick = null; for (const f of folk) f.gone?.(); folk = []; scene?.traverse(o => { if (o.geometry) o.geometry.dispose() }); scene?.background?.dispose?.(); scene = null },
+    clear() { tick = null; for (const f of folk) f.gone?.(); folk = []; scene?.traverse(o => { if (o.geometry && !o.geometry.userData.kept) o.geometry.dispose() }); scene?.background?.dispose?.(); scene = null },
     // draw(k): shapes in a kit. Returns a mesh with its ink outline, standing at p
     prop(draw, p = [0, 0, 0], { turn = 0, k = 1, ink = .012, cast = true, seed = 3, mat = thing } = {}) { const q = kit(seed); draw(q); const g = merge(q.parts), o = new T.Group(), a = new T.Mesh(g, mat); a.castShadow = cast; a.receiveShadow = true; o.add(a); if (ink) o.add(new T.Mesh(g, inkLine(ink))); o.position.set(...p); o.rotation.y = turn; o.scale.setScalar(k); scene.add(o); return o },
     mark(name, p, { k = 1, turn = 0, seed = 5 } = {}) { const m = landmark(name, seed, k), o = new T.Group(), a = new T.Mesh(m.geometry, thing); a.castShadow = a.receiveShadow = true; o.add(a, new T.Mesh(m.geometry, inkLine(.03))); o.position.set(...p); o.rotation.y = turn; o.scale.setScalar(k); scene.add(o); return o },

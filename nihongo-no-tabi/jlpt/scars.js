@@ -1,6 +1,6 @@
 // What a fight leaves behind. Cracks, broken ground, scorch marks and lightning burns stay for good; water dries, frost melts; splinters and petals lie where they fell.
 // Marks are flat pictures drawn by one shader, stones and splinters are real pieces that fly, bounce and come to rest. Nothing here knows about swords or demons.
-import * as T from './vendor/three.module.min.js'; import { NOISE } from './pelt.js?v=3';
+import * as T from './vendor/three.module.min.js'; import { NOISE } from './pelt.js?v=4';
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), PI = Math.PI, clamp = T.MathUtils.clamp, KIND = ['crack', 'burn', 'bolt', 'wet', 'frost', 'cut', 'melt'], KEEP = new Set(['crack', 'burn', 'bolt', 'cut', 'melt']), MAXM = 220, KEY = 'nt-scars';
 export const DRY = 75; // seconds a puddle takes to dry
 const SHADER = `varying vec2 q;varying vec4 k;varying float dd;uniform float t,night;uniform vec3 fogC;uniform vec2 fogR;${NOISE}
