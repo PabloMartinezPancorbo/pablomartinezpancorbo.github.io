@@ -1,6 +1,7 @@
 // What the traveller can wear and carry, built from simple shapes. Each builder draws around its own origin, facing -z like he does.
 import * as T from './vendor/three.module.min.js'; import { foot } from './human.js?v=3';
 import { OUTFIT9, HEAD9, HAIR9, DYE9, BRIGHT, RAINBOW, GUN9 } from './neo.js?v=1';
+import { FHEAD, FOUTFIT, FBAG, FCHARM } from './festwear.js?v=1';
 import { RELIC, slab } from './relics.js?v=2';
 const PI = Math.PI, WOOD9 = ['#6a3a1c', '#b8743c'], GOLD = '#e8b040', INK = '#1b1830', STRAW = ['#c9974a', '#f6d793'], STEEL = ['#c9d6f4', '#fff'], CYAN = '#24f0ff', PINK = '#ff2fa8', LEAF = '#7dff9a'; let SKIN = '#f0c3a4';
 export const TONE = { hada1: '#fbe3d6', hada2: '#f6cfb8', hada3: '#f0c3a4', hada4: '#dda478', hada5: '#c08355', hada6: '#99603c', hada7: '#6f432b', hada8: '#4a2c20' }, setSkin = c => SKIN = c || TONE.hada3;
@@ -27,7 +28,7 @@ export const OUTFIT = {
   neo: { robe: ['#f4f0fa', '#ffffff'], hak: ['#2a1450', '#5a2aa0'], obi: CYAN, scarf: '#7a3aff', cloak: ['#ff6ab8', '#5a2aa0'], len: .82, tear: 0, slim: .5, trim: '#ffe28a', glow: .8, crest: CYAN, extra: k => { for (const s of [-1, 1]) for (let i = 0; i < 3; i++) k.ring(.1 + i * .035, .008, i % 2 ? CYAN : '#ffe28a', { p: [s * .17, .06, .36], r: [-.2, s * .3, 0], arc: PI, glow: .9, n: 16 }) } },
   sora: { robe: ['#e8f0dc', '#ffffff'], hak: ['#2f7a5a', '#8fd8a0'], obi: GOLD, scarf: '#5ad8a0', cloak: ['#f8d878', '#2f9a72'], len: 1, tear: 0, trim: LEAF, glow: .9, extra: k => { for (const s of [-1, 1]) for (let i = 0; i < 4; i++) k.blob(.11 - i * .012, ['#1c5a8a', '#4ab8e8'], { p: [s * (.14 + i * .1), .5 + i * .1, .24 + i * .05], k: [1.5, .7, .16], r: [0, s * -.3, s * (.6 + i * .12)], rough: .02, d: 2, sway: .02 }).tube([[s * .06, .45, .22], [s * (.14 + i * .1), .5 + i * .1, .25 + i * .05]], .01, GOLD, { n: 5 }); k.ball(.05, LEAF, { p: [0, .46, .26], glow: 1 }) } }
 };
-Object.assign(OUTFIT, OUTFIT9);
+Object.assign(OUTFIT, OUTFIT9, FOUTFIT); Object.assign(HEAD9, FHEAD);
 export const HEADS = HEAD9;
 export const HAT = {
   hanagasa: { straw: ['#d8a23a', '#fff0b8'], weave: '#c5303a', rim: '#ffd34a', dense: 1, moon: 1 },
@@ -159,3 +160,4 @@ export const FOOD = {
 };
 export const SCROLL = { shunshin: '#3a5ab8', kawarimi: '#8a5a2c', shurikentrick: '#5a6078', fukyu: '#2a9ad8', ryujin: '#123a8a' };
 export const scroll = (k, id) => { const c = SCROLL[id] || '#3a5ab8'; k.cyl(.17, .17, .62, [c, c], { r: [0, 0, PI / 2], p: [0, .14, 0], n: 24 }); for (const s of [-1, 1]) k.cyl(.08, .08, .09, GOLD, { r: [0, 0, PI / 2], p: [s * .35, .14, 0], n: 16 }).ring(.17, .015, GOLD, { r: [0, PI / 2, 0], p: [s * .22, .14, 0] }); k.box(.54, .52, .015, ['#f0dfae', '#fff6d8'], { p: [0, -.16, -.12], r: [.1, 0, 0] }); k.ring(.14, .02, c, { p: [0, -.16, -.135], arc: 5 }); for (let i = 0; i < 3; i++) k.box(.03, .26, .01, INK, { p: [-.2 + i * .2, -.17, -.14] }) };
+Object.assign(BAG, FBAG); Object.assign(CHARM, FCHARM); // what the festivals give
