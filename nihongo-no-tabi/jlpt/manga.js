@@ -2,7 +2,7 @@
 // The stories are in source/manga.txt and are built into manga/*.json by tools/manga.py. The pictures are taken here: the game's own people and rooms, photographed by a virtual camera and printed in ink and dots.
 import * as T from './vendor/three.module.min.js';
 import { kit } from './landmarks.js?v=10';
-import { painter } from './paint.js?v=7';
+import { painter } from './paint.js?v=8';
 import { person, specs, FOLK } from './people.js?v=17';
 import { HEADS } from './strangers.js?v=3';
 import { ROOM, inside } from './rooms.js?v=15';

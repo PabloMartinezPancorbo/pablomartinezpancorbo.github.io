@@ -1,5 +1,5 @@
 // Masks, the dressing room and the shops. Shop signs start in kana with romaji and a translation, and end in plain Japanese.
-import { studio } from './studio.js?v=39';
+import { studio } from './studio.js?v=40';
 import { TONE, DYE } from './gear.js?v=20'; import { facelab } from './facelab.js?v=13';
 const TINT = { ...TONE, ...Object.fromEntries(Object.entries(DYE).map(([k, c]) => [k, k === 'niji' ? 'linear-gradient(90deg, #ff3a6a, #ff9a2a, #f2ff3a, #4dff7a, #2fe6ff, #8a6aff)' : Array.isArray(c) ? `linear-gradient(${c[1]} 45%, ${c[0]} 60%)` : c])) }, G = window.Goods, NAME = { body: 'Body', face: 'Face', skin: 'Skin', mask: 'Mask', hat: 'Hat', hair: 'Hair', dye: 'Hair colour', outfit: 'Clothes', shoes: 'Shoes', sword: 'Sword', bag: 'Bag', charm: 'Charm', ride: 'Motorcycle', trick: 'Ninja trick', food: 'Food' }, VIEW = { body: 'all', face: 'face', skin: 'all', mask: 'face', hat: 'face', hair: 'back', dye: 'back', outfit: 'all', shoes: 'feet', sword: 'back', bag: 'back', charm: 'back', ride: 'ride', trick: 'back' };
 const OPENS = ['', 'N5', 'N4', 'N3', 'the second half of N3', 'N2', 'the second half of N2', 'N1', 'the second half of N1'], PRIZE = { 2: 'passing N5', 3: 'passing N4', 4: 'getting halfway through N3', 5: 'passing N3', 6: 'getting halfway through N2', 7: 'passing N2', 8: 'getting halfway through N1', 9: 'passing N1' };
