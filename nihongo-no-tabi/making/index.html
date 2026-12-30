@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why I built Nihongo no tabi | Pablo Martinez Pancorbo</title>
+<meta name="description" content="Learning Japanese takes years, and most of the battle is not quitting. So I built it as a journey: from rags and your first kana to N1, one stop at a time.">
+<link rel="canonical" href="https://pablomartinezpancorbo.github.io/nihongo-no-tabi/making/">
+<meta property="og:title" content="From your first kana to N1, one stop at a time">
+<meta property="og:description" content="Why I built a Japanese course as a walk through Japan’s history, and what I learned making it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pablomartinezpancorbo.github.io/nihongo-no-tabi/making/">
+<meta property="og:image" content="https://pablomartinezpancorbo.github.io/nihongo-no-tabi/making/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d1b45">
+<link rel="icon" type="image/svg+xml" href="../../assets/mark.svg?v=2">
+<link rel="preload" as="font" type="font/woff2" href="fonts/shippori.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<a class="skip" href="#why">Skip to the story</a>
+<header><a href="../../">Pablo Martinez Pancorbo</a><a class="play" href="../">Start walking</a></header>
+<main>
+<section class="hero">
+  <picture><source media="(max-width:820px)" srcset="img/kana-s.webp"><img src="img/kana.webp" width="1440" height="900" alt="The start of the game: a traveller in rags and a torn straw hat on the old road at dusk, with a giant toad by the sea ahead of him"></picture>
+  <div><h1>From your first kana to N1, one stop at a time</h1>
+  <p>I wanted the Japanese app I’d come back to every day, and one that teaches everything you need. I couldn’t find it, so I built it: <span lang="ja">日本語の旅</span>, a journey through Japan on foot.</p></div>
+</section>
+
+<section class="sheet" id="why">
+  <div class="cols">
+    <div><h2>The hard part is not quitting</h2></div>
+    <div>
+      <p>The US Foreign Service Institute plans <a href="https://webarchive.library.unt.edu/web/20210105072258/https://www.state.gov/foreign-language-training">about 2,200 class hours</a> to take an English speaker to a professional level of Japanese. That’s one of its longest courses. Move the slider to see what it means for someone with a job.</p>
+      <div class="years"><label for="mins"><b id="m">15 minutes</b> a day</label><input type="range" id="mins" min="5" max="120" step="5" value="15"><output for="mins"><b id="y">24 years</b> to reach 2,200 hours</output></div>
+      <p class="small">Your own time will differ. The institute counts class hours for full-time students, and N1 isn’t the same goal.</p>
+    </div>
+  </div>
+  <div class="cols">
+    <div><h3>In a 16-week study, as many people left the class as left the app</h3>
+      <div class="bars" role="img" aria-label="38% of classroom learners and 38% of app learners dropped out"><div><span>Classroom</span><i style="--v:38.3%"></i><b>38%</b></div><div><span>Duolingo</span><i style="--v:37.9%"></i><b>38%</b></div></div>
+      <p class="small">English learners at a basic level: 72 of 188 in class and 135 of 356 on the app. <a href="https://eprints.whiterose.ac.uk/id/eprint/234521/">González-Fernández and de la Viña, 2025</a>, funded by a Duolingo grant.</p>
+    </div>
+    <div>
+      <p>Duolingo is the best in the world at bringing people back. Its learners did well in that study too, and <a href="https://investors.duolingo.com/static-files/e1ee336e-b024-486f-875c-afd722653067">64.9 million people</a> use it on an average day. I wanted that pull.</p>
+      <p>What I missed was the rest. Too often I was practising a line that felt random, without knowing why that one, why now, or how the grammar worked. I wanted a clear road, real explanations, something to help each word stick, and a reason to care about the place where the language lives.</p>
+      <p class="big">So the plan was simple: the habit of a game, with the structure of a course, inside Japan.</p>
+    </div>
+  </div>
+</section>
+
+<section class="walk" id="walk" style="--lv:#b8326a">
+  <div class="wide">
+    <h2>You start with nothing</h2>
+    <p class="lead">A torn hat, rags and a stick, and you can’t read the signs. As your Japanese grows, so does everything else. You walk through Japan’s past towards its future, and earn better clothes, blades and powers on the way.</p>
+    <figure><picture><source id="sm" media="(max-width:820px)" srcset="img/kana-s.webp"><img id="scene" src="img/kana.webp" width="1440" height="900" alt=""></picture></figure>
+    <div class="road"><input type="range" id="stop" min="0" max="6" step="1" value="0" aria-label="Walk the road"><ol id="marks" aria-hidden="true"></ol></div>
+    <div class="now" aria-live="polite"><p class="level"><b id="lv">Kana</b> <span id="where"></span></p><p id="told"></p><dl><div><dt>Wearing</dt><dd id="wear"></dd></div><div><dt>Carrying</dt><dd id="arm"></dd></div></dl></div>
+    <p class="small">Unretouched frames from the game. I chose the outfits from its shops; yours will depend on what you earn.</p>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="wide">
+    <h2>A course under the adventure</h2>
+    <p class="lead">There are 281 stops, and each one with something to learn follows the same steps. You understand it, you remember it, you read it. Then you walk on.</p>
+    <div class="phones">
+      <figure><img src="img/class.webp" loading="lazy" width="618" height="1320" alt="A lesson in the app on a green blackboard: how to say that you have decided to do something, with the rule and an example"><figcaption><b>First, a class.</b> The rule in plain words, when to use it, and examples you can hear.</figcaption></figure>
+      <figure><img src="img/card.webp" loading="lazy" width="618" height="1320" alt="A word card for nigeru, to run away, with its pitch, its kanji, a memory hook and an example sentence"><figcaption><b>Then the words.</b> The melody of each word, the kanji taken apart, a sentence, and a memory hook. Here, a sign of danger and a road: run away.</figcaption></figure>
+      <figure><img src="img/manga.webp" loading="lazy" width="618" height="1320" alt="A manga page in Japanese, black, white and red, where two people talk about a new bakery"><figcaption><b>Then a page to read.</b> A manga page at your level, right to left, with exam-style questions.</figcaption></figure>
+    </div>
+    <div class="cols even">
+      <div><h3>Words come back before they fade</h3><p>Each right answer sends a card further away. A wrong one brings it closer. Spreading practice out like this is one of the best-tested ideas in learning: one <a href="https://pubmed.ncbi.nlm.nih.gov/16719566/">review</a> covered 317 experiments.</p>
+        <ol class="gaps"><li>1</li><li>3</li><li>7</li><li>14</li><li>30</li><li>60</li><li>120</li></ol><p class="small">Days until a card returns, after each right answer in a row.</p></div>
+      <div><h3>Every level ends at a door</h3><p>From N5 on, a full mock exam in the style of the JLPT opens it, and you have to score a tenth above its pass mark. It’s meant to be hard.</p>
+        <dl class="sum"><div><dt>Words</dt><dd>7,469</dd></div><div><dt>Kanji</dt><dd>2,213</dd></div><div><dt>Grammar points</dt><dd>388</dd></div></dl></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet dusk">
+  <div class="wide">
+    <h2>Japanese is how you fight</h2>
+    <div class="cols even">
+      <figure class="fight"><img src="../../assets/projects/jlpt.webp?v=5" loading="lazy" width="960" height="540" alt="The traveller raises a blade of living water against a red demon in tiger skin who lifts an iron club"><figcaption>A red oni on the road. There are blue and yellow ones too.</figcaption></figure>
+      <div><p>The road is full of creatures from Japanese folklore: oni with iron clubs, kappa who want your cucumbers, a tanuki who can’t hide his tail, a fox with nine tails.</p>
+        <p>You get past them with words. Ask the giant toad politely and he’ll let you by. Ask him to eat, by mistake, and he won’t.</p>
+        <p>Even choosing a blade is a lesson. Each spirit fears one element, and the game tells you which in Japanese:</p>
+        <p class="say" lang="ja">火は水に弱い。<span lang="en">Fire is weak to water.</span></p></div>
+    </div>
+    <div class="cols even flip">
+      <div><h3>And there’s time to play</h3><p>Ten traditional games wait in the play house, all played in Japanese: shōgi, mahjong, hanafuda, karuta with old proverbs, kendama and more. Each has its own tutorial.</p><p>The calendar matters as well. Fifteen festivals and seasons change the road, from New Year to autumn leaves. So do the hot springs, the castles and the food.</p></div>
+      <figure class="phone"><img src="img/koikoi.webp" loading="lazy" width="618" height="1320" alt="A game of koi-koi in the app, with flower cards on a wooden table"><figcaption>Koi-koi, played with flower cards.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sheet anime">
+  <div class="wide">
+    <h2>Anime faces, on purpose</h2>
+    <div class="cols even">
+      <p>In the Japan Foundation’s 2024 survey, interest in anime, manga, J-pop and fashion was the most common reason to study Japanese, given by <a href="https://www.japantimes.co.jp/news/2026/11/09/japan/media/mofa-japanese-app/">61.3% of students</a> abroad. For many of us, that’s where the love of the language began.</p>
+      <p>So the people you meet look drawn, with ink lines, big eyes and moods you can read. The lessons use manga pages, printed on your phone from the game’s own people and rooms. You’re not looking at Japan from outside. You’re inside the kind of story that made you want to learn.</p>
+    </div>
+    <figure><img src="img/cast.webp" loading="lazy" width="1600" height="1200" alt="Forty-eight of the game’s characters, young and old, each with a different anime face and hairstyle"><figcaption>48 of the 150 heads in the game. Drawing that many by hand wasn’t possible for me, so I built a tool for it: <a href="../../kao-forge/making/">read the story of Kao Forge</a>.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="cols">
+    <div><h2>How it was made</h2></div>
+    <div>
+      <p>It began as an interactive cheat sheet for N5 and N4. On 27 December 2026 it became a journey, and 68 updates followed in four days.</p>
+      <p>I directed it and AI agents, mainly Claude, wrote the code. My part was deciding what it should be and how it should feel, playing it on my phone and saying what was wrong. That last part never ends.</p>
+      <h3>What broke along the way</h3>
+      <ul class="plain">
+        <li><b>The questions gave away the answer.</b> The gap was only in the kanji version. The reading underneath still showed the missing word. Now tests check every question for it.</li>
+        <li><b>Coins never stopped.</b> The counter took its own rising number for new coins, and kept paying.</li>
+        <li><b>Getting on a horse froze the world.</b> The rider’s shadow was asking for a value from another scene.</li>
+        <li><b>People walked on water.</b> Not a legend, just a mistake. They keep to the path now.</li>
+      </ul>
+      <p>Today 313 automatic tests play through the rules, the questions and the exams before anything goes live.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet limits">
+  <div class="cols">
+    <div><h2>What I can’t claim yet</h2></div>
+    <div>
+      <p>I haven’t measured whether people learn more with it, or stay longer. The ideas behind it have evidence. This app doesn’t yet.</p>
+      <p>There’s no official JLPT word list, so the levels are the usual estimates, and the mock exams aren’t official papers. Much of the material was written with AI, so expect some mistakes. The recorded voices are synthetic. You’ll still need real people to talk to.</p>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <h2>Take the first step</h2>
+  <p>It’s free, it runs in your browser, and your progress stays on your device.</p>
+  <p><a class="play big" href="../">Start walking</a></p>
+  <p class="links"><a href="../../kao-forge/making/">How its faces were made</a><a href="../../#projects">More of my projects</a></p>
+</section>
+</main>
+<footer>
+  <p>Words, kanji, pitch, stroke and sentence data come from open projects, listed in the <a href="https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/blob/main/nihongo-no-tabi/CREDITS.md">credits</a>. Voices were made with ElevenLabs. Not affiliated with Duolingo, the Japan Foundation or the JLPT.</p>
+  <p>Figures are for the game as it was on 30 December 2026. Set in Shippori Mincho and Zen Kaku Gothic New.</p>
+</footer>
+</body>
+</html>

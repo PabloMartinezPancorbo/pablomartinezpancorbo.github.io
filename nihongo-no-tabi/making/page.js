@@ -1,0 +1,17 @@
+// The two things to try: how long 2,200 hours takes, and the walk from rags to the neon city.
+const $ = id => document.getElementById(id);
+const time = () => { const m = +$('mins').value, y = 2200 * 60 / m / 365.25; $('m').textContent = m < 60 ? `${m} minutes` : m === 60 ? 'An hour' : m === 120 ? 'Two hours' : `1 hour ${m - 60} minutes`; $('y').textContent = `${y < 10 ? y.toFixed(1).replace(/\.0$/, '') : Math.round(y)} years` };
+$('mins').addEventListener('input', time); time();
+
+const WALK = [
+  ['kana', 'Kana', '#b8326a', 'Kanagawa, on the old Tokaido', 'You can’t read yet. Your first conversations are with a toad the size of a house.', 'Torn straw hat, rags', 'A stick', 'The traveller in rags at dusk, a giant toad ahead of him'],
+  ['n5', 'N5', '#1a7a4c', 'Yoshiwara, under Mount Fuji', 'You can say who you are and what you want. A new hat and clean cotton: people start to answer.', 'Sedge hat, cotton kimono', 'A wooden kendo sword', 'The traveller in a plain kimono, with Mount Fuji and tea fields ahead'],
+  ['n4', 'N4', '#1b66b4', 'Shōno, nearly in Kyoto', 'You can tell a story, ask a favour and give a reason. Your first real blade is made of water.', 'Bamboo hat, traveller’s cloak', 'The water blade', 'The traveller in a blue cloak by torchlight, beside a bamboo grove'],
+  ['n3', 'N3', '#7438ae', 'Okegawa, on the mountain road', 'The world is changing: brick, gaslight and telegraph poles. So is your Japanese, with every shade of “maybe”.', 'Lacquer hat, indigo hakama', 'An iron katana', 'The traveller in indigo among brick buildings, with orange safflowers in a field'],
+  ['n2', 'N2', '#ad4a08', 'Kōri, on Bashō’s way north', 'Shop signs you can read, and opinions you can defend. The road a poet walked now has tower blocks.', 'Vermilion hat, crested coat', 'The blossom blade', 'The traveller in a black coat between city shop signs and cherry trees'],
+  ['n1', 'N1', '#b01c2a', 'Zentsūji, on Shikoku', 'Old temples and neon share a street, and you follow both: classical turns of phrase and the evening news.', 'Gold leaf hat, brocade coat', 'The flame blade', 'The traveller in brocade on a neon street that ends at a pagoda by the sea'],
+  ['end', 'N1', '#b01c2a', 'Odaiba, the last stop before the end', 'Tokyo, a little way into the future. Nobody would guess that you started with a stick.', 'Cyber helmet, cyberpunk coat', 'The photon blade', 'The traveller in a dark futuristic coat on a neon street in Tokyo']];
+const ol = $('marks'); WALK.forEach(w => { const li = document.createElement('li'); li.textContent = w[0] === 'end' ? 'Tokyo' : w[1]; ol.append(li) });
+const go = () => { const i = +$('stop').value, [f, lv, c, where, told, wear, arm, alt] = WALK[i]; $('sm').srcset = `img/${f}-s.webp`; $('scene').src = `img/${f}.webp`; $('scene').alt = alt; $('walk').style.setProperty('--lv', c); $('lv').textContent = lv; $('where').textContent = where; $('told').textContent = told; $('wear').textContent = wear; $('arm').textContent = arm; $('stop').setAttribute('aria-valuetext', `${lv}, ${where}`); [...ol.children].forEach((x, k) => x.classList.toggle('on', k === i)) };
+$('stop').addEventListener('input', go); go();
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); const s = matchMedia('(max-width:820px)').matches ? '-s' : ''; WALK.forEach(w => { new Image().src = `img/${w[0]}${s}.webp` }) } }, { rootMargin: '600px' }).observe($('walk'));
