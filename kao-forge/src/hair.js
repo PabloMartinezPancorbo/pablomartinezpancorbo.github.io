@@ -2,8 +2,8 @@
 //   comb: hugs the scalp from the crown, then falls free (fringes, layers, long hair)
 //   flow: leaves the scalp in a direction and bends (spikes, quiffs, tails)
 //   arc:  pulled tight over the scalp to a tie point (ponytails, buns, slick back)
-import { rng, clamp, lerp, smooth } from './surface.js?v=5c345e57';
-import { STYLES, toolkit } from './styles.js?v=5c345e57';
+import { rng, clamp, lerp, smooth } from './surface.js?v=53ac2839';
+import { STYLES, toolkit } from './styles.js?v=53ac2839';
 
 export const FRINGES = ['Messy', 'Curtain', 'Side swept', 'Blunt', 'Choppy', 'Spiky', 'One eye', 'Quiff', 'Slick back', 'Wispy', 'Shards', 'Fangs', 'Swept up', 'None'];
 export const BACKS = ['Short', 'Wild', 'Windswept', 'Long wild', 'Top knot', 'Spiky', 'Hero spikes', 'Undercut', 'Bob', 'Wolf cut', 'Curly', 'Long', 'Long wavy', 'Ponytail', 'High ponytail', 'Twin tails', 'Buns', 'Braid', 'Pixie', 'Soft Buzz', 'Buzz', 'Bald', ...Object.keys(STYLES)];

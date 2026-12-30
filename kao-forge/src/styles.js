@@ -1,6 +1,6 @@
 // styles.js: hairstyles from around the world and through history. Each says where hair grows (scalp), whether a fringe can be added (front), and how it is drawn.
 // Coordinates: x to the side (head is .63 wide each way), y up (crown .94, eyes about -.1), z to the front (forehead .6, back of the head -.97).
-import { clamp, lerp, smooth } from './surface.js?v=5c345e57';
+import { clamp, lerp, smooth } from './surface.js?v=53ac2839';
 const PI = Math.PI, abs = Math.abs, sin = Math.sin, cos = Math.cos;
 
 // where hair grows: 1 hair, .5 stubble, 0 bare skin. The normal hairline at the brow, temples and nape is applied on top of this

@@ -1,6 +1,6 @@
 // perform.js: expression recipes, text and audio lip-sync, blinking, voice, and the live mixer.
-import { SHAPE_NAMES } from './character.js?v=5c345e57';
-import { clamp, rng } from './surface.js?v=5c345e57';
+import { SHAPE_NAMES } from './character.js?v=53ac2839';
+import { clamp, rng } from './surface.js?v=53ac2839';
 
 const B = (k, v = 1) => ({ [k + 'Left']: v, [k + 'Right']: v }), blink = v => B('blink', v), arc = v => B('smileEye', v), up = v => B('browUp', v);
 export const EXPRESSIONS = {

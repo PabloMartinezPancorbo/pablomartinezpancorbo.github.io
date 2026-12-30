@@ -1,9 +1,9 @@
 // paint.js: painted textures (skin, eyes, hair, effects) and the cel-shaded materials.
-import { STYLES } from './styles.js?v=5c345e57';
-import { ground, facePaint, scars, lips } from './marks.js?v=5c345e57';
+import { STYLES } from './styles.js?v=53ac2839';
+import { ground, facePaint, scars, lips } from './marks.js?v=53ac2839';
 import * as THREE from 'three';
-import { clamp, lerp } from './surface.js?v=5c345e57';
-import { hairlineT } from './hair.js?v=5c345e57';
+import { clamp, lerp } from './surface.js?v=53ac2839';
+import { hairlineT } from './hair.js?v=53ac2839';
 
 export const IRIS_STYLES = ['Piercing', 'Mist', 'Blank', 'Jewel', 'Classic', 'Gem', 'Ringed', 'Slit', 'Star', 'Flower', 'Galaxy', 'Hollow', 'Flat'];
 export const MARKS = ['None', 'Freckles', 'Cheek scar', 'Eye scar', 'War paint', 'Whisker marks', 'Beauty mark', 'Plaster', 'Runes', 'Eye bars', 'Split brow', 'Shard tattoo', 'Fang stripes', 'Third mark', 'Tear lines'];

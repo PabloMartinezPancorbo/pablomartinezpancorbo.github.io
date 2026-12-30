@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why I built Kao Forge | Pablo Martinez Pancorbo</title>
+<meta name="description" content="My game needed 150 characters and I’m one person, not a studio. So I built a tool that makes 3D anime characters in minutes, and then made it free for everyone.">
+<link rel="canonical" href="https://pablomartinezpancorbo.github.io/kao-forge/making/">
+<meta property="og:title" content="My game needed 150 faces. So I built a tool.">
+<meta property="og:description" content="The story of Kao Forge, a free 3D anime character maker.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pablomartinezpancorbo.github.io/kao-forge/making/">
+<meta property="og:image" content="https://pablomartinezpancorbo.github.io/kao-forge/icons/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8ccbe8">
+<link rel="icon" href="../icons/192.png">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/dela.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<a class="skip" href="#why">Skip to the story</a>
+<header><a href="../../">Pablo Martinez Pancorbo</a><a class="play" href="../">Open the tool</a></header>
+<main>
+<section class="hero"><div><h1>My game needed 150 faces</h1>
+  <p>I’m one person, not an art studio. So I built Kao Forge, a tool that makes 3D anime characters in minutes. Then I made it free for everyone.</p></div>
+  <img src="../icons/share.jpg" width="1200" height="630" alt="Five characters made in Kao Forge: different ages, skin tones and hairstyles, and one long beard">
+</section>
+
+<section class="sheet" id="why"><div class="cols">
+  <div><h2>One good character takes weeks</h2>
+    <p>I was building <a href="../../nihongo-no-tabi/making/">a Japanese learning game</a> full of people to talk to. A stylised 3D character takes a studio <a href="https://framesixty.com/3d-character-modeling-services/">10 to 20 working days</a>. Move the slider to see what a cast costs in time.</p>
+    <p>Many people pay for their games out of their own pocket. In a <a href="https://finance.yahoo.com/news/2026-state-game-industry-report-170100347.html">2026 survey</a> of the industry, 35% said self-funding was their main source of money. For them, a cast this size is out of reach.</p></div>
+  <div class="calc"><label for="n"><b id="c">150</b> characters</label><input type="range" id="n" min="1" max="200" value="150"><output for="n"><b id="t">6 to 12 years</b> of work for one artist</output>
+    <div id="cal" aria-hidden="true"></div><p class="small">Each square is a working month at 10 days a character, with 21 days in a month and 250 in a year. Studio figures are for whole characters. Kao Forge makes the head and shoulders, which is where most of the personality is.</p></div>
+</div></section>
+
+<section class="sheet dark"><div class="wide">
+  <h2>The first faces were bad</h2>
+  <p class="lead">They looked like office avatars, not anime. The second version was almost worse. So I put them beside the drawings I love, wrote down every difference, and we went round again. And again.</p>
+  <div class="turn">
+    <div><canvas id="face" width="512" height="512" role="img" aria-label="A character’s head that turns as you move the slider"></canvas><input type="range" id="a" min="0" max="8" value="0" aria-label="Turn the head"><p class="small">Slide to turn the head.</p></div>
+    <div><p>Undo one of my notes and turn the head. The front often looks fine. The side tells the truth.</p>
+      <div class="tabs" role="group" aria-label="Undo a note"><button data-k="final" aria-pressed="true">With all my notes</button><button data-k="nose" aria-pressed="false">Undo the nose</button><button data-k="cheek" aria-pressed="false">Undo the cheeks</button><button data-k="jaw" aria-pressed="false">Undo the jaw</button></div>
+      <h3 id="nt"></h3><p id="nd"></p></div>
+  </div>
+</div></section>
+
+<section class="sheet"><div class="cols">
+  <div><h2>What I learned about anime faces</h2></div>
+  <ul class="plain">
+    <li><b>The profile decides everything.</b> A face can look right from the front and wrong from every other angle. Fixing the side view was the biggest win of all.</li>
+    <li><b>A shadow is a statement.</b> One line under a cheekbone says that someone is starving. For everyone else, leave it out.</li>
+    <li><b>Age lives in the curves.</b> Straight jaws for grown men, soft ones for children. Bigger eyes for the young.</li>
+    <li><b>Hair has weight.</b> If it floats away from the ears, the whole head looks like a helmet.</li>
+    <li><b>Original, always.</b> The styles have their own names, and the ready-made cast is invented. It’s a way of drawing, not a copy of anyone’s characters.</li>
+  </ul>
+</div></section>
+
+<section class="sheet hair"><div class="wide">
+  <h2>Hair from all over the world</h2>
+  <p class="lead">I wanted people to be able to find themselves here, and their history. There are 60 cuts for the back and sides, and 38 of them come from particular places and times.</p>
+  <figure><img src="img/hair.webp" loading="lazy" width="1600" height="640" alt="Ten characters with different hair: an afro, a samurai topknot, box braids, a Viking braid, two long braids, a jasmine braid, Persian curls, an Egyptian bob, Greek curls and a crown braid"><figcaption>Afro, samurai topknot, box braids, Viking braid, two long braids. Jasmine braid, Persian curls, Egyptian bob, Greek curls, crown braid.</figcaption></figure>
+</div></section>
+
+<section class="sheet"><div class="wide">
+  <h2>Then hair grew out of a cheek</h2>
+  <div class="pair"><figure><img src="img/bug.webp" loading="lazy" width="870" height="652" alt="A boy with white curls. Two loose tufts of hair stick out of his cheek and beside his eye"><figcaption><b>Before.</b> Some curls started on the face, not the scalp.</figcaption></figure><figure><img src="img/fixed.webp" loading="lazy" width="870" height="652" alt="The same boy with a clean face"><figcaption><b>After.</b> Hair only grows where hair grows.</figcaption></figure></div>
+  <div class="cols even"><p>I found this one by playing with the sliders on my phone. With this many options, nobody can look at every mix. So now a script does: it unrolls the head like a map and looks for hair that isn’t joined to the rest.</p><p>It checked 3,840 random heads after the fix and flagged three tiny strands, all harmless. A smaller version runs with the game’s tests before each update. Another check makes sure that no hairstyle comes through a hat.</p></div>
+</div></section>
+
+<section class="sheet blue"><div class="wide">
+  <h2>What you get</h2>
+  <div class="cols even"><div><p>Pick a ready-made character or press Shuffle, change what you like, and download it. The head comes as a GLB file, ready for engines like Godot or for the web, with a small helper for each. If your game is flat, you can export sprites.</p><p>It all runs on your device. There’s no account, and nothing you make is uploaded.</p></div>
+  <dl><div><dt>Ready-made characters</dt><dd>54</dd></div><div><dt>Expressions</dt><dd>44</dd></div><div><dt>Styles for back and sides</dt><dd>60</dd></div><div><dt>Fringes</dt><dd>14</dd></div></dl></div>
+  <figure><img src="img/cast.webp" loading="lazy" width="1600" height="1200" alt="Forty-eight characters from the game, each with a different face"><figcaption>48 of the 150 heads it has made for Nihongo no tabi. Each one blinks and moves its lips.</figcaption></figure>
+</div></section>
+
+<section class="sheet"><div class="cols">
+  <div><h2>Why it’s free</h2></div>
+  <div><p>I built it because I needed it, and other people making games alone need it too. The code is under the MIT licence. The characters are CC BY 4.0: use them for anything, paid games included, and give credit. The app writes the line for you.</p>
+    <p>I directed it and AI agents, mainly Claude, wrote the code. My part was the eye: saying what looked wrong, and why, until it didn’t.</p>
+    <h3>What it can’t do yet</h3><p>It makes heads and shoulders, not whole bodies. The most detailed heads are heavy for a phone game, at 30,000 to 50,000 triangles; my own game uses a lighter version that the app doesn’t export yet.</p></div>
+</div></section>
+
+<section class="end"><h2>Make someone</h2><p>It works on a phone or a computer.</p><p><a class="play big" href="../">Open Kao Forge</a></p>
+  <p class="links"><a href="../../nihongo-no-tabi/making/">The game it was made for</a><a href="https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/tree/main/kao-forge">Read the source</a><a href="../../#projects">More of my projects</a></p></section>
+</main>
+<footer><p>Figures are for the app as it was on 30 December 2026. The days for one character are Sunstrike Studios’ figures, as reported by Frame Sixty. Set in Dela Gothic One and Zen Kaku Gothic New.</p></footer>
+</body>
+</html>

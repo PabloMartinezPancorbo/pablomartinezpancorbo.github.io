@@ -20,6 +20,8 @@ hand. Its source is in a separate repository, which builds it with `python3 buil
 And Kao Forge in `kao-forge/`: a 3D anime character maker, open source (code MIT, characters CC BY 4.0). The folder is built from a
 separate repository with `python3 tools/web.py <this repo>/kao-forge`; don't edit it by hand. Presets must stay original characters.
 
+Field notes (why a project exists, with evidence and what broke) are in `making/` next to each project: Madrid Libre, Nihongo no tabi and Kao Forge. The Kao Forge ones are built from its own repository too.
+
 ## Retro RL Gym research
 
 Before changing how an agent learns or is evaluated, read `gym/RESEARCH.md`. It holds:
