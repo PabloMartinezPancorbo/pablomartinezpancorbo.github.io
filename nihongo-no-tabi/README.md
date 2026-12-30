@@ -47,3 +47,5 @@ There is no build step. Run the checks with `node --test tests/*.test.js`.
 - `jlpt/watch.js`, `subs.js` and `stage3.js`: the films. A small 3D stage, and subtitles that light up word by word with the voice. New films go in `jlpt/source/shorts.txt`; then run `tools/subs.py`, which cuts every line into words with reading and meaning and finds each phrase in the recordings. Wrong readings are corrected in `tools/subs-fix.txt`.
 
 - `tools/bump.py`: raises the `?v=` of everything a change touches. Run it once before committing.
+
+- `jlpt/sports.js`, `sports-text.js` and `billiards.js`: the sports from Madrid Libre (billiards, darts, snowboard, surfing, skateboard), rebuilt for this app: what you hear decides what you do. They load only when one is opened.

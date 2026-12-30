@@ -2,7 +2,7 @@
 import * as T from './vendor/three.module.min.js';
 import { kit, merge } from './landmarks.js?v=10';
 import { painter } from './paint.js?v=5';
-import { ronin } from './ronin.js?v=22';
+import { ronin } from './ronin.js?v=23';
 import { buildMask, roomLight } from './masks.js?v=10';
 import { jewel } from './dragon.js?v=8';
 import { SHOE, BAG, CHARM, FOOD, hat, hair, scroll, blade, scabbard } from './gear.js?v=10';
