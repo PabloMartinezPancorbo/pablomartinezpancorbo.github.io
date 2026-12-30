@@ -17,6 +17,9 @@ And Ice Cream World in `ice-cream-world/`: a 3D ice cream factory that explains 
 And Turnaround in `turnaround/`: a photo and video to 3D model app. `turnaround/index.html` is a built file; don't edit it by
 hand. Its source is in a separate repository, which builds it with `python3 build.py --site`.
 
+And Kao Forge in `kao-forge/`: a 3D anime character maker, open source (code MIT, characters CC BY 4.0). The folder is built from a
+separate repository with `python3 tools/web.py <this repo>/kao-forge`; don't edit it by hand. Presets must stay original characters.
+
 ## Retro RL Gym research
 
 Before changing how an agent learns or is evaluated, read `gym/RESEARCH.md`. It holds:
