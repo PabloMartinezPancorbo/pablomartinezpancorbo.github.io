@@ -47,4 +47,4 @@ export function scars(scene, { U, low = () => false, save = true, tone }) {
   }
 }
 // which mark each blade leaves, and each kind of monster
-export const LEAVES = { honoo: 'fire', mizu: 'water', kaminari: 'bolt', kaze: 'wind', yuki: 'ice', hana: 'petal', tsuki: 'light', hikariken: 'light', kosen: 'light', tsue: 'wood', bokuto: 'wood', katana: 'cut' }, OF_FOE = { oni: 'fire', aoni: 'ice', kioni: 'bolt', ki: 'wood', hi: 'fire', mizuchi: 'water', kori: 'ice', kumo: 'bolt', doro: 'water', kappa: 'water', yukionna: 'ice', chochin: 'fire', baiku: 'fire', hoshikui: 'light', uchu: 'light', enban: 'light' };
+export const LEAVES = { honoo: 'fire', mizu: 'water', kaminari: 'bolt', kaze: 'wind', yuki: 'ice', hana: 'petal', tsuki: 'light', hikariken: 'light', kosen: 'light', mukade: 'fire', tsugi: 'light', tsue: 'wood', bokuto: 'wood', katana: 'cut' }, OF_FOE = { oni: 'fire', aoni: 'ice', kioni: 'bolt', ki: 'wood', hi: 'fire', mizuchi: 'water', kori: 'ice', kumo: 'bolt', doro: 'water', kappa: 'water', yukionna: 'ice', chochin: 'fire', baiku: 'fire', hoshikui: 'light', uchu: 'light', enban: 'light' };

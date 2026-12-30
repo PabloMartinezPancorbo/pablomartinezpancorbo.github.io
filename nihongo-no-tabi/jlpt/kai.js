@@ -1,13 +1,15 @@
 // The sword's true self: what each blade turns into while it is released. A solid heart, and round it an edge that moves: waves, flames, lightning, wind, frost, petals, moons or northern lights.
 import * as T from './vendor/three.module.min.js';
+import { RELIC } from './relics.js?v=1';
 const PI = Math.PI, V = (...a) => new T.Vector3(...a);
 // k: which edge (see the shader); w: how wide it stands; n: how strong the solid part glows
-export const KAI = { mizu: { k: 0, w: .34 }, honoo: { k: 1, w: .42 }, kaminari: { k: 2, w: .34 }, kaze: { k: 3, w: .4 }, yuki: { k: 4, w: .3 }, hana: { k: 5, w: .42 }, tsuki: { k: 6, w: .4 }, hikariken: { k: 7, w: .36 }, katana: { k: 8, w: .26 }, tsue: { k: 9, w: .26 }, bokuto: { k: 9, w: .3 } };
+export const KAI = { mizu: { k: 0, w: .34 }, honoo: { k: 1, w: .42 }, kaminari: { k: 2, w: .34 }, kaze: { k: 3, w: .4 }, yuki: { k: 4, w: .3 }, hana: { k: 5, w: .42 }, tsuki: { k: 6, w: .4 }, hikariken: { k: 7, w: .36 }, katana: { k: 8, w: .26 }, tsue: { k: 9, w: .26 }, bokuto: { k: 9, w: .3 }, mukade: { k: 10, w: .36, L: 1.3 }, tsugi: { k: 11, w: .3, L: 1.16 } };
 export const LONG = 1.62;
 // the heart of the blade, along -z from the hand. The edge looks down (-y)
 const steel = (k, c, r = .03, bend = .1, L = LONG) => { k.tube([[0, 0, .14], [0, 0, -.12]], .027, '#1a1428', { n: 6 }); for (let i = 0; i < 6; i++) k.ring(.029, .007, c[1], { p: [0, 0, .11 - i * .042], r: [0, i % 2 ? .5 : -.5, 0], n: 10 }); k.tube([[0, 0, -.14], [0, .012, -L * .35], [0, bend * .5, -L * .7], [0, bend, -L]], r, c, { n: 26, k: [.55, 1, 1], glow: .55 }).cone(r * .95, .13, c[1], { p: [0, bend + .012, -L - .055], r: [-PI / 2 + .14, 0, 0], k: [.55, 1, 1], n: 8, glow: .7 }) };
 const crown = (k, n, r, col, f) => { for (let i = 0; i < n; i++) { const a = i / n * PI * 2; f(Math.cos(a) * r, Math.sin(a) * r, a, i) } };
 export const HEART = {
+  mukade: k => RELIC.mukade.blade(k, 1), tsugi: k => RELIC.tsugi.blade(k, 1),
   // three claws of a breaking wave for a guard
   mizu: k => { steel(k, ['#1f5fc8', '#d8f4ff'], .034, .16); crown(k, 3, .02, 0, (x, y, a) => k.tube([[x, y, -.15], [Math.cos(a) * .12, Math.sin(a) * .12, -.17], [Math.cos(a + .5) * .19, Math.sin(a + .5) * .19, -.12], [Math.cos(a + 1.1) * .17, Math.sin(a + 1.1) * .17, -.08]], .022, ['#2f7ad8', '#ffffff'], { n: 12, glow: .4 })) },
   honoo: k => { steel(k, ['#c8280a', '#ffd24a'], .036, .06); crown(k, 6, .06, 0, (x, y, a, i) => k.cone(.035, i % 2 ? .24 : .16, ['#e8401a', '#ffd84a'], { p: [Math.cos(a) * .13, Math.sin(a) * .13, -.15], r: [0, 0, a - PI / 2], n: 6, glow: .9 })) },
@@ -31,7 +33,7 @@ export const HEART = {
 };
 // the moving edge: a strip that turns to face whoever is looking, drawn round the heart
 export function edge(id, ink) {
-  const q = KAI[id]; if (!q) return null; const N = 36, g = new T.BufferGeometry(), a = [], s = [], ix = [], hook = id === 'tsuki'; for (let i = 0; i <= N; i++) { const u = i / N, z = -.16 - u * (LONG + .18), y = hook ? .62 - Math.cos(-.15 + u * 2.75) * .72 : .1 * u * u, z2 = hook ? -.2 - Math.sin(-.15 + u * 2.75) * .78 - u * .49 : z; for (const v of [-1, 1]) { a.push(0, y, z2); s.push(u, v) } if (i) ix.push(i * 2 - 2, i * 2 - 1, i * 2, i * 2, i * 2 - 1, i * 2 + 1) } g.setAttribute('position', new T.Float32BufferAttribute(a, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(s, 2)); const d = []; for (let i = 0; i <= N; i++) { const p = V().fromArray(a, Math.min(N, i + 1) * 6), r = V().fromArray(a, Math.max(0, i - 1) * 6); p.sub(r).normalize(); d.push(p.x, p.y, p.z, p.x, p.y, p.z) } g.setAttribute('normal', new T.Float32BufferAttribute(d, 3)); g.setIndex(ix);
+  const q = KAI[id]; if (!q) return null; const N = 36, g = new T.BufferGeometry(), a = [], s = [], ix = [], hook = id === 'tsuki'; for (let i = 0; i <= N; i++) { const u = i / N, z = -.16 - u * ((q.L || LONG) + .18), y = hook ? .62 - Math.cos(-.15 + u * 2.75) * .72 : .1 * u * u, z2 = hook ? -.2 - Math.sin(-.15 + u * 2.75) * .78 - u * .49 : z; for (const v of [-1, 1]) { a.push(0, y, z2); s.push(u, v) } if (i) ix.push(i * 2 - 2, i * 2 - 1, i * 2, i * 2, i * 2 - 1, i * 2 + 1) } g.setAttribute('position', new T.Float32BufferAttribute(a, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(s, 2)); const d = []; for (let i = 0; i <= N; i++) { const p = V().fromArray(a, Math.min(N, i + 1) * 6), r = V().fromArray(a, Math.max(0, i - 1) * 6); p.sub(r).normalize(); d.push(p.x, p.y, p.z, p.x, p.y, p.z) } g.setAttribute('normal', new T.Float32BufferAttribute(d, 3)); g.setIndex(ix);
   const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: { t: { value: 0 }, w: { value: q.w }, g: { value: 1 }, A: { value: new T.Color(ink[0]) }, B: { value: new T.Color(ink[1]) }, C: { value: new T.Color(ink[2]) } }, defines: { K: q.k },
     vertexShader: 'uniform float w,g;varying vec2 u;void main(){u=uv;vec4 p=modelViewMatrix*vec4(position,1.);vec3 d=normalize(normalMatrix*normal),s=cross(d,normalize(-p.xyz));s/=max(.25,length(s));float l=length(modelMatrix[0].xyz);p.xyz+=s*uv.y*w*l*g;gl_Position=projectionMatrix*p;}',
     fragmentShader: `uniform float t;uniform vec3 A,B,C;varying vec2 u;
@@ -59,6 +61,12 @@ void main(){float x=u.x,s=u.y,d=abs(s),a=0.,end=smoothstep(0.,.08,x)*(1.-smooths
  float n=ns(vec2(x*5.+t*.6,t*.8)),h=.35+.6*n;a=(1.-smoothstep(h*.5,h,d))*(.55+.45*step(.4,fract(x*22.+sin(t)*2.)));c=.55+.45*cos(6.283*(x*1.1-t*.25+vec3(0.,.33,.67)));c=mix(c,vec3(1.),1.-smoothstep(0.,.35,d));
 #elif K==8
  float y=s+.12*sin(x*18.-t*6.);a=smoothstep(.07,.02,abs(abs(y)-.35-.3*x*(.6+.4*sin(t*2.+x*4.))));c=C;a=max(a,(1.-smoothstep(.1,.55,d))*.35);c=mix(vec3(.05,.05,.1),C,a);
+#elif K==10
+ // poison: thick tongues that boil upwards, and drops that fall off the edge
+ float up=s+.35*x,n=ns(vec2(x*8.-t*1.2,s*2.6-t*2.6))*.62+ns(vec2(x*19.-t*2.,s*6.-t*5.))*.38,h=.2+1.05*n*n*(.6+.5*step(0.,s));a=step(d,h);float q=d/max(h,.01);c=mix(C,B,smoothstep(.1,.42,q));c=mix(c,A,smoothstep(.62,.8,q));float bb=length((fract(vec2(x*9.,s*3.+t*1.4))-.5)*vec2(.7,1.));a=max(a,step(bb,.12)*step(d,.95));c=mix(c,C,step(bb,.12));
+#elif K==11
+ // gold: seams that run, branch and heal, and dust that hangs where they were
+ float g9=0.;for(int i=0;i<3;i++){float f=float(i),r=floor(t*3.+f*1.3),z=x*6.+f*1.7,j=(mix(h1(vec2(floor(z),r)),h1(vec2(floor(z)+1.,r)),fract(z))-.5)*1.7*x,k=abs(s-j),w9=.05*(1.-fract(t*3.+f*1.3));g9=max(g9,smoothstep(w9+.02,w9*.4,k));}a=max(g9,(1.-smoothstep(.05,.6,d))*.3);c=mix(B,C,g9);float du=step(.985,h1(floor(vec2(x*46.-t*2.,s*9.))));a=max(a,du*(1.-d));
 #else
  vec2 p=vec2(x*7.-t*.8,s*2.+.3*sin(x*5.+t)),i=floor(p),f=fract(p)-.5;float r=h1(i),b=r*6.28+t*2.;f=mat2(cos(b),-sin(b),sin(b),cos(b))*f;a=step(length(f*vec2(1.,2.6)),.34)*step(.5,r);c=mix(vec3(.25,.55,.2),vec3(.8,.92,.45),r);
 #endif
