@@ -1,6 +1,6 @@
 // Indoors, and everyday places: each room is drawn once around a counter or a floor, about four metres deep, open towards the reader. The traveller stands at `me`, the person he talks to at `who`.
 import * as T from './vendor/three.module.min.js';
-import { person, FOLK } from './people.js?v=11'; import { KITCHEN, CHEF } from './kitchen.js?v=3'; import { FIELD, captain } from './giant.js?v=3';
+import { person, FOLK } from './people.js?v=12'; import { KITCHEN, CHEF } from './kitchen.js?v=4'; import { FIELD, captain } from './giant.js?v=4';
 const PI = Math.PI, INK = '#1b1830', WOOD = ['#6a4028', '#a8744a'], PALE = ['#c89a68', '#ecc998'], WHITE = ['#dfe3ec', '#ffffff'], GOLD = '#e8b040', RED = ['#a8261c', '#e0432c'], STONE = ['#7d7a86', '#b9b5b4'], STEEL = ['#8f9ab0', '#e4eaf4'], GLASS = ['#9fd0ea', '#e6f7ff'];
 const shell = (k, w, d, h, wall, floor, tile = 1) => { k.box(w, .2, d, floor, { p: [0, -.1, 0] }); if (tile) for (let i = 1; i < w; i++) k.box(.02, .012, d, tile === 2 ? '#8a6a48' : '#b8b4bc', { p: [i - w / 2, .006, 0] }); k.box(w, h, .2, wall, { p: [0, h / 2, -d / 2 - .1] }); for (const a of [-1, 1]) k.box(.2, h, d, wall, { p: [a * (w / 2 + .1), h / 2, 0] }); k.box(w, .22, .06, WOOD, { p: [0, .11, -d / 2 + .03] }) };
 const lampRow = (k, w, y, z) => { for (let x = -w / 2 + 1; x < w / 2; x += 2) k.box(1.3, .07, .24, '#fffdf0', { p: [x, y, z], glow: 1 }) };
