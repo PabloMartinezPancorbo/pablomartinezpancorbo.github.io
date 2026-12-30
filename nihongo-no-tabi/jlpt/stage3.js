@@ -2,7 +2,7 @@
 import * as T from './vendor/three.module.min.js';
 import { kit, merge, landmark } from './landmarks.js?v=10';
 import { painter } from './paint.js?v=5';
-import { FOLK } from './people.js?v=12'; import './foes.js?v=10'; import './guards.js?v=8';
+import { FOLK } from './people.js?v=13'; import './foes.js?v=11'; import './guards.js?v=9';
 import { rig, RIGS } from './creatures.js?v=6'; import { AIR } from './pelt.js?v=3';
 export { T, kit, merge };
 export const soft = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x) }, mix = (a, b, t) => a + (b - a) * t;

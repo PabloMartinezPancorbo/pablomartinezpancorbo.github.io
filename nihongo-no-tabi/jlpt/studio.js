@@ -2,10 +2,10 @@
 import * as T from './vendor/three.module.min.js';
 import { kit, merge } from './landmarks.js?v=10';
 import { painter } from './paint.js?v=5';
-import { ronin } from './ronin.js?v=23';
+import { ronin } from './ronin.js?v=24';
 import { buildMask, roomLight } from './masks.js?v=10';
 import { jewel } from './dragon.js?v=8';
-import { SHOE, BAG, CHARM, FOOD, hat, hair, scroll, blade, scabbard } from './gear.js?v=10';
+import { SHOE, BAG, CHARM, FOOD, hat, hair, scroll, blade, scabbard } from './gear.js?v=11';
 export function studio(calm) {
   const canvas = document.createElement('canvas'), ren = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true }), scene = new T.Scene(), small = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .05, 60), { U, paint, inkLine, steps } = painter(); ren.outputColorSpace = T.SRGBColorSpace; const env = roomLight(ren), mat = paint({ vertexColors: true, side: T.DoubleSide }, true), ink = inkLine(.0075), inkS = inkLine(.008); U.lamps.value = .8;
   for (const s of [scene, small]) { const a = new T.DirectionalLight('#ffe9cc', 2.7), b = new T.DirectionalLight('#9ab0ff', .9); a.position.set(-3, 5, 5); b.position.set(4, 2, -4); s.add(new T.HemisphereLight('#dfe4ff', '#7a5a6a', 1.7), a, b) }

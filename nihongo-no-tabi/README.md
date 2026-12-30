@@ -46,6 +46,7 @@ There is no build step. Run the checks with `node --test tests/*.test.js`.
 - `jlpt/fur-skirt.js`: the tiger skin at a demon’s waist. A net of points with weight that the thighs push aside, with stripes and fur drawn in the shader.
 - `jlpt/scars.js`: what fights leave on the ground, by element. Cracks, burns and cuts stay for good (saved on the phone); water dries and frost melts.
 - `jlpt/arrive.js`: how monsters come. Demons in a pillar of their own fire, frogs and ninja out of smoke.
+- `jlpt/human.js` and `flesh.js`: how a person is drawn. Heads (man, woman, child, elder), hands and feet are sculpted by `tools/sculpt/people.py`; eyes, brows and mouth are ink that follows the skin, so moods are options (`smile`, `mood`, `blush`, `old`). `people.js` dresses them.
 
 - `jlpt/watch.js`, `subs.js` and `stage3.js`: the films. A small 3D stage, and subtitles that light up word by word with the voice. New films go in `jlpt/source/shorts.txt`; then run `tools/subs.py`, which cuts every line into words with reading and meaning and finds each phrase in the recordings. Wrong readings are corrected in `tools/subs-fix.txt`.
 

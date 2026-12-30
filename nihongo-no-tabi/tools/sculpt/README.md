@@ -7,4 +7,6 @@ Each writes a file in `jlpt/pelt/`, with colour, shade, hair length, the way the
     node oni-bones.mjs      # only before oni.py: reads the demon's proportions from creatures.js
     python3 horse.py        # needs numpy
 
+`people.py` makes the heads, hands and feet of the people of the road, into `jlpt/flesh.js`.
+
 After a change, raise the `?v=` of that file in `jlpt/pelt.js`.
