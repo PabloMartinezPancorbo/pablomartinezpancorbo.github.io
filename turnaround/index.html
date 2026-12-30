@@ -41,11 +41,14 @@ input[type=range]{width:100%;height:32px;accent-color:var(--act);margin:0}label.
 <section><p>Walk once around an object while filming. Get back a textured 3D model for your game. Nothing you film leaves this device.</p>
 <p id="msg" role="alert" hidden></p>
 <div class="row"><button class="main" id="pv">Choose a video</button><button class="alt" id="pp">Choose photos</button></div>
-<button class="alt" id="pf">Flash model from 1 to 7 photos</button>
+<div class="row"><button class="alt" id="pf">Flash, 1 to 7 photos</button><button class="alt" id="pa" hidden>AI Flash, 1 photo</button></div>
 <p class="soft">Flash is quick and always gives you a model, but it guesses what your photos don’t show. We always recommend at least 8 photos, all the way round, to keep artifacts down, and 25 or more for a true high-fidelity scan.</p>
-<input type="file" id="fv" accept="video/*" hidden><input type="file" id="fp" accept="image/*" multiple hidden><input type="file" id="ff" accept="image/*" multiple hidden>
+<input type="file" id="fv" accept="video/*" hidden><input type="file" id="fp" accept="image/*" multiple hidden><input type="file" id="ff" accept="image/*" multiple hidden><input type="file" id="fa" accept="image/*" hidden>
 <div class="row"><label class="f" for="qual">Quality<select id="qual"><option value="fast">Fast</option><option value="balanced" selected>Balanced</option><option value="high">High (slower)</option></select></label>
 <label class="f" for="motion">What moved?<select id="motion"><option value="auto">Work it out</option><option value="cam">I walked around it</option><option value="turn">It spun one full turn</option></select></label></div></section>
+<section id="aiq" hidden><hr><h2>AI Flash</h2><p>An AI model that knows what objects usually look like works out the whole thing from one photo. In our tests its shapes were closer to the real object than Flash in most cases.</p>
+<ul><li>It downloads about 500 MB the first time, so use Wi-Fi. Your browser normally keeps it for next time.</li><li>It needs a computer with a decent graphics chip. Many phones will be too slow or run out of memory.</li><li>Your photo still never leaves this device.</li></ul>
+<button class="main" id="aigo">Download and choose a photo</button></section>
 <section id="flash" hidden><hr><h2>Which side is each photo?</h2><p class="soft">Say where you stood. Best with the camera level with the object, not looking down.</p>
 <div id="shots"></div>
 <label class="f" for="back">Sides nobody photographed<select id="back"><option value="mirror">Copy the opposite side, mirrored</option><option value="plain">Leave plain (better for faces)</option></select></label>
@@ -53,7 +56,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--act);margin:0}label.
 <section id="edit" hidden><hr><h2>Shape it</h2>
 <label class="f" for="smooth"><span>Smoothing <output id="smootho"></output></span><input type="range" id="smooth" min="0" max="8" step="1" value="3"></label>
 <label class="f" for="detail"><span>Surface detail <output id="detailo"></output></span><input type="range" id="detail" min="0" max="100" step="5" value="100"></label>
-<p class="soft">Turn detail down if a shiny or plain object looks lumpy.</p>
+<p class="soft" id="lumpy">Turn detail down if a shiny or plain object looks lumpy.</p>
 <label class="f" for="depth" id="depthl" hidden><span>Thickness, front to back <output id="deptho"></output></span><input type="range" id="depth" min="20" max="160" step="5" value="100"></label>
 <label class="f" for="trim"><span>Trim the base <output id="trimo"></output></span><input type="range" id="trim" min="0" max="40" step="1" value="0"></label>
 <div class="row"><label class="f" for="tris">Triangles<select id="tris"><option value="2000">2,000, background prop</option><option value="6000">6,000, mobile game</option><option value="15000" selected>15,000, main object</option><option value="50000">50,000, close-up</option></select></label>
@@ -65,7 +68,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--act);margin:0}label.
 <div class="row"><button class="alt" id="glb">Model only (GLB)</button><button class="alt" id="stl">3D printing (STL)</button></div><p class="soft" id="saved" role="status"></p></section>
 <section><p><a href="../#projects" style="color:var(--act)">Back to Pablo’s projects</a></p></section>
 <section><hr><h2>Getting a clean scan</h2><ul><li>For a flash model, shoot level with the object, with nothing in front of it.</li><li>Take 30 to 60 seconds for one slow loop, with the whole object always in frame.</li><li>Soft, even light. Matte, patterned things scan best.</li><li>Put it on a patterned cloth or newspaper: that helps find your position.</li><li>Glass, mirrors, hair and moving things won't work.</li><li>The underside is never seen, so it is filled in.</li></ul>
-<p class="soft">Example photos: Buddha dataset by S. Gasparini, F. Castan and Y. Lanthony, CC BY 4.0. Cut-outs: U²-Net-p, Apache 2.0. Simplifier: meshoptimizer, MIT.</p></section>
+<p class="soft">Example photos: Buddha dataset by S. Gasparini, F. Castan and Y. Lanthony, CC BY 4.0. Cut-outs: U²-Net-p, Apache 2.0. Simplifier: meshoptimizer, MIT. AI Flash: TripoSR by Stability AI and Tripo AI, MIT, in a browser version by cgb.</p></section>
 </div></main>
 <script data-engine="meshopt">
 // This file is part of meshoptimizer library and is distributed under the terms of MIT License.
@@ -1157,12 +1160,12 @@ var MeshoptSimplifier = (function () {
   function sample(v, zb, M, x, y, z, nx, ny, nz, eps, out) {
     const R = v.R, pz = R[6] * x + R[7] * y + R[8] * z + v.t[2], u = v.f * (R[0] * x + R[1] * y + R[2] * z + v.t[0]) / pz + v.cx, s = v.f * (R[3] * x + R[4] * y + R[5] * z + v.t[1]) / pz + v.cy; if (u < 1 || s < 1 || u >= v.w - 2 || s >= v.h - 2) return 0;
     const dx = v.C[0] - x, dy = v.C[1] - y, dz = v.C[2] - z, d = Math.sqrt(dx * dx + dy * dy + dz * dz), c = (dx * nx + dy * ny + dz * nz) / d; if (c < .15) return 0;
-    const zx = Math.round((u + .5) * zb.s - .5), zy = Math.round((s + .5) * zb.s - .5); let mn = 1e9; for (let j = Math.max(0, zy - 1); j <= Math.min(zb.h - 1, zy + 1); j++) for (let i = Math.max(0, zx - 1); i <= Math.min(zb.w - 1, zx + 1); i++) if (zb.Z[j * zb.w + i] < mn) mn = zb.Z[j * zb.w + i]; if (pz > mn + eps / Math.max(.3, c)) return 0;
+    const zx = Math.round((u + .5) * zb.s - .5), zy = Math.round((s + .5) * zb.s - .5); let mn = 1e9; const gd = v.guard || 1; for (let j = Math.max(0, zy - gd); j <= Math.min(zb.h - 1, zy + gd); j++) for (let i = Math.max(0, zx - gd); i <= Math.min(zb.w - 1, zx + gd); i++) if (zb.Z[j * zb.w + i] < mn) mn = zb.Z[j * zb.w + i]; if (pz > mn + eps * (gd > 1 ? 2.2 : 1) / Math.max(.3, c)) return 0;
     const ix = u | 0, iy = s | 0, fx = u - ix, fy = s - iy, q = iy * v.w + ix, a = M[q]; if (a < .75) return 0; const I = v.rgb;
     for (let k = 0; k < 3; k++) out[k] = (I[q * 3 + k] * (1 - fx) + I[q * 3 + 3 + k] * fx) * (1 - fy) + (I[(q + v.w) * 3 + k] * (1 - fx) + I[(q + v.w) * 3 + 3 + k] * fx) * fy;
     const res = v.f / pz; return c * c * (a - .7) * res * res * (v.weight || 1);
   }
-  function bake(m, views, grid, F, size, onProgress = () => { }) {
+  function bake(m, views, grid, F, size, onProgress = () => { }, ai) {
     const nv = views.length, N = m.nor, eps = grid.vox * 2.2, zs = views.map(v => zbuffer(m, v, Math.min(1, 320 / Math.max(v.w, v.h)))), M = views.map(v => T.blur(v.mask, v.w, v.h, Math.max(1, v.w / 250))), n = m.pos.length / 3, c = [0, 0, 0];
     // Even out exposure: phones brighten and darken as you walk round.
     const gain = views.map(() => [1, 1, 1]), vis = [], st = Math.max(1, n / 3000 | 0); for (let i = 0; i < n; i += st) { const o = []; for (let k = 0; k < nv; k++) { const w = sample(views[k], zs[k], M[k], ...m.pos.subarray(i * 3, i * 3 + 3), ...N.subarray(i * 3, i * 3 + 3), eps, c); if (w) o.push([k, w, ...c]); } if (o.length > 1) vis.push(o); }
@@ -1172,6 +1175,9 @@ var MeshoptSimplifier = (function () {
     const vc = new Float32Array(n * 3), have = new Uint8Array(n), nb = new Map(); for (let i = 0; i < n; i++) { let W = 0, s = [0, 0, 0]; for (let k = 0; k < nv; k++) { const w = sample(views[k], zs[k], M[k], ...m.pos.subarray(i * 3, i * 3 + 3), ...N.subarray(i * 3, i * 3 + 3), eps, c); if (w) { const q = w * w; W += q; for (let j = 0; j < 3; j++) s[j] += q * c[j] * gain[k][j]; } } if (W) { have[i] = 1; for (let j = 0; j < 3; j++) vc[i * 3 + j] = s[j] / W; } }
     const S = m.src, ns = Math.max(...S) + 1, col = new Float32Array(ns * 3), cn = new Float32Array(ns); for (let i = 0; i < n; i++) if (have[i]) { cn[S[i]]++; for (let j = 0; j < 3; j++) col[S[i] * 3 + j] += vc[i * 3 + j]; } const known = new Uint8Array(ns); for (let i = 0; i < ns; i++) if (cn[i]) { known[i] = 2; for (let j = 0; j < 3; j++) col[i * 3 + j] /= cn[i]; }
     for (let it = 0; it < 120; it++) { const A = new Float32Array(ns * 3), W = new Float32Array(ns); for (let t = 0; t < m.idx.length; t += 3) for (let e = 0; e < 3; e++) { const a = S[m.idx[t + e]], b = S[m.idx[t + (e + 1) % 3]]; if (known[a] && known[b] !== 2) { W[b]++; for (let j = 0; j < 3; j++) A[b * 3 + j] += col[a * 3 + j]; } if (known[b] && known[a] !== 2) { W[a]++; for (let j = 0; j < 3; j++) A[a * 3 + j] += col[b * 3 + j]; } } let ch = 0; for (let i = 0; i < ns; i++) if (W[i] && known[i] !== 2) { known[i] = 1; ch++; for (let j = 0; j < 3; j++) col[i * 3 + j] = A[i * 3 + j] / W[i]; } if (!ch) break; }
+    // Colours imagined by the AI model: matched to the photo's tone, used where the photo sees nothing or only a grazing glimpse.
+    const near = (x, y, z, out) => { const { nx, ny, nz, vox, lo } = grid, a = (x - lo[0]) / vox, b = (y - lo[1]) / vox, d = (z - lo[2]) / vox, i = a | 0, j = b | 0, k = d | 0; let W = 0, r = 0, gg = 0, bb = 0; for (let q = 0; q < 8; q++) { const X = i + (q & 1), Y = j + (q >> 1 & 1), Z = k + (q >> 2); if (X < 0 || Y < 0 || Z < 0 || X >= nx || Y >= ny || Z >= nz) continue; const o = (Z * ny + Y) * nx + X; if (!ai.has[o]) continue; const w = (q & 1 ? a - i : 1 - a + i) * (q & 2 ? b - j : 1 - b + j) * (q & 4 ? d - k : 1 - d + k) + 1e-4; W += w; r += w * ai.rgb[o * 3]; gg += w * ai.rgb[o * 3 + 1]; bb += w * ai.rgb[o * 3 + 2]; } if (!W) return false; out[0] = r / W; out[1] = gg / W; out[2] = bb / W; return true; }, tone = [1, 1, 1], ac = [0, 0, 0];
+    if (ai) { const Q = [[], [], []]; for (let i = 0; i < n; i++) if (have[i] && near(m.pos[i * 3], m.pos[i * 3 + 1], m.pos[i * 3 + 2], ac)) for (let j = 0; j < 3; j++) if (ac[j] > 8) Q[j].push(vc[i * 3 + j] / ac[j]); for (let j = 0; j < 3; j++) if (Q[j].length > 30) tone[j] = Math.min(1.5, Math.max(.67, T.median(Q[j]))); }
     // Texels.
     const px = size * size, rgb = new Float32Array(px * 3), nm = new Uint8Array(px * 4).fill(255), done = new Uint8Array(px); let seen = 0, total = 0; for (let i = 0; i < px; i++) { nm[i * 4] = nm[i * 4 + 1] = 128; }
     const P = m.pos, U = m.uv, TT = m.tan, nt = m.idx.length / 3;
@@ -1188,6 +1194,7 @@ var MeshoptSimplifier = (function () {
         for (const q of hit) { const w = (q[0] / best) ** 6; W += w; r += w * q[1]; gg += w * q[2]; bb += w * q[3]; }
         if (inside) { total++; if (W) seen++; }
         if (W) { rgb[o * 3] = r / W; rgb[o * 3 + 1] = gg / W; rgb[o * 3 + 2] = bb / W; } else for (let j = 0; j < 3; j++) rgb[o * 3 + j] = col[S[a] * 3 + j] * (1 - u - v) + col[S[b] * 3 + j] * u + col[S[d] * 3 + j] * v;
+        if (ai && near(X, Y, Z, ac)) { let t = 0; if (W) { const e = unit(sub(views[0].C, [X, Y, Z])), q = Math.min(1, Math.max(0, (dot(e, nn) - .22) / .3)); t = q * q * (3 - 2 * q); } for (let j = 0; j < 3; j++) rgb[o * 3 + j] = rgb[o * 3 + j] * t + Math.min(255, ac[j] * tone[j]) * (1 - t); }
         done[o] = inside ? 2 : 1; const gr = T.gradient(grid, F, X, Y, Z); let tx = [mix(TT, 4, u, v, 0), mix(TT, 4, u, v, 1), mix(TT, 4, u, v, 2)]; tx = unit(sub(tx, scale(nn, dot(tx, nn)))); const bt = cross(nn, tx), nz = dot(gr, nn);
         if (nz > .3) { nm[o * 4] = 127.5 + 127.5 * dot(gr, tx); nm[o * 4 + 1] = 127.5 + 127.5 * dot(gr, bt); nm[o * 4 + 2] = 127.5 + 127.5 * nz; }
       }
@@ -1278,6 +1285,57 @@ var MeshoptSimplifier = (function () {
   Object.assign(T, { flash, flashAuto });
 })(typeof self !== 'undefined' ? self : globalThis);
 </script>
+<script data-engine="aifield">
+// aifield.js: turn TripoSR's output (a "triplane") into a solid shape on a grid, with colours.
+// Axes: ours are x right, y up, z towards the photographer; TripoSR's (x, y, z) are our (z, x, y).
+(function (g) {
+  const T = (g.TA = g.TA || {}); const RAD = .87, S = 2, LEVEL = Math.log(25); // S: our units per model unit
+  function features(tri, P, n) { // P: xyz triples in our units -> n*120 features
+    const out = new Float32Array(n * 120), pl = [[0, 1], [0, 2], [1, 2]], q = [0, 0, 0];
+    for (let i = 0; i < n; i++) {
+      q[0] = P[i * 3 + 2] / S / RAD; q[1] = P[i * 3] / S / RAD; q[2] = P[i * 3 + 1] / S / RAD;
+      for (let k = 0; k < 3; k++) { const u = Math.min(62.999, Math.max(0, ((q[pl[k][0]] + 1) * 64 - 1) / 2)), v = Math.min(62.999, Math.max(0, ((q[pl[k][1]] + 1) * 64 - 1) / 2)), x = u | 0, y = v | 0, a = u - x, b = v - y, w0 = (1 - a) * (1 - b), w1 = a * (1 - b), w2 = (1 - a) * b, w3 = a * b; for (let c = 0; c < 40; c++) { const o = (k * 40 + c) * 4096 + y * 64 + x; out[i * 120 + k * 40 + c] = tri[o] * w0 + tri[o + 1] * w1 + tri[o + 64] * w2 + tri[o + 65] * w3; } }
+    }
+    return out;
+  }
+  // decode(features, n) -> {density, color}. Coarse pass finds the object; only points near its surface are then done finely.
+  async function aiField(tri, decode, res = 168, progress = () => { }) {
+    const B = 32768, run = async (pts, n, each, p0, p1) => { for (let s = 0; s < n; s += B) { const m = Math.min(B, n - s), r = await decode(features(tri, pts.subarray(s * 3, (s + m) * 3), m), m); for (let i = 0; i < m; i++) each(s + i, r, i); progress(p0 + (p1 - p0) * (s + m) / n); } };
+    const lim = RAD * S * .955, C = { lo: [-lim, -lim, -lim], nx: 64, ny: 64, nz: 64, n: 262144, vox: 2 * lim / 63 }, L = new Float32Array(C.n), pc = new Float32Array(C.n * 3); for (let i = 0; i < C.n; i++) { pc[i * 3] = C.lo[0] + (i & 63) * C.vox; pc[i * 3 + 1] = C.lo[1] + ((i >> 6) & 63) * C.vox; pc[i * 3 + 2] = C.lo[2] + (i >> 12) * C.vox; }
+    await run(pc, C.n, (i, r, k) => { L[i] = Math.log(Math.max(1e-12, r.density[k])) - LEVEL; }, 0, .3);
+    const H = Float32Array.from(L, v => v > 0 ? 1 : 0); T.largest(C, H); const b = T.bounds(C, H); if (b.count < 20) throw new Error('AI_EMPTY');
+    const pad = C.vox * 1.6, G = T.makeGrid(b.lo.map(v => v - pad), b.hi.map(v => v + pad), res), F = new Float32Array(G.n), id = []; // rough value everywhere, exact near the surface
+    for (let z = 0; z < G.nz; z++) for (let y = 0; y < G.ny; y++) for (let x = 0; x < G.nx; x++) {
+      const i = (z * G.ny + y) * G.nx + x, a = Math.min(62.99, Math.max(0, (G.lo[0] + x * G.vox - C.lo[0]) / C.vox)), c = Math.min(62.99, Math.max(0, (G.lo[1] + y * G.vox - C.lo[1]) / C.vox)), d = Math.min(62.99, Math.max(0, (G.lo[2] + z * G.vox - C.lo[2]) / C.vox)), o = ((d | 0) << 12) + ((c | 0) << 6) + (a | 0); let hi = 0; for (const k of [0, 1, 64, 65, 4096, 4097, 4160, 4161]) hi += H[o + k]; const near = Math.round(a) + (Math.round(c) << 6) + (Math.round(d) << 12); F[i] = H[near] ? -1 : 1; if (hi > 0 && hi < 8) id.push(i);
+    }
+    // One ring wider, so the band always contains the true crossing.
+    const mark = new Uint8Array(G.n); const w = Math.ceil(C.vox / G.vox * .6); for (const i of id) mark[i] = 1; let cur = id; const st = [1, G.nx, G.nx * G.ny]; for (let k = 0; k < w; k++) { const nx = []; for (const i of cur) for (const s of st) for (const q of [i - s, i + s]) if (q >= 0 && q < G.n && !mark[q]) { mark[q] = 1; nx.push(q); id.push(q); } cur = nx; }
+    const n = id.length, P = new Float32Array(n * 3), rgb = new Uint8Array(G.n * 3), has = new Uint8Array(G.n); id.forEach((i, k) => { P[k * 3] = G.lo[0] + i % G.nx * G.vox; P[k * 3 + 1] = G.lo[1] + (i / G.nx | 0) % G.ny * G.vox; P[k * 3 + 2] = G.lo[2] + (i / (G.nx * G.ny) | 0) * G.vox; });
+    await run(P, n, (k, r, j) => { const i = id[k]; F[i] = Math.max(-1, Math.min(1, (LEVEL - Math.log(Math.max(1e-12, r.density[j]))) * .5)); has[i] = 1; for (let c = 0; c < 3; c++) rgb[i * 3 + c] = 255 * Math.max(0, Math.min(1, r.color[j * 3 + c])); }, .3, 1);
+    return { grid: G, F, rgb, has };
+  }
+  // How TripoSR wants its photo: cut out, filling 85% of the frame, on mid grey. Returns [1,3,512,512] values.
+  function aiInput(p) {
+    const b = T.maskBox(p.mask, p.w, p.h), s = Math.max(b.x1 - b.x0 + 1, b.y1 - b.y0 + 1) / .85 / 512, cx = (b.x0 + b.x1 + 1) / 2, cy = (b.y0 + b.y1 + 1) / 2, o = new Float32Array(3 * 262144), k = Math.max(1, Math.round(s));
+    for (let y = 0; y < 512; y++) for (let x = 0; x < 512; x++) { let r = 0, gg = 0, bb = 0, a = 0; for (let j = 0; j < k; j++) for (let i = 0; i < k; i++) { const u = cx + (x + (i + .5) / k - 256) * s - .5, v = cy + (y + (j + .5) / k - 256) * s - .5; if (u < 0 || v < 0 || u >= p.w - 1 || v >= p.h - 1) continue; const X = u | 0, Y = v | 0, fx = u - X, fy = v - Y; for (const [d, w] of [[0, (1 - fx) * (1 - fy)], [1, fx * (1 - fy)], [p.w, (1 - fx) * fy], [p.w + 1, fx * fy]]) { const q = Y * p.w + X + d, m = p.mask[q] * w; a += m; r += p.rgba[q * 4] * m; gg += p.rgba[q * 4 + 1] * m; bb += p.rgba[q * 4 + 2] * m; } } const n = 1 / (k * k), i = y * 512 + x, bg = (1 - a * n) * .5; o[i] = r * n / 255 + bg; o[262144 + i] = gg * n / 255 + bg; o[524288 + i] = bb * n / 255 + bg; }
+    return o;
+  }
+  // Shape from the network, sharp paint from the photo. Throws AI_MISMATCH when the two clearly disagree.
+  function aiFlash(photo, ai, opts = {}) {
+    const q = T.QUALITY[opts.quality || 'balanced'], b = T.maskBox(photo.mask, photo.w, photo.h), G = ai.grid, F = ai.F, D = 1.9 * S, f0 = 256 / Math.tan(20 * Math.PI / 180) * Math.max(b.x1 - b.x0 + 1, b.y1 - b.y0 + 1) / .85 / 512;
+    // Line the shape up with the photo: small shifts, zoom and tilt until the outlines overlap best.
+    const sc = Math.min(1, 130 / Math.max(b.x1 - b.x0, b.y1 - b.y0)), W = Math.round(photo.w * sc), H = Math.round(photo.h * sc), m = T.resize(photo.mask, photo.w, photo.h, W, H), pts = []; let area = 0; for (const v of m) if (v > .5) area++;
+    const st = [1, G.nx, G.nx * G.ny]; for (let z = 1; z < G.nz - 1; z++) for (let y = 1; y < G.ny - 1; y++) for (let x = 1; x < G.nx - 1; x++) { const i = (z * G.ny + y) * G.nx + x; if (F[i] < 0 && ((x + y + z) & 1) && st.some(s => F[i - s] >= 0 || F[i + s] >= 0)) pts.push(G.lo[0] + x * G.vox, G.lo[1] + y * G.vox, G.lo[2] + z * G.vox); }
+    const cam = p => { const R = T.mulMM(T.expSO3([p.pitch, p.yaw, 0]), [1, 0, 0, 0, -1, 0, 0, 0, -1]); return { R, t: [0, 0, D] }; }, K = p => ({ f: f0 * p.zoom, cx: (b.x0 + b.x1) / 2 + p.x, cy: (b.y0 + b.y1) / 2 + p.y, k1: 0 });
+    const B = new Uint8Array(W * H), iou = p => { B.fill(0); const { R } = cam(p), k = K(p), r = Math.max(1, Math.ceil(k.f / D * G.vox * sc * .75)); for (let i = 0; i < pts.length; i += 3) { const X = pts[i], Y = pts[i + 1], Z = pts[i + 2], z = R[6] * X + R[7] * Y + R[8] * Z + D, u = ((R[0] * X + R[1] * Y + R[2] * Z) / z * k.f + k.cx) * sc | 0, v = ((R[3] * X + R[4] * Y + R[5] * Z) / z * k.f + k.cy) * sc | 0; for (let y = v - r + 1; y < v + r; y++) for (let x = u - r + 1; x < u + r; x++) if (x >= 0 && y >= 0 && x < W && y < H) B[y * W + x] = 1; } let a = 0, o = 0; for (let y = 0; y < H; y++) { for (let x = 0; x < W; x++) { const s = B[y * W + x], t = m[y * W + x] > .5; if (s && t) a++; else if (s) o++; } } return a / (area + o); };
+    let p = { x: 0, y: 0, zoom: 1, yaw: 0, pitch: 0 }, best = iou(p); const start = best, d = { x: 6 / sc, y: 6 / sc, zoom: .05, yaw: .06, pitch: .06 }; for (let it = 0; it < 16; it++) { let mv = false; for (const k in d) for (const s of [1, -1]) { const c = { ...p, [k]: p[k] + s * d[k] }; if (Math.abs(c.yaw) > .3 || Math.abs(c.pitch) > .3) continue; const v = iou(c); if (v > best + 1e-4) { best = v; p = c; mv = true; } } if (!mv) for (const k in d) d[k] *= .5; }
+    if (opts.debug) console.log('match', start.toFixed(3), best.toFixed(3), JSON.stringify(p)); if (best < (opts.minMatch ?? .87)) throw new Error('AI_MISMATCH');
+    const lo = G.lo, hi = [G.nx, G.ny, G.nz].map((n, i) => G.lo[i] + (n - 1) * G.vox), c = cam(p), v = T.cropView(photo, c, K(p), lo, hi, q.tex); v.weight = 1; v.guard = 4;
+    return { grid: G, tex: [v], table: null, autoTrim: 0, autoDetail: 1, autoDepth: 1, times: {}, ai: { rgb: ai.rgb, has: ai.has }, fuse: () => ({ F, C: new Float32Array(G.n) }), scene: { cams: [c] }, stats: { flash: true, ai: true, match: best, placed: 1, total: 1, unplaced: [], error: 0 } };
+  }
+  Object.assign(T, { aiField, aiInput, aiFlash });
+})(typeof self !== 'undefined' ? self : globalThis);
+</script>
 <script data-engine="pipeline">
 // pipeline.js: photos in, game-ready mesh out. Pure computation: runs in a Web Worker or in Node.
 (function (g) {
@@ -1328,7 +1386,7 @@ var MeshoptSimplifier = (function () {
     let m = T.keepLargest(T.surfaceNets(G, F)); m = T.taubin(m, 2 + smooth * 3); const dense = m;
     progress('Simplifying and unwrapping', .88); const low = T.simplify(m, triangles), N = new Float32Array(low.pos.length), fn = T.normals(low); for (let i = 0; i < N.length; i += 3) { let v = T.gradient(G, F, low.pos[i], low.pos[i + 1], low.pos[i + 2]); const f = [fn[i], fn[i + 1], fn[i + 2]]; if (!(T.dot(v, f) > .4)) v = f; N.set(v, i); }
     const u = T.unwrap(low, texture); u.nor = new Float32Array(u.pos.length); u.src.forEach((s, i) => u.nor.set(N.subarray(s * 3, s * 3 + 3), i * 3)); for (let i = 0; i < u.src.length; i++) { const n = [...u.nor.subarray(i * 3, i * 3 + 3)], t = [...u.tan.subarray(i * 4, i * 4 + 3)]; u.tan.set(T.unit(T.sub(t, T.scale(n, T.dot(n, t)))), i * 4); }
-    const maps = T.bake(u, R.tex, G, F, texture, p => progress('Painting from your photos', .9 + p * .09));
+    const maps = T.bake(u, R.tex, G, F, texture, p => progress('Painting from your photos', .9 + p * .09), R.ai);
     return { trim, detail, depth, mesh: u, dense, maps, texture, tris: u.idx.length / 3 };
   }
   // Place the pivot under the object and scale to real height in metres.
@@ -1369,6 +1427,42 @@ var MeshoptSimplifier = (function () {
     return T.resize(m, S, S, canvas.width, canvas.height);
   }
   Object.assign(T, { cutout });
+})(typeof self !== 'undefined' ? self : globalThis);
+</script>
+<script>
+// aimodel.js: fetch, verify, store and run TripoSR (MIT; image encoder Apache-2.0) in the page with ONNX Runtime Web.
+(function (g) {
+  const T = (g.TA = g.TA || {});
+  const BASE = 'https://huggingface.co/cgb/triposr-onnx-webgpu/resolve/6f63d20348a169e9a2f04bdd8c520816dd3200e0/', ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/', STORE = 'turnaround-ai-v1';
+  // Pinned to one version, and every file must match its fingerprint before it is used.
+  const FILES = { graph: ['triplane_q8.onnx', 885712, '7721f5a45e79e02de8c6e909c21fb8e922fd0b594038a8fc1cfefa42c79ad6d5'], decoder: ['decoder.onnx', 173796, '6ff43581f1d2b46aa61764c2729a8d33985b51cb6c8088cf36ffee3fd70355eb'], data: ['triplane_q8.onnx.data', 483785728, '50bf9b1c1218dc2c7fb6051d0d2cb7a48a1c5f75cc86e67a9d0e09a931298e35'] };
+  const store = () => (g.caches ? g.caches.open(STORE).catch(() => null) : Promise.resolve(null));
+  async function aiSupported() { try { return !!(T.aiProvider === 'wasm' || (g.navigator.gpu && await g.navigator.gpu.requestAdapter())); } catch (e) { return false; } }
+  async function aiStored() { try { const s = await store(); return !!(s && await s.match(BASE + FILES.data[0])); } catch (e) { return false; } }
+  async function get([name, size, sha], signal, onBytes) {
+    const url = BASE + name, s = await store(), hit = s && await s.match(url).catch(() => null), ok = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(v => v.toString(16).padStart(2, '0')).join('') === sha;
+    if (hit) { const b = new Uint8Array(await hit.arrayBuffer()); if (b.length === size && await ok(b)) { onBytes(size); return b; } await s.delete(url); }
+    let r; try { r = await fetch(url, { signal }); } catch (e) { if (signal && signal.aborted) throw e; throw new Error('AI_LOAD'); } if (!r.ok || !r.body) throw new Error('AI_LOAD');
+    const b = new Uint8Array(size), rd = r.body.getReader(); let at = 0; for (; ;) { let c; try { c = await rd.read(); } catch (e) { if (signal && signal.aborted) throw e; throw new Error('AI_LOAD'); } if (c.done) break; if (at + c.value.length > size) throw new Error('AI_LOAD'); b.set(c.value, at); at += c.value.length; onBytes(c.value.length); }
+    if (at !== size || !await ok(b)) throw new Error('AI_LOAD'); if (s) try { await s.put(url, new Response(b)); } catch (e) { } return b;
+  }
+  const script = src => new Promise((y, n) => { const e = document.createElement('script'); e.src = src; e.onload = y; e.onerror = () => n(new Error('AI_LOAD')); document.head.append(e); });
+  let ready = null;
+  async function load(signal, progress) {
+    if (!g.ort) await script(ORT + 'ort.webgpu.min.js'); const ort = g.ort; ort.env.wasm.wasmPaths = ORT; ort.env.wasm.numThreads = 1; ort.env.logLevel = 'error';
+    const total = Object.values(FILES).reduce((a, f) => a + f[1], 0); let got = 0; const tick = n => { got += n; progress('Getting the AI model, ' + Math.round(got / 1e6) + ' of ' + Math.round(total / 1e6) + ' MB', got / total); }, graph = await get(FILES.graph, signal, tick), decoder = await get(FILES.decoder, signal, tick), data = await get(FILES.data, signal, tick), o = { executionProviders: [T.aiProvider || 'webgpu'] };
+    progress('Starting the AI model', 1); await new Promise(r => setTimeout(r, 30));
+    try { return { ort, dec: await ort.InferenceSession.create(decoder, o), net: await ort.InferenceSession.create(graph, { ...o, externalData: [{ path: FILES.data[0], data }] }) }; } catch (e) { console.warn(e); throw new Error('AI_RUN'); }
+  }
+  // photo {w,h,rgba,mask} -> solid field with colours, ready for TA.aiFlash.
+  async function aiShape(photo, { signal, progress = () => { } } = {}) {
+    if (!ready) ready = load(signal, (t, p) => progress(t, p * .6)).catch(e => { ready = null; throw e; }); const { ort, net, dec } = await ready;
+    try {
+      progress('Imagining the whole object', .65); await new Promise(r => setTimeout(r, 30)); const out = await net.run({ image: new ort.Tensor('float32', T.aiInput(photo), [1, 3, 512, 512]) }), tri = await out.triplane.getData(); if (signal && signal.aborted) throw new Error('STOP');
+      return await T.aiField(tri, async (f, n) => { if (signal && signal.aborted) throw new Error('STOP'); const r = await dec.run({ features: new ort.Tensor('float32', f, [n, 120]) }); return { density: await r.density.getData(), color: await r.color.getData() }; }, 168, p => progress('Building the shape', .7 + .3 * p));
+    } catch (e) { if (e.message === 'STOP' || e.message === 'AI_EMPTY') throw e; console.warn(e); ready = null; throw new Error('AI_RUN'); }
+  }
+  Object.assign(T, { aiSupported, aiStored, aiShape });
 })(typeof self !== 'undefined' ? self : globalThis);
 </script>
 <script>
@@ -1505,13 +1599,15 @@ self.onmessage = async e => {
   try {
     await MeshoptSimplifier.ready; let rescued = false;
     if (cmd === 'flash') { prog('Imagining the missing sides', .1); R = (opts.auto ? TA.flashAuto : TA.flash)(frames, opts.angles, opts); }
+    let fell = '';
+    if (cmd === 'ai') { prog('Matching it to your photo', .5); try { if (!opts.field) throw new Error(opts.why); R = TA.aiFlash(frames[0], opts.field, opts); } catch (x) { fell = x.message; prog('Making a flash model instead', .5); R = TA.flash(frames, [0], { ...opts, back: 'mirror' }); } }
     if (cmd === 'solve') try { R = TA.reconstruct(frames, opts, prog); } catch (x) {
       // Never leave empty-handed: assume one even loop and build a flash model from eight of the views.
       if (x.message !== 'NO_CAMERAS' && x.message !== 'NO_SHAPE') throw x; rescued = true; prog('No clear camera path, making a flash model', .5);
       const good = frames.filter(f => TA.maskBox(f.mask, f.w, f.h).area > .004), n = Math.min(8, good.length); if (!n) throw new Error('NO_OBJECT'); const pick = Array.from({ length: n }, (_, i) => good[Math.floor(i * good.length / n)]); R = TA.flashAuto(pick, pick.map((_, i) => i * 360 / n), { ...opts, back: 'mirror' });
     }
     const M = TA.finish(R, finish, prog), P = M.mesh.pos, a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (let i = 0; i < P.length; i++) { a[i % 3] = Math.min(a[i % 3], P[i]); b[i % 3] = Math.max(b[i % 3], P[i]); }
-    post('done', { fresh: cmd !== 'finish', rescued, mesh: { pos: P, nor: M.mesh.nor, tan: M.mesh.tan, uv: M.mesh.uv, idx: M.mesh.idx }, color: M.maps.color, normal: M.maps.normal, coverage: M.maps.coverage, size: M.texture, trim: M.trim, detail: M.detail, depth: M.depth, stats: R.stats, cams: R.scene.cams.filter(Boolean).map(c => R.stats.flash ? TA.scale(TA.camCenter(c), .45) : TA.camCenter(c)), lo: a, hi: b }, [M.maps.color.buffer, M.maps.normal.buffer]);
+    post('done', { fresh: cmd !== 'finish', rescued, fell, mesh: { pos: P, nor: M.mesh.nor, tan: M.mesh.tan, uv: M.mesh.uv, idx: M.mesh.idx }, color: M.maps.color, normal: M.maps.normal, coverage: M.maps.coverage, size: M.texture, trim: M.trim, detail: M.detail, depth: M.depth, stats: R.stats, cams: R.scene.cams.filter(Boolean).map(c => R.stats.flash ? TA.scale(TA.camCenter(c), .45) : TA.camCenter(c)), lo: a, hi: b }, [M.maps.color.buffer, M.maps.normal.buffer]);
   } catch (x) { post('error', { message: x.message || String(x) }); }
 };
 </script>
@@ -1520,9 +1616,9 @@ self.onmessage = async e => {
 {
 const $=i=>document.getElementById(i),T=TA,V=T.createViewer($('view'));let W=null,cur=null,job=0,saver=null,hosted=false;
 if(window.claude?.use){hosted=true;claude.use('downloads').then(d=>{saver=d})}
-const say=(t)=>{$('msg').hidden=!t;$('msg').textContent=t||''},stage=(t,p)=>{$('stg').textContent=t;if(p!=null)$('bar').firstChild.style.width=Math.round(p*100)+'%'},busy=b=>{$('work').hidden=!b;V&&V.setPaused(b);for(const i of['pv','pp','pf','go','apply','pack','glb','stl'])$(i).disabled=b};
+const say=(t)=>{$('msg').hidden=!t;$('msg').textContent=t||''},stage=(t,p)=>{$('stg').textContent=t;if(p!=null)$('bar').firstChild.style.width=Math.round(p*100)+'%'},busy=b=>{$('work').hidden=!b;V&&V.setPaused(b);for(const i of['pv','pp','pf','pa','aigo','go','apply','pack','glb','stl'])$(i).disabled=b};
 if(!V)say('This browser has no WebGL 2, which the 3D view needs. Try an up-to-date Chrome or Safari.');
-const ERR={NO_CAMERAS:"I couldn't work out where the photos were taken from. Move more slowly, overlap each view with the last, and put the object on something patterned. If it spun on a turntable, choose that under What moved.",NO_OBJECT:"I couldn't pick out an object in those photos. Try one with the object in the middle and a plain background.",NO_SHAPE:"I couldn't find one solid object shared by the photos. Keep the whole object in frame with a clear gap around it.",TF_LOAD:"The cut-out engine didn't load. Check your connection and try again.",MEDIA:"This browser can't read that video. An MP4 filmed in the normal camera app works best."};
+const ERR={AI_LOAD:"The AI model didn't finish downloading. Check your connection and try again.",NO_CAMERAS:"I couldn't work out where the photos were taken from. Move more slowly, overlap each view with the last, and put the object on something patterned. If it spun on a turntable, choose that under What moved.",NO_OBJECT:"I couldn't pick out an object in those photos. Try one with the object in the middle and a plain background.",NO_SHAPE:"I couldn't find one solid object shared by the photos. Keep the whole object in frame with a clear gap around it.",TF_LOAD:"The cut-out engine didn't load. Check your connection and try again.",MEDIA:"This browser can't read that video. An MP4 filmed in the normal camera app works best."};
 const bytes=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 T.readGLB(bytes($('hero').textContent.trim())).then(m=>{if(cur)return;cur={...m,height:.3,example:true};V&&V.setModel(m.mesh,m.color,m.normal)}).catch(()=>{});
 function engine(){if(W)W.terminate();const src=[...document.querySelectorAll('script[data-engine]')].map(s=>s.textContent).join('\n;\n')+'\n;'+$('workersrc').textContent;W=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));W.onmessage=e=>onmsg(e.data);W.onerror=e=>fail(e.message||'The engine stopped.');return W}
@@ -1543,6 +1639,18 @@ async function flash(files){
 }
 function makeFlash(){const a=shots.map(s=>+s.q.value);if(new Set(a).size<a.length){say('Two photos are set to the same side. Give each one its own.');return}say('');busy(true);$('strip').replaceChildren();stage('Imagining the missing sides',.1);engine().postMessage({cmd:'flash',frames:shots.map(({w,h,rgba,mask})=>({w,h,rgba,mask})),opts:{angles:a,back:$('back').value,quality:$('qual').value},finish:{smooth:+$('smooth').value,triangles:+$('tris').value,texture:+$('texs').value}})}
 $('go').onclick=makeFlash;
+// AI Flash: one photo, a downloaded model for the shape, the photo itself for the paint. Always ends with a model.
+let ctl=null;
+async function aiFlash(file){
+  const id=++job;ctl=new AbortController();const signal=ctl.signal;say('');$('flash').hidden=$('aiq').hidden=true;busy(true);$('strip').replaceChildren();stage('Reading your photo',.02);
+  try{const cap=await T.fromPhotos([file],1200,()=>{},true),c=cap.canvases[0];if(id!==job)return;if(!c)throw new Error('NO_OBJECT');stage('Cutting out the object',.05);await new Promise(r=>setTimeout(r));const mask=await T.cutout(c);if(id!==job)return;if(T.maskBox(mask,c.width,c.height).area<.004)throw new Error('NO_OBJECT');
+    const im=c.getContext('2d').getImageData(0,0,c.width,c.height),photo={w:c.width,h:c.height,rgba:im.data,mask};let field=null,why='';
+    try{if(!await T.aiSupported())throw new Error('AI_GPU');field=await T.aiShape(photo,{signal,progress:(t,p)=>{if(id===job)stage(t,.08+.72*p)}})}catch(e){if(id!==job)return;if(e.message==='AI_LOAD')throw e;why=e.message}
+    if(id!==job)return;engine().postMessage({cmd:'ai',frames:[photo],opts:{field,why,quality:$('qual').value},finish:{smooth:2,triangles:+$('tris').value,texture:+$('texs').value}});
+  }catch(e){if(id===job)fail(e&&e.message||String(e))}
+}
+if(!hosted&&'gpu' in navigator||T.aiProvider)$('pa').hidden=false;
+$('pa').onclick=async()=>{if(await T.aiStored()){$('fa').click()}else{$('aiq').hidden=false;$('aiq').scrollIntoView({behavior:'smooth',block:'start'})}};$('aigo').onclick=()=>$('fa').click();$('fa').onchange=e=>{const f=e.target.files[0];e.target.value='';f&&aiFlash(f)};
 async function run(kind,files){
   const id=++job,q=$('qual').value,N={fast:40,balanced:48,high:64}[q],long={fast:720,balanced:960,high:1200}[q];if(kind==='p'&&files.length<8)return flash(files);$('flash').hidden=true;
   say('');busy(true);$('strip').replaceChildren();stage('Reading your '+(kind==='v'?'video':'photos'),.01);
@@ -1565,10 +1673,10 @@ function onmsg(d){
   busy(false);const color=canvasFrom(new Uint8ClampedArray(d.color),d.size),normal=canvasFrom(new Uint8ClampedArray(d.normal.buffer),d.size);cur={mesh:d.mesh,color,normal};
   V&&V.setModel(d.mesh,color,normal,d.cams,d.fresh);$('camb').hidden=false;$('edit').hidden=false;if(d.fresh){$('name').value='scan';$('high').value='20'}$('trim').value=Math.round(d.trim*100);$('detail').value=Math.round(d.detail*100);labels();
   $('facts').textContent=(d.mesh.idx.length/3).toLocaleString()+' triangles. '+d.stats.placed+' of '+d.stats.total+' views placed. '+Math.round(d.coverage*100)+'% of the surface was seen.';
-  $('depthl').hidden=!d.stats.flash;$('depth').value=Math.round((d.depth||1)*100);labels();if(d.stats.flash){const n=d.stats.total,no=d.rescued;$('facts').textContent=(d.mesh.idx.length/3).toLocaleString()+' triangles. Flash model, '+(no?'made without a camera path.':'guessed from '+n+' photo'+(n>1?'s':'')+'.');say((no?"I couldn't work out where the camera was, so I assumed one even loop at the object's height and made a flash model. ":n===1?'This is a guess: I assumed the object is about as deep as it is wide, with rounded sides, and filled in the back. Set the thickness under Shape it. ':'Part of this is a guess: I assumed level photos, rounded sides and filled in whatever they don\'t show. ')+'We always recommend at least 8 photos, all the way round, to keep artifacts down, and 25 or more for a true high-fidelity scan.')}else say(d.stats.jump?'The camera path has a sudden jump in it, so this shape may be wrong. Film one slower, unbroken loop with the object on something patterned, or choose High quality.':d.stats.placed<d.stats.total*.75?'Only '+d.stats.placed+' of '+d.stats.total+' views could be placed, so some sides may be guesses. A slower loop on a patterned surface will help.':d.stats.total<25?'Scanned from '+d.stats.total+' photos. Check it from every side: with fewer than 25, some parts can come out wrong.':'');
+  $('depthl').hidden=!d.stats.flash||!!d.stats.ai;$('detail').closest('label').hidden=!!d.stats.ai;$('lumpy').hidden=!!d.stats.ai;if(d.stats.ai&&d.fresh){$('smooth').value=2}$('depth').value=Math.round((d.depth||1)*100);labels();if(d.stats.ai){$('facts').textContent=(d.mesh.idx.length/3).toLocaleString()+' triangles. AI Flash model, from 1 photo.';say("The front comes from your photo. The AI imagined everything it doesn't show, so the sides and back look plausible but aren't measured. For a true copy, film a full loop or use 25 photos or more.")}else if(d.fell){$('facts').textContent=(d.mesh.idx.length/3).toLocaleString()+' triangles. Flash model, guessed from 1 photo.';say(({AI_GPU:"This browser can't run the AI model, so I made a normal flash model. Up-to-date Chrome or Edge on a computer should work.",AI_RUN:"The AI model couldn't run on this device, so I made a normal flash model. A computer with more graphics memory should work.",AI_MISMATCH:"The AI's shape didn't match your photo, so I made a normal flash model instead. A photo from another angle may work better."})[d.fell]||"The AI couldn't make sense of this photo, so I made a normal flash model instead.")}else if(d.stats.flash){const n=d.stats.total,no=d.rescued;$('facts').textContent=(d.mesh.idx.length/3).toLocaleString()+' triangles. Flash model, '+(no?'made without a camera path.':'guessed from '+n+' photo'+(n>1?'s':'')+'.');say((no?"I couldn't work out where the camera was, so I assumed one even loop at the object's height and made a flash model. ":n===1?'This is a guess: I assumed the object is about as deep as it is wide, with rounded sides, and filled in the back. Set the thickness under Shape it. ':'Part of this is a guess: I assumed level photos, rounded sides and filled in whatever they don\'t show. ')+'We always recommend at least 8 photos, all the way round, to keep artifacts down, and 25 or more for a true high-fidelity scan.')}else say(d.stats.jump?'The camera path has a sudden jump in it, so this shape may be wrong. Film one slower, unbroken loop with the object on something patterned, or choose High quality.':d.stats.placed<d.stats.total*.75?'Only '+d.stats.placed+' of '+d.stats.total+' views could be placed, so some sides may be guesses. A slower loop on a patterned surface will help.':d.stats.total<25?'Scanned from '+d.stats.total+' photos. Check it from every side: with fewer than 25, some parts can come out wrong.':'');
 }
 $('pv').onclick=()=>$('fv').click();$('pp').onclick=()=>$('fp').click();$('pf').onclick=()=>$('ff').click();$('ff').onchange=e=>{const f=[...e.target.files];e.target.value='';f.length&&flash(f)};$('fv').onchange=e=>{const f=[...e.target.files];e.target.value='';f.length&&run('v',f)};$('fp').onchange=e=>{const f=[...e.target.files];e.target.value='';f.length&&run('p',f)};
-$('stop').onclick=()=>{job++;if(W){W.terminate();W=null}$('edit').hidden=true;$('flash').hidden=true;busy(false)};
+$('stop').onclick=()=>{job++;ctl&&ctl.abort();$('aiq').hidden=true;if(W){W.terminate();W=null}$('edit').hidden=true;$('flash').hidden=true;busy(false)};
 $('apply').onclick=()=>{if(!W)return;busy(true);$('strip').replaceChildren();stage('Reshaping',.8);W.postMessage({cmd:'finish',finish:settings()})};
 for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>{V&&V.setMode(+b.dataset.m);document.querySelectorAll('[data-m]').forEach(q=>q.setAttribute('aria-pressed',q===b))};
 $('camb').onclick=()=>{const on=$('camb').getAttribute('aria-pressed')!=='true';$('camb').setAttribute('aria-pressed',on);V&&V.setCameras(on)};
