@@ -6,7 +6,7 @@ import { wardrobe, TAIL, ARC } from './cloth.js?v=8';
 import { DYE as SHINE, OUTFIT, SHOE, SWORD, BAG, CHARM, hat, hair, scabbard, hilt, blade as bladeOf, TONE, setSkin } from './gear.js?v=15';
 import { hand as handOf, wrap } from './human.js?v=3';
 import { HEART, edge as edgeOf } from './kai.js?v=1';
-import { own as ownHead } from './ownhead.js?v=5'; import { tuck, drape } from './fit.js?v=1'; import { figure } from './figure.js?v=1'; import { onto, face as moves } from './kao.js?v=4';
+import { own as ownHead } from './ownhead.js?v=6'; import { tuck, drape } from './fit.js?v=1'; import { figure } from './figure.js?v=1'; import { onto, face as moves } from './kao.js?v=4';
 const PI = Math.PI, clamp = T.MathUtils.clamp, ease = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x) }, bump = (x, a, b, c, d) => ease((x - a) / (b - a)) * (1 - ease((x - c) / (d - c)));
 // the sword's true self dresses him too: every seam takes the blade's colour
 const dark = (c, k) => '#' + new T.Color(c).multiplyScalar(k).getHexString(), released = (C, I, id) => ({ ...C, robe: ['#0f0d1a', dark(I[0], .7)], hak: ['#0a0912', dark(I[0], .55)], obi: I[1], scarf: I[1], sleeves: ['#12101e', dark(I[0], .85)], cloak: [I[0], '#0a0814'], len: 1.16, tear: 1.7, slim: C.slim ? .5 : 0, trim: I[1], glow: 1, crest: I[2], extra: k => { for (const s of [-1, 1]) { for (let i = 0; i < 3; i++) k.turn([[.17 - i * .02, 0], [.12 - i * .02, .07], [.02, .1]], ['#16131f', i % 2 ? '#3a3654' : dark(I[0], .9)], { p: [s * (.25 + i * .035), .53 - i * .055, 0], r: [0, 0, s * -(.35 + i * .2)], n: 12 }); k.cone(.035, .3, I[1], { p: [s * .36, .62, .02], r: [0, 0, s * -.75], n: 6, glow: 1 }).tube([[s * .05, .08, -.21], [s * .16, .3, -.19], [s * .12, .52, -.1]], .012, I[2], { n: 10, glow: 1 }) } } });

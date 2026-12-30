@@ -1,6 +1,6 @@
 // Masks, the dressing room and the shops. Shop signs start in kana with romaji and a translation, and end in plain Japanese.
-import { studio } from './studio.js?v=30';
-import { TONE, DYE } from './gear.js?v=15'; import { facelab } from './facelab.js?v=5';
+import { studio } from './studio.js?v=31';
+import { TONE, DYE } from './gear.js?v=15'; import { facelab } from './facelab.js?v=6';
 const TINT = { ...TONE, ...DYE }, G = window.Goods, NAME = { body: 'Body', face: 'Face', skin: 'Skin', mask: 'Mask', hat: 'Hat', hair: 'Hair', dye: 'Hair colour', outfit: 'Clothes', shoes: 'Shoes', sword: 'Sword', bag: 'Bag', charm: 'Charm', trick: 'Ninja trick', food: 'Food' }, VIEW = { body: 'all', face: 'face', skin: 'all', mask: 'face', hat: 'face', hair: 'back', dye: 'back', outfit: 'all', shoes: 'feet', sword: 'back', bag: 'back', charm: 'back', trick: 'back' };
 const OPENS = ['', 'N5', 'N4', 'N3', 'the second half of N3', 'N2', 'the second half of N2', 'N1', 'the second half of N1'], PRIZE = { 2: 'passing N5', 3: 'passing N4', 4: 'getting halfway through N3', 5: 'passing N3', 6: 'getting halfway through N2', 7: 'passing N2', 8: 'getting halfway through N1', 9: 'passing N1' };
 const NOTE = { sword: 'Tap the road to draw it. Each sword leaves its own stroke.', trick: 'Tap the road to use it. It takes turns with your sword.', food: 'Eat it now, and your next lesson or review pays back double.', gem: 'Gather all seven, and the dragon of wishes will grant you three. Then they fly away, and the search begins again.', charm: 'Hangs from your belt.', bag: 'You carry it on your back.' };
