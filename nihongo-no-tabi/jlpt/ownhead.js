@@ -1,7 +1,7 @@
 // The traveller's own anime head: what he chose, made into a shape by the head workshop, and kept on the device so it is made only once.
 import { ready } from './kao.js?v=4'; import { TONE, oneDye } from './gear.js?v=20';
 const STORE = 'tabi-head', got = new Map(), MOST = 6; let shop = null;
-export const workshop = () => shop ||= import('./vendor/heads.min.js?v=6').catch(e => { shop = null; throw e });
+export const workshop = () => shop ||= import('./vendor/heads.min.js?v=7').catch(e => { shop = null; throw e });
 // with a hairdresser’s style (old) the workshop draws only the fringe and short hair beneath: ronin.js hangs the style on it
 // skin always follows the body; hair follows the hairdresser's dye unless he picked another colour
 export const colours = (f, look) => ({ skin: TONE[look.skin] || TONE.hada3, ...f.dye !== false && { hair: oneDye(look.dye) } });

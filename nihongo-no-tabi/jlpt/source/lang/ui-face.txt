@@ -87,3 +87,4 @@ Indian|De la India|Индийские|Indisch|印度发型|هندية|भार�
 Persian|Persas|Персидские|Persisch|波斯发型|فارسية|फ़ारसी|Perses
 Egyptian|Egipcios|Египетские|Ägyptisch|埃及发型|مصرية|मिस्री|Égyptiennes
 Greek|Griegos|Греческие|Griechisch|希腊发型|يونانية|यूनानी|Grecques
+Make characters for your own games|Crea personajes para tus propios juegos|Создавай персонажей для своих игр|Figuren für eigene Spiele erstellen|为你自己的游戏创建角色|اصنع شخصيات لألعابك الخاصة|अपने खेलों के लिए किरदार बनाएँ|Crée des personnages pour tes propres jeux
