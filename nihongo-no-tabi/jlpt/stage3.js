@@ -1,7 +1,7 @@
 // A small 3D stage in the look of the road, for films and sports: one canvas, lights, people and props. Only one is on at a time.
-import * as KAO from './kao.js?v=2'; import * as T from './vendor/three.module.min.js';
+import * as KAO from './kao.js?v=3'; import * as T from './vendor/three.module.min.js';
 import { kit, merge, landmark } from './landmarks.js?v=10';
-import { painter } from './paint.js?v=6';
+import { painter } from './paint.js?v=7';
 import { FOLK } from './people.js?v=16'; import './foes.js?v=14'; import './guards.js?v=12';
 import { rig, RIGS } from './creatures.js?v=7'; import { AIR } from './pelt.js?v=4';
 export { T, kit, merge };

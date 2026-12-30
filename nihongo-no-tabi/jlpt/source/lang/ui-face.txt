@@ -1,0 +1,58 @@
+# English|es|ru|de|zh|ar|hi|fr
+Face|Cara|Лицо|Gesicht|脸|الوجه|चेहरा|Visage
+Design a face instead|Diseñar una cara|Создать лицо|Lieber ein Gesicht gestalten|改为设计一张脸|صمّم وجهًا بدلًا من ذلك|इसके बजाय चेहरा बनाएँ|Créer plutôt un visage
+As before|Como antes|Как раньше|Wie bisher|和以前一样|كما كان|पहले जैसा|Comme avant
+A face of your own|Tu propia cara|Своё лицо|Ein eigenes Gesicht|自己的脸|وجه خاص بك|आपका अपना चेहरा|Un visage à toi
+Design the face behind the mask. Your clothes, hair, hat and mask all stay yours.|Diseña la cara que hay tras la máscara. Conservas tu ropa, tu pelo, tu sombrero y tu máscara.|Создай лицо под маской. Одежда, причёска, шляпа и маска останутся.|Gestalte das Gesicht hinter der Maske. Kleidung, Haare, Hut und Maske behältst du.|设计面具后的脸。你的衣服、发型、帽子和面具都会保留。|صمّم الوجه خلف القناع. تبقى ملابسك وشعرك وقبعتك وقناعك لك.|मुखौटे के पीछे का चेहरा बनाएँ। कपड़े, बाल, टोपी और मुखौटा आपके ही रहेंगे।|Crée le visage derrière le masque. Tu gardes tes vêtements, tes cheveux, ton chapeau et ton masque.
+Surprise me|Sorpréndeme|Удиви меня|Überrasch mich|随机|فاجئني|मुझे चौंकाओ|Surprends-moi
+Ready-made faces|Caras ya hechas|Готовые лица|Fertige Gesichter|现成的脸|وجوه جاهزة|तैयार चेहरे|Visages tout prêts
+Kind of face|Tipo de cara|Тип лица|Art des Gesichts|脸型|نوع الوجه|चेहरे का प्रकार|Type de visage
+Expression|Expresión|Выражение|Ausdruck|表情|التعبير|भाव|Expression
+Calm|Tranquilo|Спокойствие|Ruhig|平静|هادئ|शांत|Calme
+Smile|Sonrisa|Улыбка|Lächeln|微笑|ابتسامة|मुस्कान|Sourire
+Happy|Feliz|Радость|Fröhlich|开心|سعيد|खुश|Joyeux
+Grin|Sonrisa amplia|Широкая улыбка|Grinsen|咧嘴笑|ابتسامة عريضة|खुली मुस्कान|Grand sourire
+Smirk|Sonrisa pícara|Ухмылка|Schmunzeln|坏笑|ابتسامة ماكرة|शरारती मुस्कान|Sourire en coin
+Confident|Seguro|Уверенность|Selbstsicher|自信|واثق|आत्मविश्वासी|Confiant
+Determined|Decidido|Решимость|Entschlossen|坚定|مصمّم|दृढ़|Déterminé
+Angry|Enfadado|Гнев|Wütend|生气|غاضب|गुस्सा|En colère
+Cold stare|Mirada fría|Холодный взгляд|Kalter Blick|冷眼|نظرة باردة|ठंडी नज़र|Regard froid
+Sad|Triste|Грусть|Traurig|悲伤|حزين|उदास|Triste
+Sleepy|Con sueño|Сонливость|Schläfrig|困倦|نعسان|उनींदा|Endormi
+Pout|Puchero|Надутые губы|Schmollen|噘嘴|عابس|मुँह फुलाना|Moue
+Eyes|Ojos|Глаза|Augen|眼睛|العينان|आँखें|Yeux
+Pupils|Pupilas|Зрачки|Pupillen|瞳孔|الحدقتان|पुतलियाँ|Pupilles
+Eye colour|Color de ojos|Цвет глаз|Augenfarbe|眼睛颜色|لون العينين|आँखों का रंग|Couleur des yeux
+Beard|Barba|Борода|Bart|胡子|اللحية|दाढ़ी|Barbe
+Marks on the face|Marcas en la cara|Отметины на лице|Zeichen im Gesicht|脸上的印记|علامات على الوجه|चेहरे के निशान|Marques sur le visage
+Extras|Accesorios|Дополнения|Extras|配饰|إضافات|अतिरिक्त|Accessoires
+Lips|Labios|Губы|Lippen|嘴唇|الشفتان|होंठ|Lèvres
+Shape|Forma|Форма|Form|形状|الشكل|आकार|Forme
+Width of the face|Anchura de la cara|Ширина лица|Breite des Gesichts|脸的宽度|عرض الوجه|चेहरे की चौड़ाई|Largeur du visage
+Length of the face|Largo de la cara|Длина лица|Länge des Gesichts|脸的长度|طول الوجه|चेहरे की लंबाई|Longueur du visage
+Jaw|Mandíbula|Челюсть|Kiefer|下颌|الفك|जबड़ा|Mâchoire
+Chin|Barbilla|Подбородок|Kinn|下巴|الذقن|ठोड़ी|Menton
+Nose|Nariz|Нос|Nase|鼻子|الأنف|नाक|Nez
+Mouth|Boca|Рот|Mund|嘴|الفم|मुँह|Bouche
+Height of the eyes|Altura de los ojos|Высота глаз|Höhe der Augen|眼睛的高度|ارتفاع العينين|आँखों की ऊँचाई|Hauteur des yeux
+Width of the eyes|Anchura de los ojos|Ширина глаз|Breite der Augen|眼睛的宽度|عرض العينين|आँखों की चौड़ाई|Largeur des yeux
+Slant of the eyes|Inclinación de los ojos|Наклон глаз|Neigung der Augen|眼睛的倾斜|ميل العينين|आँखों का झुकाव|Inclinaison des yeux
+Eyebrows|Cejas|Брови|Augenbrauen|眉毛|الحاجبان|भौंहें|Sourcils
+Ears|Orejas|Уши|Ohren|耳朵|الأذنان|कान|Oreilles
+Where you wear it|Dónde la llevas|Где её носить|Wo du sie trägst|戴在哪里|أين تضعه|इसे कहाँ पहनें|Où tu le portes
+On the face|En la cara|На лице|Vor dem Gesicht|脸上|على الوجه|चेहरे पर|Sur le visage
+On the side of the head|A un lado de la cabeza|Сбоку на голове|Seitlich am Kopf|头侧|على جانب الرأس|सिर के एक ओर|Sur le côté de la tête
+Not now|Ahora no|Не сейчас|Jetzt nicht|暂时不戴|ليس الآن|अभी नहीं|Pas maintenant
+Your hat|Tu sombrero|Твоя шляпа|Dein Hut|你的帽子|قبعتك|आपकी टोपी|Ton chapeau
+On|Puesto|Надета|Auf|戴上|مُرتداة|पहनी हुई|Porté
+Off|Quitado|Снята|Ab|摘下|منزوعة|उतारी हुई|Retiré
+More hair: the back|Más peinados: detrás|Ещё причёски: сзади|Mehr Frisuren: hinten|更多发型：后面|تسريحات أخرى: الخلف|और बाल: पीछे|Autres coiffures : l’arrière
+More hair: the front|Más peinados: delante|Ещё причёски: спереди|Mehr Frisuren: vorne|更多发型：前面|تسريحات أخرى: الأمام|और बाल: आगे|Autres coiffures : l’avant
+Length and volume|Largo y volumen|Длина и объём|Länge und Volumen|长度和蓬松度|الطول والكثافة|लंबाई और घनापन|Longueur et volume
+Length at the back|Largo por detrás|Длина сзади|Länge hinten|后面的长度|الطول من الخلف|पीछे की लंबाई|Longueur à l’arrière
+Length of the fringe|Largo del flequillo|Длина чёлки|Länge des Ponys|刘海长度|طول الغرّة|आगे की लटों की लंबाई|Longueur de la frange
+Volume|Volumen|Объём|Volumen|蓬松度|الكثافة|घनापन|Volume
+More hair colours|Más colores de pelo|Ещё цвета волос|Mehr Haarfarben|更多发色|ألوان شعر أخرى|बालों के और रंग|Autres couleurs de cheveux
+Tips of the hair|Puntas del pelo|Кончики волос|Haarspitzen|发梢|أطراف الشعر|बालों के सिरे|Pointes des cheveux
+One moment…|Un momento…|Минутку…|Einen Moment…|请稍等…|لحظة…|एक पल…|Un instant…
+The face designer needs a connection the first time.|El diseñador de caras necesita conexión la primera vez.|В первый раз для редактора лица нужен интернет.|Der Gesichtseditor braucht beim ersten Mal eine Verbindung.|第一次使用捏脸功能需要联网。|يحتاج مصمّم الوجوه إلى اتصال في المرة الأولى.|पहली बार चेहरा बनाने के लिए इंटरनेट चाहिए।|Le créateur de visages a besoin d’une connexion la première fois.

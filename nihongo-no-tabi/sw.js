@@ -3,7 +3,7 @@
 const CORE = 'tabi-core', AUDIO = 'tabi-audio', HOME = new URL('./', self.location).href, SOUNDS = new URL('jlpt/audio.json?v=1', HOME).href;
 const plain = r => new Response(r.body, { status: 200, headers: r.headers });
 // everything the page needs, found by reading the page and then each file it names
-const NAMES = /(?:src|href)="((?:jlpt|icons)\/[^"]+|app\.[a-z]+[^"]*)"|(?:from|import)\s*\(?\s*'(\.{1,2}\/[^'"`$]+?\.js(?:\?v=\d+)?)'|new URL\([`'](?!audio\/)([^`']+?\.(?:json|bin)(?:\?v=\d+)?)[`']/g;
+const NAMES = /(?:src|href)="((?:jlpt|icons)\/[^"]+|app\.[a-z]+[^"]*)"|(?:from|import)\s*\(?\s*'(\.{1,2}\/[^'"`$]+?\.js(?:\?v=\d+)?)'|new URL\([`'](?!audio\/)([^`']+?\.(?:json|bin|webp)(?:\?v=\d+)?)[`']/g;
 function named(text, base) { const l = []; for (const m of text.matchAll(NAMES)) { const x = m[1] || m[2] || m[3]; if (x.includes('lang/${')) for (const c of 'es fr it de ru ar he hi zh ko th sw'.split(' ')) l.push(x.replace(/\$\{[^}]+\}/, c)); else if (x.includes('${')) for (let i = 0; i < 16; i++) l.push(x.replace(/\$\{[^}]+\}/, i)); else l.push(x) } return l.map(x => new URL(x, base).href).filter(x => x.startsWith(HOME)) }
 // a weak signal drops a file now and then: ask again before giving up
 async function ask(u, n = 3) { for (let i = 1; ; i++) { try { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok || i >= n) return r } catch (e) { if (i >= n) throw e } await new Promise(r => setTimeout(r, 700 * i)) } }

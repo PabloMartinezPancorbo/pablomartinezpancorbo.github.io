@@ -7,7 +7,7 @@ names = {x for x in git('diff', '--name-only', '--relative', base) + git('ls-fil
 files = [R / 'index.html', R / 'sw.js', *sorted((R / 'jlpt').glob('*.js'))]; files = [f for f in files if f.name != 'data.js']; text = {f: f.read_text() for f in files}; old = {}
 for f in files:
     t = subprocess.run(['git', 'show', f'{base}:./{f.relative_to(R)}'], cwd=R, capture_output=True, text=True).stdout
-    for m in re.finditer(r"([\w\-/.]+\.(?:js|css|json|bin))\?v=(\d+)", t): old[m[1].split('/')[-1]] = max(old.get(m[1].split('/')[-1], 0), int(m[2]))
+    for m in re.finditer(r"([\w\-/.]+\.(?:js|css|json|bin|webp))\?v=(\d+)", t): old[m[1].split('/')[-1]] = max(old.get(m[1].split('/')[-1], 0), int(m[2]))
 todo, done = {n.split('/')[-1] for n in names}, set()
 while todo:
     n = todo.pop(); done.add(n)
