@@ -2,23 +2,23 @@
 import * as T from './vendor/three.module.min.js';
 import { landmark, roofGeo, blob, kit, merge } from './landmarks.js?v=10';
 import { ronin } from './ronin.js?v=24';
-import { FOLK, WALL, bigFolk } from './people.js?v=13';
+import { FOLK, WALL, bigFolk } from './people.js?v=14';
 import { TALL, signSheet, signQuads } from './signs.js?v=1';
-import { giant, bell, reel, hook, trainee, TEAM, HOLDS } from './giant.js?v=5';
-import { ACTS, castOf, streetOf } from './actors.js?v=16';
+import { giant, bell, reel, hook, trainee, TEAM, HOLDS } from './giant.js?v=6';
+import { ACTS, castOf, streetOf } from './actors.js?v=17';
 import { solids, mover } from './streets.js?v=1';
-import { CAR, fleet, route } from './cars.js?v=4';
+import { CAR, fleet, route } from './cars.js?v=5';
 import { painter } from './paint.js?v=5';
 import { greatDragon, stormCloud, wisps, globe, jewel } from './dragon.js?v=8';
-import { ROOM, VEHICLE, inside, LAND, SEA, TOWN } from './rooms.js?v=11';
-import { MANNER } from './foes.js?v=11';
-import { rig, MAKE, RIGS, LOW } from './creatures.js?v=6';
-import { AIR, skin } from './pelt.js?v=3';
-import { BIKE } from './guards.js?v=9';
+import { ROOM, VEHICLE, inside, LAND, SEA, TOWN } from './rooms.js?v=12';
+import { MANNER } from './foes.js?v=12';
+import { rig, MAKE, RIGS, LOW } from './creatures.js?v=7';
+import { AIR, skin } from './pelt.js?v=4';
+import { BIKE } from './guards.js?v=10';
 import { flames, fireworks } from './glow.js?v=1';
 import { lamplighter } from './light.js?v=1';
-import { scars, LEAVES, OF_FOE } from './scars.js?v=1';
-import { pillar, smoke, FIRE } from './arrive.js?v=1';
+import { scars, LEAVES, OF_FOE } from './scars.js?v=2';
+import { pillar, smoke, FIRE } from './arrive.js?v=2';
 import { roomLight } from './masks.js?v=10';
 const GAP = 60, clamp = T.MathUtils.clamp, mix = T.MathUtils.lerp, soft = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x) }, col = (a, b, t) => new T.Color(a).lerp(new T.Color(b), t);
 const roadX = z => Math.sin(z * .0092) * 9 + Math.sin(z * .0036 + 1.4) * 14, V = (...a) => new T.Vector3(...a);
@@ -431,7 +431,7 @@ gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}` })); sky.renderOrde
   // ---------- away from the road: a room, a carriage or a boat, kept high above the land and lit on its own
   const HIGH = 300; let away = null;
   const board2 = ([text, x, y, z, w2, h2, bg, ink, r = 0]) => { const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512 * h2 / w2); const k = c.getContext('2d'); k.fillStyle = bg; k.fillRect(0, 0, 512, c.height); k.strokeStyle = ink; k.lineWidth = 8; k.strokeRect(10, 10, 492, c.height - 20); k.fillStyle = ink; k.textAlign = 'center'; k.textBaseline = 'middle'; const f = Math.min(c.height * .68, 450 / [...text].length); k.font = `800 ${f}px "Hiragino Sans","Noto Sans CJK JP","Noto Sans JP","Yu Gothic",sans-serif`; k.fillText(text, 256, c.height / 2 + f * .05); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; const m = new T.Mesh(new T.PlaneGeometry(w2, h2), new T.MeshBasicMaterial({ map: t })); m.position.set(x, y, z); m.rotation.y = r; m.userData.map = t; return m };
-  const scrapAll = o => { o.parent?.remove(o); o.traverse(m => { m.geometry?.dispose(); m.userData.map?.dispose() }) };
+  const scrapAll = o => { o.parent?.remove(o); o.traverse(m => { m.geometry?.userData.kept || m.geometry?.dispose(); m.userData.map?.dispose() }) };
   S.enter = (id, who) => { S.part(); if (away) S.leave(); const R = ROOM[id], G = new T.Group(), o = drawn(R.draw), x0 = man.position.x; o.children[0].castShadow = false; o.children[0].receiveShadow = true; G.add(o, ...R.signs.map(board2)); G.position.set(x0, HIGH, man.position.z); scene.add(G); const w = who || R.who, p = drawn(R.body && !who ? R.body : FOLK[w]), px = G.position.x + R.at[0], pz = G.position.z + R.at[1]; p.position.set(px, HIGH, pz); p.scale.setScalar(1.06); p.rotation.y = R.at[2] ?? Math.atan2(R.me[0] - R.at[0], R.me[1] - R.at[1]) * .8; scene.add(p); guest = { o: p, who: w, room: true, x: px, z: pz, y: HIGH, yaw: p.rotation.y, age: 0 }; let [mx, mz2, mr] = R.me; if (Math.abs(mx - R.at[0]) < 1.5) mx = R.at[0] + 1.5; const mid = [(mx + R.at[0]) / 2, (mz2 + R.at[1]) / 2]; away = { G, id, x: G.position.x + mx, y: HIGH, z: G.position.z + mz2, turn: mr ?? Math.atan2(-(R.at[0] - mx), -(R.at[1] - mz2)) * .85, still: 1, cam: tall => { const g3 = Math.sin(U.t.value * .22) * .25, c = G.position, w2 = tall ? 1 : .86, wide = id === 'puru' || id === 'butai' ? 1.3 : 1; tp.set(c.x + mid[0] + (.9 + g3) * wide, HIGH + 2.25 * wide, c.z + mid[1] + (tall ? 7.3 : 6.4) * w2 * wide); ta.set(c.x + mid[0] + (tall ? 0 : -1.2), HIGH + (tall ? .15 : .9), c.z + mid[1] - .6) } }; if (R.arm) kitchen(R, p); if (R.giant) mountain(R, p); set = false; S.dirty = 1; still = 0; return true };
   // the giant and his climbers: a hook flies up, the rope goes tight, and he swings from hold to hold
   const mountain = (R, p) => { const G = away.G, big = new T.Group(), at9 = (i, o = V()) => big.localToWorld(o.set(...HOLDS[i])), ropeM = new T.Mesh(new T.CylinderGeometry(.022, .022, 1, 6).translate(0, .5, 0), paint({ color: '#e0b878' })), hk = drawn(hook), bl = drawn(bell), pack = drawn(k => reel(k, -.3)); big.add(drawn(giant)); bl.position.set(0, 19.58, .5); big.add(bl); G.add(big, pack); scene.add(ropeM, hk); ropeM.visible = hk.visible = false; hk.scale.setScalar(1.5); G.userData.more = [ropeM, hk];

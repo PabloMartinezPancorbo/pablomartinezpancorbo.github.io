@@ -1,5 +1,5 @@
 // 運動場: billiards, darts, snowboard, surfing and skateboard on the small stage. The table, tutorial and prizes are those of あそび処; here is only what happens on the stage.
-import { stage3, T, kit, merge, soft, mix } from './stage3.js?v=4';
+import { stage3, T, kit, merge, soft, mix } from './stage3.js?v=5';
 import { ronin } from './ronin.js?v=24'; import { roomLight } from './masks.js?v=10'; import { painter } from './paint.js?v=5';
 import { strike, spread, shot, aim, dart, NUM, L2, W2, r as BR, POCK } from './billiards.js?v=1';
 import { BALLS, ballCall, dartCall, CALLS, BUMP, PRAISE, TRICK, count, number } from './sports-text.js?v=1';

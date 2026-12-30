@@ -1,6 +1,6 @@
 // People at work or on their way in the background: each is a few drawn pieces and a small clockwork that moves them.
-import { person, at, FOLK } from './people.js?v=13';
-import { flat } from './creatures.js?v=6'; import './foes.js?v=11'; import './rooms.js?v=11'; import { GUARDS } from './guards.js?v=9'; import { NOW } from './modern.js?v=4'; import { ROADSIDE } from './giant.js?v=5'; import { STALL } from './kitchen.js?v=5';
+import { person, at, FOLK } from './people.js?v=14';
+import { flat } from './creatures.js?v=7'; import './foes.js?v=12'; import './rooms.js?v=12'; import { GUARDS } from './guards.js?v=10'; import { NOW } from './modern.js?v=4'; import { ROADSIDE } from './giant.js?v=6'; import { STALL } from './kitchen.js?v=6';
 const PI = Math.PI, INK = '#1b1830', GOLD = '#e8b040', SKIN = ['#c08058', '#e2ab84'], WHITE = ['#e9e4dc', '#fffdf6'], WOOD = ['#6a4028', '#a8744a'], STONE = ['#6d6a72', '#a5a09c'], IRON = ['#3a3842', '#8a8896'];
 const soft = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x) }, frac = x => x - Math.floor(x);
 // a bare forearm and a hammer reaching forward (+z) from the shoulder

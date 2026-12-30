@@ -3,7 +3,7 @@
 import * as T from './vendor/three.module.min.js';
 import { kit, merge } from './landmarks.js?v=10';
 import { set, muscles, drift, gaze, legs as walker, fist, stare, blink, rejoint } from './body.js?v=2';
-import { skin, coat, dress, locks, hairMat, solid, brush, flames, embers, hide, ashen, flakes, inked } from './pelt.js?v=3'; import { skirt, tigerSkin, rope } from './fur-skirt.js?v=1';
+import { skin, coat, dress, locks, hairMat, solid, brush, flames, embers, hide, ashen, flakes, inked } from './pelt.js?v=4'; import { skirt, tigerSkin, rope } from './fur-skirt.js?v=2';
 const PI = Math.PI, V = (...a) => new T.Vector3(...a), clamp = T.MathUtils.clamp, mix = T.MathUtils.lerp, soft = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x) }, INK = '#1b1830', GOLD = '#e8b040', S2 = [-1, 1];
 const X1 = V(1, 0, 0), Z1 = V(0, 0, 1);
 // ---------- a body part: ovals along a smooth line. P: [x, y, z, half-width, half-depth]. paint(u 0..1, a 0..1 around (0 = +x, .25 = back or top), x, y, z) may return a colour
