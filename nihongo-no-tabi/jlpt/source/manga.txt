@@ -1,0 +1,1784 @@
+@1 heya|yui,ken|いえ|At home
+ken|あ、いえ。|Oh, a house.
+yui:h|いい いえ。|A nice house.
+ken:?|うえ！|Above!
+yui:h+|そう。うえ。|Yes. Up there.
+?「うえ」は？=What is うえ?|above|below|a house|うえ is “above”. いえ is “house”.
+@2 koen|yui,ken|ねこ|A cat
+ken:h|ねこ！|A cat!
+yui|ここ？|Here?
+ken|うん。ふね の うえ。|Yes. On the boat.
+yui:?|はな も ある よ。|There are flowers too.
+?ねこ は どこ？=Where is the cat?|ふねの うえ|はなの うえ|いえの なか|ふね is a boat. The cat is on top of it: うえ.
+@3 kafe|yui,ken|みず|Water
+yui:s|みず、ください。|Water, please.
+ken|はい、みず。|Here you are, water.
+yui:?|あつい！|It’s hot!
+ken:s|ごめん。|Sorry.
+?みず は どう？=How is the water?|あつい|さむい|いい|あつい is “hot”. She wanted something cool.
+@4 kyositsu|girl,boy|きょう|Today
+boy|きょう、がっこう？|School today?
+girl:h|ううん。きょう は やすみ。|No. It’s a day off today.
+boy:?|えっ！|What?!
+girl|がっこう は あした。|School is tomorrow.
+?がっこう は いつ？=When is school?|あした|きょう|やすみ|きょう is today, a day off (やすみ). School is あした, tomorrow.
+@5 toori|haha,girl|おはよう|Good morning
+girl:h|おはよう、おかあさん。|Good morning, Mum.
+haha|おはよう。はやい ね。|Good morning. You’re early.
+girl:*|きょう は りょこう！|We’re going on a trip today!
+haha:h|ちいさい かばん ね。|What a small bag.
+?きょう は なに？=What is today?|りょこう|がっこう|しごと|りょこう is a trip. That’s why she’s up early, with a bag.
+@6 kafe|yui,ken|アイス|Ice cream
+ken:h|アイス、ください。|Ice cream, please.
+yui:?|ケーキ も？|Cake too?
+ken|いいえ。アイス だけ。|No. Just ice cream.
+yui:h|わたし は ケーキ！|I’ll have cake!
+?ケーキ は だれ の？=Whose is the cake?|おんなの ひと|おとこの ひと|ふたり|She says わたしは ケーキ. He only wants アイス.
+@7 heya|girl,boy|テレビ|Television
+boy|テレビ、みる？|Shall we watch TV?
+girl|ううん。ゲーム が いい。|No. I’d rather play a game.
+boy:!|ゲーム は あと！|Games later!
+girl:a|テレビ は だめ！|No TV!
+?おんなのこ は なに が いい？=What does the girl want?|ゲーム|テレビ|ラジオ|ゲームが いい: “a game is what I’d like”.
+@8 eki|yui,ekiin|バス|The bus
+yui:p|すみません。バス は どこ？|Excuse me. Where is the bus?
+ekiin|バス は あちら です。|The bus is over there.
+yui|タクシー は？|And taxis?
+ekiin:b|タクシー は ここ です。|Taxis are right here.
+?バス は どこ？=Where is the bus?|あちら|ここ|えき|あちら is “over there”. ここ, “here”, is for taxis.
+@9 kafe|staff,ken|コーヒー|Coffee
+staff|コーヒー と ジュース、どちら？|Coffee or juice?
+ken|コーヒー、ください。|Coffee, please.
+staff|ミルク は？|Milk?
+ken:c|いいえ、けっこう です。|No, thank you.
+?おとこの ひと は なに を のむ？=What does the man drink?|コーヒー|ジュース|ミルク|けっこうです means “no, thank you”. So: coffee, with no milk.
+@10 hoteru|clerk,yui|チェックイン|Checking in
+clerk:b|いらっしゃいませ。|Welcome.
+yui|チェックイン、おねがい します。|I’d like to check in, please.
+clerk|パスポート を おねがい します。|Your passport, please.
+yui:?|あっ、タクシー の なか！|Oh no, it’s in the taxi!
+?パスポート は どこ？=Where is the passport?|タクシーの なか|ホテルの なか|かばんの なか|タクシーの なか: “inside the taxi”.
+@11 kyositsu|yui,ken|はじめまして|Nice to meet you
+yui|はじめまして。田中ゆいです。|Nice to meet you. I’m Yui Tanaka.
+ken:b|ケンです。どうぞよろしく。|I’m Ken. Pleased to meet you.
+yui|ケンさんは学生ですか。|Are you a student, Ken?
+ken|いいえ、学生じゃありません。|No, I’m not a student.
+ken:h+|日本語の先生です。|I’m a Japanese teacher.
+yui:?|えっ、先生！|What, the teacher!
+?ケンさんは何ですか。=What is Ken?|先生|学生|会社員|学生じゃありません: not a student. He turns out to be the teacher.
+?女の人の名前は何ですか。=What is the woman’s name?|田中さん|山田さん|ケンさん|田中ゆいです. In Japanese the family name comes first.
+@12 mise|staff,yui|りんごを三つ|Three apples
+staff:b|いらっしゃいませ。|Welcome.
+yui|りんごを三つください。|Three apples, please.
+staff|はい、三百円です。|That’s three hundred yen.
+yui:p|みかんはいくらですか。|How much are the mandarins?
+staff|一つ五十円です。|Fifty yen each.
+yui:h|じゃあ、みかんも二つください。|Then two mandarins as well, please.
+?女の人は何を買いましたか。=What did the woman buy?|りんご三つと みかん二つ|りんご三つ|りんご二つと みかん三つ|She asks for three apples first, and then も: two mandarins as well.
+?みかんは一ついくらですか。=How much is one mandarin?|五十円|百円|三百円|300 yen is for the three apples. Mandarins are 一つ五十円.
+@13 kafe|dai,mei|何時ですか|What time is it?
+dai|今、何時ですか。|What time is it now?
+mei|四時半です。|It’s half past four.
+dai:?|映画は五時からですよ！|The film starts at five!
+mei:h|大丈夫。映画館は近いです。|It’s all right. The cinema is near.
+dai|歩いて何分ですか。|How many minutes on foot?
+mei|十分です。行きましょう。|Ten minutes. Let’s go.
+?映画は何時からですか。=What time does the film start?|五時|四時半|四時十分|四時半 is the time now. The film is 五時から.
+?二人はどうやって行きますか。=How do they go?|歩いて|バスで|電車で|歩いて is “on foot”: ten minutes.
+@14 eki|yui,ekiin|三番線|Platform three
+yui:p|すみません、京都へ行きたいです。|Excuse me, I’d like to go to Kyoto.
+ekiin|京都は三番線です。|Kyoto is platform three.
+yui|次の電車は何時ですか。|What time is the next train?
+ekiin|十時二十分です。|Ten twenty.
+ekiin:!+|あ、今、来ました！|Ah, here it comes!
+yui:!#ダッ|走ります！|I’ll run!
+?女の人はどこへ行きますか。=Where is the woman going?|京都|三番線|東京|京都へ行きたい. 三番線 is only the platform.
+?電車は何時に出ますか。=What time does the train leave?|十時二十分|十時十二分|十時三分|十時二十分 is 10:20. Listen for 二十, twenty.
+@15 toori|ken,oba|銀行はどこですか|Where is the bank?
+ken:p|すみません。銀行はどこですか。|Excuse me. Where is the bank?
+oba|銀行？あの白いビルです。|The bank? It’s that white building.
+ken|花屋の隣ですか。|Next to the flower shop?
+oba|いいえ、花屋の前です。|No, in front of the flower shop.
+ken:h|ありがとうございます。|Thank you very much.
+oba:s|でも、今日は日曜日ですよ。|But today is Sunday, you know.
+?銀行はどこにありますか。=Where is the bank?|花屋の前|花屋の隣|花屋の後ろ|He guesses 隣, next to it. She corrects him: 前, in front.
+?今日、銀行は開いていますか。=Is the bank open today?|開いていません|開いています|花屋だけ 開いています|今日は日曜日ですよ: on Sundays banks are shut. She says it without saying it.
+@16 heya|haha,boy|宿題|Homework
+haha|宿題をしましたか。|Did you do your homework?
+boy|まだです。今からします。|Not yet. I’ll do it now.
+haha:p|何をしていましたか。|What were you doing?
+boy:h|ゲームをしていました。|I was playing a game.
+haha:a|ゲームは宿題の後です！|Games come after homework!
+boy:s|はい……。|Yes…
+?男の子は今から何をしますか。=What will the boy do now?|宿題|ゲーム|テレビ|まだです: not yet. 今からします: I’ll do it from now.
+?お母さんはどうして怒りましたか。=Why did his mother get angry?|ゲームを 先に したから|宿題を したから|家に いなかったから|ゲームは宿題の後: the game should have come after the homework.
+@17 kafe|staff,mei|ここで食べますか|Eat in?
+staff|ご注文は何ですか。|What would you like to order?
+mei|ハンバーガーとお茶をください。|A hamburger and tea, please.
+staff|お茶は冷たいのと温かいの、どちらがいいですか。|Cold tea or hot tea?
+mei|冷たいのをお願いします。|Cold, please.
+staff|ここで食べますか。|Will you eat here?
+mei:h|いいえ、持って帰ります。|No, I’ll take it home.
+?女の人は何を飲みますか。=What will the woman drink?|冷たい お茶|温かい お茶|コーヒー|冷たいの: の stands for “tea” here, the cold one.
+?どこで食べますか。=Where will she eat?|家で|店で|公園で|持って帰ります: she takes it home with her.
+@18 koen|yui,dai|いい天気|Lovely weather
+yui:h|今日はいい天気ですね。|Lovely weather today, isn’t it?
+dai|そうですね。暖かいですね。|Yes. It’s warm.
+yui|明日もいい天気でしょうか。|I wonder if it’ll be nice tomorrow too.
+dai:p|いいえ、明日は雨ですよ。|No, it’s going to rain tomorrow.
+yui:s|明日、ここでお弁当を食べたかったです。|I wanted to have a packed lunch here tomorrow.
+dai:h|じゃあ、今日食べましょう！|Then let’s eat it today!
+?明日の天気はどうですか。=What will the weather be tomorrow?|雨|いい天気|暖かい|明日は雨ですよ. The warm weather is today’s.
+?二人はいつお弁当を食べますか。=When will they eat?|今日|明日|明後日|じゃあ、今日食べましょう: the plan moves to today.
+@19 heya|haha,girl|傘を持って行ってください|Take an umbrella
+girl:h|行ってきます！|I’m off!
+haha:!|待って！傘を持って行ってください。|Wait! Take an umbrella.
+girl:p|でも、雨は降っていませんよ。|But it isn’t raining.
+haha|午後から降ります。|It’ll rain from the afternoon.
+girl|赤い傘はどこですか。|Where’s the red umbrella?
+haha|ドアの後ろです。|Behind the door.
+?今、雨が降っていますか。=Is it raining now?|降っていません|降っています|少し 降っています|降っていませんよ. It’ll start in the afternoon: 午後から.
+?傘はどこにありますか。=Where is the umbrella?|ドアの後ろ|ドアの前|かばんの中|後ろ is “behind”. 前 would be “in front”.
+@20 byoin|doc,ken|どうしましたか|What’s the matter?
+doc|どうしましたか。|What’s the matter?
+ken:s|昨日から頭が痛いです。|I’ve had a headache since yesterday.
+doc|熱はありますか。|Do you have a temperature?
+ken|少しあります。|A little.
+doc|この薬を一日に三回飲んでください。|Take this medicine three times a day.
+doc:c+|お酒は飲まないでください。|Please don’t drink any alcohol.
+?薬は一日に何回飲みますか。=How many times a day does he take the medicine?|三回|二回|一回|一日に三回: three times in one day.
+?男の人は何をしてはいけませんか。=What must the man not do?|お酒を 飲むこと|薬を 飲むこと|寝ること|飲まないでください: please don’t drink. It’s about お酒.
+@21 mise|yui,ken|どちらが好きですか|Which do you like?
+yui|赤いのと青いの、どちらがいいですか。|Which is better, the red or the blue?
+ken|青いほうがいいです。|The blue one’s better.
+yui:p|でも、青いのは少し小さいです。|But the blue one is a little small.
+ken|じゃあ、黒いのはどうですか。|How about the black one, then?
+yui:*|あ、これはちょうどいいです！|Oh, this one’s just right!
+ken:?|一万円ですよ……。|It’s ten thousand yen…
+?女の人はどうして青いのを買いませんか。=Why doesn’t she buy the blue one?|小さいから|高いから|好きじゃないから|少し小さいです: it’s a bit small. The price is about the black one.
+?ちょうどいいのはどれですか。=Which one is just right?|黒いの|赤いの|青いの|She tries the black one last: ちょうどいい.
+@22 kaigi|senpai,dai|電話|A phone call
+senpai|電話ですよ、山本さん。|There’s a call for you, Yamamoto.
+dai|だれからですか。|Who is it from?
+senpai|お母さんからです。|It’s from your mother.
+dai:p|今、会議をしています。|I’m in a meeting now.
+senpai|後で電話しますか。|Will you call her later?
+dai:h|はい。五時に電話します。|Yes. I’ll call at five.
+?だれが電話をしましたか。=Who called?|お母さん|山本さん|会社の人|お母さんから: “from his mother”. 山本さん is the man himself.
+?男の人は五時に何をしますか。=What will the man do at five?|電話をします|会議をします|家へ帰ります|He’s in a meeting now. 五時に電話します.
+@23 koen|mei,dai|写真を撮ってもいいですか|May I take a photo?
+mei|すみません、写真を撮ってください。|Excuse me, please take a photo for us.
+dai:h|いいですよ。ここを押しますか。|Sure. Do I press here?
+mei|はい。後ろの山も入れてください。|Yes. Please get the mountain behind us in too.
+dai|じゃあ、もう少し右へ。|A little more to the right, then.
+dai:!#カシャ+|はい、チーズ！|Say cheese!
+mei:?|あっ、指が写っています！|Oh, your finger’s in it!
+?写真に何を入れますか。=What should be in the photo?|山|川|駅|後ろの山も: the mountain behind them as well.
+?写真はどうでしたか。=How was the photo?|指が 写っていた|とても よかった|山が なかった|指 is a finger. It got into the picture.
+@24 mise|yui,staff|一番安いの|The cheapest one
+yui|かばんを探しています。|I’m looking for a bag.
+staff|これはどうですか。軽いですよ。|How about this one? It’s light.
+yui:?|三万円！高いですね。|Thirty thousand yen! That’s expensive.
+staff|あちらのは一万円です。|The one over there is ten thousand.
+yui:p|一番安いのはどれですか。|Which is the cheapest?
+staff:c|この紙のかばんです。百円です。|This paper bag. A hundred yen.
+?最初のかばんはどうですか。=What is the first bag like?|軽いけど 高い|安くて 軽い|重くて 高い|軽いですよ, says the assistant. 高いですね, says the customer.
+?一番安いかばんは何のかばんですか。=What is the cheapest bag made of?|紙|木|布|紙のかばん: the bag for carrying the shopping home!
+@25 heya|dai,yui|誕生日|Birthday
+dai|ゆいさんの誕生日はいつですか。|When’s your birthday, Yui?
+yui|八月八日です。|The eighth of August.
+dai:?|えっ、昨日でしたか！|What, it was yesterday?!
+yui:h|はい。家族とケーキを食べました。|Yes. I had cake with my family.
+dai:b|すみません、知りませんでした。|I’m sorry, I didn’t know.
+yui:*|じゃあ、今日もケーキを食べましょう。|Then let’s have cake today as well.
+?今日は何日ですか。=What is the date today?|八月九日|八月八日|八月七日|Her birthday, the 8th, was yesterday (昨日), so today is the 9th.
+?昨日、女の人は何をしましたか。=What did the woman do yesterday?|家族と ケーキを 食べた|一人で ケーキを 食べた|友達と 出かけた|家族と: “with my family”.
+@26 toori|ken,mei|バスか電車か|Bus or train?
+ken|空港までバスで行きますか。|Will you go to the airport by bus?
+mei:p|バスは安いですが、二時間かかります。|The bus is cheap, but it takes two hours.
+ken|電車は速いですよ。四十分です。|The train is quick. Forty minutes.
+mei|じゃあ、電車で行きます。|Then I’ll go by train.
+ken|飛行機は何時ですか。|What time is your plane?
+mei:!#ダッ|一時間後です！|In one hour!
+?電車でどのくらいかかりますか。=How long does it take by train?|四十分|一時間|二時間|四十分. Two hours is the bus; one hour is when the plane leaves.
+?女の人はどうして電車で行きますか。=Why does she go by train?|速いから|安いから|好きだから|The bus is cheaper, but the train is 速い.
+@27 kyositsu|sensei,girl|ここで食べてはいけません|No eating here
+sensei:a|教室で食べてはいけません。|You mustn’t eat in the classroom.
+girl:b|すみません、先生。|I’m sorry, sir.
+girl:s+|朝ご飯を食べませんでした。|I didn’t have any breakfast.
+sensei:p|どうしてですか。|Why not?
+girl|朝、七時半に起きました。|I got up at half past seven.
+sensei:h|もっと早く起きてください。はい、パン。|Please get up earlier. Here, some bread.
+?女の子はどうして朝ご飯を食べませんでしたか。=Why didn’t the girl have breakfast?|遅く 起きたから|お金が なかったから|病気だから|もっと早く起きて: the teacher’s advice tells you the reason. She got up late.
+?先生は女の子に何をあげましたか。=What did the teacher give the girl?|パン|お茶|本|はい, when handing something over, means “here you are”.
+@28 heya|chichi,haha|まだ帰っていません|Not home yet
+haha|ただいま。りょうは？|I’m home. Where’s Ryō?
+chichi|まだ帰っていませんよ。|He isn’t back yet.
+haha:?|もう八時ですよ！|It’s already eight!
+chichi:p|電話しましたが、出ませんでした。|I called, but he didn’t answer.
+haha:s|どこへ行きましたか……。|Where has he gone…
+chichi:h|あ、部屋で寝ています！|Oh, he’s asleep in his room!
+?りょうくんはどこにいましたか。=Where was Ryō?|自分の部屋|学校|友達の家|部屋で寝ています. He’d been home all along.
+?お父さんは何をしましたか。=What had the father done?|電話を した|学校へ 行った|ご飯を 作った|電話しましたが、出ませんでした: he called but got no answer.
+@29 kafe|yui,mei|旅行はどうでしたか|How was your trip?
+yui|京都はどうでしたか。|How was Kyoto?
+mei:h|楽しかったです。お寺がきれいでした。|It was fun. The temples were beautiful.
+yui|人は多かったですか。|Were there many people?
+mei:s|はい、とても。ホテルも高かったです。|Yes, very many. The hotel was expensive too.
+yui|食べ物はどうでしたか。|How was the food?
+mei:*|とてもおいしかったです。三キロ太りました！|Delicious. I put on three kilos!
+?何がよくなかったですか。=What wasn’t so good?|人が 多くて、ホテルが 高かった|お寺が きれいじゃなかった|食べ物が おいしくなかった|The sad face goes with 人が多い and 高い.
+?食べ物はどうでしたか。=How was the food?|おいしかった|高かった|少なかった|おいしい becomes おいしかった in the past.
+@30 toori|dai,ken|一緒に行きませんか|Won’t you come along?
+dai|土曜日、一緒に泳ぎに行きませんか。|Won’t you come swimming on Saturday?
+ken:s|土曜日はちょっと……。|Saturday’s a bit…
+dai|じゃあ、日曜日はどうですか。|How about Sunday, then?
+ken|日曜日は大丈夫です。|Sunday’s fine.
+dai:h|十時にプールの前で会いましょう。|Let’s meet in front of the pool at ten.
+ken:s|あの……私は泳ぐことができません。|Um… I can’t swim.
+?二人はいつ行きますか。=When are they going?|日曜日の 十時|土曜日の 十時|日曜日の 二時|土曜日はちょっと… is a polite “no”. They settle on Sunday.
+?ケンさんは何ができませんか。=What can’t Ken do?|泳ぐこと|歩くこと|十時に 起きること|泳ぐことができません: he can’t swim.
+@31 eki|yui,ekiin|忘れ物|Lost property
+yui:s|すみません、かばんを忘れました。|Excuse me, I left my bag behind.
+ekiin|どんなかばんですか。|What kind of bag is it?
+yui|黒くて大きいかばんです。|A big black bag.
+ekiin|中に何がありますか。|What’s inside?
+yui|本と財布があります。|A book and my purse.
+ekiin:h|これですね。ねこもいますよ。|This one, I think. There’s a cat in it too.
+?どんなかばんですか。=What is the bag like?|黒くて 大きい|黒くて 小さい|白くて 大きい|黒くて大きい: two adjectives joined with くて.
+?かばんの中に何がいましたか。=What was in the bag that is alive?|ねこ|本|犬|います is for living things, あります for the rest.
+@32 heya|chichi,girl|窓を閉めておいて|Close the windows
+chichi|出かける前に、窓を閉めておいて。|Close the windows before you go out.
+girl|うん。電気も消しておくね。|OK. I’ll turn off the lights as well.
+chichi|テレビは？|And the TV?
+girl|テレビは消してあるよ。|The TV’s already off.
+chichi:?|じゃあ、この音は何？|Then what’s that sound?
+girl:h|お父さんの携帯だよ。|It’s your phone, Dad.
+?女の子はこれから何をしますか。=What will the girl do now?|窓を 閉めて、電気を 消す|テレビを 消す|電話を かける|消してある means it has already been turned off. 閉めておく and 消しておく are still to do.
+?音はどこから出ていますか。=Where is the sound coming from?|お父さんの携帯|テレビ|窓の外|お父さんの携帯だよ.
+@33 mise|yui,clerk|壊れてしまいました|It broke
+yui:s|昨日買った時計が壊れてしまいました。|The clock I bought yesterday has broken.
+clerk:p|落としたりしましたか。|Did you drop it or anything?
+yui|いいえ、何もしていません。|No, I haven’t done anything.
+clerk|レシートはお持ちですか。|Do you have your receipt?
+yui|はい、これです。|Yes, here.
+clerk:b|では、新しいのとお取り替えします。|Then we’ll exchange it for a new one.
+?女の人は店に何をしに来ましたか。=Why did she come to the shop?|壊れた 時計を 替えてもらうため|時計を 買うため|レシートを もらうため|壊れてしまいました states the problem. The clerk offers お取り替え, an exchange.
+?店の人はこれからどうしますか。=What will the clerk do?|新しい 時計を 渡す|お金を 返す|時計を 直す|新しいのとお取り替えします: he’ll swap it. He says nothing of a refund.
+@34 ofisu|bucho,dai|会議の時間|The time of the meeting
+bucho|山本君、会議は何時からだった？|Yamamoto, what time was the meeting?
+dai|三時からの予定でしたが……。|It was planned for three, but…
+dai:s+|四時に変わりました。|it’s been moved to four.
+bucho:h|そうか。じゃあ、先にコーヒーを飲もう。|I see. Then let’s have coffee first.
+dai:?|部長、もう四時五分前です！|Sir, it’s already five to four!
+bucho:!#ガタッ|早く言ってくれ！|You should have told me!
+?会議は何時に始まりますか。=What time does the meeting start?|四時|三時|三時五十五分|It was planned for three (予定でしたが), then changed to four.
+?今、何時ですか。=What time is it now?|三時五十五分|四時五分|三時|四時五分前 is five minutes before four.
+@35 koen|mei,yui|食べたことがありますか|Have you ever eaten it?
+mei|納豆を食べたことがありますか。|Have you ever eaten nattō?
+yui|一度だけあります。|Just once.
+mei|どうでしたか。|How was it?
+yui:p|においは嫌でしたが、味は悪くなかったです。|I didn’t like the smell, but the taste wasn’t bad.
+mei:h|じゃあ、もう一度食べてみてください。|Then please try it once more.
+yui:?|えっ、今ここで？|What, right here and now?
+?女の人は納豆をどう思いましたか。=What did she think of nattō?|においは 嫌だけど、味は 悪くない|においも 味も いい|食べた ことが ないので 分からない|が joins two sides: bad smell, but not a bad taste.
+?女の人は納豆を何回食べましたか。=How many times has she eaten it?|一回|二回|食べた ことが ない|一度だけ: just one time.
+@36 kyositsu|sensei,boy|漢字を覚えるには|How to learn kanji
+boy:s|先生、漢字がなかなか覚えられません。|Sir, I just can’t memorise kanji.
+sensei|毎日五つずつ書いてみたらどうですか。|How about writing five of them every day?
+boy|書いても、すぐ忘れてしまいます。|Even if I write them, I soon forget.
+sensei:h|忘れたら、また書けばいいんです。|If you forget, just write them again.
+boy:p|先生も忘れることがありますか。|Do you ever forget them too, sir?
+sensei:c|もちろん。だから辞書があるんですよ。|Of course. That’s why we have dictionaries.
+?先生は何をするように言いましたか。=What did the teacher advise?|毎日 五つずつ 漢字を 書く|辞書を 覚える|漢字を 書かない|～たらどうですか is a suggestion: 五つずつ, five at a time.
+?先生は漢字を忘れますか。=Does the teacher forget kanji?|忘れる ことが ある|ぜんぜん 忘れない|漢字を 知らない|もちろん answers the question: of course he sometimes does.
+@37 byoin|doc,oba|お酒とたばこ|Drink and tobacco
+doc|おばあさん、最近よく眠れますか。|Are you sleeping well these days?
+oba|はい。でも、階段を上ると疲れます。|Yes. But climbing stairs tires me.
+doc|少し運動したほうがいいですね。|You should take some exercise.
+oba:p|毎朝、一時間歩いていますよ。|I walk for an hour every morning.
+doc:?|一時間！それは歩きすぎです。|An hour! That’s too much.
+oba:h|じゃあ、明日から五十分にします。|Then from tomorrow I’ll make it fifty minutes.
+?おばあさんはいつ疲れますか。=When does she get tired?|階段を 上る とき|寝る とき|朝 歩く とき|階段を上ると: と says that whenever she climbs, she tires.
+?医者は何に驚きましたか。=What surprised the doctor?|毎日 一時間も 歩く こと|よく 眠れない こと|運動しない こと|歩きすぎ: she walks too much, not too little.
+@38 eki|mei,ekiin|電車が止まっています|The trains have stopped
+ekiin:b|事故で電車が止まっています。|The trains have stopped because of an accident.
+mei:?|どのくらい待てば動きますか。|How long until they run again?
+ekiin|三十分ぐらいかかりそうです。|It looks like about thirty minutes.
+mei:s|それでは面接に間に合いません。|Then I won’t be in time for my interview.
+ekiin|バスなら、すぐ出ますよ。|If you take the bus, one leaves right away.
+mei:!#ダッ|ありがとうございます！|Thank you!
+?電車はどうして止まっていますか。=Why have the trains stopped?|事故が あったから|雨が 強いから|お客さんが 多いから|事故で: で gives the cause.
+?女の人はこれからどうしますか。=What will she do?|バスで 行く|電車を 待つ|タクシーに 乗る|バスなら、すぐ出ます. She thanks him and runs.
+@39 kafe|yui,dai|そうらしいです|So I hear
+yui|駅前に新しいパン屋ができたそうです。|I hear a new bakery has opened by the station.
+dai|ああ、いつも人が並んでいますね。|Oh, there’s always a queue.
+yui|チーズパンが一番おいしいらしいですよ。|They say the cheese bread is the best.
+dai:h|実は、それ、私が作っているんです。|Actually, I’m the one who makes it.
+yui:?|えっ、パン屋で働いているんですか！|What, you work at the bakery?
+dai|先月会社を辞めたんです。|I left my company last month.
+?女の人はパン屋のことをどうやって知りましたか。=How does she know about the bakery?|人から 聞いた|自分で 食べた|そこで 働いている|できたそうです and らしい both mark what she heard from others.
+?男の人は今、何をしていますか。=What does he do now?|パン屋で 働いている|会社で 働いている|仕事を 探している|He left the company last month: 会社を辞めた.
+@40 heya|haha,boy|手伝いなさい|Give me a hand
+haha:a|テレビばかり見ていないで、手伝いなさい。|Stop just watching TV and help me.
+boy|何をすればいい？|What should I do?
+haha|お皿を洗って、それからごみを出して。|Wash the dishes, then take out the rubbish.
+boy:s|両方しなければならないの？|Do I have to do both?
+haha|お皿だけでもいいよ。その代わり……。|Just the dishes will do. But in that case…
+haha:c+|おやつはなしね。|no snack.
+?お母さんは最初に何をするように言いましたか。=What did she tell him to do first?|お皿を 洗う|ごみを 出す|テレビを 消す|洗って、それから…: それから puts the rubbish second.
+?お皿だけ洗うと、どうなりますか。=What if he only washes the dishes?|おやつが もらえない|テレビが 見られない|もっと 怒られる|その代わり means “in exchange”: no snack.
+@41 ginko|clerk,ken|口座を開きたい|Opening an account
+ken|口座を開きたいんですが。|I’d like to open an account.
+clerk|では、この紙にお名前とご住所をお書きください。|Then please write your name and address on this form.
+ken:p|ひらがなで書いてもいいですか。|May I write in hiragana?
+clerk|はい。はんこはお持ちですか。|Yes. Do you have a seal?
+ken|いいえ、サインでもいいですか。|No. Is a signature all right?
+clerk:h|はい、サインでも結構です。|Yes, a signature is fine.
+?男の人は銀行へ何をしに来ましたか。=Why did he come to the bank?|口座を 開くため|お金を 送るため|はんこを 作るため|口座を開きたいんですが: んですが softly asks for help with it.
+?男の人は何がなくてもいいですか。=What can he do without?|はんこ|名前|住所|サインでも結構です: a signature will do, so no seal is needed.
+@42 mise|staff,mei|試着してもいいですか|May I try it on?
+mei|このシャツ、着てみてもいいですか。|May I try on this shirt?
+staff|はい、あちらでどうぞ。|Yes, over there, please.
+mei:s|ちょっと大きすぎます。|It’s a bit too big.
+staff|では、小さいサイズを持ってまいります。|Then I’ll bring you a smaller size.
+mei:h|これなら、ちょうどよさそうです。|This one looks just right.
+staff:c|それは、お子様用でございます。|That one is for children.
+?女の人はどうして違うサイズを頼みましたか。=Why did she need another size?|最初のが 大きかったから|最初のが 小さかったから|色が 嫌いだったから|大きすぎます: too big.
+?女の人が最後に選んだのは何ですか。=What did she end up choosing?|子供の シャツ|男の人の シャツ|一番 大きい シャツ|お子様用 means “for children”. お〜様 is the polite form of 子供.
+@43 toori|yui,ken|道に迷ってしまった|Lost
+yui:s|道に迷ってしまいました。|I’ve got lost.
+ken|どこへ行くつもりですか。|Where do you mean to go?
+yui|美術館です。右に曲がったのに、ありません。|The art museum. I turned right, but it isn’t here.
+ken|二つ目の角を曲がりましたか。|Did you turn at the second corner?
+yui|いいえ、一つ目を曲がりました。|No, I turned at the first.
+ken:h|それなら、もう一つ先ですよ。|In that case, it’s one further on.
+?女の人はどこで間違えましたか。=Where did she go wrong?|一つ目の 角で 曲がった|左に 曲がった|駅を 間違えた|She should have turned at the second corner, 二つ目.
+?女の人の気持ちに合うのはどれですか。=What does のに show about her feelings?|おかしいと 思っている|うれしいと 思っている|安心している|のに: she did as she was told, and still it isn’t there.
+@44 heya|dai,ken|引っ越しの手伝い|Helping with a move
+dai|土曜日、引っ越しを手伝ってもらえませんか。|Could you help me move on Saturday?
+ken|いいですよ。何時に行けばいいですか。|Sure. What time should I come?
+dai|九時に来てもらえると助かります。|It’d help if you could come at nine.
+ken:p|荷物は多いですか。|Do you have a lot of things?
+dai:h|箱が三つだけです。|Only three boxes.
+ken:?#ドン|三つって……全部本じゃないですか！|Three, you say… They’re all books!
+?男の人は何をお願いしましたか。=What did he ask for?|引っ越しを 手伝う こと|本を 貸す こと|箱を 買う こと|手伝ってもらえませんか: could I have you help me?
+?箱はどうして大変ですか。=Why are the boxes hard work?|本が 入っていて 重いから|数が 多いから|箱が 古いから|There are only three, but they are full of books.
+@45 kafe|mei,yui|猫をもらった|I was given a cat
+mei:h|先週、友達に猫をもらいました。|Last week a friend gave me a cat.
+yui|いいですね。名前は決めましたか。|How nice. Have you chosen a name?
+mei|まだです。何かいい名前はありませんか。|Not yet. Can you think of a good one?
+yui|白いなら、「ゆき」はどうですか。|If it’s white, how about “Yuki”, snow?
+mei:p|それが、真っ黒なんです。|The thing is, it’s pitch black.
+yui:c|じゃあ、「よる」ですね。|“Yoru”, night, then.
+?猫はだれがくれましたか。=Who gave her the cat?|友達|家族|ペットの店|友達に猫をもらいました: received from a friend.
+?猫は何色ですか。=What colour is the cat?|黒|白|茶色|真っ黒: completely black. それが… warns that the guess was wrong.
+@46 kaigi|senpai,dai|コピーを頼まれた|Asked to make copies
+senpai|この資料、二十枚コピーしておいてくれる？|Could you make twenty copies of this?
+dai|はい。いつまでに必要ですか。|Yes. When do you need them by?
+senpai|二時の会議で使うの。|I’m using them in the two o’clock meeting.
+dai:h|分かりました。すぐやります。|Understood. I’ll do it right away.
+senpai|あ、やっぱり二十五枚にして。|Oh, make it twenty-five after all.
+dai:?|もう二十枚できてしまいました！|I’ve already done twenty!
+?全部で何枚必要ですか。=How many copies are needed in all?|二十五枚|二十枚|五枚|やっぱり changes the order: twenty-five in the end.
+?男の人はあと何枚コピーしますか。=How many more will he copy?|五枚|二十枚|二十五枚|Twenty are done, so five are left.
+@47 jinja|yui,ken|お願い事|A wish
+ken|ここでお願いをすると、かなうそうです。|They say that if you make a wish here, it comes true.
+yui|何をお願いしたんですか。|What did you wish for?
+ken:c|それは言えません。|I can’t tell you.
+yui:p|どうしてですか。|Why not?
+ken|言うと、かなわなくなるからです。|Because if I tell, it won’t come true.
+yui:h|私は「お金持ちになれますように」です！|Mine is “may I become rich”!
+?男の人はどうして願い事を言いませんか。=Why won’t he say his wish?|言うと かなわないから|忘れてしまったから|恥ずかしいから|からです gives the reason: telling it breaks it.
+?女の人の願いはかなうと思いますか。男の人の考えでは？=By his logic, will her wish come true?|かなわない|かなう|もう かなった|She has just said it aloud: 言うと、かなわなくなる.
+@48 ryokan|staff,mei|お風呂は何時まで|How late is the bath open?
+staff:b|いらっしゃいませ。お待ちしておりました。|Welcome. We’ve been expecting you.
+mei|お風呂は何時まで入れますか。|How late can we use the bath?
+staff|夜十一時までお入りになれます。|You can bathe until eleven at night.
+mei|朝も入れますか。|And in the morning?
+staff|はい、六時からです。朝食は七時半でございます。|Yes, from six. Breakfast is at half past seven.
+mei:*|じゃあ、三回入ります！|Then I’ll have three baths!
+?夜は何時までお風呂に入れますか。=Until what time at night can she bathe?|十一時|六時|七時半|お入りになれます is the respectful form of 入れます.
+?朝食は何時ですか。=What time is breakfast?|七時半|六時|十一時|Six is when the morning bath opens.
+@49 densha|dai,oba|席を譲る|Giving up a seat
+dai|どうぞ、お座りください。|Please, have a seat.
+oba|ありがとう。でも、次で降りますから。|Thank you, but I’m getting off at the next stop.
+dai|そうですか。荷物を持ちましょうか。|I see. Shall I carry your bags?
+oba:h|まあ、親切ね。じゃあ、これをお願い。|My, how kind. This one, then, please.
+dai:!#ズシッ|お、重い！何が入っているんですか。|It’s heavy! What’s in it?
+oba:c|漬物の石よ。|A stone for making pickles.
+?おばあさんはどうして座りませんでしたか。=Why didn’t she sit?|すぐ 降りるから|元気だから|席が なかったから|次で降りますから: she gets off at the next stop.
+?男の人は何をしてあげましたか。=What did he do for her?|荷物を 持って あげた|石を 買って あげた|席を 探して あげた|荷物を持ちましょうか: shall I carry your bag? 
+@50 ofisu|dai,bucho|休みをいただけますか|May I have a day off?
+dai:b|部長、来週の金曜日、休ませていただけませんか。|Sir, may I take next Friday off?
+bucho|何かあるのか。|Is something up?
+dai|妹の結婚式なんです。|It’s my sister’s wedding.
+bucho:h|それはおめでとう。もちろんいいよ。|Congratulations. Of course you may.
+dai|ありがとうございます。月曜日には来ます。|Thank you. I’ll be back on Monday.
+bucho:p|ところで、私も呼ばれているんだが。|By the way, I’ve been invited too.
+?男の人は何を頼みましたか。=What did he ask for?|会社を 休む こと|部長に 来てもらう こと|仕事を 辞める こと|休ませていただけませんか: would you let me be off? The boss gives permission.
+?だれが結婚しますか。=Who is getting married?|男の人の妹|部長|男の人|妹の結婚式: his younger sister’s wedding. The boss is a guest.
+@51 mise|clerk,ken|使い方を教えて|How does it work?
+ken|この炊飯器の使い方を教えてもらえますか。|Could you show me how to use this rice cooker?
+clerk|米と水を入れて、このボタンを押すだけです。|Just put in rice and water and press this button.
+ken:p|どのくらいで炊けますか。|How long does it take to cook?
+clerk|四十分ほどです。炊けると、音が鳴ります。|About forty minutes. It makes a sound when it’s done.
+ken|話すこともできますか。|Can it talk as well?
+clerk:c|それは、隣のロボットです。|That’s the robot next to it.
+?ご飯が炊けると、どうなりますか。=What happens when the rice is done?|音が 鳴る|光が つく|ふたが 開く|炊けると、音が鳴ります: と for what always follows.
+?使うとき、最後に何をしますか。=What is the last step?|ボタンを 押す|米を 入れる|水を 入れる|入れて、押すだけ: put them in, then just press.
+@52 lab|mei,sensei|壊れやすいので|It breaks easily
+sensei|この機械は壊れやすいので、触らないように。|This machine breaks easily, so don’t touch it.
+mei|はい。いくらぐらいするんですか。|Yes. How much does something like that cost?
+sensei|三千万円だ。|Thirty million yen.
+mei:?|三千万円！気をつけます。|Thirty million! I’ll be careful.
+sensei:!#ガシャン|あっ！|Ah!
+mei:c|……先生が触りましたよね。|…It was you who touched it, wasn’t it?
+?どうして機械に触ってはいけませんか。=Why mustn’t she touch the machine?|壊れやすいから|熱いから|使っているから|壊れやすい: verb stem + やすい, easily broken.
+?だれが機械を壊しましたか。=Who broke the machine?|先生|女の人|ほかの 学生|先生が触りましたよね: she says so with a cool face.
+@53 kyositsu|sensei,yui|卒業おめでとう|Graduation
+sensei:h|みんな、よくがんばりました。|You all worked hard.
+yui:s|先生に教えていただいたことは忘れません。|I won’t forget what you taught us.
+sensei|日本語で手紙を書いてくださいね。|Do write to me in Japanese.
+yui|はい。漢字も使うようにします。|I will. I’ll try to use kanji too.
+sensei:p|「先生」の字は間違えないように。|And don’t get the characters for “sensei” wrong.
+yui:h|もう五年も書いていますよ、先生。|I’ve been writing them for five years, sir.
+?先生は何を頼みましたか。=What did the teacher ask for?|日本語で 手紙を 書く こと|漢字を 教える こと|また 学校に 来る こと|書いてくださいね: a warm request.
+?女の人は何年日本語を勉強しましたか。=How long has she studied Japanese?|五年ぐらい|一年ぐらい|十年ぐらい|もう五年も: も says five years feels long.
+@55+ kaigi|senpai,dai|新人の失敗|A new recruit’s mistake
+senpai|頼んでおいた資料、もうできた？|Is the document I asked for ready?
+dai:h|はい、さっきメールで送っておきました。|Yes, I emailed it a little while ago.
+senpai:p|え？まだ届いていないけど……。|Oh? It hasn’t arrived yet…
+dai:?|あっ、違う人に送ってしまいました！|Oh no, I sent it to the wrong person!
+?女の人はどうして困っていますか。|頼んだ 資料が 届いていないから|資料が 間違っていたから|メールが 読めないから|まだ届いていない: it hasn’t reached her.
+/
+senpai|だれに送ったの？|Who did you send it to?
+dai:s|社長に……。|To the president…
+senpai:c|すぐに電話して謝ったほうがいいわ。|You’d better phone at once and apologise.
+dai:?|あ、社長から返事が。「よくできている」だそうです！|Oh, a reply. He says “Well done”!
+?女の人は男の人に、まず何をするように言いましたか。|電話で 謝る|もう一度 メールを 送る|資料を 直す|謝ったほうがいい is advice, and すぐに makes it the first thing to do.
+@57+ mise|staff,yui|限定のケーキ|The special cake
+yui|テレビで紹介されたケーキはありますか。|Do you have the cake that was shown on TV?
+staff:b|申し訳ございません。ちょうど売り切れてしまいまして。|I’m so sorry. It has just sold out.
+yui:s|一時間も並んだのに……。|And I queued for a whole hour…
+staff|明日の分なら、ご予約いただけますが。|You could reserve one for tomorrow.
+?ケーキについて正しいのはどれですか。|今日の 分は もう ない|明日の 分も もう ない|予約した 人だけに 売っている|売り切れた means none are left today. 明日の分なら offers another way.
+/
+yui|明日は朝、来られないんですが。|I can’t come in the morning tomorrow.
+staff|お渡しは夕方六時まででしたら大丈夫です。|You can collect it any time until six in the evening.
+yui:h|それなら仕事の帰りに寄れます。|Then I can drop in on my way home from work.
+staff|では、お名前とお電話番号をお願いいたします。|Then your name and phone number, please.
+?女の人はいつケーキを取りに来ますか。|明日の 夕方|明日の 朝|今日の 夕方|仕事の帰りに寄れます: after work, before six.
+@59+ toori|ken,mei|財布を拾った|A lost wallet
+ken|道に財布が落ちていますよ。|There’s a wallet lying in the road.
+mei:p|交番に届けたほうがいいですね。|We ought to take it to the police box.
+ken|中を見てもいいでしょうか。|Do you think we may look inside?
+mei|名前が分かるかもしれませんね。|We might find out the name.
+?二人は財布をどうするつもりですか。|交番に 持っていく|自分の ものに する|そのまま 置いておく|届ける here means to hand in.
+/
+ken:?|あれ？カードに「山田ケン」と書いてあります。|Huh? The card says “Ken Yamada”.
+mei:?|ケンさんの名前と同じじゃないですか！|Isn’t that the same as your name?
+ken:s|……私の財布でした。|…It was my wallet.
+mei:h|届ける手間が省けましたね。|That saves us the trouble of handing it in.
+?財布はだれのものでしたか。|ケンさん|女の人|知らない 人|He reads his own name on the card.
+@61+ byoin|doc,dai|飲みすぎ|Overdoing it
+doc|検査の結果ですが、少し数字が高いですね。|About your test results: the figures are a little high.
+dai:s|やっぱり、お酒のせいでしょうか。|It’s the alcohol after all, isn’t it?
+doc|それもありますが、睡眠不足も原因の一つです。|Partly, but lack of sleep is one of the causes too.
+dai|最近、残業が続いているものですから。|It’s because I’ve been working late recently.
+?医者は、原因は何だと言っていますか。|お酒と 睡眠不足|お酒だけ|残業だけ|それもありますが accepts the first cause, and 睡眠不足も adds another.
+/
+doc|まず、お酒を週に二回までにしましょう。|First, let’s keep drinking to twice a week.
+dai:h|はい。それなら何とかできそうです。|Yes. I think I can manage that.
+doc|それから、夜十二時までには寝るように。|And be in bed by midnight.
+dai:s|そっちのほうが難しいかもしれません。|That might be the harder one.
+?男の人にとって、難しいのはどちらですか。|十二時までに 寝る こと|お酒を 減らす こと|毎日 運動する こと|そっち points at what was just said: going to bed by midnight.
+@63+ heya|mei,yui|うるさい隣人|The noisy neighbour
+mei:s|隣の部屋の音がうるさくて、眠れないんです。|The noise next door is so loud I can’t sleep.
+yui|直接言ってみたらどうですか。|Why not try telling them directly?
+mei:p|けんかになるといけないので……。|I don’t want it to turn into a quarrel…
+yui|それなら、大家さんに相談するといいですよ。|In that case, you could talk to the landlord.
+?女の人はどうして直接言わないのですか。|けんかに なるのが 心配だから|隣の 人を 知らないから|大家さんに 止められたから|～といけないので: for fear that something bad might happen.
+/
+mei:h|大家さんが注意してくれて、静かになりました。|The landlord had a word, and it’s quiet now.
+yui|よかったですね。よく眠れますか。|That’s good. Are you sleeping well?
+mei:s|それが、静かすぎて眠れないんです。|The thing is, it’s so quiet that I can’t.
+yui:c|……音楽でもかけたら？|…How about putting on some music?
+?今、女の人が眠れないのはどうしてですか。|静かすぎるから|まだ うるさいから|音楽が 聞こえるから|それが introduces the unexpected: now it’s too quiet.
+@65+ kyositsu|sensei,girl|発表の準備|Preparing a talk
+sensei|来週の発表、テーマは決まりましたか。|Have you settled on a topic for next week’s talk?
+girl|環境問題にしようと思っています。|I’m thinking of environmental problems.
+sensei:p|それだとテーマが広すぎませんか。|Isn’t that rather too broad?
+girl|じゃあ、ごみの分け方についてはどうでしょう。|Then how about ways of sorting rubbish?
+?先生が問題だと思ったのは何ですか。|テーマが 広すぎる こと|テーマが 難しい こと|準備が 遅い こと|広すぎませんか: a negative question that politely says it is.
+/
+sensei:h|それなら具体的でいいですね。|That’s nicely concrete.
+girl|写真を見せながら話すつもりです。|I plan to show photos as I speak.
+sensei|写真は多くても五枚までにしてください。|Please keep it to five photos at most.
+girl:?|もう五十枚撮ってしまいました……。|I’ve already taken fifty…
+?女の子はこれから何をしなければなりませんか。|写真を 五枚までに 選ぶ|写真を もっと 撮る|テーマを 変える|多くても五枚まで: no more than five. She has fifty to choose from.
+@67+ hoteru|clerk,ken|予約がありません|No booking
+clerk:p|山田様のお名前では、ご予約がないようですが。|There doesn’t seem to be a booking under the name Yamada.
+ken:?|そんなはずはありません。先週、電話しました。|That can’t be. I phoned last week.
+clerk|恐れ入りますが、日付をご確認いただけますか。|I’m sorry, but could you check the date?
+ken:s|ええと……あ、来月の五日でした。|Let me see… Oh, it was the fifth of next month.
+?どうして予約が見つからなかったのですか。|日にちが 違っていたから|名前が 違っていたから|電話を しなかったから|He had booked for next month (来月), not today.
+/
+ken:b|今夜、空いている部屋はありませんか。|Is there any room free tonight?
+clerk|一番上の階のお部屋でしたら、ご用意できます。|We could prepare a room on the top floor.
+ken|おいくらですか。|How much is it?
+clerk:h|本日は特別に、同じお値段で結構です。|Today, as a special case, the same price will do.
+?男の人は今夜、どんな部屋に泊まりますか。|一番 上の 階の 部屋|来月 予約した 部屋|一番 安い 部屋|～でしたら offers a choice, and the price is the same as he’d booked.
+@69+ koen|oba,boy|昔の公園|The park long ago
+oba|私が子供のころ、ここは畑だったのよ。|When I was a child, this was all fields.
+boy:?|へえ、信じられない。|Wow, I can’t believe it.
+oba|学校から帰ると、よく野菜を取ったものよ。|After school I used to pick vegetables.
+boy:p|ゲームがなくて、つまらなくなかった？|Weren’t you bored without games?
+?おばあさんは子供のころ、ここで何をしましたか。|野菜を 取った|ゲームを した|学校に 通った|～たものだ looks back on what one often did.
+/
+oba:h|つまらないどころか、毎日忙しかったわ。|Bored? Far from it. I was busy every day.
+boy|ぼくも野菜を育ててみたいな。|I’d like to try growing vegetables too.
+oba|じゃあ、庭で一緒にトマトを作ろうか。|Then shall we grow tomatoes together in the garden?
+boy:h|うん！でも、ピーマンはいらない。|Yes! But no peppers.
+?二人はこれから何をしますか。|トマトを 育てる|ピーマンを 買う|公園で 遊ぶ|作ろうか is a proposal, and the boy says うん.
+@71+ ofisu|bucho,senpai|電話の伝言|A phone message
+senpai|部長、田中商事の方からお電話がありました。|Sir, someone from Tanaka Trading called.
+bucho|何だって？|What did they say?
+senpai|明日の打ち合わせを延期したいそうです。|They’d like to postpone tomorrow’s meeting.
+bucho:p|いつに延ばしたいと言っていた？|When did they want to move it to?
+?電話の用件は何でしたか。|打ち合わせの 日を 変えたい|打ち合わせを やめたい|新しい 商品を 買いたい|延期 is putting off, not calling off (中止).
+/
+senpai|来週ならいつでもいいとのことです。|Any time next week, they said.
+bucho|じゃあ、水曜の午後にしてもらってくれ。|Then ask them for Wednesday afternoon.
+senpai|水曜は部長が出張ですが。|You’re away on business on Wednesday, sir.
+bucho:s|そうだった。じゃあ、木曜だ。|So I am. Thursday, then.
+?打ち合わせはいつになりそうですか。|来週の 木曜日|来週の 水曜日|明日|Wednesday falls through because of the 出張, so Thursday.
+@73+ kafe|yui,dai|映画の感想|About the film
+yui|昨日の映画、どうでしたか。|How was the film yesterday?
+dai:p|期待していたほどではありませんでした。|It wasn’t as good as I’d expected.
+yui|そうですか。評判はいいようですが。|Really? It seems to have good reviews.
+dai|音楽は良かったんです。ただ、話が長くて。|The music was good. Only, the story was long.
+?男の人は映画をどう思いましたか。|思ったより よくなかった|思ったより よかった|音楽が 悪かった|～ほどではない: not to that degree.
+/
+yui|最後まで見たんですか。|Did you watch it to the end?
+dai:s|実は、途中で寝てしまったんです。|Actually, I fell asleep in the middle.
+yui:c|それでは、感想とは言えませんね。|Then that hardly counts as an opinion.
+dai:h|でも、いい夢を見ましたよ。|But I had a lovely dream.
+?女の人が言いたいことは何ですか。|見ていないのに 感想は 言えない|映画は とても 長かった|もう一度 見た ほうが いい|とは言えない: you can’t call it that.
+@75+ mise|clerk,mei|ポイントカード|The points card
+clerk|ポイントカードはお持ちですか。|Do you have a points card?
+mei|いいえ。作るのにお金がかかりますか。|No. Does it cost anything to make one?
+clerk|無料です。千円につき一ポイント付きます。|It’s free. You get one point for every thousand yen.
+mei:h|じゃあ、お願いします。|Then yes, please.
+?五千円の買い物をすると、何ポイントもらえますか。|五ポイント|一ポイント|五十ポイント|千円につき一ポイント: one for each thousand.
+/
+clerk|十ポイントで五百円引きになります。|Ten points gives you five hundred yen off.
+mei:p|期限はありますか。|Do they expire?
+clerk|最後のお買い物から一年でございます。|One year after your last purchase.
+mei:s|前のカード、期限が切れていたんです。|My last card had run out, you see.
+?ポイントが使えなくなるのはいつですか。|最後の 買い物から 一年後|カードを 作ってから 一年後|十ポイント たまった 後|最後のお買い物から: counted from the last purchase, not from the day the card was made.
+@77+ heya|haha,chichi|一人暮らし|Living alone
+haha:s|りょうが一人暮らしをしたいんですって。|Ryō says he wants to live on his own.
+chichi|もう二十歳だし、いいんじゃないか。|He’s twenty now. Isn’t that fine?
+haha:p|でも、料理も洗濯もできないのよ。|But he can’t cook or do laundry.
+chichi|やってみれば、できるようになるさ。|He’ll learn once he tries.
+?お父さんは一人暮らしをどう思っていますか。|賛成している|反対している|まだ 早いと 思っている|いいんじゃないか sounds like a question but means “I think it’s fine”.
+/
+haha|そういえば、あなたも昔はそうだったわね。|Come to think of it, you were like that too.
+chichi:h|毎日カップラーメンだったなあ。|I had cup noodles every day.
+haha:c|今も、私がいないとそうでしょう。|You still do whenever I’m out.
+chichi:s|……りょうと一緒に料理を習うよ。|…I’ll learn to cook with Ryō.
+?お父さんはこれから何をするつもりですか。|料理を 習う|カップラーメンを 買う|一人で 暮らす|料理を習うよ. She’s made her point.
+@79+ eki|ekiin,ken|乗り換え|Changing trains
+ken|空港へ行くには、どこで乗り換えればいいですか。|Where should I change to get to the airport?
+ekiin|品川で京急線にお乗り換えください。|Please change at Shinagawa to the Keikyū line.
+ken|この電車は品川に止まりますか。|Does this train stop at Shinagawa?
+ekiin:c|こちらは特急ですので、止まりません。|This one is a limited express, so it doesn’t.
+?男の人はどの電車に乗ればいいですか。|品川に 止まる 電車|この 特急|空港まで 行く 特急|The express doesn’t stop where he has to change.
+/
+ekiin|次の普通電車をご利用ください。|Please take the next local train.
+ken:p|何分後に来ますか。|How many minutes until it comes?
+ekiin|五分後です。ただ、一番線からの発車です。|Five minutes. But it leaves from platform one.
+ken:!#ダッ|ここは八番線ですよね！|This is platform eight, isn’t it!
+?男の人はどうして急いでいますか。|違う ホームに いるから|電車が もう 出たから|飛行機に 遅れたから|一番線 against 八番線: he has to cross the whole station in five minutes.
+@81+ kafe|senpai,mei|転職の相談|Changing jobs
+mei:p|先輩、実は会社を辞めようか迷っているんです。|Actually, I’m wondering whether to leave the company.
+senpai|何かあったの？|Did something happen?
+mei|仕事は好きなんですが、給料が安くて。|I like the work, but the pay is low.
+senpai|好きな仕事ができるなんて、うらやましいけど。|I envy you, being able to do work you love.
+?女の人が会社を辞めたい理由は何ですか。|給料が 安いから|仕事が 嫌いだから|先輩と 合わないから|好きなんですが… the real reason comes after が.
+/
+senpai|辞める前に、部長に話してみたら？|Why not talk to the manager before you quit?
+mei:s|言いにくいですよ、お金のことは。|It’s hard to bring up money.
+senpai:h|言わなければ、何も変わらないわよ。|If you don’t say it, nothing will change.
+mei|……そうですね。明日、話してみます。|…You’re right. I’ll talk to him tomorrow.
+?女の人は明日、何をしますか。|部長に 給料の ことを 話す|会社を 辞める|新しい 会社を 探す|話してみます: she’ll give it a try first.
+@83+ toori|yui,oba|雨宿り|Sheltering from the rain
+yui:s|急に降ってきましたね。|It’s come on suddenly, hasn’t it?
+oba|よかったら、中で待っていきなさい。|Come in and wait, if you like.
+yui:b|いいんですか。助かります。|May I? That’s a great help.
+oba|この傘、使っていいわよ。返さなくていいから。|You can use this umbrella. No need to return it.
+?おばあさんは傘について何と言いましたか。|返さなくても いい|明日 返してほしい|買ってほしい|～なくていい: there’s no need to.
+/
+yui:h|この前はありがとうございました。傘をお返しします。|Thank you for the other day. I’ve brought your umbrella back.
+oba:?|まあ、わざわざ来てくれたの。|My, you came all this way?
+yui|お礼に、ケーキも持ってきました。|I’ve brought a cake too, to thank you.
+oba:h|じゃあ、雨は降っていないけど、入っていきなさい。|Well, it isn’t raining, but do come in.
+?「わざわざ」から分かる、おばあさんの気持ちはどれですか。|来てくれて うれしい|来られて 困った|来ると 思っていた|わざわざ recognises the trouble someone has taken.
+@85+ kaigi|bucho,dai|会議の決定|What the meeting decided
+bucho|新商品の発売日だが、予定どおり四月でいいか。|About the launch of the new product: is April, as planned, all right?
+dai:p|デザインが間に合わないおそれがあります。|There’s a risk the design won’t be ready.
+bucho|どのくらい遅れそうなんだ。|How late is it likely to be?
+dai|少なくとも一か月は必要です。|We need at least one more month.
+?男の人は何を心配していますか。|デザインが 遅れる こと|商品が 売れない こと|値段が 高い こと|おそれがある: something bad may happen.
+/
+bucho|それなら、五月の連休前に出そう。|Then let’s bring it out before the May holidays.
+dai:h|はい。それまでには必ず完成させます。|Yes. We’ll have it finished by then without fail.
+bucho:c|「必ず」と言ったな。|You did say “without fail”.
+dai:s|……できるだけ、完成させます。|…We’ll finish it as far as we can.
+?発売日はいつになりましたか。|五月の 連休の 前|四月|六月|One month later than April, 連休前: before the holidays.
+@87 heya|mei,ken|富士山に登ろう|Let’s climb Mt Fuji
+mei|来月、富士山に登りませんか。|Shall we climb Mt Fuji next month?
+ken:s|登ってみたいけど、体力に自信がなくて。|I’d like to, but I’m not confident in my stamina.
+mei|途中までバスで行けるから、大丈夫ですよ。|It’s fine. You can go halfway by bus.
+ken:h|それなら、頂上までバスで行きましょう！|Then let’s go to the top by bus!
+?女の人はどうして大丈夫だと言っていますか。|途中まで バスで 行けるから|頂上まで バスで 行けるから|男の人に 体力が あるから|途中まで is only part of the way. He misses that.
+@88+ mise|staff,mei|返品はできますか|Can I return this?
+mei|先日こちらで買ったセーターなんですが。|It’s about this sweater I bought here the other day.
+staff|何か問題がございましたか。|Was there a problem?
+mei:s|一度洗っただけで縮んでしまって。|It shrank after just one wash.
+staff:p|洗濯機でお洗いになりましたか。|Did you wash it in the machine?
+?セーターはどうなりましたか。|小さく なった|色が 変わった|穴が 開いた|縮む is to shrink.
+/
+mei|はい。「洗濯機可」と書いてありましたから。|Yes. The label said it could be machine-washed.
+staff:?|本当ですね。大変失礼いたしました。|You’re right. I’m terribly sorry.
+staff:b+|代金をお返しいたします。|We’ll refund your money.
+mei:h|できれば、同じ物と交換してください。|If possible, I’d like to exchange it for the same one.
+?女の人はどうしてもらいたいですか。|同じ セーターに 換えてもらいたい|お金を 返してもらいたい|洗い方を 教えてもらいたい|できれば is a polite preference: an exchange, not the refund offered.
+@90+ koen|dai,yui|犬の散歩|Walking the dog
+yui:h|かわいい犬ですね。触ってもいいですか。|What a cute dog. May I stroke it?
+dai|どうぞ。人が大好きなんです。|Go ahead. He loves people.
+yui|毎日散歩させるのは大変でしょう。|It must be hard work walking him every day.
+dai:c|散歩させられているのは、私のほうです。|I’m the one being taken for a walk.
+?男の人は散歩についてどう思っていますか。|犬に 連れて行かれている|犬が 散歩を 嫌がっている|散歩は 楽だ|させられている, causative passive: the dog makes him do it.
+/
+yui:?|あっ、猫を見て走り出しましたよ！|Oh, he’s seen a cat and run off!
+dai:!#ダダッ|こら、待て！|Hey, wait!
+yui:p|大丈夫ですか。泥だらけですよ。|Are you all right? You’re covered in mud.
+dai:s|いつものことです……。|It’s always like this…
+?男の人はどうなりましたか。|泥で 汚れた|犬に かまれた|猫に 引っかかれた|泥だらけ: mud all over.
+@92+ ofisu|senpai,dai|パソコンが動かない|The computer won’t work
+dai:s|パソコンが急に動かなくなりました。|My computer suddenly stopped working.
+senpai|電源を入れ直してみた？|Have you tried turning it off and on?
+dai|はい、三回も。でも、画面が真っ暗なままです。|Yes, three times. But the screen stays black.
+senpai:p|変ねえ。昨日までは使えたんでしょう？|How odd. It worked until yesterday, didn’t it?
+?男の人がもうやってみたことは何ですか。|電源を 入れ直した|画面を 換えた|人に 直してもらった|入れ直す: stem + 直す, do it again.
+/
+senpai:c|……ねえ、コードが抜けているわよ。|…Look, it’s unplugged.
+dai:?|あっ、掃除の時に抜いたんでした！|Oh, I pulled it out when I was cleaning!
+senpai|修理を頼まなくてよかったわね。|Good thing you didn’t call for repairs.
+dai:b|だれにも言わないでください。|Please don’t tell anyone.
+?パソコンが動かなかった原因は何ですか。|コードが 抜けていた|古くて 壊れた|使い方を 間違えた|抜けている: it has come out. He had pulled it out himself.
+@94+ heya|n,yui,haha|メモが残っていた|A note on the table
+n|ゆいへ　急に出かけることになりました。夕飯は冷蔵庫に入れてあります。温めて食べてね。　母|Yui, I have to go out suddenly. Dinner is in the fridge. Warm it up. Mum
+yui|お母さん、出かけたのか。|So Mum’s gone out.
+yui:?|あれ、冷蔵庫が空っぽだ！|Huh, the fridge is empty!
+?お母さんはゆいに何をしてほしいと書きましたか。|夕飯を 温めて 食べる こと|夕飯を 作る こと|買い物に 行く こと|入れてある: it has been put there ready.
+/
+yui:s|お母さん、夕飯がないよ。|Mum, there’s no dinner.
+haha:p|おかしいわね。確かに入れたのに。|That’s odd. I’m sure I put it in.
+yui|……あ、お父さんが寝てる。口にソースがついてる。|…Oh, Dad’s asleep. He’s got sauce on his mouth.
+haha:a|お父さんに作らせなさい！|Make your father cook!
+?夕飯はどうなりましたか。|お父さんが 食べてしまった|お母さんが 忘れた|ゆいが 食べた|The sauce on his mouth tells you, though nobody says so.
+@96+ kyositsu|girl,boy|文化祭の係|Jobs for the school festival
+girl|文化祭の係、まだ決まっていないのは？|Which festival jobs are still open?
+boy|受付と、ポスターを描く係だよ。|Reception and drawing the poster.
+girl|私は絵が苦手だから、受付にしようかな。|I’m no good at drawing, so maybe reception.
+boy:s|ぼくも受付がよかったんだけど……。|I wanted reception too…
+?女の子はどうして受付を選びましたか。|絵が 下手だから|人と 話すのが 好きだから|受付が 楽だから|苦手: not good at it.
+/
+girl:p|じゃあ、じゃんけんで決めようか。|Then shall we settle it with rock-paper-scissors?
+boy:!|よし。じゃんけん、ぽん！|Right. Rock, paper, scissors!
+girl:h|やった！勝った！|Yes! I won!
+boy:s|……犬の絵しか描けないけど、いい？|…I can only draw dogs. Is that OK?
+?男の子は何の係になりましたか。|ポスター|受付|掃除|She won and takes reception. That leaves the poster.
+@98+ mise|clerk,oba|スマホの買い替え|A new phone
+oba|孫と写真を送り合いたいんですが。|I’d like to exchange photos with my grandchild.
+clerk|でしたら、こちらの機種が使いやすいですよ。|In that case, this model is easy to use.
+oba:p|字は大きくできますか。|Can I make the letters bigger?
+clerk:h|はい。声で文字を入力することもできます。|Yes. You can also enter text by speaking.
+?おばあさんは何のためにスマホを買いますか。|孫と 写真を 送り合うため|字を 覚えるため|声を 録音するため|送り合う: send to each other.
+/
+oba|じゃあ、試してみますね。「元気ですか」。|Let me try, then. “How are you?”
+clerk:?|画面に「天気ですか」と出ましたね。|The screen says “Is it weather?”
+oba:s|私の発音が悪いんでしょうか。|Is my pronunciation bad?
+clerk|いえ、もう少しゆっくり話せば大丈夫です。|No, just speak a little more slowly.
+?店の人はどうすればいいと言っていますか。|ゆっくり 話す|大きい 声で 話す|字を 書く|ゆっくり話せば: if you speak slowly. 元気 and 天気 sound alike.
+@100+ eki|yui,dai|待ち合わせ|Meeting up
+yui:a|遅い！三十分も待ったんですよ。|You’re late! I waited thirty minutes.
+dai:b|ごめんなさい。電車が遅れていて。|I’m sorry. The train was delayed.
+yui|それなら連絡くらいしてください。|You could at least have let me know.
+dai:s|携帯の電池が切れてしまったんです。|My phone battery had died.
+?女の人が怒っているのはどうしてですか。|連絡が なかったから|電車が 遅れたから|電池が 切れたから|～くらい: the very least he could have done.
+/
+dai|おわびに、昼ご飯をごちそうします。|To make up for it, I’ll buy you lunch.
+yui:h|じゃあ、一番高いおすしがいいです。|Then I want the most expensive sushi.
+dai:?|えっ、財布も家に置いてきました……。|Oh… I’ve left my wallet at home too…
+yui:d|……。|…
+?昼ご飯はだれが払うことになりそうですか。|女の人|男の人|二人とも|He has no money with him, so his treat won’t happen.
+@102+ hoteru|clerk,mei|鍵をなくした|A lost key
+mei:s|部屋の鍵をなくしてしまったようなんです。|I seem to have lost my room key.
+clerk|最後にお使いになったのはいつですか。|When did you last use it?
+mei|朝食の前に、部屋を出た時です。|When I left the room before breakfast.
+clerk|では、レストランに問い合わせてみます。|Then I’ll ask the restaurant.
+?女の人が最後に鍵を使ったのはいつですか。|朝食に 行く 前|朝食の 後|昨日の 夜|朝食の前に、部屋を出た時.
+/
+clerk:p|レストランにはないとのことです。|They say it isn’t in the restaurant.
+mei:s|困りました。もうすぐ出発なのに。|Oh dear. And I’m leaving soon.
+clerk:h|お客様、手に持っていらっしゃるのは……？|Madam, what you have in your hand is…?
+mei:?|あっ！|Oh!
+?鍵はどこにありましたか。|女の人の 手の 中|レストラン|部屋の 中|持っていらっしゃる is the respectful form of 持っている.
+@104+ kafe|dai,ken|留学生活|Life abroad
+dai|日本の生活にはもう慣れましたか。|Have you got used to life in Japan?
+ken|はい。最初は、電車の混雑に驚きましたが。|Yes. At first the crowded trains surprised me.
+dai|食べ物はどうですか。|How about the food?
+ken:h|何でも食べられます。ただし、梅干しを除いて。|I can eat anything. Except pickled plums.
+?ケンさんが食べられないものは何ですか。|梅干し|何も ない|魚|～を除いて: except for.
+/
+dai:p|実は、私も梅干しが食べられないんです。|To be honest, I can’t eat them either.
+ken:?|日本人なのに？|Even though you’re Japanese?
+dai|日本人だからといって、皆が好きとは限りません。|Not everyone likes them just because they’re Japanese.
+ken:h|じゃあ、二人で梅干し反対の会を作りましょう。|Then let’s start an anti-plum club.
+?男の人が言いたいことは何ですか。|好き嫌いは 人によって 違う|日本人は 皆 梅干しが 好きだ|梅干しは 体に 悪い|～からといって…とは限らない: it doesn’t follow.
+@106+ byoin|staff,chichi|予約の変更|Changing an appointment
+chichi|明日の予約を変更したいんですが。|I’d like to change tomorrow’s appointment.
+staff|かしこまりました。ご希望の日はございますか。|Certainly. Is there a day you’d prefer?
+chichi|できれば、来週の火曜の午前中に。|Next Tuesday morning, if possible.
+staff:p|あいにく、火曜の午前は予約でいっぱいです。|I’m afraid Tuesday morning is fully booked.
+?男の人はいつに変えたいですか。|来週の 火曜の 午前|来週の 火曜の 午後|明日の 午後|できれば gives his wish. あいにく warns that it can’t be granted.
+/
+staff|午後三時以降でしたら、空いておりますが。|We have openings from three in the afternoon.
+chichi:s|三時は会議があるんです。|I have a meeting at three.
+staff|では、四時半はいかがでしょうか。|Then how about half past four?
+chichi:h|それでお願いします。会議を早く終わらせます。|That’ll do. I’ll make the meeting finish early.
+?予約は何時になりましたか。|四時半|三時|九時|He turns down three and accepts half past four.
+@108+ heya|chichi,boy|お小遣い|Pocket money
+boy|お父さん、お小遣いを上げてくれない？|Dad, could you raise my pocket money?
+chichi:p|先月上げたばかりじゃないか。|I only raised it last month.
+boy|友達はみんな、ぼくの倍もらっているよ。|All my friends get twice as much.
+chichi|「みんな」って、何人だ。|“All”? How many is that?
+?お父さんはお小遣いを上げたいと思っていますか。|思っていない|思っている|もう 上げた|上げたばかり: he raised it only just now, so no.
+/
+boy:s|……一人。|…One.
+chichi:c|そんなことだろうと思ったよ。|I thought as much.
+boy|じゃあ、庭の掃除をしたら百円くれる？|Then will you give me a hundred yen if I clean the garden?
+chichi:h|それならいいだろう。働いて得たお金は大切だ。|That’s fair. Money you’ve worked for is precious.
+?男の子はどうすればお金がもらえますか。|庭を 掃除する|友達に 借りる|勉強する|掃除をしたら百円: a deal the father accepts.
+@110+ daigaku|sensei,mei|レポートの締め切り|The report deadline
+mei:b|先生、レポートの締め切りを延ばしていただけませんか。|Professor, could you extend the report deadline?
+sensei|何か事情があるんですか。|Is there a reason?
+mei:s|データが消えてしまったんです。|My data got deleted.
+sensei:p|控えは取っておかなかったんですか。|Didn’t you keep a copy?
+?女の人は先生に何を頼んでいますか。|締め切りを 遅くする こと|データを 直す こと|レポートを 見る こと|延ばす: to extend. 延ばしていただけませんか is a humble request.
+/
+mei:b|はい……。反省しています。|No… I’ve learned my lesson.
+sensei|では、三日だけ待ちましょう。|Then I’ll wait three days, no more.
+mei:h|ありがとうございます！|Thank you so much!
+sensei:c|ただし、これを最後にしてください。|But let this be the last time.
+?先生は最後に何と言いましたか。|もう 待たない|三日 早く 出しなさい|何度でも 待つ|これを最後に: no more after this.
+@112+ toori|oba,ken|町のお祭り|The town festival
+oba|今夜、お祭りがあるんですよ。行かれますか。|There’s a festival tonight. Will you be going?
+ken:h|ぜひ行ってみたいです。何時からですか。|I’d love to. What time does it start?
+oba|六時からですが、花火は八時です。|From six, but the fireworks are at eight.
+ken:p|雨が降ったらどうなりますか。|What happens if it rains?
+?花火は何時からですか。|八時|六時|七時|六時から is the festival itself.
+/
+oba|小雨なら行いますが、強ければ明日に延期です。|In light rain it goes ahead; if it’s heavy, it’s put off until tomorrow.
+ken|じゃあ、天気予報を見ておきます。|Then I’ll check the forecast.
+oba:c|予報なんかより、私の膝のほうが当たりますよ。|My knees are better than any forecast.
+oba:h+|今日は痛くないから、降りません。|They don’t hurt today, so it won’t rain.
+?強い雨が降ったら、花火はどうなりますか。|明日 行われる|小さく なる|中止に なる|延期 is postponed; 中止 would be called off.
+@114+ mise|staff,yui|アルバイトの面接|A part-time job interview
+staff|どうしてこの店で働きたいと思ったんですか。|Why did you want to work in this shop?
+yui|家から近いし、パンが大好きだからです。|It’s near home, and I love bread.
+staff|朝五時からですが、起きられますか。|It starts at five in the morning. Can you get up?
+yui:s|五時……。が、がんばります。|Five… I-I’ll do my best.
+?女の人がこの店を選んだ理由はどれですか。|近くて、パンが 好きだから|朝 早く 起きられるから|給料が 高いから|～し、～から lists two reasons.
+/
+staff:h|残ったパンは持って帰ってもいいですよ。|You may take home any bread that’s left.
+yui:*|いつから働けますか！|When can I start!
+staff:p|それは、こちらが聞くことですが。|That’s what I’m supposed to ask.
+yui:h|明日の朝五時からでも大丈夫です！|Tomorrow at five is fine!
+?女の人はどうして急に元気になりましたか。|パンが もらえるから|朝が 遅くなったから|給料が 上がったから|残ったパン: the bread that’s left over.
+@116+ kaigi|bucho,mei|アンケートの結果|Survey results
+mei|お客様アンケートの結果が出ました。|The customer survey results are out.
+bucho|不満で一番多かったのは何だ。|What was the biggest complaint?
+mei|値段かと思いましたが、待ち時間でした。|I expected the price, but it was the waiting time.
+bucho:p|料理の味については。|And the taste of the food?
+?お客さんの一番の不満は何ですか。|待つ 時間が 長い こと|値段が 高い こと|味が 悪い こと|～かと思いましたが: she expected 値段, but it wasn’t.
+/
+mei:h|味は八割の方が満足と答えています。|Eighty per cent say they’re satisfied with it.
+bucho|では、店員を増やすべきか。|Then should we hire more staff?
+mei|それより、先に注文できるようにしてはどうでしょう。|Rather than that, how about letting people order ahead?
+bucho:h|なるほど。それなら費用もかからない。|I see. That won’t cost much either.
+?女の人の提案は何ですか。|先に 注文できるようにする|店員を 増やす|値段を 下げる|それより sets the boss’s idea aside for a better one.
+@118+ densha|yui,mei|乗り過ごした|Missed our stop
+yui:?|ここ、どこ？知らない駅だよ。|Where are we? I don’t know this station.
+mei:s|話に夢中で、降りる駅を過ぎちゃったみたい。|We were so busy talking we seem to have passed our stop.
+yui|次の駅で降りて、戻るしかないね。|We’ll just have to get off at the next one and go back.
+mei:p|でも、この電車、終点まで止まらないよ。|But this train doesn’t stop until the end of the line.
+?二人はどうして降りられませんでしたか。|話していて 気づかなかったから|寝ていたから|電車が 混んでいたから|夢中: so absorbed that you notice nothing else.
+/
+yui:h|せっかくだから、終点で遊んでいこうか。|Since we’re going anyway, shall we have some fun there?
+mei|終点って、確か海だよね。|The last stop is the sea, isn’t it?
+yui:*|海！最高じゃない。|The sea! Perfect.
+mei:c|次も、わざと乗り過ごそう。|Let’s miss our stop on purpose next time.
+?「せっかくだから」とはどういう意味ですか。|この 機会を 生かして|仕方が ないので|時間が ないので|せっかく: making the most of a chance.
+@120+ washitsu|oba,ken|お茶の作法|Tea manners
+oba|お茶の前に、まずお菓子を召し上がってください。|Before the tea, please have the sweet first.
+ken:h|はい、いただきます。きれいで食べるのがもったいないです。|Thank you. It’s so pretty it seems a waste to eat it.
+oba|お茶碗は、二回回してから飲みます。|You turn the bowl twice before you drink.
+ken:p|どうして回すんですか。|Why do you turn it?
+?お茶を飲む前に何をしますか。|お菓子を 食べて、茶碗を 回す|茶碗を 洗う|お菓子を 片付ける|まず marks the sweet; ～てから the turning.
+/
+oba|きれいな面を避けて飲むためです。|So that you don’t drink from the beautiful side.
+ken|相手への気持ちなんですね。|So it’s a way of showing respect.
+oba:h|ええ。形だけでなく、心が大切なんですよ。|Yes. It’s not only the form; the heart matters.
+ken:s|心は大丈夫ですが……足がしびれました。|My heart’s fine, but… my legs have gone numb.
+?茶碗を回すのはどうしてですか。|きれいな 面から 飲まないように するため|お茶を 冷ますため|よく 混ぜるため|避ける: to avoid.
+@122+ heya|haha,yui|母からの電話|A call from Mum
+haha|ちゃんと食べているの？|Are you eating properly?
+yui|食べているよ。心配しすぎ。|I am. You worry too much.
+haha:p|声に元気がないけど、何かあった？|You don’t sound well. Did something happen?
+yui:s|……試験に落ちちゃった。|…I failed the exam.
+?お母さんはどうして何かあったと思いましたか。|声が 元気じゃなかったから|食べていないから|電話に 出なかったから|She hears it in the voice: 声に元気がない.
+/
+haha|一度や二度の失敗で落ち込むことはないわ。|There’s no need to be down over one or two failures.
+yui:p|でも、もう自信がないの。|But I’ve lost my confidence.
+haha:h|あなたほどがんばる子はいないわよ。|No one works as hard as you.
+yui:h|……ありがとう。もう一回、受けてみる。|…Thank you. I’ll try it once more.
+?お母さんが伝えたかったことは何ですか。|落ち込まずに また がんばってほしい|試験を やめてほしい|家に 帰ってきてほしい|～ことはない: there’s no need to.
+@125+ kaigi|bucho,senpai|予算の削減|Cutting the budget
+bucho|来期の予算だが、一割削減せざるを得なくなった。|About next term’s budget: we have no choice but to cut ten per cent.
+senpai:?|一割ですか。広告費を減らすしかありませんね。|Ten per cent? We can only cut advertising, then.
+bucho:p|いや、広告を減らせば売り上げに響く。|No, cutting advertising would affect sales.
+senpai|では、出張をオンライン会議に切り替えては。|Then how about switching business trips to online meetings?
+?部長が広告費を減らしたくないのはなぜか。|売り上げが 落ちる おそれが あるから|広告費が もともと 少ないから|出張が 多いから|響く here: to have a bad effect on.
+/
+bucho:h|それだ。移動時間も節約できる。|That’s it. It saves travelling time too.
+senpai|ただ、初めての取引先には直接伺うべきかと。|Only, I think we should visit new clients in person.
+bucho|もっともだ。では、初回だけは例外としよう。|Fair point. Then we’ll make an exception for the first visit.
+senpai:c|温泉の近くの取引先も、でしょうか。|And for clients near hot springs too, perhaps?
+?会議の方法はどう決まったか。|初回以外は オンラインで 行う|すべて オンラインで 行う|すべて 直接 会って 行う|例外: only the first visit is face to face.
+@127+ mise|clerk,chichi|修理か買い替えか|Repair or replace?
+chichi|十年使った冷蔵庫が冷えなくなりまして。|My fridge has stopped cooling after ten years.
+clerk:p|部品の保存期間が過ぎておりまして、修理は難しいかと。|The parts are no longer kept, so repairs would be difficult.
+chichi:s|まだまだ使えると思っていたんですが。|I thought it had plenty of life left.
+clerk|最近の製品なら、電気代は半分以下で済みます。|With a recent model, the electricity costs less than half.
+?修理が難しい理由は何か。|部品が もう ないから|電気代が 高いから|店が 忙しいから|保存期間が過ぎた: past the time they are stored.
+/
+chichi:p|でも、値段がかなりしますね。|But it costs a fair amount.
+clerk|電気代の差を考えれば、五年で元が取れます。|Considering the difference in electricity, it pays for itself in five years.
+chichi:h|そういうことなら、思い切って買い替えます。|In that case, I’ll take the plunge.
+clerk:h|ありがとうございます。配達は明日にも可能です。|Thank you. We could even deliver tomorrow.
+?「元が取れる」とは、ここではどういう意味か。|払った お金の 分だけ 得を する|元の 冷蔵庫を 引き取る|値段が 安く なる|元が取れる: to get back what you paid.
+@129+ daigaku|sensei,dai|卒業論文|The graduation thesis
+sensei:p|論文だが、結論がデータと合っていないね。|Your thesis: the conclusion doesn’t match the data.
+dai:s|予想と違う結果が出てしまいまして。|The results came out different from what I’d expected.
+sensei|だからといって、結論を変えないわけにはいかない。|Even so, you can’t leave the conclusion unchanged.
+dai|では、最初から書き直すべきでしょうか。|Then should I rewrite it from the start?
+?先生は何が問題だと言っているか。|結論が データに 合わない こと|データが 足りない こと|文章が 下手な こと|～わけにはいかない: it cannot be left as it is.
+/
+sensei:h|いや、予想外の結果こそ、面白いんだよ。|No, it’s precisely the unexpected results that are interesting.
+dai:p|面白い、ですか。|Interesting?
+sensei|なぜ外れたのかを考えれば、いい論文になる。|Work out why you were wrong, and it’ll be a good thesis.
+dai:h|なるほど。結論の章だけ書き直してみます。|I see. I’ll rewrite just the conclusion.
+?先生の助言はどれか。|予想が 外れた 理由を 考える|データを 集め直す|テーマを 変える|こそ stresses it: the surprise is the valuable part.
+@131+ ofisu|dai,mei|引き継ぎ|Handing over
+dai|異動が決まったので、この仕事を引き継いでほしいんです。|I’m being transferred, so I’d like you to take this job over.
+mei:?|急ですね。いつまでに覚えればいいですか。|That’s sudden. By when should I have learned it?
+dai|来週いっぱいは、私もこちらにいます。|I’ll be here through the end of next week.
+mei:p|取引先への挨拶も必要ですよね。|We’ll need to greet the clients too, won’t we?
+?男の人はいつまでこの部署にいるか。|来週の 終わりまで|今週の 終わりまで|来月まで|来週いっぱい: until the very end of next week.
+/
+dai|ええ、明日から一緒に回りましょう。|Yes, let’s go round together from tomorrow.
+mei|何か気をつけることはありますか。|Is there anything I should watch out for?
+dai:c|鈴木さんには、絶対に野球の話をしないことです。|Never talk about baseball with Mr Suzuki.
+dai:s+|二時間は帰れません。|You won’t get away for two hours.
+?なぜ野球の話をしてはいけないのか。|話が 長く なるから|野球が 嫌いだから|仕事を 断られるから|二時間は: at least two hours.
+@133+ koen|mei,yui|マラソン大会|The marathon
+mei:p|本当に出るの？走ったこともないのに。|Are you really entering? You’ve never even run.
+yui:h|申し込んだからには、最後まで走ってみせる。|Now that I’ve signed up, I’ll show you I can finish.
+mei|練習はしているの？|Are you training?
+yui:c|今日、靴を買ったところ。|I’ve just bought the shoes today.
+?女の人はもう何をしたか。|申し込んで、靴を 買った|毎日 練習した|前の 大会で 走った|～たところ: she has only just done it.
+/
+mei|大会は来週でしょう。無理しないほうが……。|It’s next week, isn’t it? You shouldn’t push yourself…
+yui:s|五分走っただけで、息が切れちゃった。|I’m out of breath after five minutes.
+mei:p|今からでも、五キロの部に変えられるそうよ。|I hear you can still switch to the five-kilometre race.
+yui:h|……それを先に言ってよ。|…You might have said so sooner.
+?女の人はこれからどうすると考えられるか。|五キロの 部に 変える|大会に 出ない|予定どおり 走る|それを先に言ってよ shows she likes the idea.
+@135+ hoteru|clerk,senpai|クレーム対応|Handling a complaint
+senpai:a|禁煙の部屋を頼んだのに、たばこの臭いがします。|I asked for a non-smoking room, but it smells of tobacco.
+clerk:b|誠に申し訳ございません。すぐに確認いたします。|I’m truly sorry. I’ll check at once.
+senpai|確認より、部屋を替えていただきたいんです。|Rather than check, I’d like you to change my room.
+clerk:p|あいにく、禁煙室は満室でして……。|Unfortunately the non-smoking rooms are full…
+?客の要求は何か。|部屋を 替えてもらう こと|確認してもらう こと|料金を 返してもらう こと|確認より: she wants more than a check.
+/
+senpai:a|では、どうしていただけるんですか。|Then what can you do for me?
+clerk|一段上のお部屋を、同じ料金でご用意いたします。|We’ll prepare a room one grade up at the same price.
+senpai:h|それでしたら、文句はありません。|In that case, I have no complaints.
+clerk:c|海が見えるお部屋でございます。|It has a view of the sea.
+?ホテルはどう対応したか。|同じ 料金で 上の 部屋を 用意した|料金を 半分に した|部屋の 臭いを 消した|一段上: one level higher.
+@137+ kafe|yui,dai|副業を始めたい|A side job
+dai|副業を始めようかと思っているんだけど。|I’m thinking of starting a side job.
+yui:p|会社で認められているの？|Does your company allow it?
+dai|届けさえ出せば問題ないらしい。|Apparently it’s fine as long as you notify them.
+yui|それで、何をするつもり？|So what do you mean to do?
+?会社の決まりはどうなっているか。|届けを 出せば 認められる|絶対に 認められない|届けは 要らない|～さえ～ば: that one thing is enough.
+/
+dai:h|料理の動画を作ろうかと。|I thought I’d make cooking videos.
+yui:?|あなた、卵も焼けないじゃない。|But you can’t even fry an egg.
+dai:c|だからこそ、「できない人」の気持ちが分かる。|That’s exactly why I understand people who can’t.
+yui:h|なるほど。それは案外、当たるかもね。|I see. That might actually catch on.
+?女の人は最後にどう思ったか。|うまく いくかも しれない|やめた ほうが いい|会社が 許さない|案外 unexpectedly; 当たる here: be a hit.
+@139+ byoin|doc,haha|手術の説明|Explaining an operation
+doc|手術は一時間ほどで済む見込みです。|We expect the operation to take about an hour.
+haha:p|先生、危険はないんでしょうか。|Doctor, is there any danger?
+doc|全くないとは言えませんが、ごくまれです。|I can’t say there’s none, but it’s extremely rare.
+haha:s|入院はどのくらいになりますか。|How long will he be in hospital?
+?医者は危険についてどう説明したか。|とても 少ないが、ゼロではない|全く ない|かなり ある|全くないとは言えない: not zero. ごくまれ: very rare.
+/
+doc|順調にいけば、三日で退院できます。|If all goes well, he can leave in three days.
+haha|学校へはいつから行かせても大丈夫ですか。|From when can I send him to school?
+doc|退院の翌日からでも。ただ、体育は一か月控えてください。|Even from the day after. But no PE for a month.
+haha:h|体育だけは大好きなので、泣くと思います。|PE is the one thing he loves, so he’ll cry.
+?退院後、してはいけないことは何か。|体育|勉強|学校に 行く こと|控える: to refrain from.
+@141+ toori|n,mei,ken|張り紙|A notice
+n|お知らせ　水道工事のため、五日午前九時から午後四時まで断水いたします。あらかじめ水をご用意ください。|Notice: Because of work on the water main, the water will be off on the 5th from 9 a.m. to 4 p.m. Please prepare water in advance.
+mei:p|断水って、水が止まるということですよね。|“Dansui” means the water stops, doesn’t it?
+ken|ええ。五日って、明日ですよ。|Yes. The fifth is tomorrow.
+mei:?|明日は友達を呼んで料理をするつもりでした！|I was going to have friends over and cook!
+?断水の間、してはいけない、またはできないことはどれか。|水道の 水を 使う こと|電気を つける こと|部屋に いる こと|断水: the water supply is cut.
+/
+ken|四時には終わるようですから、夜にしては？|It’ll be over by four, so why not the evening?
+mei|でも、準備に三時間はかかるんです。|But the preparation takes at least three hours.
+ken:h|それなら、今夜のうちに準備しておけばいい。|Then get it ready tonight.
+mei:h|手伝ってもらえますよね？|You’ll help me, won’t you?
+?男の人の提案はどれか。|今夜 準備を しておく|友達を 断る|外で 食べる|今夜のうちに: while it’s still tonight.
+@143+ daigaku|sensei,yui|講義の話|From a lecture
+sensei|人は、選択肢が多いほど満足すると思われがちです。|People tend to think the more choices we have, the happier we are.
+sensei+|ところが、実際にはその逆なのです。|In fact, it’s the opposite.
+yui:p|選ぶのに疲れてしまうということですか。|Do you mean we get tired of choosing?
+sensei|それに加えて、選ばなかった物が気になるのです。|On top of that, we keep thinking of what we didn’t choose.
+?講義によると、選択肢が多いとどうなるか。|満足しにくく なる|必ず 満足する|早く 選べる|ところが turns the argument round: the reverse is true.
+/
+yui|では、店は商品を減らすべきでしょうか。|Then should shops stock fewer products?
+sensei|ある店では、種類を減らしたら売り上げが伸びました。|In one shop, sales grew when they cut the range.
+yui:h|昼ご飯が決まらないのも、そのせいですね。|That must be why I can never decide on lunch.
+sensei:c|いや、それは君の性格でしょう。|No, that’s just your character.
+?ある店の例は何を示しているか。|選択肢を 減らす 効果|広告の 大切さ|値段を 下げる 効果|種類を減らしたら… it backs up the professor’s claim.
+@145+ ofisu|bucho,dai|契約が取れた|We got the contract
+dai:h|部長、例の契約、取れました！|Sir, we got that contract!
+bucho:?|本当か！難しいと聞いていたが。|Really! I’d heard it would be difficult.
+dai|何度も通ったかいがありました。|It was worth going there again and again.
+bucho:h|君の粘り強さには感心するよ。|I admire your persistence.
+?契約が取れたのはなぜだと男の人は思っているか。|何度も 通ったから|運が よかったから|値段を 下げたから|～かいがあった: the effort paid off.
+/
+bucho|それで、条件はどうなった？|So, what are the terms?
+dai:p|納期を二週間早めることになりました。|We agreed to bring delivery forward by two weeks.
+bucho:?|二週間も！工場は大丈夫なのか。|Two weeks! Will the factory manage?
+dai:s|それは……これから相談します。|That… I’ll go and ask them now.
+?部長が心配していることは何か。|納期に 間に合うかどうか|契約の 金額|取引先の 評判|早める: to bring forward. The factory hasn’t been asked.
+@147+ heya|chichi,haha|定年後の計画|Plans for retirement
+chichi|定年になったら、田舎に住もうかと思うんだ。|When I retire, I’m thinking of living in the country.
+haha:p|あら、虫が苦手なあなたが？|You, who can’t stand insects?
+chichi|虫はともかく、空気がいいじゃないか。|Never mind the insects, the air is good.
+haha|私は、病院が近いほうが安心だけど。|I’d feel safer with a hospital nearby.
+?お母さんは何を心配しているか。|病院が 遠い こと|空気が 悪い こと|お金が ない こと|She says it indirectly: with one near, she’d be at ease.
+/
+chichi|それなら、まず一か月だけ借りてみようか。|Then shall we just rent for a month to start with?
+haha:h|それは名案ね。合わなければ戻ればいいし。|That’s a fine idea. We can come back if it doesn’t suit us.
+chichi:?|うわっ、窓に大きなクモが！|Aah, a huge spider on the window!
+haha:c|……一か月、もつかしらね。|…I wonder if you’ll last a month.
+?二人はどうすることにしたか。|短い 間 試しに 住んでみる|田舎に 家を 買う|計画を やめる|借りてみる: rent it and see.
+@149+ kaigi|senpai,mei|プレゼンの練習|Rehearsing a presentation
+mei|以上で説明を終わります。どうでしたか。|That concludes my explanation. How was it?
+senpai|内容は申し分ないけれど、少し早口ね。|The content is faultless, but you speak a little fast.
+mei:s|緊張すると、つい早くなってしまうんです。|When I’m nervous I can’t help speeding up.
+senpai|大事なところで、一度間を置くといいわ。|Pause for a moment at the important points.
+?先輩が直したほうがいいと言っているのは何か。|話す 速さ|説明の 内容|声の 大きさ|申し分ない: nothing to complain about. The speed is the problem.
+/
+mei|図は、もっと増やしたほうがいいでしょうか。|Should I add more charts?
+senpai|むしろ減らして、数字を大きく見せたら？|If anything cut them, and show the figures large.
+mei:h|分かりました。本番までに直しておきます。|Understood. I’ll fix it before the real thing.
+senpai:?|本番って、あと十分よ！|The real thing is in ten minutes!
+?図についての先輩の意見はどれか。|減らした ほうが いい|増やした ほうが いい|今の ままで いい|むしろ: rather the opposite.
+@151+ mise|staff,senpai|贈り物選び|Choosing a gift
+senpai|取引先の部長に贈る品を探しているんですが。|I’m looking for a gift for a client’s manager.
+staff|ご予算はどのくらいでしょうか。|What is your budget?
+senpai|五千円前後で、甘い物以外がいいんです。|Around five thousand yen, and nothing sweet.
+staff|では、こちらのお茶の詰め合わせはいかがでしょう。|Then how about this assortment of teas?
+?女の人の条件に合うのはどれか。|五千円くらいの お茶|五千円くらいの ケーキ|一万円の お酒|前後: more or less. ～以外: other than sweets.
+/
+senpai:p|日持ちはしますか。|Does it keep?
+staff|半年は大丈夫でございます。|It’s good for at least half a year.
+senpai:h|じゃあ、それを。のしもお願いします。|I’ll take it, then. With a gift band, please.
+staff|お名前はどのようにお入れいたしましょうか。|What name shall we put on it?
+?「日持ちがする」とはどういう意味か。|長い 間 悪く ならない|日に 当てると よい|毎日 使える|日持ち: how long food keeps.
+@153+ eki|ekiin,mei|台風で運休|Cancelled by the typhoon
+ekiin:b|台風の接近に伴い、午後から運転を見合わせます。|With the typhoon approaching, services will be suspended from this afternoon.
+mei:?|今日中に大阪へ行かなければならないんです。|I have to get to Osaka today.
+ekiin|でしたら、十一時発が最後になるかと思います。|Then I think the eleven o’clock will be the last.
+mei:p|まだ席はありますか。|Are there still seats?
+?「運転を見合わせる」とはどういう意味か。|電車を 止める|電車を 増やす|電車を 遅らせる|見合わせる: to hold off, to suspend.
+/
+ekiin|自由席でしたら、並べば乗れるはずです。|Unreserved seats: if you queue you should get on.
+mei|この列ですか。すごい人ですね。|This queue? What a crowd.
+ekiin:p|いえ、それは駅弁の列です。|No, that’s the queue for packed lunches.
+mei:p|……両方並ぶ時間はありますか。|…Do I have time for both?
+?女の人が並ぶべき列はどれか。|自由席の 列|駅弁の 列|切符を 払い戻す 列|She was in the lunch queue by mistake.
+@155+ kafe|ken,yui|敬語が難しい|Polite speech is hard
+ken:s|敬語のせいで、また失敗してしまいました。|I made another mistake because of polite speech.
+yui|何と言ったんですか。|What did you say?
+ken|社長に「お茶をいただいてください」と。|I told the president “Please itadaku some tea”.
+yui:?|あっ、「いただく」は自分に使う言葉ですよ。|Oh, “itadaku” is what you say about yourself.
+?正しい言い方はどれか。|お茶を 召し上がってください|お茶を いただいてください|お茶を 拝見してください|召し上がる raises the other person; いただく lowers yourself.
+/
+ken:p|社長は怒っていませんでしたが。|The president wasn’t angry, though.
+yui|一生懸命な気持ちが伝わったんでしょう。|I’m sure he could tell you were trying hard.
+ken:h|次はちゃんと「召し上がってください」と申し上げます。|Next time I’ll properly say “meshiagatte”.
+yui:h|今の「申し上げます」、完璧です！|That “mōshiagemasu” just now was perfect!
+?社長が怒らなかったのは、なぜだと女の人は考えているか。|がんばる 気持ちが 分かったから|言葉を 聞いていなかったから|敬語が 正しかったから|伝わる: it came across.
+@157+ densha|dai,senpai|満員電車|The packed train
+dai:s|毎朝これでは、会社に着く前に疲れますね。|If it’s like this every morning, we’re tired before we arrive.
+senpai|私は一時間早く出ることにしたの。|I’ve taken to leaving an hour early.
+dai:p|一時間も早く着いて、何をするんですか。|What do you do, arriving an hour early?
+senpai:h|勉強よ。おかげで資格が取れたわ。|Study. Thanks to that I got a qualification.
+?女の人は早く着いて何をしているか。|資格の 勉強|会社の 仕事|朝の 運動|おかげで: a good result.
+/
+dai:*|よし、私も明日から早起きします！|Right, I’ll get up early from tomorrow too!
+senpai:c|去年も、同じことを言っていなかった？|Didn’t you say the same thing last year?
+dai|今度こそ本気です。目覚まし時計も三つ買いました。|This time I mean it. I’ve bought three alarm clocks.
+senpai:p|……それは、去年二つ買ったと言っていたわね。|…Last year you said you’d bought two.
+?女の人は男の人の決心をどう思っているか。|続かないだろう|必ず 成功するだろう|早起きは 必要ない|She recalls that he’s said it all before.
+@159+ lab|sensei,mei|実験の失敗|A failed experiment
+mei:s|先生、また同じところで失敗しました。|Professor, it failed at the same point again.
+sensei|温度の条件は変えてみたかね。|Did you try changing the temperature?
+mei|はい、五度ずつ上げてみましたが、だめでした。|Yes, five degrees at a time, but it was no good.
+sensei:p|となると、材料そのものに問題があるのかもしれない。|In that case, the material itself may be the problem.
+?先生は失敗の原因が何にあると考えているか。|材料|温度|機械|となると draws the conclusion once temperature is ruled out.
+/
+mei:?|そういえば、先月から仕入れ先が変わりました。|Come to think of it, we changed suppliers last month.
+sensei:h|それだ！前の材料は残っているか。|That’s it! Is any of the old material left?
+mei:h|少しだけあります。比べてみましょう。|Just a little. Let’s compare them.
+sensei|失敗にこそ、発見の種があるんだよ。|It’s in failures that you find the seeds of discovery.
+?二人はこれから何をするか。|前の 材料と 今の 材料を 比べる|温度を もっと 上げる|新しい 機械を 買う|比べてみましょう.
+@161+ toori|oba,dai|空き家の話|The empty house
+oba|隣の家、もう五年も空いたままなんですよ。|The house next door has stood empty for five years.
+dai|草も伸び放題で、危ないですね。|The weeds have run wild. It’s dangerous.
+oba:s|持ち主に連絡しようにも、住所が分からなくて。|Even if I wanted to contact the owner, I don’t know the address.
+dai|市役所に相談すれば、調べてもらえますよ。|If you ask the city office, they’ll look into it.
+?おばあさんが困っているのはなぜか。|持ち主に 連絡できないから|隣の 人が うるさいから|家を 売りたいから|～ようにも…ない: she’d like to, but can’t.
+/
+oba|若い人がカフェにしたいと言ってきたそうです。|They say a young person wants to turn it into a café.
+dai:h|それはいい。町も明るくなりますね。|That’s good. It’ll brighten up the town.
+oba:c|私もコーヒーを飲みに行くつもりです。|I intend to go for coffee myself.
+oba:h+|毎日ね。|Every day.
+?空き家はどうなりそうか。|カフェに なる|壊される|市役所が 使う|～にしたいと言ってきた: someone has made an offer.
+@163+ kaigi|bucho,mei|在宅勤務|Working from home
+bucho|在宅勤務の件、皆の意見をまとめてくれたか。|Have you collected everyone’s views on working from home?
+mei|はい。賛成が七割を占めています。|Yes. Seventy per cent are in favour.
+bucho:p|反対の理由は。|And the reasons against?
+mei|相談しにくい、というのが主な理由です。|The main one is that it’s harder to consult each other.
+?在宅勤務に反対の人は何を心配しているか。|相談しにくく なる こと|給料が 減る こと|家が 狭い こと|主な理由: the main reason.
+/
+bucho|では、週に二日は出社ということでどうだ。|Then how about two days a week in the office?
+mei:h|それなら、双方が納得するかと思います。|I think both sides will accept that.
+bucho|来月から試しに始めてみよう。|Let’s try it out from next month.
+mei:c|部長、出社の日は、飲み会も減らしてはいかがでしょう。|Sir, how about fewer drinking parties on those days?
+?何が決まったか。|来月から 週二日だけ 会社に 来る|全員 毎日 会社に 来る|全員 家で 働く|双方: both sides. A compromise.
+@165+ heya|yui,mei|物を捨てられない|I can’t throw things away
+mei:?|すごい荷物。足の踏み場もないわ。|So much stuff. There’s nowhere to put my feet.
+yui:s|いつか使うかと思うと、捨てられなくて。|I think I might use it one day, so I can’t throw it out.
+mei|一年使わなかった物は、もう使わないわよ。|If you haven’t used it in a year, you never will.
+yui:p|でも、この服には思い出があるの。|But these clothes have memories.
+?女の人が物を捨てられないのはなぜか。|いつか 使うと 思うから|捨てる 場所が ないから|高かったから|～かと思うと: at the thought that…
+/
+mei|写真に撮って残しておけばいいじゃない。|Why not take a photo and keep that?
+yui:h|なるほど。それなら場所を取らないね。|I see. That takes up no space.
+yui:?|あ、この箱、先月あなたに借りた本だ！|Oh, this box: the books I borrowed from you last month!
+mei:a|それは捨てないで返して！|Don’t throw those out, give them back!
+?思い出の物について、どうすることを勧めたか。|写真に 撮って 残す|友達に あげる|箱に 入れておく|場所を取らない: it takes no room.
+@167+ ginko|clerk,oba|振り込め詐欺|A phone scam
+oba|急いで百万円、振り込みたいんです。|I need to transfer a million yen in a hurry.
+clerk:p|失礼ですが、どのようなご用件でしょうか。|Excuse me, but what is it for?
+oba:s|息子が会社のお金をなくしたと電話してきて。|My son phoned to say he’d lost his company’s money.
+clerk:?|お客様、それは詐欺かもしれません！|Madam, that may be a scam!
+?銀行の人が用件を尋ねたのはなぜか。|おかしいと 思ったから|手数料が 要るから|お金が 足りないから|A hurry and a large sum made him suspicious.
+/
+clerk|まず、息子さんの前の番号にかけてみてください。|First, please call your son’s old number.
+oba|……もしもし、ひろし？え、電話していない？|…Hello, Hiroshi? What, you didn’t call?
+clerk:h|振り込む前で、本当によかったです。|Thank goodness it was before you sent it.
+oba:b|あなたのおかげで助かりました。|You’ve saved me.
+?本当の息子は何と言ったと考えられるか。|電話を していない|お金を なくした|百万円が 必要だ|え、電話していない？ repeats what he said.
+@169+ koen|sensei,girl|鳥の観察|Watching birds
+girl|先生、あの鳥は何ですか。|Sir, what’s that bird?
+sensei|カワセミだよ。きれいな水のある所にしかいない。|A kingfisher. They live only where the water is clean.
+girl:p|じゃあ、この川はきれいになったんですね。|So this river has become clean.
+sensei:h|そう。二十年前は、とても魚が住める川ではなかった。|Yes. Twenty years ago no fish could possibly have lived in it.
+?カワセミがいることから何が分かるか。|川の 水が きれいな こと|川に 魚が いない こと|冬が 近い こと|～にしかいない: found only there.
+/
+girl|だれがきれいにしたんですか。|Who cleaned it up?
+sensei|町の人たちが、毎週ごみを拾い続けたんだ。|The townspeople kept picking up litter every week.
+girl:h|私も手伝いたいです。|I’d like to help too.
+sensei:c|じゃあ、日曜の朝六時に来なさい。|Then come at six on Sunday morning.
+?川がきれいになったのはなぜか。|町の 人が ごみを 拾い続けたから|魚を 放したから|雨が 多かったから|stem + 続ける: keep on doing.
+@171+ ofisu|senpai,dai|メールの書き方|Writing an email
+senpai|このメール、このまま送るつもり？|Do you mean to send this email as it is?
+dai:p|何かまずいところがありますか。|Is there something wrong with it?
+senpai|用件が最後まで読まないと分からないわ。|You can’t tell what it’s about until the very end.
+dai|丁寧に書こうとしたら、長くなってしまって。|I tried to be polite and it got long.
+?このメールの問題は何か。|何の 用か すぐに 分からない|言葉が 失礼だ|字が 間違っている|用件: the business in hand.
+/
+senpai|結論を先に。理由はその後でいいの。|Conclusion first. The reasons can follow.
+dai:h|書き直しました。「会議を延期してください。理由は……」|I’ve rewritten it. “Please postpone the meeting. The reason is…”
+senpai:h|ずっと分かりやすくなったわ。|That’s much clearer.
+dai:?|あっ、書き直す前のを送ってしまいました！|Oh no, I’ve sent the old version!
+?先輩の助言はどれか。|大事な ことを 先に 書く|もっと 丁寧に 書く|理由を 書かない|結論を先に: the conclusion first.
+@173+ ryokan|staff,chichi|旅館の夕食|Dinner at the inn
+staff|お食事は、お部屋と大広間のどちらになさいますか。|Will you dine in your room or in the hall?
+chichi|子供が騒ぐといけないので、部屋でお願いします。|The children might be noisy, so in the room, please.
+staff|召し上がれない物はございますか。|Is there anything you cannot eat?
+chichi|妻がエビにアレルギーがあります。|My wife is allergic to prawns.
+?部屋で食べることにしたのはなぜか。|子供が うるさく するかも しれないから|妻が 病気だから|大広間が 高いから|～といけないので: in case.
+/
+staff:b|承知しました。別の物をご用意いたします。|Certainly. We’ll prepare something else.
+chichi:h|助かります。代わりに、私がエビを二人前。|Thank you. I’ll have two portions of prawns instead.
+staff:c|奥様の前で、でございますか。|In front of your wife, sir?
+chichi:s|……一人前でいいです。|…One will do.
+?奥さんの食事はどうなるか。|エビの 代わりに 別の 物が 出る|エビが 二人前 出る|食事は 出ない|別の物をご用意: something different.
+@175+ kafe|mei,ken|翻訳の仕事|Translation work
+ken|翻訳の仕事は、機械に取られるんでしょうか。|Will machines take translators’ jobs?
+mei:p|そう言われているけれど、一概には言えないと思う。|So they say, but I don’t think you can generalise.
+ken|と言いますと？|What do you mean?
+mei|正確さはともかく、行間を読むのは人でないと。|Accuracy aside, it takes a person to read between the lines.
+?女の人の考えに近いのはどれか。|人に しか できない 部分が ある|翻訳者は 全員 要らなく なる|機械は 正確ではない|一概には言えない: you can’t lump it all together.
+/
+ken:h|私の冗談も、機械は笑ってくれませんしね。|Machines never laugh at my jokes, either.
+mei:c|それは、人でも難しいわね。|That’s hard even for people.
+ken:s|……今のは、行間を読まなくても分かりました。|…I understood that one without reading between the lines.
+mei:h|日本語が上達した証拠よ。|That proves your Japanese has improved.
+?女の人は男の人の冗談をどう思っているか。|あまり 面白くない|とても 面白い|難しくて 分からない|人でも難しい: even people find it hard… to laugh.
+@177+ byoin|doc,bucho|健康診断|The medical check-up
+doc|去年に比べて、五キロ増えていますね。|You’ve put on five kilos since last year.
+bucho:s|付き合いで、飲む機会が多いものですから。|I have to drink with clients a lot, you see.
+doc|せめて、締めのラーメンはやめましょう。|At the very least, give up the noodles at the end of the night.
+bucho:?|なぜそれをご存じなんですか！|How did you know about those?!
+?医者は少なくとも何をやめるように言ったか。|お酒の 後の ラーメン|お酒|運動|せめて: at the very least.
+/
+doc|毎日三十分歩けば、数値は良くなります。|If you walk thirty minutes a day your figures will improve.
+bucho|仕事が忙しくて、そんな時間は……。|I’m so busy at work, I haven’t the time…
+doc|一駅手前で降りるだけでいいんです。|Just get off one station early.
+bucho:h|なるほど。その駅においしいラーメン屋があるな。|I see. There’s a good noodle shop at that station.
+?医者が勧めた方法はどれか。|一つ 前の 駅で 降りて 歩く|会社まで 走る|食事を 抜く|一駅手前: one stop before yours.
+@179+ kaigi|senpai,dai|意見の対立|A clash of opinions
+dai|値下げすれば、客は戻ってくるはずです。|If we cut prices, customers should come back.
+senpai|一時的にはね。でも、利益が出なくなるわ。|For a while. But we’d stop making a profit.
+dai:a|では、このまま客が減るのを見ていろと？|So we should just watch customers leave?
+senpai:c|そうは言っていない。質で勝負すべきだと言っているの。|I’m not saying that. I’m saying we should compete on quality.
+?女の人の主張はどれか。|値下げではなく 質を 高めるべきだ|すぐに 値下げすべきだ|何も しなくて いい|質で勝負する: to compete on quality.
+/
+dai:p|しかし、質を上げるには時間がかかります。|But raising quality takes time.
+senpai|だから、今ある商品の良さをもっと伝えるのよ。|So we tell people more about how good our products already are.
+dai:h|なるほど。使った人の声を紹介しましょうか。|I see. Shall we share what users say?
+senpai:h|それ、いいわね。やっと意見が合った。|I like that. At last we agree.
+?二人は何をすることにしたか。|使った 人の 声を 紹介する|値段を 下げる|新しい 商品を 作る|やっと意見が合った: finally of one mind.
+@181+ toori|yui,ken|自転車の事故|A bicycle accident
+ken:?|大丈夫ですか！けがは？|Are you all right? Are you hurt?
+yui:s|擦りむいただけです。急に犬が飛び出してきて。|Only a graze. A dog suddenly ran out.
+ken|一応、病院で診てもらったほうがいいですよ。|You should have it looked at, just in case.
+yui:p|大げさですよ。血も止まりましたし。|You’re exaggerating. The bleeding has stopped.
+?事故の原因は何か。|犬が 急に 出てきた|道が 暗かった|車が 来た|飛び出してくる: to dart out.
+/
+ken|頭を打っていたら、後から痛むこともあります。|If you hit your head, it can hurt later.
+yui:?|あ、そういえば、少し打ったかも……。|Oh, now you mention it, I may have knocked it a little…
+ken:!|すぐ行きましょう！|Let’s go at once!
+yui:h|……心配してくれる人がいるって、いいですね。|…It’s nice to have someone who worries about you.
+?男の人が病院を勧める理由は何か。|後で 症状が 出る ことが あるから|血が 止まらないから|近くに あるから|後から痛む: the pain comes later.
+@183+ daigaku|sensei,ken|読書のすすめ|In praise of reading
+sensei|最近の学生は、本を読まないと嘆く人が多い。|Many people lament that students no longer read.
+sensei:c+|しかし、私はそうは思いません。|But I don’t think so.
+ken:p|読む量は増えている、ということですか。|You mean the amount we read is growing?
+sensei|画面の文字も含めれば、昔よりずっと多いんです。|Counting words on screens, it’s far more than it was.
+?先生の意見はどれか。|学生は 昔より 多くの 文字を 読んでいる|学生は 全く 読まない|画面で 読むのは よくない|しかし shows that his own view starts here.
+/
+ken|では、問題はないんでしょうか。|Then is there no problem?
+sensei|いや、長い文章を我慢して読む力は落ちています。|No, the stamina to read long texts has declined.
+ken:s|耳が痛いです。|That hits home.
+sensei:h|まずは、この三百ページの本からどうぞ。|You could start with this three-hundred-page book.
+?「耳が痛い」とは、ここではどういう意味か。|自分の ことを 言われて つらい|音が うるさい|耳の 病気だ|耳が痛い: hard to hear because it’s true of you.
+@185+ mise|clerk,ken|注文の間違い|The wrong order
+ken|白を頼んだのに、黒が届いたんですが。|I ordered white, but black arrived.
+clerk:b|大変ご迷惑をおかけしました。注文番号をお願いできますか。|We’re very sorry for the trouble. Could I have the order number?
+ken|はい。……あれ、注文書にも「黒」とあります。|Yes. …Oh, it says “black” on the order form too.
+clerk:p|こちらの控えでも、黒になっております。|Our copy also says black.
+?間違いの原因は何か。|男の人が 黒を 注文していた|店が 色を 間違えた|番号が 違っていた|控え: the shop’s own copy.
+/
+ken:b|私の間違いですね。申し訳ありません。|It’s my mistake, then. I’m sorry.
+clerk:h|未使用でしたら、交換いたしますよ。|If it’s unused, we’ll exchange it.
+ken:h|本当ですか。送料は払います。|Really? I’ll pay the postage.
+clerk|恐れ入ります。では、白をお送りいたします。|Thank you. Then we’ll send you the white one.
+?交換の条件は何か。|使っていない こと|送料を 店が 払う こと|一週間 待つ こと|未使用: not yet used.
+@187+ heya|haha,girl|習い事をやめたい|I want to stop lessons
+girl:s|お母さん、ピアノをやめてもいい？|Mum, may I give up the piano?
+haha:p|あんなに好きだったのに、どうしたの。|You loved it so much. What’s the matter?
+girl|いくら練習しても、うまく弾けないんだもん。|However much I practise, I can’t play well.
+haha|じゃあ、発表会が終わるまで続けてみたら？|Then why not go on until the recital is over?
+?女の子がやめたい理由は何か。|上手に ならないから|先生が 厳しいから|時間が ないから|いくら～ても: no matter how much.
+/
+girl:?|弾けた！最後まで間違えずに弾けた！|I did it! I played to the end without a mistake!
+haha:h|すばらしかったわよ。それで、やめるの？|You were wonderful. So, are you giving up?
+girl:h|やめない。次はもっと難しい曲にする。|No. I’ll do a harder piece next.
+haha:c|そう言うと思って、もう楽譜を買ってあるわ。|I thought you’d say that. I’ve already bought the music.
+?お母さんは最初から何を予想していたか。|女の子が 続けたく なる こと|女の子が やめる こと|女の子が 失敗する こと|買ってある: bought and waiting.
+@189+ washitsu|sensei,yui|紙を作る|Making paper
+yui:h|和紙は薄いのに、本当に丈夫ですね。|Japanese paper is so thin, yet really strong.
+sensei|繊維が長いからです。千年もつとも言われます。|Because the fibres are long. They say it lasts a thousand years.
+yui:p|機械で作った紙とは、そんなに違うんですか。|Is it so different from machine-made paper?
+sensei|機械の紙は、百年もすれば黄色くなります。|Machine paper turns yellow in a hundred years or so.
+?和紙が丈夫なのはなぜか。|繊維が 長いから|厚いから|機械で 作るから|からです gives the reason straight away.
+/
+yui|作る人が減っていると聞きましたが。|I’ve heard there are fewer and fewer makers.
+sensei:s|ええ。冬の冷たい水での作業ですからね。|Yes. It’s work in cold winter water, you see.
+yui:*|私にも、できるでしょうか。|Do you think I could do it?
+sensei:h|まずは一枚。明日の朝四時に来なさい。|One sheet to start with. Come at four tomorrow morning.
+?作る人が減っている理由は何だと考えられるか。|仕事が 厳しいから|紙が 売れないから|道具が ないから|冷たい水での作業ですから: the reason is implied.
+@191 koen|mei,senpai|送別会|The farewell
+mei:s|先輩が辞めるなんて、寂しくなります。|I’ll miss you. I can’t believe you’re leaving.
+senpai:h|あなたなら大丈夫。教えることはもうないわ。|You’ll be fine. I’ve nothing left to teach you.
+mei|先輩のおかげで、ここまで来られました。|It’s thanks to you that I’ve come this far.
+senpai|これからは、あなたが後輩を育てる番よ。|From now on it’s your turn to bring on the new people.
+mei:h|はい。まずは、泣かないで見送ります。|Yes. First, I’ll see you off without crying.
+?先輩が女の人に伝えたかったことは何か。|今度は 後輩を 教えてほしい|一緒に 辞めてほしい|もっと 早く 相談してほしい|～番: one’s turn.
+?女の人は先輩に対してどう思っているか。|感謝している|怒っている|安心している|～のおかげで expresses thanks.
+@193+ heya|oba,girl|祖母の話|Grandmother’s story
+girl|おばあちゃん、戦争のころの話を聞かせて。|Grandma, tell me about the time of the war.
+oba:s|つらい話だけれど、聞いてくれるかい。|It’s a painful story, but will you listen?
+girl|うん。学校で、語り継ぐことが大切だと習ったの。|Yes. At school we learned that it matters to pass it on.
+oba|そうだね。忘れられることこそが、一番怖いからね。|You’re right. Being forgotten is the most frightening thing of all.
+?祖母が最も恐れていることは何か。|戦争が 忘れられる こと|話を 笑われる こと|学校へ 行けなく なる こと|こそ singles out 忘れられること.
+/
+oba|姉は、折り鶴をたくさん折っていたよ。|My sister used to fold a great many paper cranes.
+girl|その鶴、今もあるの？|Do you still have them?
+oba:h|一羽だけね。これは、あなたに預けよう。|Just one. I’ll entrust it to you.
+girl|大事にする。いつか、私も子供に話すね。|I’ll take care of it. One day I’ll tell my children too.
+?女の子は祖母から何を引き継ぐことになったか。|折り鶴と、その 話|昔の 家|学校の 本|預ける is to entrust. She takes on both the crane and the telling.
+@195+ kaigi|bucho,senpai|不祥事の対応|Responding to a scandal
+senpai:b|今回のデータ流出、弁解の余地もございません。|As for this data leak, we have no excuse whatever.
+bucho|公表を遅らせたところで、傷が深くなるだけだ。|Even if we delay the announcement, it will only deepen the wound.
+senpai|では、本日中に会見を開くということで。|Then we’ll hold a press conference today.
+bucho|ああ。包み隠さず話すことだ。|Yes. We must speak without hiding anything.
+?部長はなぜ公表を急ぐのか。|遅らせても 状況が 悪く なるだけだから|記者に 知られていないから|原因が 分かっていないから|～たところで: even if we did, it would do no good.
+/
+bucho:p|記者から厳しい質問が出るだろうな。|I expect we’ll face hard questions from the press.
+senpai|言い訳がましい答えだけは避けましょう。|Let’s avoid any answer that sounds like an excuse.
+bucho|責任は私が取る。それが上に立つ者の務めだ。|I’ll take responsibility. That’s the duty of the one in charge.
+senpai:c|部長お一人に負わせるわけには参りません。|We can’t let you bear it alone, sir.
+?女の人の気持ちに最も近いのはどれか。|自分も 責任を 分かち合いたい|部長だけが 悪い|会見を やめたい|～わけには参りません is the humble form of わけにはいかない.
+@197+ mirai|neo,robo|配達ロボット|The delivery robot
+robo|お届け物です。受け取りのサインをお願いいたします。|A delivery for you. Please sign for it.
+neo:p|頼んだ覚えはないんだけど。|I don’t recall ordering anything.
+robo|昨夜二時に、お客様ご自身がご注文なさいました。|You placed the order yourself at two last night.
+neo:s|……寝ぼけていたのか。で、何を買ったんだ、私は。|…I must have been half asleep. So what did I buy?
+?男の人はなぜ驚いているのか。|注文した ことを 覚えていないから|品物が 壊れていたから|ロボットが 話したから|～た覚えはない: I have no memory of doing it.
+/
+robo|「早く寝る方法」という本が、十二冊です。|Twelve copies of a book called “How to Get to Sleep Early”.
+neo:?|十二冊も！返品はできるのか。|Twelve! Can I return them?
+robo|未開封に限り、八日以内でしたら承ります。|Only unopened, and within eight days.
+neo:c|一冊だけ残そう。どうやら必要らしい。|I’ll keep just one. It seems I need it.
+?返品の条件に合うのはどれか。|開けていない 本を 一週間後に 返す|読んだ 本を 三日後に 返す|開けていない 本を 十日後に 返す|未開封に限り: unopened only, and 八日以内, within eight days.
+@199+ toori|oba,dai|商店街の行方|The future of the arcade
+oba:s|大型店ができてからというもの、客足が遠のいてねえ。|Ever since the big store opened, customers have drifted away.
+dai|閉めた店も、一軒や二軒ではありませんね。|And it isn’t just one or two shops that have closed.
+oba|値段では、とうてい太刀打ちできないからね。|We can’t possibly compete on price.
+dai|ならば、ここならではの良さで勝負しましょう。|Then let’s compete with what only this place has.
+?商店街が苦しくなったきっかけは何か。|大型店が できた こと|値段を 上げた こと|道が 広く なった こと|～てからというもの: ever since then, everything has changed.
+/
+dai|例えば、店主に料理を習える会はどうでしょう。|How about classes where people can learn cooking from the shopkeepers?
+oba:h|漬物なら、五十年の年季が入っているよ。|If it’s pickles, I’ve fifty years’ experience.
+dai:*|それですよ！ネットでは買えない価値です。|That’s it! That’s something you can’t buy online.
+oba:c|ただし、私の授業は厳しいよ。|But mind you, my lessons are strict.
+?男の人が考える「価値」とは何か。|店の 人から 直接 学べる こと|値段が 安い こと|品物の 種類が 多い こと|～ならでは and ネットでは買えない point to the same thing.
+@201+ daigaku|sensei,mei|査読の結果|The referee’s report
+mei:s|論文が、また不採用になってしまいました。|My paper has been rejected again.
+sensei|査読者の指摘は、もっともなのかね。|Are the referee’s points fair?
+mei|手厳しいですが、的を射ていると言わざるを得ません。|They’re harsh, but I have to admit they’re on target.
+sensei:h|それなら幸運だ。ただで教えてもらえたのだから。|Then you’re lucky. You were taught for free.
+?女の人は指摘をどう受け止めているか。|厳しいが 正しい|間違っている|分かりにくい|的を射る: to hit the mark.
+/
+mei:p|先生も、不採用になったことがおありですか。|Have you ever been rejected, Professor?
+sensei:c|数え上げたらきりがない。壁に貼ってあるよ。|If I started counting I’d never stop. They’re on my wall.
+mei:?|これ、全部ですか！|All of these?!
+sensei:h|おかげで、壁紙を買わずに済んだ。|Thanks to them, I never had to buy wallpaper.
+?先生が壁の話をしたのは何のためか。|失敗は 珍しくないと 励ますため|部屋を 自慢するため|論文を 読ませるため|きりがない: there’s no end to it. He makes light of failure to cheer her up.
+@203+ ofisu|senpai,dai|取引先からのお叱り|A client’s complaint
+dai:s|先方を怒らせてしまいました。連絡が遅れたばかりに。|I’ve angered the client, all because I got in touch late.
+senpai|一報入れてさえいれば、済んだ話ね。|One word from you and it would never have happened.
+dai:b|返す言葉もありません。|I’ve nothing to say for myself.
+senpai|謝罪は早いに越したことはないわ。今から伺いましょう。|The sooner we apologise, the better. Let’s go now.
+?相手が怒った原因は何か。|連絡が 遅かった こと|値段を 上げた こと|約束の 日を 忘れた こと|～ばかりに: simply because of that one thing.
+/
+dai|電話ではなく、直接ですか。|In person, not by phone?
+senpai|こういう時こそ、足を運ぶことに意味があるの。|It’s at times like this that going there means something.
+dai:p|手土産は、どうしましょう。|What about a gift?
+senpai:c|まず頭を下げる。お菓子はその後よ。|First you bow. The sweets come after.
+?先輩が直接行くことにしたのはなぜか。|誠意が 伝わると 考えたから|電話が つながらないから|近くに あるから|足を運ぶ: to take the trouble of going oneself.
+@205+ byoin|doc,chichi|薬との付き合い方|Living with medicine
+chichi:p|症状が治まったので、薬をやめてもいいでしょうか。|My symptoms have settled. May I stop the medicine?
+doc|自己判断でやめるのは、禁物です。|Stopping on your own judgement is out of the question.
+chichi|もう何ともないんですが。|But I feel perfectly fine.
+doc|薬が効いていればこそ、何ともないんですよ。|You feel fine precisely because the medicine is working.
+?医者が薬を続けるように言う理由は何か。|今 調子が いいのは 薬の おかげだから|薬が 余っているから|症状が ひどいから|～ばこそ: only because.
+/
+chichi:s|一生飲み続けることになるんでしょうか。|Will I have to take it all my life?
+doc|数値次第では、徐々に減らせます。|Depending on your figures, we can reduce it gradually.
+chichi:h|では、食事にも気を配ります。|Then I’ll watch what I eat as well.
+doc:c|その言葉、奥様にもお伝えしておきます。|I’ll pass those words on to your wife.
+?薬を減らせるかどうかは、何によって決まるか。|検査の 数値|本人の 希望|薬の 値段|～次第では: depending on.
+@207+ koen|yui,mei|初日の出|The first sunrise
+yui:s|寒い。まだ真っ暗じゃない。|It’s freezing. It’s still pitch dark.
+mei|日の出は六時五十分。あと一時間の辛抱よ。|Sunrise is at ten to seven. Just one more hour to bear.
+yui:p|去年は寝坊して、見ずじまいだったよね。|Last year we overslept and never got to see it.
+mei|だから今年は、寝ないで来たんじゃない。|That’s why we came without sleeping this year.
+?二人は去年、初日の出を見たか。|見なかった|見た|途中から 見た|～ずじまい: ended up never doing it.
+/
+yui|空が白んできた。いよいよだね。|The sky’s growing light. Here it comes.
+mei:p|……ねえ、あっちが東よね。|…Hey, east is that way, isn’t it?
+yui:?|うそ、私たち、西を向いていたの？|No! We were facing west?
+mei:h|振り返ってみて。きれいよ。|Turn round. It’s beautiful.
+?二人は何を間違えていたか。|見る 方角|時間|日にち|西を向いていた: they were facing west.
+@209+ jinja|dai,oba|階段を上る|Climbing the steps
+dai:s|まだ半分ですか。息も絶え絶えです。|Only halfway? I can hardly breathe.
+oba:h|若いのに、だらしがないねえ。|So young, and so feeble!
+dai:?|おばあさんは、毎日上っていらっしゃるんですか。|Do you climb up here every day?
+oba|雨の日も風の日も、欠かしたことはないよ。|Rain or wind, I’ve never missed a day.
+?おばあさんについて正しいのはどれか。|毎日 休まずに 上っている|晴れた 日だけ 上る|初めて 上る|欠かす: to miss. She never has.
+/
+dai|何か、願いがおありなんですか。|Is there something you’re praying for?
+oba|いや。上れることへのお礼を言いに来るだけさ。|No. I only come to say thank you that I still can.
+dai:h|……頭が下がります。|…I’m full of admiration.
+oba:c|下げるなら、神様の前でね。あと四百段。|If you’re bowing, save it for the gods. Four hundred steps to go.
+?「頭が下がる」とは、ここではどういう意味か。|深く 感心する|とても 疲れる|恥ずかしく なる|頭が下がる: to feel deep respect.
+@211+ mise|clerk,mei|契約の落とし穴|The small print
+clerk|こちらのプランですと、初年度は半額でございます。|With this plan, the first year is half price.
+mei:p|二年目以降は、どうなるんでしょうか。|What about from the second year?
+clerk|通常料金となります。途中解約には手数料がかかります。|The normal price applies. There’s a fee for cancelling early.
+mei|つまり、最初だけ安いというわけですね。|In other words, it’s only cheap at the beginning.
+?このプランについて正しいのはどれか。|二年目から 料金が 上がる|ずっと 半額だ|いつでも 無料で やめられる|初年度は: は limits it to the first year.
+/
+mei|解約の手数料は、おいくらですか。|How much is the cancellation fee?
+clerk:s|……一万円でございます。小さく書いてございますが。|…Ten thousand yen. It’s written, in small print.
+mei:c|大きく書いていただきたかったです。|I would have liked it in large print.
+mei+|今日のところは、結構です。|I’ll leave it for today.
+?女の人は最後にどうしたか。|契約しなかった|契約した|解約した|今日のところは結構です: a polite but firm no.
+@213+ lab|mei,sensei|芸術とは何か|What is art?
+mei:p|この作品、ただの石にしか見えないのですが。|To me this work looks like nothing but a stone.
+sensei|見る人に考えさせる。それが作者の狙いだろう。|It makes the viewer think. That must be the artist’s aim.
+mei|分からないこと自体に、意味があると？|You mean not understanding has meaning in itself?
+sensei:h|そうとも。君はもう五分も石を見ているじゃないか。|Exactly. You’ve been looking at a stone for five minutes.
+?先生によると、作者の狙いは何か。|見る 人に 考えさせる こと|石の 種類を 教える こと|美しい 物を 作る こと|使役 考えさせる: to make someone think.
+/
+mei:h|そう言われると、奥が深く見えてきました。|Now that you say so, it begins to look profound.
+clerk:b|失礼します。その石、片付けますね。|Excuse me. I’ll clear that stone away.
+mei:?|えっ、作品ではないんですか！|What, it isn’t a work of art?
+sensei:c|……ドアを押さえるための石だったか。|…So it was a doorstop.
+?石の正体は何だったか。|ドアを 止める 物|有名な 作品|研究の 材料|押さえるための: for holding the door.
+@215+ kafe|dai,yui|会社を起こす|Starting a company
+dai|会社を起こそうと思う。失敗を恐れていては始まらない。|I’m going to start a company. You get nowhere by fearing failure.
+yui:p|資金の当てはあるの？|Have you any prospect of funding?
+dai|貯金をはたけば、半年は持ちこたえられる。|If I spend all my savings, I can hold out for six months.
+yui|半年後のことも、考えておくに越したことはないわ。|You’d do well to think about after that, too.
+?男の人の資金について正しいのはどれか。|半年分しか ない|全く 心配ない|銀行から 借りた|持ちこたえる: to hold out.
+/
+dai:p|反対されるかと思っていたよ。|I thought you’d be against it.
+yui|反対したところで、やめる人じゃないでしょう。|You’re not one to stop even if I were.
+dai:h|さすが、よく分かっている。|You know me well.
+yui:c|その代わり、社長は私よ。|In return, I’ll be the president.
+?女の人が反対しないのはなぜか。|言っても むだだと 知っているから|成功すると 信じているから|お金が あるから|～たところで: even if I objected, it’d be no use.
+@217+ mirai|neko,neo|記憶を売る店|The memory shop
+neko|要らない記憶、高く買い取ります。いかがですか。|We pay well for memories you don’t need. Interested?
+neo:p|失敗した記憶でも、買ってもらえるのか。|Will you even buy memories of failure?
+neko:h|むしろ、失敗のほうが値が張るんですよ。|If anything, failures fetch a higher price.
+neo:?|そんなものを、だれが欲しがるんだ。|Who on earth wants those?
+?店で高く売れるのはどんな記憶か。|失敗の 記憶|楽しい 記憶|子供の ころの 記憶|値が張る: to be expensive.
+/
+neko|失敗したことのない人たちです。学べませんからね。|People who have never failed. They can’t learn, you see.
+neo:c|……なるほど。それなら、売るのはやめておこう。|…I see. In that case, I won’t sell.
+neko:p|おや、よろしいんですか。|Oh, are you sure?
+neo:h|そんなに価値があるなら、自分で使うさ。|If they’re worth that much, I’ll use them myself.
+?男の人が売らないことにしたのはなぜか。|失敗の 価値に 気づいたから|値段が 安いから|店を 信用できないから|そんなに価値があるなら: if they’re so valuable.
+@219+ washitsu|sensei,ken|刀鍛冶の教え|The swordsmith’s lesson
+ken|弟子にしていただけないでしょうか。|Would you take me on as your apprentice?
+sensei|三年は、炭を切るだけだ。それでもか。|For three years you’ll only cut charcoal. Even so?
+ken:?|三年も、刀に触れられないんですか。|I can’t touch a sword for three years?
+sensei|炭も切れぬ者に、鉄が分かるはずもない。|One who can’t even cut charcoal could never understand iron.
+?最初の三年間、弟子は何をするか。|炭を 切る|刀を 作る|鉄を 買う|～ぬ is the old form of ～ない: 切れぬ, cannot cut.
+/
+ken:s|今日で三年になります。一日も休みませんでした。|It’s three years today. I haven’t missed one day.
+sensei:h|そうか。では、この音を聞いてみろ。|I see. Then listen to this sound.
+ken:*|……鉄が、まだ早いと言っています！|…The iron says it’s too soon!
+sensei|その耳は、炭が育ててくれたのだ。|It’s the charcoal that gave you those ears.
+?師匠が炭を切らせた本当の目的は何か。|感覚を 育てる こと|炭を 節約する こと|やめさせる こと|炭が育ててくれた: the charcoal did the teaching.
+@221+ toori|n,mei,ken|城の修理|Repairing the castle
+n|お知らせ　天守は修理のため、三月末まで立ち入りをお断りいたします。庭園は通常どおり公開しております。|Notice: The keep is closed to visitors for repairs until the end of March. The gardens are open as usual.
+ken:s|はるばる来たのに、中に入れないとは。|To come all this way and not be able to go in!
+mei|でも、庭園は見られるようですよ。|But it seems we can see the gardens.
+?今、見られるのはどこか。|庭園|天守|どちらも 見られない|通常どおり: as usual.
+/
+ken:p|足場に囲まれた城なんて、がっかりですね。|A castle covered in scaffolding is a let-down.
+mei:h|見方を変えれば、五十年に一度しか見られない姿ですよ。|Look at it another way: it’s a sight you get once in fifty years.
+ken:?|そう言われてみれば、貴重ですね。|Put like that, it’s rare indeed.
+mei:!|写真、撮りましょう！|Let’s take a photo!
+?女の人は修理中の城をどう考えているか。|めったに 見られない|見る 価値が ない|早く 直すべきだ|五十年に一度: once in fifty years.
+@223+ densha|yui,dai|海を渡る電車|The train over the sea
+yui:h|見て、渦が巻いている。すごい迫力。|Look, whirlpools. How powerful.
+dai:s|見たいのは山々だけど、高い所は苦手で。|I’d love to look, but I can’t bear heights.
+yui:p|じゃあ、どうして窓側に座ったの。|Then why did you sit by the window?
+dai|君に譲ろうと言いそびれたんだ。|I missed my chance to offer it to you.
+?男の人が外を見ないのはなぜか。|高い 所が 怖いから|海が 嫌いだから|眠いから|～のは山々だが: much as I’d like to.
+/
+yui|代わってあげる。目を閉じていて。|I’ll swap with you. Keep your eyes shut.
+dai:b|恩に着るよ。|I’m in your debt.
+yui:*|あっ、イルカ！今、跳ねた！|Oh, a dolphin! It just jumped!
+dai:!|どこ！……うわあ、高い！|Where! …Aah, so high!
+?男の人はなぜ目を開けたのか。|イルカが 見たかったから|橋を 渡り終えたから|席を 代わったから|His curiosity beat his fear.
+@225+ hoteru|clerk,bucho|予約の行き違い|A misunderstanding
+bucho:a|海側の部屋を頼んだはずだが。|I’m sure I asked for a room facing the sea.
+clerk:b|申し訳ございません。手違いがあったようでございます。|I’m very sorry. There seems to have been a slip.
+bucho|今夜は接待なんだ。何とかならないか。|I’m entertaining clients tonight. Can’t you do something?
+clerk|貸し切りの船でのお食事は、いかがでしょうか。|How about dinner on a private boat?
+?ホテルは代わりに何を提案したか。|船での 食事|別の 日の 予約|料金の 返金|貸し切り: reserved for one party alone.
+/
+bucho:h|海側どころか、海の上というわけか。|Not just facing the sea but on it, you mean.
+clerk|夜景を独り占めなさっていただけます。|You’ll have the night view all to yourselves.
+bucho|災い転じて福となす、だな。|A blessing in disguise, as they say.
+clerk:s|ただ、船酔いなさる方はいらっしゃいませんか。|Only, does anyone in your party get seasick?
+?「災い転じて福となす」とはどういう意味か。|悪い ことが よい 結果に なる|悪い ことが 続く|よい ことは 長く 続かない|転じる: to turn. Misfortune turns into fortune.
+@227+ washitsu|sensei,mei|酒造りの冬|Sake in winter
+sensei|米と水だけだからこそ、ごまかしが利かない。|It’s only rice and water, so there’s no way to cheat.
+mei|温度の管理は、今も勘に頼るんですか。|Do you still rely on instinct for the temperature?
+sensei|計器は使う。だが、最後に決めるのは鼻だ。|We use instruments. But it’s the nose that decides in the end.
+mei:h|機械と人の、いいとこ取りですね。|The best of machine and man, then.
+?酒造りについて正しいのはどれか。|計器も 人の 感覚も 使う|計器だけを 使う|勘だけに 頼る|いいとこ取り: taking the best of both.
+/
+mei:p|後継ぎの方は、いらっしゃるんですか。|Do you have someone to follow you?
+sensei:s|息子は東京でね。継ぐ気はないらしい。|My son’s in Tokyo. He doesn’t seem to want to.
+dai:b|親父、ただいま。会社、辞めてきた。|Dad, I’m home. I’ve quit my job.
+sensei:?|……ばか者。酒が、しょっぱくなるだろうが。|…You fool. You’ll make the sake salty.
+?最後の言葉から、師匠の気持ちはどう読み取れるか。|うれしくて 泣いている|怒っている|酒の 味を 心配している|Salty from tears: he hides his joy behind a scolding.
+@229+ koen|boy,sensei|最後の試合|The last match
+boy:s|負けた……。三年間の努力が、水の泡だ。|We lost… Three years of effort, gone to nothing.
+sensei|本当に、何も残らなかったのか。|Did nothing really remain?
+boy:p|勝たなければ、意味がないじゃないですか。|If you don’t win, there’s no point, is there?
+sensei|それなら、なぜみんな泣いているんだ。|Then why is everyone crying?
+?男の子は最初、何が無駄になったと思っていたか。|三年間の 努力|試合の 時間|先生の 言葉|水の泡: come to nothing.
+/
+boy|……一緒に、もっとやりたかったからです。|…Because we wanted to go on playing together.
+sensei:h|そう思える仲間ができた。それが残ったものだ。|You’ve made friends you feel that way about. That’s what remains.
+boy:h|先生、もう一度だけ、キャッチボールしませんか。|Sir, shall we play catch, just once more?
+sensei:!|よし、来い！|Right, come on!
+?先生が伝えたかったことは何か。|仲間を 得た ことに 価値が ある|次は 勝つべきだ|泣いては いけない|残ったもの: what is left, namely the 仲間.
+@231+ eki|ekiin,ken|空港での呼び出し|Paged at the airport
+n|お客様にご案内申し上げます。大阪行き三〇二便は、強風のため、出発を一時間見合わせております。|Attention please. Flight 302 to Osaka is delayed by one hour because of strong winds.
+ken:p|会議に間に合うかどうか、瀬戸際です。|It’s touch and go whether I’ll make the meeting.
+ekiin|お急ぎでしたら、新幹線への振り替えも承ります。|If you’re in a hurry, we can transfer you to the bullet train.
+?飛行機が遅れている理由は何か。|風が 強いから|雪が 降っているから|機械が 壊れたから|強風のため.
+/
+ken|新幹線だと、何時に着きますか。|What time would the bullet train get in?
+ekiin|三時二十分でございます。飛行機なら二時半の見込みです。|Three twenty. By plane, probably half past two.
+ken|会議は三時からなので、風がやむのを祈ります。|The meeting’s at three, so I’ll pray for the wind to drop.
+ekiin:h|私どもも、祈っております。|We’re praying too.
+?男の人が飛行機を待つことにしたのはなぜか。|新幹線では 会議に 間に合わないから|新幹線は 高いから|風が やんだから|3:20 is after the meeting starts at 3:00.
+@233+ toori|yui,mei|食い倒れの街|Eat till you drop
+yui:*|たこ焼き、お好み焼き、串カツ。次はどれにする？|Octopus balls, okonomiyaki, skewers. Which next?
+mei:s|まだ食べるの？もう一口たりとも入らないわ。|You’re still eating? I couldn’t manage one more bite.
+yui:h|甘い物は別腹って言うじゃない。|They say there’s a separate stomach for sweets.
+mei:c|あなたの場合、別腹がいくつあるのよ。|In your case, how many are there?
+?「一口たりとも入らない」とは、どういう状態か。|おなかが いっぱいだ|まだ 足りない|気分が 悪い|一口たりとも…ない: not even one mouthful.
+/
+yui:?|あれ、財布が軽い。もう千円しかない。|Huh, my purse is light. Only a thousand yen left.
+mei|食い倒れとは、よく言ったものね。|“Eat till you’re ruined”: how true.
+yui:p|電車賃、貸してくれる？|Will you lend me the train fare?
+mei:h|歩いて帰りましょう。その分、消化できるわ。|Let’s walk home. It’ll help you digest.
+?歩いて帰ることにした理由として考えられるのはどれか。|お金が なく、運動にも なるから|電車が 止まったから|家が 近いから|その分: by that much. No fare, and good exercise.
+@235+ kaigi|senpai,bucho|技術か人か|Technology or people?
+bucho|受付を無人化すれば、人件費は大幅に浮く。|If we automate reception, we’ll save a lot on staff costs.
+senpai:p|効率もさることながら、印象も軽視できません。|Efficiency matters, but we can’t make light of the impression we give.
+bucho|客は、待たされるのを何より嫌うものだ。|What customers hate above all is being kept waiting.
+senpai|困った時に人がいない。それも同じくらい嫌われます。|No one there when you’re in trouble. They hate that just as much.
+?女の人の考えに合うのはどれか。|人が いる ことも 大切だ|効率は 要らない|すぐに 無人化すべきだ|AもさることながらB: A, yes, but B as well.
+/
+bucho|では、機械を入れた上で、一人は残すか。|Then shall we install machines and still keep one person?
+senpai:h|それが落としどころかと思います。|I think that’s a fair compromise.
+bucho|だれに頼むかが、悩みどころだな。|Whom to ask is the tricky part.
+senpai:c|部長がなさってはいかがですか。笑顔の練習から。|Why not you, sir? Starting with practising your smile.
+?「落としどころ」とは、ここではどういう意味か。|双方が 納得できる 点|失敗しやすい 点|値段を 下げる 点|落としどころ: where a settlement can be reached.
+@237+ koen|ken,oba|鹿との約束|A deal with the deer
+ken:?|鹿にお辞儀をされました！|A deer bowed to me!
+oba:h|せんべいを持っているからですよ。|That’s because you’re holding crackers.
+ken|礼儀正しいんですね。人間も見習うべきです。|How polite. People should learn from them.
+oba:c|さあ、それはどうでしょう。|Well, I wonder about that.
+?鹿がお辞儀をしたのはなぜか。|せんべいが 欲しいから|人が 好きだから|挨拶を 習ったから|せんべいを持っているから.
+/
+ken:!|うわっ、地図を食べられた！|Aah, it’s eaten my map!
+oba|せんべいがなくなった途端、この通りです。|The moment the crackers run out, this is what you get.
+ken:s|礼儀も、現金なものですね。|So their manners are a matter of self-interest.
+oba:h|道なら、私がご案内しましょう。お辞儀は結構ですよ。|I’ll show you the way. No need to bow.
+?「現金な」とは、ここではどういう意味か。|自分の 得に なる 時だけ 態度が よい|お金を たくさん 持っている|正直で まじめだ|現金な: changing one’s attitude for gain.
+@239+ jinja|mei,dai|散る桜|Falling blossom
+mei|満開の時期を逃したと嘆く人もいるけれど。|Some people lament having missed the full bloom.
+dai|散り際こそ美しい、という見方もありますね。|Others say it’s loveliest as it falls.
+mei|限りがあるからこそ、目に焼き付けたくなる。|Because it has an end, we want to burn it into memory.
+dai:h|それで、写真を撮る手が止まっていたんですね。|So that’s why you’d stopped taking photos.
+?二人は散る桜についてどう考えているか。|終わりが あるから 美しい|満開で なければ 見る 価値が ない|写真に 残すべきだ|からこそ and 散り際こそ both stress the ending.
+/
+mei:s|……違うの。電池が切れただけ。|…No. My battery’s just run out.
+dai:?|今の感動を返してください。|Give me back the feeling I just had.
+mei:h|でも、おかげで自分の目で見られたわ。|But thanks to that, I saw it with my own eyes.
+dai|それも、けがの功名ですね。|A lucky accident, then.
+?写真を撮らなかった本当の理由は何か。|電池が なかったから|感動したから|写真が 嫌いだから|けがの功名: something good that comes of a mishap.
+@241+ washitsu|oba,yui|着物を受け継ぐ|Handing down a kimono
+oba|この着物は、曽祖母の代から伝わるものなの。|This kimono has come down from my great-grandmother’s day.
+yui:?|百年も前の物とは思えない鮮やかさですね。|The colours are so vivid you’d never think it was a hundred years old.
+oba|手入れさえ怠らなければ、孫の代まで着られるわ。|As long as you look after it, even your grandchildren can wear it.
+yui:s|私なんかが着て、よろしいんでしょうか。|Is it really all right for someone like me to wear it?
+?着物を長く着るために必要なことは何か。|手入れを 続ける こと|着ない こと|色を 染め直す こと|～さえ～なければ: provided you never neglect it.
+/
+oba:h|しまい込んでおくほうが、着物に失礼ですよ。|It’s ruder to the kimono to keep it shut away.
+yui:*|では、大切に着させていただきます。|Then I’ll wear it with great care.
+oba:c|そのかわり、今日はカレーを食べないこと。|In return, no curry today.
+yui:s|……お昼、もう頼んでしまいました。|…I’ve already ordered it for lunch.
+?おばあさんがカレーを禁じたのはなぜか。|着物が 汚れると 困るから|体に 悪いから|時間が ないから|A stain would be a disaster: she leaves it unsaid.
+@243+ densha|dai,mei|隣の席の人|The person in the next seat
+dai:p|隣の人、ずっと肩に寄りかかって寝ていて。|The person next to me keeps sleeping on my shoulder.
+mei|起こせばいいじゃない。|Why not just wake them?
+dai|気持ちよさそうで、起こすに起こせないんだ。|They look so comfortable that I can’t bring myself to.
+mei:h|お人よしにも程があるわ。|There are limits to being nice.
+?男の人が起こさないのはなぜか。|悪いと 思うから|知り合いだから|声が 出ないから|起こすに起こせない: want to but can’t.
+/
+dai:?|あっ、降りる駅を過ぎた！|Oh, we’ve passed my stop!
+bucho|……ん、よく寝た。おや、君は。|…Mm, I slept well. Oh, it’s you.
+dai:?|社長！|Sir! Mr President!
+bucho:h|肩を借りたな。礼に、昼をごちそうしよう。|I borrowed your shoulder. Let me buy you lunch for it.
+?隣で寝ていたのはだれか。|会社の 社長|知らない 人|女の人の 友達|He cries 社長！ when he sees the face.
+@245+ eki|n,yui,ekiin|特急の忘れ物|Left on the express
+n|落とし物のご案内。お心当たりの方は、駅係員までお申し出ください。保管期間は三日間です。|Lost property: if you think an item may be yours, please speak to station staff. Items are kept for three days.
+yui|一昨日、紙袋を網棚に忘れたのですが。|The day before yesterday I left a paper bag on the rack.
+ekiin|中身をお聞かせ願えますか。|Could you tell me what was in it?
+?女の人は、いつまでに来なければならなかったか。|明日まで|昨日まで|来週まで|Left 一昨日 and kept three days, so there’s still a day to spare.
+/
+yui:s|それが……申し上げにくいのですが。|Well… it’s a little hard to say.
+ekiin:p|確認のためですので、差し支えなければ。|It’s only to confirm, if you don’t mind.
+yui:s|……カエルの、着ぐるみです。|…A frog costume.
+ekiin:h|ございました。三人で、記念写真を撮りました。|We have it. Three of us took a souvenir photo.
+?女の人が言いにくかったのはなぜか。|恥ずかしいから|忘れたから|高価な 物だから|差し支えなければ: if it’s no trouble. She was embarrassed.
+@247+ mirai|neo,neko|空飛ぶ車の渋滞|A jam in the sky
+neo:a|空を飛べば渋滞はないと言ったのは、だれだ。|Who said there’d be no traffic jams if we flew?
+neko:c|皆が同じことを考えた結果です。|It’s the result of everyone thinking the same.
+neo|地上は、がらがらじゃないか。|Look, the ground is empty.
+neko:h|では、降りて走りますか。昔のように。|Then shall we land and drive? As in the old days.
+?空が混んでいるのはなぜか。|皆が 空を 選んだから|事故が あったから|天気が 悪いから|皆が同じことを考えた結果.
+/
+neo:?|地上の景色も、捨てたものじゃないな。|The view from the ground isn’t half bad.
+neko|急がば回れ、ということわざもあります。|There’s a proverb: more haste, less speed.
+neo:h|古い言葉ほど、新しい時代に効く。|The older the saying, the better it works in a new age.
+neko:p|ところで、会議は五分前に始まりました。|By the way, the meeting began five minutes ago.
+?「急がば回れ」の意味はどれか。|急ぐ 時ほど 確かな 道を 選べ|急いで 走れ|遠い 道は 避けよ|急がば = 急げば; 回れ: take the long way round.
+@249+ daigaku|sensei,yui|推薦状|A letter of recommendation
+yui:b|推薦状を書いていただきたく、伺いました。|I’ve come to ask you to write me a recommendation.
+sensei|構わないが、締め切りはいつかね。|I don’t mind, but when is the deadline?
+yui:s|それが、明日の正午でして……。|The thing is, it’s noon tomorrow…
+sensei:p|もっと早く言ってくれれば、念入りに書けたものを。|If only you’d told me sooner, I could have written it with care.
+?先生の気持ちに最も近いのはどれか。|もっと 早く 頼んで ほしかった|書きたくない|明日 書くつもりだ|～ものを: regret at what might have been.
+/
+yui:b|おっしゃる通りです。申し訳ありません。|You’re quite right. I’m sorry.
+sensei|まあいい。「計画性がある」とは書けないがね。|Never mind. I can’t write “she plans well”, though.
+yui:s|……「正直である」では、いかがでしょう。|…How about “she is honest”?
+sensei:h|それなら、喜んで書こう。|That I’ll gladly write.
+?先生は推薦状に何と書くことになりそうか。|正直な 学生だ|計画的な 学生だ|時間を 守る 学生だ|それなら refers to 正直である.
+@251+ ofisu|mei,dai|沈黙の会議|A silent meeting
+mei|今日の会議、だれも発言しませんでしたね。|Nobody spoke at today’s meeting.
+dai|賛成とも反対とも取れる沈黙でした。|A silence you could take for agreement or disagreement.
+mei:p|空気を読みすぎて、何も決まらないのでは。|If we all read the room too much, nothing gets decided.
+dai|出る杭は打たれる、と思っているんでしょう。|They must think the nail that sticks out gets hammered.
+?会議が決まらなかった原因は何か。|皆が 遠慮して 話さなかったから|意見が 対立したから|時間が 足りなかったから|空気を読む: to sense what others feel and hold back.
+/
+mei|次は、紙に書いてもらうのはどうでしょう。|How about having people write it down next time?
+dai:h|名前を書かなければ、本音も出ますね。|If they don’t sign it, we’ll hear what they really think.
+mei:p|……出ました。「会議が長い」が、九割です。|…Here they are. Ninety per cent say “meetings are too long”.
+dai:c|残りの一割は、「眠い」です。|The other ten per cent: “sleepy”.
+?紙に書く方法の良い点は何か。|本当の 意見が 出やすい|時間が かからない|字が 上手に なる|本音: one’s real feelings, as against 建前.
+@253+ heya|haha,chichi|娘の結婚|Our daughter’s wedding
+chichi:s|あんなに小さかったのに、もう嫁に行くとはな。|She was so little, and now she’s getting married.
+haha|あなた、昨日から同じことばかり言っているわ。|You’ve been saying the same thing since yesterday.
+chichi|相手の男、頼りないったらありゃしない。|That fellow of hers is hopelessly unreliable.
+haha:c|私の父も、あなたのことをそう言っていました。|My father said just the same about you.
+?お父さんの今の気持ちに最も近いのはどれか。|寂しい|うれしいだけだ|怒っている|He finds fault with the man because he’ll miss her.
+/
+chichi:?|……お義父さんが？初耳だぞ。|…Your father did? First I’ve heard of it.
+haha:h|でも、最後は「あいつでよかった」と。|But in the end he said, “I’m glad it was him.”
+chichi:s|……そうか。|…Did he.
+haha|あなたもいつか、そう言う日が来ますよ。|One day you’ll say it too.
+?お母さんが昔の話をしたのは何のためか。|夫の 気持ちを 和らげるため|夫を 責めるため|父を 自慢するため|She shows him he was once in the young man’s place.
+@255+ mise|clerk,oba|声で動く家電|Talking appliances
+clerk|話しかけるだけで、部屋の明かりがつきます。|Just speak to it and the lights come on.
+oba:p|私の方言も、分かってくれるかしら。|Will it understand my dialect?
+clerk|学習機能がございますので、使うほどに賢くなります。|It learns, so the more you use it, the cleverer it gets.
+oba:h|うちの夫にも、付けてほしい機能ね。|I wish my husband had that.
+?この製品の特徴はどれか。|使うほど 言葉を 覚える|標準語しか 分からない|明かりしか つけられない|～ほどに: the more… the more.
+/
+oba|試しに。「すまんが、電気をつけてごしない」。|Let’s try. (in dialect) “Sorry, but turn on the light, would you.”
+clerk:?|……音楽が流れ始めました。|…It’s started playing music.
+oba:h|あら、懐かしい歌。この子、気が利くわ。|Oh, an old favourite. This one’s thoughtful.
+clerk:s|故障では、ないかと思いますが……。|I don’t think it’s broken, but…
+?おばあさんはこの製品をどう思ったか。|気に入った|壊れていると 怒った|難しいと 思った|気が利く: considerate. She takes the mistake as a kindness.
+@257+ byoin|doc,mei|休む勇気|The courage to rest
+mei:p|休むと、周りに迷惑をかけてしまうので。|If I take time off, I’ll be a burden to everyone.
+doc|無理をして倒れたら、元も子もありませんよ。|If you push yourself and collapse, you’ll lose everything.
+mei:s|分かってはいるんですが、つい……。|I do know that, but I can’t help it…
+doc|休むのも、仕事のうちと考えてください。|Please think of rest as part of the job.
+?医者が最も伝えたいことは何か。|倒れる 前に 休むべきだ|仕事を 辞めるべきだ|薬を 飲むべきだ|元も子もない: to lose both principal and interest.
+/
+mei|では、一日だけ、思い切って休みます。|Then I’ll be bold and take one day off.
+doc:c|「一日だけ」が、もう無理をしている証拠です。|That “just one day” is proof you’re overdoing it.
+mei:?|……三日、休みます。|…I’ll take three days.
+doc:h|よろしい。診断書には一週間と書いておきます。|Good. I’ll put a week on the certificate.
+?女の人は実際には何日休むことになりそうか。|一週間|一日|三日|The doctor has the last word: 一週間.
+@259+ koen|dai,ken|富士山と雲|Fuji in the clouds
+dai:s|また雲に隠れている。三日通い詰めているのに。|Behind the clouds again. And I’ve come three days running.
+ken|山は逃げません。気長に待ちましょう。|The mountain won’t run away. Let’s wait patiently.
+dai|休みは今日までなんだ。見ずには帰れない。|My holiday ends today. I can’t go home without seeing it.
+ken:h|では、おにぎりでも食べながら。|Then let’s have a rice ball while we wait.
+?男の人が焦っているのはなぜか。|今日が 休みの 最後の 日だから|雨が 降りそうだから|電車が ないから|見ずには帰れない: can’t leave without seeing it.
+/
+ken:!|晴れました！今です、カメラを！|It’s clearing! Now, your camera!
+dai:?|手が米粒だらけで、押せない！|My hands are covered in rice, I can’t press it!
+ken|……また、雲が。|…The clouds are back.
+dai:h|いや、目に焼き付けた。これで十分だ。|No, it’s burned into my memory. That’s enough.
+?男の人は最後にどう感じているか。|写真は ないが 満足している|悔しくて 泣いている|もう 来たくないと 思っている|目に焼き付ける: to fix in one’s memory.
+@261+ jinja|n,mei,girl|立て札|The notice board
+n|この池の魚にえさを与えないでください。与えすぎにより水が汚れ、かえって魚を弱らせることになります。|Please do not feed the fish in this pond. Overfeeding fouls the water and, contrary to intention, weakens them.
+girl:p|おなかがすいてそうなのに、だめなの？|They look hungry. Why can’t I?
+mei|優しさのつもりが、魚を苦しめることもあるのよ。|What’s meant as kindness can make the fish suffer.
+?えさをやってはいけない理由は何か。|水が 汚れて 魚が 弱るから|えさが 高いから|魚が 逃げるから|かえって: on the contrary.
+/
+girl|じゃあ、どうすれば喜んでくれるの？|Then what would make them happy?
+mei:h|ごみを拾って、水をきれいに保つこと。|Picking up litter and keeping the water clean.
+girl:h|分かった。はい、これ、ごみ。|All right. Here, litter.
+mei:?|……それ、私の弁当箱！|…That’s my lunch box!
+?女の人が教えた、魚のためになることは何か。|池を きれいに する こと|えさを 少し やる こと|魚を 持って 帰る こと|保つ: to keep, to maintain.
+@263+ ofisu|senpai,mei|昇進の打診|An offer of promotion
+senpai|課長への昇進の話、受けるつもり？|Do you mean to accept the promotion to section chief?
+mei:p|私には荷が重いのではないかと。|I fear it may be too heavy a burden for me.
+senpai|務まらない人に、声はかからないわよ。|They don’t ask people who aren’t up to it.
+mei:s|部下を叱れる自信がないんです。|I’m not confident I could tell people off.
+?女の人がためらっているのはなぜか。|自分には 難しいと 思うから|給料が 下がるから|今の 仕事が 嫌いだから|荷が重い: the load is too heavy.
+/
+senpai|叱るばかりが、上司の務めではないわ。|Telling people off isn’t all a boss does.
+mei|先輩は、一度も怒鳴りませんでしたね。|You never once shouted at us.
+senpai:c|にらむだけで、十分だったもの。|A glare was enough.
+mei:h|……その技から、教えてください。|…Please teach me that skill first.
+?先輩の考える上司の役割に合うのはどれか。|叱る 以外にも 大切な ことが ある|厳しく 叱るべきだ|何も 言わなくて よい|～ばかりが…ではない: that isn’t the whole of it.
+@265+ toori|ken,yui|雨の都会|Rain in the city
+yui|傘の花が咲いたようですね。|It’s as if umbrellas had burst into flower.
+ken:h|日本語は、雨の呼び方が多いと聞きました。|I’ve heard Japanese has many names for rain.
+yui|小雨、夕立、五月雨。四百とも言われます。|Drizzle, evening shower, early summer rain. Some say four hundred.
+ken:p|それだけ、雨と付き合ってきたんですね。|That’s how long people have lived with it.
+?雨の呼び方が多いことから、男の人は何を感じたか。|人々と 雨の 関わりの 深さ|言葉を 覚える 難しさ|雨の 多さへの 不満|付き合う here: to live alongside.
+/
+ken|今降っているのは、何と言うんですか。|What do you call the rain falling now?
+yui:p|そうですね……「やらずの雨」でしょうか。|Let me see… “Yarazu no ame”, perhaps.
+ken|どういう意味ですか。|What does it mean?
+yui:h|帰ろうとする人を、引き止めるように降る雨です。|Rain that falls as if to keep someone from leaving.
+?「やらずの雨」に込められた気持ちはどれか。|まだ 帰らないでほしい|早く 帰ってほしい|雨が 嫌いだ|引き止める: to hold someone back.
+@267+ lab|sensei,neo|機械の心|A machine’s heart
+sensei|この機械は、人の悲しみを理解できると思うかね。|Do you think this machine can understand sorrow?
+neo|言葉の上では、できるかのように見えます。|In words, it looks as if it can.
+sensei|「かのように」か。いい線を引くね。|“As if”. You draw the line well.
+neo:p|ですが、人同士でも、本当のところは分かりません。|But even between people, we never truly know.
+?男の人の考えに最も近いのはどれか。|機械も 人も、心の 中は 確かめられない|機械は 必ず 人を 理解する|人は いつも 理解し合える|～かのように: as though, though it may not be so.
+/
+robo|先生、お茶をお持ちしました。今日は濃いめに。|Professor, I’ve brought you tea. Strong today.
+sensei:?|なぜ濃くしたんだ。|Why did you make it strong?
+robo|ため息が、いつもより三回多かったので。|Because you sighed three times more than usual.
+sensei:h|……理解かどうかは、さておき。ありがとう。|…Leaving aside whether that’s understanding: thank you.
+?ロボットがお茶を濃くしたのはなぜか。|先生が 疲れていると 判断したから|お茶が 余っていたから|男の人に 頼まれたから|さておき: setting that question aside.
+@269+ kafe|yui,senpai|十年ぶりの再会|After ten years
+senpai:?|もしかして、ゆいさん？見違えたわ。|Is that Yui, by any chance? I hardly knew you.
+yui:h|先輩！十年ぶりですね。少しもお変わりなく。|It’s you! It’s been ten years. You haven’t changed a bit.
+senpai|お世辞でもうれしいわ。今は何を？|I’m glad, even if it’s flattery. What are you doing now?
+yui|先輩に勧められた翻訳の道を、続けています。|I’ve kept on with translation, as you advised.
+?「見違える」とは、ここではどういう意味か。|前と とても 変わって 見える|人を 間違える|よく 見えない|見違える: to look like a different person.
+/
+senpai:s|あの時は、無責任に勧めてしまって。|It was irresponsible of me to push you, back then.
+yui|いいえ。あの一言がなければ、今の私はありません。|Not at all. Without those words I wouldn’t be who I am.
+senpai:p|私、何と言ったかしら。|What did I say, I wonder?
+yui:h|「向いてなくても、好きならやれば」と。|“Even if you’re not cut out for it, do it if you love it.”
+?女の人は先輩の言葉をどう思っているか。|感謝している|迷惑だった|忘れていた|～がなければ…ない: she owes it to those words.
+@271+ kaigi|bucho,dai|撤退の決断|Deciding to withdraw
+bucho|この事業からは、撤退するほかあるまい。|We’ve no choice but to pull out of this business.
+dai:s|ここまで積み上げてきたものを、手放すんですか。|We’re letting go of all we’ve built up?
+bucho|惜しむあまり、傷を広げては本末転倒だ。|If we make the wound worse out of regret, we’ve got it backwards.
+dai:p|せめて、あと半年いただけませんか。|Could you give me six more months at least?
+?部長が撤退を決めた理由は何か。|続けると 損が 大きく なるから|社員が 足りないから|新しい 社長に 言われたから|～あまり: out of too much. 本末転倒: the cart before the horse.
+/
+bucho|引き際を見極めるのも、力のうちだ。|Knowing when to withdraw is a skill too.
+dai|……分かりました。得た技術は、次に生かします。|…I understand. I’ll put what we learned to use next time.
+bucho:h|その言葉を待っていた。次の企画はもうある。|I was waiting for you to say that. I already have the next plan.
+dai:?|早すぎませんか、部長！|Isn’t that too soon, sir?!
+?男の人は最後にどう考えるようになったか。|経験を 次に 役立てる|会社を 辞める|事業を 続ける|生かす: to make good use of.
+@273+ mirai|neko,oba|昔の東京|The Tokyo that was
+neko:p|この通り、昔はどんな様子だったんですか。|What was this street like in the old days?
+oba|豆腐屋のラッパが聞こえてきたものよ。|You used to hear the tofu seller’s horn.
+neko:?|ラッパで、豆腐を？|A horn, for tofu?
+oba:h|鍋を持って走ったものさ。そりゃあ、にぎやかだった。|We’d run out with a pan. My, it was lively.
+?昔の様子に合うのはどれか。|豆腐を 売る 人が 通りを 回っていた|機械が 豆腐を 届けた|通りは 静かだった|～たものだ: recalls a habit of the past.
+/
+neko|便利になった分、失われたものもあるんですね。|For all that’s become convenient, something was lost.
+oba:c|感傷に浸るのは早いよ。ほら。|Don’t get sentimental yet. Listen.
+neko:?|……空から、ラッパの音！|…A horn, from the sky!
+oba:h|今は、飛んで売りに来るのさ。|These days they come flying to sell it.
+?豆腐屋は今、どうなっているか。|空を 飛んで 売りに 来る|なくなった|店でだけ 売っている|飛んで売りに来る.
+@275+ daigaku|sensei,mei|最終講義|The last lecture
+sensei|最後に、皆さんに一つだけ。答えより、問いを大切に。|Lastly, just one thing. Value questions over answers.
+mei:p|答えを出すのが、学問ではないのですか。|Isn’t scholarship about finding answers?
+sensei|答えは古びる。だが、良い問いは人を育て続ける。|Answers grow old. But a good question keeps on teaching us.
+mei|……先生の一番の問いは、何でしたか。|…What was your greatest question?
+?先生の主張はどれか。|問いは 答えより 長く 価値を 持つ|答えだけが 大切だ|古い 学問は 要らない|古びる: to grow old. The question outlives it.
+/
+sensei:h|「なぜ君たちは、いつも後ろに座るのか」。|“Why do you always sit at the back?”
+mei:?|四十年考えて、答えは出ましたか。|After forty years, have you found the answer?
+sensei:c|出口に近いからだ。今日も、そうだろう。|Because it’s near the exit. As it is today.
+mei:s|今日だけは、だれも帰りません、先生。|Today, no one’s leaving, Professor.
+?最後の言葉に込められた気持ちは何か。|先生との 別れを 惜しんでいる|早く 帰りたい|講義が 退屈だ|今日だけは: today of all days.
+@277+ toori|dai,yui|終電の後|After the last train
+dai:s|終電、行ってしまいましたね。|The last train’s gone.
+yui|タクシーは長蛇の列。歩くほかなさそうです。|There’s a huge queue for taxis. It looks as if we’ll have to walk.
+dai:p|家まで、二時間はかかりますよ。|It’s at least two hours home.
+yui:h|夜の東京を歩くのも、乙なものですよ。|Walking through Tokyo at night has its charm.
+?二人が歩くことにしたのはなぜか。|ほかに 方法が ないから|家が 近いから|お金が ないから|～ほかない: nothing else for it.
+/
+dai:?|あれ、もう空が明るい。日本橋だ。|Oh, it’s getting light already. It’s Nihonbashi.
+yui|話していたら、あっという間でしたね。|It flew by while we were talking.
+dai:h|ここから、昔の人は旅に出たんですね。|This is where people long ago set off on their journeys.
+yui:*|私たちの旅も、ここからですよ。|Our journey starts here too.
+?二人にとって夜の道はどうだったか。|短く 感じた|長くて つらかった|怖かった|あっという間: in no time at all.
+@279 toori|ken,yui|日本橋に着いて|Arriving at Nihonbashi
+yui:h|とうとう着きましたね。長い道のりでした。|You’ve arrived at last. It was a long road.
+ken|最初は、「いえ」と「うえ」も読めませんでした。|At first I couldn’t even read “ie” and “ue”.
+yui|それが今や、敬語で冗談まで言えるんですから。|And now you can even joke in polite Japanese.
+ken:p|でも、終わりだと思うと、寂しいものですね。|But it’s sad to think it’s over.
+yui:*|終わり？ここは、すべての道の始まりですよ。|Over? This is where every road begins.
+?男の人について正しいのはどれか。|文字から 学んで ここまで 来た|初めから 敬語が 話せた|日本語を やめる つもりだ|最初は…読めませんでした, then 今や: nowadays.
+?女の人の最後の言葉の意味は何か。|これから また 新しく 始められる|旅は もう 終わりだ|道を 間違えた|日本橋: the point from which Japan’s old roads are measured.
