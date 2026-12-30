@@ -3,7 +3,7 @@
 import * as T from 'three';
 import { canvas, say, lcg } from './t1-art.js';
 const PI = Math.PI;
-export const XMAS = (() => { const q = new URLSearchParams(location.search).get('xmas'); if (q != null) return q != '0'; const d = new Date(), m = d.getMonth(); return m == 11 || !m && d.getDate() < 7 })();
+export const XMAS = (() => { const q = new URLSearchParams(globalThis.location?.search || '').get('xmas'); if (q != null) return q != '0'; const d = new Date(), m = d.getMonth(); return m == 11 || !m && d.getDate() < 7 })();
 const BALL = ['#c8202c', '#d8b050', '#e8e4d8', '#c8202c', '#8a1420'];
 // a fir: tiers of drooping branches round a trunk, balls, small warm lamps, a ribbon of gold and a star
 export function fir(K, x, z, h = 3, y = 0, o = {}) {

@@ -17,7 +17,7 @@ export class Pilot {
   fill(c) { let e = c.route.at(-1) || c.e; while (c.route.length < 5) c.route.push(e = this.G.life.next(e)) }
   turn(c) { // called when the car has just entered its next street
     c.route.shift(); c.lane = Math.min(c.lane, c.e.nl - 1); if (!c.goal) this.fill(c); else if (!c.route.length && c.e !== c.goal.e) return this.plan(c); c.nx = c.route[0] || this.G.life.next(c.e) }
-  gap(c) { const t = c.goal; if (!t) return 1e9; if (c.e !== t.e) return 1e9; const d = t.s - c.sE; if (d < -7) { this.plan(c); return 1e9 } c.pull = d < 28 ? cl(c.e.w - c.r - .3 - this.G.net.off(c.e, c.lane), 0, c.e.nl > 1 && c.lane < c.e.nl - 1 ? 0 : 1.6) : 0; if (d >= -2.6 && d < 2.6 && c.spd < 1) { this.there(c); return 0 } return Math.max(0, d) + 1.2 }
+  gap(c) { const t = c.goal; if (!t) return 1e9; if (c.e !== t.e) return c.nx === t.e && c.route?.length == 1 ? Math.max(0, t.s + c.e.L - c.sE) + 1.2 : 1e9; /* just round the corner: it slows down before it */ const d = t.s - c.sE; if (d < -7) { this.plan(c); return 1e9 } c.pull = d < 28 ? cl(c.e.w - c.r - .3 - this.G.net.off(c.e, c.lane), 0, c.e.nl > 1 && c.lane < c.e.nl - 1 ? 0 : 1.6) : 0; if (d >= -7 && d < 2.6 && c.spd < 1) { this.there(c); return 0 } return Math.max(0, d) + 1.2 }
   there(c) { const G = this.G; c.vx = c.vz = c.spd = 0; if (c === G.pl.car) { if (G.goal && !G.gm && !G.hasJob()) G.setGoal(null); this.off('You have arrived', '') } else { this.free(c); c.braking = 0; G.wheels.note(c.c); G.setGoal({ x: c.x, z: c.z }); G.snd.horn(.35); G.toast('It is here', c.c ? G.wheels.name(c.c) : '') } }
   // ---------- each frame
   update(dt) {

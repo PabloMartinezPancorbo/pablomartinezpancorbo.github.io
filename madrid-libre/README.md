@@ -188,7 +188,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Neighbours' stories | `plot.js` what happens in each one, without graphics; `tales.js` what you do in the street for it, and what is left afterwards |
 | Cats | `cat.js` and `cat.json`: body, layered fur, coats and movement (sculpted by `tools/cat.py`); `strays.js` where they are and what they do |
 | Map at the wheel | `drivemap.js` the panel, and `guide()`, which finds the next corner on any line of points |
-| Electric cars and self-driving | `ev.js` the four bodies and their wheels, worked out from a few curves; `pilot.js` where the car goes and what it is about to do; `pathview.js` the screen and the blue way on the road |
+| Electric cars and self-driving | `ev.js` the four bodies and their wheels, worked out from a few curves; `pilot.js` where the car goes and what it is about to do; `pathview.js` the screen and the blue way on the road; when vehicles block each other in a circle, `traffic.js` makes one back up; `walkers` there works out who will be under the car, corners included, and a car left in a narrow street is pushed to the kerb |
 | Speed | `split.js` cuts the monuments, baked as one mesh per material for the whole city, into blocks of the map, so that only those in sight are drawn; on phones the shadows are redrawn every other picture |
 | Fronts | `facades.js`: ten more sheets of wall, the zones they belong to, glazed bays, mansards, set-back top floors and roof boxes; `tex.js` paints all the sheets and `world.js` puts them on the volumes |
 | Views from the towers | `highrise.js` lobbies and floors; `vista.js` the living city behind their windows |
@@ -220,7 +220,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Trees | `pines.js` stone pines, Aleppo pines and cedars, grown limb by limb, with a light copy for far away, and where in Madrid each one stands; the broad-leaved trees of the streets are in `world.js` |
 | Solid walls | `seal.js` closes the gaps where a house sticks out past its neighbour; `tools/solid.js` walks around a place and compares what one can walk on with what is drawn |
 | Customers and crowds | `market.js` the purse of each neighbourhood, prices and what brings customers, without graphics; `flock.js` stepping aside, queues, shopping, running away, onlookers |
-| Speed | `thin.js` draws only the repeated things in view, with coarser copies far away; `gauge.js` the performance test in the map menu, to run on a real phone |
+| Speed | `thin.js` draws only the repeated things in view, with coarser copies far away; `gauge.js` the performance test in the map menu, to run on a real phone; whole monuments kilometres away are left out until they are more than a few pixels tall |
 | Presentation | `polish.js` camera damping, gait transitions, distance-driven footsteps, frame-time statistics and adaptive tile-building budgets |
 | Driving and city feel | `cockpit.js` player-only 3D cabin, `road-feel.js` axle contact, road grip and spring response, `city-feel.js` lighting profile, spatial audio mix and pedestrian interactions |
 | Languages | `i18n.js` |
@@ -249,7 +249,7 @@ Run `node tools/checkpoint_test.mjs` and, with Three.js 0.170.0 installed, `node
 
 `python3 tools/play_test.py` plays the whole game by itself: it checks that walls are solid and the ground is where it looks in 12 places, walks and jumps in 36, goes in and out of 54 interiors, walks through 13 openings (shops, metro stairs, Barajas T1), starts all 40 shifts, tries every vehicle and both robots, watches people queue, board a bus and run from danger, checks the saved game and fails if a place asks a phone for too many triangles. Name one part to run it alone (`walk rooms careers rides robots save load`).
 
-`python3 tools/drive_test.py` lets a self-driving car do eight real routes in a browser, and fails if it does not arrive, runs a red light or touches a person (needs Playwright).
+`python3 tools/drive_test.py` lets a self-driving car do ten real trips in a browser, two of them with a car abandoned in its lane, and fails if it does not arrive, runs a red light, touches a person or stands still for a minute and a half (needs Playwright).
 
 ### Data files and tools
 
