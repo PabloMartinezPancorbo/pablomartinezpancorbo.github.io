@@ -1,7 +1,7 @@
 import { next, line } from './streak-words.js?v=1'; import { art, show as play, kindOf } from './streak-fx.js?v=1';
 // Days in a row, and what they pay. The first half is plain arithmetic and knows nothing about the screen, so any app that keeps { day: points } can use it.
 // Every day pays, and pays a little more with each full week. Every 7th day, every 30th and every full year bring a bonus on top, and each is larger than the one before.
-export const WEEK = 7, MONTH = 30, YEAR = 365, YEARLY = 100000;
+export const WEEK = 7, MONTH = 30, YEAR = 365, YEARLY = 120000;
 export const pay = n => { const week = n % WEEK ? 0 : 50 + 10 * (n / WEEK), month = n % MONTH ? 0 : 300 * (n / MONTH), year = n % YEAR ? 0 : YEARLY * (n / YEAR), day = 10 + Math.floor(n / WEEK); return { n, day, week, month, year, total: day + week + month + year } };
 export const run = (days, today) => { let n = 0, d = days[today] ? today : today - 1; while (days[d] > 0) { n++; d-- } return n };
 export const longest = days => { let best = 0, n = 0, was = -9; for (const d of Object.keys(days).map(Number).filter(d => days[d] > 0).sort((a, b) => a - b)) { n = d === was + 1 ? n + 1 : 1; was = d; best = Math.max(best, n) } return best };

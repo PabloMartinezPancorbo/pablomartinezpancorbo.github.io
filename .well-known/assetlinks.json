@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls", "delegate_permission/common.use_as_origin"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.pablomartinezpancorbo.tabi",
+      "sha256_cert_fingerprints": ["12:F4:2C:9E:BB:FD:C6:6C:CA:F8:E7:36:85:BA:20:BB:C8:9E:30:20:2C:B4:97:C0:80:EC:FE:C4:A4:78:80:8E"]
+    }
+  }
+]

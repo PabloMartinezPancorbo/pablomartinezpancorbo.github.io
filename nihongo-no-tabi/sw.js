@@ -28,3 +28,10 @@ self.addEventListener('fetch', e => {
   if (u.pathname.endsWith('.mp3')) return e.respondWith((async () => { const c = await caches.open(AUDIO), r = await c.match(u.href); if (r) return piece(q, r); const f = await fetch(u.href); if (f.ok && f.status === 200) { await c.put(u.href, f.clone()); return piece(q, f) } return f })());
   e.respondWith((async () => { const c = await caches.open(CORE), r = await c.match(u.href); if (r) return r; const f = await fetch(q); if (f.ok && f.status === 200 && /\?v=/.test(u.search)) c.put(u.href, f.clone()); return f })())
 });
+
+// ---------- the fox's reminders. The page leaves a plan (see jlpt/nudge.js); whenever the phone lets us look, the newest line that has come due is shown, once
+async function nudge(now = Date.now()) {
+  const c = await caches.open('tabi-nudge'), r = await c.match('nudge-plan'); if (!r) return null; const p = await r.json(); if (!p.on || self.Notification?.permission !== 'granted') return null; const seen = +(await (await c.match('nudge-seen'))?.text() || 0), due = p.plan.filter(x => x.jp && x.at <= now && x.at > seen && now - x.at < 10 * 36e5).pop(); if (!due) return null;
+  if ((await self.clients.matchAll({ type: 'window' })).some(w => w.visibilityState === 'visible')) return null; await c.put('nudge-seen', new Response(String(due.at))); const pic = new URL(`icons/mood/${due.mood}.png`, HOME).href; await self.registration.showNotification(due.jp, { body: p.low ? `${due.kana}\n${due.en}` : due.kana, icon: pic, badge: new URL('icons/mood/badge.png', HOME).href, tag: 'fox', renotify: true, lang: 'ja', timestamp: due.at }); return due }
+self.addEventListener('periodicsync', e => { if (e.tag === 'tabi-nudge') e.waitUntil(nudge()) });
+self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil((async () => { const l = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); const w = l.find(x => x.url.startsWith(HOME)); return w ? w.focus() : self.clients.openWindow(HOME) })()) });
