@@ -1,6 +1,6 @@
 // Keeps the whole course on the device, so it opens and plays with no connection.
 // Files carry their version in the address (?v=), so a stored copy is always the right one. The page itself is asked for first and falls back to the stored copy.
-const CORE = 'tabi-core', AUDIO = 'tabi-audio', HOME = new URL('./', self.location).href, SOUNDS = new URL('jlpt/audio.json?v=1', HOME).href;
+const CORE = 'tabi-core', AUDIO = 'tabi-audio', HOME = new URL('./', self.location).href, SOUNDS = new URL('jlpt/audio.json?v=1', HOME).href, VOICES = /\/jlpt\/voices\.json/;
 const plain = r => new Response(r.body, { status: 200, headers: r.headers });
 // everything the page needs, found by reading the page and then each file it names
 const NAMES = /(?:src|href)="((?:jlpt|icons)\/[^"]+|app\.[a-z]+[^"]*)"|(?:from|import)\s*\(?\s*'(\.{1,2}\/[^'"`$]+?\.js(?:\?v=\d+)?)'|new URL\([`'](?!audio\/)([^`']+?\.(?:json|bin|webp)(?:\?v=\d+)?)[`']/g;
@@ -15,11 +15,11 @@ function stock() { return busy ||= (async () => {
   while (queue.length) await Promise.all([one(), one(), one(), one()]);
   await c.put(HOME, plain(page)); for (const k of await c.keys()) if (k.url !== HOME && !want.has(k.url)) await c.delete(k); tell({ ready: true, needs: named(html, HOME) })
 })().finally(() => busy = null) }
-async function sounds() { const c = await caches.open(AUDIO), l = await (await caches.match(SOUNDS) || await fetch(SOUNDS)).json(), base = new URL('jlpt/audio/', HOME); let i = 0, n = 0; const one = async () => { while (i < l.length) { const u = new URL(l[i++] + '.mp3', base).href; if (!await c.match(u)) { const r = await fetch(u); if (r.ok) await c.put(u, r) } n++; if (n % 5 === 0 || n === l.length) tell({ sound: n, of: l.length }) } }; await Promise.all([one(), one(), one(), one()]) }
+async function sounds(all) { const c = await caches.open(AUDIO), core = all && await caches.open(CORE), list = all ? (await core.keys()).find(k => VOICES.test(k.url)) : SOUNDS, l = await (await caches.match(list) || await fetch(list)).json(), base = new URL(all ? 'jlpt/voice/' : 'jlpt/audio/', HOME), key = all ? 'voices' : 'sound'; let i = 0, n = 0; const one = async () => { while (i < l.length) { const u = new URL(l[i++] + '.mp3', base).href; if (!await c.match(u)) { const r = await fetch(u); if (r.ok) await c.put(u, r) } n++; if (n % (all ? 50 : 5) === 0 || n === l.length) tell({ [key]: n, of: l.length }) } }; await Promise.all(Array.from({ length: all ? 12 : 4 }, one)) }
 async function tell(m) { for (const w of await self.clients.matchAll({ includeUncontrolled: true })) w.postMessage(m) }
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-self.addEventListener('message', e => { if (e.data === 'stock') e.waitUntil(stock().catch(() => tell({ failed: 'core' }))); if (e.data === 'sounds') e.waitUntil(sounds().catch(() => tell({ failed: 'sound' }))) });
+self.addEventListener('message', e => { if (e.data === 'stock') e.waitUntil(stock().catch(() => tell({ failed: 'core' }))); if (e.data === 'sounds') e.waitUntil(sounds().catch(() => tell({ failed: 'sound' }))); if (e.data === 'voices') e.waitUntil(sounds(true).catch(() => tell({ failed: 'voices' }))) });
 // a recording is asked for in pieces: cut the piece out of the stored copy
 async function piece(req, r) { const h = req.headers.get('range'), m = h && /bytes=(\d+)-(\d*)/.exec(h); if (!m) return r; const b = await r.arrayBuffer(), from = +m[1], to = m[2] ? Math.min(+m[2], b.byteLength - 1) : b.byteLength - 1; return new Response(b.slice(from, to + 1), { status: 206, headers: { 'Content-Type': 'audio/mpeg', 'Content-Range': `bytes ${from}-${to}/${b.byteLength}`, 'Content-Length': to - from + 1, 'Accept-Ranges': 'bytes' } }) }
 self.addEventListener('fetch', e => {
