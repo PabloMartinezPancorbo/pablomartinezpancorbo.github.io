@@ -3,8 +3,8 @@ import * as T from './vendor/three.module.min.js';
 import { kit, merge } from './landmarks.js?v=10';
 import { buildMask } from './masks.js?v=10';
 import { wardrobe, TAIL, ARC } from './cloth.js?v=6';
-import { OUTFIT, SHOE, SWORD, BAG, CHARM, hat, hair, scabbard, hilt, blade as bladeOf, TONE, setSkin } from './gear.js?v=11';
-import { hand as handOf, wrap } from './human.js?v=1';
+import { OUTFIT, SHOE, SWORD, BAG, CHARM, hat, hair, scabbard, hilt, blade as bladeOf, TONE, setSkin } from './gear.js?v=12';
+import { hand as handOf, wrap } from './human.js?v=2';
 import { HEART, edge as edgeOf } from './kai.js?v=1';
 const PI = Math.PI, clamp = T.MathUtils.clamp, ease = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x) }, bump = (x, a, b, c, d) => ease((x - a) / (b - a)) * (1 - ease((x - c) / (d - c)));
 // the sword's true self dresses him too: every seam takes the blade's colour
