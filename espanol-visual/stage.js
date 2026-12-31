@@ -1,15 +1,16 @@
 // The stage of Vida real: one of Madrid Libre's rooms, its people, and a camera that stands where you stand.
 import * as T from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { cast, monument } from './load.js?v=17';
+import { cast, monument } from './load.js?v=18';
 
-import { flag, panel, noFumar } from './bandera.js?v=17';
-import { SETS as CITIES } from './ciudades.js?v=17';
-import { LUGARES } from './lugares.js?v=17';
-import { dress } from './ropa.js?v=17';
-import { isla, papelera, soplador } from './urbano.js?v=17';
-import { baila, brazos } from './gestos.js?v=17';
-const SETS = { ...CITIES, ...LUGARES };
+import { flag, panel, noFumar } from './bandera.js?v=18';
+import { SETS as CITIES } from './ciudades.js?v=18';
+import { LUGARES } from './lugares.js?v=18';
+import { dress } from './ropa.js?v=18';
+import { isla, papelera, soplador } from './urbano.js?v=18';
+import { baila, brazos } from './gestos.js?v=18';
+import { EPOCAS } from './epocas.js?v=18';
+const SETS = { ...CITIES, ...LUGARES, ...EPOCAS };
 const BINS = { barcelona: [['papelera', 3.4, -3.4, -.3], ['isla', -5.4, -2.4, .7, ['amarillo', 'azul']]], sevilla: [['papelera', -3.4, -2.6, .4], ['isla', 7.6, -2.8, -.9, ['amarillo', 'verde']]], valencia: [['papelera', -3, -2.8, .3], ['isla', -6.8, -1.6, .8, ['azul', 'naranja']]], atocha: [['papelera', 1.2, -3.2, 0]], anden: [['papelera', 3.4, -1.6, -1.2]] };
 // where the no-smoking sign hangs in each room: x, y, z, turn, width
 const HUMO = { metro: [-8.988, 2.05, -7.352, 1.571, 0.5], ropa: [0, 2.05, -3.976, 0, 0.36], bar: [-0.936, 2.3, -4.238, 0, 0.34], bici: [1.007, 2.05, -4.226, 0, 0.36], coche: [2.632, 2.05, -5.976, 0, 0.42], super: [3.784, 2.05, -4.988, 0, 0.4], farmacia: [-0.896, 1.8, -3.318, 0, 0.34], resto: [-0.775, 1.8, -4.448, 0, 0.36], clinica: [-2.435, 2.05, -3.988, 0, 0.36], cafe: [-0.442, 2.05, -3.976, 0, 0.34], oficina: [-1.641, 2.05, -3.988, 0, 0.34], sala: [-1.736, 2.05, -3.976, 0, 0.34], biblio: [7.488, 2.05, -4.68, -1.571, 0.5] };
@@ -19,14 +20,14 @@ export async function stage(cv, scene, { calm = false } = {}) {
   const low = (navigator.deviceMemory || 8) < 4, ren = new T.WebGLRenderer({ canvas: cv, antialias: true }), S = new T.Scene(), cam = new T.PerspectiveCamera(60, 1, .05, 260), out = !!scene.out || scene.room === 'bus', bus = scene.room === 'bus';
   ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.08; ren.shadowMap.enabled = !low; ren.shadowMap.type = T.PCFSoftShadowMap;
   const pm = new T.PMREMGenerator(ren), env = pm.fromScene(new RoomEnvironment(), .04); S.environment = env.texture; S.environmentIntensity = out ? .5 : .42; S.background = new T.Color(out ? '#a9cdf0' : '#17181c');
-  S.add(new T.HemisphereLight(out ? '#e6efff' : '#fff4e2', out ? '#a8927a' : '#8d7c68', out ? 1.3 : 1.35)); const key = out ? new T.DirectionalLight('#ffe6c2', 2.6) : new T.SpotLight('#ffe6c4', 70, 24, 1.05, .8, 1.5); key.castShadow = true; key.shadow.mapSize.setScalar(1024); key.shadow.bias = -.0008; key.shadow.normalBias = .03; key.shadow.radius = 4; if (out) { Object.assign(key.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, far: 60 }); S.fog = new T.Fog('#cfe0f0', 50, 170) } S.add(key, key.target);
+  const sky = new T.HemisphereLight(out ? '#e6efff' : '#fff4e2', out ? '#a8927a' : '#8d7c68', out ? 1.3 : 1.35); S.add(sky); const key = out ? new T.DirectionalLight('#ffe6c2', 2.6) : new T.SpotLight('#ffe6c4', 70, 24, 1.05, .8, 1.5); key.castShadow = true; key.shadow.mapSize.setScalar(1024); key.shadow.bias = -.0008; key.shadow.normalBias = .03; key.shadow.radius = 4; if (out) { Object.assign(key.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, far: 60 }); S.fog = new T.Fog('#cfe0f0', 50, 170) } S.add(key, key.target);
   const adopt = g => { g.traverse(o => { if (!o.isMesh) return; const m = o.material; o.receiveShadow = true; o.castShadow = !m.transparent && !m.isMeshBasicMaterial; if (m.name === 'lit') m.toneMapped = false }); return g };
 
   // ---------- the set
   const room = new T.Group(); S.add(room); const jobs = scene.room === 'calle' || scene.sets ? [] : [monument('r-' + (scene.room === 'taxi' ? 'cabina' : scene.room)).then(g => { room.add(adopt(g)); return g })], act = {}, moving = [], all = []; let street = null, speed = 0, leaves = [], shift = 0;
   // a trip: every place is built around the same spot, and one is shown at a time
-  const sets = {}; let place = null; for (const [k, o] of scene.sets || []) { const g = SETS[k](o); g.visible = false; for (const [what, x, z, yaw, list] of BINS[k] || []) { const b = what === 'isla' ? isla(list) : papelera(); b.position.set(x, 0, z); b.rotation.y = yaw; g.add(b) } S.add(g); sets[k] = g } const show = k => { place = k; for (const q in sets) sets[q].visible = q === k; const inn = k === 'atocha' || k === 'tren'; S.background.set(inn ? '#cfe2ef' : k === 'sevilla' ? '#8fc4f2' : '#a9cdf0'); if (S.fog) S.fog.far = k === 'tren' ? 400 : 170; for (const o of all) if (o.set) o.p.g.visible = o.set === k };
-  if (scene.sets) { key.position.set(-14, 26, 16); S.fog = new T.Fog('#cfe0f0', 60, 170); act.set = async k => show(k); act.speed = async v => { sets.tren.userData.speed = v }; act.screen = async (a, b) => sets.tren.userData.screen(a, b); act.goal = () => sets.palco.userData.goal() }
+  const sets = {}; let place = null; for (const [k, o] of scene.sets || []) { const g = SETS[k](o); g.visible = false; for (const [what, x, z, yaw, list] of BINS[k] || []) { const b = what === 'isla' ? isla(list) : papelera(); b.position.set(x, 0, z); b.rotation.y = yaw; g.add(b) } S.add(g); sets[k] = g } const mood = m => { S.background.set(m.bg); S.fog = m.fog ? new T.Fog(...m.fog) : null; sky.intensity = m.hemi; S.environmentIntensity = m.env; key.intensity = m.sun; if (m.color) key.color.set(m.color); if (m.key) key.position.set(...m.key); key.visible = m.sun > 0; ren.toneMappingExposure = m.exposure || 1.08; const c = key.shadow.camera, r = m.reach || 14; Object.assign(c, { left: -r, right: r, top: r, bottom: -r, far: m.far || 60 }); c.updateProjectionMatrix(); if (r > 14 && !low) key.shadow.mapSize.setScalar(2048) }; const show = k => { place = k; for (const q in sets) sets[q].visible = q === k; const inn = k === 'atocha' || k === 'tren'; S.background.set(inn ? '#cfe2ef' : k === 'sevilla' ? '#8fc4f2' : '#a9cdf0'); if (S.fog) S.fog.far = k === 'tren' ? 400 : 170; for (const o of all) if (o.set) o.p.g.visible = o.set === k; if (sets[k].userData.mood) mood(sets[k].userData.mood) };
+  if (scene.sets) { key.position.set(-14, 26, 16); S.fog = new T.Fog('#cfe0f0', 60, 170); act.set = async k => show(k); act.speed = async v => { sets.tren.userData.speed = v }; act.screen = async (a, b) => sets.tren.userData.screen(a, b); act.goal = () => sets.palco.userData.goal(); act.train = () => sets[place].userData.train() }
   else if (out) {
     const M = new T.Matrix4(), leaf = bus && monument('r-hoja').then(adopt), HINGE = [[4.12, 1, 1.0035], [5.28, -1, 1.0035], [-.64, 1, 1.1246], [.66, -1, 1.1246]]; // as in the game's coach.js
     if (bus) jobs.push(leaf.then(l => { leaves = HINGE.map(([z, d, w]) => { const g = l.clone(); g.matrixAutoUpdate = false; room.add(g); const o = { g, k: 0, to: 0, set() { const a = 1.5 * o.k, y = d > 0 ? a : Math.PI - a; g.matrix.copy(M.makeRotationY(y).scale(new T.Vector3(1, 1, w)).setPosition(-1.255 + .05 * o.k, 0, z)); g.matrixWorldNeedsUpdate = true } }; o.set(); return o }) }));
@@ -76,6 +77,6 @@ export async function stage(cv, scene, { calm = false } = {}) {
     if (zoom !== seen) { seen += (zoom - seen) * Math.min(1, dt * 5); if (Math.abs(zoom - seen) < .01) seen = zoom; cam.fov = base + (11 - base) * seen; cam.updateProjectionMatrix() } if (zoom) { sets[place].userData.ball.getWorldPosition(V); mira.lerp(V, Math.min(1, dt * 4)); cam.lookAt(mira) } else { mira.copy(aim); cam.lookAt(aim) } cam.rotation.order = 'YXZ'; cam.rotation.y += lookX; cam.rotation.x += lookY; if (!out) key.target.position.copy(aim).setY(.5); cam.updateMatrixWorld(); ren.render(S, cam);
   };
   X.info = () => ({ calls: ren.info.render.calls, triangles: ren.info.render.triangles });
-  X.end = () => { dead = true; for (const k in sets) sets[k].userData.end?.(); arrive?.(); for (const m of moving) m.done(); env.dispose(); pm.dispose(); S.traverse(o => { if (o.isMesh && !o.isSkinnedMesh) { o.geometry.dispose(); for (const m of [o.material].flat()) { for (const k of ['map', 'emissiveMap']) m[k]?.dispose(); m.dispose() } } }); ren.dispose(); ren.forceContextLoss() };
+  X.end = () => { dead = true; for (const k in sets) sets[k].userData.end?.(); arrive?.(); for (const m of moving) m.done(); env.dispose(); pm.dispose(); S.traverse(o => { if (o.isMesh && !o.isSkinnedMesh) { o.geometry.dispose(); for (const m of [o.material].flat()) { for (const k of ['map', 'emissiveMap', 'bumpMap']) m[k]?.dispose(); m.dispose() } } }); ren.dispose(); ren.forceContextLoss() };
   if (scene.sets) show(scene.sets[0][0]); X.size(); X.cam('start', 0); await ren.compileAsync?.(S, cam); return X;
 }

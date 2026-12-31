@@ -1,7 +1,7 @@
 // Things that stand in every Spanish street: recycling containers, litter bins, the man with the leaf blower. And the skatepark.
 import * as T from 'three';
-import { Kit, TAU, paint, ground } from './ciudades.js?v=17';
-import { brazos, mano } from './gestos.js?v=17';
+import { Kit, TAU, paint, ground } from './ciudades.js?v=18';
+import { brazos, mano } from './gestos.js?v=18';
 // ---------- containers, with the colours of Madrid
 export const CUBOS = { marron: ['Orgánica', '#7a4a26', 'ORGÁNICA'], amarillo: ['Envases', '#f0c21e', 'ENVASES'], azul: ['Papel y cartón', '#1f6fd0', 'PAPEL'], verde: ['Vidrio', '#2f8f4a', 'VIDRIO'], naranja: ['Resto', '#f07a1c', 'RESTO'] };
 const label = (t, c, w = 256) => new T.MeshStandardMaterial({ roughness: .5, map: paint(w, 128, (x, W, H) => { x.fillStyle = c; x.fillRect(0, 0, W, H); x.strokeStyle = '#fff'; x.lineWidth = 6; x.strokeRect(6, 6, W - 12, H - 12); x.fillStyle = '#fff'; x.font = '800 46px Arial'; x.textAlign = 'center'; x.fillText(t, W / 2, 80, W - 30) }) });

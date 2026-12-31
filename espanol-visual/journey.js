@@ -1,12 +1,12 @@
 // El Camino: the home screen, study sessions, the stamp book, the DELE practice and the navigation.
-import * as J from './engine.js?v=17';
-import { grade, tierOf, POWERS } from './premios.js?v=17';
+import * as J from './engine.js?v=18';
+import { grade, tierOf, POWERS } from './premios.js?v=18';
 import { LANGS, t as tr, use, guess } from './i18n.js';
-import { hall } from './hall.js?v=17';
+import { hall } from './hall.js?v=18';
 import { result } from './exams.js';
-import { e } from './life.js?v=17';
-import { intro, tour } from './tour.js?v=17';
-import { guide } from './guia.js?v=17';
+import { e } from './life.js?v=18';
+import { intro, tour } from './tour.js?v=18';
+import { guide } from './guia.js?v=18';
 
 const KEY = 'espanol-camino', calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }, btn = (cls, text, go) => { const b = el('button', cls, text); b.type = 'button'; if (go) b.onclick = go; return b };
@@ -41,9 +41,9 @@ pages.camino.innerHTML = `<div class="road" id="road"><canvas aria-label="${tr('
 let W = null, look = null, beside = -1, life_ = null; const living = () => !!life_?.live;
 // Vida real: loaded after the road's own code, so that it never holds up the first view
 let audio = null; const chime = fs => { if (!P.sound) return; try { audio ||= new AudioContext(); audio.resume(); fs.forEach((f, i) => { const o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime + i * .11; o.frequency.value = f; o.type = 'triangle'; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.13, at + .012); g.gain.exponentialRampToValueAtTime(.0005, at + .28); o.connect(g).connect(audio.destination); o.start(at); o.stop(at + .3) }) } catch { } };
-const Life = import('./sim.js?v=17').then(m => m.life({ el, btn, es, say, hush, icon, calm, chime, voice: () => !!voice, P: () => P, place: i => deck.stops[i].place, save: () => save(), points: xp => { J.earn(P, xp, today()); save() }, earn: (id, n, xp) => { P.life[id] = Math.max(P.life[id] || 0, n); J.earn(P, xp, today()); save() }, done: () => { const v = pages.vida.classList.contains('on'); if (v) life_.page(pages.vida); else { beside = -1; draw() } } })).then(l => life_ = l);
+const Life = import('./sim.js?v=18').then(m => m.life({ el, btn, es, say, hush, icon, calm, chime, voice: () => !!voice, P: () => P, place: i => deck.stops[i].place, save: () => save(), points: xp => { J.earn(P, xp, today()); save() }, earn: (id, n, xp) => { P.life[id] = Math.max(P.life[id] || 0, n); J.earn(P, xp, today()); save() }, done: () => { const v = pages.vida.classList.contains('on'); if (v) life_.page(pages.vida); else { beside = -1; draw() } } })).then(l => life_ = l);
 // what you wear, the shops and the duels
-const Bazaar = Promise.all([Life, import('./bazar.js?v=17')]).then(([l, m]) => m.bazaar({ el, btn, es, show: t => show(t), close: () => close(), say, chime, calm, icon, P: () => P, save, L: l.L, who, changed: redress, stamps: () => deck.stops.filter(s => J.learned(P, s) === s.cards.length).length, points: () => J.total(P), earn: xp => { J.earn(P, xp, today()); save() }, question: n => { const all = deck.cards.filter(c => c.level === deck.regions[n].id), q = J.question(all[Math.random() * all.length | 0], 2, deck, { kind: undefined, typing: false }); q.askText = tr(q.ask); return q } })); Bazaar.catch(x => console.error(x));
+const Bazaar = Promise.all([Life, import('./bazar.js?v=18')]).then(([l, m]) => m.bazaar({ el, btn, es, show: t => show(t), close: () => close(), say, chime, calm, icon, P: () => P, save, L: l.L, who, changed: redress, stamps: () => deck.stops.filter(s => J.learned(P, s) === s.cards.length).length, points: () => J.total(P), earn: xp => { J.earn(P, xp, today()); save() }, question: n => { const all = deck.cards.filter(c => c.level === deck.regions[n].id), q = J.question(all[Math.random() * all.length | 0], 2, deck, { kind: undefined, typing: false }); q.askText = tr(q.ask); return q } })); Bazaar.catch(x => console.error(x));
 // the complete tutorial, and its card on the home page until it is finished or put away
 let guiding = null; const AWAY = 'espanol-guia-away', Guide = Life.then(l => guiding = guide({ el, btn, es, show: x => show(x), close: () => close(), ask: (...a) => ask(...a), face: c => face(c), deck, say, chime, P: () => P, open: id => open(id), L: l.L, scene: sc => new Promise(r => l.open(sc.id, sc, r)), world: () => W, home() { look = null; W?.peek(null); place() }, changed: () => guideCard() })); Guide.then(() => guideCard(), x => console.error(x));
 function guideCard() { const c = $('#guide'); if (!guiding) return; let away = false; try { away = !!localStorage.getItem(AWAY) } catch { } const n = guiding.done().length, all = n === guiding.total; c.hidden = away || all; if (c.hidden) return; c.innerHTML = ''; const m = el('div', 'meter'); m.innerHTML = `<i style="width:${n / guiding.total * 100}%"></i>`; c.append(el('h2', '', `🎓 Tutorial · ${n}/${guiding.total}`), el('p', '', life_.L(e`Learn how everything works: lessons, scenes, games, shops and exams.`)), m, btn('go quiet', n ? life_.L(e`Continue`) : life_.L(e`Start`), () => guiding.menu()), btn('link', life_.L(e`Hide this. It’s always behind the 🎓 at the top`), () => { try { localStorage.setItem(AWAY, '1') } catch { } c.hidden = true })) }
@@ -58,8 +58,8 @@ function place() {
 { const lookAt = d => { const i = Math.max(0, Math.min(deck.stops.length - 1, (look ?? spot().stop) + d)); look = i === spot().stop ? null : i; W?.peek(look); place() };
   $('.step.prev').onclick = () => lookAt(-1); $('.step.next').onclick = () => lookAt(1); }
 // a picture stands in until the 3D scene is ready: the last thing seen here, or the opening view of Sol
-const SNAP = 'espanol-camino-view-17', road = $('#road');
-{ let snap = null; try { snap = JSON.parse(localStorage.getItem(SNAP)) } catch { } const at = J.walked(P, deck); if (snap && Math.abs(snap.at - at) < .6 && snap.who === outfit()) road.style.backgroundImage = `url(${snap.src})`; else if (at < .6) road.style.backgroundImage = `url(${new URL('./3d/sol.webp?v=17', import.meta.url)})`; else road.classList.add('plain') }
+const SNAP = 'espanol-camino-view-18', road = $('#road');
+{ let snap = null; try { snap = JSON.parse(localStorage.getItem(SNAP)) } catch { } const at = J.walked(P, deck); if (snap && Math.abs(snap.at - at) < .6 && snap.who === outfit()) road.style.backgroundImage = `url(${snap.src})`; else if (at < .6) road.style.backgroundImage = `url(${new URL('./3d/sol.webp?v=18', import.meta.url)})`; else road.classList.add('plain') }
 // on the walk to the next stop the picture goes wide, like a film, and names the place ahead
 let filming = false; const film = () => { const on = W.walking && look == null && !calm; if (on === filming) return; filming = on; if (on) { const s = deck.stops[Math.round(W.at)]; $('.bars small').textContent = `${s.level.toUpperCase()} · ${s.n + 1}/8`; $('.bars b').textContent = s.place } road.classList.toggle('cine', on) };
 const keepView = () => { try { localStorage.setItem(SNAP, JSON.stringify({ at: J.walked(P, deck), who: outfit(), src: W.picture() })) } catch { } };
@@ -68,7 +68,7 @@ let arrived; const arriving = new Promise(r => arrived = r);
 (async () => {
   const cv = $('#road canvas');
   try {
-    const { world } = await import('./road.js?v=17'); W = world(cv, deck.stops, { calm, walker: who(), wear: P.kit.wear, power: power() }); window.EV = W;
+    const { world } = await import('./road.js?v=18'); W = world(cv, deck.stops, { calm, walker: who(), wear: P.kit.wear, power: power() }); window.EV = W;
     W.go(J.walked(P, deck), true); W.size(); new ResizeObserver(() => W.size()).observe(cv);
     let lastT = performance.now(), still = 0; const loop = t => { const dt = Math.min(.05, (t - lastT) / 1000); lastT = t; if (!document.hidden && pages.camino.classList.contains('on') && sheet.hidden && W.ready && !window.evHold && !living()) { W.frame(dt); film(); if (look == null && !W.walking && !W.drag) { if ((still += dt) > 2 && still < 90) { still = 99; keepView() } } else still = 0 } requestAnimationFrame(loop) };
     await W.load(); W.frame(0); road.classList.add('live'); $('#loading').hidden = true; requestAnimationFrame(loop); document.documentElement.dataset.road = 'ready';

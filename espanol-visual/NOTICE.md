@@ -30,3 +30,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## The history lessons
+
+The places in `epocas.js` are built in code. `3d/goya.webp` is Francisco de Goya's *El 3 de mayo en Madrid* (1814, Museo del Prado), in the public domain.

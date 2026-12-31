@@ -2,9 +2,9 @@
 // the box at the stadium with a match going on, a living room, and the set of a television show.
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { skatepark, contenedor, papelera } from './urbano.js?v=17';
-import { bunol } from './tomatina.js?v=17';
-import { Kit, TAU, paint, glow, ground, palm, orange } from './ciudades.js?v=17';
+import { skatepark, contenedor, papelera } from './urbano.js?v=18';
+import { bunol } from './tomatina.js?v=18';
+import { Kit, TAU, paint, glow, ground, palm, orange } from './ciudades.js?v=18';
 const azulejo = (rx, ry) => new T.MeshStandardMaterial({ roughness: .22, map: paint(256, 256, (x, w) => { x.fillStyle = '#f6f1e2'; x.fillRect(0, 0, w, w); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const a = i * 64 + 32, b = j * 64 + 32; for (let q = 0; q < 8; q++) { x.fillStyle = ['#1f5aa8', '#2d7a3a', '#c98a1c', '#17181c'][(q + i + j) % 4]; x.save(); x.translate(a, b); x.rotate(q * TAU / 8); x.beginPath(); x.moveTo(0, 0); x.lineTo(9, 20); x.lineTo(0, 30); x.lineTo(-9, 20); x.fill(); x.restore() } x.fillStyle = '#f6f1e2'; x.beginPath(); x.arc(a, b, 5, 0, 7); x.fill() } x.strokeStyle = '#1f5aa8'; x.lineWidth = 3; for (let i = 0; i <= 4; i++) { x.strokeRect(-2, i * 64 - 2, 260, 4) } }, rx, ry) });
 
 // ---------- Sevilla: the courtyard of the Alcázar
