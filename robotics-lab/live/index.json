@@ -1,0 +1,53 @@
+{
+ "robots": [
+  {
+   "name": "g1",
+   "title": "Unitree G1",
+   "kind": "humanoid",
+   "minds": [
+    "g1-walk-mjlab",
+    "g1-walk",
+    "g1-walk-unitree",
+    "hold"
+   ]
+  },
+  {
+   "name": "go2",
+   "title": "Unitree Go2",
+   "kind": "quadruped",
+   "minds": [
+    "hold"
+   ]
+  },
+  {
+   "name": "spot",
+   "title": "Boston Dynamics Spot",
+   "kind": "quadruped",
+   "minds": [
+    "hold"
+   ]
+  },
+  {
+   "name": "apollo",
+   "title": "Apptronik Apollo",
+   "kind": "humanoid",
+   "minds": [
+    "hold"
+   ]
+  },
+  {
+   "name": "talos",
+   "title": "PAL TALOS",
+   "kind": "humanoid",
+   "minds": [
+    "hold"
+   ]
+  }
+ ],
+ "minds": {
+  "g1-walk-mjlab": "Walking network, V. Aravindakshan",
+  "g1-walk": "Walking network, S. Deshpande",
+  "g1-walk-unitree": "Walking network, Unitree RL Lab",
+  "hold": "Hold the pose"
+ }
+}
