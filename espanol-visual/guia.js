@@ -1,10 +1,10 @@
 // The complete tutorial: seven short chapters. Some point at the real screens and wait for you to try; some are practice, where nothing counts.
 // The chapters done are remembered on this device only. No points are given, so that the practice never gets into the study record.
 import { t } from './i18n.js';
-import { e } from './life.js?v=18';
-import { tour, STEPS } from './tour.js?v=18';
-import * as J from './engine.js?v=18';
-import { TITLES, POWERS, SHOPS, starsOf, titleOf } from './premios.js?v=18';
+import { e } from './life.js?v=19';
+import { tour, STEPS } from './tour.js?v=19';
+import * as J from './engine.js?v=19';
+import { TITLES, POWERS, SHOPS, starsOf, titleOf } from './premios.js?v=19';
 const KEY = 'espanol-guia';
 
 // a scene to practise every way of answering. The player of sim.js runs it like any other, but keeps no stars
@@ -45,7 +45,7 @@ export const CAPS = [
     { sel: '[data-game=petanca]', tab: 'vida', title: e`The games`, text: e`They’re at the bottom of Real life. Every game teaches you its rules first, then you play against someone who talks to you in Spanish.` },
     { sel: '[data-game=gigante]', tab: 'vida', title: e`One is locked`, text: e`Finish a game of parchís on the board and you become a piece on a giant one.` },
     { sel: '[data-game=skate]', tab: 'vida', title: e`Against the clock`, text: e`In some games, like skating, you have to understand what they shout and answer in time.` }, 'premio'] },
-  { id: 'personaje', pic: '🎩', es: 'Tu personaje', en: e`Stars, coins, clothes and duels`, steps: ['titulos', 'monedas', 'duelos'] },
+  { id: 'personaje', pic: '🎩', es: 'Tu personaje', en: e`Stars, euros, clothes and duels`, steps: ['titulos', 'monedas', 'duelos'] },
   { id: 'examenes', pic: '📝', es: 'Exámenes', en: e`How to pass a level, or skip one`, steps: [
     { sel: TAB('dele'), title: e`The exams`, text: e`Tap the tab to see them.`, act: 'click' },
     { sel: '#dele .skill', tab: 'dele', title: e`A full exam per level`, text: e`Four papers: reading, listening, writing and speaking. Do them in any order and on different days; your place is saved.` }, 'puerta',
@@ -77,7 +77,7 @@ export function guide(kit) { // kit: journey.js hands over its own sheet, cards 
     ayuda: () => { const demo = el('div', 'says demo'), q = es('p', '', '¿Qué te pongo?'), tr = el('p', 'tr', L(e`What can I get you?`)), w = el('div', 'modes'), names = [[e`With help`, 1, 1], [e`Spanish only`, 1, 0], [e`By ear`, 0, 0]]; demo.append(el('div', 'by', 'Paco'), q, tr); names.forEach(([a, x, y], i) => { const b = btn('', L(a), () => { q.textContent = x ? '¿Qué te pongo?' : '🔊 …'; tr.hidden = !y; for (const z of w.children) z.setAttribute('aria-pressed', z === b); say('¿Qué te pongo?') }); b.setAttribute('aria-pressed', !i); w.append(b) }); return panel(e`How much help do you want?`, [e`You choose before each scene. Tap the three to see the difference:`, w, demo, e`Start with help and take it away as you improve.`]) },
     premio: () => panel(e`Win or lose, you learn`, [e`Winning gives up to three stars. Losing still gives you some points. The fruit machine is the exception: it never pays, and that’s the lesson.`]),
     titulos: () => { const n = starsOf(kit.P()), k = titleOf(n); return panel(e`Your title`, [e`All your stars add up, and with them your title changes. These are the first ones:`, rows(TITLES.slice(0, 6).map(([s, a, b], i) => [i === k ? '👉' : '', a, `${L(b)} · ★ ${s}`]), true)]) },
-    monedas: () => panel(e`Coins and shops`, [e`Coins come on their own as you study:`, rows([['⚡', '2', L(e`points: 1 coin`)], ['★', '1', L(e`star: 15 coins`)], ['📮', '1', L(e`stamp: 40 coins`)], ['🎓', '1', L(e`level passed: 300 coins`)]]), e`Spend them on clothes, hats, glasses and swords. To buy something you have to ask for it in Spanish. Your walker wears it on the road and in the shops.`, rows(SHOPS.map(s => [s.pic, s.es, s.tier ? L({ k: e`Opens after {level}`, v: { level: 'B1' } }) : '']), true)]),
+    monedas: () => panel(e`Euros and shops`, [e`You earn euros as you study:`, rows([['⚡', '10', L(e`points: 1 €`)], ['★', '1', L(e`star: 3 €`)], ['📮', '1', L(e`stamp: 8 €`)], ['🎓', '1', L(e`level passed: 60 €`)], ['🪭', '1', L(e`day in a row: from 1 €, and more every week`)]]), e`Spend them on clothes, hats, glasses and swords. To buy something you have to ask for it in Spanish. Your walker wears it on the road and in the shops.`, rows(SHOPS.map(s => [s.pic, s.es, s.tier ? L({ k: e`Opens after {level}`, v: { level: 'B1' } }) : '']), true)]),
     duelos: () => panel(e`Duels with giants`, [e`In La Mancha, every right answer is a blow. You have three hearts. The stronger you are, the harder you hit: weapons help, and each exam you pass wakes a new power.`, rows(POWERS.slice(1).map(([a, b], i) => ['⚡', a, `${L(b)} · ${['A1', 'A2', 'B1', 'B2', 'C1'][i]}`]), true), e`You’ll find your character, the shops and the duels on a card under the road, once you’ve started.`]),
     puerta: () => panel(e`Two ways through the gate`, [rows([['📝', t('Full exams'), L(e`You need 30 out of 50 in reading and writing, and 30 out of 50 in listening and speaking.`)], ['⚡', L(e`The 20-question check`), L(e`Quicker: three mistakes are allowed.`)]]), e`Do you already know some Spanish? Use the check to skip a level. The words you skipped come back little by little, so you don’t miss any.`]),
   };

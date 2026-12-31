@@ -1,6 +1,6 @@
 // Voices of Vida real: people who have come to Madrid to work, each with the way they talk at home, and nine short passages by
 // Cervantes, Quevedo and García Lorca (the wording follows the usual scholarly editions and, for Lorca, the first ones of 1927 and 1928).
-import { e } from './life.js?v=18';
+import { e } from './life.js?v=19';
 
 // who, from where, what they do, what they say; then a question with one right answer (the first), and what the odd words mean
 export const GENTE = {

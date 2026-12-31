@@ -85,3 +85,17 @@ test('every piece of rubbish has one container, and any choice of containers can
   const { RESIDUOS, QUEJAS, reparto } = await import('../espanol-visual/basura.js'), bins = ['marron', 'amarillo', 'azul', 'verde', 'naranja']; assert.deepEqual(Object.keys(QUEJAS).sort(), [...bins].sort());
   for (const r of RESIDUOS) assert.ok(bins.includes(r[3]), r[1]); assert.equal(new Set(RESIDUOS.map(r => r[1])).size, RESIDUOS.length); for (let i = 0; i < 200; i++) { assert.equal(new Set(reparto(5).map(r => r[3])).size, 5); assert.equal(reparto(2, ['amarillo', 'naranja']).length, 2) }
 });
+
+// days in a row, and the money
+test('a run pays every day once, goes back to day 1 after a gap and never takes anything away', async () => {
+  const { plan, EUROS, run, longest, read, REFRANES, dias, euro } = await import('../espanol-visual/racha.js'), { GIFTS, byId, purse, earned, SHOPS, GOODS, spent } = await import('../espanol-visual/premios.js'), { PIECES } = await import('../espanol-visual/ropa.js').catch(() => ({}));
+  const p = J.fresh(), give = n => GIFTS.filter(g => g.days <= n && !p.kit.own.includes(g.id)).map(g => (p.kit.own.push(g.id), g.id)); assert.equal(EUROS.settle(p, 900, give), null);
+  J.earn(p, 10, 900); let x = EUROS.settle(p, 900, give); assert.deepEqual([x.n, x.sum, x.gifts.length], [1, 100, 0]); assert.equal(EUROS.settle(p, 900, give), null);
+  for (let d = 901; d <= 906; d++) { J.earn(p, 10, d); x = EUROS.settle(p, d, give) } assert.deepEqual([x.n, x.week, x.day, x.big], [7, 550, 105, true]); assert.deepEqual(x.gifts, ['castanuelas']); const won = p.racha.won; assert.equal(won, 6 * 100 + 105 + 550);
+  J.earn(p, 10, 908); x = EUROS.settle(p, 908, give); assert.equal(x.n, 1); assert.equal(p.racha.won, won + 100); assert.ok(p.kit.own.includes('castanuelas')); assert.equal(longest(p.days), 7); assert.equal(run(p.days, 909), 1); assert.equal(run(p.days, 910), 0);
+  const q = J.unpack(J.pack(p), deck); assert.deepEqual(q.racha, p.racha); assert.deepEqual(q.kit, p.kit); assert.deepEqual(J.unpack(JSON.stringify({ ...p, racha: { won: -4, paid: 'x' } }), deck).racha, read());
+  const old = J.fresh(); for (let d = 800; d < 810; d++) old.days[d] = 5; const back = EUROS.settle(old, 809); assert.equal(back.back, back.sum - back.total); assert.equal(back.sum, Array.from({ length: 10 }, (_, i) => EUROS.pay(i + 1).total).reduce((a, b) => a + b)); assert.ok(back.back > 0);
+  const yen = plan({ day: 10, step: 1, week: 50, weekStep: 10, month: 300, year: 220000 }); assert.equal(yen.pay(7).total, 71); assert.equal(EUROS.ahead(5)[0].left, 2);
+  assert.equal(earned(200, 1, 1, 1), 2000 + 800 + 6000 + 300); assert.equal(spent({ own: ['gorra', 'clavel'] }), 1200); assert.equal(purse(200, 0, 0, 0, { own: ['gorra'] }, 500), 1300); assert.equal(euro(1250), '12,50 €'); assert.equal(euro(1200), '12 €');
+  assert.equal(new Set(REFRANES.map(r => r[0])).size, 31); assert.equal(dias(1), 'Primer día'); assert.equal(dias(365), 'Un año seguido'); for (const g of GIFTS) { assert.ok(!g.shop && byId[g.id]); if (PIECES) assert.ok(PIECES[g.id], g.id) } for (const s of SHOPS) assert.ok(GOODS.some(g => g.shop === s.id));
+});

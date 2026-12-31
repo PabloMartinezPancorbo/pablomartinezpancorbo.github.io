@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turnaround: what to expect | Pablo Martinez Pancorbo</title>
+<meta name="description" content="What the Turnaround 3D scanner can do, what it can’t, how long it takes and how close the models get, tested on real phone footage.">
+<link rel="canonical" href="https://pablomartinezpancorbo.github.io/turnaround/making/">
+<meta property="og:title" content="Turnaround: what to expect">
+<meta property="og:description" content="What a browser 3D scanner can do, what it can’t, and how close it gets.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pablomartinezpancorbo.github.io/turnaround/making/">
+<meta property="og:image" content="https://pablomartinezpancorbo.github.io/assets/projects/turnaround.webp">
+<link rel="icon" type="image/svg+xml" href="../../assets/mark.svg?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{color-scheme:light dark;--cookie:radial-gradient(120% 75% at 50% 34%,light-dark(#fbe7c2,#94623a),transparent 70%),linear-gradient(light-dark(#efcd98,#6e4527),light-dark(#d39a5c,#4a2b17) 58%,light-dark(#8f5229,#2a170c));--bg:light-dark(#fff,#1b1110);--ink:light-dark(#24110d,#fbeae5);--soft:light-dark(#70554e,#c9aaa2);--line:light-dark(#ead9d4,#49302b);--act:light-dark(#1b3fbf,#a9bbff);--on:light-dark(#fff,#0d1a52);--pad:clamp(16px,5vw,72px)}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}h1,h2{font-stretch:118%;font-weight:750;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,68px);line-height:1}h2{font-size:clamp(27px,3.6vw,40px);line-height:1.08}h3{font-size:19px;line-height:1.3}
+p,li{text-wrap:pretty}p{max-width:62ch}a{color:var(--act)}.soft{color:var(--soft)}.small{font-size:15px;color:var(--soft)}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}button{font:inherit;cursor:pointer}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px var(--pad)}header a{display:inline-flex;align-items:center;min-height:44px}header a:first-child{color:inherit;text-decoration:none}
+.go{padding:0 18px;border-radius:12px;background:var(--act);color:var(--on);font-weight:650;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:48px}
+section{padding:clamp(40px,7vw,84px) var(--pad);display:grid;gap:22px}section+section{border-top:1px solid var(--line)}
+.open{padding-top:24px}.open p{font-size:19px}
+#see{padding:0;gap:0;border:0}#stage{position:relative;height:min(58svh,560px);min-height:330px;background:var(--cookie);overflow:hidden}
+#view{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.tag{position:absolute;bottom:14px;width:50%;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 4px #0009;pointer-events:none;padding:0 8px;line-height:1.25}.tag:last-child{right:0}
+#pick{display:grid;gap:18px;padding:20px var(--pad) clamp(36px,6vw,64px)}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:760px}.seg button{min-height:52px;padding:4px;border:2px solid var(--act);border-radius:12px;background:none;color:var(--act);font-weight:650;line-height:1.15}.seg button[aria-pressed=true]{background:var(--act);color:var(--on)}
+#facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px 32px;max-width:1080px}#facts dt{font-size:15px;color:var(--soft)}#facts dd{font-size:18px;line-height:1.4}
+.wrap{overflow-x:auto;max-width:1080px}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--line)}thead th{border:0;font-weight:500;color:var(--soft);font-size:15px;padding-bottom:8px}tbody th{font-weight:700;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px clamp(28px,5vw,72px);max-width:1080px}.two>div{display:grid;gap:12px;align-content:start}
+ul,ol{padding-left:22px;display:grid;gap:9px;max-width:62ch}
+#chart{max-width:900px;display:grid;gap:2px}.r{display:grid;grid-template-columns:92px 1fr 48px;gap:12px;align-items:center;min-height:42px}.r b{font-weight:600;line-height:1.15}.r output{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.t{position:relative;height:26px;border-bottom:1px solid var(--line)}.t i{position:absolute;top:6px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:light-dark(#b8703a,#d99a62);opacity:.72}.t u{position:absolute;top:0;width:3px;height:26px;margin-left:-1.5px;background:var(--act)}
+.ax{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:28px var(--pad) 48px;display:grid;gap:10px}footer p{font-size:14px;color:var(--soft);max-width:80ch}
+@media(max-width:760px){.wrap{overflow:visible}table,tbody,tr,td,tbody th{display:block}thead{display:none}tr{border-top:1px solid var(--line);padding:16px 0}td,tbody th{border:0;padding:0 0 6px}td[data-l]:before{content:attr(data-l) ": ";color:var(--soft)}tbody th{font-size:19px}.r{grid-template-columns:74px 1fr 42px;gap:8px}.seg button{font-size:15px}}
+</style>
+</head>
+<body>
+<header><a href="../../#projects">Pablo Martinez Pancorbo</a><a class="go" href="../">Scan an object</a></header>
+<main>
+<section class="open"><h1>What Turnaround can and can’t do</h1>
+<p>Turnaround makes a textured 3D model from a video or photos of an object, inside your browser. How good it gets depends mostly on how many views you give it.</p></section>
+<section id="see" aria-label="Compare the original with rebuilt models">
+<div id="stage"><canvas id="view" tabindex="0" role="img" aria-label="The original mannequin beside the rebuilt one. Drag or use the arrow keys to turn both."></canvas><span class="tag">The original</span><span class="tag" id="tag">Rebuilt from a full loop</span></div>
+<div id="pick"><div class="seg" role="group" aria-label="How many views"></div><dl id="facts" aria-live="polite"></dl>
+<p class="small">Drag to turn them. This is a digital mannequin photographed by a simulated handheld camera, so the rebuilt shape can be measured against the exact original. Real objects are harder: see the test further down.</p></div>
+</section>
+<section><h2>At a glance</h2>
+<div class="wrap"><table><thead><tr><th scope="col">You give it</th><th scope="col">You get</th><th scope="col">Rough time, laptop</th><th scope="col">Good for</th></tr></thead><tbody>
+<tr><th scope="row">A 30 to 60 second video</th><td data-l="You get">A true scan: the measured shape with the real colours. The recommended way.</td><td data-l="Rough time, laptop">2 to 5 minutes</td><td data-l="Good for">Game props, 3D prints, keepsakes</td></tr>
+<tr><th scope="row">25 photos or more</th><td data-l="You get">A true scan, if each photo overlaps the last.</td><td data-l="Rough time, laptop">1 to 5 minutes</td><td data-l="Good for">The same, with sharper texture</td></tr>
+<tr><th scope="row">16 to 24 photos</th><td data-l="You get">Sometimes a scan, otherwise a mini model. The app tells you which.</td><td data-l="Rough time, laptop">1 to 3 minutes</td><td data-l="Good for">When you can’t film</td></tr>
+<tr><th scope="row">2 to 15 photos</th><td data-l="You get">Nearly always a mini model: outlines from your photos, the rest assumed.</td><td data-l="Rough time, laptop">Under a minute</td><td data-l="Good for">Simple, rounded things</td></tr>
+<tr><th scope="row">1 photo</th><td data-l="You get">A mini model with a guessed back, or Mini AI, which imagines the unseen sides.</td><td data-l="Rough time, laptop">Seconds. Mini AI first downloads 485 MB</td><td data-l="Good for">Background props, quick ideas</td></tr>
+</tbody></table></div>
+<p class="small">The times are estimates, not promises. The one full video timed so far took 19 minutes, on a small two-core computer with no graphics chip. That should be close to the worst case. No phone has been timed yet; expect it to be slower than a laptop. The app tests your device and gives its own estimate before you start.</p></section>
+<section><h2>What it’s good at, and what defeats it</h2>
+<div class="two"><div><h3>It works well with</h3><ul><li>Solid, matte things with some pattern: shoes, toys, vases, statues, bags.</li><li>One slow, unbroken loop with the whole object in frame.</li><li>Even light and clear space around the object.</li></ul></div>
+<div><h3>It struggles with</h3><ul><li>Glass, mirrors and very shiny metal.</li><li>Hair, fur, leaves, wires and anything that moves.</li><li>Paper, a bold cloth or clutter touching the object. It can’t always tell where the object ends.</li><li>Photos taken partly sideways, or from very different distances.</li></ul></div>
+<div><h3>It never sees</h3><ul><li>The underside. That’s filled in flat.</li><li>Deep hollows, like the inside of a cup.</li><li>Real size. You type the height.</li></ul></div>
+<div><h3>You can save</h3><ul><li>A game pack: the model, two lighter copies and a collision shape, as GLB files for Unity, Unreal, Godot, Blender or three.js.</li><li>An STL for 3D printing.</li><li>From 2,000 to 50,000 triangles, with 1K or 2K textures.</li></ul><p>There’s no rigging or animation, and the lighting in your photos stays in the texture.</p></div></div></section>
+<section><h2>How close it gets on real objects</h2>
+<p>I ran it on phone videos of eight everyday things filmed in people’s homes: a toaster, a vase, a paper cup, a toy bus, truck and train, a baseball glove and a backpack. Then I laid each finished model over the original footage and measured how much of the outline matched.</p>
+<div id="chart" role="img"></div>
+<p class="small">Each dot is one object. The blue line is the average. 100% would be a perfect outline. It’s a small test, and outlines don’t show every error on the surface.</p>
+<div class="two"><div><h3>What went right</h3><p>From a full loop, six of the eight became true scans, and the glove, the vase and the backpack matched above 90%.</p></div>
+<div><h3>What went wrong</h3><p>The toaster stood on sheets of paper and the train on a cloth covered in oranges. The app took both for part of the object, so even a full loop only gave a mini model.</p></div></div></section>
+<section><h2>How it works</h2>
+<div class="two"><ol><li>It picks the sharpest frames and cuts the object out of each.</li><li>It finds the same small details across frames and works out where the camera was each time.</li><li>For 16 to 24 photos, a small neural network makes the first guess at those positions.</li><li>It measures depth from neighbouring views, then joins everything into one surface.</li><li>It simplifies the mesh and paints it from your photos.</li></ol>
+<div><p>Then it checks itself. If the camera positions are right, the shape carved from all the outlines should fill every one of them. When it doesn’t, the app throws the scan away and makes a mini model, and says so.</p><p>Everything runs on your device. Your photos and videos aren’t uploaded.</p></div></div></section>
+<section><h2>What testing changed</h2>
+<div class="two"><div><h3>Confident and wrong</h3><p>Early versions sometimes got most camera positions wrong from 12 to 24 photos and showed the result anyway. That’s why the self-check exists.</p></div>
+<div><h3>Good in the lab, ordinary at home</h3><p>The neural network cut errors by about a fifth with 8 simulated photos. On real ones, with the app’s own cut-outs, 8 photos showed no clear gain, so it’s only used for 16 to 24.</p></div>
+<div><h3>Squeezed too hard</h3><p>The cut-out model had been compressed to save 1.5 MB. On some real photos that cost a quarter of the outline, so the lighter compression is worth the download.</p></div>
+<div><h3>Bad advice</h3><p>The app used to suggest a patterned cloth under the object. Real footage showed that cloth ending up in the model, so the tip is gone.</p></div>
+<div><h3>Working with AI</h3><p>I set the direction and AI coding agents, mainly Claude, wrote the code and ran the tests. The most useful habit was measuring against real footage before believing a good-looking result.</p></div></div></section>
+<section><h2>Try it on something near you</h2><p>Pick something matte, clear a space around it and walk round it once, slowly.</p><p><a class="go" href="../">Scan an object</a></p></section>
+</main>
+<footer><p>Figures are from 31 December 2026. Real footage: Common Objects in 3D (CO3Dv2) by Reizenstein and others, Meta AI, used for testing only and not shown here. Mannequin: “Corset” from the Khronos glTF Sample Assets, CC0. Photo placing: Depth Anything 3 Small by ByteDance Seed, Apache 2.0. Mini AI: TripoSR by Stability AI and Tripo AI, MIT.</p></footer>
+<script>
+const SCORES=[["1 photo", [76.8, 88.4, 87.4, 77.4, 67.4, 45.4, 78.8, 84.9]], ["4 photos", [79.7, 89.5, 80.8, 67.5, 72.2, 50.7, 76.9, 85.4]], ["8 photos", [84.2, 88.9, 77.2, 71.8, 61.8, 52.5, 78.8, 83.8]], ["16 photos", [84.9, 96.3, 77.3, 71.5, 69.7, 52.2, 87.6, 83.8]], ["24 photos", [84.8, 96.6, 77.3, 73.2, 69.2, 51.5, 86.3, 83.9]], ["Full loop", [84.7, 96.5, 87.8, 83.7, 75.3, 49.2, 96.1, 93.1]]];
+{const c=document.getElementById('chart'),lo=40,x=v=>(v-lo)/(100-lo)*100;for(const[n,v]of SCORES){const m=v.reduce((a,b)=>a+b)/v.length,r=document.createElement('div');r.className='r';r.innerHTML='<b>'+n+'</b><div class="t">'+v.map(q=>'<i style="left:'+x(q)+'%"></i>').join('')+'<u style="left:'+x(m)+'%"></u></div><output>'+Math.round(m)+'%</output>';c.append(r)}
+const a=document.createElement('div');a.className='r';a.innerHTML='<span></span><div class="ax"><span>40%</span><span>60%</span><span>80%</span><span>100%</span></div><span></span>';c.append(a);c.setAttribute('aria-label','Average outline match: '+SCORES.map(([n,v])=>n+' '+Math.round(v.reduce((a,b)=>a+b)/v.length)+'%').join(', '))}
+</script>
+<script type="module">
+const A={"1": [-0.923546, -0.001466, -0.02464, 0.0, -0.002175, 0.923491, 0.026565, 0.0, 0.024588, 0.026614, -0.923165, 0.0, 0.000176, 0.030116, 0.022025, 1.0], "4": [0.947468, -0.005716, -0.004029, 0.0, 0.005384, 0.944592, -0.073901, 0.0, 0.004462, 0.073876, 0.944599, 0.0, -0.001816, -0.022241, 0.005849, 1.0], "8": [1.033133, 0.000653, 0.193784, 0.0, 0.012749, 1.048638, -0.071504, 0.0, -0.193365, 0.072629, 1.030656, 0.0, -0.006043, -0.018299, 0.017656, 1.0], "24": [0.931356, -0.003656, 0.377575, 0.0, 0.00318, 1.004981, 0.001886, 0.0, -0.377579, -0.000553, 0.931361, 0.0, -0.007306, -0.00569, 0.049677, 1.0], "48": [0.939952, -0.003306, 0.36174, 0.0, 0.002681, 1.007156, 0.002238, 0.0, -0.361745, -0.001125, 0.939955, 0.0, -0.004345, -0.006553, 0.044607, 1.0]},OPT=[[1,'1 photo','one photo','A mini model. It keeps the front and assumes the rest.','The silhouette is right from the front. The sides and back are invented.','3.6%'],[4,'4 photos','four photos','A mini model from four outlines, blended together.','Recognisable all round, but lumpy. More views don’t always mean a closer shape: this one is further off than the single photo.','4.7%'],[8,'8 photos','eight photos','A mini model. Eight photos are rarely enough to work out where each was taken, so the app assumes one even loop.','The right overall shape. Details and colours smear where the guess is off.','3.0%'],[24,'24 photos','24 photos','A true scan.','The shape and most seams are there. The surface is a little lumpy, and the thin stand is lost.','2.4%'],[48,'Full loop','a full loop','A true scan from 40 views, the way a video works.','The closest match. The thin stand is still lost, and the light in the photos is baked into the skin tone.','2.1%']];
+const $=i=>document.getElementById(i),seg=document.querySelector('.seg');let show=()=>{};
+function pick(k){const o=OPT[k];[...seg.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('tag').textContent='Rebuilt from '+o[2];$('facts').innerHTML='<div><dt>What you get</dt><dd>'+o[3]+'</dd></div><div><dt>How it looks</dt><dd>'+o[4]+'</dd></div><div><dt>Average surface error</dt><dd>'+o[5]+' of the height</dd></div>';show(o[0])}
+OPT.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o[1];b.onclick=()=>pick(i);seg.append(b)});pick(4);
+try{
+const THREE=await import('three'),{GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js'),{RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const cv=$('view'),r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});r.setPixelRatio(Math.min(2,devicePixelRatio));const env=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture,cam=new THREE.PerspectiveCamera(26,1,.01,20),L=new GLTFLoader(),mk=()=>{const s=new THREE.Scene();s.environment=env;s.environmentIntensity=.95;const d=new THREE.DirectionalLight(0xffffff,1.3);d.position.set(1.5,3,2.5);s.add(d);const g=new THREE.Group();g.rotation.y=.5;s.add(g);return{s,g}},a=mk(),b=mk(),got={};
+const hold=(o,m)=>{const w=new THREE.Group();if(m){w.matrixAutoUpdate=false;w.matrix.fromArray(m)}w.add(o);const c=new THREE.Group();c.position.y=-.5;c.add(w);return c};let want=48;
+function draw(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);r.setScissorTest(true);cam.aspect=w/2/h;const t=Math.tan(cam.fov*Math.PI/360),d=Math.max(.62/t,.42/t/cam.aspect);cam.position.set(0,d*.16,d);cam.lookAt(0,-.03,0);cam.updateProjectionMatrix();r.setClearColor(0,0);[a,b].forEach((q,i)=>{r.setViewport(i*w/2,0,w/2,h);r.setScissor(i*w/2,0,w/2,h);r.clear();r.render(q.s,cam)})}
+const load=async(k,f,m)=>got[k]||(got[k]=hold((await L.loadAsync('models/'+f+'.glb')).scene,m));
+show=async n=>{want=n;try{const o=await load(n,'m'+n,A[n]);if(want!==n)return;b.g.clear();b.g.add(o);draw();cv.dataset.ready=n}catch(e){console.warn(e)}};
+load('o','original').then(o=>{o.children[0].scale.setScalar(1/.0578415);a.g.add(o);draw();cv.dataset.orig=1});show(want=[1,4,8,24,48][[...seg.children].findIndex(q=>q.getAttribute('aria-pressed')==='true')]);
+let px=null,seen=false;const turn=d=>{a.g.rotation.y+=d;b.g.rotation.y=a.g.rotation.y;draw()};cv.onpointerdown=e=>{px=e.clientX;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(px!=null){turn((e.clientX-px)*.01);px=e.clientX}};cv.onpointerup=cv.onpointercancel=()=>{px=null};cv.onkeydown=e=>{const d={ArrowLeft:-.2,ArrowRight:.2}[e.key];if(d){turn(d);e.preventDefault()}};new ResizeObserver(draw).observe(cv);
+}catch(e){console.warn(e);$('stage').insertAdjacentHTML('beforeend','<p style="position:absolute;inset:auto 16px 50%;color:#fff;text-align:center;max-width:none">The 3D view couldn’t load here.</p>')}
+</script>
+</body>
+</html>
