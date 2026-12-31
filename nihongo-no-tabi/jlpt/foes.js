@@ -1,5 +1,5 @@
 // The spirits of the elements, the giants, and the challengers of the road. All of them are designs of this game, after creatures of old Japanese tales.
-import { onPlain, specs, person, FOLK, bigFolk } from './people.js?v=17';
+import { onPlain, specs, person, FOLK, bigFolk } from './people.js?v=18';
 const PI = Math.PI, INK = '#1b1830', GOLD = '#e8b040', WOOD = ['#4a3020', '#8a6040'], WHITE = ['#e9e4dc', '#fffdf6'], RED = ['#a8261c', '#e0432c'];
 // dark glasses that fit a face
 const shades = (k, s) => { for (const a of [-1, 1]) k.blob(.040 * s, ['#0c0a14', '#2a2740'], { p: [a * .053 * s, 1.684 * s, .146 * s], k: [1.08, .74, .42], r: [0, a * .30, 0], d: 2, rough: 0 }).tube([[a * .088 * s, 1.697 * s, .135 * s], [a * .13 * s, 1.697 * s, .07 * s], [a * .143 * s, 1.692 * s, .0]], .0042 * s, INK, { n: 4 }); k.tube([[-.03 * s, 1.700 * s, .170 * s], [0, 1.704 * s, .178 * s], [.03 * s, 1.700 * s, .170 * s]], .0045 * s, INK, { n: 4 }) };

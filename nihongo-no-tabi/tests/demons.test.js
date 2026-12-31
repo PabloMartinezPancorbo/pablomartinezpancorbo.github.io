@@ -21,3 +21,8 @@ test('cracks and burns stay, water dries, frost melts', async () => {
   for (const w of ['fire', 'bolt', 'water', 'ice', 'wood', 'petal', 'cut', 'light', '']) S.hit(w, Math.random(), -5, 1.5); S.tick(.016); assert.deepEqual([...kinds()].sort(), ['bolt', 'burn', 'crack', 'cut', 'frost', 'melt', 'wet']); for (let i = 0; i < 300; i++) S.tick(.016); U.t.value = DRY * 4; S.tick(.016); assert.deepEqual([...kinds()].sort(), ['bolt', 'burn', 'crack', 'cut', 'melt']);
   await new Promise(r => setTimeout(r, 800)); const again = mk(); assert.ok(again.list.length >= 9 && again.list.every(m => m.kind !== 'wet')); for (let i = 0; i < 400; i++) S.hit('fire', i, 0); S.tick(.016); assert.ok(S.list.length <= 220)
 });
+
+test('the club never goes through him: in every stance it passes outside his trunk, his neck and his head', () => {
+  const R = make('oni'), inv = new T.Matrix4(), a = V(), far = (n, y, r, z = 0) => { inv.copy(R.b.club.matrixWorld).invert(); R.b[n].localToWorld(a.set(0, y, z)).applyMatrix4(inv); const k = Math.max(-.3, Math.min(1.62, a.z)); return Math.hypot(a.x, a.y, a.z - k) - r - (k < .16 ? .04 : k < .5 ? .07 : k < 1 ? .11 : .15) };
+  for (const p of ['guard', 'squat', 'mie', 'rock', 'yoke', 'glare', 'lean', 'carry', 'seat']) { R.s.pose9 = p; for (let i = 0; i < 240; i++) R.update(1 / 60, i / 60); R.root.updateMatrixWorld(true); for (const [n, y, r] of [['torso', .1, .16], ['chest', .15, .17], ['neck', .04, .09], ['head', .14, .13]]) assert.ok(far(n, y, r) > -.01, `${p}: ${n} ${far(n, y, r).toFixed(3)}`) }
+});

@@ -1,8 +1,8 @@
 // The Tokaido journey: the home screen, study sessions, the stamp book and the app's navigation.
 import { visuals } from './visual.js?v=16';
 import { classes } from './classes.js?v=3';
-import { festivals } from './fest.js?v=3';
-import { voices } from './voices.js?v=1'; import { manga } from './manga.js?v=4'; import { levels } from './level.js?v=1'; import { pages } from './pages.js?v=2';
+import { festivals } from './fest.js?v=4';
+import { voices } from './voices.js?v=1'; import { manga } from './manga.js?v=5'; import { levels } from './level.js?v=1'; import { pages } from './pages.js?v=3';
 import { listening } from './listen.js?v=6';
 import { sheets } from './sheets.js?v=3';
 import { playkit } from './play.js?v=6';
@@ -15,10 +15,10 @@ import { examhall } from './exam.js?v=7';
 import { quest } from './quest.js?v=24';
 import { guide } from './guide.js?v=2';
 import { intro } from './intro.js?v=2';
-import { asobi } from './asobi.js?v=23';
+import { asobi } from './asobi.js?v=24';
 import { yakyu } from './yakyu.js?v=1';
 import { placing } from './placing.js?v=2';
-import { cinema } from './watch.js?v=11';
+import { cinema } from './watch.js?v=12';
 import { juice } from './juice.js?v=2'; import { nudges } from './nudge.js?v=3'; import { streaks } from './streak.js?v=5';
 import { backward, menus } from './back.js?v=1';
 import { bazaar } from './shop.js?v=42';
@@ -249,4 +249,4 @@ U.play9 = yakyu({ el, btn, show, close, say, voiceOf: () => voice, soundOn: () =
     () => { if (look === null || look === stand()) return false; look = null; draw(); return true }
   ] }) }
 clearTimeout(window.jjGiveUp); let opened = false; const reveal = () => { if (opened) return; opened = true; const s = $('#jj-splash'), root = document.documentElement; s?.classList.add('out'); setTimeout(() => { root.classList.remove('jj-boot'); s?.remove() }, calm ? 0 : 450) }; setTimeout(reveal, 1500); // wait for the road, but not for long
-try { make = (await import('./world.js?v=58')).world; road(stand()); let last = performance.now(), seen = true; new IntersectionObserver(e => { seen = e[0].isIntersecting }).observe($('#jj-road')); new ResizeObserver(() => W?.size()).observe($('#jj-road')); const loop = t => { const dt = Math.max(0, Math.min(.05, (t - last) / 1000)); last = t; requestAnimationFrame(loop); if (seen && sheet.hidden && !document.hidden) try { W.frame(dt) } catch (e) { if (!loop.told) { loop.told = 1; console.warn('One picture of the road failed', e) } } }; requestAnimationFrame(loop); document.documentElement.dataset.world = 'ready'; { let seen9 = P.film; try { const k = sessionStorage.getItem('jj-film'); if (k) { seen9 = 1; P.film = 1; P.kit.lang ||= k === 'es' ? 'es' : 'en'; P.kit.tongue ||= sessionStorage.getItem('jj-tongue') || '' } } catch { } if (!seen9) F.language() } requestAnimationFrame(() => requestAnimationFrame(reveal)) } catch (e) { console.warn('3D view unavailable', e); reveal() }
+try { make = (await import('./world.js?v=59')).world; road(stand()); let last = performance.now(), seen = true; new IntersectionObserver(e => { seen = e[0].isIntersecting }).observe($('#jj-road')); new ResizeObserver(() => W?.size()).observe($('#jj-road')); const loop = t => { const dt = Math.max(0, Math.min(.05, (t - last) / 1000)); last = t; requestAnimationFrame(loop); if (seen && sheet.hidden && !document.hidden) try { W.frame(dt) } catch (e) { if (!loop.told) { loop.told = 1; console.warn('One picture of the road failed', e) } } }; requestAnimationFrame(loop); document.documentElement.dataset.world = 'ready'; { let seen9 = P.film; try { const k = sessionStorage.getItem('jj-film'); if (k) { seen9 = 1; P.film = 1; P.kit.lang ||= k === 'es' ? 'es' : 'en'; P.kit.tongue ||= sessionStorage.getItem('jj-tongue') || '' } } catch { } if (!seen9) F.language() } requestAnimationFrame(() => requestAnimationFrame(reveal)) } catch (e) { console.warn('3D view unavailable', e); reveal() }
