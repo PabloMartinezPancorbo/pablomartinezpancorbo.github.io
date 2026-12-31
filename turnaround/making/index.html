@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Turnaround: what to expect | Pablo Martinez Pancorbo</title>
-<meta name="description" content="What the Turnaround 3D scanner can do, what it can’t, how long it takes and how close the models get, tested on real phone footage.">
+<title>Turnaround field notes | Pablo Martinez Pancorbo</title>
+<meta name="description" content="Why scanning objects in the browser is useful, what Turnaround delivers, how close it gets on real footage, its limits and what comes next.">
 <link rel="canonical" href="https://pablomartinezpancorbo.github.io/turnaround/making/">
-<meta property="og:title" content="Turnaround: what to expect">
-<meta property="og:description" content="What a browser 3D scanner can do, what it can’t, and how close it gets.">
+<meta property="og:title" content="Turnaround field notes">
+<meta property="og:description" content="Why it’s useful, what it delivers, how close it gets and what comes next.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://pablomartinezpancorbo.github.io/turnaround/making/">
 <meta property="og:image" content="https://pablomartinezpancorbo.github.io/assets/projects/turnaround.webp">
@@ -33,26 +33,41 @@ section{padding:clamp(40px,7vw,84px) var(--pad);display:grid;gap:22px}section+se
 .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:760px}.seg button{min-height:52px;padding:4px;border:2px solid var(--act);border-radius:12px;background:none;color:var(--act);font-weight:650;line-height:1.15}.seg button[aria-pressed=true]{background:var(--act);color:var(--on)}
 #facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px 32px;max-width:1080px}#facts dt{font-size:15px;color:var(--soft)}#facts dd{font-size:18px;line-height:1.4}
 .wrap{overflow-x:auto;max-width:1080px}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--line)}thead th{border:0;font-weight:500;color:var(--soft);font-size:15px;padding-bottom:8px}tbody th{font-weight:700;white-space:nowrap}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px clamp(28px,5vw,72px);max-width:1080px}.two>div{display:grid;gap:12px;align-content:start}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px clamp(28px,5vw,72px);max-width:1080px}.two.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));max-width:1180px}.next{counter-reset:n;list-style:none;padding:0;gap:0;max-width:820px}.next li{border-top:1px solid var(--line);padding:18px 0;display:grid;gap:6px}
+.two>div{display:grid;gap:12px;align-content:start}
 ul,ol{padding-left:22px;display:grid;gap:9px;max-width:62ch}
-#chart{max-width:900px;display:grid;gap:2px}.r{display:grid;grid-template-columns:92px 1fr 48px;gap:12px;align-items:center;min-height:42px}.r b{font-weight:600;line-height:1.15}.r output{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+#chart{max-width:900px;display:grid;gap:2px}.r{display:grid;grid-template-columns:92px 1fr 48px;gap:12px;align-items:center;min-height:42px}.r b{font-weight:600;line-height:1.15;white-space:nowrap}.r output{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .t{position:relative;height:26px;border-bottom:1px solid var(--line)}.t i{position:absolute;top:6px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:light-dark(#b8703a,#d99a62);opacity:.72}.t u{position:absolute;top:0;width:3px;height:26px;margin-left:-1.5px;background:var(--act)}
 .ax{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
 footer{border-top:1px solid var(--line);padding:28px var(--pad) 48px;display:grid;gap:10px}footer p{font-size:14px;color:var(--soft);max-width:80ch}
-@media(max-width:760px){.wrap{overflow:visible}table,tbody,tr,td,tbody th{display:block}thead{display:none}tr{border-top:1px solid var(--line);padding:16px 0}td,tbody th{border:0;padding:0 0 6px}td[data-l]:before{content:attr(data-l) ": ";color:var(--soft)}tbody th{font-size:19px}.r{grid-template-columns:74px 1fr 42px;gap:8px}.seg button{font-size:15px}}
+@media(max-width:760px){.wrap{overflow:visible}table,tbody,tr,td,tbody th{display:block}thead{display:none}tr{border-top:1px solid var(--line);padding:16px 0}td,tbody th{border:0;padding:0 0 6px}td[data-l]:before{content:attr(data-l) ": ";color:var(--soft)}tbody th{font-size:19px}.r{grid-template-columns:74px 1fr 42px;gap:8px}.r b{font-size:15px}.seg button{font-size:15px}}
 </style>
 </head>
 <body>
 <header><a href="../../#projects">Pablo Martinez Pancorbo</a><a class="go" href="../">Scan an object</a></header>
 <main>
-<section class="open"><h1>What Turnaround can and can’t do</h1>
-<p>Turnaround makes a textured 3D model from a video or photos of an object, inside your browser. How good it gets depends mostly on how many views you give it.</p></section>
+<section class="open"><h1>Turnaround: why it’s useful, and what it really does</h1>
+<p>Turnaround turns a phone video of an object into a 3D model, inside your browser. These notes cover the case for it, what was built, how close it gets and what should come next.</p></section>
 <section id="see" aria-label="Compare the original with rebuilt models">
 <div id="stage"><canvas id="view" tabindex="0" role="img" aria-label="The original mannequin beside the rebuilt one. Drag or use the arrow keys to turn both."></canvas><span class="tag">The original</span><span class="tag" id="tag">Rebuilt from a full loop</span></div>
 <div id="pick"><div class="seg" role="group" aria-label="How many views"></div><dl id="facts" aria-live="polite"></dl>
 <p class="small">Drag to turn them. This is a digital mannequin photographed by a simulated handheld camera, so the rebuilt shape can be measured against the exact original. Real objects are harder: see the test further down.</p></div>
 </section>
-<section><h2>At a glance</h2>
+<section><h2>Why scan real things at all</h2>
+<div class="two three"><div><h3>Games: less time per object</h3><p>For Star Wars Battlefront, the studio DICE built props and landscapes from photographs. <a href="https://www.slideshare.net/slideshow/photogrammetry-and-star-wars-battlefront/60185500">DICE’s 2016 talk</a> compares days per asset with its earlier Battlefield 4, and <a href="https://www.artec3d.com/learning-center/photogrammetry-for-games">Artec’s account</a> puts the saving at more than half. That was a professional team with a tuned pipeline, so read it as proof of the method, not of this app.</p></div>
+<div><h3>Heritage: money is the bottleneck</h3><p>In a <a href="https://digitalheritagelab.eu/wp-content/uploads/2025/10/HERITALISE-SotA-Summary-Report-Oct2025.pdf">2025 survey of 423 people</a> working in cultural heritage, 82% named funding as their most urgent need. Photogrammetry and 3D scanning were their most common capture tools. Free, simple tools help most where there’s no budget.</p></div>
+<div><h3>Phones: the camera is good enough</h3><p><a href="https://repos.hcu-hamburg.de/bitstream/hcu/1092/1/isprs-archives-XLVIII-2-W8-2024-211-2024.pdf">HafenCity University Hamburg</a> photographed small objects with six recent phones. Processed with professional software, the models were within a millimetre of a lab scanner on average. So the phone’s camera needn’t be the weak point.</p></div></div>
+<p class="small">Online shops are often mentioned too. Shopify reports that <a href="https://www.shopify.com/es-eu/case-studies/rebecca-minkoff">one bag brand’s</a> shoppers were 27% more likely to order after using a 3D view. That’s a seller’s own case study, and people who open the 3D view may already be keener to buy, so it isn’t proof.</p></section>
+<section><h2>Where it fits among free tools</h2>
+<p>Good free scanners already exist. For the best possible scan from a careful set of photos, start with those. Turnaround is for when you’d rather not install anything or upload your footage, or when you only have a few photos.</p>
+<div class="wrap"><table><thead><tr><th scope="col">Tool</th><th scope="col">Where the work happens</th><th scope="col">Fewest photos</th><th scope="col">Free downloads</th></tr></thead><tbody>
+<tr><th scope="row">Turnaround</th><td data-l="Where the work happens">On your device, in the browser. No account.</td><td data-l="Fewest photos">1, as a mini model. A video or 25 photos give the best chance of a scan.</td><td data-l="Free downloads">GLB and STL</td></tr>
+<tr><th scope="row">RealityScan Mobile</th><td data-l="Where the work happens"><a href="https://www.realityscan.com/news/realityscan-mobile-is-now-free-to-download-on-ios">In the cloud</a>, from an app. <a href="https://dev.epicgames.com/documentation/en-us/realityscan-mobile/RealityScan-System-Requirements-and-Installation">Needs an Epic Games account.</a></td><td data-l="Fewest photos"><a href="https://dev.epicgames.com/documentation/realityscan-mobile/realityscan-1-4-version?lang=en-US">20</a></td><td data-l="Free downloads"><a href="https://dev.epicgames.com/documentation/realityscan-mobile/realityscan-1-5-version">The 3D files</a></td></tr>
+<tr><th scope="row">Polycam, free plan</th><td data-l="Where the work happens"><a href="https://learn.poly.cam/hc/en-us/articles/30549121659412-How-to-Create-Photogrammetry-Models-From-Images-and-Videos-on-Polycam-Web">In the cloud</a>, for uploaded photos and video</td><td data-l="Fewest photos">20</td><td data-l="Free downloads"><a href="https://learn.poly.cam/hc/en-us/articles/27756102599572-What-File-Types-Can-Polycam-Export">glTF only</a></td></tr>
+</tbody></table></div>
+<p class="small">Checked on 31 December 2026 from each company’s own pages. I haven’t run the three on the same footage, so this compares how they work, not how good the models are.</p></section>
+<section><h2>What it delivers today</h2>
+<p>One web page that takes a video or photos and gives back a textured model ready for a game engine. There’s nothing to install, no account and no fee.</p>
 <div class="wrap"><table><thead><tr><th scope="col">You give it</th><th scope="col">You get</th><th scope="col">Rough time, laptop</th><th scope="col">Good for</th></tr></thead><tbody>
 <tr><th scope="row">A 30 to 60 second video</th><td data-l="You get">A true scan: the measured shape with the real colours. The recommended way.</td><td data-l="Rough time, laptop">2 to 5 minutes</td><td data-l="Good for">Game props, 3D prints, keepsakes</td></tr>
 <tr><th scope="row">25 photos or more</th><td data-l="You get">A true scan, if each photo overlaps the last.</td><td data-l="Rough time, laptop">1 to 5 minutes</td><td data-l="Good for">The same, with sharper texture</td></tr>
@@ -60,27 +75,37 @@ footer{border-top:1px solid var(--line);padding:28px var(--pad) 48px;display:gri
 <tr><th scope="row">2 to 15 photos</th><td data-l="You get">Nearly always a mini model: outlines from your photos, the rest assumed.</td><td data-l="Rough time, laptop">Under a minute</td><td data-l="Good for">Simple, rounded things</td></tr>
 <tr><th scope="row">1 photo</th><td data-l="You get">A mini model with a guessed back, or Mini AI, which imagines the unseen sides.</td><td data-l="Rough time, laptop">Seconds. Mini AI first downloads 485 MB</td><td data-l="Good for">Background props, quick ideas</td></tr>
 </tbody></table></div>
-<p class="small">The times are estimates, not promises. The one full video timed so far took 19 minutes, on a small two-core computer with no graphics chip. That should be close to the worst case. No phone has been timed yet; expect it to be slower than a laptop. The app tests your device and gives its own estimate before you start.</p></section>
-<section><h2>What it’s good at, and what defeats it</h2>
-<div class="two"><div><h3>It works well with</h3><ul><li>Solid, matte things with some pattern: shoes, toys, vases, statues, bags.</li><li>One slow, unbroken loop with the whole object in frame.</li><li>Even light and clear space around the object.</li></ul></div>
-<div><h3>It struggles with</h3><ul><li>Glass, mirrors and very shiny metal.</li><li>Hair, fur, leaves, wires and anything that moves.</li><li>Paper, a bold cloth or clutter touching the object. It can’t always tell where the object ends.</li><li>Photos taken partly sideways, or from very different distances.</li></ul></div>
-<div><h3>It never sees</h3><ul><li>The underside. That’s filled in flat.</li><li>Deep hollows, like the inside of a cup.</li><li>Real size. You type the height.</li></ul></div>
-<div><h3>You can save</h3><ul><li>A game pack: the model, two lighter copies and a collision shape, as GLB files for Unity, Unreal, Godot, Blender or three.js.</li><li>An STL for 3D printing.</li><li>From 2,000 to 50,000 triangles, with 1K or 2K textures.</li></ul><p>There’s no rigging or animation, and the lighting in your photos stays in the texture.</p></div></div></section>
+<p class="small">The times are estimates, not promises. The one full video timed so far took 19 minutes, on a small two-core computer with no graphics chip. That should be close to the worst case. No phone has been timed yet; expect it to be slower than a laptop. The app tests your device and gives its own estimate before you start.</p><div class="two"><div><h3>What you can save</h3><ul><li>A game pack: the model, two lighter copies and a collision shape, as GLB files for Unity, Unreal, Godot, Blender or three.js.</li><li>An STL for 3D printing.</li><li>From 2,000 to 50,000 triangles, with 1K or 2K textures.</li></ul></div>
+<div><h3>A check on its own work</h3><p>If the camera positions are right, the shape carved from all the outlines should fill every one of them. When it doesn’t, the app drops the scan, makes a mini model and says so. A small set of photos always gives you something, but never dressed up as a scan.</p></div></div></section>
 <section><h2>How close it gets on real objects</h2>
-<p>I ran it on phone videos of eight everyday things filmed in people’s homes: a toaster, a vase, a paper cup, a toy bus, truck and train, a baseball glove and a backpack. Then I laid each finished model over the original footage and measured how much of the outline matched.</p>
+<p>The test used phone videos of eight everyday things filmed by other people: a toaster, a vase, a paper cup, a toy bus, truck and train, a baseball glove and a backpack. Each finished model was laid over the original footage to see how much of the outline matched.</p>
 <div id="chart" role="img"></div>
 <p class="small">Each dot is one object. The blue line is the average. 100% would be a perfect outline. It’s a small test, and outlines don’t show every error on the surface.</p>
-<div class="two"><div><h3>What went right</h3><p>From a full loop, six of the eight became true scans, and the glove, the vase and the backpack matched above 90%.</p></div>
-<div><h3>What went wrong</h3><p>The toaster stood on sheets of paper and the train on a cloth covered in oranges. The app took both for part of the object, so even a full loop only gave a mini model.</p></div></div></section>
-<section><h2>How it works</h2>
+<div class="two"><div><h3>What went right</h3><p>From a full loop, six of the eight became true scans. The glove, the vase and the backpack matched above 90%.</p></div>
+<div><h3>What went wrong</h3><p>The toaster stood on sheets of paper, and the app took the paper for part of it. Given clean outlines, the same video went from 85% to 96%. The toy train failed even then: the app couldn’t work out where the camera had been.</p></div></div>
+<h3>Good enough to look at, not to measure</h3>
+<p>On the mannequin above, the average surface error from a full loop is 2.1% of the height. On something 14 cm tall that would be about 3 mm. The Hamburg phones were several times closer on an object that size, using dozens to hundreds of full-size photos and professional desktop software. Use Turnaround for games, pictures and ornaments. Don’t use it for replacement parts, inspection or conservation records.</p></section>
+<section><h2>Limits to know before you film</h2>
+<div class="two"><div><h3>It struggles with</h3><ul><li>Glass, mirrors and very shiny metal.</li><li>Hair, fur, leaves, wires and anything that moves.</li><li>Paper, a bold cloth or clutter touching the object.</li><li>Photos taken partly sideways, or from very different distances.</li></ul></div>
+<div><h3>It never captures</h3><ul><li>The underside, which is filled in flat.</li><li>Deep hollows, like the inside of a cup.</li><li>Real size. You type the height.</li><li>Colour free of the room’s light. Shadows and highlights stay in the texture.</li><li>Bones or animation.</li></ul></div>
+<div><h3>It works best with</h3><ul><li>Solid, matte things with some pattern: shoes, toys, vases, statues, bags.</li><li>One slow, unbroken loop with the whole object in frame.</li><li>Even light and clear space around the object.</li></ul></div>
+<div><h3>Still unproven</h3><ul><li>Speed and memory on real phones. None has been tested yet.</li><li>Quality beside other scanners.</li><li>Mini AI on a real graphics chip. It has only been run in full on a processor.</li></ul></div></div></section>
+<section><h2>Where the opportunity is</h2>
+<div class="two"><div><h3>Private by design</h3><p>Everything runs on your device, and your photos aren’t uploaded. That suits things people don’t want on someone else’s server: a child’s toy, a prototype, a piece from a private collection.</p></div>
+<div><h3>Browsers have caught up</h3><p><a href="https://web.dev/blog/webgpu-supported-major-browsers">Chrome, Edge, Firefox and Safari</a> now all support WebGPU, which lets a web page use the graphics chip for heavy work. Some phones and systems are still waiting, so the app also runs without it.</p></div>
+<div><h3>Straight into a project</h3><p>Someone making a small game can film a prop and drop it in with its lighter copies and collision shape already made, so there’s less to prepare in other tools.</p></div>
+<div><h3>Teaching</h3><p>A class can scan things from their own desks with only a browser, and see why more views make a better model.</p></div></div></section>
+<section><h2>What should come next</h2>
+<ol class="next"><li><h3>Time it on real phones</h3><p>The app is meant for phones, so this comes first. It’s done when three different phones have finished a full loop and their times are on this page.</p></li>
+<li><h3>Let people correct the cut-out</h3><p>The toaster shows the gain: 11 points from clean outlines alone. A tap to say “this, not that” could be carried through the video by a small tracking model. <a href="https://arxiv.org/abs/2501.07256v1">EdgeTAM</a> is a promising candidate: its authors report 16 frames a second on an iPhone 15 Pro Max. It hasn’t been tried here yet.</p></li>
+<li><h3>Compare it with other scanners</h3><p>Run the same eight videos through RealityScan and Polycam, and publish the result whichever way it goes.</p></li>
+<li><h3>Use more of each photo</h3><p>The app shrinks each frame to save memory. Computers with room to spare could keep more detail, which should sharpen both shape and texture.</p></li>
+<li><h3>Try a stronger one-photo model</h3><p>TripoSG is newer than the TripoSR model behind Mini AI, but it’s a download of over a gigabyte. It would be for good computers only, and only if it clearly wins.</p></li></ol></section>
+<section><h2>How it was made</h2>
 <div class="two"><ol><li>It picks the sharpest frames and cuts the object out of each.</li><li>It finds the same small details across frames and works out where the camera was each time.</li><li>For 16 to 24 photos, a small neural network makes the first guess at those positions.</li><li>It measures depth from neighbouring views, then joins everything into one surface.</li><li>It simplifies the mesh and paints it from your photos.</li></ol>
-<div><p>Then it checks itself. If the camera positions are right, the shape carved from all the outlines should fill every one of them. When it doesn’t, the app throws the scan away and makes a mini model, and says so.</p><p>Everything runs on your device. Your photos and videos aren’t uploaded.</p></div></div></section>
-<section><h2>What testing changed</h2>
-<div class="two"><div><h3>Confident and wrong</h3><p>Early versions sometimes got most camera positions wrong from 12 to 24 photos and showed the result anyway. That’s why the self-check exists.</p></div>
-<div><h3>Good in the lab, ordinary at home</h3><p>The neural network cut errors by about a fifth with 8 simulated photos. On real ones, with the app’s own cut-outs, 8 photos showed no clear gain, so it’s only used for 16 to 24.</p></div>
-<div><h3>Squeezed too hard</h3><p>The cut-out model had been compressed to save 1.5 MB. On some real photos that cost a quarter of the outline, so the lighter compression is worth the download.</p></div>
-<div><h3>Bad advice</h3><p>The app used to suggest a patterned cloth under the object. Real footage showed that cloth ending up in the model, so the tip is gone.</p></div>
-<div><h3>Working with AI</h3><p>I set the direction and AI coding agents, mainly Claude, wrote the code and ran the tests. The most useful habit was measuring against real footage before believing a good-looking result.</p></div></div></section>
+<div><h3>Working with AI</h3><p>I set the direction. AI coding agents, mainly Claude, wrote the code, ran the tests and gathered the research for these notes. The habit that paid off most was checking against real footage before believing a good-looking result.</p></div>
+<div><h3>Good in the lab, ordinary at home</h3><p>The neural network cut errors by about a fifth with 8 simulated photos. On real ones it showed no clear gain, so it’s only used for 16 to 24.</p></div>
+<div><h3>Bad advice, now gone</h3><p>The app used to suggest a patterned cloth under the object. Real footage showed that cloth ending up in the model.</p></div></div></section>
 <section><h2>Try it on something near you</h2><p>Pick something matte, clear a space around it and walk round it once, slowly.</p><p><a class="go" href="../">Scan an object</a></p></section>
 </main>
 <footer><p>Figures are from 31 December 2026. Real footage: Common Objects in 3D (CO3Dv2) by Reizenstein and others, Meta AI, used for testing only and not shown here. Mannequin: “Corset” from the Khronos glTF Sample Assets, CC0. Photo placing: Depth Anything 3 Small by ByteDance Seed, Apache 2.0. Mini AI: TripoSR by Stability AI and Tripo AI, MIT.</p></footer>
