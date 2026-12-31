@@ -1,10 +1,10 @@
 // The complete tutorial: seven short chapters. Some point at the real screens and wait for you to try; some are practice, where nothing counts.
 // The chapters done are remembered on this device only. No points are given, so that the practice never gets into the study record.
 import { t } from './i18n.js';
-import { e } from './life.js?v=17';
-import { tour, STEPS } from './tour.js?v=17';
-import * as J from './engine.js?v=17';
-import { TITLES, POWERS, SHOPS, starsOf, titleOf } from './premios.js?v=17';
+import { e } from './life.js?v=18';
+import { tour, STEPS } from './tour.js?v=18';
+import * as J from './engine.js?v=18';
+import { TITLES, POWERS, SHOPS, starsOf, titleOf } from './premios.js?v=18';
 const KEY = 'espanol-guia';
 
 // a scene to practise every way of answering. The player of sim.js runs it like any other, but keeps no stars

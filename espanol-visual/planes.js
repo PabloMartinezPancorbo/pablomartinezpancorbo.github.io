@@ -1,6 +1,6 @@
 // Days out: tapas, an afternoon of television, the box at the Bernabéu, and more plans in Sevilla and Valencia. The two comedians, their
 // sketches, the shops and the celebrities are invented for this app.
-import { e, F, pick, euros, tag } from './life.js?v=17';
+import { e, F, pick, euros, tag } from './life.js?v=18';
 
 // ---------- the sketches of Pico and Pala, line by line: who, Spanish, translation, laugh (1 a laugh, 2 a big one)
 export const SKETCHES = [

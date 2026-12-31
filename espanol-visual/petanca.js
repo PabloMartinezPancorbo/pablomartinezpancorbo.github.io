@@ -1,9 +1,9 @@
 // Petanca in three dimensions: a dirt court under the plane trees. Tap for the direction, tap again for the strength.
 import * as T from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { monument, cast } from './load.js?v=17';
-import { cuenta } from './juegos.js?v=17';
-import { e } from './life.js?v=17';
+import { monument, cast } from './load.js?v=18';
+import { cuenta } from './juegos.js?v=18';
+import { e } from './life.js?v=18';
 const RB = .0385 * 1.5, RJ = .03, META = 5; let troupe = null; // boules are drawn half as big again, so that they read on a phone
 export async function petanca(G, kit) {
   const { el, btn, es, chime, calm, L } = kit, { board, deck } = G, cv = el('canvas'); board.append(cv); const ren = new T.WebGLRenderer({ canvas: cv, antialias: true }), S = new T.Scene(), cam = new T.PerspectiveCamera(50, 1, .05, 160); ren.toneMapping = T.ACESFilmicToneMapping; ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap; S.background = new T.Color('#a9cdf0'); S.fog = new T.Fog('#cfe0f0', 30, 110); const pm = new T.PMREMGenerator(ren); S.environment = pm.fromScene(new RoomEnvironment(), .04).texture; S.environmentIntensity = .55;

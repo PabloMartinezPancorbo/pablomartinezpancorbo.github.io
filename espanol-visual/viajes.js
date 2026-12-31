@@ -1,6 +1,6 @@
 // Three short trips by high-speed train, there and back from Atocha, and four scenes with papers: the European Union,
 // Erasmus, a payslip and an electricity bill. Same way of writing as life.js; in a trip, `set` says which place somebody is in.
-import { e, F, pick, one, num, euros, tag } from './life.js?v=17';
+import { e, F, pick, one, num, euros, tag } from './life.js?v=18';
 
 // ---------- the trips
 const CITY = {
