@@ -2,8 +2,8 @@
 // people. Afterwards the town's cleaning crew comes with a water tanker, hoses and brooms and washes it all down, metre by metre.
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { Kit, paint, ground, TAU } from './ciudades.js?v=18';
-import { brazos, mano } from './gestos.js?v=18';
+import { Kit, paint, ground, TAU } from './ciudades.js?v=19';
+import { brazos, mano } from './gestos.js?v=19';
 const rnd = (a = 1, b = 0) => b + Math.random() * (a - b), Z = new T.Vector3(0, 0, 1), UP = new T.Vector3(0, 1, 0), FAR = -36, NEAR = 8, REDS = ['#d8301c', '#c22414', '#e24a2c', '#b01d10', '#d23a20'];
 const splash = drip => paint(256, 256, (x, w) => { x.clearRect(0, 0, w, w); const blob = (X, Y, r, n, k) => { x.beginPath(); for (let i = 0; i <= n; i++) { const a = i / n * TAU, q = r * (1 + Math.sin(a * 5 + k) * .16 + Math.sin(a * 9 + k * 2) * .13 + Math.sin(a * 14 + k) * .07); x[i ? 'lineTo' : 'moveTo'](X + Math.cos(a) * q, Y + Math.sin(a) * q) } x.fill() }, cy = drip ? 78 : 128; x.fillStyle = '#ffffff'; blob(128, cy, drip ? 54 : 74, 90, drip ? 2 : 1); for (let i = 0; i < 17; i++) { const a = i * 2.4, r = (drip ? 62 : 88) + (i * 37) % 30; blob(128 + Math.cos(a) * r, Math.min(240, cy + Math.sin(a) * r * (drip ? .7 : 1)), 4 + (i * 7) % 11, 20, i) } if (drip) for (const [X, l, r] of [[96, 120, 7], [118, 160, 9], [143, 104, 6], [160, 138, 8]]) { x.beginPath(); x.roundRect(X - r / 2, cy, r, l, r / 2); x.fill(); blob(X, cy + l, r * .85, 20, 1) } x.globalCompositeOperation = 'source-atop'; for (let i = 0; i < 26; i++) { x.fillStyle = i % 3 ? '#d9b0a4' : '#ffe9b0'; x.beginPath(); x.ellipse(128 + Math.sin(i * 2.4) * (i * 2.3), cy + Math.cos(i * 2.4) * (i * 2.3), i % 3 ? 7 : 3.5, i % 3 ? 4 : 2, i, 0, 7); x.fill() } });
 

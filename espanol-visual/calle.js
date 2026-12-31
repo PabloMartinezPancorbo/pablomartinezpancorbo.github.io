@@ -1,10 +1,10 @@
 // Street games in three dimensions: marbles, spinning tops, penalties, and parchís with you as the piece.
 import * as T from 'three';
-import * as J from './juegos.js?v=18';
-import { arena, lona } from './arena.js?v=18';
-import { dress } from './ropa.js?v=18';
-import { noFumar } from './bandera.js?v=18';
-import { e } from './life.js?v=18';
+import * as J from './juegos.js?v=19';
+import { arena, lona } from './arena.js?v=19';
+import { dress } from './ropa.js?v=19';
+import { noFumar } from './bandera.js?v=19';
+import { e } from './life.js?v=19';
 const rnd = (a = 1, b = 0) => b + Math.random() * (a - b), bell = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5, dirt = (rx, ry, c = '#b99561') => lona(512, 512, (x, w) => { x.fillStyle = c; x.fillRect(0, 0, w, w); for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(${i % 3 ? '110,80,45' : '255,240,210'},${.07 + (i % 7) * .03})`; x.fillRect((i * 197) % 512, (i * 331 + i % 13) % 512, 1 + i % 3, 1 + i % 2) } }, rx, ry);
 const floor = (A, w, d, m, z, y = 0) => { const o = A.add(new T.PlaneGeometry(w, d).rotateX(-Math.PI / 2), m, 0, y, z); o.castShadow = false; return o };
 

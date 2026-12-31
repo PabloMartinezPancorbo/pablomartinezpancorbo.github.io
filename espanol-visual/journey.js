@@ -1,12 +1,13 @@
 // El Camino: the home screen, study sessions, the stamp book, the DELE practice and the navigation.
-import * as J from './engine.js?v=18';
-import { grade, tierOf, POWERS } from './premios.js?v=18';
+import * as J from './engine.js?v=19';
+import { grade, tierOf, POWERS, GIFTS } from './premios.js?v=19';
+import { rachas, euro } from './racha.js?v=19';
 import { LANGS, t as tr, use, guess } from './i18n.js';
-import { hall } from './hall.js?v=18';
+import { hall } from './hall.js?v=19';
 import { result } from './exams.js';
-import { e } from './life.js?v=18';
-import { intro, tour } from './tour.js?v=18';
-import { guide } from './guia.js?v=18';
+import { e } from './life.js?v=19';
+import { intro, tour } from './tour.js?v=19';
+import { guide } from './guia.js?v=19';
 
 const KEY = 'espanol-camino', calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }, btn = (cls, text, go) => { const b = el('button', cls, text); b.type = 'button'; if (go) b.onclick = go; return b };
@@ -19,7 +20,7 @@ let memory = null; const store = { get: () => { try { return localStorage.getIte
 let P = J.unpack(store.get() || '', deck), begun = !!P; P ||= J.fresh(); P.lang ||= guess();
 try { await use(P.lang, deck) } catch (e) { console.error(e) }
 $('noscript')?.remove();
-const save = () => { begun = true; store.set(J.pack(P)) };
+const save = () => { begun = true; Racha.settle(); store.set(J.pack(P)) };
 
 // ---------- voice
 let voice = null; const findVoice = () => { const all = window.speechSynthesis?.getVoices() || []; voice = all.find(v => /^es[-_]ES/i.test(v.lang)) || all.find(v => /^es/i.test(v.lang)) || null }; findVoice(); window.speechSynthesis?.addEventListener?.('voiceschanged', findVoice);
@@ -37,13 +38,15 @@ document.body.append(nav); const cap = btn('aula', '🎓', () => Guide.then(g =>
 function open(id) { for (const [k, p] of Object.entries(pages)) p.classList.toggle('on', k === id); for (const b of nav.children) b.dataset.tab === id ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); ({ camino: draw, vida: () => Life.then(l => l.page(pages.vida)), study: drawStudy, dele: drawDele, more: drawMore })[id](); scrollTo(0, 0); if (id === 'camino') W?.size() }
 
 // ---------- the road
-pages.camino.innerHTML = `<div class="road" id="road"><canvas aria-label="${tr('Your character walking through Madrid. Drag to look around.')}" role="img"></canvas><p class="loading" id="loading">${tr('Walking into Madrid…')}</p><div class="top"><div class="where"><b id="place" lang="es"></b><span id="topic" aria-live="polite"></span></div><button type="button" class="goal" id="goal"></button></div><div class="bars" aria-hidden="true"><i></i><i></i><p><small></small><b lang="es"></b></p></div><div class="bubble" id="bubble" hidden><p lang="es"></p></div><button type="button" class="tabla" id="tabla" lang="es" aria-pressed="false" aria-label="Patinar">🛹</button><button type="button" class="tabla salto" id="salto" lang="es" hidden>¡Ollie!</button><button type="button" class="step prev" aria-label="${tr('Look back along the road')}">${icon('left')}</button><button type="button" class="step next" aria-label="${tr('Look ahead along the road')}">${icon('right')}</button></div><div class="cards"><section class="card" id="me" hidden></section><section class="card" id="next"></section><section class="card" id="guide" hidden></section><section class="card" id="local" hidden></section><section class="card" id="levels"></section><section class="card wide" id="book"></section><section class="card wide" id="stats"></section></div>`;
+pages.camino.innerHTML = `<div class="road" id="road"><canvas aria-label="${tr('Your character walking through Madrid. Drag to look around.')}" role="img"></canvas><p class="loading" id="loading">${tr('Walking into Madrid…')}</p><div class="top"><div class="where"><b id="place" lang="es"></b><span id="topic" aria-live="polite"></span></div><button type="button" class="goal" id="goal"></button></div><div class="bars" aria-hidden="true"><i></i><i></i><p><small></small><b lang="es"></b></p></div><div class="bubble" id="bubble" hidden><p lang="es"></p></div><button type="button" class="tabla" id="tabla" lang="es" aria-pressed="false" aria-label="Patinar">🛹</button><button type="button" class="tabla salto" id="salto" lang="es" hidden>¡Ollie!</button><button type="button" class="step prev" aria-label="${tr('Look back along the road')}">${icon('left')}</button><button type="button" class="step next" aria-label="${tr('Look ahead along the road')}">${icon('right')}</button></div><div class="cards"><section class="card" id="me" hidden></section><section class="card" id="next"></section><section class="card" id="racha" hidden></section><section class="card" id="guide" hidden></section><section class="card" id="local" hidden></section><section class="card" id="levels"></section><section class="card wide" id="book"></section><section class="card wide" id="stats"></section></div>`;
 let W = null, look = null, beside = -1, life_ = null; const living = () => !!life_?.live;
 // Vida real: loaded after the road's own code, so that it never holds up the first view
 let audio = null; const chime = fs => { if (!P.sound) return; try { audio ||= new AudioContext(); audio.resume(); fs.forEach((f, i) => { const o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime + i * .11; o.frequency.value = f; o.type = 'triangle'; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.13, at + .012); g.gain.exponentialRampToValueAtTime(.0005, at + .28); o.connect(g).connect(audio.destination); o.start(at); o.stop(at + .3) }) } catch { } };
-const Life = import('./sim.js?v=18').then(m => m.life({ el, btn, es, say, hush, icon, calm, chime, voice: () => !!voice, P: () => P, place: i => deck.stops[i].place, save: () => save(), points: xp => { J.earn(P, xp, today()); save() }, earn: (id, n, xp) => { P.life[id] = Math.max(P.life[id] || 0, n); J.earn(P, xp, today()); save() }, done: () => { const v = pages.vida.classList.contains('on'); if (v) life_.page(pages.vida); else { beside = -1; draw() } } })).then(l => life_ = l);
+// days in a row: they pay in euros, and the news waits for the next closing screen
+const Racha = rachas({ el, btn, es, P: () => P, today, show: t => show(t), close: () => close(), settings: () => { close(); open('more') }, study: () => { close(); $('#next .go')?.click() }, L: s => life_?.L(s) ?? '', say, chime, calm, icon, coin: (c, pre = '') => { const s = el('span', 'coin'); s.append(el('i'), el('b', '', pre + euro(c))); return s }, gifts: GIFTS, shop: () => Bazaar, begun: () => begun }), news = () => { if (Racha.news && sheet.hidden && !living()) Life.then(() => { if (Racha.news && sheet.hidden && !living()) Racha.home() }) };
+const Life = import('./sim.js?v=19').then(m => m.life({ el, btn, es, say, hush, icon, calm, chime, voice: () => !!voice, P: () => P, place: i => deck.stops[i].place, save: () => save(), points: xp => { J.earn(P, xp, today()); save() }, earn: (id, n, xp) => { P.life[id] = Math.max(P.life[id] || 0, n); J.earn(P, xp, today()); save() }, done: () => { const v = pages.vida.classList.contains('on'); if (v) life_.page(pages.vida); else { beside = -1; draw() } setTimeout(news, 350) }, reward: box => Racha.reward(box) })).then(l => life_ = l);
 // what you wear, the shops and the duels
-const Bazaar = Promise.all([Life, import('./bazar.js?v=18')]).then(([l, m]) => m.bazaar({ el, btn, es, show: t => show(t), close: () => close(), say, chime, calm, icon, P: () => P, save, L: l.L, who, changed: redress, stamps: () => deck.stops.filter(s => J.learned(P, s) === s.cards.length).length, points: () => J.total(P), earn: xp => { J.earn(P, xp, today()); save() }, question: n => { const all = deck.cards.filter(c => c.level === deck.regions[n].id), q = J.question(all[Math.random() * all.length | 0], 2, deck, { kind: undefined, typing: false }); q.askText = tr(q.ask); return q } })); Bazaar.catch(x => console.error(x));
+const Bazaar = Promise.all([Life, import('./bazar.js?v=19')]).then(([l, m]) => m.bazaar({ el, btn, es, show: t => show(t), close: () => close(), say, chime, calm, icon, P: () => P, save, L: l.L, who, changed: redress, stamps: () => deck.stops.filter(s => J.learned(P, s) === s.cards.length).length, points: () => J.total(P), earn: xp => { J.earn(P, xp, today()); save() }, question: n => { const all = deck.cards.filter(c => c.level === deck.regions[n].id), q = J.question(all[Math.random() * all.length | 0], 2, deck, { kind: undefined, typing: false }); q.askText = tr(q.ask); return q } })); Bazaar.catch(x => console.error(x));
 // the complete tutorial, and its card on the home page until it is finished or put away
 let guiding = null; const AWAY = 'espanol-guia-away', Guide = Life.then(l => guiding = guide({ el, btn, es, show: x => show(x), close: () => close(), ask: (...a) => ask(...a), face: c => face(c), deck, say, chime, P: () => P, open: id => open(id), L: l.L, scene: sc => new Promise(r => l.open(sc.id, sc, r)), world: () => W, home() { look = null; W?.peek(null); place() }, changed: () => guideCard() })); Guide.then(() => guideCard(), x => console.error(x));
 function guideCard() { const c = $('#guide'); if (!guiding) return; let away = false; try { away = !!localStorage.getItem(AWAY) } catch { } const n = guiding.done().length, all = n === guiding.total; c.hidden = away || all; if (c.hidden) return; c.innerHTML = ''; const m = el('div', 'meter'); m.innerHTML = `<i style="width:${n / guiding.total * 100}%"></i>`; c.append(el('h2', '', `🎓 Tutorial · ${n}/${guiding.total}`), el('p', '', life_.L(e`Learn how everything works: lessons, scenes, games, shops and exams.`)), m, btn('go quiet', n ? life_.L(e`Continue`) : life_.L(e`Start`), () => guiding.menu()), btn('link', life_.L(e`Hide this. It’s always behind the 🎓 at the top`), () => { try { localStorage.setItem(AWAY, '1') } catch { } c.hidden = true })) }
@@ -59,7 +62,7 @@ function place() {
   $('.step.prev').onclick = () => lookAt(-1); $('.step.next').onclick = () => lookAt(1); }
 // a picture stands in until the 3D scene is ready: the last thing seen here, or the opening view of Sol
 const SNAP = 'espanol-camino-view-18', road = $('#road');
-{ let snap = null; try { snap = JSON.parse(localStorage.getItem(SNAP)) } catch { } const at = J.walked(P, deck); if (snap && Math.abs(snap.at - at) < .6 && snap.who === outfit()) road.style.backgroundImage = `url(${snap.src})`; else if (at < .6) road.style.backgroundImage = `url(${new URL('./3d/sol.webp?v=18', import.meta.url)})`; else road.classList.add('plain') }
+{ let snap = null; try { snap = JSON.parse(localStorage.getItem(SNAP)) } catch { } const at = J.walked(P, deck); if (snap && Math.abs(snap.at - at) < .6 && snap.who === outfit()) road.style.backgroundImage = `url(${snap.src})`; else if (at < .6) road.style.backgroundImage = `url(${new URL('./3d/sol.webp?v=19', import.meta.url)})`; else road.classList.add('plain') }
 // on the walk to the next stop the picture goes wide, like a film, and names the place ahead
 let filming = false; const film = () => { const on = W.walking && look == null && !calm; if (on === filming) return; filming = on; if (on) { const s = deck.stops[Math.round(W.at)]; $('.bars small').textContent = `${s.level.toUpperCase()} · ${s.n + 1}/8`; $('.bars b').textContent = s.place } road.classList.toggle('cine', on) };
 const keepView = () => { try { localStorage.setItem(SNAP, JSON.stringify({ at: J.walked(P, deck), who: outfit(), src: W.picture() })) } catch { } };
@@ -68,7 +71,7 @@ let arrived; const arriving = new Promise(r => arrived = r);
 (async () => {
   const cv = $('#road canvas');
   try {
-    const { world } = await import('./road.js?v=18'); W = world(cv, deck.stops, { calm, walker: who(), wear: P.kit.wear, power: power() }); window.EV = W;
+    const { world } = await import('./road.js?v=19'); W = world(cv, deck.stops, { calm, walker: who(), wear: P.kit.wear, power: power() }); window.EV = W;
     W.go(J.walked(P, deck), true); W.size(); new ResizeObserver(() => W.size()).observe(cv);
     let lastT = performance.now(), still = 0; const loop = t => { const dt = Math.min(.05, (t - lastT) / 1000); lastT = t; if (!document.hidden && pages.camino.classList.contains('on') && sheet.hidden && W.ready && !window.evHold && !living()) { W.frame(dt); film(); if (look == null && !W.walking && !W.drag) { if ((still += dt) > 2 && still < 90) { still = 99; keepView() } } else still = 0 } requestAnimationFrame(loop) };
     await W.load(); W.frame(0); road.classList.add('live'); $('#loading').hidden = true; requestAnimationFrame(loop); document.documentElement.dataset.road = 'ready';
@@ -82,7 +85,7 @@ function draw() {
   const d = today(), h = spot(), due = J.due(P, deck, d), xp = P.days[d] || 0, box = $('#next'); box.innerHTML = ''; place();
   const k = Math.min(1, xp / P.goal), days = J.streak(P, d), g = $('#goal');
   g.innerHTML = `<svg viewBox="0 0 66 66" aria-hidden="true"><circle cx="33" cy="33" r="29" class="ring-back"/><circle cx="33" cy="33" r="29" class="ring" stroke-dasharray="${k * 182.2} 200"/></svg><span>${days}<small>${tr('days')}</small></span>`;
-  g.setAttribute('aria-label', tr('Days in a row: {n}. Points today: {x} of {g}. Change your goal', { n: days, x: xp, g: P.goal })); g.onclick = () => open('more');
+  g.setAttribute('aria-label', tr('Days in a row: {n}. Points today: {x} of {g}. Change your goal', { n: days, x: xp, g: P.goal })); g.onclick = () => Life.then(Racha.open); Life.then(() => Racha.card($('#racha')));
   const stop = deck.stops[h.stop], fresh = h.gate || h.done ? [] : J.nextCards(P, deck, h.stop);
   const n = Math.min(20, due.length);
   if (!begun) box.append(el('h2', '', tr('Walk to fluency, one stop at a time')), el('p', '', tr('Forty stops through Madrid, from your first “hola” to formal C1 Spanish. Your character walks as you learn, and your progress stays on this device.')), btn('go', tr('Start my camino'), welcome));
@@ -113,7 +116,7 @@ function close() {
   guiding?.cut(); hush(); H.halt(); keys = null; sheet.hidden = true; sheet.innerHTML = ''; document.body.style.overflow = ''; const now = J.walked(P, deck);
   if (pages.camino.classList.contains('on')) draw(); else if (pages.dele.classList.contains('on')) drawDele();
   if (W && now !== was) { look = null; W.go(now); place(); $('#road').scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }) }
-  if (back?.isConnected) back.focus({ preventScroll: true });
+  if (back?.isConnected) back.focus({ preventScroll: true }); setTimeout(news, 350);
 }
 addEventListener('keydown', e => { if (sheet.hidden) return; if (e.key === 'Escape') return close(); keys?.(e) });
 const bar = (k, text) => { const m = $('.bar .meter', sheet); m.hidden = false; m.firstChild.style.width = k * 100 + '%'; $('.bar span', sheet).textContent = text || '' };
@@ -173,7 +176,7 @@ function exam(r) {
 function end({ seal, title, lines, again, stars }) {
   const st = show(title), e = el('div', 'end'); $('.bar', sheet).style.visibility = 'hidden';
   if (seal) { const s = el('div', 'seal'); s.append(es('span', '', seal.place)); e.append(s); if (!calm) for (let i = 0; i < 24; i++) { const c = el('i', 'confetti'); c.style.cssText = `left:${(i * 41) % 100}%;background:${['#ffd36b', '#d94f3d', '#2f7a5c', '#2f62a8'][i % 4]};animation-delay:${(i % 8) * 60}ms`; e.append(c) } }
-  if (stars) { const w = el('div', 'stars big', '★'.repeat(stars) + '☆'.repeat(3 - stars)); w.setAttribute('role', 'img'); w.setAttribute('aria-label', `${stars}/3`); e.append(w); chime([784, 988, 1175].slice(0, stars)) } e.append(el('h2', '', title)); for (const l of lines) e.append(el('p', '', l)); const b = btn('go', tr('Back to the road'), close); e.append(b); if (again) e.append(btn('go quiet', tr('Try again'), again)); st.append(e); b.focus({ preventScroll: true });
+  if (stars) { const w = el('div', 'stars big', '★'.repeat(stars) + '☆'.repeat(3 - stars)); w.setAttribute('role', 'img'); w.setAttribute('aria-label', `${stars}/3`); e.append(w); chime([784, 988, 1175].slice(0, stars)) } e.append(el('h2', '', title)); for (const l of lines) e.append(el('p', '', l)); const b = btn('go', tr('Back to the road'), close); e.append(b); Racha.reward(e, b); if (again) e.append(btn('go quiet', tr('Try again'), again)); st.append(e); b.focus({ preventScroll: true });
 }
 
 // ---------- starting out

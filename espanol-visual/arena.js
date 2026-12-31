@@ -1,8 +1,8 @@
 // What the open-air games share: sky, sun, ground, people looking on, a camera, and the two taps (direction, then strength).
 import * as T from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { cast, monument } from './load.js?v=18';
-import { brazos } from './gestos.js?v=18';
+import { cast, monument } from './load.js?v=19';
+import { brazos } from './gestos.js?v=19';
 let troupe = null;
 export function arena(G, kit, { sky = '#a9cdf0', fog = ['#cfe0f0', 30, 110], sun = [-6, 10, 5], box = 8, look = [0, 0, -5], fov = 50, indoor = false } = {}) {
   const { el, btn, es, chime, calm, L } = kit, { board, deck } = G, cv = el('canvas'); board.classList.add('petanca'); board.append(cv); const ren = new T.WebGLRenderer({ canvas: cv, antialias: true }), S = new T.Scene(), cam = new T.PerspectiveCamera(fov, 1, .05, 220); ren.toneMapping = T.ACESFilmicToneMapping; ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap; S.background = new T.Color(sky); if (fog) S.fog = new T.Fog(...fog); const pm = new T.PMREMGenerator(ren); S.environment = pm.fromScene(new RoomEnvironment(), .04).texture; S.environmentIntensity = .55;
