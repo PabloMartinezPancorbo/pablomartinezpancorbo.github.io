@@ -15,7 +15,7 @@ Learn kana, N5 and N4 on a 3D walk along the Tokaido, the old road from Edo to K
 - `jlpt/ronin.js`: the traveller, his walk, scarf and sword.
 - `jlpt/classes.js`, `jlpt/classes.css`: the classroom. A short lesson comes before the cards of each stop, and all of them are under Study > Lessons. The lessons are in `jlpt/classes/`, one file for each level; `plan.json` says which stop each belongs to. Edit those files directly, and raise the number after `?v=` in `classes.js`.
 - `jlpt/snowbed.js`: snow on the ground, in drifts and patches that never repeat, on the northern road and, at Christmas and New Year’s Eve, on every road.
-- `jlpt/paving.js`: the road through the towns of N2 and N1: paving stones for feet, a coloured strip for bikes, a line of yellow studs, and signs painted on the ground every few stops.
+- `jlpt/paving.js`: the road through the towns of N2 and N1: paving stones for feet, a coloured strip for bikes, a line of yellow studs, and signs on the ground every few stops, one set for each path. Riders keep to the bike path.
 - `jlpt/clearway.js`: keeps paved side roads clear: whatever a festival would put on one (a bell, a tree, a picnic) stands on its far side instead, and ropes reach across.
 - `jlpt/back.js`: the phone’s back button: one level up from whatever is open, and out of the app only from the road, on the second press.
 - `jlpt/footprints.js`: the marks he leaves in that snow, on foot, on horseback or on a motorbike. They fill up again within a minute.
