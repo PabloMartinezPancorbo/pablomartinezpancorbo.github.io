@@ -1,10 +1,10 @@
 // Tennis and Basque pelota. The same idea: name the stroke that fits (right, left, high) while the ball is on its way.
 import * as T from 'three';
-import { arena, lona } from './arena.js?v=19';
-import { dress } from './ropa.js?v=19';
-import { mano } from './gestos.js?v=19';
-import { noFumar } from './bandera.js?v=19';
-import { e } from './life.js?v=19';
+import { arena, lona } from './arena.js?v=20';
+import { dress } from './ropa.js?v=20';
+import { mano } from './gestos.js?v=20';
+import { noFumar } from './bandera.js?v=20';
+import { e } from './life.js?v=20';
 const line = (A, w, d, x, z, c = '#ffffff') => { const o = new T.Mesh(new T.PlaneGeometry(w, d).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: c })); o.position.set(x, .012, z); A.S.add(o) }, flat = (A, w, d, m, x, z, y = 0) => { const o = A.add(new T.PlaneGeometry(w, d).rotateX(-Math.PI / 2), m, x, y, z); o.castShadow = false };
 function racket(q, c) { const h = mano(q.p); if (!h) return; const g = new T.Group(), f = new T.MeshStandardMaterial({ color: c, roughness: .35 }), s = new T.Mesh(new T.CylinderGeometry(.016, .018, .3, 10).rotateZ(Math.PI / 2), new T.MeshStandardMaterial({ color: '#17181c' })), o = new T.Mesh(new T.TorusGeometry(.14, .012, 8, 34), f), n = new T.Mesh(new T.CircleGeometry(.135, 28), new T.MeshStandardMaterial({ transparent: true, side: T.DoubleSide, map: lona(128, 128, x => { x.strokeStyle = '#f4f6d8'; x.lineWidth = 2; for (let i = 0; i < 16; i++) { x.strokeRect(i * 8, -2, 8, 132); x.strokeRect(-2, i * 8, 132, 8) } }) })); s.position.x = .1; o.scale.x = 1.25; o.position.x = n.position.x = .42; n.scale.x = 1.25; g.add(s, o, n); g.position.set(.06, .02, 0); g.traverse(m => { m.castShadow = true; m.frustumCulled = false }); h.add(g) }
 

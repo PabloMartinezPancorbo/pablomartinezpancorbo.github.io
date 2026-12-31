@@ -1,15 +1,15 @@
 // The stage of Vida real: one of Madrid Libre's rooms, its people, and a camera that stands where you stand.
 import * as T from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { cast, monument } from './load.js?v=19';
+import { cast, monument } from './load.js?v=20';
 
-import { flag, panel, noFumar } from './bandera.js?v=19';
-import { SETS as CITIES } from './ciudades.js?v=19';
-import { LUGARES } from './lugares.js?v=19';
-import { dress } from './ropa.js?v=19';
-import { isla, papelera, soplador } from './urbano.js?v=19';
-import { baila, brazos } from './gestos.js?v=19';
-import { EPOCAS } from './epocas.js?v=19';
+import { flag, panel, noFumar } from './bandera.js?v=20';
+import { SETS as CITIES } from './ciudades.js?v=20';
+import { LUGARES } from './lugares.js?v=20';
+import { dress } from './ropa.js?v=20';
+import { isla, papelera, soplador } from './urbano.js?v=20';
+import { baila, brazos } from './gestos.js?v=20';
+import { EPOCAS } from './epocas.js?v=20';
 const SETS = { ...CITIES, ...LUGARES, ...EPOCAS };
 const BINS = { barcelona: [['papelera', 3.4, -3.4, -.3], ['isla', -5.4, -2.4, .7, ['amarillo', 'azul']]], sevilla: [['papelera', -3.4, -2.6, .4], ['isla', 7.6, -2.8, -.9, ['amarillo', 'verde']]], valencia: [['papelera', -3, -2.8, .3], ['isla', -6.8, -1.6, .8, ['azul', 'naranja']]], atocha: [['papelera', 1.2, -3.2, 0]], anden: [['papelera', 3.4, -1.6, -1.2]] };
 // where the no-smoking sign hangs in each room: x, y, z, turn, width

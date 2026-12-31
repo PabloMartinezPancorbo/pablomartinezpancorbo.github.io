@@ -1,6 +1,6 @@
 // What's inside Español Visual. The stops, the words and the way they come back are the app's own, read from its course and its engine.
 import { makeDeck, answer, fresh, STEPS } from '../engine.js';
-import { FACTS } from '../life.js?v=19';
+import { FACTS } from '../life.js?v=20';
 const $ = i => document.getElementById(i), deck = makeDeck(), words = i => deck.stops[i].cards.map(id => deck.byId[id]).filter(c => c.type === 'word');
 let at = 0;
 
@@ -59,7 +59,7 @@ go(0);
 
 // ---------- reading night: the app's nine passages
 near('letras', async () => {
-  const { AUTORES, PASAJES } = await import('../letras.js?v=19'); let who = 0, k = 0, s = null; const box = $('authors');
+  const { AUTORES, PASAJES } = await import('../letras.js?v=20'); let who = 0, k = 0, s = null; const box = $('authors');
   const help = (id, text, lang) => { const b = $(id); b.onclick = () => { const open = b.getAttribute('aria-expanded') === 'true'; for (const x of ['today', 'english']) $(x).setAttribute('aria-expanded', false); b.setAttribute('aria-expanded', !open); $('versehelp').lang = lang; $('versehelp').textContent = open ? '' : text } };
   const show = () => { const L = PASAJES.filter(x => x[0] === who); s = L[k % L.length]; const [, title, year, lines, now, en, q, opts] = s; $('verse').replaceChildren(...lines.map(l => el('span', l))); $('from').textContent = `${AUTORES[who][1]}, ${title} (${year})`; $('versehelp').textContent = ''; for (const x of ['today', 'english']) $(x).setAttribute('aria-expanded', false); help('today', now, 'es'); help('english', en, 'en'); $('versask').textContent = q; choose($('versans'), opts, opts[0], () => { }); $('hearverse').onclick = () => say(lines.join(' '), 1) };
   box.append(...AUTORES.map(([n], i) => { const b = el('button', n); b.setAttribute('aria-pressed', !i); b.onclick = () => { who = i; k = 0; press(box, b); show() }; return b })); $('nextverse').onclick = () => { k++; show() }; show();
@@ -67,13 +67,13 @@ near('letras', async () => {
 
 // ---------- people from all over Spain: the app's own twelve
 near('colon', async () => {
-  const { GENTE } = await import('../letras.js?v=19'), P = [0, 1, 2, 3].flatMap(i => ['a', 'b', 'c'].map(k => [...GENTE[k][i], k])); let i = 0;
+  const { GENTE } = await import('../letras.js?v=20'), P = [0, 1, 2, 3].flatMap(i => ['a', 'b', 'c'].map(k => [...GENTE[k][i], k])); let i = 0;
   const show = () => { const [n, city, , es, en, opts, note, k] = P[i % P.length]; $('pname').textContent = `${n}, from ${city}`; $('pline').textContent = es; $('pnote').textContent = ''; $('phear').onclick = () => say(es, { a: .85, b: 1.15, c: .75 }[k]); choose($('pans'), opts, opts[0], ok => { $('pnote').textContent = ok ? `${en} ${note}` : 'Not quite. Try again.' }) }; $('pnext').onclick = () => { i++; show() }; show();
 });
 
 // ---------- the exams: the first questions of each real paper
 near('campus', async () => {
-  const { EXAMS } = await import('../exams.js?v=19'), box = $('levels'); let lv = 'a1', kind = 'listen', k = 0, right = 0;
+  const { EXAMS } = await import('../exams.js?v=20'), box = $('levels'); let lv = 'a1', kind = 'listen', k = 0, right = 0;
   const show = () => {
     const e = EXAMS[lv], L = e[kind].slice(0, kind === 'listen' ? 5 : 3), q = L[k], p = $('paper'); $('mins').textContent = `The full ${lv.toUpperCase()} exam: reading ${e.min.read} minutes, listening ${e.min.listen}, writing ${e.min.write}, speaking ${e.min.speak}.`; p.replaceChildren();
     const top = el('p', '', 'top'); p.append(top); top.append(el('span', kind === 'listen' ? 'Comprensión auditiva' : 'Comprensión de lectura')); if (!q) { p.append(el('h3', `${right} of ${L.length} right first time`), el('p', `The real paper has ${e[kind].length} questions and a clock.`)); const b = el('button', 'Start again'); b.onclick = () => { k = right = 0; show() }; p.append(b); return }

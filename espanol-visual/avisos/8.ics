@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Espanol Visual//Avisos//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:espanol-visual-8@pablomartinezpancorbo.github.io
+DTSTAMP:20261231T000000Z
+DTSTART:20270101T080000
+DURATION:PT10M
+RRULE:FREQ=DAILY
+SUMMARY:Español Visual: tu rato de español
+DESCRIPTION:https://pablomartinezpancorbo.github.io/espanol-visual/
+URL:https://pablomartinezpancorbo.github.io/espanol-visual/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tu rato de español
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR

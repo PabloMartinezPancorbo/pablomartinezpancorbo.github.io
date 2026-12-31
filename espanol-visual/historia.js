@@ -1,6 +1,6 @@
 // Ten lessons on the history of Spain, two for each level, told by Clara in the places of epocas.js. Same way of writing as life.js.
 // The Spanish grows with the level: short sentences in the present for A1, full opinions for C1.
-import { e, F } from './life.js?v=19';
+import { e, F } from './life.js?v=20';
 
 const SAYS = e`What does Clara say?`, WHAT = ['¿Cómo? Dímelo otra vez.', e`What? Tell me again.`];
 const visit = (id, level, stop, es, when, pic, en, cams, at, things, play, n = 9) => ({
