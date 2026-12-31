@@ -1,7 +1,7 @@
 // The learning side of El Camino: cards, stops, spaced review and questions. No page code, so it can be tested on its own.
 import { LEVELS } from './curriculum.js';
-import { NUDE, readKit } from './premios.js?v=19';
-import { read } from './racha.js?v=19';
+import { NUDE, readKit } from './premios.js?v=20';
+import { read } from './racha.js?v=20';
 export const STEPS = [0, 1, 3, 7, 14, 30, 60, 120], KNOWN = 4, EXIT = 20, LIVES = 3;
 
 export function makeDeck(levels = LEVELS) {

@@ -1,11 +1,11 @@
 // The dressing room, the shops, the titles and the duels. In a shop you pay in euros, but only the right words close the deal.
 import * as T from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { cast } from './load.js?v=19';
-import { dress, aura, PIECES } from './ropa.js?v=19';
-import { TITLES, POWERS, SHOPS, SLOTS, GOODS, byId, FOES, purse, starsOf, titleOf, tierOf, strength, deal, grade } from './premios.js?v=19';
-import { e } from './life.js?v=19';
-import { euro } from './racha.js?v=19';
+import { cast } from './load.js?v=20';
+import { dress, aura, PIECES } from './ropa.js?v=20';
+import { TITLES, POWERS, SHOPS, SLOTS, GOODS, byId, FOES, purse, starsOf, titleOf, tierOf, strength, deal, grade } from './premios.js?v=20';
+import { e } from './life.js?v=20';
+import { euro } from './racha.js?v=20';
 
 export function bazaar(kit) {
   const { el, btn, es, show, close, say, chime, calm, icon, P, save, L, stamps, points, question, changed, who } = kit;
@@ -64,6 +64,6 @@ export function bazaar(kit) {
   const sheetTop = st => st.parentElement?.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
 
   // ---------- duels with the giants of La Mancha
-  B.duels = () => { const st = show(L(e`Duels`)), p = el('div', 'panel'), t = tierOf(P()), f = strength(P().kit, t); p.append(es('h2', '', 'Los gigantes de don Quijote'), el('p', '', L(e`Every right answer is a blow, and the stronger you are, the harder it lands. Power, weapons and armour all help. You have three hearts.`)), el('p', '', `⚡ ${f} · ${L(POWERS[t][1])}`)); FOES.forEach((g, i) => { const open = i <= t, was = P().games['gigante' + i] || 0, b = btn('foe', '', () => import('./duelo.js?v=19').then(m => m.duel(kit, { i, foe: g, force: f, tier: t, wear: P().kit.wear, who: body(P().kit.wear), done: B.duels }))); b.style.setProperty('--c', g.color); b.disabled = !open; b.append(el('i'), es('b', '', g.name), el('span', '', L(g.en)), el('em', '', open ? '★'.repeat(was) + '☆'.repeat(3 - was) : '🔒 ' + ['A1', 'A2', 'B1', 'B2'][i - 1])); p.append(b) }); st.append(p, btn('go quiet', L(e`My character`), B.room)) };
+  B.duels = () => { const st = show(L(e`Duels`)), p = el('div', 'panel'), t = tierOf(P()), f = strength(P().kit, t); p.append(es('h2', '', 'Los gigantes de don Quijote'), el('p', '', L(e`Every right answer is a blow, and the stronger you are, the harder it lands. Power, weapons and armour all help. You have three hearts.`)), el('p', '', `⚡ ${f} · ${L(POWERS[t][1])}`)); FOES.forEach((g, i) => { const open = i <= t, was = P().games['gigante' + i] || 0, b = btn('foe', '', () => import('./duelo.js?v=20').then(m => m.duel(kit, { i, foe: g, force: f, tier: t, wear: P().kit.wear, who: body(P().kit.wear), done: B.duels }))); b.style.setProperty('--c', g.color); b.disabled = !open; b.append(el('i'), es('b', '', g.name), el('span', '', L(g.en)), el('em', '', open ? '★'.repeat(was) + '☆'.repeat(3 - was) : '🔒 ' + ['A1', 'A2', 'B1', 'B2'][i - 1])); p.append(b) }); st.append(p, btn('go quiet', L(e`My character`), B.room)) };
   return B;
 }

@@ -1,6 +1,6 @@
 // Days in a row, and what they pay. The first half is plain arithmetic on { day: points } and knows nothing about the screen or the currency:
 // give plan() your own rates and any app can use it. The second half is the fan, the cards and the sheet of Español Visual.
-import { e } from './life.js?v=19';
+import { e } from './life.js?v=20';
 
 export const WEEK = 7, MONTH = 30, YEAR = 365;
 export const run = (days, today) => { let n = 0, d = days[today] > 0 ? today : today - 1; while (days[d] > 0) { n++; d-- } return n };
@@ -45,7 +45,7 @@ export function fireworks(calm, long) {
 }
 
 // ---------- on screen. shop(): { picture(g), wear(g) } once it has loaded; gifts: the things that only days in a row bring
-export function rachas({ el, btn, es, P, today, show, close, settings, L, say, chime, calm, icon, coin, gifts, shop, begun, study }) {
+export function rachas({ el, btn, es, P, today, show, close, settings, remind, L, say, chime, calm, icon, coin, gifts, shop, begun, study }) {
   let won = null; const give = n => { const k = P().kit, l = gifts.filter(g => g.days <= n && !k.own.includes(g.id)); for (const g of l) k.own.push(g.id); return l.map(g => g.id) }, days = n => n === 1 ? L(e`1 day`) : L({ k: e`{n} days`, v: { n } });
   const told = i => { const [a, b] = saying(i), d = el('div', 'refran'), p = es('p', '', `«${a}»`), h = btn('mini', '', () => say(a, .88)); h.innerHTML = icon('say'); h.setAttribute('aria-label', 'Escuchar'); d.append(p, el('p', 'tr', L(b)), h); return d };
   const picture = g => { const w = el('div', 'foto'); shop().then(B => w.append(B.picture(g))).catch(() => w.append('🎁')); return w };
@@ -56,12 +56,12 @@ export function rachas({ el, btn, es, P, today, show, close, settings, L, say, c
   const S = {
     settle() { const x = EUROS.settle(P(), today(), give); if (x) won = x; return x },
     get news() { return !!won },
-    reward(box, before) { if (!won) return; const x = won, d = strip(x); won = null; before ? box.insertBefore(d, before) : box.append(d); party(d, x) }, // on a closing screen
+    reward(box, before) { if (!won) return remind.offer(box, before); const x = won, d = strip(x); won = null; before ? box.insertBefore(d, before) : box.append(d); party(d, x); remind.offer(box, before) }, // on a closing screen
     home() { if (!won) return; const v = show(dias(won.n)), b = btn('go', L(e`Continue`), close); v.append(b, btn('go quiet', L(e`What comes next`), S.open)); S.reward(v, b); b.focus({ preventScroll: true }) }, // back on the road with news nobody has shown yet
     // the card on the home page
     card(box) {
       box.hidden = !begun(); if (box.hidden) return; const p = P(), t = today(), n = run(p.days, t), done = p.days[t] > 0, best = longest(p.days), next = EUROS.pay(n + 1).total, w = el('div'); box.innerHTML = ''; box.classList.toggle('riesgo', n > 0 && !done); const b = btn('racha mini2', '', S.open);
-      w.append(es('b', '', n ? dias(n) : best ? '¡Qué alegría verte!' : 'Tu racha'), el('p', '', done ? L({ k: e`Done for today. Come back tomorrow and earn {x}.`, v: { x: euro(next) } }) : n ? L({ k: e`Study a little today to keep your run and earn {x}.`, v: { x: euro(next) } }) : best ? L(e`You’ve lost nothing: your euros, gifts and cards are all here. Start a new run today.`) : L({ k: e`Study a little today and earn {x}. Every day in a row pays more.`, v: { x: euro(next) } }))); b.append(fan(n, { done }), w); box.append(b);
+      w.append(es('b', '', n ? dias(n) : best ? '¡Qué alegría verte!' : 'Tu racha'), el('p', '', done ? L({ k: e`Done for today. Come back tomorrow and earn {x}.`, v: { x: euro(next) } }) : n ? L({ k: e`Study a little today to keep your run and earn {x}.`, v: { x: euro(next) } }) : best ? L(e`You’ve lost nothing: your euros, gifts and cards are all here. Start a new run today.`) : L({ k: e`Study a little today and earn {x}. Every day in a row pays more.`, v: { x: euro(next) } }))); b.append(!n && best ? remind.cara('contento') : fan(n, { done }), w); box.append(b);
     },
     open() {
       const p = P(), t = today(), n = run(p.days, t), done = p.days[t] > 0, s = read(p.racha), v = show('Tu racha'), b = el('div', 'panel racha'), next = EUROS.pay(n + 1);
@@ -70,7 +70,7 @@ export function rachas({ el, btn, es, P, today, show, close, settings, L, say, c
       b.append(el('h3', '', L(e`Gifts for days in a row`))); const shelf = el('div', 'regalos'); let first = true; for (const g of gifts) { const has = p.kit.own.includes(g.id), d = el(has ? 'button' : 'div', has ? 'ya' : first ? 'pronto' : 'no'); if (has) { d.type = 'button'; d.setAttribute('aria-pressed', p.kit.wear[g.slot] === g.id); d.onclick = () => shop().then(B => B.wear(g)).then(() => { for (const y of shelf.children) if (y.type) y.setAttribute('aria-pressed', p.kit.wear[gifts[[...shelf.children].indexOf(y)].slot] === gifts[[...shelf.children].indexOf(y)].id) }) } d.append(picture(g), has || first ? es('b', '', g.es) : el('b', '', '¿…?'), el('small', '', has ? L(e`Wear it`) : days(g.days))); if (!has) first = false; shelf.append(d) } b.append(shelf);
       b.append(el('h3', '', L(e`Euros on the way`))); for (const x of EUROS.ahead(n)) { const r = el('div', 'fila viene'), w = el('div'), m = el('div', 'meter'), i = el('i'); i.style.width = n / x.at * 100 + '%'; m.append(i); w.append(es('b', '', dias(x.at)), el('small', '', x.left === 1 ? L(done ? e`Tomorrow` : e`Today`) : L({ k: e`{n} days to go`, v: { n: x.left } })), m); r.append(w, coin(x.pay)); b.append(r) }
       b.append(el('p', 'nota', L(e`Every day pays, and every full week makes the days worth more. If you miss a day, the count goes back to day 1, but your euros, gifts and cards stay yours.`))); const c = el('div', 'cifras'); for (const [k, x] of [[L(e`Longest run`), days(Math.max(longest(p.days), n))], [L(e`Earned by coming back`), euro(s.won)]]) { const q = el('p'); q.append(el('b', '', x), el('span', '', k)); c.append(q) } b.append(c);
-      if (s.said > 1) b.append(btn('go quiet', L(e`My sayings`), S.book)); b.append(btn('go quiet', L(e`Change my daily goal`), settings)); v.append(b);
+      if (s.said > 1) b.append(btn('go quiet', L(e`My sayings`), S.book)); b.append(btn('go quiet', L(e`Reminders`), remind.open), btn('go quiet', L(e`Change my daily goal`), settings)); v.append(b);
     },
     book() { const s = read(P().racha), v = show('Mis refranes'), b = el('div', 'panel racha'); b.append(es('h2', '', `Mis refranes · ${Math.min(s.said, REFRANES.length)}/${REFRANES.length}`)); for (let i = Math.min(s.said, REFRANES.length); i--;) b.append(told(i)); b.append(btn('go quiet', L(e`Back`), S.open)); v.append(b) },
   }; return S;
