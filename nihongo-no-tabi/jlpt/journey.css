@@ -110,3 +110,4 @@ body.jj{padding:0 0 84px;color:#24264d;overflow-x:clip}body.jj .container{max-wi
 @media (prefers-reduced-motion:reduce){.ac{animation:none}.lf-word span,.lf-shaft .car{transition:none}}
 
 .jj-later{margin-top:22px;padding-top:16px;border-top:1px solid #5a5d8630}.jj-later h2{font-size:18px}.jj-hint{position:fixed;z-index:9500;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;padding:12px 20px;border-radius:24px;background:#17152aee;color:#fff;font-size:16px;white-space:nowrap;pointer-events:none}
+.jj-lore{transition:opacity .9s}.jj-lore.off{opacity:0;animation:none}
