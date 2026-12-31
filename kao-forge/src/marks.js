@@ -1,6 +1,6 @@
 // marks.js: scars and traditional face paint. Each is drawn on the skin picture and can be worn together with a mark.
 // Everything here is a general kind of scar or a historical kind of make-up, not one character's.
-import { shade, mix } from './paint.js?v=426c137f';
+import { shade, mix } from './paint.js?v=19dad5ca';
 export const SCARS = ['None', 'Lightning', 'Stitches under the eye', 'Cut through the eye', 'Slash over the eye', 'Three claws', 'Cross on the cheek', 'Stitched forehead', 'Flame on the forehead', 'Across the nose', 'Through the lips', 'Jaw slash', 'Stitched cheek', 'Old burn', 'Small nicks'];
 export const PAINTS = ['None', 'Kabuki red', 'Kabuki blue', 'Kabuki brown', 'White face', 'Fox festival', 'Noble brows', 'Red line'];
 const R = '#c3202e', two = f => { f(1); f(-1); };

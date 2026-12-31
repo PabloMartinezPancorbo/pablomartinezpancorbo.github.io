@@ -1,16 +1,16 @@
 // app.js: the studio. Everything here is interface; the generator lives in the other modules.
 import * as THREE from 'three';
-import { Character, SHAPE_NAMES } from './character.js?v=426c137f';
-import { CAST, ADULTCAST, BODY_LABELS, isMan, isFem, backsFor, backGroups, takesFringe, ownFringe, INKCAST, BLADECAST, SIEGECAST, CURSECAST, QUESTCAST, BASE, BODIES, GROUPS, randomRecipe, cleanRecipe, EYE_DESIGNS, eyeSet } from './recipe.js?v=426c137f';
-import { FRINGES, BACKS, BEARDS } from './hair.js?v=426c137f';
-import { TOPS, EXTRAS } from './wear.js?v=426c137f';
-import { IRIS_STYLES, MARKS, look, shade, mix } from './paint.js?v=426c137f';
-import { SCARS, PAINTS } from './marks.js?v=426c137f';
-import { EXPRESSIONS, VISEMES, Performer, textToVisemes, audioToVisemes, voice, voiceWav, wav } from './perform.js?v=426c137f';
-import { zip, zipBlobs, pngBytes } from './exporter.js?v=426c137f';
-import { headGLB } from './bake.js?v=426c137f';
-import { OPENING } from './face.js?v=426c137f';
-import { KIT } from './kit.js?v=426c137f';
+import { Character, SHAPE_NAMES } from './character.js?v=19dad5ca';
+import { CAST, ADULTCAST, BODY_LABELS, isMan, isFem, backsFor, backGroups, takesFringe, ownFringe, INKCAST, BLADECAST, SIEGECAST, CURSECAST, QUESTCAST, BASE, BODIES, GROUPS, randomRecipe, cleanRecipe, EYE_DESIGNS, eyeSet } from './recipe.js?v=19dad5ca';
+import { FRINGES, BACKS, BEARDS } from './hair.js?v=19dad5ca';
+import { TOPS, EXTRAS } from './wear.js?v=19dad5ca';
+import { IRIS_STYLES, MARKS, look, shade, mix } from './paint.js?v=19dad5ca';
+import { SCARS, PAINTS } from './marks.js?v=19dad5ca';
+import { EXPRESSIONS, VISEMES, Performer, textToVisemes, audioToVisemes, voice, voiceWav, wav } from './perform.js?v=19dad5ca';
+import { zip, zipBlobs, pngBytes } from './exporter.js?v=19dad5ca';
+import { headGLB } from './bake.js?v=19dad5ca';
+import { OPENING } from './face.js?v=19dad5ca';
+import { KIT } from './kit.js?v=19dad5ca';
 
 const $ = id => document.getElementById(id), el = (tag, o = {}, ...kids) => { const e = document.createElement(tag); for (const k in o) k === 'on' ? Object.entries(o.on).forEach(([n, f]) => e.addEventListener(n, f)) : k in e && k !== 'list' ? e[k] = o[k] : e.setAttribute(k, o[k]); e.append(...kids.filter(x => x != null)); return e; };
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('kao.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('kao.' + k, JSON.stringify(v)); } catch { } } };

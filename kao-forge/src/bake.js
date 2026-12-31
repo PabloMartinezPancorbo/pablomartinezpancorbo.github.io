@@ -1,11 +1,11 @@
 // bake.js: turns a studio character into a game asset. Everything the studio does in shaders (ink outline, hair strands,
 // two-tone shading, jaw and fringe shadow) is baked into one texture (no vertex colours: engines disagree about them), so any engine shows it with a plain unlit material.
 import * as THREE from 'three';
-import { SHAPE_NAMES, BONES } from './character.js?v=426c137f';
-import { OPENING } from './face.js?v=426c137f';
-import { openBrow } from './hair.js?v=426c137f';
-import { EXPRESSIONS, visemeAt, mixFace } from './perform.js?v=426c137f';
-import { smooth, clamp, lerp } from './surface.js?v=426c137f';
+import { SHAPE_NAMES, BONES } from './character.js?v=19dad5ca';
+import { OPENING } from './face.js?v=19dad5ca';
+import { openBrow } from './hair.js?v=19dad5ca';
+import { EXPRESSIONS, visemeAt, mixFace } from './perform.js?v=19dad5ca';
+import { smooth, clamp, lerp } from './surface.js?v=19dad5ca';
 
 const SCALE = .125, NECK = [0, -1.28, -.18]; // studio units to metres; the asset's origin is the base of the neck
 const lin = c => c < .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4, enc = v => Math.round(255 * (v < .0031308 ? v * 12.92 : 1.055 * clamp(v) ** (1 / 2.4) - .055));
