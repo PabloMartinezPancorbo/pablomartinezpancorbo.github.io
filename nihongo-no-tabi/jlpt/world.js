@@ -22,7 +22,7 @@ import { lamplighter } from './light.js?v=1';
 import { scars, LEAVES, OF_FOE } from './scars.js?v=4';
 import { pillar, smoke, FIRE } from './arrive.js?v=2';
 import { roomLight } from './masks.js?v=11';
-import { DECO, OTHER, SKY, FALL9, WHITE9, FIRE as BURST } from './festdeco.js?v=2'; import { paving, painted, RIDE } from './paving.js?v=1'; import { pieces, settle, carry } from './clearway.js?v=1'; import { snowbed, fell } from './snowbed.js?v=1'; import { footprints } from './footprints.js?v=1';
+import { DECO, OTHER, SKY, FALL9, WHITE9, FIRE as BURST } from './festdeco.js?v=2'; import { paving, painted, RIDE } from './paving.js?v=2'; import { pieces, settle, carry } from './clearway.js?v=1'; import { snowbed, fell } from './snowbed.js?v=1'; import { footprints } from './footprints.js?v=1';
 const GAP = 60, clamp = T.MathUtils.clamp, mix = T.MathUtils.lerp, soft = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x) }, col = (a, b, t) => new T.Color(a).lerp(new T.Color(b), t);
 const roadX = z => Math.sin(z * .0092) * 9 + Math.sin(z * .0036 + 1.4) * 14, V = (...a) => new T.Vector3(...a);
 
