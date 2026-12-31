@@ -8,11 +8,13 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17171d);--ink:light-dark(#17171d,#f4f2f6);--soft:light-dark(#eeeef3,#26262f);--line:light-dark(#d5d5de,#3b3b47);--mute:light-dark(#5c5c6b,#aeacbb);--hot:#e8382a;--field:#8ccbe8}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;overflow:hidden;display:grid;grid-template:minmax(0,46fr) minmax(0,54fr)/minmax(0,1fr)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;overflow:hidden}
+/* The app has a frame of its own: browser extensions add things to the page, and those must not push the character out of its place */
+#app{position:fixed;inset:0;display:grid;grid-template:minmax(0,46fr) minmax(0,54fr)/minmax(0,1fr)}
 button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:var(--soft);border-radius:8px;min-height:40px;padding:6px 12px;font-weight:700}
 button:hover{background:var(--line)}button.on{background:var(--ink);color:var(--bg)}button.hot{background:var(--hot);color:#fff}button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid #2f8fd0;outline-offset:2px}[hidden]{display:none!important}
-@media(min-width:860px){body{grid-template:minmax(0,1fr)/minmax(0,1fr) 460px}}
+@media(min-width:860px){#app{grid-template:minmax(0,1fr)/minmax(0,1fr) 460px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .vs button{padding-left:7px!important;padding-right:7px!important;font-size:13px!important}
 .vs{gap:4px!important;flex:none}
@@ -30,6 +32,7 @@ button:hover{background:var(--line)}button.on{background:var(--ink);color:var(--
 #load{position:absolute;inset:0;display:grid;place-content:center;font-weight:900;font-size:18px;pointer-events:none}
 .vs button{white-space:nowrap}#stat{white-space:nowrap}.vs{display:grid;grid-template-columns:repeat(4,auto);gap:5px}
 </style>
+<main id="app">
 <section id="stage" aria-label="Character stage"><canvas id="view" aria-label="3D character. Drag to turn, pinch or scroll to zoom."></canvas>
 <div id="load">Building your character…</div>
 <div id="bar"><h1>Kao Forge</h1><button id="undo" aria-label="Undo" disabled>Undo</button><button id="redo" aria-label="Redo" disabled>Redo</button><button id="shuffle" class="hot">Shuffle</button></div>
@@ -60,8 +63,9 @@ a.lk{color:inherit;font-weight:700;display:grid;place-content:center;min-height:
 #msg{position:fixed;left:50%;bottom:18px;translate:-50% 0;background:#17171d;color:#fff;border:2px solid #fff;padding:10px 16px;border-radius:10px;font-weight:700;z-index:9;max-width:90vw}
 </style>
 <section id="panel" aria-label="Controls"><div id="tabs" role="tablist"></div><div id="body" role="tabpanel" tabindex="-1"></div></section>
+</main>
 <div id="msg" role="status" hidden></div>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<script type="module">import('./src/app.js?v=426c137f').catch(e=>{document.getElementById('load').textContent='The 3D engine could not load. Check your connection and reload.';console.error(e)})</script>
+<script type="module">import('./src/app.js?v=19dad5ca').catch(e=>{document.getElementById('load').textContent='The 3D engine could not load. Check your connection and reload.';console.error(e)})</script>
 <script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body></html>

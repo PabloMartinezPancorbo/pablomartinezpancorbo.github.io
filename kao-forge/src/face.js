@@ -1,7 +1,7 @@
 // face.js: skin mesh with real eye and mouth openings, plus eyes, lashes, brows, teeth, tongue, ears, effects.
 // Every part has eval(expression) -> positions, so a blendshape is just eval(shape) - eval(neutral).
-import { makeSurface, EYE_T, MOUTH_T, clamp, lerp, smooth, fall, gauss, eyeX, eyeW, mouthW } from './surface.js?v=426c137f';
-import { buildBeard } from './hair.js?v=426c137f';
+import { makeSurface, EYE_T, MOUTH_T, clamp, lerp, smooth, fall, gauss, eyeX, eyeW, mouthW } from './surface.js?v=19dad5ca';
+import { buildBeard } from './hair.js?v=19dad5ca';
 
 /** Drawn lid curves: [s, height] from inner corner (-1) to outer (1). Upper is in units of eye height, lower in units of lower-lid depth. */
 export const LIDS = {
