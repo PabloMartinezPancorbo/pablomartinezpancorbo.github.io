@@ -1,9 +1,9 @@
 // A duel in La Mancha: a windmill that is really a giant (or the other way round). You strike with right answers.
 import * as T from 'three';
-import { cast } from './load.js?v=18';
-import { dress, aura } from './ropa.js?v=18';
-import { POWERS, grade } from './premios.js?v=18';
-import { e } from './life.js?v=18';
+import { cast } from './load.js?v=19';
+import { dress, aura } from './ropa.js?v=19';
+import { POWERS, grade } from './premios.js?v=19';
+import { e } from './life.js?v=19';
 let troupe = null;
 export async function duel(kit, { i: n, foe, force, tier, wear, who, done }) {
   const { el, btn, es, say, chime, calm, P, save, L, question, icon } = kit, box = el('div', 'life duel'), view = el('div', 'view on'), cv = el('canvas'), deck = el('div', 'deck'), top = el('div', 'ltop'), x = btn('x', '', () => shut()), hp = el('div', 'meter foehp'), fill = el('i'), hearts = el('div', 'hearts'), name = es('b', 'foename', foe.name); x.innerHTML = icon('x'); x.setAttribute('aria-label', 'Cerrar'); hp.append(fill); fill.style.width = '100%'; top.append(x, hp, hearts); view.append(cv, top, name); box.append(view, deck); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', foe.name); document.body.append(box); document.body.style.overflow = 'hidden';

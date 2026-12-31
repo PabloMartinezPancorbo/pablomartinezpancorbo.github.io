@@ -1,6 +1,7 @@
 // The learning side of El Camino: cards, stops, spaced review and questions. No page code, so it can be tested on its own.
 import { LEVELS } from './curriculum.js';
-import { NUDE, readKit } from './premios.js?v=18';
+import { NUDE, readKit } from './premios.js?v=19';
+import { read } from './racha.js?v=19';
 export const STEPS = [0, 1, 3, 7, 14, 30, 60, 120], KNOWN = 4, EXIT = 20, LIVES = 3;
 
 export function makeDeck(levels = LEVELS) {
@@ -19,7 +20,7 @@ export function makeDeck(levels = LEVELS) {
 
 // progress: { cards: { id: [step, dueDay, right, wrong] }, days: { day: points }, gates: [level] }
 export const dayOf = (d = new Date()) => { const x = new Date(d.getTime() - 4 * 36e5); return Math.floor(Date.UTC(x.getFullYear(), x.getMonth(), x.getDate()) / 864e5) }; // a study day ends at 4 a.m.
-export const fresh = () => ({ v: 1, cards: {}, days: {}, gates: [], goal: 100, sound: true, typing: true, walker: 'f1', dele: {}, exams: {}, life: {}, stars: {}, games: {}, kit: NUDE(), lang: '' });
+export const fresh = () => ({ v: 1, cards: {}, days: {}, gates: [], goal: 100, sound: true, typing: true, walker: 'f1', dele: {}, exams: {}, life: {}, stars: {}, games: {}, kit: NUDE(), racha: read(), lang: '' });
 export function answer(p, id, right, day) {
   const c = p.cards[id] || [0, day, 0, 0], due = c[1] <= day || c[0] === 0; let step = c[0];
   if (right) { if (due) step = Math.min(STEPS.length - 1, step + 1) } else step = Math.max(1, step - 2);
@@ -92,7 +93,7 @@ export function unpack(text, deck) {
   for (const [k, x] of Object.entries(p.dele || {})) if (/^\d{1,3}$/.test(k) && (x === 0 || x === 1)) o.dele[k] = x;
   for (const r of deck.regions) { const m = p.exams?.[r.id]; if (m && typeof m === 'object') for (const k of ['read', 'listen', 'write', 'speak']) if (int(m[k]) && m[k] <= 25) (o.exams[r.id] ||= {})[k] = m[k] }
   for (const [k, x] of Object.entries(p.life || {})) if (/^[a-z]{3,10}$/.test(k) && [1, 2, 3].includes(x)) o.life[k] = x; // the stars of Vida real
-  for (const [k, x] of Object.entries(p.stars || {})) if (deck.stops[k] && [1, 2, 3].includes(x)) o.stars[k] = x; for (const [k, x] of Object.entries(p.games || {})) if (/^[a-z]{3,9}\d?$/.test(k) && [0, 1, 2, 3].includes(x)) o.games[k] = x; o.kit = readKit(p.kit); // 0 in games: the tutorial is done
+  for (const [k, x] of Object.entries(p.stars || {})) if (deck.stops[k] && [1, 2, 3].includes(x)) o.stars[k] = x; for (const [k, x] of Object.entries(p.games || {})) if (/^[a-z]{3,9}\d?$/.test(k) && [0, 1, 2, 3].includes(x)) o.games[k] = x; o.kit = readKit(p.kit); o.racha = read(p.racha); // 0 in games: the tutorial is done
   if (/^[a-z]{2}$/.test(p.lang || '')) o.lang = p.lang;
   return o;
 }

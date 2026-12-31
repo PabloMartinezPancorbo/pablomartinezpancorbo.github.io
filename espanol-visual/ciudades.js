@@ -2,7 +2,7 @@
 // Barcelona, Sevilla and Valencia. All built here from simple shapes; pieces of one colour are joined so that a phone can draw them.
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { noFumar } from './bandera.js?v=18';
+import { noFumar } from './bandera.js?v=19';
 export const TAU = Math.PI * 2, paint = (w, h, f, rx = 1, ry = 1) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); return t };
 export class Kit { // collects shapes by material and joins them at the end
   constructor() { this.g = new T.Group(); this.k = new Map(); this.m = {} }

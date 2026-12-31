@@ -1,15 +1,16 @@
-// The dressing room, the shops, the titles and the duels. In a shop you pay with coins, but only the right words close the deal.
+// The dressing room, the shops, the titles and the duels. In a shop you pay in euros, but only the right words close the deal.
 import * as T from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { cast } from './load.js?v=18';
-import { dress, aura, PIECES } from './ropa.js?v=18';
-import { TITLES, POWERS, SHOPS, SLOTS, GOODS, byId, FOES, purse, starsOf, titleOf, tierOf, strength, deal, grade } from './premios.js?v=18';
-import { e } from './life.js?v=18';
+import { cast } from './load.js?v=19';
+import { dress, aura, PIECES } from './ropa.js?v=19';
+import { TITLES, POWERS, SHOPS, SLOTS, GOODS, byId, FOES, purse, starsOf, titleOf, tierOf, strength, deal, grade } from './premios.js?v=19';
+import { e } from './life.js?v=19';
+import { euro } from './racha.js?v=19';
 
 export function bazaar(kit) {
-  const { el, btn, es, show, close, say, chime, calm, icon, P, save, L, stamps, points, question, changed, who } = kit, num = n => n.toLocaleString('es-ES');
-  const coins = () => purse(points(), stamps(), tierOf(P()), starsOf(P()), P().kit), B = { coins };
-  const coin = n => { const s = el('span', 'coin'); s.append(el('i'), el('b', '', num(n))); return s };
+  const { el, btn, es, show, close, say, chime, calm, icon, P, save, L, stamps, points, question, changed, who } = kit;
+  const coins = () => purse(points(), stamps(), tierOf(P()), starsOf(P()), P().kit, P().racha.won), B = { coins };
+  const coin = c => { const s = el('span', 'coin'); s.append(el('i'), el('b', '', euro(c))); return s };
 
   // ---------- one small stage for the walker, and pictures of the goods
   let R = null, people = null;
@@ -25,10 +26,12 @@ export function bazaar(kit) {
     let x0 = null; cv.addEventListener('pointerdown', ev => { x0 = [ev.clientX, turn]; cv.setPointerCapture(ev.pointerId) }); cv.addEventListener('pointermove', ev => { if (x0) turn = x0[1] + (ev.clientX - x0[0]) * .012 }); for (const k of ['pointerup', 'pointercancel']) cv.addEventListener(k, () => x0 = null); new ResizeObserver(() => R?.size()).observe(cv); return R;
   }
   const DM = { line: 1.722, c: .011, a: .0815, b: .0915, eye: [1.676, .131], ear: [1.653, .012], neck: 1.5, w: .2, back: -.125, hip: .95 }, shots = {};
-  const thumb = g => { const i = el('img', 'good'); i.alt = ''; (shots[g.id] ||= line(() => R.picture(g))).then(u => i.src = u).catch(() => { }); return i }; let tail = Promise.resolve(); const line = f => tail = tail.catch(() => { }).then(() => new Promise(r => setTimeout(r, 0))).then(f);
-  const seen = extra => ({ ...P().kit.wear, ...extra }), body = w => w.ropa || P().walker;
+  const thumb = g => { const i = el('img', 'good'); i.alt = ''; (shots[g.id] ||= line(() => studio().then(() => R.picture(g)))).then(u => i.src = u).catch(() => { }); return i }; let tail = Promise.resolve(); const line = f => tail = tail.catch(() => { }).then(() => new Promise(r => setTimeout(r, 0))).then(f);
+  B.picture = thumb; const seen = extra => ({ ...P().kit.wear, ...extra }), body = w => w.ropa || P().walker;
   async function mount(box, extra = {}) { const w = el('div', 'fitting'); w.append(el('p', 'loading', '…')); box.append(w); try { await studio(); if (!w.isConnected) return; await R.dress(body(seen(extra)), seen(extra)); w.innerHTML = ''; w.append(R.cv); R.cv.setAttribute('role', 'img'); R.cv.setAttribute('aria-label', L(e`Your character. Drag to turn round.`)); R.size(); R.run() } catch (x) { console.error(x); w.remove() } return w }
   const wear = async (slot, id) => { const k = P().kit; if (id) k.wear[slot] = id; else delete k.wear[slot]; save(); changed(); await R?.dress(body(k.wear), k.wear); R?.face(slot) };
+
+  B.wear = g => wear(g.slot, g.id);
 
   // ---------- who you are: title, stars, power, and what you own
   B.strip = root => { const p = P(), n = starsOf(p), t = titleOf(n), next = TITLES[t + 1], k = tierOf(p); root.innerHTML = ''; const a = el('div', 'rank'); a.append(es('b', '', TITLES[t][1]), el('span', '', `★ ${n}${next ? ` / ${next[0]}` : ''}`)); const m = el('div', 'meter'); const f = el('i'); f.style.width = next ? (n - TITLES[t][0]) / (next[0] - TITLES[t][0]) * 100 + '%' : '100%'; m.append(f); const row = el('div', 'purse2'); row.append(coin(coins()), Object.assign(el('span', 'pow', `⚡ ${strength(p.kit, k)}`), { title: POWERS[k][0] })); const bs = el('div', 'pick row'); bs.append(btn('', L(e`My character`), B.room), btn('', L(e`Shops`), B.street), btn('', L(e`Duels`), B.duels)); root.append(a, m, row, bs) };
@@ -41,13 +44,13 @@ export function bazaar(kit) {
   };
 
   // ---------- the shops
-  B.street = () => { const st = show(L(e`Shops`)), p = el('div', 'panel'), t = tierOf(P()); const top = el('div', 'rank'); top.append(es('h2', '', 'La calle de las tiendas'), coin(coins())); p.append(top, el('p', '', L(e`You earn coins by studying: with every point, star, stamp and exam. To buy, you also have to say the right thing.`))); const row = el('div', 'street2'); for (const s of SHOPS) { const b = btn('', '', () => B.shop(s)); b.disabled = t < s.tier; b.append(el('i', '', s.pic), es('b', '', s.es), el('small', '', t < s.tier ? L({ k: e`Opens after {level}`, v: { level: ['A1', 'A2', 'B1', 'B2', 'C1'][s.tier - 1] } }) : `${GOODS.filter(g => g.shop === s.id && P().kit.own.includes(g.id)).length}/${GOODS.filter(g => g.shop === s.id).length}`)); row.append(b) } p.append(row, btn('go quiet', L(e`My character`), B.room)); st.append(p) };
+  B.street = () => { const st = show(L(e`Shops`)), p = el('div', 'panel'), t = tierOf(P()); const top = el('div', 'rank'); top.append(es('h2', '', 'La calle de las tiendas'), coin(coins())); p.append(top, el('p', '', L(e`You earn euros by studying: with every point, star, stamp and exam, and for every day in a row. To buy, you also have to say the right thing.`))); const row = el('div', 'street2'); for (const s of SHOPS) { const b = btn('', '', () => B.shop(s)); b.disabled = t < s.tier; b.append(el('i', '', s.pic), es('b', '', s.es), el('small', '', t < s.tier ? L({ k: e`Opens after {level}`, v: { level: ['A1', 'A2', 'B1', 'B2', 'C1'][s.tier - 1] } }) : `${GOODS.filter(g => g.shop === s.id && P().kit.own.includes(g.id)).length}/${GOODS.filter(g => g.shop === s.id).length}`)); row.append(b) } p.append(row, btn('go quiet', L(e`My character`), B.room)); st.append(p) };
   B.shop = s => {
     const st = show(s.es), t = tierOf(P()), p = el('div', 'panel'), top = el('div', 'rank'), box = el('div', 'counter'), grid = el('div', 'goods'); st.classList.add('shop'); mount(st); const purse_ = () => { top.innerHTML = ''; top.append(es('h2', '', `${s.pic} ${s.es}`), coin(coins())) }; purse_(); p.append(top, box, grid, btn('go quiet', L(e`Other shops`), B.street)); st.append(p);
-    const draw = () => { grid.innerHTML = ''; for (const g of GOODS.filter(g => g.shop === s.id)) { const own = P().kit.own.includes(g.id), shut = g.tier > t, b = btn(own ? 'own' : '', '', () => offer(g)); b.append(thumb(g), es('b', '', g.es), own ? el('small', '', '✓') : shut ? el('small', '', '🔒 ' + ['A1', 'A2', 'B1', 'B2', 'C1'][g.tier - 1]) : coin(g.price)); if (g.force) b.append(el('small', '', `⚡ +${g.force}`)); grid.append(b) } };
+    const draw = () => { grid.innerHTML = ''; for (const g of GOODS.filter(g => g.shop === s.id)) { const own = P().kit.own.includes(g.id), shut = g.tier > t, b = btn(own ? 'own' : '', '', () => offer(g)); b.append(thumb(g), es('b', '', g.es), own ? el('small', '', '✓') : shut ? el('small', '', '🔒 ' + ['A1', 'A2', 'B1', 'B2', 'C1'][g.tier - 1]) : coin(g.price * 100)); if (g.force) b.append(el('small', '', `⚡ +${g.force}`)); grid.append(b) } };
     const offer = async g => {
       const own = P().kit.own.includes(g.id); box.innerHTML = ''; say(g.es); R?.dress(body(seen({ [g.slot]: g.id })), seen({ [g.slot]: g.id })).then(() => R.face(g.slot)); box.append(es('h3', '', g.es), el('p', '', L(g.en))); sheetTop(st);
-      if (own) return box.append(btn('go', L(e`Wear it`), () => wear(g.slot, g.id).then(() => { box.innerHTML = ''; chime([988, 1318]) }))); if (g.tier > t) return box.append(el('p', '', L({ k: e`For sale once you’ve passed {level}.`, v: { level: ['A1', 'A2', 'B1', 'B2', 'C1'][g.tier - 1] } }))); if (coins() < g.price) return box.append(el('p', '', L({ k: e`You’re {n} coins short. Keep walking!`, v: { n: g.price - coins() } }))); const b = btn('go', L(e`Talk to the shopkeeper`), () => talk(g)); b.append(' · ', coin(g.price)); box.append(b);
+      if (own) return box.append(btn('go', L(e`Wear it`), () => wear(g.slot, g.id).then(() => { box.innerHTML = ''; chime([988, 1318]) }))); if (g.tier > t) return box.append(el('p', '', L({ k: e`For sale once you’ve passed {level}.`, v: { level: ['A1', 'A2', 'B1', 'B2', 'C1'][g.tier - 1] } }))); if (coins() < g.price * 100) return box.append(el('p', '', L({ k: e`You’re {x} short. Keep walking!`, v: { x: euro(g.price * 100 - coins()) } }))); const b = btn('go', L(e`Talk to the shopkeeper`), () => talk(g)); b.append(' · ', coin(g.price * 100)); box.append(b);
     };
     const talk = (g, avoid) => { // three rounds. One slip and the deal is off: the next try brings other questions
       const D = deal(g, t, avoid); let i = 0; const round = () => {
@@ -55,12 +58,12 @@ export function bazaar(kit) {
         for (const x of list) { const b = es('button', '', x); b.type = 'button'; b.onclick = () => { for (const y of o.children) y.disabled = true; say(x, .95, 1.1); if (x === d.ok) { b.classList.add('yes'); chime([880]); c.append(el('p', 'tr', '→ ' + L(d.okEn))); setTimeout(() => { if (!box.isConnected) return; ++i < D.length ? round() : done(g) }, calm ? 600 : 1300) } else { b.classList.add('no'); for (const y of o.children) if (y.textContent === d.ok) y.classList.add('yes'); chime([220, 185]); navigator.vibrate?.(60); box.append(es('p', 'again', 'Perdone, no le he entendido.'), el('p', '', L(e`The deal is off. Try again: this time they’ll ask you something else.`)), btn('go', L(e`Try again`), () => talk(g, D.map(q => q.k)))) } }; o.append(b) } box.append(o);
       }; round();
     };
-    const done = g => { if (coins() < g.price || P().kit.own.includes(g.id)) return; P().kit.own.push(g.id); save(); purse_(); wear(g.slot, g.id); chime([784, 988, 1175, 1568]); box.innerHTML = ''; box.append(es('h3', '', '¡Comprado! ' + g.es[0].toUpperCase() + g.es.slice(1)), el('p', '', L(e`Yours, and you’re already wearing it.`))); draw() };
+    const done = g => { if (coins() < g.price * 100 || P().kit.own.includes(g.id)) return; P().kit.own.push(g.id); save(); purse_(); wear(g.slot, g.id); chime([784, 988, 1175, 1568]); box.innerHTML = ''; box.append(es('h3', '', '¡Comprado! ' + g.es[0].toUpperCase() + g.es.slice(1)), el('p', '', L(e`Yours, and you’re already wearing it.`))); draw() };
     studio().then(draw);
   };
   const sheetTop = st => st.parentElement?.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
 
   // ---------- duels with the giants of La Mancha
-  B.duels = () => { const st = show(L(e`Duels`)), p = el('div', 'panel'), t = tierOf(P()), f = strength(P().kit, t); p.append(es('h2', '', 'Los gigantes de don Quijote'), el('p', '', L(e`Every right answer is a blow, and the stronger you are, the harder it lands. Power, weapons and armour all help. You have three hearts.`)), el('p', '', `⚡ ${f} · ${L(POWERS[t][1])}`)); FOES.forEach((g, i) => { const open = i <= t, was = P().games['gigante' + i] || 0, b = btn('foe', '', () => import('./duelo.js?v=18').then(m => m.duel(kit, { i, foe: g, force: f, tier: t, wear: P().kit.wear, who: body(P().kit.wear), done: B.duels }))); b.style.setProperty('--c', g.color); b.disabled = !open; b.append(el('i'), es('b', '', g.name), el('span', '', L(g.en)), el('em', '', open ? '★'.repeat(was) + '☆'.repeat(3 - was) : '🔒 ' + ['A1', 'A2', 'B1', 'B2'][i - 1])); p.append(b) }); st.append(p, btn('go quiet', L(e`My character`), B.room)) };
+  B.duels = () => { const st = show(L(e`Duels`)), p = el('div', 'panel'), t = tierOf(P()), f = strength(P().kit, t); p.append(es('h2', '', 'Los gigantes de don Quijote'), el('p', '', L(e`Every right answer is a blow, and the stronger you are, the harder it lands. Power, weapons and armour all help. You have three hearts.`)), el('p', '', `⚡ ${f} · ${L(POWERS[t][1])}`)); FOES.forEach((g, i) => { const open = i <= t, was = P().games['gigante' + i] || 0, b = btn('foe', '', () => import('./duelo.js?v=19').then(m => m.duel(kit, { i, foe: g, force: f, tier: t, wear: P().kit.wear, who: body(P().kit.wear), done: B.duels }))); b.style.setProperty('--c', g.color); b.disabled = !open; b.append(el('i'), es('b', '', g.name), el('span', '', L(g.en)), el('em', '', open ? '★'.repeat(was) + '☆'.repeat(3 - was) : '🔒 ' + ['A1', 'A2', 'B1', 'B2'][i - 1])); p.append(b) }); st.append(p, btn('go quiet', L(e`My character`), B.room)) };
   return B;
 }

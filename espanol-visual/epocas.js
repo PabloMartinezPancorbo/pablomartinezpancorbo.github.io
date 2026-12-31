@@ -2,8 +2,8 @@
 // Each function gives a group standing on y = 0 round the spot where Clara tells the story. userData.mood sets its light; userData.tick moves what moves.
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { Kit as Plain, TAU, paint } from './ciudades.js?v=18';
-import { monument } from './load.js?v=18';
+import { Kit as Plain, TAU, paint } from './ciudades.js?v=19';
+import { monument } from './load.js?v=19';
 
 const PI = Math.PI, H = PI / 2, D2 = T.DoubleSide, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k, soft = k => (k = clamp(k)) * k * (3 - 2 * k);
 // boxes of brick, stone or plaster carry their picture by the metre, so that a long wall and a short one have bricks of one size
