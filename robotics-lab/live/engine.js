@@ -46,16 +46,17 @@ export class Hold { period = .02; name = 'hold'; bind() { } gains() { } reset() 
 
 // The first network works; after a fall the robot goes soft until it lies still, the second one gets it up, and the first goes on. Same rules as Recover in roblab/controllers/sequence.py.
 export class Recover {
-  constructor(work, rise) { this.a = work; this.b = rise; this.name = `${work.name}+${rise.name}`; this.period = work.period }
+  constructor(work, rise) { this.a = work; this.b = rise; this.name = `${work.name}+${rise.name}`; this.period = work.period; this.catches = rise.catches /* trained from the middle of falls: it takes over while the robot is still falling and needs no soft phase */ }
+  stands(o) { const b = this.b, k = b.i.length; return hypot(...o.gyro) < 1 && b.i.reduce((s, a, n) => s + (a < 0 ? 0 : abs(o.q[this.R.qadr[a]] - b.q0[n])), 0) / k < .3 } // caught before it was down: standing is told by the joints
   bind(R) { this.a.bind(R); this.b.bind(R); this.R = R }
   gains(m) { this.m = m; const keep = () => [m.actuator_gainprm.slice(), m.actuator_biasprm.slice(), m.actuator_ctrllimited.slice()]; this.b.gains(m); const rise = keep(); this.a.gains(m); const work = keep(), down = work.map(x => x.slice()); for (let i = 0; i < this.R.joints.length; i++) { down[0][i * 10] = 0; down[1][i * 10] = down[1][i * 10 + 1] = 0; down[1][i * 10 + 2] = -4 } this.sets = { work, down, rise }; this.err = null }
   start(q, R) { this.a.start(q, R) } first(u) { this.a.first(u) }
   reset() { this.a.reset(); this.b.reset(); this.mode = 'work'; this.since = this.calm = 0 }
   go(k, t) { const m = this.m, n = this.R.joints.length, G = m.actuator_gainprm, B = m.actuator_biasprm, [g, b, l] = this.sets[k]; this.err ??= Array.from({ length: n }, (_, i) => this.sets.work[0][i * 10] ? G[i * 10] / this.sets.work[0][i * 10] : 1); m.actuator_ctrllimited.set(l); for (let i = 0; i < n; i++) { G[i * 10] = g[i * 10] * this.err[i]; for (let j = 0; j < 3; j++) B[i * 10 + j] = b[i * 10 + j] * this.err[i] } this.mode = k; this.since = t; this.calm = 0 }
   act(o, R, u) {
-    const lean = -o.down[2], z = o.q[2], h = R.q0[2], p = this.period; if (this.mode == 'work' && lean < .5) this.go('down', o.t);
+    const lean = -o.down[2], z = o.q[2], h = R.q0[2], p = this.period; if (this.mode == 'work' && lean < (this.catches || .5)) if (this.catches) { this.floor = z; this.b.reset(); this.go('rise', o.t) } else this.go('down', o.t);
     if (this.mode == 'down') { this.calm = hypot(...o.gyro) < 1 ? this.calm + p : 0; if (this.calm >= .3 || o.t - this.since > 3) { this.floor = z; this.b.reset(); this.go('rise', o.t) } else return }
-    if (this.mode == 'rise') { this.floor = min(this.floor, z); this.calm = z - this.floor > .62 * h && lean > .96 ? this.calm + p : 0; const dt = o.t - this.since; if (this.calm >= .4) { this.a.reset(); this.go('work', o.t) } else if (dt > 7 || dt > 4.8 && z - this.floor < .3 * h) { this.go('down', o.t); return } else return this.b.act({ ...o, t: dt }, R, u) } this.a.act(o, R, u)
+    if (this.mode == 'rise') { this.floor = min(this.floor, z); this.calm = lean > .96 && (z - this.floor > .62 * h || this.catches && this.stands(o)) ? this.calm + p : 0; const dt = o.t - this.since; if (this.calm >= .4) { this.a.reset(); this.go('work', o.t) } else if (dt > 7 || dt > (this.catches ? 3 : 4.8) && z - this.floor < .3 * h) { this.go('down', o.t); return } else return this.b.act({ ...o, t: dt }, R, u) } this.a.act(o, R, u)
   }
 }
 

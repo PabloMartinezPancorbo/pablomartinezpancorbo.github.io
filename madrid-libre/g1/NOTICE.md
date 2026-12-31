@@ -1,17 +1,18 @@
 # Where the G1 comes from
 
-The files in this folder were made from the open work below. The robot's shapes were simplified and the movements recorded again by running the policies in MuJoCo; the networks are the originals, stored in 8 bits.
+The files in this folder were made from the open work below. The robot's shapes were simplified and the movements recorded again by running the policies in MuJoCo; the networks are the originals, stored in 8 bits, except the one for falling and getting up, which was trained further in the Robotics Lab.
 
 | File | Made from | Licence |
 | --- | --- | --- |
 | `body.*`, `live.xml` | Unitree G1 model, MuJoCo Menagerie | BSD-3-Clause |
 | `clips.*` (walks, pushes, sideways steps, turns), `minds.*` (walking) | Visuomotor RL humanoid locomotion | MIT |
 | `clips.*` (walk with still arms) | Unitree RL Gym | BSD-3-Clause |
-| `clips.*` (fastest walk, lying down, getting up, climbing), `minds.*` (lying down, getting up) | APEX humanoid | BSD-3-Clause |
+| `clips.*` (fastest walk, lying down, rolling over and getting up, climbing), `minds.*` (lying down) | APEX humanoid | BSD-3-Clause |
+| `clips.*` (knocked down, getting up), `minds.*` (falling and getting up) | G1 Getup RL (network `getup_v8`), trained further on our own falls | MIT |
 | `clips.*` (crawling, getting down, shuffle) | G1 Sim2Crawl | MIT |
 | `clips.*` (double spin kick) | mjlab G1 spin kick example | Apache-2.0 |
 | `clips.*` (two dances) | G1 dance pipeline | Apache-2.0 |
-| `clips.*` (greetings, squats), the roll in `minds.json` | made for Madrid Libre | as this repository |
+| `clips.*` (greetings, squats) | made for Madrid Libre | as this repository |
 
 Physics in the browser: MuJoCo (Apache-2.0), loaded from its published package. The Apache-2.0 text is at https://www.apache.org/licenses/LICENSE-2.0. Not included, because their licences do not allow it or could not be confirmed: PhysHSI, RUN, DDC motions, and the "Gangnam" dance of the dance pipeline.
 
@@ -165,4 +166,30 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+```
+
+## G1 Getup RL
+
+```
+MIT License
+
+Copyright (c) 2026 ovc24
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ```
