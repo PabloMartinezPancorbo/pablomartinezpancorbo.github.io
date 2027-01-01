@@ -19,6 +19,8 @@ details{background:var(--card);border-radius:14px;margin:0 0 10px;padding:0 14px
 <label class="s">How hard a tap hits <output id="powero"></output><input id="power" type="range" min=".05" max="1.5" step=".05" value=".3"></label>
 <p id="toll" class="soft" style="font-size:15px;min-height:3em;font-variant-numeric:tabular-nums"></p>
 <div class="row" id="moves" role="group" aria-label="Tell the robot where to go"></div>
+<label class="s" id="fastl" hidden>How fast <output id="fasto"></output><input id="fast" type="range" min=".2" max="3.2" step=".05" value=".6"></label>
+<label id="tricksl" style="margin:8px 0" hidden>Advanced moves<select id="tricks" style="width:100%"></select></label>
 <div class="row" style="margin-top:8px" id="lowrow" hidden><button id="low" aria-pressed="false">On all fours</button></div>
 <div class="row" style="margin-top:8px"><button id="again">Start again</button><button id="slow" aria-pressed="false">Slow motion</button><button id="pause" aria-pressed="false">Pause</button><button id="share">Share this</button></div><label id="risel" style="margin-top:8px" hidden>When it falls<select id="rise" style="width:100%"></select></label></div>
 <div id="right"><div class="two" style="margin-bottom:10px"><label>Robot<select id="robot"></select></label><label>Controller<select id="mind"></select></label></div><p class="soft" id="who" style="margin:0 0 10px;font-size:15px"></p>
