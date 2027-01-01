@@ -12,3 +12,11 @@ export const bar = label => { const i = el('i'), o = el('output'), d = el('div',
 export const J = async p => { const r = await fetch(new URL(p, import.meta.url)); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json() }
 export const color = n => { const e = el('i'); e.style.color = `var(${n})`; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c }
 export const num = v => Math.round(v).toLocaleString('en-GB')
+
+// A thumb stick like on a real remote. on(x, y): right and forward from -1 to 1. It stays where you leave it; the middle stops.
+export function stick(on, label) {
+  const box = el('div', { className: 'stick' }), pad = el('div', { className: 'pad', tabIndex: 0 }, el('i')); box.style.gridTemplateColumns = '104px'; pad.setAttribute('role', 'group'); pad.setAttribute('aria-label', label); box.append(pad); let down = false
+  box.set = (x, y) => { pad.style.setProperty('--x', x * 34 + 'px'); pad.style.setProperty('--y', -y * 34 + 'px'); pad.classList.toggle('on', !!(x || y)) }
+  const at = e => { const b = pad.getBoundingClientRect(); let x = (e.clientX - b.x - b.width / 2) / 38, y = -(e.clientY - b.y - b.height / 2) / 38; const n = Math.hypot(x, y); if (n < .25) x = y = 0; else if (n > 1) { x /= n; y /= n } if (Math.abs(x) < .1) x = 0; if (Math.abs(y) < .1) y = 0; box.set(x, y); on(x, y) }
+  pad.onpointerdown = e => { down = true; pad.setPointerCapture(e.pointerId); at(e) }; pad.onpointermove = e => down && at(e); pad.onpointerup = pad.onpointercancel = () => down = false; return box
+}

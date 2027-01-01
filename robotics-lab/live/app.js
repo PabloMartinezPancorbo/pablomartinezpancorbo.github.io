@@ -24,7 +24,7 @@ const app = globalThis.lab = {
 let turn = 0
 async function open() {
   $('chooser').close(); const h = location.hash.slice(1), [n, ...rest] = h.split('/'), L = known(n) || labs[0], name = L.id, arg = known(n) ? rest.join('/') : h, my = ++turn
-  document.querySelector('lab-nav').setAttribute('current', name); document.title = L.title + ' · Robotics Lab'
+  document.querySelector('lab-nav').setAttribute('current', L.under || name); document.title = L.title + ' · Robotics Lab'
   if (app.name == name && app.lab) { app.live(); return app.lab.open(arg) }
   app.lab?.close?.(); app.lab = null; app.name = name; app.stage.clear(); app.stage.zoom = 1; app.stage.turn = .9; app.stage.tilt = .2; app.rec.reset([]); app.live(); app.pause(false); $('over').replaceChildren(); $('tabs').replaceChildren(); $('panes').replaceChildren(); $('read').replaceChildren(); $('read').dataset.k = ''; app.say(''); app.title(''); document.body.classList.remove('tall'); $('heat').hidden = false; if (app.heat) heat(false)
   app.wait(app.mj || L.physics === false ? 'Loading…' : 'Loading the physics, about 3 MB the first time…')

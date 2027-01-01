@@ -26,34 +26,55 @@ export const route=(x,k)=> (k===1?1.05:-.85)*sin(Math.PI*clamp((x+4)/8,0,1))**2
 export const G=9.80665
 export const drive=[
  null,
- {kg:18,r:.20,ratio:1,eta:.85,count:6,rpm:100,stall:34*.01*G,cap:.78,rr:.028,mu:.62},
+ {kg:18,r:.20,ratio:1,eta:.85,count:6,rpm:100,stall:34*.01*G,cap:1.9,rr:.028,mu:.62},
  {kg:145,r:.20,ratio:22,eta:.86,count:2,rpm:5676,stall:2.6,cap:1.25,rr:.016,mu:.76}
 ]
+// How hard a tyre grips at a given slip: most at about a tenth, less when it spins or locks. Steep and straight near zero.
+const bite=x=>x<.1?Math.sin(Math.PI*x/.2):.78+.22*Math.exp(-(((x-.1)/.22)**2))
+const SUB=10, h=dt/SUB, TRACK=.82, WHEELS=[null,{J:.012+7e-7*150**2*3,n:3},{J:.11+1.1e-4*22**2,n:1}]
+// The motors turn the wheels; the wheels push the road only when rubber and road move at different speeds. Two sides, each with its own wheel speed.
 export function wheelStep(s,u){
- const d=drive[s.k],rover=s.k===1,{v,p}=s,mass=d.kg+s.load
- const speed=v[0],omega=Math.abs(speed)/d.r*d.ratio
- const maxTorque=Math.min(d.cap,d.stall*Math.max(0,1-omega/(d.rpm*Math.PI/30)))*s.gain
- const traction=mass*G*d.mu*(1-.55*s.stress)
- const force=maxTorque*d.count*d.ratio*d.eta/d.r
- const request=(u[0]-speed)*mass*5
- const braking=request*speed<0
- const limit=braking?Math.min(traction,mass*4.6*s.gain):Math.min(traction,force)
- const F=clamp(request,-limit,limit)
- // Rolling resistance opposes motion and cannot reverse it.
- const next=speed+F*dt/mass
- v[0]=Math.sign(next)*Math.max(0,abs(next)-dt*(G*d.rr+.32*speed**2/mass))
- s.steer+=clamp(u[1]-s.steer,-dt*2.6,dt*2.6)
- s.steer=clamp(s.steer,-1,1)
- const yaw=rover?s.steer*2.4:v[0]*Math.tan(.64*s.steer)/1.05
- const frictionYaw=Math.sqrt(Math.max(0,traction**2-F**2))/mass/Math.max(.05,abs(v[0]))
- const wheelYaw=rover?Math.max(0,(d.r*d.rpm*Math.PI/30-abs(v[0]))/.41):Infinity
- const cap=Math.min(frictionYaw,wheelYaw)
- s.turn=clamp(yaw,-cap,cap)
- s.yaw+=dt*s.turn
- p[0]+=dt*v[0]*cos(s.yaw);p[1]+=dt*(v[0]*sin(s.yaw)+s.wind*.12)
- s.speed=abs(v[0])
- s.actual=abs(F);s.limit=limit;s.label=braking?'Brake':'Drive'
- s.work+=Math.max(0,F*(speed+v[0])*.5)*dt
+ const d=drive[s.k],rover=s.k===1,{v,p}=s,mass=d.kg+s.load,W=s.wheel,J=WHEELS[s.k].J,n=d.count/2
+ const grip=mass*G*d.mu*(1-.55*s.stress)/2, top=d.rpm*Math.PI/30/d.ratio
+ s.steer+=clamp(u[1]-s.steer,-dt*2.6,dt*2.6);s.steer=clamp(s.steer,-1,1)
+ const turn=rover?s.steer*2.4:0, total=[0,0];let need=0,limit=0
+ for(let i=0;i<SUB;i++){
+  const ask=clamp((u[0]-v[0])*5,-4.6,8)*mass*d.r/2, gyro=rover?turn-s.turn:0
+  let push=0,twist=0
+  for(const e of [0,1]){
+   const side=e?1:-1, road=v[0]+side*s.turn*TRACK/2, want=u[0]+side*(turn+1.5*gyro)*TRACK/2
+   // The motor: limited by heat (cap), by how fast it already turns, and by the trouble setting
+   const most=Math.min(d.cap,d.stall*Math.max(0,1-abs(W[e])/top))*s.gain*n*d.ratio*d.eta
+   const hold=4.6*mass*d.r/2*s.gain
+   let T=rover?(want/d.r-W[e])*J*60+ask:ask+(u[0]/d.r-W[e])*J*8
+   const brake=T*W[e]<0
+   T=clamp(T,-(brake?Math.max(most,hold):most),brake?Math.max(most,hold):most)
+   if(brake&&abs(T)*h/J>abs(W[e])&&abs(u[0])<.02&&!turn){W[e]=0;T=0}
+   const slip=W[e]*d.r-road,k=abs(slip)<1e-9?grip*Math.PI/.2/.3:grip*bite(abs(slip)/Math.max(.3,abs(W[e]*d.r),abs(road)))/abs(slip)
+   // Solved for the end of the small step, so that stiff rubber stays calm
+   const m=mass/2, a=T*d.r/J, next=(slip+h*a)/(1+h*k*(d.r*d.r/J+1/m)), F=k*next
+   W[e]+=h*(T-F*d.r)/J
+   push+=F;twist+=F*side*TRACK/2
+   s.slip[e]=next/Math.max(.3,abs(W[e]*d.r),abs(road))
+   s.work+=Math.max(0,T*W[e])*h
+   total[e]+=F/SUB
+   if(abs(T)/d.r>=need){need=abs(T)/d.r;limit=(brake?Math.max(most,hold):most)/d.r}
+   s.label=brake?'Brake':'Drive'
+   s.angle[e]+=h*W[e]
+  }
+  const back=mass*G*d.rr+.32*v[0]**2, free=v[0]+push*h/mass
+  v[0]=Math.sign(free)*Math.max(0,abs(free)-h*back/mass)
+  // Turning. The rover drags its tyres sideways and the road resists; the car's front wheels point the way, as far as grip allows
+  const most=Math.sqrt(Math.max(0,(2*grip)**2-push**2))/mass/Math.max(.05,abs(v[0]))
+  if(rover){const I=mass*.11,drag=2*grip*.16/(1+2*abs(v[0]));s.turn+=h*twist/I;s.turn=Math.sign(s.turn)*Math.max(0,abs(s.turn)-h*drag/I)}
+  else s.turn=clamp(v[0]*Math.tan(.64*s.steer)/1.05,-most,most)
+  s.yaw+=h*s.turn
+  p[0]+=h*v[0]*cos(s.yaw)
+  // Side wind: rolling tyres give way a little sideways, standing tyres do not
+  p[1]+=h*(v[0]*sin(s.yaw)+s.wind*.12*Math.min(1,abs(v[0])))
+ }
+ s.speed=abs(v[0]);s.force=[total[0]+total[1],0,0]
+ s.actual=need;s.limit=Math.max(limit,need)
  s.peak=Math.max(s.peak,s.actual)
 }
 // Arm geometry is displayed at 8x scale. Compute loads in SI at the real lever arms.
@@ -90,26 +111,35 @@ export function armStep(s,u){
  s.speed=hypot(...s.p.map((x,i)=>x-p[i]))/dt
  if(s.p[2]<.45)s.done='Tool struck the work surface'
 }
+// Four 13 inch propellers. Lift grows with the square of their speed: 2.1 kg each at 6,300 turns a minute. Nothing else holds the drone up or moves it.
+export const ROTOR={arm:.23,top:6300*Math.PI/30,lift:2.1*G/(6300*Math.PI/30)**2,lag:.045,I:[.034,.034],at:[[1,1],[1,-1],[-1,-1],[-1,1]]}
+export const hover=kg=>Math.sqrt(kg*G/4/ROTOR.lift)
 export function droneStep(s,u){
- const {p,v}=s,mass=2.4+s.load
- const cap=thrustMax*s.gain
- s.limit=cap;s.label='Thrust'
+ const {p,v,rotor:w,lean,rate}=s,mass=2.4+s.load,R=ROTOR,max=R.top*Math.sqrt(s.gain),one=R.lift*max*max
+ const cap=4*one
+ s.limit=cap;s.label='Lift'
  if(mass*G>=cap){s.done='Insufficient lift';return}
- // Collective thrust, finite tilt and rotor response. Velocity feedback requests net acceleration.
- const f=v.map((speed,i)=>mass*(clamp(5*(u[i]-speed),-4,4)+(i===2?G:0)))
- const tilt=Math.min(1,f[2]*Math.tan(26*Math.PI/180)/Math.max(.001,hypot(f[0],f[1])))
- f[0]*=tilt;f[1]*=tilt
- const scale=Math.min(1,cap/hypot(...f))
- for(let i=0;i<3;i++){
-  s.force[i]+=(f[i]*scale-s.force[i])*(1-Math.exp(-dt/.065))
-  const drag=.17*v[i]*abs(v[i])
-  const acc=(s.force[i]-drag+(i===1?2.4*s.wind:0))/mass-(i===2?G:0)
-  v[i]+=dt*acc;p[i]+=dt*v[i]
+ // Outside loop: which way to lean and how much to lift
+ const a=v.map((speed,i)=>clamp((i<2?2.6:5)*(u[i]-speed),-4,4)),hold=s.hold||=[0,0];a[0]+=hold[0];a[1]+=hold[1]
+ for(const i of [0,1])hold[i]=clamp(hold[i]+dt*.8*(u[i]-v[i]),-2,2)
+ const most=Math.tan(26*Math.PI/180),want=[clamp(-a[1]/G,-most,most),clamp(a[0]/G,-most,most)].map(Math.atan),lift=mass*(G+a[2])/Math.max(.6,cos(lean[0])*cos(lean[1]))
+ for(let n=0;n<SUB;n++){
+  // Inside loop: the four propellers share the lift and the leaning between them
+  const t=[0,1].map(i=>R.I[i]*(120*(want[i]-lean[i])-19*rate[i]))
+  let T=0,roll=0,pitch=0
+  R.at.forEach(([x,y],i)=>{
+   const f=clamp(lift/4+y*t[0]/(4*R.arm*.7071)-x*t[1]/(4*R.arm*.7071),.02*one,one)
+   w[i]+=(Math.min(max,Math.sqrt(f/R.lift))-w[i])*h/R.lag
+   s.angle[i]+=h*w[i]*(i%2?1:-1)
+   const F=R.lift*w[i]*w[i];T+=F;roll+=F*y*R.arm*.7071;pitch-=F*x*R.arm*.7071
+   s.work+=h*F**1.5/Math.sqrt(2*1.225*Math.PI*(.3302/2)**2)
+  })
+  rate[0]+=h*roll/R.I[0];rate[1]+=h*pitch/R.I[1];lean[0]+=h*rate[0];lean[1]+=h*rate[1]
+  const f=[T*sin(lean[1])*cos(lean[0]),-T*sin(lean[0]),T*cos(lean[0])*cos(lean[1])]
+  for(let i=0;i<3;i++){v[i]+=h*((f[i]-.17*v[i]*abs(v[i])+(i===1?2.4*s.wind:0))/mass-(i===2?G:0));p[i]+=h*v[i];s.force[i]=f[i]}
+  s.actual=T
  }
- s.actual=hypot(...s.force);s.peak=Math.max(s.peak,s.actual)
- // Ideal induced power for four non-overlapping 13 inch disks, no battery model.
- const area=4*Math.PI*(.3302/2)**2
- s.work+=dt*s.actual**1.5/Math.sqrt(2*1.225*area)
+ s.peak=Math.max(s.peak,s.actual)
  s.speed=hypot(...v)
  if(p[2]<.29||abs(p[0])<.78&&abs(p[1])<1.5&&p[2]<1.84)s.done='Impact'
 }
@@ -120,7 +150,7 @@ export function start(k,seed=1,stress=.25,load=.25){
  [[4,0,0]],[[4,0,0]],
  [[-3,0,2.45],[0,-.75,2.65],[3,0,2.45],[3,0,.46]]
  ][k]
- return {k,seed,stress,load,peak:0,force:[0,0,(2.4+load)*G],work:0,actual:0,limit:0,turn:0,rng,path,p:[ [0,2.2,1.75],[-4,0,0],[-4,0,0],[-3,0,.46]][k],
+ return {k,seed,stress,load,peak:0,wheel:[0,0],slip:[0,0],angle:[0,0,0,0],rotor:Array(4).fill(hover(2.4+load)),lean:[0,0],rate:[0,0],force:[0,0,(2.4+load)*G],work:0,actual:0,limit:0,turn:0,rng,path,p:[ [0,2.2,1.75],[-4,0,0],[-4,0,0],[-3,0,.46]][k],
  q:solve([0,2.2,1.75]),v:[0,0,0],yaw:0,speed:0,steer:0,stage:0,t:0,effort:0,done:'',held:k!==0,
  gain:1-stress*rng()*.35,wind:side,wait:2.8+stress*rng()*2.1,noise:stress*.04,lag:Array.from({length:Math.round(stress*4)},()=>[0,0,0])}
 }
@@ -145,7 +175,7 @@ export function step(s,action=1,manual=null){
   u=[Math.min((k===1?1.45:2.8)*m,Math.max(0,(stop-x)*1.55)),clamp(turn*2.1,-1,1),0]
  }else{
   const limit=(k===0?1.25:1.85)*m
-  u=e.map(x=>x*Math.min(2.9,limit/Math.max(.01,hypot(...e))))
+  u=e.map(x=>x*Math.min(k===3?1.5:2.9,limit/Math.max(.01,hypot(...e))))
  }
  if(manual)u=manual.map(x=>x*(k===0?1.2:k===3?1.65:k===1?1.4:2.7))
  s.lag.push(u)
