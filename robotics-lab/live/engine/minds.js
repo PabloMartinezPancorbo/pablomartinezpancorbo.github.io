@@ -343,8 +343,40 @@ export class Follower extends Mind {
 export class Leap extends Mind {
   constructor(contract) { super({ ...contract, layers: [], weights: '' }) }
 
-  begin(seen, plan) { this.plan = plan; this.t0 = seen.t }
-  count(seen) { return round((seen.t - this.t0) / this.period) }
+  begin(seen, plan) {
+    this.plan = plan
+    this.t0 = seen.t
+    this.opening = plan.opening // first row of the tuck, first row of the opening, rad turned, s of foresight, s it may wait
+    this.steps = -1
+    this.shift = this.waited = 0
+  }
+
+  /** The row of the plan that is due now. */
+  count(seen) {
+    const steps = round((seen.t - this.t0) / this.period)
+    if (steps != this.steps) {
+      this.steps = steps
+      if (this.opening) this.feel(seen)
+    }
+    return steps + this.shift
+  }
+
+  /** Is it time to open? The robot stays small until it feels that it has turned far enough, and then makes itself long for the landing. */
+  feel(seen) {
+    const [tuck, opens, turned, foresight, patience] = this.opening, now = this.steps + this.shift, [x, , z] = seen.down
+    if (now < tuck) return
+    const backwards = (2 * PI - atan2(x, -z)) % (2 * PI)
+    if (backwards - seen.gyro[1] * foresight >= turned) {
+      this.shift += max(0, opens - now)
+      this.opening = null
+    } else if (now >= opens) {
+      if (this.waited * this.period < patience - 1e-9) {
+        this.waited++
+        this.shift--
+      } else this.opening = null
+    }
+  }
+
   done(seen) { return this.count(seen) >= this.plan.n }
   upright(seen) { return this.row(seen)[0] }
 
