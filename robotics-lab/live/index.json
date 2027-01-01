@@ -84,6 +84,7 @@
    "kind": "quadruped",
    "minds": [
     "anymal-c-walk",
+    "anymal-c-walk-low",
     "hold"
    ]
   },
@@ -132,8 +133,9 @@
   "talos-fast": "The same, tuned to go faster",
   "go2-walk": "Go1\u2019s network, scaled",
   "spot-walk": "Go1\u2019s network, scaled",
-  "anymal-c-walk": "Go1\u2019s network, scaled",
   "a1-walk": "Go1\u2019s network, scaled",
-  "barkour-walk": "Go1\u2019s network, scaled"
+  "barkour-walk": "Go1\u2019s network, scaled",
+  "anymal-c-walk": "Taller stance: the usual one",
+  "anymal-c-walk-low": "Lower stance"
  }
 }

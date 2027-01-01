@@ -35,7 +35,7 @@ const card = (n, f) => el('button', { type: 'button', onclick: f }, n, el('small
 const pane = h => { const d = el('div'); d.innerHTML = h; return d }
 const drive = pane(`<div id="tricksl" hidden><div class="chips" id="tricks" role="group" aria-label="Moves"></div></div>
 <label class="s">How hard a tap hits <output id="powero"></output><input id="power" class="push" type="range" min=".05" max="1.5" step=".05" value=".3"></label>
-<label class="p">Controller<select id="mind"></select></label><p class="note" id="from"></p>
+<label class="p">Controller<select id="mind"></select></label><p class="note" id="from"></p><div class="two" id="choice" hidden></div>
 <label class="p" id="risel" hidden>When it falls<select id="rise"></select></label>
 <p class="note" id="toll"></p>`)
 const test = pane(`<div class="tests" id="presets"></div>
@@ -153,11 +153,12 @@ function plot(L) { const s = $('curve'), w = s.clientWidth || 300, h = 120, lo =
 // ---------- choosing a robot
 const falls = k => k == 'none' ? null : k == 'limp' ? new Limp : k == R.reflex ? minds[R.rise[0]] : minds[k];
 async function choose(r, c) {
-  app.wait('Loading the robot…'); R = robots[r] ||= await J(`robots/${r}.json`); const L = R.minds; c = L.includes(c) ? c : L[0]; if (c != 'hold') minds[c] ||= await loadMind(c, J); else minds.hold ||= new Hold
+  app.wait('Loading the robot…'); R = robots[r] ||= await J(`robots/${r}.json`); const L = R.minds; c = L.includes(c) ? c : L[0]; R.usual ||= R.rise; R.rise = R.pair?.[c] || R.usual /* a walk can need a get-up that decides at its own rate */; if (c != 'hold') minds[c] ||= await loadMind(c, J); else minds.hold ||= new Hold
   $('risel').hidden = !R.rise || c == 'hold'; if (R.rise) { $('rise').replaceChildren(...[...R.rise, ...(R.reflex ? [R.reflex] : []), 'limp', 'none'].map(k => new Option(FALLS[k] || (/-rise$/.test(k) ? FALLS['g1-rise'] : k), k))); $('rise').value = rise = [...R.rise, R.reflex, 'limp', 'none'].includes(rise) ? rise : R.rise[0]; for (const k of [...R.rise, ...(R.crawl || [])]) minds[k] ||= await loadMind(k, J); if (R.reflex) minds[R.reflex] ||= await J(`minds/${R.reflex}.json`) } riser = R.rise && c != 'hold' ? falls(rise) : null
   $('tricks').replaceChildren(...[...(R.crawl ? [['@low', 'On all fours']] : []), ...(R.moves || []).map(m => [m.name, title(m.name), `${m.about}, ${Math.round(m.seconds)} s`])].map(([n, t, a]) => { const b = btn(t, () => trick(n), { title: a || '' }); b.dataset.n = n; return b }))
   $('duelsay').replaceChildren(); const old = bench; mind = minds[c]; bench = new Bench(mj, R); old?.dispose(); $('mind').replaceChildren(...L.map(k => new Option(index.minds[k], k))); $('mind').value = c; tuneW = tuner = null; $('after').hidden = true; $('tsay').textContent = ''
   $('from').textContent = c == 'hold' ? 'No skill at all: the motors keep the start pose. The line every controller has to beat.' : /carried over/.test(mind.about) ? `By ${mind.source.split(',').slice(0, 2).join(',')}. Trained on ${{ go1: 'Unitree Go1', g1: 'Unitree G1', apollo: 'Apollo' }[mind.about.match(/trained for (\S+),/)?.[1]] || 'another robot'} and scaled to this one with no new training.` : `Trained for this robot. Source: ${mind.source.split(',').slice(0, 2).join(',')}.`
+  const why = R.choice?.[c]; $('choice').hidden = !why; $('choice').replaceChildren(...(why ? [...[['Good', why.good], ['Less good', why.bad]].map(([t, l]) => el('div', {}, el('b', { textContent: t }), el('ul', { style: 'margin:4px 0;padding-left:18px' }, ...l.map(x => el('li', { textContent: x }))))), el('p', { className: 'note', style: 'grid-column:1/-1;margin:0', textContent: why.same })] : []))
   stage.turn = .9 + (Math.abs(R.q0[6]) > .9 ? Math.PI : 0) /* ANYmal's file has it facing the other way */; app.title(R.title, true); if (W?.things) { for (const o of W.things) stage.drop(o); W.things = [] } dress(); overlay(); W.warm = null; forms(); $('power').oninput(); app.wait('')
 }
 function gallery() { const box = $('chooser').querySelector('.robots'); box.replaceChildren(...index.robots.map(r => { const b = el('button', { type: 'button', onclick: async () => { $('chooser').close(); rise = ''; chosen = false; await choose(r.name); begin() } }, el('img', { src: new URL(`thumbs/${r.name}.webp`, import.meta.url), alt: '', width: 200, height: 200 }), r.title); press(b, r.name == R.name); return b })); $('chooser').showModal(); box.querySelector('[aria-pressed=true]')?.focus({ focusVisible: false }) }
