@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What the agents learned | Retro RL Gym</title>
+<title>Retro Reinforcement Learning Gym | Field Notes</title>
 <meta name="description" content="From Snake to fourteen game worlds: explore live reinforcement learning agents, compare the environments and see what the experiments got right and wrong.">
 <link rel="canonical" href="https://pablomartinezpancorbo.github.io/gym/learned/">
-<meta property="og:title" content="What the agents learned">
+<meta property="og:title" content="Retro Reinforcement Learning Gym | Field Notes">
 <meta property="og:description" content="From Snake to fourteen worlds: a playable arcade of learning experiments.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://pablomartinezpancorbo.github.io/gym/learned/">
@@ -15,16 +15,16 @@
 <meta name="theme-color" content="#153b33">
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg?v=2">
 <link rel="preload" as="font" type="font/woff2" href="fonts/pixelify-sans.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#snake-story">Skip to the Snake experiment</a>
-<header><a href="../../">Pablo Martinez Pancorbo</a><a class="cta" href="../">Open the gym</a></header>
+<header><a href="../../">Pablo Martinez Pancorbo</a><a class="cta" href="../">Play the games</a></header>
 <main>
 <section class="arcade-intro" id="arcade">
   <div class="arcade-heading">
-    <div><p class="arcade-kicker">RETRO RL GYM • FIELD NOTES</p><h1>One snake.<br>Fourteen worlds.</h1><p class="hero-tagline">From learning to play, to understanding how machines learn.</p><nav class="opening-links" aria-label="Jump to a chapter"><a href="#snake-story">See Snake learn ↓</a><a href="#brain-console">Inside the neural network ↓</a><a href="#research-method">The experiments ↓</a></nav></div>
-    <div class="opening-story"><p>It began with Snake: a small board, four possible moves and a simple question. Could a machine learn to play through trial and error — through reinforcement learning?</p><p>I gradually introduced games with different rules, observations, action spaces and degrees of freedom. Each new environment posed a different challenge: which agent architectures work best, under what conditions, and where do they fail?</p><p>The objective evolved beyond achieving high scores. I stress-tested agents across environment variations, investigated failure modes and designed interventions that addressed underlying weaknesses rather than encouraging memorisation. What began as a simple Snake experiment became an interactive AI laboratory.</p></div>
+    <div><p class="arcade-kicker">RETRO REINFORCEMENT LEARNING GYM <span style="white-space:nowrap">• FIELD NOTES</span></p><h1>One snake.<br>Fourteen worlds.</h1><p class="hero-tagline">From learning to play, to understanding how machines learn.</p><nav class="opening-links" aria-label="Jump to a chapter"><a href="#snake-story">See Snake learn ↓</a><a href="#brain-console">Inside the neural network ↓</a><a href="#research-method">The experiments ↓</a></nav></div>
+    <div class="opening-story"><p>It began with Snake: a small board, four possible moves and a simple question. Could a machine learn to play through trial and error — through reinforcement learning (RL)?</p><p>I gradually added games to the RL Gym, varying the rules, what each agent could observe and which moves it could make. Each new environment posed a different challenge: which agent architectures work best, under what conditions, and where do they fail?</p><p>The objective evolved beyond achieving high scores. I stress-tested agents across environment variations, investigated failure modes and designed interventions that addressed underlying weaknesses rather than encouraging memorisation. What began as a simple Snake experiment became an interactive AI laboratory.</p></div>
   </div>
   <div class="arcade-shell">
     <div class="marquee"><div><span class="power-light" aria-hidden="true"></span> <strong>THE ARCADE LAB</strong></div><div class="arcade-controls"><span id="demo-status" role="status">14 games</span><button type="button" id="arcade-pause" aria-pressed="false">Pause demos</button></div></div>
@@ -91,7 +91,7 @@
   <p class="arcade-caption">Live cabinets show real gameplay from the original engines. Neural checkpoints, search agents and scripted opponents are labelled in each game’s details. Extra cabinets load as you scroll; pause to stop the demos. Challenges are grouped by game mechanics, not exact release dates.</p>
   <div class="cartridge-reader" id="cartridge-reader" aria-label="Selected game details" tabindex="-1"><article class="cartridge" id="cartridge-snake" >
   <div class="cartridge-title"><span class="type">Spatial navigation / Grid survival</span><h2>Snake</h2><p>Eat apples, grow, and never collide with your own body.</p><a class="play-link" href="../../snake/">Play game <span aria-hidden="true">↗</span></a></div>
-  <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Four cardinal moves; the body grows, changing reachable space. Local window, heading, length and apple direction (or a full-board view).</p><h3>Agents explored</h3><p>Tabular Q-learning; Double DQN with local or wider observations.</p></div>
+  <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Four cardinal moves; the body grows, changing reachable space. Local window, heading, length and apple direction (or a full-board view).</p><h3>Agents explored</h3><p>Tabular Q-learning and a deep Q-network (DQN) using Double DQN updates with local or wider observations.</p></div>
   <div class="cartridge-result"><h3>What we learned</h3><p>The 600,000-move checkpoint averaged 56.3 apples over 300 test games. Earlier policies survived by circling.</p><a href="#snake-story">See the twelve training ages ↓</a></div>
 </article>
 <article class="cartridge" id="cartridge-maze" hidden>
@@ -101,7 +101,7 @@
 </article>
 <article class="cartridge" id="cartridge-pong" hidden>
   <div class="cartridge-title"><span class="type">Real-time control / Timing &amp; vision</span><h2>Pixel Ping Pong</h2><p>Return the ball with a paddle and win the point.</p><a class="play-link" href="../pong/">Play game <span aria-hidden="true">↗</span></a></div>
-  <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Up, stay or down; ball position and velocity, paddle position, or two low-resolution screen frames.</p><h3>Agents explored</h3><p>Tabular Q-learning, DQN, REINFORCE, A2C, PPO, DQN variants and pixel CNN.</p></div>
+  <div class="cartridge-detail"><h3>Game logic &amp; decisions</h3><p>Up, stay or down; ball position and velocity, paddle position, or two low-resolution screen frames.</p><h3>Agents explored</h3><p>Tabular Q-learning, DQN, REINFORCE, Advantage Actor-Critic (A2C), Proximal Policy Optimization (PPO), DQN variants and a convolutional network trained on pixels.</p></div>
   <div class="cartridge-result"><h3>What we learned</h3><p>The position-based DQN won 94.7% of test points. A pixel-based network achieved comparable results, with more compute.</p><div class="cartridge-links"><a href="#benchmarks" data-benchmark="pong">Explore evaluation results ↓</a></div></div>
 </article>
 <article class="cartridge" id="cartridge-invaders" hidden>
@@ -297,7 +297,7 @@
 
 <section class="build-story dark" id="build-story">
   <div class="wide">
-    <div class="story-head"><div><p class="arcade-kicker">BUILD LOG / DECEMBER 2026</p><h2>Two weeks, in bursts.</h2></div><p>I built the gym intermittently, in focused sessions rather than continuously. The first playable Snake landed on 13 December; the original research story followed on 26 December. AI coding agents did most of the implementation and experiment execution while I directed, evaluated and refined the work.</p></div>
+    <div class="story-head"><div><p class="arcade-kicker">BUILD LOG / DECEMBER 2026</p><h2>Two weeks, in bursts.</h2></div><p>I built the RL Gym intermittently, in focused sessions rather than continuously. The first playable Snake landed on 13 December; the original research story followed on 26 December. AI coding agents did most of the implementation and experiment execution while I directed, evaluated and refined the work.</p></div>
     <div class="dev-metrics"><div><strong>13–26 Dec</strong><span>Elapsed calendar span</span></div><div><strong>20–24h</strong><span>Estimated hands-on development</span></div><div><strong>417</strong><span>Distinct relevant commits</span></div><div><strong>8</strong><span>Dates with commits (UTC)</span></div></div>
     <div class="timeline-console">
       <h3>Commit activity · select a day</h3>
