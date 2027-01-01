@@ -19,6 +19,7 @@ details{background:var(--card);border-radius:14px;margin:0 0 10px;padding:0 14px
 <label class="s">How hard a tap hits <output id="powero"></output><input id="power" type="range" min=".05" max="1.5" step=".05" value=".3"></label>
 <p id="toll" class="soft" style="font-size:15px;min-height:3em;font-variant-numeric:tabular-nums"></p>
 <div class="row" id="moves" role="group" aria-label="Tell the robot where to go"></div>
+<div class="row" style="margin-top:8px" id="lowrow" hidden><button id="low" aria-pressed="false">On all fours</button></div>
 <div class="row" style="margin-top:8px"><button id="again">Start again</button><button id="slow" aria-pressed="false">Slow motion</button><button id="pause" aria-pressed="false">Pause</button><button id="share">Share this</button></div><label id="risel" style="margin-top:8px" hidden>When it falls<select id="rise" style="width:100%"></select></label></div>
 <div id="right"><div class="two" style="margin-bottom:10px"><label>Robot<select id="robot"></select></label><label>Controller<select id="mind"></select></label></div><p class="soft" id="who" style="margin:0 0 10px;font-size:15px"></p>
 <details><summary>How the robot is controlled</summary><div>
@@ -30,6 +31,7 @@ details{background:var(--card);border-radius:14px;margin:0 0 10px;padding:0 14px
 <details open><summary>Test <small id="tests"></small></summary><div><p class="soft" id="about"></p><div class="row" id="presets"></div><div class="row"><button class="go" id="run">Run this test</button><button id="save">Download it</button></div><div class="row"><button id="duel">Compare all its controllers</button></div><div id="duelsay" role="status" style="display:grid;gap:8px"></div></div></details>
 <details><summary>Pushes <small id="ps"></small></summary><div><div id="pushes" style="display:grid;gap:8px"></div><div class="row"><button id="add">Add a push</button><button id="clear">Remove all</button></div></div></details>
 <details><summary>Ground <small id="gs"></small></summary><div id="land"></div></details>
+<details><summary>Who is near <small id="ns"></small></summary><div id="near"></div></details>
 <details><summary>Weights <small id="hs"></small></summary><div id="hands"></div></details>
 <details><summary>Motors and sensors <small id="ms"></small></summary><div id="body"></div></details>
 <details><summary>Stable to stable <small id="ss"></small></summary><div><p class="soft">A list of things to do one after another. It has to be steady again at the end of each one.</p><div id="stages" style="display:grid;gap:8px"></div><div class="row"><button id="addstage">Add a stage</button><button id="nostage">Remove all</button></div></div></details>
