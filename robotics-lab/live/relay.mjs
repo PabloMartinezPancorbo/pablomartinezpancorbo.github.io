@@ -1,7 +1,10 @@
+import {loadModel,options,catalogue} from './models.mjs'
+const params=new URLSearchParams(location.search)
+const selections=options.map(list=>list.includes(params.get('model'))?params.get('model'):list[0])
 import {armScale,start,step,trial,train,state,best,distance,dt,names,blocked,crossing} from './dispatch.mjs?v=3'
-import {paint} from './scene.mjs'
+import {paint} from './scene.mjs?v=4'
 const $=id=>document.getElementById(id),tabs=[...document.querySelectorAll('nav button')],canvas=document.querySelector('canvas')
-const titles=['Pick and place','Six-wheel delivery rover','Self-driving car','Rooftop quadcopter']
+const titles=['Pick and place','Six-wheel delivery rover','Self-driving car','Rooftop flight']
 const hints=['Guide the gripper to the parcel, lift it and lower it onto the rover. Grasp and release are automatic.','Stay on the pavement. Wait behind the line until it turns green, then dock at the car.','Follow the curved lane. Give the pedestrian time to cross and stop inside the pickup zone.','Climb over the barrier, fly to the second pad and descend slowly. Watch the altitude.']
 const phases=[['Approach','Grip','Lift','Transfer','Release','Retract'],['Dock at the car'],['Reach the drone pad'],['Climb','Clear the barrier','Approach pad','Land']]
 $('load').value=new URLSearchParams(location.search).get('kg')||'.25'
@@ -13,6 +16,19 @@ function reset(k,keep=false){
  held.clear()
  if(!keep)relay=false
  s=start(k,seed,+$('stress').value/100,mass())
+ s.model=selections[k]
+ $('bodyModel').replaceChildren(...options[k].map(x=>new Option(catalogue[x],x)))
+ $('bodyModel').value=s.model
+ $('bodyModel').disabled=options[k].length===1
+ $('bodyModel').onchange=()=>{selections[k]=$('bodyModel').value;reset(k,relay)}
+ $('modelStatus').textContent='Loading model…'
+ const current=s
+ Promise.all([loadModel(s.model),...(k===0?[loadModel('rover')]:[])]).then(()=>{
+  if(current!==s)return
+  s.ready=true
+  $('modelStatus').textContent='Geometry only. The controller and physical assumptions below stay fixed.'
+  update()
+ }).catch(()=>{if(current===s)$('modelStatus').textContent='Model unavailable. Reset to retry.'})
  $('loadPanel').hidden=false
  $('mass').textContent=mass().toFixed(2)+' kg'
  $('hardware').textContent=['3 × XM430 · 1.85 N·m assumed cap','6 × Pololu 37D · 18 kg chassis','2 × REV NEO · 145 kg chassis','4 × DJI E800 · 2.4 kg empty'+(mass()>.8?' · Above recommended takeoff mass':'')][k]
@@ -126,7 +142,7 @@ addEventListener('keydown',key);addEventListener('keyup',key)
 addEventListener('blur',()=>held.clear())
 addEventListener('resize',update)
 function loop(now){
- if(!paused){
+ if(!paused&&s.ready){
   acc+=Math.min(.12,(now-last)/1000)*(slow?.5:1)
   if(acc>=dt){
    while(acc>=dt){acc-=dt;advance()}
@@ -134,6 +150,11 @@ function loop(now){
   }
  }
  last=now;requestAnimationFrame(loop)
+}
+if(params.has('embed')){
+ document.querySelector('header').hidden=true
+ document.querySelector('.title').hidden=true
+ document.querySelector('.title + .row').hidden=true
 }
 const first=['arm','rover','car','drone'].indexOf(location.hash.slice(1))
 pause(paused);reset(Math.max(0,first));requestAnimationFrame(loop)
