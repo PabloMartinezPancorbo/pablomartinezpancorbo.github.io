@@ -482,7 +482,10 @@ export class Recover {
     const fallen = -seen.down[2] < this.doing.upright(seen) - .5
     if (!fallen && !this.doing.done(seen)) { this.doing.act(seen, robot, command); return true }
     this.off = null
-    fallen ? this.rise(seen) : this.work(seen)
+    if (fallen) { this.rise(seen); return false }
+    const usual = min(seen.q[2], this.tall ?? Infinity) // a leap may end high in the air: that is not its usual height
+    this.work(seen)
+    this.tall = usual
     return false
   }
 

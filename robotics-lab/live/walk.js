@@ -166,6 +166,7 @@ function gallery() { const box = $('chooser').querySelector('.robots'); $('choos
 const testrun = async () => { app.live(); const M = S.stages.map(g => g.move).filter(Boolean); if (M.length && performs()) await learn(M); document.body.classList.remove('tall'); begin('test') }
 
 return {
+  get ready() { return !!bench?.d && !!bench.s }, // false while the first robot loads
   get dt() { return bench.dt }, get running() { return !bench.done }, get bench() { return bench }, get S() { return S }, begin, order, hit, trick,
   step() { const more = bench.step(); return more }, record, draw, heat, tell,
   read() { const v = Math.hypot(bench.d.qvel[0], bench.d.qvel[1]); if (bench.flying) fly = bench.t; return [['Speed', v.toFixed(1) + ' m/s' + (bench.t - fly < .5 && bench.t >= fly && bench.t > 1 && !bench.isdown ? ', airborne' : '')], ['Motors', num(bench.toll?.power || 0) + ' W'], ...(app.real < .8 && app.slow == 1 && !app.paused && !bench.done ? [['Device', 'slower than real']] : [])] },

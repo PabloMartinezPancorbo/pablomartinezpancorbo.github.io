@@ -6,7 +6,7 @@ import { chance } from './engine.js'
 const { PI, abs, max, min, hypot, sin, cos, sqrt, exp } = Math
 export const G = 9.81
 export const PROP = { R: .0231, blades: 2, chord: .006, lift: 5.7, kf: 2.88e-8 /* N per (rad/s)², standing still at sea level */, km: .005964 /* m: turning moment for each newton */, side: 9.18e-7 /* N per (rad/s)(m/s), being blown along */, J: 3.4e-8 /* kg m², with the motor's rotor */ }
-export const MOTOR = { k: 60 / (2 * PI * 14000) /* V per rad/s, N m per A: 14,000 turns a minute per volt */, ohm: 2, idle: .06 /* A */, cell: [3.45, 4.2] /* V empty, full */, inside: .12 /* ohm */, Ah: .25, board: .1 /* A */ }
+export const MOTOR = { k: 60 / (2 * PI * 14000) /* V per rad/s, N m per A: 14,000 turns a minute per volt */, ohm: 2, idle: .06 /* A */, lost: .07 /* A from the battery for each running motor, in the switching: what was missing to the measured 2.0 A of a hover */, cell: [3.45, 4.2] /* V empty, full */, inside: .12 /* ohm */, Ah: .25, board: .24 /* A, measured at rest */ } // the currents: Bitcraze's own table of a Crazyflie 2 on a test stand. Near its greatest lift the real one draws less and pulls harder than this one
 export const BODY = .0019 // N per (m/s)²: the frame in the wind
 export const SPIN = [-1, 1, -1, 1] // seen from above; neighbours turn against each other
 export const STRING = .18
@@ -71,7 +71,7 @@ export class Flight {
     for (let i = 0; i < 4; i++) {
       const h = H[i], r = cross(om, h), c = [rel[0] + r[0], rel[1] + r[1], rel[2] + r[2]], { T, Q, air } = propeller(w[i], rho, c[2], hypot(c[0], c[1])), high = max(.02, q[2] + R[6] * h[0] + R[7] * h[1] + R[8] * h[2]), near = R[8] > .5 ? min(1.35, 1 / (1 - (PROP.R / (4 * high)) ** 2)) : 1, f = T * near, H1 = PROP.side * w[i] * rho / SEA
       // motor: what the battery gives, less what its own turning gives back
-      const on = this.duty[i] > 0, A = on ? max(0, (this.duty[i] * this.volts - MOTOR.k * w[i]) / MOTOR.ohm) : 0, tm = MOTOR.k * max(0, A - (w[i] > 1 ? MOTOR.idle : 0)), dw = (tm - Q) / PROP.J; w[i] = max(0, w[i] + dw * dt); this.angle[i] += SPIN[i] * w[i] * dt; this.amps[i] = A; this.f[i] = f; this.air1[i] = air; draw += A * this.duty[i]; P += tm * w[i]
+      const on = this.duty[i] > 0, A = on ? max(0, (this.duty[i] * this.volts - MOTOR.k * w[i]) / MOTOR.ohm) : 0, tm = MOTOR.k * max(0, A - (w[i] > 1 ? MOTOR.idle : 0)), dw = (tm - Q) / PROP.J; w[i] = max(0, w[i] + dw * dt); this.angle[i] += SPIN[i] * w[i] * dt; this.amps[i] = A; this.f[i] = f; this.air1[i] = air; draw += A * this.duty[i] + (on ? MOTOR.lost : 0); P += tm * w[i]
       const B = [-H1 * c[0], -H1 * c[1], f], t = cross(h, B); for (let j = 0; j < 3; j++) { F[j] += B[j]; M[j] += t[j] }
       M[2] -= SPIN[i] * (tm) /* the motor pushes the frame the other way */; const L = PROP.J * w[i] * SPIN[i]; M[0] -= om[1] * L; M[1] += om[0] * L // a spinning thing resists being tilted
     }

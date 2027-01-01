@@ -34,7 +34,7 @@ function heat(v) { app.heat = press($('heat'), v); $('heatkey').hidden = !v; if 
 
 let last = 0, acc = 0, tick = 0
 function frame(t) {
-  requestAnimationFrame(frame); const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; const L = app.lab; if (!L || document.hidden) return
+  requestAnimationFrame(frame); const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; const L = app.lab; if (!L || L.ready === false || document.hidden) return
   if (!app.busy && app.rec.back == null) {
     if (!app.paused && L.running !== false) { acc = Math.min(.12, acc + dt * app.slow); const t0 = performance.now(), h = L.dt; let n = 0; while (acc >= h && performance.now() - t0 < 22) { acc -= h; n++; if (L.step() === false) break; L.record() } app.real = app.real * .97 + .03 * (n * h / Math.max(.001, dt * app.slow)); if (acc > .1) acc = 0 }
     L.draw(); if (app.heat) L.heat(true); if (!(tick++ % 6)) { app.read(L.read()); L.tell?.() }

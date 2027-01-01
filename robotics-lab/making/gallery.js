@@ -209,10 +209,10 @@ whenSeen(hands,grips,'Open the tests of the six hands below for the full recordi
 const clips=[
  ['leaps','backflip','Backflip',2.35,'Backflip',document.querySelector('#insight').textContent],
  ['leaps','jump-forward','Jump forward',2.1,'Jump forward','It leans until it is almost falling, then jumps after itself. Use the grid to compare take-off and landing.'],
+ ['leaps','jump','Jump',2.35,'Jump on the spot','The pelvis dips to 51 cm, then rises to 1.15 m at 2.35 s. Watch the feet: 0.58 s in the air, and both knees bend again on landing.'],
  ['kicks','spin-kick','Spin kick',2.85,'Double spin kick','At 2.85 s the right ankle reaches 1.315 m. Slow the replay and watch the supporting foot as the torso turns.'],
  ['kicks','air-kick','Air kick',3.65,'Air kick','Follow the right ankle at 3.65 s. The foot comes up while the pelvis stays close to its standing height.'],
  ['kicks','walking-kick','Walk + kick',3.55,'Walking kick','Watch the last step before the kick and the first step after it. The support leg has to carry the body through both transitions.'],
- ['jumps','jump','Jump',2.8,'Vertical jump','The pelvis dips to 51 cm before rising to 85 cm. Scrub through take-off and watch both knees bend again on landing.'],
  ['jumps','squat','Squat',3.8,'Squat','The pelvis drops to 50 cm. Watch the arms move forward as the hips move back.'],
  ['jumps','crouch-walk','Low walk',5.3,'Crouched walk','Watch the knees between steps. The controller has to maintain a low posture as support shifts from one foot to the other.'],
  ['dance','waltz','Waltz',4.5,'Waltz','Follow the feet through a change of direction, then check how the controller settles after the last step.'],
