@@ -28,7 +28,10 @@ input[type=range].push{--cell:var(--hot)}
 .num,output,td,time{font-variant-numeric:tabular-nums}
 
 /* the five labs, the hands and the notes: the same bar on every page */
-lab-nav{display:flex;background:var(--deep);z-index:5}
+/* it has its space before it has its links, and stays where it is while one page gives way to the next */
+@view-transition{navigation:auto}
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.14s}
+lab-nav{display:flex;min-height:56px;background:var(--deep);z-index:5;view-transition-name:lab-nav}
 lab-nav a{flex:1;display:grid;justify-items:center;align-content:center;gap:2px;min-height:56px;text-decoration:none;font-size:12px;font-weight:560;color:var(--soft);padding-top:3px;-webkit-tap-highlight-color:transparent}
 lab-nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 lab-nav a:hover{color:var(--ink)}lab-nav a[aria-current]{color:var(--ink);box-shadow:inset 0 3px var(--cell)}lab-nav a[aria-current] svg{stroke:var(--cell)}
@@ -36,4 +39,4 @@ lab-nav a:hover{color:var(--ink)}lab-nav a[aria-current]{color:var(--ink);box-sh
 /* reading pages: notes and reports */
 .reading{padding-bottom:calc(64px + var(--safe))}.reading lab-nav{position:fixed;inset:auto 0 0;padding-bottom:var(--safe)}
 @media(min-width:900px){.reading{padding:0 0 0 84px}.reading lab-nav{inset:0 auto 0 0;width:84px;flex-direction:column;padding:12px 0}.reading lab-nav a,.app lab-nav a{flex:0 0 68px}.reading lab-nav a[aria-current],.app lab-nav a[aria-current]{box-shadow:inset 3px 0 var(--cell)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*,*::before,*::after{animation:none!important;transition:none!important}}

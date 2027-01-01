@@ -39,7 +39,7 @@ details{border-top:1px solid var(--line);padding:4px 0}details:last-of-type{bord
 footer{margin:clamp(60px,9vw,110px) auto 0;width:min(92%,1160px);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0 34px;border-top:1px solid var(--line);font-size:15px}
 @media(max-width:850px){.grid,.pair,.study{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(3,1fr)}.wall button{font-size:13px}.wall canvas{height:clamp(92px,27vw,154px)}.wall[data-count="5"]{grid-template-columns:repeat(2,1fr)}.wall[data-count="5"] button:last-child{grid-column:1/-1}.screens canvas{height:clamp(260px,42svh,400px)}#paired canvas{height:clamp(200px,58vw,360px)}#view{height:clamp(300px,44svh,470px)}.switch button{padding:0 10px;font-size:14px}table{font-size:15px}.deck .switch button{flex-basis:30%}}
 </style>
-</head>
+<script async blocking="render" type="module" src="../live/shell.js"></script></head>
 <body class="reading">
 <lab-nav current="notes"></lab-nav>
 <main>
@@ -192,5 +192,5 @@ footer{margin:clamp(60px,9vw,110px) auto 0;width:min(92%,1160px);display:flex;ju
 <nav class="go-to" style="margin-top:18px"><a class="button" href="../">Seven controllers compared</a><a class="button" href="../licences.txt">Credits and licences</a></nav></div></section>
 </main>
 <footer><span>Robotics Lab, January 2027</span><a class="button go" href="../live/">Open the lab</a></footer>
-<script type="module" src="../live/shell.js"></script><script type="module" src="./replay.js"></script><script type="module" src="./gallery.js"></script><script type="module" src="./charts.js"></script>
+<script type="module" src="./replay.js"></script><script type="module" src="./gallery.js"></script><script type="module" src="./charts.js"></script>
 <script>{const D=[[16,16,11,16],[16,16,0,16],[11,16,0,16],[11,16,0,16],[3,16,0,16]],q=document.querySelector('#packs'),B=[...q.querySelectorAll('button')],R=[...q.querySelectorAll('.bars>div')];B.forEach((b,i)=>b.onclick=()=>{B.forEach(x=>x.setAttribute('aria-pressed',x===b));R.forEach((r,j)=>{r.querySelector('b').textContent=D[i][j]+' / 16';r.querySelector('i').style.width=D[i][j]/.16+'%'})})}</script></body></html>
