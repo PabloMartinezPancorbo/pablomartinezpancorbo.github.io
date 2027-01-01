@@ -49,14 +49,71 @@ export function wheelStep(s,u){
  s.work+=Math.max(0,F*(speed+v[0])*.5)*dt
  s.peak=Math.max(s.peak,s.actual)
 }
+// Arm geometry is displayed at 8x scale. Compute loads in SI at the real lever arms.
+export const armScale=.125, thrustMax=4*2.1*G
+const jointStops=[[-2.9,2.9],[-.6,2.6],[-2.7,-.05]]
+export function armStep(s,u){
+ const {p,q,v}=s,target=solve(p.map((x,i)=>x+dt*u[i]))
+ const L=1.65*armScale,M=1.55*armScale,m1=.14,m2=.115,tip=.08+(s.held?s.load:0)
+ const r=L*cos(q[1]),b=M*cos(q[1]+q[2])
+ const g2=G*b*(m2/2+tip),grav=[0,G*r*(m1/2+m2+tip)+g2,g2]
+ // Diagonal effective inertia about each joint. Cross-axis coupling is omitted.
+ const I=[.004+m1*r*r/3+m2*(r+b/2)**2+tip*(r+b)**2,
+ .003+m1*L*L/3+m2*(L*L+M*M/3+L*M*cos(q[2]))+tip*(L*L+M*M+2*L*M*cos(q[2])),
+ .002+M*M*(m2/3+tip)]
+ let worst=0
+ const maxSpeed=46*Math.PI/30
+ for(let i=0;i<3;i++){
+  const d=target[i]-q[i],desired=clamp(atan2(sin(d),cos(d))/dt,-maxSpeed,maxSpeed)
+  const demand=grav[i]+I[i]*(desired-v[i])*14+.025*v[i]
+  const cap=Math.min(1.85,4.1*Math.max(0,1-Math.max(0,Math.sign(demand)*v[i])/maxSpeed))*s.gain
+  const torque=clamp(demand,-cap,cap)
+  if(abs(torque)>=worst){worst=abs(torque);s.actual=worst;s.limit=cap;s.label=['Base','Shoulder','Elbow'][i]}
+  if(abs(grav[i])>1.85*s.gain){s.done='Static torque exceeded';break}
+  const old=v[i]
+  v[i]=clamp(v[i]+dt*(torque-grav[i]-.025*v[i])/I[i],-maxSpeed,maxSpeed)
+  q[i]+=dt*v[i]
+  if(q[i]<jointStops[i][0]||q[i]>jointStops[i][1]){
+   q[i]=clamp(q[i],...jointStops[i]);v[i]=0;s.done='Joint stop'
+  }
+  s.work+=Math.max(0,torque*(old+v[i])*.5)*dt
+ }
+ s.peak=Math.max(s.peak,worst)
+ s.p=joints(q)[2]
+ s.speed=hypot(...s.p.map((x,i)=>x-p[i]))/dt
+ if(s.p[2]<.45)s.done='Tool struck the work surface'
+}
+export function droneStep(s,u){
+ const {p,v}=s,mass=2.4+s.load
+ const cap=thrustMax*s.gain
+ s.limit=cap;s.label='Thrust'
+ if(mass*G>=cap){s.done='Insufficient lift';return}
+ // Collective thrust, finite tilt and rotor response. Velocity feedback requests net acceleration.
+ const f=v.map((speed,i)=>mass*(clamp(5*(u[i]-speed),-4,4)+(i===2?G:0)))
+ const tilt=Math.min(1,f[2]*Math.tan(26*Math.PI/180)/Math.max(.001,hypot(f[0],f[1])))
+ f[0]*=tilt;f[1]*=tilt
+ const scale=Math.min(1,cap/hypot(...f))
+ for(let i=0;i<3;i++){
+  s.force[i]+=(f[i]*scale-s.force[i])*(1-Math.exp(-dt/.065))
+  const drag=.17*v[i]*abs(v[i])
+  const acc=(s.force[i]-drag+(i===1?2.4*s.wind:0))/mass-(i===2?G:0)
+  v[i]+=dt*acc;p[i]+=dt*v[i]
+ }
+ s.actual=hypot(...s.force);s.peak=Math.max(s.peak,s.actual)
+ // Ideal induced power for four non-overlapping 13 inch disks, no battery model.
+ const area=4*Math.PI*(.3302/2)**2
+ s.work+=dt*s.actual**1.5/Math.sqrt(2*1.225*area)
+ s.speed=hypot(...v)
+ if(p[2]<.29||abs(p[0])<.78&&abs(p[1])<1.5&&p[2]<1.84)s.done='Impact'
+}
 export function start(k,seed=1,stress=.25,load=.25){
  const rng=random(seed),side=(rng()-.5)*stress
  const path=[
- [[-1.8,1.4,1.6],[-1.8,1.4,.84],[-1.8,1.4,1.95],[1.8,1.4,1.95],[1.8,1.4,1.04],[1.8,1.4,1.65]],
+ [[-1.8,1.4,1.6],[-1.8,1.4,.84],[-1.8,1.4,1.95],[1.8,1.4,1.95],[1.8,1.4,1.17],[1.8,1.4,1.65]],
  [[4,0,0]],[[4,0,0]],
  [[-3,0,2.45],[0,-.75,2.65],[3,0,2.45],[3,0,.46]]
  ][k]
- return {k,seed,stress,load,peak:0,work:0,actual:0,limit:0,turn:0,rng,path,p:[ [0,2.2,1.75],[-4,0,0],[-4,0,0],[-3,0,.46]][k],
+ return {k,seed,stress,load,peak:0,force:[0,0,(2.4+load)*G],work:0,actual:0,limit:0,turn:0,rng,path,p:[ [0,2.2,1.75],[-4,0,0],[-4,0,0],[-3,0,.46]][k],
  q:solve([0,2.2,1.75]),v:[0,0,0],yaw:0,speed:0,steer:0,stage:0,t:0,effort:0,done:'',held:k!==0,
  gain:1-stress*rng()*.35,wind:side,wait:2.8+stress*rng()*2.1,noise:stress*.04,lag:Array.from({length:Math.round(stress*4)},()=>[0,0,0])}
 }
@@ -87,24 +144,9 @@ export function step(s,action=1,manual=null){
  s.lag.push(u)
  u=s.lag.shift()
  if(k===0){
-  const target=solve(p.map((x,i)=>x+dt*u[i]))
-  const before=p.slice()
-  for(let i=0;i<3;i++){
-   let d=target[i]-q[i]
-   const w=clamp(atan2(sin(d),cos(d))/dt,-2,2)
-   v[i]+=(w-v[i])*.45*gain
-   q[i]+=dt*v[i]
-  }
-  s.p=joints(q)[2]
-  s.speed=hypot(...s.p.map((x,i)=>x-before[i]))/dt
-  if(s.p[2]<.45)s.done='Tool struck the work surface'
+  armStep(s,u)
  }else if(k===3){
-  for(let i=0;i<3;i++){
-   const a=clamp(5*(u[i]-v[i])*gain,-4,4)+(i===1?s.wind:0)
-   v[i]+=dt*a;p[i]+=dt*v[i]
-  }
-  s.speed=hypot(...v)
-  if(p[2]<.29||abs(p[0])<.78&&abs(p[1])<1.5&&p[2]<1.84)s.done='Impact'
+  droneStep(s,u)
  }else{
   const rover=k===1
   wheelStep(s,u)
