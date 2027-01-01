@@ -1,4 +1,4 @@
-import {start,step,trial,train,state,best,distance,dt,names,blocked,crossing} from './dispatch.mjs'
+import {armScale,start,step,trial,train,state,best,distance,dt,names,blocked,crossing} from './dispatch.mjs?v=3'
 import {paint} from './scene.mjs'
 const $=id=>document.getElementById(id),tabs=[...document.querySelectorAll('nav button')],canvas=document.querySelector('canvas')
 const titles=['Pick and place','Six-wheel delivery rover','Self-driving car','Rooftop quadcopter']
@@ -13,9 +13,9 @@ function reset(k,keep=false){
  held.clear()
  if(!keep)relay=false
  s=start(k,seed,+$('stress').value/100,mass())
- $('loadPanel').hidden=!crossing(s)
+ $('loadPanel').hidden=false
  $('mass').textContent=mass().toFixed(2)+' kg'
- $('hardware').textContent=k===1?'6 × Pololu 37D · 18 kg chassis':'2 × REV NEO · 145 kg chassis'
+ $('hardware').textContent=['3 × XM430 · 1.85 N·m assumed cap','6 × Pololu 37D · 18 kg chassis','2 × REV NEO · 145 kg chassis','4 × DJI E800 · 2.4 kg empty'+(mass()>.8?' · Above recommended takeoff mass':'')][k]
  action=1;wait=acc=0
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k))
  $('name').textContent=titles[k];$('hint').textContent=hints[k]
@@ -44,14 +44,15 @@ function update(){
  $('status').textContent=done||(blocked(s)?'Yield at crossing':phases[k][s.stage])
  $('count').textContent=(relay?(k+1)+'/4 · ':'')+($('mode').value==='rl'?['Slow','Normal','Fast'][action]:names[k])
  $('time').textContent=t.toFixed(1)+' s'
- $('gap').textContent=distance(s).toFixed(2)+' m'
- $('velocity').textContent=s.speed.toFixed(2)+' m/s'
+ const scale=k===0?armScale:1
+ $('gap').textContent=(distance(s)*scale).toFixed(k===0?3:2)+' m'
+ $('velocity').textContent=(s.speed*scale).toFixed(2)+' m/s'
  $('key').textContent=['Grip','Turn','Steer','Altitude'][k]
  $('value').textContent=k===0?(s.held?'Closed':'Open'):k===3?p[2].toFixed(2)+' m':Math.round(k===1?s.turn*180/Math.PI:s.steer*37)+(k===1?'°/s':'°')
- if(crossing(s)){
-  $('rated').textContent=(s.label||'Drive')+' '+s.actual.toFixed(1)+' / '+s.limit.toFixed(1)+' N'
-  $('work').textContent=s.work.toFixed(1)+' J'
- }
+ const unit=k===0?' N·m':' N',dec=k===0?2:1
+ $('rated').textContent=(s.label||'Starting')+' '+s.actual.toFixed(dec)+' / '+s.limit.toFixed(dec)+unit
+ $('work').textContent=s.work.toFixed(dec)+' J'
+ $('power').textContent='Peak '+s.peak.toFixed(dec)+unit+' · '+['Positive joint work','Positive drive work','Positive drive work','Ideal induced energy'][k]
  paint(canvas,s,view)
 }
 function trainHere(k){
@@ -91,10 +92,15 @@ function advance(){
 tabs.forEach((b,k)=>b.onclick=()=>begin(k))
 $('mode').onchange=()=>begin(s.k,relay)
 $('stress').oninput=()=>begin(s.k,relay)
+for(const [id,change] of [['less',-.05],['more',.05],['default',0]])$(id).onclick=()=>{
+ $('load').value=change?mass()+change:.25
+ $('load').oninput()
+}
 $('load').oninput=()=>{
  tables.length=results.length=0
  $('mode').value='auto'
- begin(s.k,relay)
+ if(relay){history=[];$('log').textContent='Payload changed. Restarting at the workbench.'}
+ begin(relay?0:s.k,relay)
 }
 $('restart').onclick=()=>begin(s.k,relay)
 $('pause').onclick=()=>pause(!paused)
