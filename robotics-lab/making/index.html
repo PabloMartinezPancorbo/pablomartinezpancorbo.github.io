@@ -117,7 +117,7 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <section id="motion" class="stack">
 <span class="label">Robotics Lab / Field notes &nbsp; · &nbsp; MuJoCo</span>
 <h1>Robots in motion.</h1>
-<nav><a href="../live/dispatch.html">Parcel relay →</a><a href="#fleet">12 walkers ↓</a><a href="#loadtest">8 kg recovery ↓</a><a href="#dexterity">Dexterous hands ↓</a><a href="#replay">Neural control ↓</a></nav>
+<nav><a href="#machines">Arms, vehicles &amp; flight ↓</a><a href="#fleet">12 walkers ↓</a><a href="#loadtest">8 kg recovery ↓</a><a href="#dexterity">Dexterous hands ↓</a><a href="#replay">Neural control ↓</a></nav>
 <div class="study">
 <div class="film" id="skills">
 <div class="screens"><canvas aria-label="Unitree G1 recorded movement"></canvas></div>
@@ -131,6 +131,7 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 </div>
 </div>
 <p class="caption">I ran each motion in MuJoCo with motor delay, sensor noise and reduced motor strength. A neural controller tracks a target motion and the walking policy takes over again at the end. The replays sample the resulting body positions every 50 ms. The crawl uses a separate set of policies.</p>
+<robot-platforms id="machines" notes></robot-platforms><script type="module" src="../live/platforms.mjs"></script>
 <h2>One command, twelve bodies.</h2>
 <div class="deck" id="fleet">
 <div class="switch" id="modes"><button aria-pressed="true">12 walkers</button><button aria-pressed="false">Roll &amp; recover</button></div>
@@ -149,14 +150,14 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <p><b>Four legs</b> · Go1, Go2, A1, Spot, ANYmal C and Barkour.</p>
 <p><b>Arm and mobile platforms</b> · SO-101, Panda, FR3, UR5e, iiwa, xArm7, Gen3, Z1, ALOHA, Stretch and TidyBot.</p>
 <p><b>Hands</b> · Allegro, Dex5-S, Sharpa Wave, Aero, Shadow and LEAP.</p>
-<p>The browser shows 12 walkers and six hands. The remaining entries belong to the Python lab, including arm disturbance tests.</p></details>
+<p>The original comparison covers 12 walkers and six hands in the browser. The machine gallery above adds UR5e and Crazyflie 2 recordings and a separate Madrid Libre relay. The full arm disturbance tests run in Python.</p></details>
 <h3>When does walking become running?</h3>
 <p>I increase the speed command in eight steps and check two things separately. Can the robot keep up? Do both feet leave the ground together? Then I add a sideways push six seconds into a fast run to see whether it can keep its balance.</p>
 <nav><a id="ladder" href="../live/">Run the speed ladder →</a><a id="shove" href="../live/">Push at speed →</a></nav>
 </section>
 <section class="stack" id="relay">
 <span class="label">Control / Four platforms</span>
-<h2>Can one parcel make it across town?</h2>
+<h2>Can one parcel make it across town?</h2><p>I brought the arm, delivery rover, four electric cars and three aircraft over from Madrid Libre. The car selector also includes a simplified Khronos Car Concept. These are visual models. Changing the body keeps the relay controller and its assumptions fixed. For a model-specific comparison, try the UR5e and Crazyflie recordings in the <a href="#machines">machine gallery</a>.</p>
 <p>Guide a robot arm onto a parcel, wait for a pedestrian with a six-wheel rover, steer a car through a bend and land a drone on a rooftop. Each stage starts after the previous one succeeds.</p>
 <nav><a href="../live/dispatch.html#arm">Arm →</a><a href="../live/dispatch.html#rover">Rover →</a><a href="../live/dispatch.html#car">Car →</a><a href="../live/dispatch.html#drone">Drone →</a></nav>
 <p>For each platform I kept the steering or positioning controller fixed and let a Q-table learn how fast to move. After 160 episodes the lab compares both controllers on the same 12 unseen trials. Check the completion count first. A low average time can hide a missed delivery.</p>

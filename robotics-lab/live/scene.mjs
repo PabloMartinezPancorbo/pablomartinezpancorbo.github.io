@@ -1,4 +1,5 @@
-import {joints,goal,route,crossing} from './dispatch.mjs'
+import {drawModel} from "./models.mjs"
+import {goal,route,crossing} from './dispatch.mjs'
 const {sin,cos,PI}=Math
 const white='#e5eff4',steel='#7492a6',dark='#192b39',black='#091821',cyan='#54dbff',lime='#c2f763',orange='#ffae4d'
 const tint=(s,n)=>'#'+s.slice(1).match(/../g).map(c=>Math.round(parseInt(c,16)*n).toString(16).padStart(2,'0')).join('')
@@ -45,22 +46,11 @@ export function paint(canvas,s,view){
   box([x,y,z],.46,.42,.32,orange);box([x,y,z+.32],.1,.43,.012,'#ffe2a9')
  }
  function vehicle(x,y,a,car,cargo){
-  const at=(i,j,h)=>[x+i*cos(a)-j*sin(a),y+i*sin(a)+j*cos(a),h]
-  ring([x,y,0],car?.92:.68,'#00000066',0,true)
-  const wheels=j=>{
-   for(let i of (car?[-.55,.55]:[-.41,0,.41])){
-    const P=at(i,j,.2);ball(P,.21,black);ball(at(i,j*1.14,.2),.11,steel);ball(at(i,j*1.19,.2),.055,black)
-   }
-  }
-  const side=cos(a+angle)>0?1:-1
-  wheels(-side*.4)
-  box(at(0,0,.17),car?1.8:1.17,.82,.33,car?cyan:dark,a)
-  box(at(car?-.1:0,0,.5),car?1.12:1,.76,car?.29:.28,car?dark:white,a)
-  box(at(car?-.16:0,0,.79),car?.79:1.03,.74,.055,car?cyan:steel,a)
-  wheels(side*.41)
-  for(let j of [-.27,.27])box(at(car?.88:.58,j,.37),.06,.15,.07,lime,a)
-  if(car){ring(at(0,0,.89),.14,black,0,true);ring(at(0,0,.93),.105,white,0,true)}
-  else if(cargo)parcel(x,y,.85)
+  ring([x,y,0],car?.9:.58,'#00000066',0,true)
+  const name=car?s.model:'rover'
+  drawModel(g,name,...proj([x,y,0]),u,angle+a,tilt,null,u*3,u*4.6)
+  if(cargo&&!car)parcel(x,y,.8)
+
  }
  for(let i=-16;i<=16;i++){
   line([[i,-16],[i,16]],'#264051',.011);line([[-16,i],[16,i]],'#264051',.011)
@@ -71,14 +61,11 @@ export function paint(canvas,s,view){
   box([-1.8,1.4,.46],1.49,1.32,.05,white)
   vehicle(1.8,1.4,0,false,s.stage>=5)
   if(s.stage<2)parcel(-1.8,1.4,.51)
-  ring([0,0,0],.73,black,0,true);box([0,0,0],.87,.87,.55,steel)
-  const [a,b,c]=joints(s.q)
-  link(a,b,.42,white);ball(a,.36,steel);ball(b,.32,black)
-  link(b,c,.3,white);ball(b,.215,cyan);ball(c,.2,dark)
-  const [x,y,z]=c
-  if(s.held)parcel(x,y,z-.32)
-  for(const d of [-1,1]){const w=d*(s.held?.26:.36);line([c,[x+w,y,z],[x+w,y,z-.2]],steel,.085)}
+  const [x,y,z]=p
+  ring([0,0,0],.7,'#00000066',0,true)
   ring([x,y,0],.31,'#00000088',0,true)
+  if(s.held)parcel(x,y,z-.32)
+  drawModel(g,'arm',...proj([0,0,0]),u,angle,tilt,p,u*6.6,u*10)
  }else if(crossing(s)){
   const path=Array.from({length:65},(_,i)=>[i/8-4,route(i/8-4,k)])
   line(path,steel,2.32);line(path,'#273949',2.25)
@@ -107,12 +94,7 @@ export function paint(canvas,s,view){
   const [x,y,z]=p
   ring([x,y,0],.52,'#00000077',0,true);line([[x,y,0],p],cyan+'88',.015)
   parcel(x,y,z-.44)
-  for(let i of [-1,1])for(let j of [-1,1]){
-   const X=x+i*.53,Y=y+j*.53,Z=z+.09*i*s.v[0]-.09*j*s.v[1],r=t*39*i*j
-   link(p,[X,Y,Z],.09,steel);ring([X,Y,Z],.38,cyan+'52',0,true)
-   line([[X-.36*cos(r),Y-.36*sin(r),Z],[X+.36*cos(r),Y+.36*sin(r),Z]],white,.045);ball([X,Y,Z],.09,black)
-  }
-  box([x,y,z-.1],.58,.49,.24,white);ball([x,y+.24,z],.1,black)
+  drawModel(g,s.model,...proj([x,y,z-.13]),u*1.3,angle+.45,tilt,null,u*3,u*3)
  }
  ring(mark,.18,lime);ring(mark,.07,lime,0,true)
 }

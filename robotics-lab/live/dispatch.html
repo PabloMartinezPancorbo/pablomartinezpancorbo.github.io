@@ -56,6 +56,8 @@ canvas{height:clamp(215px,64vw,360px)}.title{margin:16px 0}.status{padding:10px;
 </section>
 <aside class="panel">
 <h2 id="name"></h2><p id="hint"></p>
+<label class="tag" for="bodyModel">Madrid Libre model</label>
+<select id="bodyModel"></select><small id="modelStatus"></small>
 <label class="tag" for="mode">Controller</label>
 <select id="mode"><option value="auto">Automatic · Feedback</option><option value="manual">Manual · Hold to move</option><option value="rl">Learned · Q-learning</option></select>
 <div id="keys" hidden></div>
@@ -97,4 +99,4 @@ canvas{height:clamp(215px,64vw,360px)}.title{margin:16px 0}.status{padding:10px;
 <p>Three <a href="https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/">ROBOTIS XM430-W350</a> actuator envelopes use the 12 V endpoints of 4.1 N·m stall and 46 rpm unloaded. I assumed a 1.85 N·m operating limit before derating. Stall is a short-duration endpoint. Link lengths are 206.25 and 193.75 mm, masses 140 and 115 g, gripper 80 g. I modelled gravity torques, diagonal inertia, damping, speed saturation and hard stops. The computed static limit stops a run before a dropped load is simulated. Grip friction, coupled inertia and heat are omitted.</p>
 <p>Four <a href="https://www-v1.dji.com/e800/spec.html">DJI E800</a> rotor envelopes provide up to 2.1 kgf each at 25 V at sea level. DJI recommends 0.8 kg per rotor. With a 2.4 kg assumed empty mass, loads above 0.8 kg exceed this recommendation. I assumed a 26° tilt cap, 65 ms thrust response and air density of 1.225 kg/m³. The energy estimate integrates ideal induced power for four 13-inch disks. It excludes profile, electrical and climbing losses and cannot predict battery endurance.</p>
 <p>Arm work sums positive joint torque times angular displacement. Vehicle work uses positive longitudinal drive force times distance. The drone estimate uses a different power model. Compare runs within one platform only. All four are hypothetical assemblies. The catalogues specify components, not complete robot performance.</p></details>
-</main><script type="module" src="./relay.mjs?v=3"></script></body></html>
+<p><a href="models.txt">Model sources and licences</a> · Madrid Libre geometry scaled for these scenes. The four-motor reference calculation is independent of the aircraft shown.</p></main><script type="module" src="./relay.mjs?v=4"></script></body></html>
