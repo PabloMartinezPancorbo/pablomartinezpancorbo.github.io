@@ -3,7 +3,8 @@
 <meta name="description" content="Push a walking robot, give an arm work to do, fly a small drone through the wind. Real physics on your own device.">
 <meta name="theme-color" content="#03161f" media="(prefers-color-scheme:dark)"><meta name="theme-color" content="#c8dee6" media="(prefers-color-scheme:light)">
 <link rel="canonical" href="https://pablomartinezpancorbo.github.io/robotics-lab/live/"><link rel="icon" href="../../assets/mark.svg"><meta property="og:title" content="Robotics Lab"><meta property="og:description" content="Push a walking robot, give an arm work to do, fly a small drone through the wind."><meta property="og:url" content="https://pablomartinezpancorbo.github.io/robotics-lab/live/"><meta property="og:image" content="https://pablomartinezpancorbo.github.io/assets/projects/robotics-lab.webp">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="app.css"></head>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="app.css">
+<script type="module" async blocking="render" src="shell.js"></script></head>
 <body class="app">
 <header id="top"><b>Robotics Lab</b><button id="who" type="button"></button></header>
 <main id="view"><canvas id="c" aria-label="The robot. Tap it to act on it, drag to look around."></canvas>
@@ -20,4 +21,4 @@
 <section id="deck"><div id="tabs" role="tablist"></div><div id="panes"></div></section>
 <lab-nav current="walk"></lab-nav>
 <dialog id="chooser"><header><h2>Choose a robot</h2><button type="button" id="shut">Close</button></header><div class="robots"></div></dialog>
-<script type="module" src="shell.js"></script><script type="module" src="app.js"></script></body></html>
+<script type="module" src="app.js"></script></body></html>

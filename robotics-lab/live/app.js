@@ -2,9 +2,9 @@
 import { Stage } from './stage.js'
 import { Recorder } from './recorder.js'
 import { ENGINE } from './engine.js'
+import { labs, lab as known } from './labs.js'
 import { $, el, btn, press } from './ui.js'
 
-const LABS = { walk: () => import('./walk.js'), arm: () => import('./arm.js'), fly: () => import('./fly.js'), relay: () => import('./relay.js') }
 const app = globalThis.lab = {
   lab: null, name: '', paused: false, slow: 1, busy: true, heat: false, real: 1,
   say(text, bad, small) { const s = $('say'); if (s.dataset.t == text + small) return; s.dataset.t = text + small; s.className = bad ? 'bad' : ''; s.replaceChildren(text, ...(small ? [el('small', { textContent: small })] : [])) },
@@ -23,12 +23,12 @@ const app = globalThis.lab = {
 
 let turn = 0
 async function open() {
-  $('chooser').close(); const h = location.hash.slice(1), [n, ...rest] = h.split('/'), name = n in LABS ? n : 'walk', arg = n in LABS ? rest.join('/') : h, my = ++turn
-  document.querySelector('lab-nav').setAttribute('current', name); document.title = { walk: 'Walk', arm: 'Arm', fly: 'Fly', relay: 'Relay' }[name] + ' · Robotics Lab'
+  $('chooser').close(); const h = location.hash.slice(1), [n, ...rest] = h.split('/'), L = known(n) || labs[0], name = L.id, arg = known(n) ? rest.join('/') : h, my = ++turn
+  document.querySelector('lab-nav').setAttribute('current', name); document.title = L.title + ' · Robotics Lab'
   if (app.name == name && app.lab) { app.live(); return app.lab.open(arg) }
   app.lab?.close?.(); app.lab = null; app.name = name; app.stage.clear(); app.stage.zoom = 1; app.stage.turn = .9; app.stage.tilt = .2; app.rec.reset([]); app.live(); app.pause(false); $('over').replaceChildren(); $('tabs').replaceChildren(); $('panes').replaceChildren(); $('read').replaceChildren(); $('read').dataset.k = ''; app.say(''); app.title(''); document.body.classList.remove('tall'); $('heat').hidden = false; if (app.heat) heat(false)
-  app.wait(app.mj || name == 'relay' ? 'Loading…' : 'Loading the physics, about 3 MB the first time…')
-  try { const lab = (await LABS[name]()).default(app); if (my != turn) return; await lab.load(); if (my != turn) return lab.close?.(); app.lab = lab; await lab.open(arg); if (my == turn) app.wait('') } catch (e) { console.error(e); if (my == turn) { $('load').hidden = false; $('loadt').textContent = 'This lab could not start: ' + e.message + '. It needs a connection the first time.' } }
+  app.wait(app.mj || L.physics === false ? 'Loading…' : 'Loading the physics, about 3 MB the first time…')
+  try { const lab = (await L.load()).default(app); if (my != turn) return; await lab.load(); if (my != turn) return lab.close?.(); app.lab = lab; await lab.open(arg); if (my == turn) app.wait('') } catch (e) { console.error(e); if (my == turn) { $('load').hidden = false; $('loadt').textContent = 'This lab could not start: ' + e.message + '. It needs a connection the first time.' } }
 }
 function heat(v) { app.heat = press($('heat'), v); $('heatkey').hidden = !v; if (!v) app.lab?.heat?.(false) }
 
