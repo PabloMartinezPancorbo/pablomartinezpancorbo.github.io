@@ -169,6 +169,17 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <nav><a href="../live/dispatch.html?kg=0.25#rover">Try 250 g →</a><a href="../live/dispatch.html?kg=20#rover">Try 20 kg →</a><a href="../live/dispatch.html?kg=20#car">Compare the car →</a></nav>
 <p class="caption">Seed 431 · 25% disturbance · automatic feedback. These are single simulated runs. Drive work measures positive force along the path, excluding steering and electrical losses. I used <a href="https://www.pololu.com/product/4745">Pololu 37D</a> and <a href="https://docs.revrobotics.com/brushless/neo/v1.1/neo-v1">REV NEO</a> motor specifications. Chassis mass, grip and operating caps are assumptions. The 20 kg case tests the model and does not represent a rated load.</p>
 </section>
+<section class="stack" id="payload">
+<span class="label">Parcel relay / Torque and thrust</span>
+<h2>Where does the delivery fail?</h2>
+<p>The first limit appears at the workbench. With a 250 g parcel the arm finished in 8.16 s. Its busiest joint reached 1.59 N·m. At 500 g the gripper still reached the parcel, but at 2.68 s the shoulder needed more torque than the model could supply to hold it.</p>
+<nav><a href="../live/dispatch.html?kg=0.25#arm">Lift 250 g →</a><a href="../live/dispatch.html?kg=0.5#arm">Try 500 g →</a></nav>
+<p>In flight the controller can compensate for extra weight by increasing thrust. At 250 g and 800 g the drone landed in the same 7.72 s. The difference shows up in the power calculation. Ideal induced energy rose from 1.15 to 1.52 kJ. That estimate excludes electrical losses and cannot predict battery life.</p>
+<nav><a href="../live/dispatch.html?kg=0.25#drone">Fly 250 g →</a><a href="../live/dispatch.html?kg=0.8#drone">Fly 800 g →</a></nav>
+<details><summary>What came from hardware specifications?</summary><p>I used <a href="https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/">ROBOTIS XM430-W350</a> stall torque and free speed at 12 V. I chose a lower 1.85 N·m operating cap and reduced it further under disturbance. The arm stops on a static overload. It does not simulate a slipping gripper.</p>
+<p>The <a href="https://www-v1.dji.com/e800/spec.html">DJI E800</a> data gives 2.1 kgf maximum thrust per rotor at 25 V at sea level, with a recommended takeoff mass of 800 g per rotor. I assumed a 2.4 kg empty quadcopter. That leaves 800 g of payload at the recommended mass. These are custom models, with no hardware validation.</p></details>
+<p class="caption">Automatic feedback · seed 431 · 25% disturbance. These examples isolate individual stages. The full relay stops at the first failed handoff.</p>
+</section>
 <section class="stack" id="loadtest">
 <span class="label">Unitree G1 / Loaded recovery</span>
 <h2>Same push. Same 8 kg pack.</h2>
