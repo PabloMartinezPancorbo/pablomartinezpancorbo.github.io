@@ -15,14 +15,48 @@ function solve([x,y,z]){
  return [atan2(y,x),atan2(h,r)-atan2(1.55*sin(c),1.65+1.55*cos(c)),c]
 }
 export const route=(x,k)=> (k===1?1.05:-.85)*sin(Math.PI*clamp((x+4)/8,0,1))**2
-export function start(k,seed=1,stress=.25){
+// Assumed chassis parameters. Stall torque and free speed are endpoints, never continuous ratings.
+export const G=9.80665
+export const drive=[
+ null,
+ {kg:18,r:.20,ratio:1,eta:.85,count:6,rpm:100,stall:34*.01*G,cap:.78,rr:.028,mu:.62},
+ {kg:145,r:.20,ratio:22,eta:.86,count:2,rpm:5676,stall:2.6,cap:1.25,rr:.016,mu:.76}
+]
+export function wheelStep(s,u){
+ const d=drive[s.k],rover=s.k===1,{v,p}=s,mass=d.kg+s.load
+ const speed=v[0],omega=Math.abs(speed)/d.r*d.ratio
+ const maxTorque=Math.min(d.cap,d.stall*Math.max(0,1-omega/(d.rpm*Math.PI/30)))*s.gain
+ const traction=mass*G*d.mu*(1-.55*s.stress)
+ const force=maxTorque*d.count*d.ratio*d.eta/d.r
+ const request=(u[0]-speed)*mass*5
+ const braking=request*speed<0
+ const limit=braking?Math.min(traction,mass*4.6*s.gain):Math.min(traction,force)
+ const F=clamp(request,-limit,limit)
+ // Rolling resistance opposes motion and cannot reverse it.
+ const next=speed+F*dt/mass
+ v[0]=Math.sign(next)*Math.max(0,abs(next)-dt*(G*d.rr+.32*speed**2/mass))
+ s.steer+=clamp(u[1]-s.steer,-dt*2.6,dt*2.6)
+ s.steer=clamp(s.steer,-1,1)
+ const yaw=rover?s.steer*2.4:v[0]*Math.tan(.64*s.steer)/1.05
+ const frictionYaw=Math.sqrt(Math.max(0,traction**2-F**2))/mass/Math.max(.05,abs(v[0]))
+ const wheelYaw=rover?Math.max(0,(d.r*d.rpm*Math.PI/30-abs(v[0]))/.41):Infinity
+ const cap=Math.min(frictionYaw,wheelYaw)
+ s.turn=clamp(yaw,-cap,cap)
+ s.yaw+=dt*s.turn
+ p[0]+=dt*v[0]*cos(s.yaw);p[1]+=dt*(v[0]*sin(s.yaw)+s.wind*.12)
+ s.speed=abs(v[0])
+ s.actual=abs(F);s.limit=limit;s.label=braking?'Brake':'Drive'
+ s.work+=Math.max(0,F*(speed+v[0])*.5)*dt
+ s.peak=Math.max(s.peak,s.actual)
+}
+export function start(k,seed=1,stress=.25,load=.25){
  const rng=random(seed),side=(rng()-.5)*stress
  const path=[
  [[-1.8,1.4,1.6],[-1.8,1.4,.84],[-1.8,1.4,1.95],[1.8,1.4,1.95],[1.8,1.4,1.04],[1.8,1.4,1.65]],
  [[4,0,0]],[[4,0,0]],
  [[-3,0,2.45],[0,-.75,2.65],[3,0,2.45],[3,0,.46]]
  ][k]
- return {k,seed,stress,rng,path,p:[ [0,2.2,1.75],[-4,0,0],[-4,0,0],[-3,0,.46]][k],
+ return {k,seed,stress,load,peak:0,work:0,actual:0,limit:0,turn:0,rng,path,p:[ [0,2.2,1.75],[-4,0,0],[-4,0,0],[-3,0,.46]][k],
  q:solve([0,2.2,1.75]),v:[0,0,0],yaw:0,speed:0,steer:0,stage:0,t:0,effort:0,done:'',held:k!==0,
  gain:1-stress*rng()*.35,wind:side,wait:2.8+stress*rng()*2.1,noise:stress*.04,lag:Array.from({length:Math.round(stress*4)},()=>[0,0,0])}
 }
@@ -73,11 +107,7 @@ export function step(s,action=1,manual=null){
   if(p[2]<.29||abs(p[0])<.78&&abs(p[1])<1.5&&p[2]<1.84)s.done='Impact'
  }else{
   const rover=k===1
-  v[0]+=clamp(u[0]-v[0],-dt*4.8*gain,dt*(rover?2.2:3.6)*gain)
-  s.steer+=.32*(clamp(u[1],-1,1)-s.steer)
-  s.yaw+=dt*(rover?s.steer*2.4:v[0]*Math.tan(.64*s.steer)/1.05)
-  p[0]+=dt*v[0]*cos(s.yaw);p[1]+=dt*(v[0]*sin(s.yaw)+s.wind*.12)
-  s.speed=abs(v[0])
+  wheelStep(s,u)
   if(s.t<s.wait&&abs(p[0])<(rover?.92:1.22))s.done='Crossing violation'
   if(abs(p[1]-route(p[0],k))>1.06)s.done='Left the lane'
  }
@@ -92,8 +122,8 @@ export function step(s,action=1,manual=null){
  }
  if(!s.done&&s.t>=25)s.done='Timed out'
 }
-export function trial(k,seed,stress,table=null,learn=null){
- let s=start(k,seed,stress)
+export function trial(k,seed,stress,table=null,learn=null,load=.25){
+ let s=start(k,seed,stress,load)
  while(!s.done){
   const i=state(s),a=learn&&learn()<.25?Math.floor(learn()*3):table?best(table[i]):1
   let d=distance(s),phase=s.stage,t=s.t
@@ -105,8 +135,8 @@ export function trial(k,seed,stress,table=null,learn=null){
  }
  return s
 }
-export function train(k,count=160){
+export function train(k,count=160,load=.25){
  const rng=random(830+k),table=Array.from({length:8},()=>[0,0,0])
- for(let i=0;i<count;i++)trial(k,i+1,rng(),table,rng)
+ for(let i=0;i<count;i++)trial(k,i+1,rng(),table,rng,load)
  return table
 }
