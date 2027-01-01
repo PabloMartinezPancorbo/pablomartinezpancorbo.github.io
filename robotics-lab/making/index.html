@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learning to fall | Robotics Lab field notes</title>
-<meta name="description" content="Replay a Unitree G1 fall in MuJoCo, inspect its neural policy and see why a perfect recovery score hid 22 head impacts.">
+<title>Robots in motion | Robotics Lab field notes</title>
+<meta name="description" content="Watch twelve robots change direction, compare six dexterous hands and inspect a humanoid’s neural recovery policy in MuJoCo.">
 <link rel="canonical" href="https://pablomartinezpancorbo.github.io/robotics-lab/making/">
 <meta property="og:image" content="https://pablomartinezpancorbo.github.io/assets/projects/robotics-lab.webp">
 <link rel="icon" href="../../assets/mark.svg">
@@ -56,16 +56,80 @@ td,th{border-bottom:1px solid var(--line);padding:13px 4px;text-align:right}th:f
 details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600;padding:8px 0}details p{margin-top:10px}
 footer{border-top:1px solid var(--line);padding-bottom:42px}
 @media(max-width:850px){.grid,.pair{grid-template-columns:1fr;gap:28px}.stack{gap:15px}#view{height:clamp(290px,43svh,470px)}header{font-size:13px}#replay{padding-top:18px}h1{font-size:clamp(44px,10vw,74px)}.controls{padding:7px}.controls button{font-size:13px}.key,dt,small{font-size:10px}table{font-size:14px}.switch button{padding:8px}.intro p{font-size:16px}}
+
+#motion{padding:24px 0 40px}
+#motion h1{font-size:clamp(38px,5vw,76px)}
+#motion nav{justify-content:start;gap:10px 24px;font-size:15px}
+.wall{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;background:#080d10}
+.wall button{border:0;padding:0 0 9px;background:radial-gradient(ellipse at 50% 40%,#324351,#111b22);overflow:hidden;border-radius:0;position:relative;color:#fff}
+.wall button:is(:hover,:focus-visible){box-shadow:inset 0 0 0 2px var(--lime)}
+.wall canvas{display:block;width:100%;height:clamp(124px,18vh,212px)}
+.wall.focus{grid-template-columns:1fr}
+.wall.focus canvas{height:clamp(310px,48vh,540px)}
+.wall[data-count="2"]{grid-template-columns:repeat(2,1fr)}
+.wall[data-count="3"]{grid-template-columns:repeat(3,1fr)}
+.wall:is([data-count="2"],[data-count="3"]) canvas{height:clamp(210px,34vw,375px)}
+.deck{display:grid;gap:10px}
+.deck .controls{border-radius:5px}
+.deck input{flex-basis:105px}
+.deck .switch{flex-wrap:wrap}
+.deck .switch button{flex:1 1 110px}
+.deck .legend{min-height:26px}
+.deck button[hidden]{display:none}
+#inventory{padding:18px 0}
+@media(max-width:850px){
+.wall{grid-template-columns:repeat(3,1fr)}
+.wall button{font-size:12px}
+.wall canvas{height:clamp(92px,27vw,154px)}
+.deck .controls button{padding:6px 9px}
+.deck .switch button{flex-basis:40%;font-size:13px}
+#motion nav{gap:8px 16px;font-size:14px}
+#motion{padding-top:14px}
+}
 </style>
 </head>
 <body>
 <header><a href="../../#projects">← Pablo Martinez Pancorbo</a><a class="cta" href="../live/">Push a robot →</a></header>
 <main>
+<section id="motion" class="stack">
+<span class="label">Robotics Lab / Field notes &nbsp; · &nbsp; MuJoCo</span>
+<h1>Robots in motion.</h1>
+<nav><a href="#dexterity">Pen spin &amp; grasping ↓</a><a href="#replay">Fall recovery ↓</a><a href="#policy">Neural control ↓</a></nav>
+<div class="deck" id="fleet">
+<div class="legend"><strong>12 walkers · Select one to enlarge</strong><output></output></div>
+<div class="wall"></div>
+<div class="controls"><button>Play</button><input aria-label="Locomotion time" type="range" min="0" max="499" value="80"><button aria-pressed="false">½ speed</button><button hidden>All robots</button></div>
+<div class="switch"><button data-t="75">Forward</button><button data-t="212">Turn</button><button data-t="270">Side push</button><button data-t="355">Sidestep</button><button data-t="460">Reverse</button></div>
+<div class="legend"><span class="info">Loading recorded poses…</span><a href="../live/">Control a robot →</a></div>
+</div>
+<p>Can a walking policy transfer between bodies? I scaled the Unitree Go1 policy to five other quadrupeds. Watch Spot and ANYmal as the forward command changes to a turn. Each camera follows its own robot, with the floor grid fixed in space.</p>
+<p class="caption">Five seconds of simulation per robot. Forward speed commands are 0.55 m/s for bipeds and 0.85 m/s for quadrupeds. A lateral impulse at 2.65 s scales with body mass. The labels show commands and disturbances. The Fourier N1 falls near the end of the sequence.</p>
+<details id="inventory"><summary>All 35 model entries in the research lab</summary>
+<p><b>Two legs</b> · Unitree G1 (two models), H1, Apollo, TALOS, T1, N1, Adam Lite, OP3, ToddlerBot, Berkeley Humanoid and Cassie.</p>
+<p><b>Four legs</b> · Go1, Go2, A1, Spot, ANYmal C and Barkour.</p>
+<p><b>Arm and mobile platforms</b> · SO-101, Panda, FR3, UR5e, iiwa, xArm7, Gen3, Z1, ALOHA, Stretch and TidyBot.</p>
+<p><b>Hands</b> · Allegro, Dex5-S, Sharpa Wave, Aero, Shadow and LEAP.</p>
+<p>The browser shows 12 walkers and six hands. The remaining entries belong to the Python lab, including arm disturbance tests.</p></details>
+</section>
+<section id="dexterity" class="stack">
+<span class="label">Manipulation / Six hands</span><h2>Keep the pen moving.</h2>
+<div class="deck" id="hands">
+<div class="switch"><button aria-pressed="true">Spin a pen</button><button>Roll a can</button><button>Resist a tug</button><button>Copy a person</button></div>
+<div class="wall"></div>
+<div class="controls"><button>Play</button><input type="range" aria-label="Hand replay time" min="0" max="599" value="110"><output></output><button aria-pressed="false">½ speed</button><button hidden>Compare</button></div>
+<p class="info">Loading hand recordings…</p>
+</div>
+<p>Playing back a recorded motion gives the fingers no way to correct a slip. The planner tests 64 small adjustments 25 times per second. Across 20 tests it kept the pen for a median of 3.36 seconds, versus 0.29 seconds for playback. Only two planned runs lasted all six seconds.</p>
+<a href="../hands.html">Inspect the hand experiments →</a>
+</section>
 <section class="grid" id="replay">
 <div class="stack intro">
-<span class="label">Robotics Lab / Field notes</span>
-<h1>Learning to fall.</h1>
-<p>I gave a simulated Unitree G1 the same push twice. In the second run, a neural network took control while the robot was still falling. Watch what happens to its arms.</p>
+<span class="label">Recovery / Unitree G1</span>
+<h2>Learning to fall.</h2>
+<p>I pushed a simulated Unitree G1 in four directions. For each direction I ran the same test twice. In the second run, a neural network took control while the robot was still falling. Watch what happens to its arms.</p>
+<label>Push direction <select id="direction" disabled style="color:inherit;background:#182327;padding:10px;font:inherit">
+<option>Forward</option><option>Left</option><option>Backward</option><option>Right</option>
+</select></label>
 <div class="switch" role="group" aria-label="Run to inspect"><button id="walk" aria-pressed="false">Walking only</button><button id="rise" aria-pressed="true">With recovery</button></div>
 <dl><div><dt>Pelvis height</dt><dd id="height"></dd></div><div><dt>Motor work</dt><dd id="work"></dd></div><div><dt>Head peak</dt><dd id="peak"></dd></div></dl>
 <nav><a href="#policy">Inside the network ↓</a><a href="#impact">Landing tests ↓</a></nav>
@@ -136,7 +200,7 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <p>These experiments use MuJoCo. Some policies receive exact simulated velocity. Contacts can compress, and the motor model leaves out heat and gear play. I haven’t tested the results on a physical G1.</p>
 <p>Next I want to repeat training with different seeds, compare the rankings in another physics engine and freeze predictions before hardware trials.</p></div>
 <div class="stack">
-<details><summary>Reproduce the opening comparison</summary><p>These two illustrative replays were recorded separately from both test suites. Use the lab’s G1 model and Aravindakshan walking policy, flat ground, a 0.45 m/s forward command and published motor limits. Apply a forward force of about 667 N for 0.10 s at 1.60 s. Repeat with g1-rise enabled.</p><p>MuJoCo 4.2.0 · 25 recorded frames per second. Each frame stores body poses, actuator readings and a sample of the most recent neural pass. Motor work excludes braking and electrical losses.</p></details>
+<details><summary>Reproduce the opening comparison</summary><p>These eight illustrative replays were recorded separately from both test suites. Use the lab’s G1 model and Aravindakshan walking policy, flat ground, a 0.45 m/s forward command and published motor limits. Apply a force in the selected direction of about 667 N for 0.10 s at 1.60 s. Repeat with g1-rise enabled.</p><p>MuJoCo 4.2.0 · 25 recorded frames per second. Each frame stores body poses, actuator readings and a sample of the most recent neural pass. Motor work excludes braking and electrical losses.</p></details>
 <details><summary>Run a comparison yourself</summary><p>Open the lab, select the G1 and set a push. Use “Compare all its controllers” to hold the test conditions constant. Change the ground and repeat. Check whether the same controller still wins.</p></details>
 <nav><a href="../">G1 results →</a><a href="../hands.html">Hand experiments →</a><a href="../licences.txt">Credits and licences →</a></nav>
 </div>
@@ -144,4 +208,4 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 </main>
 <footer>Robotics Lab · January 2027<a class="cta" href="../live/">Open the lab →</a></footer>
 <script type="module" src="./replay.js"></script>
-</body></html>
+<script type="module" src="./gallery.js"></script></body></html>
