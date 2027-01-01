@@ -77,20 +77,19 @@ footer{margin:clamp(60px,9vw,110px) auto 0;width:min(92%,1160px);display:flex;ju
 
 <section class="grid"><div class="stack"><h2>Start halfway through a fall</h2>
 <p>The older routine waited until the G1 lay still. To teach it to catch itself I took ovc24’s network <b>getup_v8</b>, collected 1,487 falls from the simulated walker, and let it practise from the middle of them: 5.7 million decisions with Proximal Policy Optimisation.</p></div>
-<figure class="stack"><h3>Back on its feet, of 40 knockdowns</h3><div class="switch" id="walkers3"><button aria-pressed="true">Aravindakshan</button><button aria-pressed="false">Deshpande</button><button aria-pressed="false">Unitree</button></div>
-<div class="bars" aria-live="polite">
+<figure class="stack"><h3>Back on its feet, of 40 knockdowns</h3><div class="bars" aria-live="polite">
 <div><div class="legend">Walk only <b>0 / 40</b></div><div class="track"></div></div>
-<div><div class="legend">Wait, then stand <b id="score">31 / 40</b></div><div class="track old"><i id="bar" style="width:77.5%"></i></div></div>
-<div><div class="legend">Catch and rise <b>40 / 40</b></div><div class="track"><i style="width:100%"></i></div></div>
+<div><div class="legend">Wait, then stand <b>0 / 40</b></div><div class="track old"></div></div>
+<div><div class="legend">Catch and rise <b>39 / 40</b></div><div class="track"><i style="width:97.5%"></i></div></div>
 </div>
-<figcaption>Ten of the 40 were never used while training. All three walkers passed those ten with the new network. They share the same cases, so the three scores are not independent.</figcaption></figure></section>
+<figcaption>The same scores with each of three walking networks. They share the same 40 cases, so that is not three separate proofs. Ten of them were never used while training.</figcaption></figure></section>
 
-<section class="grid" id="impact"><div class="stack"><strong class="big">22 of 48</strong><p class="lead">It got up every time. In 22 of 48 falls its head still hit the floor.</p><p>Catching the fall saved the head more often, and the arms paid for it. All 16 of the hardest pushes still drove the head into the ground. Since then the lab measures every landing, not just whether the robot got up.</p></div>
+<section class="grid" id="impact"><div class="stack"><strong class="big">23 of 48</strong><p class="lead">It got up every time. In 23 of 48 falls its head still hit the floor.</p><p>Catching the fall saved the head more often, and the arms paid for it. Nearly all of the hardest pushes still drove the head into the ground. Since then the lab measures every landing, not just whether the robot got up.</p></div>
 <div class="stack"><table><thead><tr><th>Response</th><th>Got up</th><th>Head hits</th><th>Arms</th></tr></thead>
-<tbody><tr><th>Keep walking</th><td>0</td><td>43</td><td>1,931 N</td></tr>
-<tr><th>Go limp</th><td>0</td><td>39</td><td>1,434 N</td></tr>
-<tr><th>Wait, then stand</th><td>8</td><td>47</td><td>1,513 N</td></tr>
-<tr><th>Catch and rise</th><td>48</td><td>22</td><td>2,187 N</td></tr></tbody></table><p class="caption">48 falls for each response, same walker. Arm forces are medians of the hardest 10 ms. The stiffness of the floor is assumed, so compare the numbers and do not take them literally.</p></div></section>
+<tbody><tr><th>Keep walking</th><td>0</td><td>45</td><td>1,740 N</td></tr>
+<tr><th>Go limp</th><td>0</td><td>40</td><td>1,616 N</td></tr>
+<tr><th>Wait, then stand</th><td>0</td><td>47</td><td>1,636 N</td></tr>
+<tr><th>Catch and rise</th><td>48</td><td>23</td><td>2,242 N</td></tr></tbody></table><p class="caption">48 falls for each response, same walker. Arm forces are medians of the hardest 10 ms. The stiffness of the floor is assumed, so compare the numbers and do not take them literally.</p></div></section>
 
 <section class="stack" id="loadtest"><h2>Same push, same 8 kg pack</h2><p>Both robots carry 8 kg on their back and get the same push. One recovers the usual way. The other was trained to push itself up from its front.</p>
 <div class="film" id="paired"><div class="screens"><canvas aria-label="Standard recovery"></canvas><canvas aria-label="Front push-up recovery"></canvas></div></div>
@@ -113,7 +112,7 @@ footer{margin:clamp(60px,9vw,110px) auto 0;width:min(92%,1160px);display:flex;ju
 
 <section class="stack" id="machines"><h2>One command, twelve bodies</h2><p>Five of the six robot dogs here borrow their brain. I scaled the Go1’s network to their leg length and weight, with no new training. Spot is four times heavier and walks with it.</p>
 <div class="deck" id="fleet">
-<div class="switch" id="modes"><button aria-pressed="true">12 walkers</button><button aria-pressed="false">Roll &amp; recover</button></div>
+<div class="switch" id="modes"><button aria-pressed="true">12 walkers</button><button aria-pressed="false">Faster</button><button aria-pressed="false">Roll &amp; recover</button></div>
 <div class="legend"><strong>Select one to enlarge</strong><output></output></div>
 <div class="wall"></div>
 <div class="controls"><button>Play</button><input aria-label="Locomotion time" type="range" min="0" max="499" value="80"><button aria-pressed="false">½ speed</button><button hidden>All robots</button></div>
@@ -121,6 +120,7 @@ footer{margin:clamp(60px,9vw,110px) auto 0;width:min(92%,1160px);display:flex;ju
 <div class="legend"><span class="info">Loading recorded poses…</span><a href="../live/">Control a robot →</a></div>
 </div>
 <div id="rollnote" hidden><p>A push 30 cm above the middle rolls the dogs over, and each gets up with its own network. Of 40 falls with published motor limits, Go1 and A1 got up from 40, Go2 from 39, Barkour and Spot from 38, and ANYmal C from 33. With walking alone they passed between 6 and 21. <a href="#shown">How they learned it</a></p></div>
+<div id="speednote" hidden><p>Each robot walks, then speeds up to the fastest pace it can hold in at least half of my tests. The fastest comes first. Enlarge one to read how much of the time it has no foot on the ground.</p></div>
 <div id="walknote"><p class="caption">Five seconds, the same orders and the same push in proportion to weight. The Fourier N1 falls near the end.</p></div><details id="inventory"><summary>All 35 model entries in the research lab</summary>
 <p><b>Two legs</b> · Unitree G1 (two models), H1, Apollo, TALOS, T1, N1, Adam Lite, OP3, ToddlerBot, Berkeley Humanoid and Cassie.</p>
 <p><b>Four legs</b> · Go1, Go2, A1, Spot, ANYmal C and Barkour.</p>
@@ -128,6 +128,35 @@ footer{margin:clamp(60px,9vw,110px) auto 0;width:min(92%,1160px);display:flex;ju
 <p><b>Hands</b> · Allegro, Dex5-S, Sharpa Wave, Aero, Shadow and LEAP.</p>
 <p>Twelve walkers, the UR5e and the Crazyflie 2 run live in the browser. The others run in the Python lab.</p></details>
 <nav class="go-to"><a class="button" id="ladder" href="../live/">Make it run</a><a class="button" id="shove" href="../live/">Push it while it runs</a><a class="button" id="nearby" href="../live/">Let it fall next to a person</a></nav></section>
+
+<section class="grid" id="running"><div class="stack"><h2>When does a walk become a run?</h2>
+<p>Every 3.8 seconds I ask for a little more, until the robot runs or falls. The steps grow with leg length, so a small robot and a tall one face the same challenge. It counts as running when it goes fast for its height and has no foot on the ground for at least 2% of the time.</p>
+<p>The G1 and all six dogs ran in most trials. Berkeley Humanoid ran in half of them and H1 in seven of 18. Apollo, T1, TALOS and N1 only walk so far.</p>
+<p>ANYmal surprised me. With the Go1’s network it passed 42 of 100 walking tests. Eight settings around that same network took it to 84.</p></div>
+<div class="stack"><div class="bars"><div><div class="legend">Unitree G1 <b>3.3 m/s · runs 18 / 18</b></div><div class="track"><i style="width:100%"></i></div></div>
+<div><div class="legend">Boston Dynamics Spot <b>2.5 m/s · runs 17 / 18</b></div><div class="track"><i style="width:77%"></i></div></div>
+<div><div class="legend">ANYmal C <b>2.3 m/s · runs 13 / 18</b></div><div class="track"><i style="width:70%"></i></div></div>
+<div><div class="legend">Unitree Go2 <b>1.9 m/s · runs 18 / 18</b></div><div class="track"><i style="width:58%"></i></div></div>
+<div><div class="legend">Unitree Go1 <b>1.9 m/s · runs 18 / 18</b></div><div class="track"><i style="width:58%"></i></div></div>
+<div><div class="legend">Unitree A1 <b>1.8 m/s · runs 18 / 18</b></div><div class="track"><i style="width:54%"></i></div></div>
+<div><div class="legend">Unitree H1 <b>1.7 m/s · runs 7 / 18</b></div><div class="track old"><i style="width:52%"></i></div></div>
+<div><div class="legend">Google Barkour <b>1.6 m/s · runs 18 / 18</b></div><div class="track"><i style="width:50%"></i></div></div>
+<div><div class="legend">Apptronik Apollo <b>1.6 m/s · runs 0 / 18</b></div><div class="track old"><i style="width:48%"></i></div></div>
+<div><div class="legend">Berkeley Humanoid <b>1.3 m/s · runs 9 / 18</b></div><div class="track old"><i style="width:40%"></i></div></div>
+<div><div class="legend">Booster T1 <b>1.2 m/s · runs 0 / 18</b></div><div class="track old"><i style="width:38%"></i></div></div>
+<div><div class="legend">PAL TALOS <b>1.2 m/s · runs 0 / 18</b></div><div class="track old"><i style="width:37%"></i></div></div>
+<div><div class="legend">Fourier N1 <b>1.1 m/s · runs 0 / 18</b></div><div class="track old"><i style="width:34%"></i></div></div></div>
+<p class="caption">Median top speed over 18 trials. The brighter bars ran in most of them. Pushed sideways, forward and back while running, the G1 and five dogs passed all 18 trials, Barkour 17.</p></div></section>
+
+<section class="grid" id="company"><div class="stack"><h2>Too late to choose where</h2>
+<p>I put a person, a child or a dog about a metre away and pushed the G1 over, mostly towards them. I hoped it could learn to fall the other way.</p>
+<p>It could not. Once it is falling, where it lands is mostly decided. With a reflex that folds the body first, it pressed on them less than half as much (45 against 113 N·s) but touched almost as many, and over 60 falls that could be luck. Distance still protects them better than anything I trained.</p></div>
+<div class="stack"><table><thead><tr><th>Of 60 falls</th><th>Got up</th><th>Touched them</th><th>Knocked over</th></tr></thead>
+<tbody><tr><th>Keep walking</th><td>4</td><td>35</td><td>14</td></tr>
+<tr><th>Go limp</th><td>4</td><td>31</td><td>9</td></tr>
+<tr><th>Catch and rise</th><td>57</td><td>35</td><td>11</td></tr>
+<tr><th>Fold, then rise</th><td>60</td><td>34</td><td>8</td></tr></tbody></table>
+<p class="caption">People and dogs are simple shapes with a real weight that do not step aside. The table shows who is hit, not how badly anyone would be hurt.</p></div></section>
 
 <section class="stack" id="shown">
 <div class="stack"><h2>Some moves have to be shown</h2>
@@ -180,14 +209,16 @@ footer{margin:clamp(60px,9vw,110px) auto 0;width:min(92%,1160px);display:flex;ju
 <table><thead><tr><th>Delivered, of 12</th><th>Feedback</th><th>Learned</th></tr></thead><tbody><tr><th>Arm</th><td>11, in 8.4 s</td><td>11, in 7.0 s</td></tr><tr><th>Rover</th><td>12, in 8.5 s</td><td>12, in 7.9 s</td></tr><tr><th>Car</th><td>12, in 7.0 s</td><td>12, in 7.0 s</td></tr><tr class="win"><th>Drone</th><td>7, in 8.3 s</td><td>12, in 8.9 s</td></tr></tbody></table><p>The drone learned to take parts of its descent slowly. It takes longer and no longer hits the ground.</p></div></section>
 
 <section class="stack" id="wrong"><h2>What I got wrong</h2><div class="pair">
+<div class="stack"><h3>The robot that began underground</h3><p>I reported that the crawling G1 failed on bumps, 2 of 8. Before training it I checked where those tests began. In five of the eight it started more than two metres under the floor and fell through empty space. My own test had put it there. Started on the ground, the same network passes 5.</p><p>Then I did train it, for about two hours on rough ground. It now passes all 56 crawling tests. On a harder set with waves, tiles and steps it went from 28 to 36 of 48, but it tips over in four, where the old one only got stuck. On the 16 held-out tests alone the gain is not proven (p = 0.69).</p></div>
+<div class="stack"><h3>Hands that were only a drawing</h3><p>In the G1’s model file the hands can be seen but not touched, so 13 cm of hand went through the floor. Made solid, they changed every result about falls. “Wait, then stand” dropped from as many as 36 of 40 to none: it had been leaning on forearms without hands.</p><p>The crawl suddenly stood on its fingertips and passed 27 of 56. Laying the palms flat brought it to 50. These rubber hands cannot make a fist.</p></div>
 <div class="stack"><h3>Twelve trials that were really one</h3><p>The drone’s result above was hidden until January 2027. My random generator gave neighbouring trials almost the same wind and noise, so “12 unseen trials” was one trial repeated. With real variety, five of the twelve deliveries end with the drone hitting the ground at the pad.</p></div>
 <div class="stack"><h3>Replays that drifted</h3><p>A shared link was meant to repeat your session exactly. Live orders took another path through the code than replayed ones, and after seven seconds the robot stood 13 cm away. Now both are the same list of orders, and the two runs match to the last digit.</p></div>
-<div class="stack"><h3>An improvement I left out</h3><p>After 4.5 million more decisions with a penalty for impacts, head strikes fell from 22 to 20. Four went away and two new ones came, which could be luck (p = 0.69). It also lost three recoveries that had worked. I kept the old network.</p></div>
+<div class="stack"><h3>An improvement I left out</h3><p>After 4.5 million more decisions with a penalty for impacts, and before the hands were solid, head strikes fell from 22 to 20. Four went away and two new ones came, which could be luck (p = 0.69). It also lost three recoveries that had worked. I kept the old network.</p></div>
 <div class="stack"><h3>Learning that forgets</h3><p>In the browser the lab can learn a small correction. With motors 40 ms late it went from 6 to 23 of 24 new variations. On the wider standing test it fell from 87 to 78 of 100. So the lab now takes an everyday exam as well.</p></div></div></section>
 
 <section class="grid"><div class="stack"><h2>Where simulation ends</h2><p>No real robot has been involved. Some networks are given their exact speed, which a real robot can only estimate. Motors here do not get hot and gears have no play. Spot’s model weighs 50 kg, about half as much again as the real one. Five of the twelve walkers still cannot get up: Apollo, TALOS, T1, N1 and Berkeley Humanoid. Nothing in these notes says that a robot is fit to work near people.</p><p>Next I want to train with other seeds, check the ranking in a second physics engine, and write down predictions before trying them on hardware.</p></div>
 <div class="stack" style="gap:0"><details><summary>How the motion replays were made</summary><p>The lab’s Unitree G1 in MuJoCo 4.2.0, 2 ms steps. The spin kick uses the mjlab tracker and a MimicKit motion, Dance 102 the G1 dance pipeline, the other eight moves the general motion tracker of Chen et al. (2025). Both jump targets come from physics calculations. Each test starts standing and asks for the move at 1.5 s.</p></details>
-<details><summary>Repeat the four pushes</summary><p>G1 with the Aravindakshan walker, flat ground, 0.45 m/s forward, published motor limits. About 667 N for 0.10 s at 1.60 s. Then again with the recovery network. These eight replays were recorded separately from both test suites. Motor work leaves out braking and electrical losses.</p></details>
+<details><summary>Repeat the four pushes</summary><p>G1 with the Aravindakshan walker, flat ground, 0.45 m/s forward, published motor limits. About 667 N for 0.10 s at 1.60 s. Then again with the recovery network. These eight replays were recorded separately from both test suites, before the hands were solid. Motor work leaves out braking and electrical losses.</p></details>
 <details><summary>Repeat the arm and drone measurements</summary><p>Arm: 1 kg box, the hand 24 cm above the table in the middle of the way, five joint speeds, stop off and at 30 N. Hand and forearm weigh 2 kg and give way like an arm held loosely. Drone: seeds 1 to 8. The script is tools/measure_machines.mjs in the lab’s repository.</p></details>
 <nav class="go-to" style="margin-top:18px"><a class="button" href="../">Seven controllers compared</a><a class="button" href="../licences.txt">Credits and licences</a></nav></div></section>
 </main>
