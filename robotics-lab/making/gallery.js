@@ -93,15 +93,7 @@ function panel(root){
       ctx.clearRect(0,0,w,h)
       const j=Math.min(poses.length/(7*n)-1,Math.max(0,Math.floor(sec/dt+1e-6)-(hand?0:1)))
       const v=poses.subarray(j*n*7,(j+1)*n*7)
-      if(paint)paint(ctx,v,w,h,angle)
-      else{
-        const size=Math.min(w,h)*.66/item.extent
-        ctx.fillStyle='#caff77'
-        for(let i=0;i<n;i++){
-          const x=w/2+size*(v[7*i]-v[0]),y=h*.56-size*(v[7*i+2]-v[2])
-          ctx.beginPath();ctx.arc(x,y,Math.max(2,w*.017),0,7);ctx.fill()
-        }
-      }
+      paint(ctx,v,w,h,angle)
     }
   }
   function toggle(on){playing=on;play.textContent=on?'Pause':'Play';last=0}
@@ -122,7 +114,7 @@ function panel(root){
   requestAnimationFrame(loop)
   window.addEventListener('resize',draw)
   return async list=>{
-    const build=await three
+    const build=await three || (await import("./software.js")).software
     items=list
     wall.replaceChildren()
     time.max=Math.round(Math.max(...list.map(r=>r.dt*r.poses.length/(r.n*7)))*100)-1
@@ -137,7 +129,7 @@ function panel(root){
       wall.append(button)
     }
     select(null)
-    if(!build)info.textContent+=' Joint positions shown because 3D rendering is unavailable.'
+
   }
 }
 async function walkers(){
