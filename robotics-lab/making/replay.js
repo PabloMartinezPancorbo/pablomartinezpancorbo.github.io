@@ -8,7 +8,19 @@ choices.forEach((el,i)=> el.onclick=()=>{
   $('score').textContent=passed+' / 40'
   $('bar').style.width=passed*2.5+'%'
 })
-const runs=(await (await fetch('./frames.json')).json()).map(s=>bytes(s,Int16Array))
+let runs=(await (await fetch('./frames.json')).json()).map(s=>bytes(s,Int16Array))
+const forward=runs
+fetch('./directions.json').then(r=>r.json()).then(groups=>{
+  const select=$('direction')
+  select.disabled=false
+  select.onchange=()=>{
+    runs=select.selectedIndex?groups[select.selectedIndex-1].map(s=>bytes(s,Int16Array)):forward
+    frame=30
+    angle=select.selectedIndex%2?-.35:-1.05
+    draw()
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play(true)
+  }
+}).catch(()=>{$('direction').title='Additional recordings unavailable'})
 let run=1, frame=42, angle=-1.05, slow=false, playing=false, last=0
 const view=$('view')
 const edges=[[0,1,2,3,4,5,6],[0,7,8,9,10,11,12],[0,13,14,15],[15,16,17,18,19,20,21,22],[15,23,24,25,26,27,28,29]]
@@ -75,13 +87,15 @@ function tick(now){
     last=now-(now-last)%step
     draw()
   }
-  requestAnimationFrame(tick)
+  playbackId=requestAnimationFrame(tick)
 }
+let playbackId
 function play(on){
   if(on===playing)return
+  cancelAnimationFrame(playbackId)
   playing=on
   $('play').textContent=on?'Pause':'Play'
-  if(on){last=performance.now();requestAnimationFrame(tick)}
+  if(on){last=performance.now();playbackId=requestAnimationFrame(tick)}
 }
 $('play').onclick=()=>play(!playing)
 $('speed').onclick=()=> $('speed').setAttribute('aria-pressed',slow=!slow)
