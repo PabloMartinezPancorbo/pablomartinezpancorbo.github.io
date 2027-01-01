@@ -1,7 +1,7 @@
 import {loadModel,options,catalogue} from './models.mjs'
 const params=new URLSearchParams(location.search)
 const selections=options.map(list=>list.includes(params.get('model'))?params.get('model'):list[0])
-import {armScale,start,step,trial,train,state,best,distance,dt,names,blocked,crossing} from './dispatch.mjs?v=3'
+import {armScale,start,step,trial,train,state,best,distance,dt,names,blocked,crossing} from './dispatch.mjs?v=4'
 import {paint} from './scene.mjs?v=4'
 const $=id=>document.getElementById(id),tabs=[...document.querySelectorAll('nav button')],canvas=document.querySelector('canvas')
 const titles=['Pick and place','Six-wheel delivery rover','Self-driving car','Rooftop flight']

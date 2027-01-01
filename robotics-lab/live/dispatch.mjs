@@ -3,8 +3,15 @@ export const dt=.04, names=['Arm','Rover','Car','Drone']
 export const clamp=(a,l,h)=>Math.max(l,Math.min(h,a))
 const {sin,cos,atan2,hypot,acos,abs}=Math
 const speeds=[.55,1,1.45]
+// Mulberry32. Neighbouring seeds give unrelated numbers, so trials 9000 and 9001 really differ.
 export function random(seed){
- return ()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ let a=Math.imul(seed,2654435761)+7>>>0
+ return ()=>{
+  a=a+0x6D2B79F5|0
+  let t=Math.imul(a^a>>>15,1|a)
+  t=t+Math.imul(t^t>>>7,61|t)^t
+  return ((t^t>>>14)>>>0)/4294967296
+ }
 }
 export function joints([a,b,c]){
  const point=(r,z)=>[r*cos(a),r*sin(a),z+.66]

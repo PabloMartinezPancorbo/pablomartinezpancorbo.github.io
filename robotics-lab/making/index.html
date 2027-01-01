@@ -166,7 +166,7 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <section class="stack" id="wheel-work">
 <span class="label">Parcel relay / Wheel motors</span>
 <h2>What does a heavier parcel cost?</h2>
-<p>I changed the parcel from 250 g to 20 kg and repeated the same route. The rover needed 71.0 J of positive drive work with the small parcel and 117.5 J with the heavy one. Delivery time rose from 8.48 to 9.24 seconds. The car went from 933.5 to 1,033.0 J.</p>
+<p>I changed the parcel from 250 g to 20 kg and repeated the same route. The rover needed 70.5 J of positive drive work with the small parcel and 117.4 J with the heavy one. Delivery time rose from 8.08 to 9.64 seconds. The car went from 923.4 to 1,021.8 J.</p>
 <nav><a href="../live/dispatch.html?kg=0.25#rover">Try 250 g →</a><a href="../live/dispatch.html?kg=20#rover">Try 20 kg →</a><a href="../live/dispatch.html?kg=20#car">Compare the car →</a></nav>
 <p class="caption">Seed 431 · 25% disturbance · automatic feedback. These are single simulated runs. Drive work measures positive force along the path, excluding steering and electrical losses. I used <a href="https://www.pololu.com/product/4745">Pololu 37D</a> and <a href="https://docs.revrobotics.com/brushless/neo/v1.1/neo-v1">REV NEO</a> motor specifications. Chassis mass, grip and operating caps are assumptions. The 20 kg case tests the model and does not represent a rated load.</p>
 </section>
@@ -245,7 +245,7 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <figure class="stack">
 <h3>Back on its feet</h3>
 <p>Each walking policy faced the same 40 knockdowns. Change the walker to compare recovery strategies.</p>
-<div class="switch" id="choices"><button aria-pressed="true">Aravindakshan</button><button aria-pressed="false">Deshpande</button><button aria-pressed="false">Unitree</button></div>
+<div class="switch" id="walkers3"><button aria-pressed="true">Aravindakshan</button><button aria-pressed="false">Deshpande</button><button aria-pressed="false">Unitree</button></div>
 <div class="bars" aria-live="polite">
 <div><div class="legend">Walk only <b>0 / 40</b></div><div class="track"></div></div>
 <div><div class="legend">Wait, then stand <b id="score">31 / 40</b></div><div class="track old"><i id="bar" style="width:77.5%"></i></div></div>

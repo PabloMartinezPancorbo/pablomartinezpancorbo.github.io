@@ -1,5 +1,5 @@
 import {drawModel} from "./models.mjs"
-import {goal,route,crossing} from './dispatch.mjs'
+import {goal,route,crossing} from './dispatch.mjs?v=4'
 const {sin,cos,PI}=Math
 const white='#e5eff4',steel='#7492a6',dark='#192b39',black='#091821',cyan='#54dbff',lime='#c2f763',orange='#ffae4d'
 const tint=(s,n)=>'#'+s.slice(1).match(/../g).map(c=>Math.round(parseInt(c,16)*n).toString(16).padStart(2,'0')).join('')
