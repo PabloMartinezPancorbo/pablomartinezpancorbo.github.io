@@ -86,6 +86,8 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 #motion nav{gap:8px 16px;font-size:14px}
 #motion{padding-top:14px}
 }
+.wall[data-count="5"]{grid-template-columns:repeat(5,1fr)}
+@media(max-width:850px){.wall[data-count="5"]{grid-template-columns:repeat(2,1fr)}.wall[data-count="5"] button:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -96,15 +98,18 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <h1>Robots in motion.</h1>
 <nav><a href="#dexterity">Pen spin &amp; grasping ↓</a><a href="#replay">Fall recovery ↓</a><a href="#policy">Neural control ↓</a></nav>
 <div class="deck" id="fleet">
-<div class="legend"><strong>12 walkers · Select one to enlarge</strong><output></output></div>
+<div class="switch" id="modes"><button aria-pressed="true">12 walkers</button><button aria-pressed="false">Roll &amp; recover</button></div>
+<div class="legend"><strong>Select one to enlarge</strong><output></output></div>
 <div class="wall"></div>
 <div class="controls"><button>Play</button><input aria-label="Locomotion time" type="range" min="0" max="499" value="80"><button aria-pressed="false">½ speed</button><button hidden>All robots</button></div>
 <div class="switch"><button data-t="75">Forward</button><button data-t="212">Turn</button><button data-t="270">Side push</button><button data-t="355">Sidestep</button><button data-t="460">Reverse</button></div>
 <div class="legend"><span class="info">Loading recorded poses…</span><a href="../live/">Control a robot →</a></div>
 </div>
-<p>Can a walking policy transfer between bodies? I scaled the Unitree Go1 policy to five other quadrupeds. Watch Spot and ANYmal as the forward command changes to a turn. Each camera follows its own robot, with the floor grid fixed in space.</p>
+<div id="rollnote" hidden><p>At one second, a lateral push 30 cm above the body origin rolls the robots over. Each uses its own recovery network. I used the cross-entropy method to find leg poses that could initiate a roll, then trained the networks to imitate the poses and practise on simulated falls.</p>
+<p class="caption">These five recordings use a mass-scaled impulse of 2.8 N·s per kilogram. In a separate 40-case benchmark, Go1 and A1 passed 40 cases, Go2 passed 39, Barkour passed 38 and ANYmal C passed 36. Spot has a walking policy only.</p></div>
+<div id="walknote"><p>Can a walking policy transfer between bodies? I scaled the Unitree Go1 policy to five other quadrupeds. Watch Spot and ANYmal as the forward command changes to a turn. Each camera follows its own robot, with the floor grid fixed in space.</p>
 <p class="caption">Five seconds of simulation per robot. Forward speed commands are 0.55 m/s for bipeds and 0.85 m/s for quadrupeds. A lateral impulse at 2.65 s scales with body mass. The labels show commands and disturbances. The Fourier N1 falls near the end of the sequence.</p>
-<details id="inventory"><summary>All 35 model entries in the research lab</summary>
+</div><details id="inventory"><summary>All 35 model entries in the research lab</summary>
 <p><b>Two legs</b> · Unitree G1 (two models), H1, Apollo, TALOS, T1, N1, Adam Lite, OP3, ToddlerBot, Berkeley Humanoid and Cassie.</p>
 <p><b>Four legs</b> · Go1, Go2, A1, Spot, ANYmal C and Barkour.</p>
 <p><b>Arm and mobile platforms</b> · SO-101, Panda, FR3, UR5e, iiwa, xArm7, Gen3, Z1, ALOHA, Stretch and TidyBot.</p>
