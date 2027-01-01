@@ -49,7 +49,7 @@ const three=import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.modul
       }
       const focus=centre.clone()
       if(!hand){focus.x=parts[0].position.x;focus.y=parts[0].position.y;if(item.rolling)focus.z=parts[0].position.z}
-      const dist=span*(item.rolling?2.38:1.98)*Math.max(1,(hand||dog?1.12:.68)*h/w)
+      const dist=span*(item.study?2.24:item.rolling?2.38:1.98)*Math.max(1,(hand||dog?1.12:.68)*h/w)
       cam.position.set(focus.x+Math.cos(angle)*dist,focus.y+Math.sin(angle)*dist,focus.z+dist*(hand?.48:.19))
       cam.lookAt(focus)
       cam.aspect=w/h
@@ -176,3 +176,101 @@ const observer=new IntersectionObserver(([e])=>{
   if(e.isIntersecting){observer.disconnect();grips().catch(()=>hands.querySelector('.info').textContent='Open the hand experiments below for the full recordings.')}
 },{rootMargin:'500px'})
 observer.observe(hands)
+
+// 20 Hz samples from the live lab. Positions are millimetres, quaternions are Q15.
+const clips=[
+ ['kicks','spin-kick','Spin kick',2.85,'Double spin kick',document.querySelector('#insight').textContent],
+ ['kicks','air-kick','Air kick',3.65,'Air kick','Follow the right ankle at 3.65 s. The foot comes up while the pelvis stays close to its standing height.'],
+ ['kicks','walking-kick','Walk + kick',3.55,'Walking kick','Watch the last step before the kick and the first step after it. The support leg has to carry the body through both transitions.'],
+ ['jumps','jump','Jump',2.8,'Vertical jump','The pelvis dips to 51 cm before rising to 85 cm. Scrub through take-off and watch both knees bend again on landing.'],
+ ['jumps','jump-forward','Jump ahead',2.85,'Forward jump','Use the grid to compare take-off and landing. The camera follows the pelvis, so the floor reveals the forward travel.'],
+ ['jumps','squat','Squat',3.8,'Squat','The pelvis drops to 50 cm. Watch the arms move forward as the hips move back.'],
+ ['jumps','crouch-walk','Low walk',5.3,'Crouched walk','Watch the knees between steps. The controller has to maintain a low posture as support shifts from one foot to the other.'],
+ ['dance','waltz','Waltz',4.5,'Waltz','Follow the feet through a change of direction, then check how the controller settles after the last step.'],
+ ['dance','dance','Dance',6,'Dance','Follow the shoulders and hips. This longer sequence tests how the controller handles repeated weight transfers.'],
+ ['dance','dance-102','Dance 102',14.4,'Dance 102','A different tracking network follows a longer sequence from Unitree’s deployment example. Compare the opening stance and the final return to balance.'],
+ ['crawl','crawl','Crawl',6,'Down on all fours','The G1 lowers onto flat hands, crawls forward at 4 s and reverses at 9 s. At 15 s it starts getting up, then walks at 18 s.']
+]
+const byId=id=>document.getElementById(id)
+const labLink=(id,{s,g})=>byId(id).href='../live/#'+btoa(JSON.stringify({r:'g1',c:'g1-walk-mjlab',g,s})).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+const bundles={}
+const bundle=name=>bundles[name]??=json('./'+name+'.json').catch(e=>{delete bundles[name];throw e})
+const model=json('../live/robots/g1.json')
+function film(id){
+ const root=byId(id),canvases=[...root.querySelectorAll('canvas')]
+ root.insertAdjacentHTML('beforeend','<div class="legend"><span>Loading simulation…</span><span></span></div><div class="controls"><button>Play</button><input aria-label="Replay time in frames" type="range" min="0" value="0"><button aria-pressed="false">½ speed</button></div>')
+ const [play,slow]=root.querySelectorAll('button'),range=root.querySelector('input'),[left,right]=root.querySelectorAll('.legend span')
+ let visible=false,playing=!reduced,tracks=[],t=0,last=0
+ function draw(){
+  if(!tracks.length)return
+  const i=Math.floor(t)
+  range.value=i
+  range.setAttribute('aria-valuetext',(i/20).toFixed(2)+' seconds')
+  const labels=tracks.map(({canvas,frames,paint},k)=>{
+   const ratio=Math.min(devicePixelRatio,1.6),w=Math.round(canvas.clientWidth*ratio),h=Math.round(canvas.clientHeight*ratio)
+   const v=frames.subarray(i*210,i*210+210)
+   if(w&&h){
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+    const ctx=canvas.getContext('2d')
+    ctx.clearRect(0,0,w,h)
+    paint(ctx,v,w,h,-1.04)
+   }
+   return (tracks.length===1?'Pelvis':k?'Front':'Standard')+' '+(v[2]/1000).toFixed(2)+' m'
+  })
+  left.textContent=labels.join('  /  ')
+  right.textContent=(i/20).toFixed(2)+' s'
+ }
+ function toggle(on){playing=on;last=0;play.textContent=on?'Pause':'Play'}
+ play.onclick=()=>toggle(!playing)
+ slow.onclick=()=>slow.setAttribute('aria-pressed',slow.getAttribute('aria-pressed')!=='true')
+ range.oninput=()=>{toggle(false);t=+range.value;draw()}
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;last=0}).observe(root)
+ new ResizeObserver(draw).observe(root)
+ function tick(now){
+  if(visible&&playing&&tracks.length&&now-last>=49){
+   if(last)t=(t+Math.min(150,now-last)*(slow.getAttribute('aria-pressed')==='true'?.01:.02))%(+range.max+1)
+   last=now;draw()
+  }
+  requestAnimationFrame(tick)
+ }
+ requestAnimationFrame(tick)
+ return async (runs,poster)=>{
+  const build=await three||(await import('./software.js')).software
+  const look=(await model).look
+  tracks=runs.map(({frames},i)=>({canvas:canvases[i],paint:build({n:30,scale:.001,look,study:true}),frames:decode(frames)}))
+  range.max=tracks[0].frames.length/210-1
+  t=0;draw()
+  t=Math.round(20*(reduced?poster:Math.max(0,Math.min(1.3,poster-1))))
+  toggle(!reduced);draw()
+ }
+}
+const showSkill=film('skills'),showPair=film('paired')
+let selected
+const buttons=clips.map(([group,name,label,poster,title,note],index)=>{
+ const button=document.createElement('button')
+ button.textContent=label
+ byId('choices').append(button)
+ button.onclick=async()=>{
+  selected=index
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b===button))
+  try{
+   const run=(await bundle(group))[name]
+   if(index!==selected)return
+   byId('skilltitle').textContent=title
+   byId('insight').textContent=note
+   labLink('rerun',run)
+   await showSkill([run],poster)
+  }catch{if(index===selected)byId('insight').textContent='Replay unavailable. Select the move again to retry or open the lab.'}
+ }
+ return button
+})
+buttons[0].click()
+bundle('loaded').then(async data=>{
+ const runs=[data['normal2.5'],data['front2.5']]
+ labLink('standard',runs[0]);labLink('prone',runs[1])
+ const realism=runs[0].s.realism
+ labLink('ladder',{g:0,s:{task:'ladder',seconds:31.5,leg_speeds:true,stages:Array.from({length:8},(_,i)=>({at:1+3.8*i,command:[+(.15*(i+1)).toFixed(2),0,0],ramp:1.3})),realism}})
+ labLink('shove',{g:0,s:{task:'walk',seconds:12,stages:[{at:1,command:[2.79,0,0],ramp:2.5}],pushes:[{at:6,dv:.35,direction:90}],realism}})
+ labLink('nearby',{g:'g1-rise',s:{task:'recover',seconds:16,pushes:[{at:2,dv:1.8,direction:0}],others:[{kind:'person',x:1.1,y:.25,facing:180}],realism}})
+ await showPair(runs,9)
+}).catch(()=>byId('paired').querySelector('.legend').textContent='Replays unavailable. Open either test below.')
