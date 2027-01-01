@@ -117,7 +117,7 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <section id="motion" class="stack">
 <span class="label">Robotics Lab / Field notes &nbsp; · &nbsp; MuJoCo</span>
 <h1>Robots in motion.</h1>
-<nav><a href="#fleet">12 walkers ↓</a><a href="#loadtest">8 kg recovery ↓</a><a href="#dexterity">Dexterous hands ↓</a><a href="#replay">Neural control ↓</a></nav>
+<nav><a href="../live/dispatch.html">Parcel relay →</a><a href="#fleet">12 walkers ↓</a><a href="#loadtest">8 kg recovery ↓</a><a href="#dexterity">Dexterous hands ↓</a><a href="#replay">Neural control ↓</a></nav>
 <div class="study">
 <div class="film" id="skills">
 <div class="screens"><canvas aria-label="Unitree G1 recorded movement"></canvas></div>
@@ -153,6 +153,14 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <h3>When does walking become running?</h3>
 <p>I increase the speed command in eight steps and check two things separately. Can the robot keep up? Do both feet leave the ground together? Then I add a sideways push six seconds into a fast run to see whether it can keep its balance.</p>
 <nav><a id="ladder" href="../live/">Run the speed ladder →</a><a id="shove" href="../live/">Push at speed →</a></nav>
+</section>
+<section class="stack" id="relay">
+<span class="label">Control / Four platforms</span>
+<h2>Can one parcel make it across town?</h2>
+<p>Guide a robot arm onto a parcel, wait for a pedestrian with a six-wheel rover, steer a car through a bend and land a drone on a rooftop. Each stage starts after the previous one succeeds.</p>
+<nav><a href="../live/dispatch.html#arm">Arm →</a><a href="../live/dispatch.html#rover">Rover →</a><a href="../live/dispatch.html#car">Car →</a><a href="../live/dispatch.html#drone">Drone →</a></nav>
+<p>For each platform I kept the steering or positioning controller fixed and let a Q-table learn how fast to move. After 160 episodes the lab compares both controllers on the same 12 unseen trials. Check the completion count first. A low average time can hide a missed delivery.</p>
+<p class="caption">These are simplified browser models with abstract handoffs. The MuJoCo studies use separate models and policies.</p>
 </section>
 <section class="stack" id="loadtest">
 <span class="label">Unitree G1 / Loaded recovery</span>
