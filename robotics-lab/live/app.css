@@ -9,7 +9,13 @@ body.app.tall{--deck:62%}
 #who::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}#who.plain{border-color:transparent;background:none;pointer-events:none}#who.plain::after{content:none}
 #view{grid-area:view;position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 62%,var(--bg),var(--deep))}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
-#view::after{content:"";position:absolute;inset:auto 0 0;height:92px;pointer-events:none;background:linear-gradient(transparent,color-mix(in oklab,var(--deep) 78%,transparent))}#read,#over{z-index:1}#over{position:absolute;inset:0;pointer-events:none}#over>*{pointer-events:auto}
+/* how high, wide and deep the robot is: lines and words beside it */
+#size{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#size path{fill:none;stroke:var(--ink);stroke-width:1.25;stroke-linecap:round;opacity:.6}
+#size rect{fill:color-mix(in oklab,var(--card) 84%,transparent)}
+#size text{font-size:12px;font-weight:480;fill:var(--soft);text-anchor:middle;dominant-baseline:central}
+#size .value{font-size:13.5px;font-weight:640;font-stretch:106%;font-variant-numeric:tabular-nums;fill:var(--ink)}
+#view::after{content:"";position:absolute;inset:auto 0 0;height:92px;pointer-events:none;background:linear-gradient(transparent,color-mix(in oklab,var(--deep) 78%,transparent))}#size,#say,#tools,#heatkey,#read,#over{z-index:1}#load{z-index:2}#over{position:absolute;inset:0;pointer-events:none}#over>*{pointer-events:auto}
 #say{position:absolute;left:14px;top:12px;right:66px;pointer-events:none;font-weight:640;font-stretch:106%;font-size:18px;line-height:1.2;letter-spacing:-.015em}#say.bad{color:var(--hot)}#say small{display:block;font-size:13px;font-weight:450;color:var(--soft);letter-spacing:0;margin-top:3px;font-stretch:100%}
 #read{position:absolute;left:14px;bottom:10px;pointer-events:none;display:flex;gap:16px;margin:0}#read div{display:grid}#read dt{font-size:12px;color:var(--soft);line-height:1.2}#read dd{margin:0;font-weight:620;font-stretch:106%;font-size:17px;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}#read .hot dd{color:var(--hot)}
 #tools{position:absolute;right:8px;top:8px;display:grid;gap:6px}

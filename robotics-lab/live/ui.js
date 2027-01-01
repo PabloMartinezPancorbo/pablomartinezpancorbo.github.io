@@ -11,7 +11,7 @@ export const press = (b, v = b.getAttribute('aria-pressed') != 'true') => { b.se
 export const bar = label => { const i = el('i'), o = el('output'), d = el('div', { className: 'bar' }, label, el('div', {}, i), o); d.set = (share, text, hot) => { i.style.width = Math.max(0, Math.min(1, share)) * 100 + '%'; o.textContent = text; d.classList.toggle('hot', !!hot) }; return d }
 export const J = async p => { const r = await fetch(new URL(p, import.meta.url)); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json() }
 export const color = n => { const e = el('i'); e.style.color = `var(${n})`; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c }
-export const num = v => Math.round(v).toLocaleString('en-GB')
+export const num = v => (Math.round(v) || 0).toLocaleString('en-GB') // never -0
 
 // A thumb stick like on a real remote. on(x, y): right and forward from -1 to 1. It stays where you leave it; the middle stops.
 export function stick(on, label) {
