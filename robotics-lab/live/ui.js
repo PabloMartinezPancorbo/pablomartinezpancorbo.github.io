@@ -1,0 +1,14 @@
+// Small building blocks for the deck. No framework.
+export const $ = i => document.getElementById(i)
+export const el = (t, o = {}, ...k) => { const e = Object.assign(document.createElement(t), o); e.append(...k.filter(x => x != null)); return e }
+export const btn = (text, onclick, o = {}) => el('button', { textContent: text, onclick, type: 'button', ...o })
+export const fill = i => i.style.setProperty('--v', (i.value - i.min) / (i.max - i.min || 1) * 100 + '%')
+export const slider = (label, v, min, max, step, show, on, cls = '') => { const o = el('output', { textContent: show(v) }), i = el('input', { type: 'range', min, max, step, value: v, className: cls }); i.oninput = () => { o.textContent = show(+i.value); fill(i); on(+i.value) }; fill(i); const l = el('label', { className: 's' }, label, ' ', o, i); l.set = x => { i.value = x; o.textContent = show(+i.value); fill(i) }; return l }
+export const pick = (label, L, v, on) => { const s = el('select'); L.forEach(([k, t]) => s.add(new Option(t, k))); s.value = v; s.onchange = () => on(s.value); return el('label', { className: 'p' }, label, s) }
+export const note = t => el('p', { className: 'note', textContent: t })
+export const choose = (L, v, on) => { const b = L.map(([k, t]) => btn(t, () => { set(k); on(k) })), d = el('div', { className: 'row' }, ...b), set = k => b.forEach((x, i) => x.setAttribute('aria-pressed', L[i][0] == k)); set(v); d.set = set; return d }
+export const press = (b, v = b.getAttribute('aria-pressed') != 'true') => { b.setAttribute('aria-pressed', v); return v }
+export const bar = label => { const i = el('i'), o = el('output'), d = el('div', { className: 'bar' }, label, el('div', {}, i), o); d.set = (share, text, hot) => { i.style.width = Math.max(0, Math.min(1, share)) * 100 + '%'; o.textContent = text; d.classList.toggle('hot', !!hot) }; return d }
+export const J = async p => { const r = await fetch(new URL(p, import.meta.url)); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json() }
+export const color = n => { const e = el('i'); e.style.color = `var(${n})`; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c }
+export const num = v => Math.round(v).toLocaleString('en-GB')

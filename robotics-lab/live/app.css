@@ -1,0 +1,45 @@
+/* The app itself: a viewport that never leaves the screen, a flight recorder under it, and a deck of controls. */
+html,body.app{height:100%;overflow:hidden;overscroll-behavior:none}
+body.app{position:fixed;inset:0;display:grid;grid-template:"top" 50px "view" minmax(0,1fr) "strip" 62px "deck" var(--deck,37%) "nav" auto/minmax(0,1fr);transition:grid-template-rows .22s}
+body.app.tall{--deck:62%}
+#top{grid-area:top;display:flex;align-items:center;gap:10px;padding:0 8px 0 14px;background:var(--deep)}
+#top b{font-weight:660;font-stretch:112%;letter-spacing:-.02em;font-size:16px;white-space:nowrap}
+#who{margin-left:auto;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#who::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}#who.plain{border-color:transparent;background:none;pointer-events:none}#who.plain::after{content:none}
+#view{grid-area:view;position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 62%,var(--bg),var(--deep))}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+#view::after{content:"";position:absolute;inset:auto 0 0;height:92px;pointer-events:none;background:linear-gradient(transparent,color-mix(in oklab,var(--deep) 78%,transparent))}#read,#over{z-index:1}#over{position:absolute;inset:0;pointer-events:none}#over>*{pointer-events:auto}
+#say{position:absolute;left:14px;top:12px;right:66px;pointer-events:none;font-weight:640;font-stretch:106%;font-size:18px;line-height:1.2;letter-spacing:-.015em}#say.bad{color:var(--hot)}#say small{display:block;font-size:13px;font-weight:450;color:var(--soft);letter-spacing:0;margin-top:3px;font-stretch:100%}
+#read{position:absolute;left:14px;bottom:10px;pointer-events:none;display:flex;gap:16px;margin:0}#read div{display:grid}#read dt{font-size:12px;color:var(--soft);line-height:1.2}#read dd{margin:0;font-weight:620;font-stretch:106%;font-size:17px;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}#read .hot dd{color:var(--hot)}
+#tools{position:absolute;right:8px;top:8px;display:grid;gap:6px}
+#tools button,.stick button{width:44px;height:44px;padding:0;display:grid;place-items:center;background:color-mix(in oklab,var(--card) 82%,transparent);border-color:transparent}#tools button[aria-pressed=true]{background:var(--cell)}
+#tools svg,.stick svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#heatkey{position:absolute;right:60px;top:160px;font-size:12px;color:var(--soft);display:flex;gap:6px;align-items:center}#heatkey i{width:56px;height:6px;border-radius:3px;background:linear-gradient(90deg,#2c7fb0,#f2c14e 60%,#ff2e63)}
+/* walking: a stick like on a real robot's remote */
+.stick{position:absolute;right:12px;bottom:12px;display:grid;grid-template-columns:44px 104px;gap:10px;align-items:center;touch-action:none}.stick>div:first-child{display:grid;gap:8px}
+.pad{width:104px;height:104px;border-radius:50%;position:relative;background:color-mix(in oklab,var(--card) 70%,transparent);border:1px solid var(--line);touch-action:none;cursor:grab}
+.pad::before,.pad::after{content:"";position:absolute;background:var(--line)}.pad::before{left:50%;top:14px;bottom:14px;width:1px}.pad::after{top:50%;left:14px;right:14px;height:1px}
+.pad i{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px;border-radius:50%;background:var(--ink);z-index:1;transform:translate(var(--x,0),var(--y,0));box-shadow:0 3px 10px #0005}.pad.on i{background:var(--hot)}
+#load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:24px;background:radial-gradient(120% 90% at 50% 62%,var(--bg),var(--deep))}#load i{width:120px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--cell),transparent) 0/60px no-repeat var(--line);animation:run 1.1s infinite linear}@keyframes run{from{background-position:-60px}to{background-position:120px}}
+/* flight recorder */
+#strip{grid-area:strip;position:relative;background:var(--deep);touch-action:none;cursor:ew-resize}#strip canvas{width:100%;height:100%;display:block}#live{position:absolute;right:12px;top:-56px;z-index:2}.back #say,.back #read,.back .stick,.back #heatkey{visibility:hidden}
+#deck{grid-area:deck;display:flex;flex-direction:column;background:var(--bg);border-top:1px solid var(--line)}
+#tabs{display:flex;gap:2px;padding:0 8px;flex:none}#tabs button{flex:1;border:0;border-radius:0;background:none;color:var(--soft);min-height:46px;padding:0 4px;box-shadow:inset 0 -1px var(--line)}#tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px var(--cell)}#tabs #tall{flex:0 0 44px}#tall svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}.tall #tall svg{rotate:180deg}
+#panes{flex:1;overflow:auto;overscroll-behavior:contain;padding:14px 14px 22px}.pane{display:grid;gap:14px;align-content:start}
+nav.app-nav,.app lab-nav{grid-area:nav;padding-bottom:var(--safe)}
+/* things inside the deck */
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row>.grow{flex:1}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -14px;padding:2px 14px;scrollbar-width:none}.chips>*{flex:none}
+label{display:block;font-size:15px}label.s{display:grid;grid-template-columns:1fr auto;column-gap:10px}label.s input{grid-column:1/-1}label.s output{font-weight:600}label.p{display:grid;gap:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}.note{font-size:14px;color:var(--soft)}
+.tests{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tests button{text-align:left;padding:10px 12px;line-height:1.25;min-height:58px}.tests small{display:block;font-weight:400;color:var(--soft);font-size:13px;margin-top:2px}.tests button[aria-pressed=true] small{color:inherit}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{min-height:48px;display:flex;align-items:center;font-weight:580;cursor:pointer;gap:8px;list-style:none}summary::-webkit-details-marker{display:none}summary small{font-weight:400;color:var(--soft);margin-left:auto;text-align:right;font-size:14px}summary::after{content:"";width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;rotate:45deg;margin:-4px 4px 0 2px;flex:none}details[open]>summary::after{rotate:225deg;margin-top:4px}details>div{padding:0 0 16px;display:grid;gap:12px}.stack{display:grid}
+.item{border-left:3px solid var(--hot);padding:0 0 0 12px;display:grid;gap:6px}.item>.row{justify-content:space-between}
+.duel{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:15px}.duel i,.bar i{height:8px;border-radius:4px;background:var(--cell);width:0;min-width:2px;transition:width .3s;display:block}.duel i{grid-column:1/-1}
+.bars{display:grid;gap:9px}.bar{display:grid;grid-template-columns:7.2em 1fr 6.6em;gap:10px;align-items:center;font-size:14px}.bar>div{background:var(--line);border-radius:4px;overflow:hidden}.bar i{transition:none}.bar output{text-align:right;white-space:nowrap}.bar.hot i{background:var(--hot)}
+#curve{width:100%;height:120px;display:block}
+dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(720px,calc(100vw - 20px));max-height:86dvh;padding:0;box-shadow:0 30px 80px #0008}dialog::backdrop{background:#02121acc}dialog header{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 8px 18px;position:sticky;top:0;background:var(--bg);z-index:1}dialog h2{font-size:22px}
+.robots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;padding:4px 14px 18px}.robots button{display:grid;align-content:start;padding:0 6px 10px;font-size:14px;line-height:1.2;text-align:center;background:var(--card)}.robots img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;display:block}.robots button[aria-pressed=true]{background:var(--raise);color:var(--ink);box-shadow:inset 0 0 0 2px var(--cell)}
+@media(min-width:900px),(orientation:landscape) and (max-height:520px){body.app{grid-template:"nav top top" 50px "nav view deck" minmax(0,1fr) "nav strip deck" 74px/84px minmax(0,1fr) minmax(330px,400px)}.app lab-nav{flex-direction:column;padding:50px 0 0}#deck{border:0;border-left:1px solid var(--line)}#tabs #tall{display:none}#say{font-size:22px}#read{gap:26px;left:20px;bottom:14px}#read dd{font-size:21px}#say{left:20px;top:16px}}
+@media(orientation:landscape) and (max-height:520px){body.app{grid-template:"nav view deck" minmax(0,1fr) "nav strip deck" 54px/60px minmax(0,1fr) minmax(280px,38%)}#top{position:absolute;left:60px;z-index:3;background:none}#top b{display:none}.app lab-nav{padding:0;overflow:auto}.app lab-nav a{flex:1;min-height:46px;font-size:11px}#say{top:52px}}
+@media(max-width:360px){.bar{grid-template-columns:6em 1fr 6em}}

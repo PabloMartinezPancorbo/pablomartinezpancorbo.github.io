@@ -131,7 +131,7 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 </div>
 </div>
 <p class="caption">I ran each motion in MuJoCo with motor delay, sensor noise and reduced motor strength. A neural controller tracks a target motion and the walking policy takes over again at the end. The replays sample the resulting body positions every 50 ms. The crawl uses a separate set of policies.</p>
-<robot-platforms id="machines" notes></robot-platforms><script type="module" src="../live/platforms.mjs"></script>
+<p id="machines">New in the lab: a <a href="../live/#arm">UR5e arm</a> that stacks boxes and a <a href="../live/#fly">Crazyflie drone</a> in the wind, both calculated live on your device.</p>
 <h2>One command, twelve bodies.</h2>
 <div class="deck" id="fleet">
 <div class="switch" id="modes"><button aria-pressed="true">12 walkers</button><button aria-pressed="false">Roll &amp; recover</button></div>
@@ -159,7 +159,7 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <span class="label">Control / Four platforms</span>
 <h2>Can one parcel make it across town?</h2><p>I brought the arm, delivery rover, four electric cars and three aircraft over from Madrid Libre. The car selector also includes a simplified Khronos Car Concept. These are visual models. Changing the body keeps the relay controller and its assumptions fixed. For a model-specific comparison, try the UR5e and Crazyflie recordings in the <a href="#machines">machine gallery</a>.</p>
 <p>Guide a robot arm onto a parcel, wait for a pedestrian with a six-wheel rover, steer a car through a bend and land a drone on a rooftop. Each stage starts after the previous one succeeds.</p>
-<nav><a href="../live/dispatch.html#arm">Arm →</a><a href="../live/dispatch.html#rover">Rover →</a><a href="../live/dispatch.html#car">Car →</a><a href="../live/dispatch.html#drone">Drone →</a></nav>
+<nav><a href="../live/#relay/arm">Arm →</a><a href="../live/#relay/rover">Rover →</a><a href="../live/#relay/car">Car →</a><a href="../live/#relay/drone">Drone →</a></nav>
 <p>For each platform I kept the steering or positioning controller fixed and let a Q-table learn how fast to move. After 160 episodes the lab compares both controllers on the same 12 unseen trials. Check the completion count first. A low average time can hide a missed delivery.</p>
 <p class="caption">These are simplified browser models with abstract handoffs. The MuJoCo studies use separate models and policies.</p>
 </section>
@@ -167,16 +167,16 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <span class="label">Parcel relay / Wheel motors</span>
 <h2>What does a heavier parcel cost?</h2>
 <p>I changed the parcel from 250 g to 20 kg and repeated the same route. The rover needed 70.5 J of positive drive work with the small parcel and 117.4 J with the heavy one. Delivery time rose from 8.08 to 9.64 seconds. The car went from 923.4 to 1,021.8 J.</p>
-<nav><a href="../live/dispatch.html?kg=0.25#rover">Try 250 g →</a><a href="../live/dispatch.html?kg=20#rover">Try 20 kg →</a><a href="../live/dispatch.html?kg=20#car">Compare the car →</a></nav>
+<nav><a href="../live/#relay/rover/?kg=0.25">Try 250 g →</a><a href="../live/#relay/rover/?kg=20">Try 20 kg →</a><a href="../live/#relay/car/?kg=20">Compare the car →</a></nav>
 <p class="caption">Seed 431 · 25% disturbance · automatic feedback. These are single simulated runs. Drive work measures positive force along the path, excluding steering and electrical losses. I used <a href="https://www.pololu.com/product/4745">Pololu 37D</a> and <a href="https://docs.revrobotics.com/brushless/neo/v1.1/neo-v1">REV NEO</a> motor specifications. Chassis mass, grip and operating caps are assumptions. The 20 kg case tests the model and does not represent a rated load.</p>
 </section>
 <section class="stack" id="payload">
 <span class="label">Parcel relay / Torque and thrust</span>
 <h2>Where does the delivery fail?</h2>
 <p>The first limit appears at the workbench. With a 250 g parcel the arm finished in 8.16 s. Its busiest joint reached 1.59 N·m. At 500 g the gripper still reached the parcel, but at 2.68 s the shoulder needed more torque than the model could supply to hold it.</p>
-<nav><a href="../live/dispatch.html?kg=0.25#arm">Lift 250 g →</a><a href="../live/dispatch.html?kg=0.5#arm">Try 500 g →</a></nav>
+<nav><a href="../live/#relay/arm/?kg=0.25">Lift 250 g →</a><a href="../live/#relay/arm/?kg=0.5">Try 500 g →</a></nav>
 <p>In flight the controller can compensate for extra weight by increasing thrust. At 250 g and 800 g the drone landed in the same 7.72 s. The difference shows up in the power calculation. Ideal induced energy rose from 1.15 to 1.52 kJ. That estimate excludes electrical losses and cannot predict battery life.</p>
-<nav><a href="../live/dispatch.html?kg=0.25#drone">Fly 250 g →</a><a href="../live/dispatch.html?kg=0.8#drone">Fly 800 g →</a></nav>
+<nav><a href="../live/#relay/drone/?kg=0.25">Fly 250 g →</a><a href="../live/#relay/drone/?kg=0.8">Fly 800 g →</a></nav>
 <details><summary>What came from hardware specifications?</summary><p>I used <a href="https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/">ROBOTIS XM430-W350</a> stall torque and free speed at 12 V. I chose a lower 1.85 N·m operating cap and reduced it further under disturbance. The arm stops on a static overload. It does not simulate a slipping gripper.</p>
 <p>The <a href="https://www-v1.dji.com/e800/spec.html">DJI E800</a> data gives 2.1 kgf maximum thrust per rotor at 25 V at sea level, with a recommended takeoff mass of 800 g per rotor. I assumed a 2.4 kg empty quadcopter. That leaves 800 g of payload at the recommended mass. These are custom models, with no hardware validation.</p></details>
 <p class="caption">Automatic feedback · seed 431 · 25% disturbance. These examples isolate individual stages. The full relay stops at the first failed handoff.</p>
