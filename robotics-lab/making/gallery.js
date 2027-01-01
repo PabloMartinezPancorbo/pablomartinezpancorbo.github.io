@@ -48,8 +48,8 @@ const three=import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.modul
         span=Math.max(size.x,size.y,size.z,.05)
       }
       const focus=centre.clone()
-      if(!hand){focus.x=parts[0].position.x;focus.y=parts[0].position.y}
-      const dist=span*1.98*Math.max(1,(hand||dog?1.12:.68)*h/w)
+      if(!hand){focus.x=parts[0].position.x;focus.y=parts[0].position.y;if(item.rolling)focus.z=parts[0].position.z}
+      const dist=span*(item.rolling?2.38:1.98)*Math.max(1,(hand||dog?1.12:.68)*h/w)
       cam.position.set(focus.x+Math.cos(angle)*dist,focus.y+Math.sin(angle)*dist,focus.z+dist*(hand?.48:.19))
       cam.lookAt(focus)
       cam.aspect=w/h
@@ -81,8 +81,8 @@ function panel(root){
     draw()
   }
   function draw(){
-    const sec=t/100
-    clock.textContent=(hand?'':(sec<1.5?'Forward':sec<2.65?'Turn':sec<2.75?'Push':sec<3?'Turn':sec<4?'Sidestep':'Reverse')+' · ')+sec.toFixed(2)+' s'
+    const sec=t/100,rolling=items[0]?.rolling
+    clock.textContent=(hand?'':rolling?(sec<1?'Stand · ':sec<1.1?'Push · ':'Recovery trial · '):(sec<1.5?'Forward':sec<2.65?'Turn':sec<2.75?'Push':sec<3?'Turn':sec<4?'Sidestep':'Reverse')+' · ')+sec.toFixed(2)+' s'
     time.value=Math.round(t)
     for(const item of focus?[focus]:items){
       const {canvas,ctx,poses,n,dt,paint}=item
@@ -126,7 +126,7 @@ function panel(root){
     items=list
     wall.replaceChildren()
     time.max=Math.round(Math.max(...list.map(r=>r.dt*r.poses.length/(r.n*7)))*100)-1
-    t=Math.min(t,+time.max)
+    t=list[0].rolling?60:Math.min(80,+time.max)
     for(const item of list){
       const button=item.button=document.createElement('button'),canvas=item.canvas=document.createElement('canvas')
       item.ctx=canvas.getContext('2d')
@@ -142,12 +142,24 @@ function panel(root){
 }
 async function walkers(){
   const show=panel(fleet)
-  const [index,runs]=await Promise.all([json('../live/index.json'),json('motion.json')])
+  const [index,runs,rolls]=await Promise.all([json('../live/index.json'),json('motion.json'),json('rolls.json')])
   const list=await Promise.all(index.robots.filter(r=>runs[r.name]).map(async r=>{
     const model=await json('../live/robots/'+r.name+'.json'),run=runs[r.name]
     return {name:r.name==='anymal-c'?'ANYmal C':r.name==='berkeley'?'Berkeley':r.title.split(' ').at(-1),title:r.title,id:r.name,policy:index.minds[r.minds[0]],n:model.bodies.length-1,look:model.look,dog:r.kind==='quadruped',scale:.001,poses:decode(run.poses),dt:run.dt}
   }))
   await show(list)
+  const modes=[...document.querySelectorAll('#modes button')]
+
+  const dogs=list.filter(r=>rolls[r.id]).map(r=>({...r,rolling:true,policy:r.policy+' + '+r.name+' recovery',poses:decode(rolls[r.id].poses),dt:rolls[r.id].dt}))
+  modes.forEach((button,i)=>button.onclick=async()=>{
+    modes.forEach(b=>b.setAttribute('aria-pressed',b===button))
+    document.querySelector('#walknote').hidden=!!i
+    document.querySelector('#rollnote').hidden=!i
+    const jumps=fleet.querySelectorAll('[data-t]')
+    const marks=i?[[60,'Stand'],[106,'High push'],[160,'Roll'],[265,'Recovery'],[510,'Settle']]:[[75,'Forward'],[212,'Turn'],[270,'Side push'],[355,'Sidestep'],[460,'Reverse']]
+    jumps.forEach((b,j)=>{b.dataset.t=marks[j][0];b.textContent=marks[j][1]})
+    await show(i?dogs:list)
+  })
 }
 async function grips(){
   const show=panel(hands)
