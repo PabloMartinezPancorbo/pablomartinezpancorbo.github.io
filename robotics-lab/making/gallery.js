@@ -5,7 +5,7 @@ const get=async url=>{
 }
 const json=async url=>(await get(url)).json()
 const decode=(s,type=Int16Array)=>new type(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer)
-const fleet=document.querySelector('#fleet'),hands=document.querySelector('#hands')
+const hands=document.querySelector('#hands')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const three=import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js').then(T=>{
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true})
@@ -78,7 +78,7 @@ function panel(root){
     for(const r of items)r.button.hidden=!!focus&&r!==item
     if(!hand){
       info.textContent=item?item.title+' · '+item.policy:'Select a model to inspect its policy and open it in the lab.'
-      root.querySelector('a').href='../live/'+(item?'#'+btoa(JSON.stringify({r:item.id})).replace(/=+$/,''):'')
+      root.querySelector('.caption a').href='../live/'+(item?'#'+btoa(JSON.stringify({r:item.id})).replace(/=+$/,''):'')
     }
     draw()
   }
@@ -134,30 +134,45 @@ function panel(root){
 
   }
 }
-async function walkers(){
-  const show=panel(fleet)
+// The same recordings for two chapters: the two-legged robots and the dogs
+const fleetData=async()=>{
   const [index,runs,rolls]=await Promise.all([json('../live/index.json'),json('motion.json'),json('rolls.json')])
-  const list=await Promise.all(index.robots.filter(r=>runs[r.name]).map(async r=>{
+  return {index,runs,rolls}
+}
+let fleetOnce,fastOnce
+const marks={
+  walk:[[75,'Forward'],[212,'Turn'],[270,'Side push'],[355,'Sidestep'],[460,'Reverse']],
+  faster:[[20,'Stand'],[180,'Walk'],[330,'Faster'],[450,'Faster still'],[620,'Top speed']],
+  roll:[[60,'Stand'],[106,'High push'],[160,'Roll'],[265,'Recovery'],[510,'Settle']]
+}
+async function walkers(root,dogs){
+  const show=panel(root),{index,runs,rolls}=await(fleetOnce??=fleetData())
+  const list=await Promise.all(index.robots.filter(r=>runs[r.name]&&(r.kind==='quadruped')===dogs).map(async r=>{
     const model=await json('../live/robots/'+r.name+'.json'),run=runs[r.name]
-    return {name:r.name==='anymal-c'?'ANYmal C':r.name==='berkeley'?'Berkeley':r.title.split(' ').at(-1),title:r.title,id:r.name,policy:index.minds[r.minds[0]],n:model.bodies.length-1,look:model.look,dog:r.kind==='quadruped',scale:.001,poses:decode(run.poses),dt:run.dt}
+    return {name:r.name==='anymal-c'?'ANYmal C':r.name==='berkeley'?'Berkeley':r.title.split(' ').at(-1),title:r.title,id:r.name,policy:index.minds[r.minds[0]],n:model.bodies.length-1,look:model.look,dog:dogs,scale:.001,poses:decode(run.poses),dt:run.dt}
   }))
+  const views={
+    walk:()=>list,
+    roll:()=>list.filter(r=>rolls[r.id]).map(r=>({...r,rolling:true,policy:r.policy+' + '+r.name+' recovery',poses:decode(rolls[r.id].poses),dt:rolls[r.id].dt})),
+    // The speed recordings load when somebody asks for them.
+    faster:async()=>{
+      const D=await(fastOnce??=json('faster.json'))
+      return list.filter(r=>D[r.id]).sort((a,b)=>D[b.id].top-D[a.id].top).map(r=>{
+        const d=D[r.id],air=r.id==='n1'?'falls near the end':d.air>=.02?'no foot down '+Math.round(d.air*100)+'% of the time':'always a foot down'
+        return {...r,faster:true,name:r.name+' '+d.top.toFixed(1)+' m/s',policy:(index.minds[d.mind]||r.policy)+' · '+air,poses:decode(d.poses),dt:d.dt}
+      })
+    }
+  }
   await show(list)
-  const modes=[...document.querySelectorAll('#modes button')]
-
-  const dogs=list.filter(r=>rolls[r.id]).map(r=>({...r,rolling:true,policy:r.policy+' + '+r.name+' recovery',poses:decode(rolls[r.id].poses),dt:rolls[r.id].dt}))
-  // The speed recordings load when somebody asks for them.
-  let quick
-  const faster=async()=>quick??=await json('faster.json').then(D=>list.filter(r=>D[r.id]).sort((a,b)=>D[b.id].top-D[a.id].top).map(r=>({...r,faster:true,name:r.name+' '+D[r.id].top.toFixed(1)+' m/s',policy:(index.minds[D[r.id].mind]||r.policy)+' · '+(r.id==='n1'?'falls near the end':D[r.id].air>=.02?'no foot down '+Math.round(D[r.id].air*100)+'% of the time':'always a foot down'),poses:decode(D[r.id].poses),dt:D[r.id].dt})))
-  const notes=['#walknote','#speednote','#rollnote'].map(q=>document.querySelector(q))
-  const marks=[[[75,'Forward'],[212,'Turn'],[270,'Side push'],[355,'Sidestep'],[460,'Reverse']],[[20,'Stand'],[180,'Walk'],[330,'Faster'],[450,'Faster still'],[620,'Top speed']],[[60,'Stand'],[106,'High push'],[160,'Roll'],[265,'Recovery'],[510,'Settle']]]
-  modes.forEach((button,i)=>button.onclick=async()=>{
+  const modes=[...root.querySelectorAll('[data-mode]')]
+  for(const button of modes)button.onclick=async()=>{
+    const mode=button.dataset.mode
     modes.forEach(b=>b.setAttribute('aria-pressed',b===button))
-    notes.forEach((n,j)=>n.hidden=i!==j)
-    fleet.querySelectorAll('[data-t]').forEach((b,j)=>{b.dataset.t=marks[i][j][0];b.textContent=marks[i][j][1]})
-    const items=i===1?await faster().catch(()=>null):i?dogs:list
-    if(!items){fleet.querySelector('.info').textContent='Unable to load these recordings.';return}
-    if(button.getAttribute('aria-pressed')==='true')await show(items)
-  })
+    root.querySelectorAll('[data-t]').forEach((b,j)=>{[b.dataset.t,b.textContent]=marks[mode][j]})
+    const items=await Promise.resolve(views[mode]()).catch(()=>null)
+    if(!items)root.querySelector('.info').textContent='Unable to load these recordings.'
+    else if(button.getAttribute('aria-pressed')==='true')await show(items)
+  }
 }
 async function grips(){
   const show=panel(hands)
@@ -177,19 +192,27 @@ async function grips(){
   buttons.forEach((b,i)=>b.onclick=()=>change(i))
   await change(0)
 }
-walkers().catch(()=>fleet.querySelector('.info').textContent='Unable to load the fleet. Open the live lab to choose a robot.')
-const observer=new IntersectionObserver(([e])=>{
-  if(e.isIntersecting){observer.disconnect();grips().catch(()=>hands.querySelector('.info').textContent='Open the hand experiments below for the full recordings.')}
-},{rootMargin:'500px'})
-observer.observe(hands)
+// Each chapter loads its recordings when it is opened.
+function whenSeen(root,load,sorry){
+  const watch=new IntersectionObserver(([e])=>{
+    if(e.isIntersecting){watch.disconnect();load().catch(()=>root.querySelector('.info').textContent=sorry)}
+  },{rootMargin:'400px'})
+  watch.observe(root)
+}
+for(const [id,dogs] of [['people',false],['dogs',true]]){
+  const root=document.getElementById(id)
+  whenSeen(root,()=>walkers(root,dogs),'Unable to load these robots. Open the live lab to choose one.')
+}
+whenSeen(hands,grips,'Open the tests of the six hands below for the full recordings.')
 
 // 20 Hz samples from the live lab. Positions are millimetres, quaternions are Q15.
 const clips=[
- ['kicks','spin-kick','Spin kick',2.85,'Double spin kick',document.querySelector('#insight').textContent],
+ ['leaps','backflip','Backflip',2.35,'Backflip',document.querySelector('#insight').textContent],
+ ['leaps','jump-forward','Jump forward',2.1,'Jump forward','It leans until it is almost falling, then jumps after itself. Use the grid to compare take-off and landing.'],
+ ['kicks','spin-kick','Spin kick',2.85,'Double spin kick','At 2.85 s the right ankle reaches 1.315 m. Slow the replay and watch the supporting foot as the torso turns.'],
  ['kicks','air-kick','Air kick',3.65,'Air kick','Follow the right ankle at 3.65 s. The foot comes up while the pelvis stays close to its standing height.'],
  ['kicks','walking-kick','Walk + kick',3.55,'Walking kick','Watch the last step before the kick and the first step after it. The support leg has to carry the body through both transitions.'],
  ['jumps','jump','Jump',2.8,'Vertical jump','The pelvis dips to 51 cm before rising to 85 cm. Scrub through take-off and watch both knees bend again on landing.'],
- ['jumps','jump-forward','Jump ahead',2.85,'Forward jump','Use the grid to compare take-off and landing. The camera follows the pelvis, so the floor reveals the forward travel.'],
  ['jumps','squat','Squat',3.8,'Squat','The pelvis drops to 50 cm. Watch the arms move forward as the hips move back.'],
  ['jumps','crouch-walk','Low walk',5.3,'Crouched walk','Watch the knees between steps. The controller has to maintain a low posture as support shifts from one foot to the other.'],
  ['dance','waltz','Waltz',4.5,'Waltz','Follow the feet through a change of direction, then check how the controller settles after the last step.'],

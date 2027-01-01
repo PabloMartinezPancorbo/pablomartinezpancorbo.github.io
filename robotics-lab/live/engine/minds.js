@@ -338,6 +338,40 @@ export class Follower extends Mind {
   }
 }
 
+/** A leap worked out by search, such as a backflip: no network, but a plan for every joint and how it answers to leaning and turning.
+    Same rules as roblab/controllers/leap.py. */
+export class Leap extends Mind {
+  constructor(contract) { super({ ...contract, layers: [], weights: '' }) }
+
+  begin(seen, plan) { this.plan = plan; this.t0 = seen.t }
+  count(seen) { return round((seen.t - this.t0) / this.period) }
+  done(seen) { return this.count(seen) >= this.plan.n }
+  upright(seen) { return this.row(seen)[0] }
+
+  row(seen) {
+    const at = min(this.plan.n - 1, this.count(seen)), width = this.plan.width
+    return this.plan.F.subarray(at * width, (at + 1) * width)
+  }
+
+  apart(seen, robot) {
+    const row = this.row(seen)
+    return this.motorOf.reduce((sum, motor, k) => sum + abs(seen.q[robot.qadr[motor]] - row[1 + k]), 0) / this.motorOf.length
+  }
+
+  act(seen, robot, command) {
+    const row = this.row(seen), n = this.motorOf.length, [x, y, z] = seen.down
+    const felt = [atan2(x, -z), seen.gyro[1], atan2(y, hypot(x, z)), seen.gyro[0]]
+    this.motorOf.forEach((motor, k) => {
+      let target = row[1 + k]
+      felt.forEach((value, f) => target += value * row[1 + n * (1 + f) + k])
+      command[motor] = clamp(target, ...robot.range[motor])
+    })
+  }
+}
+
+/** Whoever does the moves of this contract. */
+export const follower = contract => contract.follows == 'leap' ? new Leap(contract) : new Follower(contract)
+
 /** Shapes: [length] in 16 bits, or [rows, columns, bits]; with 8 bits every row has its own scale. */
 function unpackTensors(shapes, buffer) {
   let at = 0
