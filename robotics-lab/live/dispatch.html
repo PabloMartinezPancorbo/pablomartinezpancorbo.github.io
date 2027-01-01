@@ -63,7 +63,8 @@ canvas{height:clamp(215px,64vw,360px)}.title{margin:16px 0}.status{padding:10px;
 <div class="row"><label for="load">Parcel mass</label><output id="mass"></output></div>
 <input id="load" type="range" min="0" max="20" step=".05" value=".25">
 <div class="row"><output id="rated"></output><output id="work"></output></div>
-<p id="hardware"></p>
+<p id="hardware"></p><small id="power"></small>
+<div class="row pad"><button id="less" aria-label="Decrease parcel mass by 50 grams">− 50 g</button><button id="default">250 g</button><button id="more" aria-label="Increase parcel mass by 50 grams">+ 50 g</button></div>
 </div>
 <div class="status" style="padding:0"><label for="stress">Disturbance</label><output id="level"></output></div>
 <input id="stress" type="range" min="0" max="100" step="5" value="25">
@@ -84,12 +85,16 @@ canvas{height:clamp(215px,64vw,360px)}.title{margin:16px 0}.status{padding:10px;
 <a href="./">Try the MuJoCo walking experiments →</a>
 </section></div>
 <details><summary>Models, observations and limits</summary>
-<p>The arm uses inverse kinematics and rate-limited joint servos. Grasp and release occur at waypoints. The six-wheeled rover uses differential steering. The car uses a kinematic bicycle model. Both use a known lane and crossing signal. The drone is an acceleration-limited point mass with gravity compensation, wind and a barrier check. Target distances use the model state. Disturbance adds command delay and reduces actuator response, with position noise for the arm and drone and lateral drift for the vehicles.</p>
+<p>The arm uses inverse kinematics and rate-limited joint servos. Grasp and release occur at waypoints. The six-wheeled rover uses differential steering. The car uses a kinematic bicycle model. Both use a known lane and crossing signal. The drone is a point mass with thrust lag, tilt limits, wind, gravity and a barrier check. Target distances use the model state. Disturbance adds command delay and reduces actuator response, with position noise for the arm and drone and lateral drift for the vehicles.</p>
 <p>The Q-table observes distance band or a closed crossing, plus a speed threshold. It earns progress, pays for time, and receives a terminal reward for completing or a penalty for failing. Training uses randomised conditions and separate seeds from evaluation. No neural network or vision model is used here.</p>
-<p>The relay connects four local scenes by passing completion state. Transfers between scenes are abstracted. Payload changes the wheel forces needed to accelerate the rover and car. Arm and drone payloads are still visual. Collision checks cover selected boundaries and obstacles only. These exercises do not validate hardware or autonomous driving on real roads.</p>
+<p>The relay connects four local scenes by passing completion state. Transfers between scenes are abstracted. A single payload setting carries through the relay. Changing mass resets training and starts a fresh stage. Vehicles carry the parcel internally or on the deck. Scene sizes are schematic. Collision checks cover selected boundaries and obstacles only. These exercises do not validate hardware or autonomous driving on real roads.</p>
 </details>
 <details><summary>Wheel motors and assumptions</summary>
 <p>The six motors use the <a href="https://www.pololu.com/product/4745">Pololu 37D 100:1</a> endpoints at 12 V, 100 rpm and 34 kgf·cm extrapolated stall torque. I assumed a 0.78 N·m operating cap per gearbox, 85% transmission efficiency and an 18 kg rover.</p>
 <p>The small car uses two <a href="https://docs.revrobotics.com/brushless/neo/v1.1/neo-v1">REV NEO V1</a> drive motors, each rated at 5,676 rpm free speed and 2.6 N·m stall at 12 V. I assumed a 1.25 N·m cap, 22:1 reduction, 86% efficiency, 145 kg chassis and 1.05 m wheelbase.</p>
 <p>Both use 0.20 m wheel radii, a linear torque–speed envelope, rolling resistance, speed-dependent drag and a shared longitudinal and lateral tyre force limit. Mechanical braking is separate. Positive drive work excludes steering, battery losses and regenerative braking. The mass range is for stress testing and conveys no payload rating.</p></details>
-</main><script type="module" src="./relay.mjs"></script></body></html>
+<details><summary>Arm and drone specifications</summary>
+<p>Three <a href="https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/">ROBOTIS XM430-W350</a> actuator envelopes use the 12 V endpoints of 4.1 N·m stall and 46 rpm unloaded. I assumed a 1.85 N·m operating limit before derating. Stall is a short-duration endpoint. Link lengths are 206.25 and 193.75 mm, masses 140 and 115 g, gripper 80 g. I modelled gravity torques, diagonal inertia, damping, speed saturation and hard stops. The computed static limit stops a run before a dropped load is simulated. Grip friction, coupled inertia and heat are omitted.</p>
+<p>Four <a href="https://www-v1.dji.com/e800/spec.html">DJI E800</a> rotor envelopes provide up to 2.1 kgf each at 25 V at sea level. DJI recommends 0.8 kg per rotor. With a 2.4 kg assumed empty mass, loads above 0.8 kg exceed this recommendation. I assumed a 26° tilt cap, 65 ms thrust response and air density of 1.225 kg/m³. The energy estimate integrates ideal induced power for four 13-inch disks. It excludes profile, electrical and climbing losses and cannot predict battery endurance.</p>
+<p>Arm work sums positive joint torque times angular displacement. Vehicle work uses positive longitudinal drive force times distance. The drone estimate uses a different power model. Compare runs within one platform only. All four are hypothetical assemblies. The catalogues specify components, not complete robot performance.</p></details>
+</main><script type="module" src="./relay.mjs?v=3"></script></body></html>
