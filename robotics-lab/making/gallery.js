@@ -14,8 +14,9 @@ const three=import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.modul
   const lamp=new T.DirectionalLight(0xfff8ee,3),rim=new T.DirectionalLight(0x9adcff,4)
   lamp.position.set(4,-4,7)
   rim.position.set(-2,3,3)
-  const grid=new T.GridHelper(18,90,0x405660,0x364750)
+  const grid=new T.GridHelper(18,90,0x6f9aa9,0x6f9aa9)
   grid.rotation.x=Math.PI/2
+  grid.material.transparent=true;grid.material.opacity=.28
   scene.add(lamp,rim,grid,new T.HemisphereLight(0xffffff,0x809abb,1.9))
   const meshes=new WeakMap()
   function mesh(p){
@@ -25,6 +26,7 @@ const three=import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.modul
       g.setAttribute('normal',new T.BufferAttribute(decode(p.m,Int8Array),3,true))
       g.setIndex(new T.BufferAttribute(decode(p.i,p.wide?Uint32Array:Uint16Array),1))
       const color=new T.Color().setRGB(...p.rgba.slice(0,3),T.SRGBColorSpace)
+      if(Math.max(...p.rgba.slice(0,3))<.2)color.lerp(new T.Color('#54646c'),.3)
       meshes.set(p,new T.Mesh(g,new T.MeshStandardMaterial({color,metalness:.18,roughness:.5})))
     }
     return meshes.get(p).clone()

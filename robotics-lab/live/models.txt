@@ -13,7 +13,8 @@ https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
 https://creativecommons.org/licenses/by/4.0/
 
 The following visual meshes are reduced and quantised from MuJoCo Menagerie.
-Trajectories recorded from the corresponding MJCF models in MuJoCo.
+The UR5e's joints, masses and motors are used unchanged. For the Crazyflie only mass,
+inertia and rotor places are; its rotors and drag are the lab's own.
 Their licences follow, separate from the rest of the lab.
 
 Universal Robots UR5e

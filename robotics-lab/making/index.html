@@ -4,135 +4,100 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Robots in motion | Robotics Lab field notes</title>
-<meta name="description" content="Watch the G1 spin, jump and crawl, compare two recoveries under an 8 kg load, then explore twelve walkers and six robotic hands in MuJoCo.">
+<meta name="description" content="Watch the G1 spin, jump and crawl, then see what a fall, a stray hand and a gust of wind do to three very different machines.">
 <link rel="canonical" href="https://pablomartinezpancorbo.github.io/robotics-lab/making/">
 <meta property="og:image" content="https://pablomartinezpancorbo.github.io/assets/projects/robotics-lab.webp">
-<link rel="icon" href="../../assets/mark.svg">
+<link rel="stylesheet" href="../live/lab.css"><link rel="icon" href="../../assets/mark.svg">
 <style>
-*{box-sizing:border-box;min-width:0}
-:root{color-scheme:dark;--lime:#ccff64;--blue:#85d7ff;--muted:#b1bec3;--line:#344044;--paper:#0b1012}
-body{margin:0;background:var(--paper);color:#f3f6f6;font:17px/1.55 system-ui,sans-serif}
-header,main,footer{width:min(92%,1240px);margin:auto}
-header,footer,nav,.controls,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header,footer{padding:20px 0;font-size:14px}
-a{color:inherit;text-underline-offset:5px}
-header a,nav a{text-decoration:none}a:hover{color:var(--lime)}
-h1,h2,h3,p,figure{margin:0}
-h1,h2,h3{line-height:1.03;letter-spacing:-.05em;font-weight:600;text-wrap:balance}
-h1{font-size:clamp(52px,6.6vw,100px)}h2{font-size:clamp(34px,4vw,60px)}h3{font-size:25px}
-p{color:var(--muted);max-width:62ch;text-wrap:pretty}
-b,strong{color:#fff}
-small,.label,output,.key,dt{font:12px/1.45 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
-.label,output{color:var(--lime)}
-.grid{display:grid;grid-template-columns: .8fr 1.3fr;gap:6%;align-items:center}
-.stack{display:grid;gap:20px;align-content:start}
-section{border-top:1px solid var(--line);padding:clamp(52px,7vw,100px) 0}
-#replay{padding:24px 0 54px}
-button,.cta{border:1px solid #546164;border-radius:5px;padding:10px 15px;min-height:44px;background:none;color:inherit;cursor:pointer;font:600 14px system-ui;text-decoration:none}
-button:hover{border-color:var(--lime)}button[aria-pressed=true],.cta,.cta:hover{background:var(--lime);border-color:var(--lime);color:#101510}
-:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
-.stage{background:radial-gradient(ellipse at 55% 42%,#33434b,#131e23 75%);position:relative;overflow:hidden;border:1px solid var(--line);border-radius:10px}
-#view{width:100%;height:clamp(340px,48vh,550px);display:block;touch-action:pan-y;cursor:grab}
-.key{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;pointer-events:none}
-.controls{padding:10px 12px;gap:7px;background:#11191c}
-.controls button{padding:8px 11px}
-input{min-height:38px;accent-color:var(--lime);flex:1;width:100%;cursor:pointer}
-.switch{display:flex;gap:6px}.switch button{flex:auto}
-dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0}
-dt,small{color:var(--muted)}dd{margin:3px 0;font:500 clamp(16px,1.6vw,23px) ui-monospace,monospace}
-figcaption,.caption{font-size:14px;color:var(--muted)}
+body{font-size:17px}p{margin:0}input[type=range]{--v:0%}
+main{width:min(92%,1160px);margin:auto}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;font-size:15px}
+h1{font-size:clamp(40px,7.4vw,92px);font-stretch:118%;font-weight:680;letter-spacing:-.035em;line-height:.98;max-width:13ch}
+h2{font-size:clamp(30px,4.2vw,52px)}h3{font-size:22px}
+p{color:var(--ink)}.caption,figcaption,.legend,details p{color:var(--soft);font-size:15px}b,strong{font-weight:640}
+section{padding:clamp(44px,7vw,92px) 0 0}.stack{display:grid;gap:18px;align-content:start}.stack>p+p{margin-top:-4px}
+.grid,.study{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,5vw,72px);align-items:start}.study{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);align-items:center}.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+.lead{font-size:clamp(18px,2vw,22px);line-height:1.45}
+figure{margin:0}nav.go-to{display:flex;flex-wrap:wrap;gap:8px}
+.controls,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.controls{padding:8px 10px;flex-wrap:nowrap}.controls button{white-space:nowrap;padding:0 12px}.controls input{flex:1;min-width:40px}.controls output{white-space:nowrap;font-size:14px}
+.switch{display:flex;gap:6px;flex-wrap:wrap}.switch button{flex:1 1 auto}
+.stage,.film,.deck .wall{background:radial-gradient(ellipse at 50% 46%,light-dark(#eaf4f7,#1d4657),var(--deep) 78%);border-radius:14px;overflow:hidden;position:relative}
+.film .controls,.stage .controls{background:var(--deep)}
+#view{width:100%;height:clamp(340px,52vh,560px);display:block;touch-action:pan-y;cursor:grab}
+.key{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;pointer-events:none;font-weight:600;font-size:15px}.blue{color:light-dark(#a8590a,#ffb15c)}.green{color:var(--cell)}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0}dt{color:var(--soft);font-size:14px}dd{margin:0;font-weight:640;font-stretch:108%;font-size:clamp(19px,2vw,26px);font-variant-numeric:tabular-nums}
 #signals{width:100%;height:198px;display:block}
-.legend{font-size:14px;color:var(--muted)}
-.blue{color:var(--blue)}.green{color:var(--lime)}
-.wide{display:grid;gap:32px}
-.bars{display:grid;gap:24px}
-.track{background:#293336;height:9px;margin-top:7px}
-.track i{display:block;height:100%;background:var(--lime)}
-.track.old i{background:var(--blue)}
-.big{font-size:clamp(60px,8vw,116px);color:var(--lime);line-height:1;letter-spacing:-.07em}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:5%}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:16px}
-td,th{border-bottom:1px solid var(--line);padding:13px 4px;text-align:right}th:first-child{text-align:left}thead{color:var(--muted)}
-details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600;padding:8px 0}details p{margin-top:10px}
-footer{border-top:1px solid var(--line);padding-bottom:42px}
-@media(max-width:850px){.grid,.pair{grid-template-columns:1fr;gap:28px}.stack{gap:15px}#view{height:clamp(290px,43svh,470px)}header{font-size:13px}#replay{padding-top:18px}h1{font-size:clamp(44px,10vw,74px)}.controls{padding:7px}.controls button{font-size:13px}.key,dt,small{font-size:10px}table{font-size:14px}.switch button{padding:8px}.intro p{font-size:16px}}
-
-#motion{padding:24px 0 40px}
-#motion h1{font-size:clamp(38px,5vw,76px)}
-#motion nav{justify-content:start;gap:10px 24px;font-size:15px}
-.wall{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;background:#080d10}
-.wall button{border:0;padding:0 0 9px;background:radial-gradient(ellipse at 50% 40%,#324351,#111b22);overflow:hidden;border-radius:0;position:relative;color:#fff}
-.wall button:is(:hover,:focus-visible){box-shadow:inset 0 0 0 2px var(--lime)}
-.wall canvas{display:block;width:100%;height:clamp(124px,18vh,212px)}
-.wall.focus{grid-template-columns:1fr}
-.wall.focus canvas{height:clamp(310px,48vh,540px)}
-.wall[data-count="2"]{grid-template-columns:repeat(2,1fr)}
-.wall[data-count="3"]{grid-template-columns:repeat(3,1fr)}
-.wall:is([data-count="2"],[data-count="3"]) canvas{height:clamp(210px,34vw,375px)}
-.deck{display:grid;gap:10px}
-.deck .controls{border-radius:5px}
-.deck input{flex-basis:105px}
-.deck .switch{flex-wrap:wrap}
-.deck .switch button{flex:1 1 110px}
-.deck .legend{min-height:26px}
-.deck button[hidden]{display:none}
-#inventory{padding:18px 0}
-@media(max-width:850px){
-.wall{grid-template-columns:repeat(3,1fr)}
-.wall button{font-size:12px}
-.wall canvas{height:clamp(92px,27vw,154px)}
-.deck .controls button{padding:6px 9px}
-.deck .switch button{flex-basis:40%;font-size:13px}
-#motion nav{gap:8px 16px;font-size:14px}
-#motion{padding-top:14px}
-}
-.wall[data-count="5"]{grid-template-columns:repeat(5,1fr)}
-@media(max-width:850px){.wall[data-count="5"]{grid-template-columns:repeat(2,1fr)}.wall[data-count="5"] button:last-child{grid-column:1/-1}}
-.study{display:grid;grid-template-columns:1.36fr 1fr;align-items:center;gap:4%}
-.film{min-width:0;background:#10191d;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.screens{display:flex;gap:1px;background:#091012}
-.screens canvas{display:block;flex:1;min-width:0;width:100%;height:clamp(340px,50vh,560px);background:radial-gradient(ellipse at 48% 38%,#384c59,#101b22 75%)}
-.film .legend{padding:10px 14px;font:12px ui-monospace,monospace;color:var(--lime)}
-.film .controls{flex-wrap:nowrap}
-.film .controls button{white-space:nowrap}
-.film .controls input{min-width:25px}
-#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-#choices button{padding:7px 3px;font-size:13px}
-#skilltitle{font-size:clamp(30px,3.2vw,50px)}
-#fleet{scroll-margin-top:16px}
-#loadtest .pair p{margin:10px 0}
-@media(max-width:850px){
-.study{grid-template-columns:1fr;gap:18px}
-.study .stack{gap:12px}
-.screens canvas{height:clamp(235px,36svh,360px)}
-#paired canvas{height:clamp(180px,54vw,340px)}
-.film .legend{font-size:11px;padding:9px 8px}
-#choices button{font-size:12px}
-}
+.wall{display:grid;grid-template-columns:repeat(6,1fr);gap:1px}.wall button{border:0;border-radius:0;background:none;padding:0 0 10px;overflow:hidden}.wall button:is(:hover,:focus-visible){background:color-mix(in oklab,var(--cell) 16%,transparent)}.wall canvas{display:block;width:100%;height:clamp(124px,18vh,212px)}.wall.focus{grid-template-columns:1fr}.wall.focus canvas{height:clamp(310px,48vh,540px)}.wall[data-count="2"]{grid-template-columns:repeat(2,1fr)}.wall[data-count="3"]{grid-template-columns:repeat(3,1fr)}.wall[data-count="5"]{grid-template-columns:repeat(5,1fr)}.wall:is([data-count="2"],[data-count="3"]) canvas{height:clamp(210px,34vw,375px)}
+.deck{display:grid;gap:10px}.deck .controls{padding:0}
+.screens{display:flex}.screens canvas{display:block;flex:1;min-width:0;width:100%;height:clamp(340px,54vh,600px)}#paired canvas{height:clamp(240px,44vh,480px)}.film .legend{padding:10px 14px;color:var(--ink);font-variant-numeric:tabular-nums}
+#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#choices button{padding:0 4px;font-size:14px}#skilltitle{font-size:clamp(26px,3vw,40px)}
+.bars{display:grid;gap:18px}.track{background:var(--line);height:8px;border-radius:4px;margin-top:7px;overflow:hidden}.track i{display:block;height:100%;background:var(--cell)}.track.old i{opacity:.55}.bars .legend{color:var(--ink);font-size:16px}
+.big{white-space:nowrap;font-size:clamp(56px,6.2vw,88px);font-stretch:118%;font-weight:700;color:var(--hot);line-height:.95;letter-spacing:-.05em}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:16px}td,th{border-bottom:1px solid var(--line);padding:12px 4px;text-align:right;font-weight:450}th:first-child{text-align:left}thead{color:var(--soft)}#impact tbody tr:last-child *,.win *{font-weight:680}
+details{border-top:1px solid var(--line);padding:4px 0}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:580;min-height:48px;display:flex;align-items:center}details p{margin:0 0 14px}
+.chart{display:grid;gap:8px}.chart svg{width:100%;height:auto;display:block;overflow:visible}.chart text{font:500 13px Archivo,system-ui;fill:var(--soft)}.chart .v{fill:var(--ink);font-weight:640}.chart .hit{fill:transparent}.chart g:hover .hit,.chart g:focus .hit{fill:color-mix(in oklab,var(--cell) 12%,transparent)}.keys{display:flex;gap:18px;font-size:15px;flex-wrap:wrap}.keys span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--k);margin-right:7px;vertical-align:-1px}.chart output{min-height:1.5em;font-size:15px;color:var(--soft)}
+footer{margin:clamp(60px,9vw,110px) auto 0;width:min(92%,1160px);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0 34px;border-top:1px solid var(--line);font-size:15px}
+@media(max-width:850px){.grid,.pair,.study{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(3,1fr)}.wall button{font-size:13px}.wall canvas{height:clamp(92px,27vw,154px)}.wall[data-count="5"]{grid-template-columns:repeat(2,1fr)}.wall[data-count="5"] button:last-child{grid-column:1/-1}.screens canvas{height:clamp(260px,42svh,400px)}#paired canvas{height:clamp(200px,58vw,360px)}#view{height:clamp(300px,44svh,470px)}.switch button{padding:0 10px;font-size:14px}table{font-size:15px}.deck .switch button{flex-basis:30%}}
 </style>
 </head>
-<body>
-<header><a href="../../#projects">← Pablo Martinez Pancorbo</a><a class="cta" href="../live/">Open the lab →</a></header>
+<body class="reading">
+<lab-nav current="notes"></lab-nav>
 <main>
-<section id="motion" class="stack">
-<span class="label">Robotics Lab / Field notes &nbsp; · &nbsp; MuJoCo</span>
-<h1>Robots in motion.</h1>
-<nav><a href="#machines">Arms, vehicles &amp; flight ↓</a><a href="#fleet">12 walkers ↓</a><a href="#loadtest">8 kg recovery ↓</a><a href="#dexterity">Dexterous hands ↓</a><a href="#replay">Neural control ↓</a></nav>
-<div class="study">
-<div class="film" id="skills">
-<div class="screens"><canvas aria-label="Unitree G1 recorded movement"></canvas></div>
-</div>
-<div class="stack">
-<span class="label">Unitree G1 / Motion tracking</span>
-<h2 id="skilltitle">Double spin kick</h2>
-<div id="choices"></div>
+<div class="head"><a href="../../#projects">Pablo Martinez Pancorbo</a><a class="button go" href="../live/">Open the lab</a></div>
+<div class="stack" style="padding-top:14px"><h1>Robots in motion</h1>
+<p class="lead">I could keep a simulated robot upright for an hour. Then I made its motors a little late, and it fell. These are my notes on what happened when I stopped testing robots in a perfect world.</p></div>
+<section style="padding-top:34px"><div class="study">
+<div class="film" id="skills"><div class="screens"><canvas aria-label="Unitree G1 recorded movement"></canvas></div></div>
+<div class="stack"><h2 id="skilltitle">Double spin kick</h2><div id="choices"></div>
 <p id="insight">At 2.85 s the right ankle reaches 1.315 m. Slow the replay and watch the supporting foot as the torso turns.</p>
-<a id="rerun" href="../live/">Run this test in the lab →</a>
+<a id="rerun" href="../live/">Run this test in the lab</a></div></div>
+<p class="caption" style="margin-top:16px">A neural network follows a target motion while the motors are late, weak and read by noisy sensors. Then the walking network takes over again. These are replays, one picture every 50 ms. The lab calculates the same moves live.</p></section>
+
+<section class="grid" id="replay"><div class="stack"><h2>Learning to fall</h2>
+<p>I pushed a Unitree G1 from four sides and ran every push twice. In the second run another network takes control while the robot is still falling. Watch its arms.</p>
+<label>Push direction <select id="direction" disabled><option>Forward</option><option>Left</option><option>Backward</option><option>Right</option></select></label>
+<div class="switch" role="group" aria-label="Run to inspect"><button id="walk" aria-pressed="false">Walking only</button><button id="rise" aria-pressed="true">With recovery</button></div>
+<dl><div><dt>Pelvis height</dt><dd id="height"></dd></div><div><dt>Motor work</dt><dd id="work"></dd></div><div><dt>Hardest on the head</dt><dd id="peak"></dd></div></dl></div>
+<figure class="stack">
+<div class="stage">
+<canvas id="view" aria-label="Recorded G1 simulation. Drag horizontally to orbit the robot."></canvas>
+<div class="key"><span>G1 / MuJoCo</span><span class="green" id="phase"></span></div>
+<div class="controls"><button id="play">Play</button><input id="time" type="range" min="0" max="148" value="42" aria-label="Replay time"><output id="clock"></output><button id="speed" aria-pressed="false">½ speed</button></div>
 </div>
+<figcaption>Drag to rotate, and switch runs at any moment. The push of 66.7 N·s begins at 1.60 s and lasts 0.1 s. Forces are averaged over 10 ms.</figcaption>
+</figure>
+</section>
+
+<section class="grid" id="policy"><div class="stack"><h3>Who takes over?</h3><p>V. Aravindakshan’s walking network turns body motion, joints and an order into targets for the motors. When the robot tilts too far, the recovery network decides how to move until the walker can go on. This picture follows the replay above.</p></div>
+<div class="stack"><div class="legend"><strong id="active"></strong><span id="stamp"></span></div>
+<canvas id="signals" aria-label="First sixteen values in each network layer for the selected replay frame"></canvas>
+<div class="legend"><span class="blue">− Negative</span><span>Near zero</span><span class="green">+ Positive</span></div>
+<div class="controls"><button data-frame="38">Before push</button><button data-frame="50">2.04 s</button><button data-frame="75">3.04 s</button><button data-frame="110">After</button></div>
+<p id="joint" class="caption"></p><p class="caption">The first 16 values of each layer at the latest decision. Strong colours are large values.</p></div></section>
+
+<section class="grid"><div class="stack"><h2>Start halfway through a fall</h2>
+<p>The older routine waited until the G1 lay still. To teach it to catch itself I took ovc24’s network <b>getup_v8</b>, collected 1,487 falls from the simulated walker, and let it practise from the middle of them: 5.7 million decisions with Proximal Policy Optimisation.</p></div>
+<figure class="stack"><h3>Back on its feet, of 40 knockdowns</h3><div class="switch" id="walkers3"><button aria-pressed="true">Aravindakshan</button><button aria-pressed="false">Deshpande</button><button aria-pressed="false">Unitree</button></div>
+<div class="bars" aria-live="polite">
+<div><div class="legend">Walk only <b>0 / 40</b></div><div class="track"></div></div>
+<div><div class="legend">Wait, then stand <b id="score">31 / 40</b></div><div class="track old"><i id="bar" style="width:77.5%"></i></div></div>
+<div><div class="legend">Catch and rise <b>40 / 40</b></div><div class="track"><i style="width:100%"></i></div></div>
 </div>
-<p class="caption">I ran each motion in MuJoCo with motor delay, sensor noise and reduced motor strength. A neural controller tracks a target motion and the walking policy takes over again at the end. The replays sample the resulting body positions every 50 ms. The crawl uses a separate set of policies.</p>
-<p id="machines">New in the lab: a <a href="../live/#arm">UR5e arm</a> that stacks boxes and a <a href="../live/#fly">Crazyflie drone</a> in the wind, both calculated live on your device.</p>
-<h2>One command, twelve bodies.</h2>
+<figcaption>Ten of the 40 were never used while training. All three walkers passed those ten with the new network. They share the same cases, so the three scores are not independent.</figcaption></figure></section>
+
+<section class="grid" id="impact"><div class="stack"><strong class="big">22 of 48</strong><p class="lead">It got up every time. In 22 of 48 falls its head still hit the floor.</p><p>Catching the fall saved the head more often, and the arms paid for it. All 16 of the hardest pushes still drove the head into the ground. Since then the lab measures every landing, not just whether the robot got up.</p></div>
+<div class="stack"><table><thead><tr><th>Response</th><th>Got up</th><th>Head hits</th><th>Arms</th></tr></thead>
+<tbody><tr><th>Keep walking</th><td>0</td><td>43</td><td>1,931 N</td></tr>
+<tr><th>Go limp</th><td>0</td><td>39</td><td>1,434 N</td></tr>
+<tr><th>Wait, then stand</th><td>8</td><td>47</td><td>1,513 N</td></tr>
+<tr><th>Catch and rise</th><td>48</td><td>22</td><td>2,187 N</td></tr></tbody></table><p class="caption">48 falls for each response, same walker. Arm forces are medians of the hardest 10 ms. The stiffness of the floor is assumed, so compare the numbers and do not take them literally.</p></div></section>
+
+<section class="stack" id="loadtest"><h2>Same push, same 8 kg pack</h2><p>Both robots carry 8 kg on their back and get the same push. One recovers the usual way. The other was trained to push itself up from its front.</p>
+<div class="film" id="paired"><div class="screens"><canvas aria-label="Standard recovery"></canvas><canvas aria-label="Front push-up recovery"></canvas></div></div>
+<div class="pair"><div class="stack"><h3>Usual recovery</h3><p>Ends on the floor, its pelvis 12 cm up.</p><a id="standard" href="../live/">Run it</a></div><div class="stack"><h3>Front push-up</h3><p>Ends standing, its pelvis at 74 cm.</p><a id="prone" href="../live/">Run it</a></div></div>
+<p class="caption">I chose 2.5 N·s per kilogram because it shows a difference. With harder pushes, 3 and 3.5, the usual recovery also stood up. One example is not a success rate.</p></section>
+
+<section class="stack" id="machines"><h2>One command, twelve bodies</h2><p>Five of the six robot dogs here borrow their brain. I scaled the Go1’s network to their leg length and weight, with no new training. Spot is four times heavier and walks with it.</p>
 <div class="deck" id="fleet">
 <div class="switch" id="modes"><button aria-pressed="true">12 walkers</button><button aria-pressed="false">Roll &amp; recover</button></div>
 <div class="legend"><strong>Select one to enlarge</strong><output></output></div>
@@ -141,152 +106,52 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <div class="switch"><button data-t="75">Forward</button><button data-t="212">Turn</button><button data-t="270">Side push</button><button data-t="355">Sidestep</button><button data-t="460">Reverse</button></div>
 <div class="legend"><span class="info">Loading recorded poses…</span><a href="../live/">Control a robot →</a></div>
 </div>
-<div id="rollnote" hidden><p>At one second, a lateral push 30 cm above the body origin rolls the robots over. Each uses its own recovery network. I used the cross-entropy method to find leg poses that could initiate a roll, then trained the networks to imitate the poses and practise on simulated falls.</p>
-<p class="caption">These five recordings use a mass-scaled impulse of 2.8 N·s per kilogram. In a separate 40-case benchmark, Go1 and A1 passed 40 cases, Go2 passed 39, Barkour passed 38 and ANYmal C passed 36. Spot has a walking policy only.</p></div>
-<div id="walknote"><p>Can a walking policy transfer between bodies? I scaled the Unitree Go1 policy to five other quadrupeds. Watch Spot and ANYmal as the forward command changes to a turn. Each camera follows its own robot, with the floor grid fixed in space.</p>
-<p class="caption">Five seconds of simulation per robot. Forward speed commands are 0.55 m/s for bipeds and 0.85 m/s for quadrupeds. A lateral impulse at 2.65 s scales with body mass. The labels show commands and disturbances. The Fourier N1 falls near the end of the sequence.</p>
-</div><details id="inventory"><summary>All 35 model entries in the research lab</summary>
+<div id="rollnote" hidden><p>A push above the middle rolls the dogs over, and each gets up with its own network. Of 40 falls, Go1 and A1 got up from 40, Go2 from 39, Barkour from 38 and ANYmal C from 36.</p></div>
+<div id="walknote"><p class="caption">Five seconds, the same orders and the same push in proportion to weight. The Fourier N1 falls near the end.</p></div><details id="inventory"><summary>All 35 model entries in the research lab</summary>
 <p><b>Two legs</b> · Unitree G1 (two models), H1, Apollo, TALOS, T1, N1, Adam Lite, OP3, ToddlerBot, Berkeley Humanoid and Cassie.</p>
 <p><b>Four legs</b> · Go1, Go2, A1, Spot, ANYmal C and Barkour.</p>
 <p><b>Arm and mobile platforms</b> · SO-101, Panda, FR3, UR5e, iiwa, xArm7, Gen3, Z1, ALOHA, Stretch and TidyBot.</p>
 <p><b>Hands</b> · Allegro, Dex5-S, Sharpa Wave, Aero, Shadow and LEAP.</p>
-<p>The original comparison covers 12 walkers and six hands in the browser. The machine gallery above adds UR5e and Crazyflie 2 recordings and a separate Madrid Libre relay. The full arm disturbance tests run in Python.</p></details>
-<h3>When does walking become running?</h3>
-<p>I increase the speed command in eight steps and check two things separately. Can the robot keep up? Do both feet leave the ground together? Then I add a sideways push six seconds into a fast run to see whether it can keep its balance.</p>
-<nav><a id="ladder" href="../live/">Run the speed ladder →</a><a id="shove" href="../live/">Push at speed →</a></nav>
-</section>
-<section class="stack" id="relay">
-<span class="label">Control / Four platforms</span>
-<h2>Can one parcel make it across town?</h2><p>I brought the arm, delivery rover, four electric cars and three aircraft over from Madrid Libre. The car selector also includes a simplified Khronos Car Concept. These are visual models. Changing the body keeps the relay controller and its assumptions fixed. For a model-specific comparison, try the UR5e and Crazyflie recordings in the <a href="#machines">machine gallery</a>.</p>
-<p>Guide a robot arm onto a parcel, wait for a pedestrian with a six-wheel rover, steer a car through a bend and land a drone on a rooftop. Each stage starts after the previous one succeeds.</p>
-<nav><a href="../live/#relay/arm">Arm →</a><a href="../live/#relay/rover">Rover →</a><a href="../live/#relay/car">Car →</a><a href="../live/#relay/drone">Drone →</a></nav>
-<p>For each platform I kept the steering or positioning controller fixed and let a Q-table learn how fast to move. After 160 episodes the lab compares both controllers on the same 12 unseen trials. Check the completion count first. A low average time can hide a missed delivery.</p>
-<p class="caption">These are simplified browser models with abstract handoffs. The MuJoCo studies use separate models and policies.</p>
-</section>
-<section class="stack" id="wheel-work">
-<span class="label">Parcel relay / Wheel motors</span>
-<h2>What does a heavier parcel cost?</h2>
-<p>I changed the parcel from 250 g to 20 kg and repeated the same route. The rover needed 70.5 J of positive drive work with the small parcel and 117.4 J with the heavy one. Delivery time rose from 8.08 to 9.64 seconds. The car went from 923.4 to 1,021.8 J.</p>
-<nav><a href="../live/#relay/rover/?kg=0.25">Try 250 g →</a><a href="../live/#relay/rover/?kg=20">Try 20 kg →</a><a href="../live/#relay/car/?kg=20">Compare the car →</a></nav>
-<p class="caption">Seed 431 · 25% disturbance · automatic feedback. These are single simulated runs. Drive work measures positive force along the path, excluding steering and electrical losses. I used <a href="https://www.pololu.com/product/4745">Pololu 37D</a> and <a href="https://docs.revrobotics.com/brushless/neo/v1.1/neo-v1">REV NEO</a> motor specifications. Chassis mass, grip and operating caps are assumptions. The 20 kg case tests the model and does not represent a rated load.</p>
-</section>
-<section class="stack" id="payload">
-<span class="label">Parcel relay / Torque and thrust</span>
-<h2>Where does the delivery fail?</h2>
-<p>The first limit appears at the workbench. With a 250 g parcel the arm finished in 8.16 s. Its busiest joint reached 1.59 N·m. At 500 g the gripper still reached the parcel, but at 2.68 s the shoulder needed more torque than the model could supply to hold it.</p>
-<nav><a href="../live/#relay/arm/?kg=0.25">Lift 250 g →</a><a href="../live/#relay/arm/?kg=0.5">Try 500 g →</a></nav>
-<p>In flight the controller can compensate for extra weight by increasing thrust. At 250 g and 800 g the drone landed in the same 7.72 s. The difference shows up in the power calculation. Ideal induced energy rose from 1.15 to 1.52 kJ. That estimate excludes electrical losses and cannot predict battery life.</p>
-<nav><a href="../live/#relay/drone/?kg=0.25">Fly 250 g →</a><a href="../live/#relay/drone/?kg=0.8">Fly 800 g →</a></nav>
-<details><summary>What came from hardware specifications?</summary><p>I used <a href="https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/">ROBOTIS XM430-W350</a> stall torque and free speed at 12 V. I chose a lower 1.85 N·m operating cap and reduced it further under disturbance. The arm stops on a static overload. It does not simulate a slipping gripper.</p>
-<p>The <a href="https://www-v1.dji.com/e800/spec.html">DJI E800</a> data gives 2.1 kgf maximum thrust per rotor at 25 V at sea level, with a recommended takeoff mass of 800 g per rotor. I assumed a 2.4 kg empty quadcopter. That leaves 800 g of payload at the recommended mass. These are custom models, with no hardware validation.</p></details>
-<p class="caption">Automatic feedback · seed 431 · 25% disturbance. These examples isolate individual stages. The full relay stops at the first failed handoff.</p>
-</section>
-<section class="stack" id="loadtest">
-<span class="label">Unitree G1 / Loaded recovery</span>
-<h2>Same push. Same 8 kg pack.</h2>
-<p>At two seconds I pushed the G1 forward for 100 ms. Both runs carry the same extra mass on the back. Watch where the hands land as the two recovery policies take over.</p>
-<div class="film" id="paired"><div class="screens"><canvas aria-label="Standard recovery"></canvas><canvas aria-label="Front push-up recovery"></canvas></div></div>
-<div class="pair"><div><h3>Standard recovery</h3><p>The G1 ends the trial on the floor. Its pelvis is 12 cm above the ground.</p><a id="standard" href="../live/">Run standard recovery →</a></div>
-<div><h3>Front push-up</h3><p>The G1 pushes up from its front and finishes standing, with its pelvis at 74 cm.</p><a id="prone" href="../live/">Run front push-up →</a></div></div>
-<p class="caption">I chose a push of 2.5 N·s per kg of unloaded robot mass because it exposed a difference. At 3 and 3.5 N·s/kg the standard policy also finished with its pelvis above 70 cm. A harder push can change the landing pose. These examples cannot establish a success rate. The pack is modelled as added mass and has no visible shell.</p>
-</section>
-<section id="dexterity" class="stack">
-<span class="label">Manipulation / Six hands</span><h2>Keep the pen moving.</h2>
+<p>Twelve walkers, the UR5e and the Crazyflie 2 run live in the browser. The others run in the Python lab.</p></details>
+<nav class="go-to"><a class="button" id="ladder" href="../live/">Make it run</a><a class="button" id="shove" href="../live/">Push it while it runs</a><a class="button" id="nearby" href="../live/">Let it fall next to a person</a></nav></section>
+
+<section id="arm"><div class="grid"><div class="stack"><h2>The stop comes after the hit</h2>
+<p>The UR5e in the lab stacks boxes. It compares what its motors do with what its own model expects, and stops when something pushes back. So I put a hand in its way.</p>
+<p>Setting the stop as low as 30 N hardly changed the first hit. By the time the robot feels it, it has already happened. Going slower is what made the hit softer: <b>40 N at 18°/s, 282 N at 180°/s</b>.</p>
+<p>The same sense explains another failure. Hide the weight of a 5 kg box from the robot and its cup hangs 12.5 mm too low, while it feels 48 N that it cannot explain.</p>
+<nav class="go-to"><a class="button go" href="../live/#arm/?hand=1&speed=1&stop=30">Put a hand in the way</a><a class="button" href="../live/#arm/?kg=5&told=0&stop=40">Hide the weight</a></nav></div>
+<figure class="chart" id="hitchart"><h3>Hardest force on the hand, by joint speed</h3></figure></div></section>
+
+<section id="fly"><div class="stack"><h2>A 27 gram drone runs out of pull</h2><p>I gave the Crazyflie four separate rotors, each 45 ms late, and hung a load on a string. It carries 30 g, more than its own weight, with its hardest rotor at 97% of what it has. At 33 g it cannot get off the string. Wind is different: the rotors have plenty left, but it has to lean so far that it starts to drift away.</p></div>
+<div class="pair" style="margin-top:26px"><figure class="chart" id="loadchart"><h3>Hardest rotor, % of its limit</h3></figure><figure class="chart" id="windchart"><h3>Average distance from its place, cm</h3></figure></div>
+<nav class="go-to" style="margin-top:18px"><a class="button go" href="../live/#fly/?grams=30">Carry 30 g</a><a class="button" href="../live/#fly/?wind=6&gust=.3">Fly in 6 m/s</a><a class="button" href="../live/#fly/?path=eight&pace=2.5">Figure of eight, too fast</a></nav>
+<p class="caption" style="margin-top:14px">Mean of eight runs of 14 s with 30% gusts. Mass and inertia come from MuJoCo Menagerie. Rotor lag, drag and the largest thrust are typical values, not measurements of this drone.</p></section>
+
+<section class="stack" id="dexterity"><h2>Keep the pen moving</h2><p>Playing back a recorded motion gives the fingers no way to correct a slip. The planner looks at the pen and tries 64 small changes, 25 times a second. Over 20 tests it kept the pen for 3.36 s (median), against 0.29 s for the playback. Only two runs lasted all six seconds.</p>
 <div class="deck" id="hands">
 <div class="switch"><button aria-pressed="true">Spin a pen</button><button>Roll a can</button><button>Resist a tug</button><button>Copy a person</button></div>
 <div class="wall"></div>
 <div class="controls"><button>Play</button><input type="range" aria-label="Hand replay time" min="0" max="599" value="110"><output></output><button aria-pressed="false">½ speed</button><button hidden>Compare</button></div>
 <p class="info">Loading hand recordings…</p>
 </div>
-<p>Playing back a recorded motion gives the fingers no way to correct a slip. The planner tests 64 small adjustments 25 times per second. Across 20 tests it kept the pen for a median of 3.36 seconds, versus 0.29 seconds for playback. Only two planned runs lasted all six seconds.</p>
-<a href="../hands.html">Inspect the hand experiments →</a>
-</section>
-<section class="grid" id="replay">
-<div class="stack intro">
-<span class="label">Recovery / Unitree G1</span>
-<h2>Learning to fall.</h2>
-<p>I pushed a simulated Unitree G1 in four directions. For each direction I ran the same test twice. In the second run, a neural network took control while the robot was still falling. Watch what happens to its arms.</p>
-<label>Push direction <select id="direction" disabled style="color:inherit;background:#182327;padding:10px;font:inherit">
-<option>Forward</option><option>Left</option><option>Backward</option><option>Right</option>
-</select></label>
-<div class="switch" role="group" aria-label="Run to inspect"><button id="walk" aria-pressed="false">Walking only</button><button id="rise" aria-pressed="true">With recovery</button></div>
-<dl><div><dt>Pelvis height</dt><dd id="height"></dd></div><div><dt>Motor work</dt><dd id="work"></dd></div><div><dt>Head peak</dt><dd id="peak"></dd></div></dl>
-<nav><a href="#policy">Inside the network ↓</a><a href="#impact">Landing tests ↓</a></nav>
-</div>
-<figure class="stack">
-<div class="stage">
-<canvas id="view" aria-label="Recorded G1 simulation. Drag horizontally to orbit the robot."></canvas>
-<div class="key"><span>G1 / MuJoCo</span><span class="green" id="phase"></span></div>
-<div class="controls"><button id="play">Play</button><input id="time" type="range" min="0" max="148" value="42" aria-label="Replay time"><output id="clock"></output><button id="speed" aria-pressed="false">½ speed</button></div>
-</div>
-<figcaption>Drag to rotate. Switch runs at any frame. A 66.7 N·s push begins at 1.60 s and lasts 100 ms. The readouts show cumulative positive motor work and the highest head contact force so far, averaged over 10 ms.</figcaption>
-</figure>
-</section>
-<section id="policy" class="grid">
-<div class="stack"><span class="label">01 / Neural control</span><h2>Who takes over?</h2>
-<p>V. Aravindakshan’s walking network turns body motion, joint state and a movement command into joint targets. A tilt threshold triggers the handover. The recovery network then chooses how to move the body until the walker can take over again.</p>
-<p>The simulator calculates what happens when those commands meet gravity, friction and the floor. The next observation closes the loop.</p>
-</div>
-<div class="stack">
-<div class="legend"><strong id="active"></strong><span id="stamp"></span></div>
-<canvas id="signals" aria-label="First sixteen values in each network layer for the selected replay frame"></canvas>
-<div class="legend"><span class="blue">− Negative</span><span>Near zero</span><span class="green">+ Positive</span></div>
-<div class="controls"><button data-frame="38">Before push</button><button data-frame="50">2.04 s</button><button data-frame="75">3.04 s</button><button data-frame="110">After</button></div>
-<p id="joint" class="caption"></p>
-<p class="caption">Each row shows the first 16 values at the latest policy decision. Row labels give full layer widths. Colour intensity uses tanh to compress large values. The output row shows raw network values before conversion to motor targets.</p>
-<a href="#replay">Return to the synchronised replay ↑</a>
-</div>
-</section>
-<section class="grid">
-<div class="stack"><span class="label">02 / Deep reinforcement learning</span><h2>Start halfway through a fall.</h2>
-<p>My first balance experiments came from a physics game. I could keep a simulated robot upright for an hour, then watch it fall when I delayed its motors. That made me want to test the moments a controller struggles with.</p>
-<p>The older recovery routine waited for the G1 to settle. To teach it to catch itself, I started with ovc24’s pretrained <b>getup_v8</b> and collected 1,487 falls from the simulated walker.</p>
-<p>I fine-tuned that network using Proximal Policy Optimisation (PPO). Across 5.7 million decisions, PPO made actions with better than expected returns more likely, while limiting the incentive for large policy changes.</p></div>
-<figure class="stack">
-<h3>Back on its feet</h3>
-<p>Each walking policy faced the same 40 knockdowns. Change the walker to compare recovery strategies.</p>
-<div class="switch" id="walkers3"><button aria-pressed="true">Aravindakshan</button><button aria-pressed="false">Deshpande</button><button aria-pressed="false">Unitree</button></div>
-<div class="bars" aria-live="polite">
-<div><div class="legend">Walk only <b>0 / 40</b></div><div class="track"></div></div>
-<div><div class="legend">Wait, then stand <b id="score">31 / 40</b></div><div class="track old"><i id="bar" style="width:77.5%"></i></div></div>
-<div><div class="legend">Catch and rise <b>40 / 40</b></div><div class="track"><i style="width:100%"></i></div></div>
-</div>
-<figcaption>Fall-and-rise suite · Ten cases were held out. All three combinations with the new recovery policy passed those ten. The walkers share the same cases, so the three scores are correlated.</figcaption>
-</figure>
-</section>
-<section class="stack"><span class="label">Contact / Bystanders</span><h2>Who else is within reach?</h2><p>A recovery can succeed while an outstretched arm hits someone nearby. I added simplified bodies for an adult, a child and a dog. The lab records contact timing and force. These shapes cannot predict injury or establish a safe distance.</p><a id="nearby" href="../live/">Inspect a simulated fall near a bystander →</a></section>
-<section class="grid" id="impact">
-<div class="stack"><span class="label">03 / Contact mechanics</span><h2>What did it hit on the way down?</h2>
-<p>In a separate landing test I varied push strength and direction while the robot stood or walked. Catching the fall reduced head strikes. The arms took a higher median peak force.</p>
-<p>All 16 of the hardest pushes still drove the head into the floor. That changed what I wanted to measure alongside recovery.</p></div>
-<div class="stack">
-<strong class="big">22 / 48</strong><p>Head strikes despite 48 successful recoveries.</p>
-<table><thead><tr><th>Response</th><th>Got up</th><th>Head hits</th><th>Arms</th></tr></thead>
-<tbody><tr><th>Keep walking</th><td>0</td><td>43</td><td>1,931 N</td></tr>
-<tr><th>Go limp</th><td>0</td><td>39</td><td>1,434 N</td></tr>
-<tr><th>Wait, then stand</th><td>8</td><td>47</td><td>1,513 N</td></tr>
-<tr><th>Catch and rise</th><td>48</td><td>22</td><td>2,187 N</td></tr></tbody></table>
-<p class="caption">48 trials per response with the same walker. Arm forces are medians of 10 ms averaged peaks, rounded to the nearest newton. Floor stiffness is assumed. Use the forces for comparison only.</p></div>
-</section>
-<section class="wide">
-<span class="label">04 / Generalisation</span><h2>The improvement I left out.</h2>
-<div class="pair">
-<div class="stack"><h3>Four fixes, two new impacts</h3><p>I ran 4.5 million more training decisions with a larger penalty for impacts. Head strikes fell from 22 to 20. Four disappeared, two new ones emerged, and the paired test gave p = 0.69. The candidate also lost three previously successful recoveries on the 40-case suite with motor limits enabled. I kept the earlier policy.</p></div>
-<div class="stack"><h3>What a phone can learn</h3><p>The live lab uses the cross-entropy method to try small balance corrections while keeping the neural network fixed. With a 40 ms motor delay, one correction lifted the score from 6 to 23 passes on 24 unseen variations. On the wider standing test it fell from 87 to 78 out of 100.</p><a href="../live/">Try a delay in the live lab →</a></div>
-</div>
-</section>
-<section class="grid">
-<div class="stack"><span class="label">05 / Evidence</span><h2>Where simulation ends.</h2>
-<p>These experiments use MuJoCo. Some policies receive exact simulated velocity. Contacts can compress, and the motor model leaves out heat and gear play. I haven’t tested the results on a physical G1.</p>
-<p>Next I want to repeat training with different seeds, compare the rankings in another physics engine and freeze predictions before hardware trials.</p></div>
-<div class="stack">
-<details><summary>How the motion replays were made</summary><p>I used the lab’s Unitree G1 in MuJoCo 4.2.0 with a 2 ms physics step. The spin kick uses the mjlab tracker and a MimicKit motion. Dance 102 uses the G1 dance pipeline. The other eight moves use the general motion tracker from Chen et al. (2025). The two jump targets come from physics calculations. Each test starts from standing, with the move requested at 1.5 s. The controls above replay sampled poses. The lab links run the controllers again.</p></details>
-<details><summary>Reproduce the four directional pushes</summary><p>These eight illustrative replays were recorded separately from both test suites. Use the lab’s G1 model and Aravindakshan walking policy, flat ground, a 0.45 m/s forward command and published motor limits. Apply a force in the selected direction of about 667 N for 0.10 s at 1.60 s. Repeat with g1-rise enabled.</p><p>MuJoCo 4.2.0 · 25 recorded frames per second. Each frame stores body poses, actuator readings and a sample of the most recent neural pass. Motor work excludes braking and electrical losses.</p></details>
-<details><summary>Run a comparison yourself</summary><p>Open the lab, select the G1 and set a push. Use “Compare all its controllers” to hold the test conditions constant. Change the ground and repeat. Check whether the same controller still wins.</p></details>
-<nav><a href="../">G1 results →</a><a href="../hands.html">Hand experiments →</a><a href="../licences.txt">Credits and licences →</a></nav>
-</div>
-</section>
+<a href="../hands.html">See all six hands</a></section>
+
+<section class="grid" id="relay"><div class="stack"><h2>One parcel, four machines</h2><p>An arm puts a parcel on a rover, the rover meets a car, the car meets a drone, and the drone lands on a roof. The arm is the first to give up: it lifts 350 g, and at 400 g its shoulder can no longer hold the weight. The rover carries 20 kg, for 117 J instead of 71.</p>
+<nav class="go-to"><a class="button go" href="../live/#relay">Send a parcel</a><a class="button" href="../live/#relay/arm/?kg=0.4">Give the arm 400 g</a><a class="button" href="../live/#relay/rover/?kg=20">Give the rover 20 kg</a></nav><p class="caption">These four are simplified models written for teaching, not MuJoCo. Motor figures come from data sheets for the <a href="https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/">XM430</a>, <a href="https://www.pololu.com/product/4745">Pololu 37D</a>, <a href="https://docs.revrobotics.com/brushless/neo/v1.1/neo-v1">REV NEO</a> and <a href="https://www-v1.dji.com/e800/spec.html">DJI E800</a>. Weights and grip are assumed.</p></div>
+<div class="stack"><h3>Can it learn a better pace?</h3><p>A table of 24 numbers learns how fast to go. Both controllers then take the same 12 new trials.</p>
+<table><thead><tr><th>Delivered, of 12</th><th>Feedback</th><th>Learned</th></tr></thead><tbody><tr><th>Arm</th><td>11, in 8.4 s</td><td>11, in 7.0 s</td></tr><tr><th>Rover</th><td>12, in 8.5 s</td><td>12, in 7.9 s</td></tr><tr><th>Car</th><td>12, in 7.0 s</td><td>12, in 7.0 s</td></tr><tr class="win"><th>Drone</th><td>7, in 8.3 s</td><td>12, in 8.9 s</td></tr></tbody></table><p>The drone learned to take parts of its descent slowly. It takes longer and no longer hits the ground.</p></div></section>
+
+<section class="stack" id="wrong"><h2>What I got wrong</h2><div class="pair">
+<div class="stack"><h3>Twelve trials that were really one</h3><p>The drone’s result above was hidden until January 2027. My random generator gave neighbouring trials almost the same wind and noise, so “12 unseen trials” was one trial repeated. With real variety, five of the twelve deliveries end with the drone hitting the ground at the pad.</p></div>
+<div class="stack"><h3>Replays that drifted</h3><p>A shared link was meant to repeat your session exactly. Live orders took another path through the code than replayed ones, and after seven seconds the robot stood 13 cm away. Now both are the same list of orders, and the two runs match to the last digit.</p></div>
+<div class="stack"><h3>An improvement I left out</h3><p>After 4.5 million more decisions with a penalty for impacts, head strikes fell from 22 to 20. Four went away and two new ones came, which could be luck (p = 0.69). It also lost three recoveries that had worked. I kept the old network.</p></div>
+<div class="stack"><h3>Learning that forgets</h3><p>In the browser the lab can learn a small correction. With motors 40 ms late it went from 6 to 23 of 24 new variations. On the wider standing test it fell from 87 to 78 of 100. So the lab now takes an everyday exam as well.</p></div></div></section>
+
+<section class="grid"><div class="stack"><h2>Where simulation ends</h2><p>No real robot has been involved. Some networks are given their exact speed, which a real robot can only estimate. Motors here do not get hot and gears have no play. Nothing in these notes says that a robot is fit to work near people.</p><p>Next I want to train with other seeds, check the ranking in a second physics engine, and write down predictions before trying them on hardware.</p></div>
+<div class="stack" style="gap:0"><details><summary>How the motion replays were made</summary><p>The lab’s Unitree G1 in MuJoCo 4.2.0, 2 ms steps. The spin kick uses the mjlab tracker and a MimicKit motion, Dance 102 the G1 dance pipeline, the other eight moves the general motion tracker of Chen et al. (2025). Both jump targets come from physics calculations. Each test starts standing and asks for the move at 1.5 s.</p></details>
+<details><summary>Repeat the four pushes</summary><p>G1 with the Aravindakshan walker, flat ground, 0.45 m/s forward, published motor limits. About 667 N for 0.10 s at 1.60 s. Then again with the recovery network. These eight replays were recorded separately from both test suites. Motor work leaves out braking and electrical losses.</p></details>
+<details><summary>Repeat the arm and drone measurements</summary><p>Arm: 1 kg box, the hand 24 cm above the table in the middle of the way, five joint speeds, stop off and at 30 N. Hand and forearm weigh 2 kg and give way like an arm held loosely. Drone: seeds 1 to 8. The script is tools/measure_machines.mjs in the lab’s repository.</p></details>
+<nav class="go-to" style="margin-top:18px"><a class="button" href="../">Seven controllers compared</a><a class="button" href="../licences.txt">Credits and licences</a></nav></div></section>
 </main>
-<footer>Robotics Lab · January 2027<a class="cta" href="../live/">Open the lab →</a></footer>
-<script type="module" src="./replay.js"></script>
-<script type="module" src="./gallery.js"></script></body></html>
+<footer><span>Robotics Lab, January 2027</span><a class="button go" href="../live/">Open the lab</a></footer>
+<script type="module" src="../live/shell.js"></script><script type="module" src="./replay.js"></script><script type="module" src="./gallery.js"></script><script type="module" src="./charts.js"></script></body></html>

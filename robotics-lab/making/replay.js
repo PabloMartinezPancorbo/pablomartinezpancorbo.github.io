@@ -21,6 +21,10 @@ fetch('./directions.json').then(r=>r.json()).then(groups=>{
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play(true)
   }
 }).catch(()=>{$('direction').title='Additional recordings unavailable'})
+const probe=c=>{const e=document.createElement('i');e.style.color=c;document.body.append(e);const v=getComputedStyle(e).color;e.remove();return v}
+let tone
+const tones=()=>tone={soft:probe('var(--soft)'),plus:probe('var(--cell)'),minus:probe('light-dark(#a8590a,#ffb15c)')}
+tones();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{tones();draw()})
 let run=1, frame=42, angle=-1.05, slow=false, playing=false, last=0
 const view=$('view')
 const edges=[[0,1,2,3,4,5,6],[0,7,8,9,10,11,12],[0,13,14,15],[15,16,17,18,19,20,21,22],[15,23,24,25,26,27,28,29]]
@@ -44,7 +48,7 @@ let render=v=>{
       const o=7+i*7
       g.lineTo(w/2+k*((v[o]-v[7])*-Math.sin(angle)+(v[o+1]-v[8])*Math.cos(angle))/1000,h*.86-k*v[o+2]/1000)
     }
-    g.strokeStyle='#d5ff8a'
+    g.strokeStyle=tone.plus
     g.stroke()
   }
 }
@@ -52,13 +56,13 @@ flat.setAttribute('aria-label','G1 joint trajectory replay')
 view.replaceWith(flat)
 function plot(v){
   const c=$('signals'),g=context(c),w=(c.clientWidth-104)/16
-  g.font='12px monospace'
+  g.font='500 13px Archivo,system-ui'
   ;[v[0]?375:99,512,256,128,v[0]?23:29].forEach((n,i)=>{
-    g.fillStyle='#c9d4d7'
+    g.fillStyle=tone.soft
     g.fillText(['Input','Hidden','Hidden','Hidden','Output'][i]+' '+n,0,i*40+21)
     for(let j=0;j<16;j++){
       const a=v[217+i*16+j]
-      g.fillStyle=a<0?'#85d7ff':'#ccff64'
+      g.fillStyle=a<0?tone.minus:tone.plus
       g.globalAlpha=.09+.91*Math.abs(a)/1000
       g.fillRect(104+w*j,i*40+3,w-2,28)
     }
@@ -143,12 +147,11 @@ async function scene(){
   key.shadow.mapSize.set(1024,1024)
   renderer.shadowMap.enabled=true
   renderer.shadowMap.type=T.PCFSoftShadowMap
-  const floor=new T.Mesh(new T.PlaneGeometry(30,30),new T.ShadowMaterial({opacity:.65}))
+  const floor=new T.Mesh(new T.PlaneGeometry(30,30),new T.ShadowMaterial({opacity:.4}))
   floor.receiveShadow=true
-  const grid=new T.GridHelper(18,72,0x607980,0x37494e)
+  const grid=new T.GridHelper(9,36,0x6f9aa9,0x6f9aa9);grid.material.transparent=true;grid.material.opacity=.3
   grid.rotation.x=Math.PI/2
-  world.fog=new T.FogExp2(0x1a252a,.15)
-  world.add(key,rim,new T.HemisphereLight(0xffffff,0xadbcc8,1.5),floor,grid)
+    world.add(key,rim,new T.HemisphereLight(0xffffff,0xadbcc8,1.5),floor,grid)
   render=v=>{
     const w=view.clientWidth,h=view.clientHeight
     renderer.setSize(w,h,false)
