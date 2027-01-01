@@ -1,13 +1,6 @@
 // Recorded at 25 Hz. Each frame contains 7 metrics, 30 rigid poses and 5 activation samples.
 const $ = id => document.getElementById(id)
 const bytes = (s, Type) => new Type(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer)
-const choices = [...$('walkers3').children]
-choices.forEach((el,i)=> el.onclick=()=>{
-  choices.forEach(b=>b.setAttribute('aria-pressed',b===el))
-  const passed=[31,36,34][i]
-  $('score').textContent=passed+' / 40'
-  $('bar').style.width=passed*2.5+'%'
-})
 let runs=(await (await fetch('./frames.json')).json()).map(s=>bytes(s,Int16Array))
 const forward=runs
 fetch('./directions.json').then(r=>r.json()).then(groups=>{

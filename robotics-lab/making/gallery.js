@@ -84,7 +84,7 @@ function panel(root){
   }
   function draw(){
     const sec=t/100,rolling=items[0]?.rolling
-    clock.textContent=(hand?'':rolling?(sec<1?'Stand · ':sec<1.1?'Push · ':'Recovery trial · '):(sec<1.5?'Forward':sec<2.65?'Turn':sec<2.75?'Push':sec<3?'Turn':sec<4?'Sidestep':'Reverse')+' · ')+sec.toFixed(2)+' s'
+    clock.textContent=(hand?'':items[0]?.faster?(sec<.5?'Stand':sec<2.5?'Walk':sec<5.5?'Faster':'Top speed')+' · ':rolling?(sec<1?'Stand · ':sec<1.1?'Push · ':'Recovery trial · '):(sec<1.5?'Forward':sec<2.65?'Turn':sec<2.75?'Push':sec<3?'Turn':sec<4?'Sidestep':'Reverse')+' · ')+sec.toFixed(2)+' s'
     time.value=Math.round(t)
     for(const item of focus?[focus]:items){
       const {canvas,ctx,poses,n,dt,paint}=item
@@ -145,14 +145,18 @@ async function walkers(){
   const modes=[...document.querySelectorAll('#modes button')]
 
   const dogs=list.filter(r=>rolls[r.id]).map(r=>({...r,rolling:true,policy:r.policy+' + '+r.name+' recovery',poses:decode(rolls[r.id].poses),dt:rolls[r.id].dt}))
+  // The speed recordings load when somebody asks for them.
+  let quick
+  const faster=async()=>quick??=await json('faster.json').then(D=>list.filter(r=>D[r.id]).sort((a,b)=>D[b.id].top-D[a.id].top).map(r=>({...r,faster:true,name:r.name+' '+D[r.id].top.toFixed(1)+' m/s',policy:(index.minds[D[r.id].mind]||r.policy)+' · '+(r.id==='n1'?'falls near the end':D[r.id].air>=.02?'no foot down '+Math.round(D[r.id].air*100)+'% of the time':'always a foot down'),poses:decode(D[r.id].poses),dt:D[r.id].dt})))
+  const notes=['#walknote','#speednote','#rollnote'].map(q=>document.querySelector(q))
+  const marks=[[[75,'Forward'],[212,'Turn'],[270,'Side push'],[355,'Sidestep'],[460,'Reverse']],[[20,'Stand'],[180,'Walk'],[330,'Faster'],[450,'Faster still'],[620,'Top speed']],[[60,'Stand'],[106,'High push'],[160,'Roll'],[265,'Recovery'],[510,'Settle']]]
   modes.forEach((button,i)=>button.onclick=async()=>{
     modes.forEach(b=>b.setAttribute('aria-pressed',b===button))
-    document.querySelector('#walknote').hidden=!!i
-    document.querySelector('#rollnote').hidden=!i
-    const jumps=fleet.querySelectorAll('[data-t]')
-    const marks=i?[[60,'Stand'],[106,'High push'],[160,'Roll'],[265,'Recovery'],[510,'Settle']]:[[75,'Forward'],[212,'Turn'],[270,'Side push'],[355,'Sidestep'],[460,'Reverse']]
-    jumps.forEach((b,j)=>{b.dataset.t=marks[j][0];b.textContent=marks[j][1]})
-    await show(i?dogs:list)
+    notes.forEach((n,j)=>n.hidden=i!==j)
+    fleet.querySelectorAll('[data-t]').forEach((b,j)=>{b.dataset.t=marks[i][j][0];b.textContent=marks[i][j][1]})
+    const items=i===1?await faster().catch(()=>null):i?dogs:list
+    if(!items){fleet.querySelector('.info').textContent='Unable to load these recordings.';return}
+    if(button.getAttribute('aria-pressed')==='true')await show(items)
   })
 }
 async function grips(){
