@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning to fall | Robotics Lab field notes</title>
+<meta name="description" content="Replay a Unitree G1 fall in MuJoCo, inspect its neural policy and see why a perfect recovery score hid 22 head impacts.">
+<link rel="canonical" href="https://pablomartinezpancorbo.github.io/robotics-lab/making/">
+<meta property="og:image" content="https://pablomartinezpancorbo.github.io/assets/projects/robotics-lab.webp">
+<link rel="icon" href="../../assets/mark.svg">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark;--lime:#ccff64;--blue:#85d7ff;--muted:#b1bec3;--line:#344044;--paper:#0b1012}
+body{margin:0;background:var(--paper);color:#f3f6f6;font:17px/1.55 system-ui,sans-serif}
+header,main,footer{width:min(92%,1240px);margin:auto}
+header,footer,nav,.controls,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:20px 0;font-size:14px}
+a{color:inherit;text-underline-offset:5px}
+header a,nav a{text-decoration:none}a:hover{color:var(--lime)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.03;letter-spacing:-.05em;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(52px,6.6vw,100px)}h2{font-size:clamp(34px,4vw,60px)}h3{font-size:25px}
+p{color:var(--muted);max-width:62ch;text-wrap:pretty}
+b,strong{color:#fff}
+small,.label,output,.key,dt{font:12px/1.45 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.label,output{color:var(--lime)}
+.grid{display:grid;grid-template-columns: .8fr 1.3fr;gap:6%;align-items:center}
+.stack{display:grid;gap:20px;align-content:start}
+section{border-top:1px solid var(--line);padding:clamp(52px,7vw,100px) 0}
+#replay{padding:24px 0 54px}
+button,.cta{border:1px solid #546164;border-radius:5px;padding:10px 15px;min-height:44px;background:none;color:inherit;cursor:pointer;font:600 14px system-ui;text-decoration:none}
+button:hover{border-color:var(--lime)}button[aria-pressed=true],.cta,.cta:hover{background:var(--lime);border-color:var(--lime);color:#101510}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.stage{background:radial-gradient(ellipse at 55% 42%,#33434b,#131e23 75%);position:relative;overflow:hidden;border:1px solid var(--line);border-radius:10px}
+#view{width:100%;height:clamp(340px,48vh,550px);display:block;touch-action:pan-y;cursor:grab}
+.key{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;pointer-events:none}
+.controls{padding:10px 12px;gap:7px;background:#11191c}
+.controls button{padding:8px 11px}
+input{min-height:38px;accent-color:var(--lime);flex:1;width:100%;cursor:pointer}
+.switch{display:flex;gap:6px}.switch button{flex:auto}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0}
+dt,small{color:var(--muted)}dd{margin:3px 0;font:500 clamp(16px,1.6vw,23px) ui-monospace,monospace}
+figcaption,.caption{font-size:14px;color:var(--muted)}
+#signals{width:100%;height:198px;display:block}
+.legend{font-size:14px;color:var(--muted)}
+.blue{color:var(--blue)}.green{color:var(--lime)}
+.wide{display:grid;gap:32px}
+.bars{display:grid;gap:24px}
+.track{background:#293336;height:9px;margin-top:7px}
+.track i{display:block;height:100%;background:var(--lime)}
+.track.old i{background:var(--blue)}
+.big{font-size:clamp(60px,8vw,116px);color:var(--lime);line-height:1;letter-spacing:-.07em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:16px}
+td,th{border-bottom:1px solid var(--line);padding:13px 4px;text-align:right}th:first-child{text-align:left}thead{color:var(--muted)}
+details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600;padding:8px 0}details p{margin-top:10px}
+footer{border-top:1px solid var(--line);padding-bottom:42px}
+@media(max-width:850px){.grid,.pair{grid-template-columns:1fr;gap:28px}.stack{gap:15px}#view{height:clamp(290px,43svh,470px)}header{font-size:13px}#replay{padding-top:18px}h1{font-size:clamp(44px,10vw,74px)}.controls{padding:7px}.controls button{font-size:13px}.key,dt,small{font-size:10px}table{font-size:14px}.switch button{padding:8px}.intro p{font-size:16px}}
+</style>
+</head>
+<body>
+<header><a href="../../#projects">← Pablo Martinez Pancorbo</a><a class="cta" href="../live/">Push a robot →</a></header>
+<main>
+<section class="grid" id="replay">
+<div class="stack intro">
+<span class="label">Robotics Lab / Field notes</span>
+<h1>Learning to fall.</h1>
+<p>I gave a simulated Unitree G1 the same push twice. In the second run, a neural network took control while the robot was still falling. Watch what happens to its arms.</p>
+<div class="switch" role="group" aria-label="Run to inspect"><button id="walk" aria-pressed="false">Walking only</button><button id="rise" aria-pressed="true">With recovery</button></div>
+<dl><div><dt>Pelvis height</dt><dd id="height"></dd></div><div><dt>Motor work</dt><dd id="work"></dd></div><div><dt>Head peak</dt><dd id="peak"></dd></div></dl>
+<nav><a href="#policy">Inside the network ↓</a><a href="#impact">Landing tests ↓</a></nav>
+</div>
+<figure class="stack">
+<div class="stage">
+<canvas id="view" aria-label="Recorded G1 simulation. Drag horizontally to orbit the robot."></canvas>
+<div class="key"><span>G1 / MuJoCo</span><span class="green" id="phase"></span></div>
+<div class="controls"><button id="play">Play</button><input id="time" type="range" min="0" max="148" value="42" aria-label="Replay time"><output id="clock"></output><button id="speed" aria-pressed="false">½ speed</button></div>
+</div>
+<figcaption>Drag to rotate. Switch runs at any frame. A 66.7 N·s push begins at 1.60 s and lasts 100 ms. The readouts show cumulative positive motor work and the highest head contact force so far, averaged over 10 ms.</figcaption>
+</figure>
+</section>
+<section id="policy" class="grid">
+<div class="stack"><span class="label">01 / Neural control</span><h2>Who takes over?</h2>
+<p>V. Aravindakshan’s walking network turns body motion, joint state and a movement command into joint targets. A tilt threshold triggers the handover. The recovery network then chooses how to move the body until the walker can take over again.</p>
+<p>The simulator calculates what happens when those commands meet gravity, friction and the floor. The next observation closes the loop.</p>
+</div>
+<div class="stack">
+<div class="legend"><strong id="active"></strong><span id="stamp"></span></div>
+<canvas id="signals" aria-label="First sixteen values in each network layer for the selected replay frame"></canvas>
+<div class="legend"><span class="blue">− Negative</span><span>Near zero</span><span class="green">+ Positive</span></div>
+<div class="controls"><button data-frame="38">Before push</button><button data-frame="50">2.04 s</button><button data-frame="75">3.04 s</button><button data-frame="110">After</button></div>
+<p id="joint" class="caption"></p>
+<p class="caption">Each row shows the first 16 values at the latest policy decision. Row labels give full layer widths. Colour intensity uses tanh to compress large values. The output row shows raw network values before conversion to motor targets.</p>
+<a href="#replay">Return to the synchronised replay ↑</a>
+</div>
+</section>
+<section class="grid">
+<div class="stack"><span class="label">02 / Deep reinforcement learning</span><h2>Start halfway through a fall.</h2>
+<p>My first balance experiments came from a physics game. I could keep a simulated robot upright for an hour, then watch it fall when I delayed its motors. That made me want to test the moments a controller struggles with.</p>
+<p>The older recovery routine waited for the G1 to settle. To teach it to catch itself, I started with ovc24’s pretrained <b>getup_v8</b> and collected 1,487 falls from the simulated walker.</p>
+<p>I fine-tuned that network using Proximal Policy Optimisation (PPO). Across 5.7 million decisions, PPO made actions with better than expected returns more likely, while limiting the incentive for large policy changes.</p></div>
+<figure class="stack">
+<h3>Back on its feet</h3>
+<p>Each walking policy faced the same 40 knockdowns. Change the walker to compare recovery strategies.</p>
+<div class="switch" id="choices"><button aria-pressed="true">Aravindakshan</button><button aria-pressed="false">Deshpande</button><button aria-pressed="false">Unitree</button></div>
+<div class="bars" aria-live="polite">
+<div><div class="legend">Walk only <b>0 / 40</b></div><div class="track"></div></div>
+<div><div class="legend">Wait, then stand <b id="score">31 / 40</b></div><div class="track old"><i id="bar" style="width:77.5%"></i></div></div>
+<div><div class="legend">Catch and rise <b>40 / 40</b></div><div class="track"><i style="width:100%"></i></div></div>
+</div>
+<figcaption>Fall-and-rise suite · Ten cases were held out. All three combinations with the new recovery policy passed those ten. The walkers share the same cases, so the three scores are correlated.</figcaption>
+</figure>
+</section>
+<section class="grid" id="impact">
+<div class="stack"><span class="label">03 / Contact mechanics</span><h2>What did it hit on the way down?</h2>
+<p>In a separate landing test I varied push strength and direction while the robot stood or walked. Catching the fall reduced head strikes. The arms took a higher median peak force.</p>
+<p>All 16 of the hardest pushes still drove the head into the floor. That changed what I wanted to measure alongside recovery.</p></div>
+<div class="stack">
+<strong class="big">22 / 48</strong><p>Head strikes despite 48 successful recoveries.</p>
+<table><thead><tr><th>Response</th><th>Got up</th><th>Head hits</th><th>Arms</th></tr></thead>
+<tbody><tr><th>Keep walking</th><td>0</td><td>43</td><td>1,931 N</td></tr>
+<tr><th>Go limp</th><td>0</td><td>39</td><td>1,434 N</td></tr>
+<tr><th>Wait, then stand</th><td>8</td><td>47</td><td>1,513 N</td></tr>
+<tr><th>Catch and rise</th><td>48</td><td>22</td><td>2,187 N</td></tr></tbody></table>
+<p class="caption">48 trials per response with the same walker. Arm forces are medians of 10 ms averaged peaks, rounded to the nearest newton. Floor stiffness is assumed. Use the forces for comparison only.</p></div>
+</section>
+<section class="wide">
+<span class="label">04 / Generalisation</span><h2>The improvement I left out.</h2>
+<div class="pair">
+<div class="stack"><h3>Four fixes, two new impacts</h3><p>I ran 4.5 million more training decisions with a larger penalty for impacts. Head strikes fell from 22 to 20. Four disappeared, two new ones emerged, and the paired test gave p = 0.69. The candidate also lost three previously successful recoveries on the 40-case suite with motor limits enabled. I kept the earlier policy.</p></div>
+<div class="stack"><h3>What a phone can learn</h3><p>The live lab uses the cross-entropy method to try small balance corrections while keeping the neural network fixed. With a 40 ms motor delay, one correction lifted the score from 6 to 23 passes on 24 unseen variations. On the wider standing test it fell from 87 to 78 out of 100.</p><a href="../live/">Try a delay in the live lab →</a></div>
+</div>
+</section>
+<section class="grid">
+<div class="stack"><span class="label">05 / Evidence</span><h2>Where simulation ends.</h2>
+<p>These experiments use MuJoCo. Some policies receive exact simulated velocity. Contacts can compress, and the motor model leaves out heat and gear play. I haven’t tested the results on a physical G1.</p>
+<p>Next I want to repeat training with different seeds, compare the rankings in another physics engine and freeze predictions before hardware trials.</p></div>
+<div class="stack">
+<details><summary>Reproduce the opening comparison</summary><p>These two illustrative replays were recorded separately from both test suites. Use the lab’s G1 model and Aravindakshan walking policy, flat ground, a 0.45 m/s forward command and published motor limits. Apply a forward force of about 667 N for 0.10 s at 1.60 s. Repeat with g1-rise enabled.</p><p>MuJoCo 4.2.0 · 25 recorded frames per second. Each frame stores body poses, actuator readings and a sample of the most recent neural pass. Motor work excludes braking and electrical losses.</p></details>
+<details><summary>Run a comparison yourself</summary><p>Open the lab, select the G1 and set a push. Use “Compare all its controllers” to hold the test conditions constant. Change the ground and repeat. Check whether the same controller still wins.</p></details>
+<nav><a href="../">G1 results →</a><a href="../hands.html">Hand experiments →</a><a href="../licences.txt">Credits and licences →</a></nav>
+</div>
+</section>
+</main>
+<footer>Robotics Lab · January 2027<a class="cta" href="../live/">Open the lab →</a></footer>
+<script type="module" src="./replay.js"></script>
+</body></html>
