@@ -167,5 +167,15 @@ async function scene(){
   flat.replaceWith(view)
   draw()
 }
-try{await scene()}catch{if(view.isConnected)view.replaceWith(flat)}
+try{await scene()}catch{
+  if(view.isConnected)view.replaceWith(flat)
+  try{
+    const {software}=await import('./software.js')
+    const R=await (await fetch('../live/robots/g1.json')).json()
+    const paint=software({look:R.look,n:30,scale:.001})
+    flat.setAttribute('aria-label','G1 simulation. Drag to rotate.')
+    render=v=>paint(context(flat),v.subarray(7),flat.clientWidth,flat.clientHeight,angle)
+    draw()
+  }catch{draw()}
+}
 if(frame===42&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden&&$('replay').getBoundingClientRect().bottom>0){frame=0;play(true)}
