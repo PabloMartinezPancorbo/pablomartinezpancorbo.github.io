@@ -4,13 +4,18 @@ const $=id=>document.getElementById(id),tabs=[...document.querySelectorAll('nav 
 const titles=['Pick and place','Six-wheel delivery rover','Self-driving car','Rooftop quadcopter']
 const hints=['Guide the gripper to the parcel, lift it and lower it onto the rover. Grasp and release are automatic.','Stay on the pavement. Wait behind the line until it turns green, then dock at the car.','Follow the curved lane. Give the pedestrian time to cross and stop inside the pickup zone.','Climb over the barrier, fly to the second pad and descend slowly. Watch the altitude.']
 const phases=[['Approach','Grip','Lift','Transfer','Release','Retract'],['Dock at the car'],['Reach the drone pad'],['Climb','Clear the barrier','Approach pad','Land']]
+$('load').value=new URLSearchParams(location.search).get('kg')||'.25'
+const mass=()=>+$('load').value
 const tables=[],results=[],held=new Set()
 let s,seed=431,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,slow=false,view=0,relay=false,history=[],wait=0,acc=0,last=0,action=1
 function pause(on){paused=on;$('pause').textContent=on?'Play':'Pause'}
 function reset(k,keep=false){
  held.clear()
  if(!keep)relay=false
- s=start(k,seed,+$('stress').value/100)
+ s=start(k,seed,+$('stress').value/100,mass())
+ $('loadPanel').hidden=!crossing(s)
+ $('mass').textContent=mass().toFixed(2)+' kg'
+ $('hardware').textContent=k===1?'6 × Pololu 37D · 18 kg chassis':'2 × REV NEO · 145 kg chassis'
  action=1;wait=acc=0
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k))
  $('name').textContent=titles[k];$('hint').textContent=hints[k]
@@ -42,16 +47,20 @@ function update(){
  $('gap').textContent=distance(s).toFixed(2)+' m'
  $('velocity').textContent=s.speed.toFixed(2)+' m/s'
  $('key').textContent=['Grip','Turn','Steer','Altitude'][k]
- $('value').textContent=k===0?(s.held?'Closed':'Open'):k===3?p[2].toFixed(2)+' m':Math.round(s.steer*(k===1?138:37))+(k===1?'°/s':'°')
+ $('value').textContent=k===0?(s.held?'Closed':'Open'):k===3?p[2].toFixed(2)+' m':Math.round(k===1?s.turn*180/Math.PI:s.steer*37)+(k===1?'°/s':'°')
+ if(crossing(s)){
+  $('rated').textContent=(s.label||'Drive')+' '+s.actual.toFixed(1)+' / '+s.limit.toFixed(1)+' N'
+  $('work').textContent=s.work.toFixed(1)+' J'
+ }
  paint(canvas,s,view)
 }
 function trainHere(k){
  if(tables[k])return
- const table=tables[k]=train(k)
+ const table=tables[k]=train(k,160,mass())
  const describe=q=>{
   let wins=0,total=0
   for(let i=0;i<12;i++){
-   const r=trial(k,9000+i,i/11,q)
+   const r=trial(k,9000+i,i/11,q,null,mass())
    if(r.done==='Delivered'){wins++;total+=r.t}
   }
   return wins+'/12 · '+(wins?(total/wins).toFixed(2)+' s':'no finish')
@@ -81,7 +90,12 @@ function advance(){
 }
 tabs.forEach((b,k)=>b.onclick=()=>begin(k))
 $('mode').onchange=()=>begin(s.k,relay)
-$('stress').oninput=()=>reset(s.k,relay)
+$('stress').oninput=()=>begin(s.k,relay)
+$('load').oninput=()=>{
+ tables.length=results.length=0
+ $('mode').value='auto'
+ begin(s.k,relay)
+}
 $('restart').onclick=()=>begin(s.k,relay)
 $('pause').onclick=()=>pause(!paused)
 $('seed').onclick=()=>{seed++;begin(s.k,relay)}

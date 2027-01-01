@@ -162,6 +162,13 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <p>For each platform I kept the steering or positioning controller fixed and let a Q-table learn how fast to move. After 160 episodes the lab compares both controllers on the same 12 unseen trials. Check the completion count first. A low average time can hide a missed delivery.</p>
 <p class="caption">These are simplified browser models with abstract handoffs. The MuJoCo studies use separate models and policies.</p>
 </section>
+<section class="stack" id="wheel-work">
+<span class="label">Parcel relay / Wheel motors</span>
+<h2>What does a heavier parcel cost?</h2>
+<p>I changed the parcel from 250 g to 20 kg and repeated the same route. The rover needed 71.0 J of positive drive work with the small parcel and 117.5 J with the heavy one. Delivery time rose from 8.48 to 9.24 seconds. The car went from 933.5 to 1,033.0 J.</p>
+<nav><a href="../live/dispatch.html?kg=0.25#rover">Try 250 g →</a><a href="../live/dispatch.html?kg=20#rover">Try 20 kg →</a><a href="../live/dispatch.html?kg=20#car">Compare the car →</a></nav>
+<p class="caption">Seed 431 · 25% disturbance · automatic feedback. These are single simulated runs. Drive work measures positive force along the path, excluding steering and electrical losses. I used <a href="https://www.pololu.com/product/4745">Pololu 37D</a> and <a href="https://docs.revrobotics.com/brushless/neo/v1.1/neo-v1">REV NEO</a> motor specifications. Chassis mass, grip and operating caps are assumptions. The 20 kg case tests the model and does not represent a rated load.</p>
+</section>
 <section class="stack" id="loadtest">
 <span class="label">Unitree G1 / Loaded recovery</span>
 <h2>Same push. Same 8 kg pack.</h2>
