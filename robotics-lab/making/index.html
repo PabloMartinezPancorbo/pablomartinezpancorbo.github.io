@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Robots in motion | Robotics Lab field notes</title>
-<meta name="description" content="Watch the G1 spin, jump and crawl, compare two recoveries under an 8 kg load, then explore twelve walkers and six robotic hands in MuJoCo.">
+<meta name="description" content="Watch the G1 spin, jump and crawl, compare two recoveries under load, see how six robot dogs learned to roll over, then explore twelve walkers and six robotic hands in MuJoCo.">
 <link rel="canonical" href="https://pablomartinezpancorbo.github.io/robotics-lab/making/">
 <meta property="og:image" content="https://pablomartinezpancorbo.github.io/assets/projects/robotics-lab.webp">
 <link rel="icon" href="../../assets/mark.svg">
@@ -86,6 +86,7 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 #motion nav{gap:8px 16px;font-size:14px}
 #motion{padding-top:14px}
 }
+#packs{padding-top:26px}
 .wall[data-count="5"]{grid-template-columns:repeat(5,1fr)}
 @media(max-width:850px){.wall[data-count="5"]{grid-template-columns:repeat(2,1fr)}.wall[data-count="5"] button:last-child{grid-column:1/-1}}
 .study{display:grid;grid-template-columns:1.36fr 1fr;align-items:center;gap:4%}
@@ -141,8 +142,8 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <div class="switch"><button data-t="75">Forward</button><button data-t="212">Turn</button><button data-t="270">Side push</button><button data-t="355">Sidestep</button><button data-t="460">Reverse</button></div>
 <div class="legend"><span class="info">Loading recorded poses…</span><a href="../live/">Control a robot →</a></div>
 </div>
-<div id="rollnote" hidden><p>At one second, a lateral push 30 cm above the body origin rolls the robots over. Each uses its own recovery network. I used the cross-entropy method to find leg poses that could initiate a roll, then trained the networks to imitate the poses and practise on simulated falls.</p>
-<p class="caption">These five recordings use a mass-scaled impulse of 2.8 N·s per kilogram. In a separate 40-case benchmark, Go1 and A1 passed 40 cases, Go2 passed 39, Barkour passed 38 and ANYmal C passed 36. Spot has a walking policy only.</p></div>
+<div id="rollnote" hidden><p>At one second, a lateral push 30 cm above the body origin rolls the robots over. Each uses its own recovery network. I used the cross-entropy method to find leg poses that could initiate a roll, then trained the networks on simulated falls. <a href="#shown">How they found it ↓</a></p>
+<p class="caption">These six recordings use a mass-scaled impulse of 2.8 N·s per kilogram. In a separate 40-case benchmark with published motor limits, Go1 and A1 passed 40 cases, Go2 39, Barkour and Spot 38, and ANYmal C 33. With their walking policies alone they passed between 6 and 21.</p></div>
 <div id="walknote"><p>Can a walking policy transfer between bodies? I scaled the Unitree Go1 policy to five other quadrupeds. Watch Spot and ANYmal as the forward command changes to a turn. Each camera follows its own robot, with the floor grid fixed in space.</p>
 <p class="caption">Five seconds of simulation per robot. Forward speed commands are 0.55 m/s for bipeds and 0.85 m/s for quadrupeds. A lateral impulse at 2.65 s scales with body mass. The labels show commands and disturbances. The Fourier N1 falls near the end of the sequence.</p>
 </div><details id="inventory"><summary>All 35 model entries in the research lab</summary>
@@ -188,7 +189,21 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <div class="film" id="paired"><div class="screens"><canvas aria-label="Standard recovery"></canvas><canvas aria-label="Front push-up recovery"></canvas></div></div>
 <div class="pair"><div><h3>Standard recovery</h3><p>The G1 ends the trial on the floor. Its pelvis is 12 cm above the ground.</p><a id="standard" href="../live/">Run standard recovery →</a></div>
 <div><h3>Front push-up</h3><p>The G1 pushes up from its front and finishes standing, with its pelvis at 74 cm.</p><a id="prone" href="../live/">Run front push-up →</a></div></div>
-<p class="caption">I chose a push of 2.5 N·s per kg of unloaded robot mass because it exposed a difference. At 3 and 3.5 N·s/kg the standard policy also finished with its pelvis above 70 cm. A harder push can change the landing pose. These examples cannot establish a success rate. The pack is modelled as added mass and has no visible shell.</p>
+<p class="caption">I chose a push of 2.5 N·s per kg of unloaded robot mass because it exposed a difference. At 3 and 3.5 N·s/kg the standard policy also finished with its pelvis above 70 cm. A harder push can change the landing pose. These two runs cannot establish a success rate, so I counted one below. The pack is modelled as added mass and has no visible shell.</p>
+<div class="pair" id="packs">
+<div class="stack"><h3>How much can it carry up?</h3>
+<p>I laid the G1 face down 16 times for each weight, with its published motor limits. Coming up over the back means lifting the pack from underneath. Coming up from the front keeps it on top.</p>
+<p>At 12 kg the front push-up still works. Then the walking policy takes over and sinks under the weight, so walking is the next thing to train.</p></div>
+<figure class="stack">
+<div class="switch" role="group" aria-label="Weight on the back"><button aria-pressed="false">0</button><button aria-pressed="false">4</button><button aria-pressed="false">8</button><button aria-pressed="true">10</button><button aria-pressed="false">12 kg</button></div>
+<div class="bars" aria-live="polite">
+<div><div class="legend">Standard, got up <b>11 / 16</b></div><div class="track old"><i style="width:68.75%"></i></div></div>
+<div><div class="legend">Front push-up, got up <b>16 / 16</b></div><div class="track"><i style="width:100%"></i></div></div>
+<div><div class="legend">Standard, chest never faced the sky <b>0 / 16</b></div><div class="track old"><i style="width:0"></i></div></div>
+<div><div class="legend">Front push-up, chest never faced the sky <b>16 / 16</b></div><div class="track"><i style="width:100%"></i></div></div>
+</div>
+<figcaption>Starting face down on flat ground. After a push from behind with 8 kg the robot often spins and lands on its back: it got up from 11 of 12 such falls, and in 8 of them its chest never faced the sky.</figcaption>
+</figure></div>
 </section>
 <section id="dexterity" class="stack">
 <span class="label">Manipulation / Six hands</span><h2>Keep the pen moving.</h2>
@@ -254,9 +269,32 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <figcaption>Fall-and-rise suite · Ten cases were held out. All three combinations with the new recovery policy passed those ten. The walkers share the same cases, so the three scores are correlated.</figcaption>
 </figure>
 </section>
+<section class="wide" id="shown">
+<div class="stack"><span class="label">03 / Finding a movement</span><h2>Some moves have to be shown.</h2>
+<p>A robot dog on its back learned to lie still. Every twitch cost it a little reward, and no random twitch ever rolled it over. So I searched for a few leg poses that do, and used them as the example.</p></div>
+<div class="grid">
+<div class="stack"><h3>Spot only knew the ending</h3>
+<p>Spot’s published hip torque is 45 N·m and its thighs cannot swing right round. The search found a roll by starting with motors 1.7 times as strong and weakening them step by step to the real limit.</p>
+<p>Copying that roll failed. It is a sequence of seven poses, and the network could not feel which one came next. Then I started it in the middle of good rolls and counted.</p>
+<p>It could finish a roll but never begin one. I made it practise wherever it succeeded about half the time. That point moved back to the start by itself, and in eight minutes of training its success went <b>from 10% to 93%</b>.</p></div>
+<figure class="stack"><h3>Where in the roll it started</h3>
+<div class="bars">
+<div><div class="legend">On its back <b>0 / 40</b></div><div class="track old"><i style="width:0"></i></div></div>
+<div><div class="legend">40% through <b>2 / 40</b></div><div class="track old"><i style="width:5%"></i></div></div>
+<div><div class="legend">60% through <b>3 / 40</b></div><div class="track old"><i style="width:7.5%"></i></div></div>
+<div><div class="legend">80% through <b>35 / 40</b></div><div class="track old"><i style="width:87.5%"></i></div></div>
+<div><div class="legend">On its back, after practising there <b>39 / 40</b></div><div class="track"><i style="width:97.5%"></i></div></div>
+</div>
+<figcaption>Measured under training conditions: changing grip, weight, slope and delay. Every row uses motors at or below the published limit.</figcaption></figure>
+</div>
+<div class="pair">
+<div class="stack"><h3>A price is not a rule</h3><p>I wanted the G1 to come up from its front, so I made lying on its back costly. It paid the price and kept its old habit. After a push from behind, 2 of 12 recoveries stayed off the back. Then I ended any attempt that started face down and turned the chest to the sky. That gave 8 of 12.</p></div>
+<div class="stack"><h3>The robot was fine. My test was wrong.</h3><p>ANYmal C scored 0 of 40, although it stood up in the runs I watched. I had measured standing against the height in its model file, and its policy walks on bent legs at two thirds of that. Measured at its own walking height it passed 36. A later change to its walking settings brought that to 33.</p></div>
+</div>
+</section>
 <section class="stack"><span class="label">Contact / Bystanders</span><h2>Who else is within reach?</h2><p>A recovery can succeed while an outstretched arm hits someone nearby. I added simplified bodies for an adult, a child and a dog. The lab records contact timing and force. These shapes cannot predict injury or establish a safe distance.</p><a id="nearby" href="../live/">Inspect a simulated fall near a bystander →</a></section>
 <section class="grid" id="impact">
-<div class="stack"><span class="label">03 / Contact mechanics</span><h2>What did it hit on the way down?</h2>
+<div class="stack"><span class="label">04 / Contact mechanics</span><h2>What did it hit on the way down?</h2>
 <p>In a separate landing test I varied push strength and direction while the robot stood or walked. Catching the fall reduced head strikes. The arms took a higher median peak force.</p>
 <p>All 16 of the hardest pushes still drove the head into the floor. That changed what I wanted to measure alongside recovery.</p></div>
 <div class="stack">
@@ -269,15 +307,16 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <p class="caption">48 trials per response with the same walker. Arm forces are medians of 10 ms averaged peaks, rounded to the nearest newton. Floor stiffness is assumed. Use the forces for comparison only.</p></div>
 </section>
 <section class="wide">
-<span class="label">04 / Generalisation</span><h2>The improvement I left out.</h2>
+<span class="label">05 / Generalisation</span><h2>The improvement I left out.</h2>
 <div class="pair">
 <div class="stack"><h3>Four fixes, two new impacts</h3><p>I ran 4.5 million more training decisions with a larger penalty for impacts. Head strikes fell from 22 to 20. Four disappeared, two new ones emerged, and the paired test gave p = 0.69. The candidate also lost three previously successful recoveries on the 40-case suite with motor limits enabled. I kept the earlier policy.</p></div>
 <div class="stack"><h3>What a phone can learn</h3><p>The live lab uses the cross-entropy method to try small balance corrections while keeping the neural network fixed. With a 40 ms motor delay, one correction lifted the score from 6 to 23 passes on 24 unseen variations. On the wider standing test it fell from 87 to 78 out of 100.</p><a href="../live/">Try a delay in the live lab →</a></div>
 </div>
 </section>
 <section class="grid">
-<div class="stack"><span class="label">05 / Evidence</span><h2>Where simulation ends.</h2>
-<p>These experiments use MuJoCo. Some policies receive exact simulated velocity. Contacts can compress, and the motor model leaves out heat and gear play. I haven’t tested the results on a physical G1.</p>
+<div class="stack"><span class="label">06 / Evidence</span><h2>Where simulation ends.</h2>
+<p>These experiments use MuJoCo. Some policies receive exact simulated velocity. Contacts can compress, and the motor model leaves out heat and gear play. I haven’t tested the results on a physical robot. Spot’s model weighs 50 kg, about half as much again as the real one, and carries it with the real motors.</p>
+<p>Six of the twelve walkers still have no way to get up: H1, Apollo, TALOS, T1, N1 and Berkeley Humanoid.</p>
 <p>Next I want to repeat training with different seeds, compare the rankings in another physics engine and freeze predictions before hardware trials.</p></div>
 <div class="stack">
 <details><summary>How the motion replays were made</summary><p>I used the lab’s Unitree G1 in MuJoCo 4.2.0 with a 2 ms physics step. The spin kick uses the mjlab tracker and a MimicKit motion. Dance 102 uses the G1 dance pipeline. The other eight moves use the general motion tracker from Chen et al. (2025). The two jump targets come from physics calculations. Each test starts from standing, with the move requested at 1.5 s. The controls above replay sampled poses. The lab links run the controllers again.</p></details>
@@ -289,4 +328,5 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 </main>
 <footer>Robotics Lab · January 2027<a class="cta" href="../live/">Open the lab →</a></footer>
 <script type="module" src="./replay.js"></script>
-<script type="module" src="./gallery.js"></script></body></html>
+<script type="module" src="./gallery.js"></script>
+<script>{const D=[[16,16,11,16],[16,16,0,16],[11,16,0,16],[11,16,0,16],[3,16,0,16]],q=document.querySelector('#packs'),B=[...q.querySelectorAll('button')],R=[...q.querySelectorAll('.bars>div')];B.forEach((b,i)=>b.onclick=()=>{B.forEach(x=>x.setAttribute('aria-pressed',x===b));R.forEach((r,j)=>{r.querySelector('b').textContent=D[i][j]+' / 16';r.querySelector('i').style.width=D[i][j]/.16+'%'})})}</script></body></html>
