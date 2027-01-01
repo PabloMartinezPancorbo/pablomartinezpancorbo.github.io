@@ -9,6 +9,7 @@ export function software(item){
   let span,center,image,depth
   return (ctx,v,w,h,angle)=>{
     const ratio=Math.min(1,460/Math.max(w,h)),W=Math.round(w*ratio),H=Math.round(h*ratio)
+    if(!W||!H)return
     if(!image||canvas.width!==W||canvas.height!==H){
       canvas.width=W;canvas.height=H
       image=g.createImageData(W,H);depth=new Float32Array(W*H)
