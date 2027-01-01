@@ -1,7 +1,7 @@
 // The verdicts: what went wrong in a test that ran to its end, or nothing. Same rules as roblab/judges.py.
 // The bench has written down what happened: `V` at every check of the last part, `rows` for every stage, `x` the numbers so far.
 import { mean } from './maths.js'
-import { RULES, STANDING_TILT } from './scenario.js'
+import { RULES, STANDING_TILT } from './rules.js'
 const { abs, hypot, max } = Math
 
 const off = why => [why ? 'off_target' : 'pass', why]
@@ -11,13 +11,13 @@ const moves = command => command.some(v => v)
 /** Rows of time, forward, left and turning, and from column 5 on what it was told. */
 function offCommand(rows, rules) {
   const told = rows.at(-1).slice(5, 8), column = k => mean(rows, k)
-  return hypot(column(1) - column(5), column(2) - column(6)) > (moves(told) ? rules.speed : rules.calm) || abs(column(3) - column(7)) > rules.turn
+  return hypot(column(1) - column(5), column(2) - column(6)) > (moves(told) ? rules.speed_error : rules.calm_speed) || abs(column(3) - column(7)) > rules.turn_error
 }
 
 function goesWhereTold(bench, rules) {
   const speed = [0, 1, 2].map(k => mean(bench.V, k)), { command } = bench.s
   bench.x.speed = speed.map(v => +v.toFixed(3))
-  return !(hypot(speed[0] - command[0], speed[1] - command[1]) > rules.speed || abs(speed[2] - command[2]) > rules.turn)
+  return !(hypot(speed[0] - command[0], speed[1] - command[1]) > rules.speed_error || abs(speed[2] - command[2]) > rules.turn_error)
 }
 
 function countStages(bench, bad) {
@@ -28,8 +28,8 @@ function countStages(bench, bad) {
 
 export const VERDICTS = {
   balance({ x, back }) {
-    if (x.drift > RULES.balance.drift) return off('moved too far')
-    const late = back == null || back > RULES.balance.time + 1e-9
+    if (x.drift > RULES.balance.max_drift) return off('moved too far')
+    const late = back == null || back > RULES.balance.back_time + 1e-9
     return late ? ['slow', 'stayed up but was not calm in time'] : off('')
   },
 
@@ -37,15 +37,14 @@ export const VERDICTS = {
 
   crawl(bench) {
     const { x } = bench, follows = goesWhereTold(bench, RULES.crawl)
-    x.belly = (x.belly || 0) / bench.V.length
     return off(x.belly > RULES.crawl.belly ? 'dragged its body' : follows ? '' : 'did not go where it was told')
   },
 
   recover({ V, command, s }) {
     const rules = RULES.recover, [ahead, left, turning, tilt] = [0, 1, 2, 3].map(k => mean(V, k)), told = moves(command)
     if (V.some(row => !row[4])) return off('was not on its feet at the end')
-    const wrongSpeed = hypot(ahead - command[0], left - command[1]) > (told ? rules.speed : rules.calm), wrongTurn = abs(turning - command[2]) > rules.turn
-    const leans = !told && tilt > (s.loads.length || s.payload ? STANDING_TILT : rules.tilt) // a load is balanced by leaning
+    const wrongSpeed = hypot(ahead - command[0], left - command[1]) > (told ? rules.speed_error : rules.calm_speed), wrongTurn = abs(turning - command[2]) > rules.turn_error
+    const leans = !told && tilt > (s.loads.length || s.payload ? STANDING_TILT : rules.calm_tilt) // a load is balanced by leaning
     return off(wrongSpeed || wrongTurn || leans ? 'did not go on with its task' : '')
   },
 
@@ -60,7 +59,7 @@ export const VERDICTS = {
         if (followed.length) x.apart[move] = mean(followed, 3)
         else skipped ||= move
       }
-      if (end.some(row => !row[1]) || mean(end, 2) > rules.calm) restless.push(move || 'standing')
+      if (end.some(row => !row[1]) || mean(end, 2) > rules.calm_speed) restless.push(move || 'standing')
     }
     if (skipped) return off(`never did the ${skipped}`)
     if (x.down_) return off('went down during it')
@@ -82,7 +81,7 @@ export const VERDICTS = {
     for (const [i, all] of Object.entries(bench.rows)) {
       const settled = max(all[0][0] + rules.settle, all.at(-1)[0] - 1), end = all.filter(row => row[0] > settled)
       if (!end.length) continue // too short to judge
-      if (offCommand(end, rules) || mean(end, 4) > rules.tilt) bad.push(+i)
+      if (offCommand(end, rules) || mean(end, 4) > rules.calm_tilt) bad.push(+i)
     }
     countStages(bench, bad)
     const startsLater = bench.s.stages[0]?.at > 0 // then the time before the first stage counts as one

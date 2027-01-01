@@ -1,8 +1,10 @@
 // Six robot hands that hold things, copy a person and spin a pen, calculated live. Same rules as roblab/hand.py. No drawing here.
 // Hands, joints and motor limits come from their makers' model files; grasps were worked out by the lab's own search.
 import { chance } from './engine.js'
+import { HAND_RULES, LET_GO } from './engine/rules.js'
 const { PI, abs, max, min, hypot, sin, cos, acos, sqrt, round } = Math
-export const LET_GO = 1, SLIP = .03, G = 9.81
+export { LET_GO }
+export const SLIP = HAND_RULES.hold.max_slip, G = 9.81
 export const THINGS = { ball: 'Ball', can: 'Can', box: 'Box' }
 const i16 = (b, s) => { const a = new Int16Array(Uint8Array.from(atob(b), c => c.charCodeAt(0)).buffer); return Float64Array.from(a, v => v / s) }
 export const unpack = i16
@@ -46,7 +48,7 @@ export class HandRig {
     const x = d.xfrc_applied; x.fill(0); this.hits = this.hits.filter(h => this.k < h.b); for (const h of this.hits) for (let i = 0; i < 3; i++) x[h.body * 6 + i] += h.f[i]; mj.mj_step(m, d); this.k++; if (this.k % this.every) return true; const q = d.qpos; if (!Number.isFinite(q[0])) { this.state = 'broken'; return false }
     let p = 0; for (let i = 0; i < this.H.nu; i++) p += max(0, d.actuator_force[i] * d.actuator_velocity[i]); this.work += p * .02; let f = 0; const C = d.contact; for (let i = 0; i < d.ncon; i++) { const k = C.get(i); if ((m.geom_bodyid[k.geom1] == this.b) != (m.geom_bodyid[k.geom2] == this.b) && k.efc_address >= 0) f += d.efc_force[k.efc_address]; k.delete?.() } C.delete?.(); if (s.mode != 'hold' || this.t >= LET_GO) this.squeezed += (f - this.squeezed) * .2
     if (s.mode == 'hold' && this.t >= LET_GO + .1) { this.slip = hypot(q[o] - this.at0[0], q[o + 1] - this.at0[1], q[o + 2] - this.at0[2]); if (this.state == 'closing') this.state = 'holding'; if (this.slip > SLIP && this.fell == null) { this.fell = this.t; this.state = 'lost' } }
-    if (s.mode == 'pen') { const p = this.pen, k = min(p.n - 1, round(this.t / p.dt)), A = axis(q.subarray(o + 3, o + 7)); this.off = hypot(q[o] - p.P[k * 3], q[o + 1] - p.P[k * 3 + 1], q[o + 2] - p.P[k * 3 + 2]); this.tilt = acos(max(-1, min(1, A[0] * p.A[k * 3] + A[1] * p.A[k * 3 + 1] + A[2] * p.A[k * 3 + 2]))) * 180 / PI; if (this.fell == null && (this.off > .055 || this.tilt >= 65)) { this.fell = this.t; this.state = 'lost' } if (this.fell == null && k >= p.n - 1) this.state = 'done' }
+    if (s.mode == 'pen') { const p = this.pen, k = min(p.n - 1, round(this.t / p.dt)), A = axis(q.subarray(o + 3, o + 7)); this.off = hypot(q[o] - p.P[k * 3], q[o + 1] - p.P[k * 3 + 1], q[o + 2] - p.P[k * 3 + 2]); this.tilt = acos(max(-1, min(1, A[0] * p.A[k * 3] + A[1] * p.A[k * 3 + 1] + A[2] * p.A[k * 3 + 2]))) * 180 / PI; if (this.fell == null && (this.off > HAND_RULES.track.max_distance || this.tilt >= HAND_RULES.track.max_tilt)) { this.fell = this.t; this.state = 'lost' } if (this.fell == null && k >= p.n - 1) this.state = 'done' }
     return !(this.fell != null && this.t > this.fell + 1.5 || this.state == 'done')
   }
   use(i) { const l = this.H.limit[i]; return l ? abs(this.d.actuator_force[i]) / (l * (this.s.strength || 1)) : min(1, abs(this.d.actuator_force[i]) / 2) }
