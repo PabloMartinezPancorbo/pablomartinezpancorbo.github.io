@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Robots in motion | Robotics Lab field notes</title>
-<meta name="description" content="Watch twelve robots change direction, compare six dexterous hands and inspect a humanoid’s neural recovery policy in MuJoCo.">
+<meta name="description" content="Watch the G1 spin, jump and crawl, compare two recoveries under an 8 kg load, then explore twelve walkers and six robotic hands in MuJoCo.">
 <link rel="canonical" href="https://pablomartinezpancorbo.github.io/robotics-lab/making/">
 <meta property="og:image" content="https://pablomartinezpancorbo.github.io/assets/projects/robotics-lab.webp">
 <link rel="icon" href="../../assets/mark.svg">
@@ -88,15 +88,50 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 }
 .wall[data-count="5"]{grid-template-columns:repeat(5,1fr)}
 @media(max-width:850px){.wall[data-count="5"]{grid-template-columns:repeat(2,1fr)}.wall[data-count="5"] button:last-child{grid-column:1/-1}}
+.study{display:grid;grid-template-columns:1.36fr 1fr;align-items:center;gap:4%}
+.film{min-width:0;background:#10191d;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.screens{display:flex;gap:1px;background:#091012}
+.screens canvas{display:block;flex:1;min-width:0;width:100%;height:clamp(340px,50vh,560px);background:radial-gradient(ellipse at 48% 38%,#384c59,#101b22 75%)}
+.film .legend{padding:10px 14px;font:12px ui-monospace,monospace;color:var(--lime)}
+.film .controls{flex-wrap:nowrap}
+.film .controls button{white-space:nowrap}
+.film .controls input{min-width:25px}
+#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#choices button{padding:7px 3px;font-size:13px}
+#skilltitle{font-size:clamp(30px,3.2vw,50px)}
+#fleet{scroll-margin-top:16px}
+#loadtest .pair p{margin:10px 0}
+@media(max-width:850px){
+.study{grid-template-columns:1fr;gap:18px}
+.study .stack{gap:12px}
+.screens canvas{height:clamp(235px,36svh,360px)}
+#paired canvas{height:clamp(180px,54vw,340px)}
+.film .legend{font-size:11px;padding:9px 8px}
+#choices button{font-size:12px}
+}
 </style>
 </head>
 <body>
-<header><a href="../../#projects">← Pablo Martinez Pancorbo</a><a class="cta" href="../live/">Push a robot →</a></header>
+<header><a href="../../#projects">← Pablo Martinez Pancorbo</a><a class="cta" href="../live/">Open the lab →</a></header>
 <main>
 <section id="motion" class="stack">
 <span class="label">Robotics Lab / Field notes &nbsp; · &nbsp; MuJoCo</span>
 <h1>Robots in motion.</h1>
-<nav><a href="#dexterity">Pen spin &amp; grasping ↓</a><a href="#replay">Fall recovery ↓</a><a href="#policy">Neural control ↓</a></nav>
+<nav><a href="#fleet">12 walkers ↓</a><a href="#loadtest">8 kg recovery ↓</a><a href="#dexterity">Dexterous hands ↓</a><a href="#replay">Neural control ↓</a></nav>
+<div class="study">
+<div class="film" id="skills">
+<div class="screens"><canvas aria-label="Unitree G1 recorded movement"></canvas></div>
+</div>
+<div class="stack">
+<span class="label">Unitree G1 / Motion tracking</span>
+<h2 id="skilltitle">Double spin kick</h2>
+<div id="choices"></div>
+<p id="insight">At 2.85 s the right ankle reaches 1.315 m. Slow the replay and watch the supporting foot as the torso turns.</p>
+<a id="rerun" href="../live/">Run this test in the lab →</a>
+</div>
+</div>
+<p class="caption">I ran each motion in MuJoCo with motor delay, sensor noise and reduced motor strength. A neural controller tracks a target motion and the walking policy takes over again at the end. The replays sample the resulting body positions every 50 ms. The crawl uses a separate set of policies.</p>
+<h2>One command, twelve bodies.</h2>
 <div class="deck" id="fleet">
 <div class="switch" id="modes"><button aria-pressed="true">12 walkers</button><button aria-pressed="false">Roll &amp; recover</button></div>
 <div class="legend"><strong>Select one to enlarge</strong><output></output></div>
@@ -115,6 +150,18 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <p><b>Arm and mobile platforms</b> · SO-101, Panda, FR3, UR5e, iiwa, xArm7, Gen3, Z1, ALOHA, Stretch and TidyBot.</p>
 <p><b>Hands</b> · Allegro, Dex5-S, Sharpa Wave, Aero, Shadow and LEAP.</p>
 <p>The browser shows 12 walkers and six hands. The remaining entries belong to the Python lab, including arm disturbance tests.</p></details>
+<h3>When does walking become running?</h3>
+<p>I increase the speed command in eight steps and check two things separately. Can the robot keep up? Do both feet leave the ground together? Then I add a sideways push six seconds into a fast run to see whether it can keep its balance.</p>
+<nav><a id="ladder" href="../live/">Run the speed ladder →</a><a id="shove" href="../live/">Push at speed →</a></nav>
+</section>
+<section class="stack" id="loadtest">
+<span class="label">Unitree G1 / Loaded recovery</span>
+<h2>Same push. Same 8 kg pack.</h2>
+<p>At two seconds I pushed the G1 forward for 100 ms. Both runs carry the same extra mass on the back. Watch where the hands land as the two recovery policies take over.</p>
+<div class="film" id="paired"><div class="screens"><canvas aria-label="Standard recovery"></canvas><canvas aria-label="Front push-up recovery"></canvas></div></div>
+<div class="pair"><div><h3>Standard recovery</h3><p>The G1 ends the trial on the floor. Its pelvis is 12 cm above the ground.</p><a id="standard" href="../live/">Run standard recovery →</a></div>
+<div><h3>Front push-up</h3><p>The G1 pushes up from its front and finishes standing, with its pelvis at 74 cm.</p><a id="prone" href="../live/">Run front push-up →</a></div></div>
+<p class="caption">I chose a push of 2.5 N·s per kg of unloaded robot mass because it exposed a difference. At 3 and 3.5 N·s/kg the standard policy also finished with its pelvis above 70 cm. A harder push can change the landing pose. These examples cannot establish a success rate. The pack is modelled as added mass and has no visible shell.</p>
 </section>
 <section id="dexterity" class="stack">
 <span class="label">Manipulation / Six hands</span><h2>Keep the pen moving.</h2>
@@ -180,6 +227,7 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <figcaption>Fall-and-rise suite · Ten cases were held out. All three combinations with the new recovery policy passed those ten. The walkers share the same cases, so the three scores are correlated.</figcaption>
 </figure>
 </section>
+<section class="stack"><span class="label">Contact / Bystanders</span><h2>Who else is within reach?</h2><p>A recovery can succeed while an outstretched arm hits someone nearby. I added simplified bodies for an adult, a child and a dog. The lab records contact timing and force. These shapes cannot predict injury or establish a safe distance.</p><a id="nearby" href="../live/">Inspect a simulated fall near a bystander →</a></section>
 <section class="grid" id="impact">
 <div class="stack"><span class="label">03 / Contact mechanics</span><h2>What did it hit on the way down?</h2>
 <p>In a separate landing test I varied push strength and direction while the robot stood or walked. Catching the fall reduced head strikes. The arms took a higher median peak force.</p>
@@ -205,7 +253,8 @@ footer{border-top:1px solid var(--line);padding-bottom:42px}
 <p>These experiments use MuJoCo. Some policies receive exact simulated velocity. Contacts can compress, and the motor model leaves out heat and gear play. I haven’t tested the results on a physical G1.</p>
 <p>Next I want to repeat training with different seeds, compare the rankings in another physics engine and freeze predictions before hardware trials.</p></div>
 <div class="stack">
-<details><summary>Reproduce the opening comparison</summary><p>These eight illustrative replays were recorded separately from both test suites. Use the lab’s G1 model and Aravindakshan walking policy, flat ground, a 0.45 m/s forward command and published motor limits. Apply a force in the selected direction of about 667 N for 0.10 s at 1.60 s. Repeat with g1-rise enabled.</p><p>MuJoCo 4.2.0 · 25 recorded frames per second. Each frame stores body poses, actuator readings and a sample of the most recent neural pass. Motor work excludes braking and electrical losses.</p></details>
+<details><summary>How the motion replays were made</summary><p>I used the lab’s Unitree G1 in MuJoCo 4.2.0 with a 2 ms physics step. The spin kick uses the mjlab tracker and a MimicKit motion. Dance 102 uses the G1 dance pipeline. The other eight moves use the general motion tracker from Chen et al. (2025). The two jump targets come from physics calculations. Each test starts from standing, with the move requested at 1.5 s. The controls above replay sampled poses. The lab links run the controllers again.</p></details>
+<details><summary>Reproduce the four directional pushes</summary><p>These eight illustrative replays were recorded separately from both test suites. Use the lab’s G1 model and Aravindakshan walking policy, flat ground, a 0.45 m/s forward command and published motor limits. Apply a force in the selected direction of about 667 N for 0.10 s at 1.60 s. Repeat with g1-rise enabled.</p><p>MuJoCo 4.2.0 · 25 recorded frames per second. Each frame stores body poses, actuator readings and a sample of the most recent neural pass. Motor work excludes braking and electrical losses.</p></details>
 <details><summary>Run a comparison yourself</summary><p>Open the lab, select the G1 and set a push. Use “Compare all its controllers” to hold the test conditions constant. Change the ground and repeat. Check whether the same controller still wins.</p></details>
 <nav><a href="../">G1 results →</a><a href="../hands.html">Hand experiments →</a><a href="../licences.txt">Credits and licences →</a></nav>
 </div>

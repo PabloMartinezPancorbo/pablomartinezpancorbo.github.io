@@ -31,7 +31,29 @@ export function software(item){
       }
     }
     if(!span){span=Math.max(hi-lo,top-bottom,.02);center=[(hi+lo)/2,(top+bottom)/2]}
-    const scale=Math.min(W,H)*(item.rolling?.66:.83)/span
+    const scale=Math.min(W,H)*(item.study?.73:item.rolling?.66:.83)/span
+    if(item.study){
+      // Keep the floor at world Z = 0 even when the pelvis drops to the ground.
+      const [x,y,z]=[v[0]*item.scale,v[1]*item.scale,v[2]*item.scale]
+      center[1]=z-.72
+      ctx.save()
+      ctx.scale(w/W,h/H)
+      ctx.strokeStyle='#8eb7c02e'
+      ctx.lineWidth=.7
+      ctx.beginPath()
+      const point=(X,Y,first)=>{
+        const a=W/2+scale*(ca*Y-sa*X-center[0]),b=H/2+scale*(tilt*(ca*X+sa*Y)+.72)
+        if(first)ctx.moveTo(a,b)
+        else ctx.lineTo(a,b)
+      }
+      for(let j=-18;j<=18;j++){
+        const X=j*.2-x%0.2,Y=j*.2-y%0.2
+        point(X,-3.6,true);point(X,3.6,false)
+        point(-3.6,Y,true);point(3.6,Y,false)
+      }
+      ctx.stroke()
+      ctx.restore()
+    }
     for(const {verts:f,tri,rgb} of meshes){
       for(let j=0;j<f.length;j+=3){
         f[j]=(f[j]-center[0])*scale+W/2
