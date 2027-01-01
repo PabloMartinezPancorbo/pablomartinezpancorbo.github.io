@@ -1,0 +1,85 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parcel relay · Robotics Lab</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark;--muted:#a9becb;--acid:#c2f763;--line:#2d434e;--sky:#65dcff}
+body{margin:0;background:#081117;color:#eff7fa;font:16px/1.5 system-ui,sans-serif}
+main{width:min(94%,1220px);margin:auto;padding-bottom:70px}
+header,nav,.row,.status{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}
+a{color:inherit;text-underline-offset:5px}
+h1,h2,p{margin:0}h1{font-size:clamp(37px,5vw,74px);line-height:1.04;letter-spacing:-.055em}
+h2{font-size:21px;letter-spacing:-.035em}
+p,small{color:var(--muted)}
+.title{margin:25px 0 20px}
+.tag,output,dt,#count{font:12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--sky)}
+button,select{font:600 14px system-ui;color:inherit;border:1px solid #426071;background:#13232e;min-height:44px;padding:9px 13px;border-radius:7px;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible{border-color:var(--sky)}
+button[aria-pressed=true],.primary{color:#142007;background:var(--acid);border-color:var(--acid)}
+button:disabled{opacity:.5;cursor:wait}
+nav{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0}
+nav button{text-align:left;padding:14px}nav span{opacity:.72;margin-right:9px;font:12px monospace}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 335px;gap:18px;align-items:start}
+.panel{border-radius:13px;background:#101e27;border:1px solid var(--line);overflow:hidden}
+aside,.pad:not(.row){padding:18px;display:grid;gap:14px}
+.row.pad{padding:10px;gap:6px}.row.pad button{padding:7px;font-size:13px}aside p,.pad p{font-size:14px}
+.status{padding:12px 15px;font-size:14px}
+#status{color:var(--acid)}
+canvas{width:100%;height:clamp(310px,48vh,570px);display:block}
+dl{display:grid;grid-template-columns:repeat(4,1fr);margin:0;border-top:1px solid var(--line);padding:14px;gap:6px}
+dd{margin:3px 0;font:clamp(14px,1.8vw,20px) ui-monospace,monospace}
+.row>*{flex:auto}
+input{width:100%;accent-color:var(--acid);margin:0;min-height:24px}
+select{width:100%}
+#keys{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#keys button{touch-action:none;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+#scores{white-space:pre-line;font:14px/1.7 ui-monospace,monospace;color:var(--acid)}
+details{margin-top:20px;color:var(--muted)}summary{cursor:pointer;color:white;padding:10px 0}
+@media(max-width:840px){
+.layout,.bottom{grid-template-columns:1fr;gap:12px}nav{gap:5px}nav button{font-size:13px;padding:9px 1px;text-align:center}nav span{display:none}
+canvas{height:clamp(215px,64vw,360px)}.title{margin:16px 0}.status{padding:10px;font-size:12px}dt,.tag,output,#count{font-size:10px}dl{padding:10px}dd{font-size:13px}aside{gap:10px;padding:13px}.bottom{margin-top:12px}header{padding:13px 0;font-size:13px}}
+</style></head>
+<body><main>
+<header><a href="./">← Robotics Lab</a><a href="../making/">Field Notes →</a></header>
+<div class="title"><div class="tag">Physical AI / Simplified simulation</div><h1>Parcel relay</h1></div>
+<div class="row"><p>Pick up one parcel. Cross town. Land on the rooftop.</p><button id="relay" class="primary">Run all four stages →</button></div>
+<nav aria-label="Platforms"><button><span>01</span>Robot arm</button><button><span>02</span>Rover</button><button><span>03</span>Car</button><button><span>04</span>Drone</button></nav>
+<div class="layout">
+<section class="panel">
+<div class="status"><strong id="status" role="status"></strong><span id="count"></span></div>
+<canvas aria-label="Three-dimensional parcel delivery simulation"></canvas>
+<dl><div><dt>Elapsed</dt><dd id="time"></dd></div><div><dt>To goal</dt><dd id="gap"></dd></div><div><dt>Speed</dt><dd id="velocity"></dd></div><div><dt id="key"></dt><dd id="value"></dd></div></dl>
+<div class="row pad"><button id="pause">Pause</button><button id="restart">Reset</button><button id="camera" aria-label="Switch camera view">Wide</button><button id="slow" aria-label="Half speed" aria-pressed="false">½×</button></div>
+</section>
+<aside class="panel">
+<h2 id="name"></h2><p id="hint"></p>
+<label class="tag" for="mode">Controller</label>
+<select id="mode"><option value="auto">Automatic · Feedback</option><option value="manual">Manual · Hold to move</option><option value="rl">Learned · Q-learning</option></select>
+<div id="keys" hidden></div>
+<div class="status" style="padding:0"><label for="stress">Disturbance</label><output id="level"></output></div>
+<input id="stress" type="range" min="0" max="100" step="5" value="25">
+<p id="effect"></p>
+<div class="row"><button id="kick">Apply impulse</button><button id="seed">New trial</button></div>
+<output id="trial"></output>
+</aside>
+</div>
+<div class="bottom">
+<section class="panel pad"><h2>Can it learn a better pace?</h2>
+<p>Train a small Q-table on this device for 160 episodes. Every 200 ms it chooses a slow, normal or fast speed limit. Feedback control still handles steering and positioning.</p>
+<button id="train">Train &amp; compare</button>
+<div id="scores" aria-live="polite"></div>
+<p>Both controllers face the same 12 unseen trials, from no disturbance to maximum disturbance. Times average completed trials only. Higher completion comes first.</p>
+</section>
+<section class="panel pad"><h2>Handoff log</h2><p id="log" aria-live="polite">Run all four stages to follow the parcel from the workbench to the rooftop.</p>
+<p>Each stage has 25 seconds. The green ring marks the target. Reach it slowly to complete the handoff. If a stage fails, reset it to retry.</p>
+<a href="./">Try the MuJoCo walking experiments →</a>
+</section></div>
+<details><summary>Models, observations and limits</summary>
+<p>The arm uses inverse kinematics and rate-limited joint servos. Grasp and release occur at waypoints. The six-wheeled rover uses differential steering. The car uses a kinematic bicycle model. Both use a known lane and crossing signal. The drone is an acceleration-limited point mass with gravity compensation, wind and a barrier check. Target distances use the model state. Disturbance adds command delay and reduces actuator response, with position noise for the arm and drone and lateral drift for the vehicles.</p>
+<p>The Q-table observes distance band or a closed crossing, plus a speed threshold. It earns progress, pays for time, and receives a terminal reward for completing or a penalty for failing. Training uses randomised conditions and separate seeds from evaluation. No neural network or vision model is used here.</p>
+<p>The relay connects four local scenes by passing completion state. Transfers between scenes are abstracted. The parcel is visual and adds no mass. Collision checks cover selected boundaries and obstacles only. These exercises do not validate hardware or autonomous driving on real roads.</p>
+</details>
+</main><script type="module" src="./relay.mjs"></script></body></html>
