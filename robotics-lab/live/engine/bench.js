@@ -8,13 +8,13 @@ import { KINDS } from '../company.js'
 import { chance, degrees, into, matrix } from './maths.js'
 import { Motors, Toll, Touch } from './measure.js'
 import { climb, VERDICTS } from './judges.js'
-import { FALL_HEIGHT, FALL_TILT, full, ground, NEAR_FOOT, RULES, stageAt, STANDING_TILT, told, usualPush } from './scenario.js'
+import { CALM_FOR, FALL_HEIGHT, FALL_TILT, NEAR_FOOT, RULES, STANDING_TILT } from './rules.js'
+import { full, ground, stageAt, told, usualPush } from './scenario.js'
 import { carry, landscape, putBack, remember, withCompany, withGround, withHanging } from './world.js'
 const { PI, atan2, ceil, cos, hypot, max, min, round, sin, sqrt } = Math
 
 const GRAVITY = 9.81
 const CHECK_EVERY = .02 // s
-const CALM_FOR = .5 // s it has to stay calm before it counts
 const NOISE = { position: .01, lin: .1, gyro: .1, tilt: .02, joint: .01, speed: .5 } // as in roblab/senses.py
 
 export class Bench {
@@ -426,7 +426,7 @@ export class Bench {
 
     const speed = this.speed = this.measureBalance()
     if (t > s.seconds - 1.5) x.restless = (x.restless ?? speed) * .9 + speed * .1
-    if (s.task == 'walk') { if (t > RULES.walk.warm) this.V.push(this.velocity()) }
+    if (s.task == 'walk') { if (t > RULES.walk.warmup) this.V.push(this.velocity()) }
     else if (s.task == 'stages') (this.rows[stageAt(s, t)] ||= []).push([t, ...this.velocity(), tilt, ...this.command])
     else this.watchCalm(t, tilt, speed)
     return true
@@ -436,7 +436,7 @@ export class Bench {
   watchCalm(t, tilt, speed) {
     const lastPush = max(0, ...this.P.map(push => push.b)) * this.dt
     if (t < lastPush - 1e-9 || this.back != null) return
-    this.calm = speed < RULES.balance.speed && tilt < RULES.balance.tilt ? this.calm + this.watch * this.dt : 0
+    this.calm = speed < RULES.balance.calm_speed && tilt < RULES.balance.calm_tilt ? this.calm + this.watch * this.dt : 0
     if (this.calm >= CALM_FOR) this.back = max(0, t - CALM_FOR - lastPush)
   }
 
@@ -471,7 +471,7 @@ export class Bench {
     if (s.task != 'crawl') return true
     x.roll = max(x.roll || 0, roll)
     if (roll > RULES.crawl.roll) { this.fell = t; this.end = ['fall', 'rolled over']; return this.close() }
-    if (t > RULES.crawl.warm) { this.V.push(velocity); x.belly = (x.belly || 0) + this.onItsBody() }
+    if (t > RULES.crawl.warmup) { this.V.push(velocity); x.belly = (x.belly || 0) + this.onItsBody() }
     return true
   }
 
@@ -518,6 +518,7 @@ export class Bench {
     if (this.done) return false
     this.done = true
     if (this.s.task == 'ladder') this.end = climb(this)
+    if (this.s.task == 'crawl') this.x.belly = (this.x.belly || 0) / max(1, this.V.length) // from a count to a share, also after a fall
     this.end ||= (VERDICTS[this.s.task] || VERDICTS.balance)(this)
     const [outcome, why] = this.end
     this.result = { outcome, why, seconds: this.t, fell: this.fell, ...this.x, ...this.toll?.result, near: this.touch?.result, back: this.back }

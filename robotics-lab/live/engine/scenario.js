@@ -1,20 +1,5 @@
-// A test, written down: what happens, on what ground, with which faults. Same as roblab/scenario.py and roblab/criteria.py.
+// A test, written down: what happens, on what ground, with which faults. Same as roblab/scenario.py.
 const { PI, abs, ceil, cos, floor, hypot, max, min, sin } = Math
-
-/** What counts as success. The same numbers as roblab/criteria.py. */
-export const RULES = {
-  balance: { drift: .5, speed: .1, tilt: 10, time: 2 },
-  walk: { speed: .25, turn: .35, warm: 2 },
-  stages: { speed: .25, turn: .35, settle: 1.5, calm: .1, tilt: 10 },
-  recover: { height: .85, end: 2, speed: .25, turn: .35, calm: .15, tilt: 12 },
-  moves: { height: .85, tilt: 15, calm: .25, rest: 1 },
-  ladder: { share: .8, run: .7, air: .02 },
-  crawl: { speed: .25, turn: .35, warm: 2, roll: 45, belly: .02 },
-  postures: { speed: .25, turn: .35, calm: .15, height: .85, tilt: 15, roll: 45 }
-}
-export const FALL_TILT = 45, FALL_HEIGHT = .45 // degrees; share of the standing height
-export const STANDING_TILT = 20 // degrees: a robot that got up again counts as standing below this
-export const NEAR_FOOT = .06 // m: a shin that brushes the floor right above its foot is no fall
 
 // ---- what is not said has these values ----
 export const usual = {
