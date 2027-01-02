@@ -225,6 +225,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | A dog of your own | `dogs.js` adopt a rescue by the Retiro gate: water, food, walks on a lead, fetch, poo bags and the vet; neglect it and the shelter takes it back. `dog.js` the dog, sculpted by `tools/dog.py` with layered fur |
 | Litter and recycling | `recycle.js` Madrid's five containers on the pavements: pick up litter, keep what is left of your food and drink, and sort each thing into the right one, following the city's sorting guide. |
 | Petanca | `petanca.js` a gravel court under plane trees by the Retiro: tap for direction, tap for strength, against a neighbour, first to 7. |
+| Data centre | `datacentre.js` a walk-in data centre on Calle de Albasanz (invented operator): reception and mantrap, closed cold aisles, cooling, UPS and batteries, generators and an operations centre. Five staff careers with rounds inside (`trades.js`). |
 | Moncloa, outside | `lens.js` the low bowed building of the interchange, its roof terrace, sunken court and hedge; `terrace.js` the heights; `garden.js` where the old cedars stand on the lawn, the concrete barrier and the taxi rank |
 | Trees | `pines.js` stone pines, Aleppo pines and cedars, grown limb by limb, with a light copy for far away, and where in Madrid each one stands; the broad-leaved trees of the streets are in `world.js` |
 | Solid walls | `seal.js` closes the gaps where a house sticks out past its neighbour; `tools/solid.js` walks around a place and compares what one can walk on with what is drawn |
