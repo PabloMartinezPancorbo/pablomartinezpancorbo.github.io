@@ -432,6 +432,7 @@ export class Recover {
     this.b = rise
     this.name = `${work.name}+${rise.name}`
     this.period = work.period
+    this.keeps = rise.keeps // the walking network cannot stand still: the get-up network stands until the robot is told to go somewhere
     this.needs = rise.needs || (rise.catches ? 3 : 4.8) // s until its hips must have left the ground
     this.settles = rise.settles // s it stands still, not only upright, before the walking network takes over
     this.catches = rise.catches // trained from the middle of falls: it takes over while the robot is still falling and needs no soft phase
@@ -572,6 +573,13 @@ export class Recover {
     const stands = -seen.down[2] > .96 && (z - this.floor > .62 * height || this.catches && this.inItsPose(seen))
     const sways = this.settles && hypot(...seen.gyro) > .7
     this.calm = stands && !sways ? this.calm + this.period : 0
+    this.standing = this.keeps && this.calm >= .4 && hypot(...(seen.command || [0])) < .05
+    if (this.standing) {
+      this.since = seen.t - .4
+      this.floor = z - .62 * height - .01
+      this.b.act({ ...seen, t: .4 }, robot, command)
+      return true
+    }
     if (this.calm >= (this.settles || .4)) { this.work(seen); this.reacted = false; return false }
     const stuck = t > this.needs && z - this.floor < .3 * height
     if (t > Math.max(7, this.needs + 3) || stuck) this.go('down', seen.t) // soft, and once more
