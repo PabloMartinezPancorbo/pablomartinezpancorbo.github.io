@@ -3,7 +3,7 @@ import { Path } from './path.js';
 import { split } from './split.js';
 import * as T from 'three';
 import { World, Sky, U, ll } from './world.js';
-import { Soundscape } from './city-feel.js';
+import { Soundscape, roomPlace } from './city-feel.js';
 import { Links, ready } from './link.js';
 import './jetway.js';
 import './snow.js';
@@ -86,6 +86,8 @@ import { Net, Vehicle, Life } from './traffic.js';
 import { landmarks, PLACES } from './landmarks.js';
 import { Crowd } from './crowd.js';
 import { Sound } from './sound.js';
+import { LiveMirror } from './mirrors.js';
+import { noSmoking } from './signs.js';
 import { Cockpit } from './cockpit.js';
 import { ease, turnPace, cameraDistance, CameraHeight, FootstepClock } from './polish.js';
 const $ = i => document.getElementById(i), cl = (v, a, b) => Math.min(b, Math.max(a, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), touch = matchMedia('(pointer:coarse)').matches;
@@ -99,7 +101,9 @@ const saveStatus = failed => {
   $('unsaved').textContent = failed ? tr('Progress isn’t being saved') : '';
 };
 const store = gameStore(() => localStorage, () => G.gone, saveStatus);
-const save = store.get(), qn = Q[save.q] ? save.q : touch ? 'low' : 'medium', q = { ...Q[qn] };
+const ram = navigator.deviceMemory || 8; // in GB; not every browser says
+const save = store.get(), qn = Q[save.q] ? save.q : touch || ram <= 4 ? 'low' : 'medium', q = { ...Q[qn] };
+if (qn == 'low' && ram <= 4) for (const k of ['cars', 'peds', 'crowd', 'near', 'shopN', 'cards', 'bal', 'lamps', 'pspawn']) q[k] = Math.round(q[k] * .7); // little memory: fewer of everything
 const JOBS = [
   { t: 'Churros to go', by: 'Paca', s: 'The bakers at Plaza Mayor have a warm box. Sol wants it now.', w: ['Plaza Mayor', 'Puerta del Sol'], s1: 'Pick up the churros', s2: 'Deliver before they go cold', time: 110, pay: 120 },
   { t: 'Gran Vía premiere', by: 'Paca', s: 'An actress is late. Callao to Cibeles, and don\'t wrinkle the dress.', w: ['Plaza de Callao', 'Plaza de Cibeles'], s1: 'Meet her at Callao', s2: 'Get her to Cibeles', time: 120, pay: 220 },
@@ -110,7 +114,7 @@ const JOBS = [
 ];
 
 const G = window.G = { q, stars: 0, heat: 0, wet: !!save.wet, hour: save.hour ?? 16.6, now: 0, fr: 0, money: save.money ?? 40, job: save.job || 0, found: new Set(save.found || []), snd: new Sound(), fwd: new T.Vector3(0, 0, 1), rate: 1, store, bag: save.bag || [], owned: save.owned || [], look: save.look || { body: 'hero', pack: '#24476e' }, me: save.me || null, food: save.food ?? 80, metro: STATIONS };
-const ren = new T.WebGLRenderer({ canvas: $('c'), antialias: !q.post, powerPreference: 'high-performance', stencil: true }); ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = .82; ren.shadowMap.enabled = true; ren.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); if (G.lost) return; G.lost = G.hold = 1; if (G.run && !G.gone) persist(); const n = { hi: 'medium', medium: 'low' }[qn] || (qn == 'high' ? 'medium' : 'low'); store.set({ q: n, oom: 1 }); store.flush(); $('fadet').textContent = tr('One moment…'); $('fadeb').className = $('fade').className = 'on'; setTimeout(() => location.reload(), 900) }); /* the device ran out of graphics memory: save, and come back lighter */ ren.shadowMap.type = q.hi ? T.PCFSoftShadowMap : T.PCFShadowMap; ren.info.autoReset = false; G.ren = ren;
+const ren = new T.WebGLRenderer({ canvas: $('c'), antialias: !q.post, powerPreference: 'high-performance', stencil: true }); ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = .82; ren.shadowMap.enabled = true; ren.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); if (G.lost) return; G.lost = G.hold = 1; if (G.run && !G.gone) persist(); const n = { hi: 'medium', medium: 'low' }[qn] || (qn == 'high' ? 'medium' : 'low'); store.set({ q: n, oom: 1 }); store.flush(); $('fadet').textContent = tr('One moment…'); $('fadeb').className = $('fade').className = 'on'; setTimeout(() => location.reload(), 900) }); /* the device ran out of graphics memory: save, and come back lighter */ ren.shadowMap.type = q.hi ? T.PCFSoftShadowMap : T.PCFShadowMap; ren.info.autoReset = false; G.ren = ren; const liveMirror = new LiveMirror(G);
 const scene = G.scene = new T.Scene(), cam = G.cam = new T.PerspectiveCamera(62, 1, .12, 9000); scene.add(cam); let pr = Math.min(devicePixelRatio, q.pr), comp;
 const world = G.world = Object.assign(new World(scene, q, ren), { gh(x, z) { return (G.links?.pit && G.links.hollow(x, z)) ?? World.prototype.gh.call(this, x, z) }, collide(p, r, ...a) { return p === G.pl && !G.room && (G.links?.rail(p) || G.links?.pass(p, r)) ? null : World.prototype.collide.call(this, p, r, ...a) } }), sky = G.sky = new Sky(scene, ren, q);
 for (const g of G.bag) if (g.use) g.use = 0; /* you start on foot */ if (!G.owned.some(o => o.look?.pack)) G.owned.push({ n: 'Backpack', look: { pack: '#24476e' } });
@@ -351,7 +355,7 @@ Object.assign(G, { pay: n => { if (G.eco && G.money < n && G.funds() >= n) { con
   lift: o => { G.locals.did(o, 'help'); const L = world.shopsNear(pl.x, pl.z, 1100).filter(s => s.t == PORTAL && s.d > 420), s = L[Math.random() * L.length | 0]; if (!s) return; G.fare = { in: 1, n: 'their front door', x: s.x + s.nx * 3, z: s.z + s.nz * 3, pay: 25 + s.d / 16 | 0 }; J.t = s.d / 5 + 60; setGoal(G.fare); toast(o.name + ' is in the back', 'Singing. Take them home') } });
 // ---------- boot
 const LANG = () => store.get().lang || guess(); let last = 0, acc = 0, slow = 0; G.slow = 1; G.step = (dt, draw = true) => {
-  if (G.slow < 1) dt *= G.slow; if (G.run) { G.drv.update(dt); G.eco.tick(dt); G.path.update(dt); G.once_.update(dt); G.gear.update(); G.justice.step(dt); G.pan.step(dt); G.wetc.step(dt) }   G.now += dt * 1000; G.fr++; G.links?.step(dt); if (G.room) { move(dt); G.room.update(dt); G.room?.tickRoom?.(dt); G.room?.vista?.update(dt); G.street.update(dt); camera(dt); G.hour = (G.hour + dt / 100) % 24; G.career.tick(dt); hud(dt); G.snd.tick({ car: 0, v: 0, thr: 0, slip: 0, siren: 0, wet: 0, inside: true, ambient: G.soundscape.update(dt) }); G.px?.update(dt); if (draw && (!G.px?.on || G.px.lens || !(G.fr & 3))) { G.draw(); G.px?.after() }; return }
+  if (G.slow < 1) dt *= G.slow; if (G.run) { G.drv.update(dt); G.eco.tick(dt); G.path.update(dt); G.once_.update(dt); G.gear.update(); G.justice.step(dt); G.pan.step(dt); G.wetc.step(dt) }   G.now += dt * 1000; G.fr++; G.links?.step(dt); if (G.room) { move(dt); G.room.update(dt); G.room?.tickRoom?.(dt); liveMirror.step(G.room); noSmoking(G.room, pl); G.room?.vista?.update(dt); G.street.update(dt); camera(dt); G.hour = (G.hour + dt / 100) % 24; G.career.tick(dt); hud(dt); G.snd.tick({ car: 0, v: 0, thr: 0, slip: 0, siren: 0, wet: 0, inside: true, place: roomPlace(G.room.kind), ambient: G.soundscape.update(dt) }); G.px?.update(dt); if (draw && (!G.px?.on || G.px.lens || !(G.fr & 3))) { G.draw(); G.px?.after() }; return }
   if (G.run) { move(dt); G.flock.update(dt); G.life.update(dt, G.now); G.cross.update(cam.position, G.now); G.social.update(dt); G.locals.update(dt); G.bot.update(dt); G.strays.update(dt); G.rough.update(dt); G.pigeons.update(dt); G.tales.update(dt); G.teach.update(dt); if (!G.teach.on) G.phone.update(dt); G.bici.update(); G.press.update(dt); G.tour.update(); G.patrol.update(dt); jobs(dt); law(dt); G.crowd?.update(dt); if (G.room) return; G.street.update(dt); camera(dt); G.hour = (G.hour + dt / 100) % 24; G.wx.update(dt); G.rides.update(dt); G.pilot.update(dt); if ((acc += dt) > 4) { acc = 0; sky.set(G.hour, G.wx.rain, G.wx.mist, G.wx.wet); persist() } } else { const t = G.now / 1000, [x, z] = [G.t0.x, G.t0.z]; const a = 4.45 + Math.sin(t * .06) * .35, r = cam.aspect < 1 ? 40 : 31; cam.position.set(x + Math.sin(a) * r, world.hz(x, z) + 4.2 + Math.sin(t * .1) * 2, z + Math.cos(a) * r); cam.lookAt(x, world.hz(x, z) + (cam.aspect < 1 ? 9 : 7.5), z); cam.getWorldDirection(G.fwd); pl.x = x + 30; pl.z = z; G.flock.update(dt); G.life.update(dt, G.now); G.cross.update(cam.position, G.now); pl.v = 0 }
   world.vel = pl.car && G.run ? { x: pl.car.vx, z: pl.car.vz } : null; world.update(cam.position, G.now, q.view); G.barrios.update(dt); G.aero.update(dt); (G.plants ||= new Plants(G)).update(); parked(); night(); world.flag?.(G.now / 1000); v3.set(cam.position.x, 0, cam.position.z).addScaledVector(G.fwd, q.shadowR * .55); v3.y = world.hz(v3.x, v3.z); sky.follow(v3); if (G.run) { hud(dt); mini() } const c = pl.car; G.siren.update(dt); const [si, hilo] = G.siren.sound(pl.x, pl.z); G.snd.tick({ car: G.run && c, v: c ? c.v : 0, thr: G.thr || 0, gear: c?.gear, rev: c?.rpm, slip: c ? c.slip : 0, siren: si, hilo, wet: G.wx.rain, sport: c?.type == 'sport', ambient: G.soundscape.update(dt) }); G.damage.update(dt); if (G.run) G.energy.update(dt); if (draw) G.probe?.update(dt); if (G.run) { G.pv.update(dt); G.wmap.update(dt) } G.px?.update(dt); if (draw && (!G.px?.on || G.px.lens || !(G.fr & 3))) { G.draw(); G.px?.after() }
 }; const warm = new WeakSet(), known = new WeakSet(); G.warm = () => { // people and cars that have just arrived: their shaders are prepared aside, and they show up when these are ready, instead of stopping the picture
