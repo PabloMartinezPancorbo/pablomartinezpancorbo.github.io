@@ -61,7 +61,12 @@ export function propeller(w, rho, up, side, c = CRAFTS.cf2) {
 export const density = km => SEA * (1 - .0225577 * km) ** 4.2559 // the standard atmosphere
 // where it begins: on the floor, or above its load when that hangs on a long string
 const start = (s, c) => c.told && s.grams ? c.STRING + c.low + .15 : c.told ? c.low + .01 : .02
-const scene = (R, s, c) => `<mujoco model="crazyflie room"><compiler autolimits="true"/><option timestep=".002" integrator="implicitfast"/><worldbody><geom name="floor" type="plane" size="50 50 .1"/><body name="drone" pos="0 0 ${start(s, c)}"><freejoint/><inertial pos="0 0 0" mass="${R.mass}" diaginertia="${R.inertia.join(' ')}"/><geom name="frame" ${c.frame} friction=".5 .005 .0001" solref=".004 1"/>${s.grams ? `<body name="load" pos="0 0 -.01"><joint type="ball" damping="${c.damping}"/><geom name="load" type="box" size="${Array(3).fill(c.box(s.grams / 1000)).join(' ')}" pos="0 0 ${-c.STRING}" mass="${s.grams / 1000}" friction=".6 .005 .0001"/></body>` : ''}</body></worldbody></mujoco>`
+// Walls across the way, in metres for the small drone; the others get larger ones. The drone does not know them: it has to see them.
+export const WALLS = { gap: 1.5, thick: .05, wide: .9, low: .45, high: 1.35, sight: 1.6, clear: .16, pace: .55 }
+/** As many walls as asked for, each of another height. */
+export function walls(count, seed, roam) { const u = chance(seed * 977 + 5), W = WALLS; return Array.from({ length: count }, (_, i) => ({ x: (i + 1) * W.gap * roam, high: (W.low + (W.high - W.low) * u()) * roam, thick: W.thick * roam, wide: W.wide * roam })) }
+const brick = (w, i) => `<geom name="wall${i}" type="box" size="${w.thick / 2} ${w.wide / 2} ${w.high / 2}" pos="${w.x} 0 ${w.high / 2}"/>`
+const scene = (R, s, c) => `<mujoco model="crazyflie room"><compiler autolimits="true"/><option timestep=".002" integrator="implicitfast"/><worldbody><geom name="floor" type="plane" size="50 50 .1"/>${(s.walls || []).map(brick).join('')}<body name="drone" pos="0 0 ${start(s, c)}"><freejoint/><inertial pos="0 0 0" mass="${R.mass}" diaginertia="${R.inertia.join(' ')}"/><geom name="frame" ${c.frame} friction=".5 .005 .0001" solref=".004 1"/>${s.grams ? `<body name="load" pos="0 0 -.01"><joint type="ball" damping="${c.damping}"/><geom name="load" type="box" size="${Array(3).fill(c.box(s.grams / 1000)).join(' ')}" pos="0 0 ${-c.STRING}" mass="${s.grams / 1000}" friction=".6 .005 .0001"/></body>` : ''}</body></worldbody></mujoco>`
 const mat = (w, x, y, z) => [1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y), 2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x), 2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const n = hypot(...a) || 1; return a.map(v => v / n) }, out = (R, v) => [R[0] * v[0] + R[1] * v[1] + R[2] * v[2], R[3] * v[0] + R[4] * v[1] + R[5] * v[2], R[6] * v[0] + R[7] * v[1] + R[8] * v[2]], into = (R, v) => [R[0] * v[0] + R[3] * v[1] + R[6] * v[2], R[1] * v[0] + R[4] * v[1] + R[7] * v[2], R[2] * v[0] + R[5] * v[1] + R[8] * v[2]]
 
@@ -88,7 +93,7 @@ export class Flight {
   // wind in m/s, gust: how much it changes, grams on the string, battery 0..1, noise ×, km above the sea
   reset(o = {}) {
     const s = this.s = { wind: 0, from: 90, gust: .3, grams: 0, battery: 1, noise: 1, km: 0, seed: 1, ...o }, { mj } = this; this.d?.delete(); this.m?.delete(); this.m = mj.MjModel.from_xml_string(scene(this.R, s, this.c)); this.d = new mj.MjData(this.m); mj.mj_forward(this.m, this.d)
-    Object.assign(this, { dt: .002, k: 0, goal: [0, 0, .8], path: null, pace: 1, lead: [0, 0, 0], flow: [0, 0, 0], ...Object.fromEntries(['w', 'angle', 'f', 'amps', 'duty', 'want', 'air1'].map(name => [name, Array(this.n).fill(0)])), dead: Array(this.n).fill(1), failed: Array(this.n).fill(null), sumI: [0, 0, 0], sumR: [0, 0, 0], charge: s.battery, volts: this.c.MOTOR.cell[1], amp: 0, energy: 0, power: 0, hits: [], air: [0, 0, 0], gusts: [0, 0, 0], state: 'flying', worst: 0, error: 0, sq: 0, count: 0, u: chance(s.seed), tilted: 0, up: 1 }); this.grow = 0; this.held = null; this.mass = this.R.mass; this.tell(); if (this.c.told && s.grams) this.w.fill(sqrt(this.mass * G / this.n / this.c.PROP.kf)); return this
+    Object.assign(this, { dt: .002, k: 0, goal: [0, 0, .8], path: null, pace: 1, lead: [0, 0, 0], flow: [0, 0, 0], ...Object.fromEntries(['w', 'angle', 'f', 'amps', 'duty', 'want', 'air1'].map(name => [name, Array(this.n).fill(0)])), dead: Array(this.n).fill(1), failed: Array(this.n).fill(null), sumI: [0, 0, 0], sumR: [0, 0, 0], charge: s.battery, volts: this.c.MOTOR.cell[1], amp: 0, energy: 0, power: 0, hits: [], air: [0, 0, 0], gusts: [0, 0, 0], state: 'flying', worst: 0, error: 0, sq: 0, count: 0, u: chance(s.seed), tilted: 0, up: 1 }); this.grow = 0; this.held = null; this.course = null; this.touched = 0; this.nearest = Infinity; this.mass = this.R.mass; this.tell(); if (this.c.told && s.grams) this.w.fill(sqrt(this.mass * G / this.n / this.c.PROP.kf)); return this
   }
   /** The larger one is told what it carries, as by a scale in its hook. The small one has to find out. */
   tell() { if (this.c.told) this.mass = this.R.mass + this.s.grams / 1000 }
@@ -120,13 +125,34 @@ export class Flight {
       this.flow[i] = ends ? 0 : lead[i]
     }
   }
+  /** Flies over the walls to the far side and lands there. It knows no wall before it comes into sight, and then only how high it is. */
+  over(pace = 1) { const { roam, high } = this.c; this.pace = pace; this.path = null; this.goal = [0, 0, high[0] * .75]; this.course = { end: this.s.walls.at(-1).x + WALLS.gap * roam, from: this.t + 2, phase: 'flying', seen: 0, scale: roam } }
+  /** Where to next on the way over the walls: a speed ahead, and a height that clears what it sees. */
+  guide() {
+    const { course, c, d, s } = this, x = d.qpos[0], W = WALLS, k = course.scale, far = W.sight * (s.sight || 1) * k, safe = W.clear * k + (s.grams ? c.STRING + .05 * k : 0), base = c.high[0] * .75 + (s.grams ? c.STRING : 0)
+    const near = s.walls.filter(w => w.x - x < far && w.x - x > -.28 * k)   // behind it the tail has to be clear too
+    course.seen = max(course.seen, s.walls.filter(w => w.x - x < far).length)
+    const height = min(c.high[2] + safe, max(base, ...near.map(w => w.high + safe))), missing = height - d.qpos[2], next = near.find(w => w.x > x)
+    let pace = this.t < course.from ? 0 : W.pace * this.pace * k ** .75
+    if (next && missing > .05 * k) pace = min(pace, max(0, next.x - x - .4 * k) * 1.1)                       // too low still: wait in front of it
+    if (course.phase == 'flying' && x > course.end - .15 * k) { course.phase = 'landing'; course.at = this.t }
+    const landing = course.phase != 'flying', { goal } = this, step = (i, to, most) => { const v = max(-most, min(most, (to - goal[i]) * 3)); goal[i] += v * this.dt; this.flow[i] = v }
+    step(0, landing ? course.end : min(course.end, x + 1.2 * k), landing ? .5 * k : pace)
+    if (!landing) goal[0] = min(goal[0], x + .35 * k)
+    step(1, 0, .3 * k)
+    step(2, landing && this.t > course.at + 1.5 ? c.low + (s.grams ? c.STRING : 0) : height, c.speed[1] * (landing ? .35 : 1))
+    if (landing && d.qpos[2] < c.low + (s.grams ? c.STRING : 0) + .05 * k && hypot(...Array.from(d.qvel.subarray(0, 3))) < .1 * k) course.phase = 'there'
+    for (const w of s.walls) if (abs(w.x - x) < w.thick / 2 + .05) this.nearest = min(this.nearest, d.qpos[2] - w.high - (s.grams ? c.STRING : 0))
+  }
+  /** Is it, or what it carries, against a wall? */
+  bumps() { if (!this.s.walls?.length) return; const { d, mj, m } = this, first = this.wall0 ??= mj.mj_name2id(m, 5, 'wall0'), last = first + this.s.walls.length, c = d.contact; let hit = false; for (let j = 0; j < d.ncon; j++) { const k = c.get(j); if (k.geom1 >= first && k.geom1 < last || k.geom2 >= first && k.geom2 < last) hit = true; k.delete?.() } c.delete?.(); if (hit && !this.against) this.touched++; this.against = hit }
   get t() { return this.k * this.dt }
   get p() { return Array.from(this.d.qpos.subarray(0, 3)) }
   get open() { const { cell } = this.c.MOTOR; return cell[0] + (cell[1] - cell[0]) * this.charge ** .8 } // V with nothing connected
   get rho() { return density(this.s.km) }
   get spare() { const left = 1 - max(...this.duty); return this.c.most < Infinity ? min(left, 1 - max(...this.want) / this.most) : left }
   get minutes() { return this.amp > .05 ? this.charge * this.c.MOTOR.Ah * 60 / this.amp : 0 }
-  follow(name, pace = 1) { this.path = name ? { name, t: this.t } : null; this.pace = pace; if (!name) this.goal = this.ref().p; this.sq = this.count = this.worst = 0 }
+  follow(name, pace = 1) { this.course = null; this.path = name ? { name, t: this.t } : null; this.pace = pace; if (!name) this.goal = this.ref().p; this.sq = this.count = this.worst = 0 }
   ref() { return this.path ? wider(PATHS[this.path.name](this.t - this.path.t, this.pace / sqrt(this.c.roam)), this.c.roam) : { p: this.goal, v: this.flow } }
   shove(dir, Ns, at = [0, 0, .005]) { const n = 15; this.hits.push({ a: this.k, b: this.k + n, f: dir.map(v => v * Ns / (n * this.dt)), at }) }
   fail(i) { this.dead[i] = 0; this.failed[i] ??= this.k }
@@ -163,7 +189,8 @@ export class Flight {
   }
   step() {
     this.add()
-    if (!this.path && this.lead.some(v => v)) this.steer()
+    if (this.course && this.course.phase != 'there') this.guide()
+    else if (!this.path && this.lead.some(v => v)) this.steer()
     else this.flow = [0, 0, 0]
     const { mj, m, d, s, w, u, dt } = this, { PROP, MOTOR, BODY } = this.c, rho = this.rho, q = d.qpos, v = d.qvel, R = mat(q[3], q[4], q[5], q[6]), X = d.xfrc_applied; X.fill(0); if (this.state == 'down') this.duty.fill(0); else this.control()
     const a = s.from * PI / 180, g = dt / .7; for (let i = 0; i < 3; i++) this.gusts[i] += -this.gusts[i] * g + sqrt(2 * g) * u.n(); this.air = [-cos(a) * s.wind, -sin(a) * s.wind, 0].map((x, i) => x + s.gust * s.wind * this.gusts[i] * (i == 2 ? .3 : 1))
@@ -177,7 +204,7 @@ export class Flight {
     }
     const sp = hypot(...rel); for (let j = 0; j < 3; j++) F[j] -= BODY * rho / SEA * sp * rel[j]; const fw = out(R, F), mw = out(R, M); for (let i = 0; i < 3; i++) { X[6 + i] = fw[i]; X[9 + i] = mw[i] } for (const h of this.hits) if (h.a <= this.k && this.k < h.b) { const t = cross(h.at, h.f); for (let i = 0; i < 3; i++) { X[6 + i] += h.f[i]; X[9 + i] += t[i] } } this.hits = this.hits.filter(h => this.k < h.b)
     this.amp += (draw - this.amp) * dt / .1; this.volts = max(2.4, this.open - MOTOR.inside * this.amp); this.charge = max(0, this.charge - draw * dt / 3600 / MOTOR.Ah); this.power += (draw * this.volts - this.power) * dt / .1; this.energy += draw * this.volts * dt; this.shaft = P
-    mj.mj_step(m, d); this.k++; const r = this.ref(), e = hypot(...r.p.map((g, i) => g - d.qpos[i])); this.error = e; this.up = 1 - 2 * (d.qpos[4] ** 2 + d.qpos[5] ** 2); if (this.t > (this.path?.t || 0) + 2) { this.sq += e * e; this.count++; this.worst = max(this.worst, e) }
+    mj.mj_step(m, d); this.k++; this.bumps(); const r = this.ref(), e = hypot(...r.p.map((g, i) => g - d.qpos[i])); this.error = e; this.up = 1 - 2 * (d.qpos[4] ** 2 + d.qpos[5] ** 2); if (this.t > (this.path?.t || 0) + 2) { this.sq += e * e; this.count++; this.worst = max(this.worst, e) }
     if (d.qpos[2] < this.c.low && this.t > 1 && (this.up < .6 || e > .25)) { this.tilted++; if (this.tilted > 60) this.state = 'down' } else this.tilted = 0; return Number.isFinite(d.qpos[2])
   }
   get rms() { return this.count ? sqrt(this.sq / this.count) : 0 }

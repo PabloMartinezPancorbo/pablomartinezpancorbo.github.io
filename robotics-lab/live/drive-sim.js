@@ -62,7 +62,7 @@ export class Drive {
     this.tyres(); for (let i = 0; i < this.n; i++) { d.qfrc_applied[this.va[i]] += this.T[i] * !settle; m.dof_frictionloss[this.va[i]] = .0001 + brake[i] } mj.mj_step(m, d); this.k++; const F = this.frame; this.far += F.vx * dt; this.turns += this.spin(this.C.drive[0]) * dt / (2 * PI); this.power += (this.elec - this.power) * .01 || 0; this.energy += (this.elec || 0) * dt; if (d.xmat[17] < .3) this.state = 'over'; return Number.isFinite(d.qpos[0])
   }
   // ---- things to try
-  start(name, o) { const J = JOBS[name]; this.job = J ? { name, at: this.t, ...J(this, o || {}) } : null; this.log = {}; return this.job }
+  start(name, o) { const J = JOBS[name]; this.job = J ? Object.assign(J(this, o || {}), { name, at: this.t }) : null; this.log = {}; return this.job }
   dispose() { this.d?.delete(); this.m?.delete() }
 }
 
@@ -72,5 +72,46 @@ export const JOBS = {
   sprint: D => { let st = 0, x0, t0; const to = D.C.six ? .6 : 100 / 3.6; return { says: D.C.six ? 'Up to speed and stop' : '0 to 100 and stop', run(D, F) { const L = D.log; this.steer = steerTo(D, F, D.d.qpos[0] + 20, 0); D.want.speed = st ? 0 : D.C.six ? .66 : 60; if (!st) { this.pedal = D.C.six ? undefined : 1; if (F.vx >= to * (D.C.six ? .98 : 1)) { st = 1; L.up = D.t - this.at; x0 = D.far; t0 = D.t } } else if (st == 1) { this.pedal = D.C.six ? undefined : -1; if (F.vx < (D.C.six ? .02 : .15)) { st = 2; L.stop = D.far - x0; L.down = D.t - t0; this.pedal = undefined; D.want.speed = 0; this.done = true } } else this.pedal = undefined } } },
   slalom: (D, { speed = D.C.six ? .55 : 14, gap = D.C.six ? 1.4 : 18 } = {}) => ({ says: 'Slalom', gap, speed, run(D, F) { const x = D.d.qpos[0], n = 7, s = D.C.six ? .12 : 1, A = D.C.six ? .45 : 2.1, ahead = D.C.six ? .5 : 3 + .42 * abs(F.vx), X = x + ahead, u = (X - 20 * s * (D.C.six ? .8 : 1)) / gap, on = u > -.5 && u < n - .5, y = on ? A * sin(PI * (u + .5)) * min(1, (u + .5) * 1.5, (n - .5 - u) * 1.5) : 0; this.steer = D.C.six ? max(-1, min(1, 1.8 * (atan2(y - D.d.qpos[1], ahead) - F.yaw))) : steerTo(D, F, X, y); D.want.speed = u > n + 1 ? 0 : speed; if (u > n + 1 && abs(F.vx) < .1) this.done = true } }),
   circle: (D, { r = D.C.six ? 1.2 : 20 } = {}) => ({ says: 'Round and round, faster and faster', r, run(D, F) { const q = D.d.qpos, a = atan2(q[1] - r, q[0]), e = hypot(q[0], q[1] - r) - r, v = max(.2, F.vx), la = D.C.six ? .3 : 2 + .3 * v, b = a + la / r, X = r * cos(b), Y = r + r * sin(b); this.steer = D.C.six ? max(-1, min(1, v / r / 1.1 + .9 * e + .9 * sin(F.yaw - a - PI / 2) * -1)) : steerTo(D, F, X, Y); D.want.speed = min(D.C.top, (D.C.six ? .2 : 4) + (D.t - this.at) * (D.C.six ? .03 : .55)); const g = v * v / r / G; if (abs(e) < (D.C.six ? .2 : 1.2)) D.log.g = max(D.log.g || 0, g), D.log.v = max(D.log.v || 0, v); else if (D.t - this.at > 6 && abs(e) > (D.C.six ? .5 : 3)) { this.done = true; D.want.speed = 0; this.run = (D, F) => { this.steer = 0; D.want.speed = 0 } } } }),
-  swerve: (D, { speed = 20 } = {}) => ({ says: 'Round an obstacle', speed, run(D, F) { const x = D.d.qpos[0], X = x + 2.5 + .36 * F.vx, y = X < 62 ? 0 : X < 74 ? 3.2 : X < 92 ? 3.2 : 0; this.steer = steerTo(D, F, X, y); D.want.speed = x < 60 ? speed : x > 120 ? 0 : speed; this.pedal = x > 60 && x < 120 ? 0 : undefined; if (x > 120 && abs(F.vx) < .2) this.done = true } })
+  swerve: (D, { speed = 20 } = {}) => ({ says: 'Round an obstacle', speed, run(D, F) { const x = D.d.qpos[0], X = x + 2.5 + .36 * F.vx, y = X < 62 ? 0 : X < 74 ? 3.2 : X < 92 ? 3.2 : 0; this.steer = steerTo(D, F, X, y); D.want.speed = x < 60 ? speed : x > 120 ? 0 : speed; this.pedal = x > 60 && x < 120 ? 0 : undefined; if (x > 120 && abs(F.vx) < .2) this.done = true } }),
+  crossing
+}
+
+/** Somebody crosses in front of it. speed in m/s; steps: m between the front of the vehicle and the crossing when the person steps out; notices: s until the vehicle reacts.
+ *  The person is a foam figure on a rail, as in the tests for emergency brakes. */
+function crossing(D, { speed = D.C.six ? .6 : 50 / 3.6, steps = D.C.six ? 1 : 25, notices = .3 } = {}) {
+  const small = D.C.six, [length, width] = D.C.box, hold = ROADS[D.s.road].hold
+  const half = small ? .5 : 1.5, side = width / 2 + (small ? .5 : 1.3), margin = small ? .15 : 1          // m: half the crossing, where the person waits (close to the lane, as behind a parked car), and where the vehicle wants to stop
+  const at = small ? 3.5 : 35 + speed ** 2 / (.7 * hold * G) + steps                       // room to get up to speed first
+  const walks = 1.4, gentle = small ? .5 : min(3, .6 * hold * G)
+  const job = {
+    says: 'Somebody crosses', at: 0, x: at, half, side, speed, steps, notices, person: { y: -side, walking: false, down: 0 }, state: 'coming',
+    get gap() { return at - half - D.d.qpos[0] - length / 2 },
+    run(D, F) {
+      const { person, gap } = this, log = D.log, still = abs(F.vx) < (small ? .02 : .1)
+      this.steer = small ? max(-1, min(1, -1.5 * (D.d.qpos[1] + F.yaw))) : steerTo(D, F, D.d.qpos[0] + 20, 0)
+      if (!person.walking && !person.down && this.state == 'coming' && gap <= steps) { person.walking = true; this.out = D.t; log.from = F.vx }
+      if (person.walking) person.y += walks * .01
+      const inside = person.walking && person.y < width / 2 + (small ? .3 : .8)             // in its way, or about to be
+      const sees = person.walking && D.t - this.out >= notices
+      this.pedal = undefined
+      D.want.speed = speed
+      if (sees && inside && this.state != 'hit') {
+        this.state = 'braking'
+        const room = gap - margin, needs = F.vx ** 2 / 2 / max(.01, room)
+        D.want.speed = room <= 0 ? 0 : min(speed, sqrt(2 * gentle * room))
+        if (needs > gentle * 1.15) this.hard = true                                           // gentle braking is no longer enough: everything it has, until it stands
+        if (this.hard) D.want.speed = 0
+        if (this.hard && !small && F.vx > .15) this.pedal = -1
+        if (room < (small ? .05 : .6)) D.want.speed = 0
+        log.slowest = min(log.slowest ?? F.vx, F.vx)
+        if (still) { log.left ??= gap; this.state = 'waiting' }
+      } else if (this.state == 'braking' || this.state == 'waiting') { this.state = 'going on'; this.hard = false }
+      const reach = gap + half < .2 && gap + half > -length - .2                              // the person walks along the middle of the crossing
+      if (reach && !person.down && abs(person.y - D.d.qpos[1]) < width / 2 + .2 && F.vx > .05) { log.hit = F.vx; person.down = .01; person.walking = false; this.state = 'hit' }
+      if (this.state == 'hit') { D.want.speed = 0; if (!small) this.pedal = F.vx > .15 ? -1 : undefined; person.down = min(1, person.down + .03); if (still) this.done = true }
+      if (person.y > side) person.walking = false
+      if (gap < -length - 2 * half - (small ? .3 : 4)) { D.want.speed = 0; if (still) this.done = true }
+    }
+  }
+  return job
 }
