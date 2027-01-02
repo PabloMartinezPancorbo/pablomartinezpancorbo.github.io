@@ -16,6 +16,7 @@
    "title": "Apptronik Apollo",
    "kind": "humanoid",
    "minds": [
+    "apollo-run",
     "apollo-walk",
     "hold"
    ]
@@ -123,6 +124,7 @@
   "g1-walk-unitree": "Walking network, Unitree RL Lab",
   "hold": "Hold the pose",
   "apollo-walk": "Walking network, MuJoCo Playground",
+  "apollo-run": "MuJoCo Playground, trained here to run",
   "t1-walk": "Walking network, MuJoCo Playground",
   "t1-run": "The same, trained here to run",
   "go1-walk": "Walking network, MuJoCo Playground",
