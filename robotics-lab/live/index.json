@@ -36,6 +36,7 @@
    "kind": "humanoid",
    "minds": [
     "t1-walk",
+    "t1-run",
     "t1-fast",
     "hold"
    ]
@@ -123,6 +124,7 @@
   "hold": "Hold the pose",
   "apollo-walk": "Walking network, MuJoCo Playground",
   "t1-walk": "Walking network, MuJoCo Playground",
+  "t1-run": "The same, trained here to run",
   "go1-walk": "Walking network, MuJoCo Playground",
   "berkeley-walk": "Walking network, MuJoCo Playground",
   "talos-walk": "Apollo\u2019s network, scaled",
