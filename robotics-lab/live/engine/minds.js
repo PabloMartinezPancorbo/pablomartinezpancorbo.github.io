@@ -477,6 +477,7 @@ export class Recover {
       gain[i * 10] = gains[i * 10] * this.errors[i]
       for (let j = 0; j < 3; j++) bias[i * 10 + j] = biases[i * 10 + j] * this.errors[i]
     }
+    this.meant = false // down because the move ends there, and not by a fall
     this.mode = name
     this.since = t
     this.calm = 0
@@ -515,6 +516,11 @@ export class Recover {
     if (!fallen && !this.doing.done(seen)) { this.doing.act(seen, robot, command); return true }
     this.off = null
     if (fallen) { this.rise(seen); return false }
+    if (this.catches && this.tall != null && seen.q[2] < this.tall - .4 * robot.q0[2]) { // a move that ends on the floor: get up
+      this.rise(seen)
+      this.meant = true
+      return false
+    }
     const usual = min(seen.q[2], this.tall ?? Infinity) // a leap may end high in the air: that is not its usual height
     this.work(seen)
     this.tall = usual

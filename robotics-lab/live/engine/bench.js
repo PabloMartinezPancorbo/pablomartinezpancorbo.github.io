@@ -441,7 +441,7 @@ export class Bench {
   }
 
   watchMoves(t, height, tilt) {
-    const { x, mind } = this, v = this.d.qvel, rising = mind.mode == 'rise', up = height > RULES.moves.height * this.h0 && tilt < RULES.moves.tilt
+    const { x, mind } = this, v = this.d.qvel, rising = mind.mode == 'rise' && !mind.meant, up = height > RULES.moves.height * this.h0 && tilt < RULES.moves.tilt
     this.fell = null
     x.highest = max(x.highest || 0, height)
     if (rising && !this.wasdown) x.down_ = (x.down_ || 0) + 1
