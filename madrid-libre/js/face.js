@@ -45,7 +45,7 @@ export function setFace(u, me, hd, src, native, skin) { // the choices of one pe
 export const layered = me => { const f = me.fx || {}, G = FIXED[me.hd] ? null : GROWN[f.ht], D = BEARDS[f.bd || 0]; return Math.max(G ? G[1] : 0, D[8]) }; // the longest hair that grows in layers, mm
 export const FIXED = { f7: 1, f10: 1 }; // the fringe and the scarf are part of these two: they keep them
 export const wigOf = me => { const h = me.fx?.ht; return h && !FIXED[me.hd] && !GROWN[h] && WIGS.includes(h) && h != me.hd ? h : '' };
-const COMMON = `uniform vec4 uEx,uE1,uE2,uN1,uN2,uEa,uP1,uP2,uB1,uB2,uIr,uM1,uM2,uM3,uS1,uS2;uniform vec3 uHc;uniform float uFm,uWr,uGr,uSh,uCt;uniform vec3 uFo;
+const COMMON = `uniform float uBl;uniform vec4 uEx,uE1,uE2,uN1,uN2,uEa,uP1,uP2,uB1,uB2,uIr,uM1,uM2,uM3,uS1,uS2;uniform vec3 uHc;uniform float uFm,uWr,uGr,uSh,uCt;uniform vec3 uFo;
 float SS(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);} // may also run backwards
 float g1(float x){return exp(-x*x);}
 // how far above the hairline a point is; f: forwards from the middle of the skull, v: above the eyes
@@ -75,6 +75,8 @@ q.y-=uP1.x*SS(.022,.045,v0)*(1.-SS(.075,.105,v0))*fr*(1.-SS(.03,.06,a0)*.5);q.y-
 float mv=-uEx.w,cv=-.113*k;q.y-=uP1.z*g1((v0-mv)/.0105)*(1.-SS(.012,.030,a0))*fr;float wc=g1((v0-cv-.008)/.016)*(1.-SS(.014,.038,a0))*fr;q.y-=uP1.w*wc;v-=uP2.z*SS(-.082*k,-.112*k,v0)*(1.-SS(.03,.075,d));
 float jw=SS(-.045,-.10,v0)*(1.-SS(.08,.14,d))*SS(-.22,-.13,v0);ax*=1.+uP2.x*.10*jw;float wk=g1((v0+.026)/.015)*g1((a0-.051*k)/.017)*fr;ax+=uP2.y*wk;q.y-=uP2.y*.8*wk;float wh=g1((v0+.060)/.018)*g1((a0-.046*k)/.015)*fr;ax-=uP2.w*wh;q.y+=uP2.w*.6*wh;
 {float hw=(uFm>.5?.0665:.0715),c=(uFm>.5?-.054:.006),fw=-q.y-c,wv=v0+.020;float in1=SS(hw,hw+.006,a0)*(1.-SS(.034,.046,abs(wv)))*(1.-SS(.024,.034,abs(fw)));if(in1>0.){float ou=max(a0-hw,0.);v+=in1*(uEa.x*wv+uEa.z*SS(.008,.028,wv)*SS(.0,.012,ou)-uEa.w*SS(-.012,-.030,wv));q.y-=in1*uEa.x*fw;ax+=in1*(uEa.x*ou+uEa.y*SS(.016,-.022,fw)*.030);}}
+// blinking: the upper lid, and the lashes on it, come down and over the ball of the eye
+if(uBl>0.&&ib<.5&&d<.045){float by=q.z-uEx.z,bk=uBl*SS(.0168,.0085,abs(abs(s*a0)-ex))*SS(.0142,.0058,by)*step(-.0012,by);v+=(-.003-by)*bk;q.y-=.0048*bk;}
 q.x=s*ax;q.z=uEx.z+v;return q;}
 `;
 export const FRAG = COMMON + `
@@ -82,6 +84,8 @@ float strand(vec3 p){return mn(vec3(p.x*620.,p.y*620.,p.z*70.));}
 vec3 greyed(vec3 h,vec3 p,float l){if(uGr<=0.)return h;float tmp=SS(.0,.07,abs(p.x))*.18,n=strand(p)*.55+mn(p*vec3(1500.,1500.,120.))*.45;float th=mix(.80,.20,uGr)-tmp*.5*step(uGr,.95);float g=SS(th-.05,th+.09,n);return mix(h,vec3(.46,.46,.47)*clamp(l,.35,1.3),g*mix(.75,1.,uGr));}
 vec3 facePaint(vec3 c,vec3 p,float hr,float eye){float s=p.x<0.?-1.:1.,ax=abs(p.x),v=p.z-uEx.z,d=uEy.y+p.y,fr=1.-SS(.055,.1,d);vec3 lw=vec3(.3,.5,.2),sb=uSk*.96;float Lb=max(dot(sb,lw),.005);
 if(uIr.w>0.&&eye>.5){float ex=s>0.?uEx.y:uEx.x;vec2 e=vec2(ax-ex,v);float r=length(e)/.0056;if(r<1.12&&d<.05){float a=atan(e.y,e.x),l=dot(c,lw),fb=.75+.5*mn(vec3(a*9.+20.,r*2.,uMs))*(.6+.4*sin(a*34.));vec3 i=uIr.rgb*fb*mix(1.35,.75,r)*1.25;i=mix(i,i*vec3(1.5,1.2,.8),(1.-SS(.36,.6,r))*.5);i*=1.-.75*SS(.80,1.0,r);i*=SS(.30,.40,r);i+=vec3(.75)*SS(.42,.75,l)*(1.-SS(.55,.8,r));i*=mix(.6,1.,SS(1.,-.2,e.y/.0056));c=mix(c,i,1.-SS(.97,1.10,r));}}
+// an eye sits under its lid: shaded along the top and into the corners, with the sky caught on the cornea
+if(eye>.5&&d<.05){float ex=s>0.?uEx.y:uEx.x;vec2 e=vec2(ax-ex,v);c*=(1.-.34*SS(.0006,.0048,e.y))*(1.-.22*SS(.0058,.0125,abs(e.x)))*vec3(.985,.965,.95);c=mix(c,vec3(1.35),(1.-SS(.00035,.00105,length(e-vec2(s*.0017,.0015))))*.85);}
 if(uB2.w>0.&&eye<.5){float cw=SS(.006,.011,v)*(1.-SS(.030,.036,v))*SS(.002,.008,ax)*(1.-SS(.058,.068,ax))*fr*(1.-hr*.0);float dk=1.-SS(.62,.95,dot(c,lw)/Lb);c=mix(c,sb*uFo*mix(.80,.95,SS(.008,.026,v)),cw*max(dk,.0));
 float t=(ax-uB2.y)/(uB2.z-uB2.y),pk=uB2.x,u=(t-pk)/(t<pk?pk:1.-pk),vc=uB1.y+uB1.z*t+uB1.w*(1.-u*u)-.0035,th=uB1.x*SS(-.05,.14,t)*(1.-.72*SS(.45,1.05,t))+.0002,dd=abs(v-vc)/th;float a=(1.-SS(.55,1.25,dd))*SS(-.03,.06,t)*(1.-SS(.94,1.04,t))*fr;if(a>0.){float an=mix(1.1,-.25,SS(0.,.5,t)),cs=cos(an),sn=sin(an);vec2 q=vec2(ax*cs+v*sn,-ax*sn+v*cs);float st=mn(vec3(q.x*170.,q.y*1900.,s*3.))*.6+mn(vec3(q.x*260.,q.y*3300.,7.))*.4;a*=mix(1.,SS(.2,.55,st),.75)*uB2.w;vec3 bc=greyed(uHc,p,1.)*.62;c=mix(c,mix(bc,sb,.10),a*.94);}}
 if(uM2.w>0.&&eye<.5){float b=beard(v,d,ax,-p.y-(uFm>.5?-.036:.008));if(b>0.){float n=mn(p*2300.)*.6+mn(p*900.)*.4,a=b*uM2.w*(uM3.x>.0025?.9:mix(.35,1.,SS(.35,.62,n)));c=mix(c,greyed(uHc,p,1.)*.55+sb*.05,a*mix(.62,.9,step(.002,uM3.x)));}}
@@ -103,7 +107,7 @@ export const SHELLV = LEN.replace('WD0', '2.2').replace('WD1', '3.6') + `
 attribute float aL;varying float vL,vK,vH;varying vec3 vS;`;
 export const SHELLB = `{float ib=0.,al=textureLod(map,vMapUv,0.).a;vec3 b0=position;if(uSh>.5&&(al<.68||(al<.86&&(uEy.y+position.y>.05||abs(position.z-uEx.z)>.025))))b0=crop(position,.985);vS=b0;bool no=al>.86&&earish(position);if(no)vS.z-=1.;vec3 q=shape(b0,0.);float ax=abs(b0.x),v=b0.z-uEx.z,f=-b0.y-(uFm>.5?-.036:.008),d=uEy.y+b0.y;float hl=uSh>2.5&&uSh<3.5?hairLen(b0,v,f,ax):0.,bl=0.;if(no)hl=0.;vL=aL;
 if(uM3.x>.001&&f>-.01&&v<.02){bl=beard(v,d,ax,f)*uM3.x;if(uM3.x>.02)bl*=mix(.42,1.,(1.-SS(.02,.05,ax))*SS(-.075,-.1,v));}
-if(hl>=bl){vec3 c=h2sk(vec3(0.,-.008,1.70)),dr=normalize(b0-c);dr.y-=uS2.z*aL/max(uS1.x,.004)*.35;if(uS2.w>.5&&v>.03){float Z=uEx.z+.092+uS1.x*1.05;dr=mix(normalize(b0-c),vec3(0.,0.,1.),SS(.04,.075,v));hl=mix(hl,max(Z-b0.z,0.),SS(.045,.075,v)*step(.002,hl)*SS(.0,.008,hairline(v,f,ax)));}q+=dr*hl*aL;vK=1.;vH=hl;vNormal=normalize(normalMatrix*(skinMatrix*vec4(dr,0.)).xyz);}
+if(hl>=bl){vec3 c=h2sk(vec3(0.,-.008,1.70)),dr=normalize(b0-c);dr.y-=uS2.z*aL/max(uS1.x,.004)*.35;if(uS2.w>.5&&v>.03){float Z=uEx.z+.092+uS1.x*1.05;dr=mix(normalize(b0-c),vec3(0.,0.,1.),SS(.04,.075,v));hl=mix(hl,max(Z-b0.z,0.),SS(.045,.075,v)*step(.002,hl)*SS(.0,.008,hairline(v,f,ax)));}float wk=max(uWt.x,uWt.z*step(1.5,uWt.y));q+=dr*hl*aL*(1.-.6*wk);q.z-=hl*aL*aL*.4*wk;vK=1.;vH=hl;vNormal=normalize(normalMatrix*(skinMatrix*vec4(dr,0.)).xyz);}
 else{vec3 n0=normalize(objectNormal);n0.z-=(uM3.x>.02?2.2:.6)*aL;q+=normalize(n0)*bl*aL;vK=-1.;}
 transformed=q;}`;
 export const SHELLF = `{float ax=abs(vS.x),v=vS.z-uEx.z,f=-vS.y-(uFm>.5?-.036:.008);bool br=vK<-.5;if(!br&&abs(uSh-3.)>.4)discard;float ed=br?SS(.08,.6,beard(v,uEy.y+vS.y,ax,f)):SS(-.002,.005,hairline(v,f,ax));if(ed<.05)discard;float cs=br?.0012+uM3.x*.03:uS2.y,cu=br?.35:uS2.x;vec3 P=vS;if(!br)P.y+=uS2.z*vL*vL;vec3 ci=floor(P/(cs*3.));float rn=mh(ci+3.);P+=cu*cs*1.1*vec3(sin(vL*9.+rn*6.28),cos(vL*8.+rn*9.),sin(vL*7.+rn*12.));vec3 g=P/cs,i=floor(g);float h=mh(i+17.),hh=br?.45+.55*h:.62+.38*h;if(!br&&uS2.x<.05&&uS2.y>.004)hh=.5+.5*h;hh*=ed;if(!br){float w=uS1.w;hh*=clamp(hairLenF(vS,v,f,ax)/max(vH,.0008),0.,1.);}vec3 jt=(vec3(mh(i+5.),mh(i+9.),mh(i+23.))-.5)*.3;float r=length(fract(g)-.5-jt);if(vL>hh||r>.78*(1.-.62*vL/hh))discard;

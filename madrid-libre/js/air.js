@@ -25,6 +25,8 @@ export const ticket = G => G.fly ??= G.store.get().fly || null;
 export const keep = (G, t) => { G.fly = t; G.store.set({ fly: t }) };
 export const mine = G => { const t = ticket(G); return t && !t.back ? flights(G.hour).filter(f => f.in > .1 && f.code[0] == AIR[t.al].code && TO[dest(t)].re.test(f.to))[0] : null }; // the flight on the boards that this ticket is for
 const euro = n => '€' + n;
+// home on a ticket you already hold, or buy one first
+export const fly = (G, al, ride) => { const t = ticket(G); if (t?.back && t.al == al) return ride(); buy(G, 1, ride, al) };
 export function buy(G, back, then, only, to) { // the fare is small; everything else is extra
   if (back) to = G.room?.kind; if (!TO[to]) { const L = Object.entries(TO).filter(([, d]) => !only || !d.al || d.al == only); return G.street.ask('Where to?', 'Four places, and none of them asks you to answer an email.', [...L.map(([k, d]) => ({ t: d.n, s: euro(d.fare ?? 13), f: () => buy(G, 0, then, only || d.al, k) })), { t: 'Not now' }]) } const D = TO[to];
   const go = a => G.street.ask(a.n, 'Would you like to choose your seat?', [{ t: 'A window seat', s: euro((D.fare ?? a.fare) + a.seat), f: () => pay(a, (D.fare ?? a.fare) + a.seat, 1) }, { t: 'Any seat, I am cheap', s: euro(D.fare ?? a.fare), f: () => pay(a, D.fare ?? a.fare, 0) }, { t: 'Not now' }]), pay = (a, n, win) => { if (!G.pay(n)) return; keep(G, { al: a.id, back: back ? 1 : 0, win, to }); G.snd.chime([784, 1175]); G.toast(back ? 'Ticket to Madrid' : D.go, back ? 'With ' + a.n : 'Security first, then gate ' + a.gate); then?.() };
