@@ -313,7 +313,7 @@ footer{width:min(92%,800px)}
 </article>
 <a class="next" href="#vehicles">Next: Vehicles</a></section>
 <section class="chapter" id="vehicles"><header><div class="who"><img src="../live/thumbs/vendaval.webp" alt="" width="96" height="96" loading="lazy"><img src="../live/thumbs/gorrion.webp" alt="" width="96" height="96" loading="lazy"><img src="../live/thumbs/cierzo.webp" alt="" width="96" height="96" loading="lazy"><img src="../live/thumbs/terral.webp" alt="" width="96" height="96" loading="lazy"><img src="../live/thumbs/rover.webp" alt="" width="96" height="96" loading="lazy"></div><h1>Vehicles</h1><p class="lead">Four electric cars and a delivery rover that move because their wheels turn, and for no other reason.</p><a class="button go" href="../live/#drive">Open in the lab</a>
-<details class="in"><summary>In this chapter</summary><ol class="toc"><li><a href="#wheels">Nothing moves unless a wheel turns</a></li><li><a href="#stopping">Stopping from 100 km/h</a></li><li><a href="#rover">Six wheels that cannot steer</a></li><li><a href="#relay">One parcel, four machines</a></li></ol></details></header>
+<details class="in"><summary>In this chapter</summary><ol class="toc"><li><a href="#wheels">Nothing moves unless a wheel turns</a></li><li><a href="#stopping">Stopping from 100 km/h</a></li><li><a href="#crossing">Somebody steps out</a></li><li><a href="#rover">Six wheels that cannot steer</a></li><li><a href="#relay">One parcel, four machines</a></li></ol></details></header>
 <article id="wheels"><h2>Nothing moves unless a wheel turns</h2>
 <p>In the first version the cars slid along a path and the wheels were decoration. Now it is the other way round. The motor turns the wheel. The bottom of the tyre moves a little slower or faster than the road, the rubber bends, and that bending is the push. Lock the wheels, and nothing in the lab can move the car except the slope, the wind and your finger.</p>
 <p>The push grows until the tyre slips by about a tenth. After that it gets weaker, which is why spinning wheels do not get you out of the snow. There is a test that cuts the motors and checks that the car stays where it is.</p>
@@ -327,6 +327,15 @@ footer{width:min(92%,800px)}
 <table style="margin-top:22px"><thead><tr><th>Sports car</th><th>To 100 km/h</th><th>Wheels spinning</th><th>Hardest corner</th></tr></thead><tbody><tr><th>Dry asphalt</th><td>5.7 s</td><td>6.2 s</td><td>1.00 g</td></tr><tr><th>Wet asphalt</th><td>8.4 s</td><td>10.5 s</td><td>0.76 g</td></tr><tr><th>Gravel</th><td>10.5 s</td><td>10.5 s</td><td>0.62 g</td></tr><tr><th>Snow</th><td>25.3 s</td><td>not in 2 minutes</td><td>0.30 g</td></tr></tbody></table>
 <p class="caption">“Wheels spinning” is the same start without traction control.</p>
 </article>
+<article id="crossing"><h2>Somebody steps out</h2>
+<p>A car comes along at 50 km/h, and somebody walks on to the crossing. The car notices after 0.3 s. If gentle braking is enough, it slows down and waits. If not, it uses everything it has. Then it drives on.</p>
+<p>The person is a foam figure, as in the tests for emergency brakes. How close may it step out before the car touches it?</p>
+<table><thead><tr><th>City car</th><th>At 30 km/h</th><th>At 50 km/h</th></tr></thead><tbody><tr><th>Dry asphalt</th><td>6 m</td><td>14 m</td></tr><tr><th>Wet asphalt</th><td>7 m</td><td>18 m</td></tr><tr><th>Snow</th><td>13 m</td><td>25 m</td></tr></tbody></table>
+<p>At 30 km/h it needs about half the room or less. On a wet road without ABS, 21 m instead of 18 m. And at 50 km/h, every 0.1 s of noticing later costs 1.4 m.</p>
+<p>The delivery rover drives at 0.6 m/s. It notices, and its six small motors stop it, within 23 cm.</p>
+<nav class="go-to"><a class="button go" href="../live/#drive/?vehicle=gorrion&amp;job=crossing&amp;steps=20">Step out 20 m ahead</a><a class="button" href="../live/#drive/?vehicle=gorrion&amp;job=crossing&amp;steps=20&amp;road=snow">The same in snow</a><a class="button" href="../live/#drive/?vehicle=rover&amp;job=crossing&amp;steps=40">The delivery rover</a></nav>
+<p class="caption">Measured from the front of the car to the edge of the crossing, in steps of 1 m. The car is told where the figure is; it has no camera. A result in simulation, not a promise about a real car.</p>
+</article>
 <article id="rover"><h2>Six wheels that cannot steer</h2>
 <p>The delivery rover has no steering. To turn, its left and right wheels run at different speeds, and all six tyres are dragged sideways over the road. On dry asphalt that takes more than half of what its small motors can give for a moment.</p><nav class="go-to"><a class="button" href="../live/#drive/?vehicle=rover&amp;job=slalom">Rover slalom</a></nav>
 </article>
@@ -338,7 +347,7 @@ footer{width:min(92%,800px)}
 </article>
 <a class="next" href="#drone">Next: Drones</a></section>
 <section class="chapter" id="drone"><header><div class="who"><img src="../live/thumbs/cf2.webp" alt="" width="96" height="96" loading="lazy"><img src="../live/thumbs/x2.webp" alt="" width="96" height="96" loading="lazy"><img src="../live/thumbs/hexa.webp" alt="" width="96" height="96" loading="lazy"><img src="../live/thumbs/octo.webp" alt="" width="96" height="96" loading="lazy"></div><h1>Drones</h1><p class="lead">From 27 grams to 7 kilos, held up by nothing but their propellers.</p><a class="button go" href="../live/#fly">Open in the lab</a>
-<details class="in"><summary>In this chapter</summary><ol class="toc"><li><a href="#fourdrones">Four drones</a></li><li><a href="#propellers">Four small propellers and a battery</a></li><li><a href="#load">It runs out of pull at 18 grams</a></li><li><a href="#wind">Wind takes it away long before it runs out</a></li><li><a href="#high">Thin air</a></li><li><a href="#repeatdrone">How to repeat this</a></li></ol></details></header>
+<details class="in"><summary>In this chapter</summary><ol class="toc"><li><a href="#fourdrones">Four drones</a></li><li><a href="#propellers">Four small propellers and a battery</a></li><li><a href="#load">It runs out of pull at 18 grams</a></li><li><a href="#wind">Wind takes it away long before it runs out</a></li><li><a href="#walls">Over walls it has never seen</a></li><li><a href="#high">Thin air</a></li><li><a href="#repeatdrone">How to repeat this</a></li></ol></details></header>
 <article id="fourdrones"><h2>Four drones</h2>
 <div class="film"><video src="drones.mp4" poster="drones.webp" width="900" height="676" controls muted playsinline loop preload="none" aria-label="A Crazyflie, a Skydio X2 with a load, a six-rotor and an eight-rotor that loses a propeller" style="display:block;width:100%;height:auto"></video></div>
 <p>All four follow the same rules: a battery turns the motors, the propellers push air down, and that is the only lift there is. Then I hung a box on a string and made it heavier every second until the drone sank.</p>
@@ -363,6 +372,13 @@ footer{width:min(92%,800px)}
 <p>Up to 4 m/s it stays within 12 cm of its place on average. At 6 m/s it drifts metres and fights its way back. At 8 m/s it was lost in all eight runs, and its propellers still had 18% left. It is light, and it cannot lean far enough.</p>
 <figure class="chart" id="windchart"><h3>Average distance from its place, cm</h3></figure>
 <nav class="go-to"><a class="button" href="../live/#fly/?wind=6&amp;gust=.3">Fly in 6 m/s</a><a class="button" href="../live/#fly/?path=eight&amp;pace=2.5">Figure of eight, too fast</a></nav>
+</article>
+<article id="walls"><h2>Over walls it has never seen</h2>
+<p>Four walls stand in the way, each of another height. The drone knows none of them. It looks a little way ahead, and when a wall comes into sight it climbs. If it is still too low, it waits in front of it. Behind the last wall it lands.</p>
+<table><thead><tr><th>Got over all four, of 20</th><th></th><th>Closest</th></tr></thead><tbody><tr><th>Crazyflie 2</th><td>20</td><td>16 cm</td></tr><tr><th>Crazyflie 2, wind of 4 m/s</th><td>18</td><td>9 cm</td></tr><tr><th>Crazyflie 2 with 10 g</th><td>20</td><td>17 cm</td></tr><tr><th>Skydio X2</th><td>20</td><td>36 cm</td></tr><tr><th>Skydio X2 with 2 kg</th><td>20</td><td>50 cm</td></tr><tr><th>Six-rotor</th><td>20</td><td>49 cm</td></tr><tr><th>Eight-rotor</th><td>20</td><td>51 cm</td></tr><tr><th>Eight-rotor with 3 kg</th><td>20</td><td>69 cm</td></tr></tbody></table>
+<h3>Seeing far matters more the faster you go</h3><p>At its usual pace it is enough for the Crazyflie to see half a metre ahead. At three times that pace, half a metre is too short: it flew into a wall in all 20 tries. With 80 cm it got over in all 20.</p>
+<nav class="go-to"><a class="button go" href="../live/#fly/?path=walls">Fly over walls</a><a class="button" href="../live/#fly/?path=walls&amp;pace=3&amp;sight=0.3">Fast and short-sighted</a><a class="button" href="../live/#fly/?drone=octo&amp;path=walls&amp;grams=3000">3 kg over walls</a></nav>
+<p class="caption">The larger drones get larger walls: up to 3.4 m for the Skydio X2 and 4.7 m for the other two. The drone is told how high a wall in sight is; a real one would have to measure that.</p>
 </article>
 <article id="high"><h2>Thin air</h2>
 <p>Three kilometres up there is a quarter less air. The propellers have to turn faster for the same lift: 16,786 times a minute instead of 14,455, and the battery lasts 6.9 minutes instead of 7.3. Without a load it still flies at 6 km.</p>
