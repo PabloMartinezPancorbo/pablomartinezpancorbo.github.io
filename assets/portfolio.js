@@ -246,3 +246,51 @@ if (!calm && 'IntersectionObserver' in window) {
   }, { threshold: .35 });
   document.querySelectorAll('.duo').forEach(card => seen.observe(card));
 }
+
+// The card with three pages (.trio) turns through its pictures twice while it is on screen, then rests.
+// Pointing at a link, or swiping the picture, shows that page's picture. With less motion asked for, pictures change without moving.
+document.querySelectorAll('.trio').forEach(card => {
+  const stage = card.querySelector('.stage');
+  const pictures = Array.from(stage.querySelectorAll('img'));
+  const links = Array.from(card.querySelectorAll('li a'));
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let now = 0, turns = 6, timer = 0, seen = false, start = null, swiped = false;
+  const show = next => {
+    next = (next + pictures.length) % pictures.length;
+    if (next !== now) {
+      pictures.forEach((picture, i) => { picture.className = i === now ? 'was' : ''; });
+      pictures[next].style.setProperty('--from', links[next].dataset.from);
+      pictures[next].className = still.matches ? 'on' : 'on open';
+      now = next;
+    }
+    links.forEach((link, i) => link.classList.toggle('on', i === now));
+    stage.href = links[now].href;
+  };
+  const wait = () => {
+    clearTimeout(timer);
+    const go = seen && turns > 0 && !still.matches;
+    card.classList.toggle('run', go);
+    if (go) timer = setTimeout(() => { turns--; show(now + 1); wait(); }, 4500);
+  };
+  const choose = i => { turns = 0; wait(); show(i); };
+  links.forEach((link, i) => {
+    link.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') choose(i); });
+    link.addEventListener('focus', () => choose(i));
+  });
+  stage.draggable = false;
+  pictures.forEach(picture => { picture.draggable = false; });
+  stage.addEventListener('pointerdown', event => { start = event.clientX; swiped = false; });
+  stage.addEventListener('pointerup', event => {
+    const moved = start === null ? 0 : event.clientX - start;
+    start = null;
+    if (Math.abs(moved) > 30) { swiped = true; choose(now + (moved < 0 ? 1 : -1)); }
+  });
+  stage.addEventListener('pointercancel', () => { start = null; });
+  stage.addEventListener('click', event => { if (swiped) { event.preventDefault(); swiped = false; } });
+  still.addEventListener('change', wait);
+  show(0);
+  if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
+    seen = entries[entries.length - 1].isIntersecting;
+    wait();
+  }, { threshold: .5 }).observe(stage);
+});
