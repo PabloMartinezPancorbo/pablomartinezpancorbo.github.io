@@ -17,6 +17,8 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/shippori.woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="page.js"></script>
+<script type="module" src="road.js"></script>
+<script type="module" src="reward.js"></script>
 </head>
 <body>
 <a class="skip" href="#why">Skip to the story</a>
@@ -74,8 +76,24 @@
       <div><h3>Words come back before they fade</h3><p>Each right answer sends a card further away. A wrong one brings it closer. Spreading practice out like this is one of the best-tested ideas in learning: one <a href="https://pubmed.ncbi.nlm.nih.gov/16719566/">review</a> covered 317 experiments.</p>
         <ol class="gaps"><li>1</li><li>3</li><li>7</li><li>14</li><li>30</li><li>60</li><li>120</li></ol><p class="small">Days until a card returns, after each right answer in a row.</p></div>
       <div><h3>Every level ends at a door</h3><p>From N5 on, a full mock exam in the style of the JLPT opens it, and you have to score a tenth above its pass mark. It’s meant to be hard.</p>
-        <dl class="sum"><div><dt>Words</dt><dd>7,469</dd></div><div><dt>Kanji</dt><dd>2,213</dd></div><div><dt>Grammar points</dt><dd>388</dd></div></dl></div>
+        <dl class="sum"><div><dt>Words</dt><dd>7,477</dd></div><div><dt>Kanji</dt><dd>2,213</dd></div><div><dt>Grammar points</dt><dd>388</dd></div></dl></div>
     </div>
+  </div>
+</section>
+
+<section class="sheet stay" id="stay">
+  <div class="wide">
+    <h2>Come back, and the road remembers</h2>
+    <p class="lead">Every day in a row pays, and each full week raises the pay. Big days get a show of their own. These are the real ones from the game, running live. Move through the days.</p>
+    <canvas id="sky" role="img" aria-label="The show the game plays for this many days in a row"></canvas>
+    <input type="range" id="day" min="0" max="12" step="1" value="10" aria-label="Days in a row">
+    <div class="day" aria-live="polite"><p class="told"><span id="dj" lang="ja"></span><span id="de"></span></p>
+      <dl><div><dt>Days in a row</dt><dd id="dn"></dd></div><div><dt>Coins that day</dt><dd id="dt"></dd></div><div><dt>Coins from coming back so far</dt><dd id="ds"></dd></div></dl></div>
+    <p class="small">There are 293 messages like this one, and you never hear the same one twice.</p>
+    <div class="cols even gifts"><figure><img src="img/gifts.webp" loading="lazy" width="520" height="460" alt="The traveller in a fox mask, wearing the gifts for days in a row: dark blue robes, a flowered hat, clogs, wings of fire, and a small green dragon floating beside him"></figure>
+      <div><h3>Ten gifts that only time can bring</h3><p>No shop sells them and no level unlocks them. He’s wearing six of them here. Tap one to see its day.</p><ol id="shelf"></ol></div></div>
+    <div class="cols even"><div><h3>Miss a day, keep what you earned</h3><p>The count starts again, but your coins, gifts and words stay yours. I wanted a reason to come back, not a punishment for having a life.</p></div>
+      <div><h3>Everything else grows too</h3><p>Coins buy clothes, masks, blades and motorbikes in 15 shops, whose signs turn into plain Japanese as you learn to read them. A blade you keep using teaches you ten forms, one by one. And seven jewels call a dragon, who grants a wish.</p></div></div>
   </div>
 </section>
 
@@ -93,6 +111,26 @@
       <div><h3>And there’s time to play</h3><p>Ten traditional games wait in the play house, all played in Japanese: shōgi, mahjong, hanafuda, karuta with old proverbs, kendama and more. Each has its own tutorial.</p><p>The calendar matters as well. Fifteen festivals and seasons change the road, from New Year to autumn leaves. So do the hot springs, the castles and the food.</p></div>
       <figure class="phone"><img src="img/koikoi.webp" loading="lazy" width="618" height="1320" alt="A game of koi-koi in the app, with flower cards on a wooden table"><figcaption>Koi-koi, played with flower cards.</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<section class="sheet inside" id="inside">
+  <div class="wide">
+    <h2>And that’s only the road</h2>
+    <p class="lead">Nothing here is a break from Japanese. Every game, film and shop runs on understanding what you hear and read, at your level.</p>
+    <div class="wall">
+      <figure><img src="img/in-snow.webp" loading="lazy" width="520" height="810" alt="A snowboarder in a red straw hat and a kimono rides down a mountain towards a gate"><figcaption><b>Snowboard.</b> “The path on the right is wide!” Understand it in time, or fall.</figcaption></figure>
+      <figure><img src="img/in-film.webp" loading="lazy" width="560" height="833" alt="A kappa and a shopkeeper talk about tomatoes, with subtitles in which each word has its meaning"><figcaption><b>Films.</b> A dozen shorts whose subtitles light up word by word.</figcaption></figure>
+      <figure><img src="img/in-baseball.webp" loading="lazy" width="520" height="922" alt="A pitcher throws at night in a full stadium while the coach calls low and outside in Japanese"><figcaption><b>Baseball.</b> The coach calls the pitch. You swing where he says.</figcaption></figure>
+      <figure><img src="img/in-kanji.webp" loading="lazy" width="520" height="729" alt="The kanji for hold, split into a blue hand and a red temple"><figcaption><b>Kanji.</b> All 2,213 come apart, go back together and can be written.</figcaption></figure>
+      <figure><img src="img/in-shogi.webp" loading="lazy" width="520" height="582" alt="A wooden shogi board at the start of a game"><figcaption><b>Shōgi.</b> Against an opponent who talks to you.</figcaption></figure>
+      <figure><img src="img/in-face.webp" loading="lazy" width="620" height="560" alt="A dark-haired traveller with his fox mask pushed to one side and wings of fire"><figcaption><b>Your own face.</b> Design who’s behind the mask.</figcaption></figure>
+      <figure><img src="img/in-surf.webp" loading="lazy" width="520" height="810" alt="The traveller surfs inside a blue wave"><figcaption><b>Surfing.</b> “There’s a hole below!”</figcaption></figure>
+      <figure><img src="img/in-fest.webp" loading="lazy" width="520" height="800" alt="The New Year page, with Mount Fuji at sunrise and what people say that day"><figcaption><b>Festivals.</b> Each has its words, a game and two gifts.</figcaption></figure>
+      <figure><img src="img/in-billiards.webp" loading="lazy" width="520" height="694" alt="A billiard table with coloured balls"><figcaption><b>Billiards.</b> “Next, the blue two, please.”</figcaption></figure>
+    </div>
+    <dl class="sum tally"><div><dt>Places from real life to step into, from the ticket office to a kabuki theatre</dt><dd>28</dd></div><div><dt>Things to wear, carry, ride and eat</dt><dd>235</dd></div><div><dt>Sports to play by ear, baseball included</dt><dd>6</dd></div><div><dt>Festivals that change the road</dt><dd>15</dd></div></dl>
+    <div class="cols even"><p>From N2 you can buy a phone. Everything on it is in Japanese, and friends from the road write to you. Each answer has to suit the person: a friend isn’t a boss.</p><p>Sometimes the ground shakes. People react in their own ways, and what they say afterwards teaches the words for it. There’s a safety class too.</p></div>
   </div>
 </section>
 
@@ -120,7 +158,7 @@
         <li><b>Getting on a horse froze the world.</b> The rider’s shadow was asking for a value from another scene.</li>
         <li><b>People walked on water.</b> Not a legend, just a mistake. They keep to the path now.</li>
       </ul>
-      <p>Today 313 automatic tests play through the rules, the questions and the exams before anything goes live.</p>
+      <p>Today 323 automatic tests play through the rules, the questions and the exams before anything goes live.</p>
     </div>
   </div>
 </section>
@@ -144,7 +182,7 @@
 </main>
 <footer>
   <p>Words, kanji, pitch, stroke and sentence data come from open projects, listed in the <a href="https://github.com/PabloMartinezPancorbo/pablomartinezpancorbo.github.io/blob/main/nihongo-no-tabi/CREDITS.md">credits</a>. Voices were made with ElevenLabs. Not affiliated with Duolingo, the Japan Foundation or the JLPT.</p>
-  <p>Figures are for the game as it was on 30 December 2026. Set in Shippori Mincho and Zen Kaku Gothic New.</p>
+  <p>Figures are for the game as it was on 2 January 2027. Set in Shippori Mincho and Zen Kaku Gothic New.</p>
 </footer>
 </body>
 </html>
