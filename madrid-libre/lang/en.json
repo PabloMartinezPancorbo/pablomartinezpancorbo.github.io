@@ -4907,5 +4907,21 @@
 [
 "music",
 "Music"
+],
+[
+"vit",
+"You are thirsty",
+"Drink something: a bar, a vending machine, or a free tap at home or in a washroom",
+"Badly dehydrated",
+"Drink now, before you faint",
+"You are hungry",
+"Eat something soon. Keep food and water above the marks",
+"Starving",
+"Eat now, before you faint",
+"Your heart is racing",
+"Slow down and breathe",
+"You drink from the tap",
+"Cool, clean and free",
+"You passed out from thirst."
 ]
 ]
