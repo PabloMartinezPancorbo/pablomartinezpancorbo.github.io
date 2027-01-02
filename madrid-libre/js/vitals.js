@@ -21,7 +21,7 @@ export class Vitals {
   }
   warn(k, v, thirsty, worse) { const level = v < 8 ? 2 : v < SAFE ? 1 : 0; if (level > (this.low[k] || 0)) this.G.toast(...(level === 2 ? worse : thirsty)); this.low[k] = level }
   // what was just eaten or drunk
-  took(g) { const G = this.G, drink = DRINK.test(g.n) || /bottle|can|cup|coffee|glass/.test(g.prop || ''); G.water = Math.min(100, G.water + (drink ? /water|agua/i.test(g.n) ? 50 : 32 : 6)) }
+  took(g) { this.G.recycle?.got(g); const G = this.G, drink = DRINK.test(g.n) || /bottle|can|cup|coffee|glass/.test(g.prop || ''); G.water = Math.min(100, G.water + (drink ? /water|agua/i.test(g.n) ? 50 : 32 : 6)) }
   tap() { const G = this.G; if (G.water > 92) return; G.water = Math.min(100, G.water + 35); G.toast('You drink from the tap', 'Cool, clean and free') }
   // hours that pass while you sleep or work
   passed(h) { const G = this.G; G.water = Math.max(Math.min(G.water, 20), G.water - h * 3.5) }
