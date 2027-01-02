@@ -5031,5 +5031,20 @@
 "Which container does it go in?",
 "Well sorted",
 "Not that one"
+],
+[
+"pet",
+"Play petanca",
+"Petanca",
+"Closest to the little ball scores. First to 7.",
+"Neighbour",
+"Your throw",
+"Their throw",
+"Aim",
+"Points to them",
+"Points to you",
+"You win at petanca",
+"You lose at petanca",
+"Petanca by the Retiro"
 ]
 ]
