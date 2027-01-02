@@ -1,5 +1,6 @@
 // The second table of professions: sport, the army and the air, teaching, engineering, software, the stage, and the trades that live off other people's bad luck.
 // Each has a ladder of six ranks. How far a shift takes you depends on how well it goes (see `mark` in ladder.js): wrong answers and slips count against you. A few trades have a fate of their own: most athletes never make it, the vigilante ends in a cell, an influencer without brands disappears.
+import { bernabeu } from './match.js';
 import { PLACES } from './landmarks.js';
 import { report, ride, tasks, customers, stage, decide, W, SUIT, HV, LABC } from './trades.js';
 import { LAD } from './ladder.js';
@@ -22,6 +23,7 @@ const fade = (c, f) => { const b = f.brands ?? 1, t = f.trust ?? 6, n = f.n = (f
 const caught = (c, f, up) => { f.n = (f.n || 0) + 1; if (rnd() < (f.n > 1 ? .7 : .35)) return { k: 0, jail: 1, t: 'The police were waiting for you', s: 'Justice with a mask on is still a crime' }; return { k: 1, t: 'Nobody saw your face', s: 'This time' } };
 const house = (c, f) => { c.G.morale(-4); return { k: 1, t: 'The house always wins', s: 'Somebody went home without the rent money' } };
 const road = (c, f, up) => { f.fans = Math.round((f.fans || 8) * (1.15 + .5 * c.perf / 100) + 5); return { k: Math.min(3, .6 + Math.log10(f.fans) * .35), t: `${c.G.tr('Fans')}: ${f.fans}`, s: c.perf > 75 ? 'They will come back, and bring friends' : 'A quiet night. Those make you better too' } };
+const big = bernabeu(P, (G, p) => G.snap(p));
 const spt = c => W(c, '#22262c', { cut: [0, 0, .56], shoe: '#f0eeea' }), gown = W('#3a4f6a', '#2b2f38'), army = W('#5a6148', '#4a5038', { shoe: '#1b1a17', hat: 'cap', hatc: '#4a5038' }), sky = W('#f0f2f4', '#17233f', { hat: 'cap', hatc: '#17233f' }), hall = W('#17233f', '#17233f');
 // id, group (added to the ones of trades.js), name, place, wage, clothes, ladder, [task, options], other steps, the question, fate
 // wrong answers, for any question: two different ones each time
@@ -30,7 +32,7 @@ const T = [
   ['croupier', 0, 'Casino dealer', 'Telefónica · Gran Vía', 70, W('#7a1f2a', '#17181b'), 'luck', ['Deal a hand', { pose: 'talk', hz: 1500 }], stage(3, 'Spin the wheel'), ['Why does the casino never lose?', 'The odds are always on its side'], house],
   ['slots', 0, 'Slot machine owner', 'Cuatro Caminos', 85, SUIT, 'luck', ['Empty the slot machine', { doors: 1, hz: 1900 }], null, ['A slot machine gives back…', 'Less than it takes, always'], house],
   ['bets', 0, 'Betting shop owner', 'Tetuán', 90, SUIT, 'luck', ['Change the odds on the screen', { pose: 'text' }], customers(2, ['cafe', 'paper']), ['A regular wants to bet the rent. You…', 'Send him home and give him the help line'], house],
-  ['footballer', 1, 'Footballer', 'Casa de Campo', 60, spt('#f2f2ee'), 'sport', ['Sprint between the cones', { prop: 'ball', far: 24, hz: 260 }], [agent, stage(5, 'Shoot at the right moment')], ['The keeper dives early. You…', 'Wait and place it on the other side'], star('footcoach', .14)],
+  ['footballer', 1, 'Footballer', 'Casa de Campo', 60, spt('#f2f2ee'), 'sport', ['Sprint between the cones', { prop: 'ball', far: 24, hz: 260 }], [agent, c => (c.fate().pro ? big : stage(5, 'Shoot at the right moment'))(c)], ['The keeper dives early. You…', 'Wait and place it on the other side'], star('footcoach', .14)],
   ['tennisp', 1, 'Tennis player', 'Casa de Campo', 58, spt('#e8efe0'), 'sport', ['Return the serve', { prop: 'ball', hz: 700 }], [agent, stage(5, 'Hit the ball at the right moment')], ['Match point against you. You…', 'Play the next ball, only that one'], star('tenniscoach', .14)],
   ['volley', 1, 'Volleyball player', 'Moncloa', 55, spt('#e8c21a'), 'sport', ['Practise the jump', { prop: 'ball', hz: 400 }], stage(5, 'Hit the ball at the right moment'), ['The block is always up. You…', 'Tip it softly behind them'], star('volleycoach', .2)],
   ['golfp', 1, 'Golf player', 'Plaza de Castilla', 62, W('#f0f2f0', '#c4bcab', { hat: 'cap', hatc: '#f0f2f0' }), 'sport', ['Practise the putt', { prop: 'ball', hz: 900 }], stage(4, 'Hit the ball at the right moment'), ['The ball is behind a tree. You…', 'Play it safe, back to the fairway'], star('golfcoach', .16)],

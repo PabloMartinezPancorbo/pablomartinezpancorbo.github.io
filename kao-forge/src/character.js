@@ -1,10 +1,10 @@
 // character.js: turns a recipe into a rigged THREE.Group with named blendshapes.
 import * as THREE from 'three';
-import { buildFace, neutral, OPENING, shapeState, SHAPES } from './face.js?v=19dad5ca';
-import { buildHair, openBrow } from './hair.js?v=19dad5ca';
-import { buildWear } from './wear.js?v=19dad5ca';
-import { paintSkin, paintEar, paintIris, paintWhite, paintHair, paintFx, paintTeeth, skinTint, tex, toon, look, ink, through, shade, mix } from './paint.js?v=19dad5ca';
-import { smooth, lerp, clamp } from './surface.js?v=19dad5ca';
+import { buildFace, neutral, OPENING, shapeState, SHAPES } from './face.js?v=4f52cd7f';
+import { buildHair, openBrow } from './hair.js?v=4f52cd7f';
+import { buildWear } from './wear.js?v=4f52cd7f';
+import { paintSkin, paintEar, paintIris, paintWhite, paintHair, paintFx, paintTeeth, skinTint, tex, toon, look, ink, through, shade, mix } from './paint.js?v=4f52cd7f';
+import { smooth, lerp, clamp } from './surface.js?v=4f52cd7f';
 
 export const SHAPE_NAMES = Object.keys(SHAPES);
 export const BONES = [['Root', null, [0, -1.85, -.18]], ['Neck', 'Root', [0, -1.28, -.18]], ['Head', 'Neck', [0, -.88, -.14]], ['HairA', 'Head', [0, -.42, -.62]], ['HairB', 'HairA', [0, -.98, -.66]], ['HairC', 'HairB', [0, -1.55, -.66]]];

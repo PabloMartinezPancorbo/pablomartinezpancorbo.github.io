@@ -1,5 +1,5 @@
 // wear.js: clothes at the neckline and swappable accessories.
-import { lerp, smooth, clamp, eyeX, eyeW } from './surface.js?v=19dad5ca';
+import { lerp, smooth, clamp, eyeX, eyeW } from './surface.js?v=4f52cd7f';
 export const TOPS = ['Crew neck', 'V neck', 'Turtleneck', 'Stand collar', 'High collar', 'Scarf', 'Hoodie', 'None'];
 export const EXTRAS = ['Half mask', 'Eye patch', 'Glasses', 'Cat ears', 'Horns', 'Halo', 'Headphones', 'Earrings', 'Headband'];
 

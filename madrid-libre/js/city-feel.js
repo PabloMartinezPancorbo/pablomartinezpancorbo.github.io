@@ -9,9 +9,17 @@ const profiles = {
   residential:[.046,.012,.027,0,0,.32], avenue:[.145,.033,.012,0,0,.08],
   plaza:[.064,.105,.012,0,0,.12], park:[.022,.010,.082,0,0,.95],
   transport:[.092,.047,.012,.052,0,.05], airport:[.060,.027,.014,0,.11,.015],
-  indoor:[.022,.015,.006,0,0,0], metro:[.012,.025,0,.105,0,0],
+  metro:[.012,.025,0,.105,0,0],
 };
-export const AUDIO_KEYS=['traffic','voices','leaves','transit','air','birds'];
+export const AUDIO_KEYS=['traffic','voices','leaves','transit','air','birds','sea','engine'];
+// What each interior sounds like: [traffic, voices, leaves, transit, air, birds, sea, engine] and the events heard there (sound.js)
+const BEDS={
+  terminal:[0,.034,0,0,.012,0,0,0], plane:[0,.006,0,0,0,0,0,.16], metro:[.012,.025,0,.105,0,0,0,0], sea:[0,.012,.008,0,0,.6,.17,0],
+  snow:[0,.008,0,0,.09,0,0,0], hush:[0,.004,0,0,0,0,0,0], stadium:[0,.13,0,0,0,0,0,0], busy:[.006,.032,0,0,0,0,0,0],
+  garden:[.024,.008,.03,0,0,.6,0,0], city:[.07,.02,.01,0,0,.1,0,0], home:[.009,0,0,0,0,0,0,0], indoor:[.014,.008,0,0,0,0,0,0]};
+export const roomPlace=room=>/^(barajas|termi|control|airhall|airway|busgate|sala|diquea|finger|gates)$/.test(room)?'terminal':room==='avion'?'plane':/(train|platform|metro|interchange|vesti|isla|help|^hall$)/i.test(room)?'metro'
+  :/^(playa|olas)$/.test(room)?'sea':room==='nieve'?'snow':/^(cine|teatro|library|classroom|aseo|throne|depot)$/.test(room)?'hush':room==='partido'?'stadium':/^(centro|almacen|mall|heron|store|food|cafe|gallery|lobby|tlobby|gh|court|hideout)$/.test(room)?'busy'
+  :/^(garden|nave|debod|mirador|lookout)$/.test(room)?'garden':room==='londres'?'city':/^(home|flat|attic|house|guard|storm)$/.test(room)?'home':'indoor';
 const zone=(id,x,z,r)=>({id,x,z,r});
 // Coordinates match the existing map's Sol, Mayor, Callao, Moncloa, Castilla,
 // Retiro, Casa de Campo and the two airport terminal landmarks.
@@ -23,9 +31,9 @@ export function audioZones(ll) {return [
   zone('transport',-2230,-1690,230),zone('transport',335,-5280,320),
   zone('airport',8600,-7990,1600),zone('airport',10637,-8347,1400)]}
 export function audioMix({x=0,z=0,surface='pave',cars=0,peds=0,hour=12,rain=0,room='',enclosed=false},zones=[]) {
-  const indoor=!!room, metro=/(train|platform|metro|interchange)/i.test(room);
-  const base=(indoor?profiles[metro?'metro':'indoor']:profiles[surface==='grass'||surface==='dirt'?'park':'residential']).slice();
-  if(!indoor){let best=0,chosen=null; for(const q of zones){const w=1-smooth(q.r*.42,q.r,Math.hypot(x-q.x,z-q.z));if(w>best){best=w;chosen=q.id}}if(chosen)for(let i=0;i<base.length;i++)base[i]+=(profiles[chosen][i]-base[i])*best;
+  const indoor=!!room;
+  const base=(indoor?BEDS[roomPlace(room)]:profiles[surface==='grass'||surface==='dirt'?'park':'residential']).slice();while(base.length<AUDIO_KEYS.length)base.push(0);
+  if(!indoor){let best=0,chosen=null; for(const q of zones){const w=1-smooth(q.r*.42,q.r,Math.hypot(x-q.x,z-q.z));if(w>best){best=w;chosen=q.id}}if(chosen)for(let i=0;i<profiles[chosen].length;i++)base[i]+=(profiles[chosen][i]-base[i])*best;
     const night=hour<6||hour>22, rush=hour>7&&hour<10||hour>17&&hour<20; base[0]=cl(base[0]*(night?.57:rush?1.12:1)+Math.min(.04,cars*.004),.015,.19);base[1]=cl(base[1]*(night?.44:1)+Math.min(.045,peds*.003),.003,.14);base[2]*=1+cl(rain)*.4;base[5]*=(night?0:1-cl(rain)*.93)}
   if(enclosed&&!indoor){for(let i=0;i<5;i++)base[i]*=.42;base[5]=0}
   return Object.fromEntries(AUDIO_KEYS.map((k,i)=>[k,base[i]]))

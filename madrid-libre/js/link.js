@@ -4,7 +4,7 @@
 import * as T from 'three';
 import { Room } from './rooms.js';
 import { glassOf } from './glass.js';
-import { PORTS, T2 } from './t1-out.js';
+import { PORTS, SIDES, T2 } from './t1-out.js';
 import { SHOPS, PORTAL, WIDE } from './shops.js';
 const PI = Math.PI, TURN = new T.Matrix4().makeRotationY(PI), UP = new T.Vector3(0, 1, 0), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 export const FAMILY = /^(termi|control|barajas|diquea|airway|airhall|busgate|sala|finger|avion)$/; // the airport: these stay alive together while you are in any of them
@@ -20,7 +20,7 @@ Room.prototype.lookout = function (z, w, h) {
 // like compileAsync of Three.js, but a room may be thrown away while its programs are still being made
 export const ready = (ren, scene, cam) => new Promise(ok => { const M = [...ren.compile(scene, cam)], look = () => { for (let i = M.length; i--;) { const p = ren.properties.get(M[i]).currentProgram; if (!p || p.isReady()) M.splice(i, 1) } M.length ? setTimeout(look, 10) : ok() }; look() })
 export class Links {
-  constructor(G) { this.G = G; this.rooms = new Map(); this.street = []; this.cam = new T.PerspectiveCamera(); this.v = new T.Vector3(); this.pl4 = new T.Plane(); this.fr = new T.Frustum(); this.q = 0; this.n = 0; this.jobs = []; { const c = document.createElement('canvas'); c.width = c.height = 2; const x = c.getContext('2d'); x.fillStyle = '#6a655c'; x.fillRect(0, 0, 2, 2); this.blank = new T.CanvasTexture(c); this.blank.colorSpace = T.SRGBColorSpace } for (const p of PORTS) this.port(p.x, G.world.gh(p.x + p.nx * 1.2, p.z + p.nz * 1.2), p.z, p.a, p.w, 2.5, { kind: 'termi', id: 'd' + p.k }, { mat: p.mat, k: p.k, deep: 1.7, wide: 7.4, door: { x: p.x + p.nx * 1.3, z: p.z + p.nz * 1.3, nx: p.nx, nz: p.nz } }); this.port(T2.x + T2.nx * .1, G.world.gh(T2.x + T2.nx, T2.z + T2.nz), T2.z + T2.nz * .1, Math.atan2(T2.nx, T2.nz), 3, 2.5, { kind: 'airway', id: 't2' }, { k: 't2', deep: 1, door: { ...T2 } }) }
+  constructor(G) { this.G = G; this.rooms = new Map(); this.street = []; this.cam = new T.PerspectiveCamera(); this.v = new T.Vector3(); this.pl4 = new T.Plane(); this.fr = new T.Frustum(); this.q = 0; this.n = 0; this.jobs = []; { const c = document.createElement('canvas'); c.width = c.height = 2; const x = c.getContext('2d'); x.fillStyle = '#6a655c'; x.fillRect(0, 0, 2, 2); this.blank = new T.CanvasTexture(c); this.blank.colorSpace = T.SRGBColorSpace } for (const p of [...PORTS, ...SIDES]) this.port(p.x, G.world.gh(p.x + p.nx * 1.2, p.z + p.nz * 1.2), p.z, p.a, p.w, 2.5, { kind: 'termi', id: 'd' + p.k }, { mat: p.mat, k: SIDES.includes(p) ? p.k + 'b' : p.k, deep: 1.7, wide: 7.4, door: { x: p.x + p.nx * 1.3, z: p.z + p.nz * 1.3, nx: p.nx, nz: p.nz } }); this.port(T2.x + T2.nx * .1, G.world.gh(T2.x + T2.nx, T2.z + T2.nz), T2.z + T2.nz * .1, Math.atan2(T2.nx, T2.nz), 3, 2.5, { kind: 'airway', id: 't2' }, { k: 't2', deep: 1, door: { ...T2 } }) }
   // ---------- who is alive
   alive(t) { const G = this.G, R = G.room, k = keyOf(t.kind, t.o); return R && R.kind == t.kind && keyOf(R.kind, R.o) == k ? R : this.rooms.get(k) }
   hold(r) { if (r && HOLD(r.kind)) { this.rooms.set(keyOf(r.kind, r.o), r); return true } return !!(r && r === this.gate?.to.live) }
