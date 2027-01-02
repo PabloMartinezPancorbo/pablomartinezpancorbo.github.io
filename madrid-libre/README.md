@@ -218,7 +218,7 @@ Everything is in `js/`. Each file starts with a comment that says what it does.
 | Life | `careers.js` jobs and quests, built from small reusable steps; `street.js` talking, fighting, buying, dressing; `social.js` conversations, crime, 112; `phone.js` calls, friends, partner |
 | Interiors | `rooms.js` the room itself, offices, police station; `house.js` flats with several rooms; `visit.js` the people who live in them, and police raids; `malls.js` shopping centres |
 | Shops | `shops.js` names, windows and prices (`SOLD`); `fitout.js` opens the right interior; `fit-food.js`, `fit-wear.js`, `fit-things.js` the 39 interiors; `kit.js` shared fittings; `stock.js` products and printed labels |
-| Screen, lessons, sound | `screen.js` upright or sideways, turning the page where phones refuse the lock; `teach.js`; `sound.js` synthesised audio |
+| Screen, lessons, sound | `screen.js` upright or sideways, turning the page where phones refuse the lock; `teach.js`; `sound.js` synthesised audio, softer noise beds and voices for each kind of place; `music.js` original tunes written live for the place, vehicle and task, with its own Music button |
 | Moncloa, outside | `lens.js` the low bowed building of the interchange, its roof terrace, sunken court and hedge; `terrace.js` the heights; `garden.js` where the old cedars stand on the lawn, the concrete barrier and the taxi rank |
 | Trees | `pines.js` stone pines, Aleppo pines and cedars, grown limb by limb, with a light copy for far away, and where in Madrid each one stands; the broad-leaved trees of the streets are in `world.js` |
 | Solid walls | `seal.js` closes the gaps where a house sticks out past its neighbour; `tools/solid.js` walks around a place and compares what one can walk on with what is drawn |
