@@ -1,4 +1,4 @@
-// The walking lab: fifteen robots, their networks, pushes, bad ground, tests and training. The physics and the rules are in engine.js, the learning in learn.js.
+// The walking lab: sixteen robots, their networks, pushes, bad ground, tests and training. The physics and the rules are in engine.js, the learning in learn.js.
 import { T, PINK } from './stage.js'
 import { Bench, loadMind, Hold, Limp, Recover, Postures, follower, loadMove, KINDS, Tune, ground, full, REGIONS } from './engine.js'
 import { Search, exam, practice, everyday, proof } from './learn.js'

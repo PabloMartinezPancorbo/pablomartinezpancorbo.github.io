@@ -41,6 +41,15 @@
    ]
   },
   {
+   "name": "a3",
+   "title": "AgiBot A3",
+   "kind": "humanoid",
+   "minds": [
+    "a3-walk",
+    "hold"
+   ]
+  },
+  {
    "name": "t1",
    "title": "Booster T1",
    "kind": "humanoid",
@@ -160,6 +169,7 @@
   "talos-walk": "Apollo\u2019s network, scaled",
   "n1-walk": "The G1\u2019s network, scaled",
   "h1-walk": "The G1\u2019s network, scaled",
+  "a3-walk": "The G1\u2019s network (V. Aravindakshan), scaled",
   "h2-walk": "The G1\u2019s network (Unitree RL Lab), scaled",
   "h2x-walk": "The G1\u2019s network (Unitree RL Lab), scaled",
   "t1-fast": "The same, tuned to go faster",
