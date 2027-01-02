@@ -338,6 +338,8 @@ export class Follower extends Mind {
   }
 }
 
+const WAYS = [[false, -1], [false, 1], [true, 1], [true, -1]] // which way a leap turns over: backwards, forwards, to its left, to its right
+
 /** A leap worked out by search, such as a backflip: no network, but a plan for every joint and how it answers to leaning and turning.
     Same rules as roblab/controllers/leap.py. */
 export class Leap extends Mind {
@@ -346,7 +348,7 @@ export class Leap extends Mind {
   begin(seen, plan) {
     this.plan = plan
     this.t0 = seen.t
-    this.opening = plan.opening // first row of the tuck, first row of the opening, rad turned, s of foresight, s it may wait
+    this.opening = plan.opening // first row of the tuck, first row of the opening, rad turned, s of foresight, s it may wait, and WAYS
     this.steps = -1
     this.shift = this.waited = 0
   }
@@ -363,10 +365,11 @@ export class Leap extends Mind {
 
   /** Is it time to open? The robot stays small until it feels that it has turned far enough, and then makes itself long for the landing. */
   feel(seen) {
-    const [tuck, opens, turned, foresight, patience, front] = this.opening, way = front ? 1 : -1, now = this.steps + this.shift, [x, , z] = seen.down
+    const [tuck, opens, turned, foresight, patience, way = 0] = this.opening, now = this.steps + this.shift
     if (now < tuck) return
-    const soFar = (2 * PI + way * atan2(x, -z)) % (2 * PI)
-    if (soFar + way * seen.gyro[1] * foresight >= turned) {
+    const [sideways, sign] = WAYS[way], [x, y, z] = seen.down, rate = sideways ? -seen.gyro[0] : seen.gyro[1]
+    const soFar = (2 * PI + sign * atan2(sideways ? y : x, -z)) % (2 * PI)
+    if (soFar + sign * rate * foresight >= turned) {
       this.shift += max(0, opens - now)
       this.opening = null
     } else if (now >= opens) {
