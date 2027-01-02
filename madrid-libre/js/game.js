@@ -104,7 +104,7 @@ const saveStatus = failed => {
 const store = gameStore(() => localStorage, () => G.gone, saveStatus);
 const ram = navigator.deviceMemory || 8; // in GB; not every browser says
 const save = store.get(), qn = Q[save.q] ? save.q : touch || ram <= 4 ? 'low' : 'medium', q = { ...Q[qn] };
-if (qn == 'low' && ram <= 4) for (const k of ['cars', 'peds', 'crowd', 'near', 'shopN', 'cards', 'bal', 'lamps', 'pspawn']) q[k] = Math.round(q[k] * .7); // little memory: fewer of everything
+if (qn == 'low' && ram <= 4) q.lite = 1; if (q.lite) for (const k of ['cars', 'peds', 'crowd', 'near', 'shopN', 'cards', 'bal', 'lamps', 'pspawn']) q[k] = Math.round(q[k] * .7); // little memory: fewer of everything
 const JOBS = [
   { t: 'Churros to go', by: 'Paca', s: 'The bakers at Plaza Mayor have a warm box. Sol wants it now.', w: ['Plaza Mayor', 'Puerta del Sol'], s1: 'Pick up the churros', s2: 'Deliver before they go cold', time: 110, pay: 120 },
   { t: 'Gran Vía premiere', by: 'Paca', s: 'An actress is late. Callao to Cibeles, and don\'t wrinkle the dress.', w: ['Plaza de Callao', 'Plaza de Cibeles'], s1: 'Meet her at Callao', s2: 'Get her to Cibeles', time: 120, pay: 220 },

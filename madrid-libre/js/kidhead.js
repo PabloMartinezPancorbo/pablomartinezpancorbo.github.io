@@ -1,9 +1,10 @@
 // The heads of the children in a crowd: the sculpted child of the family in a light version (kidhead.json), with round cheeks, a small chin and big eyes drawn on the skin. Up to ten years old they look like this; only then does a face begin to look grown-up.
 import * as T from 'three';
 import { HEAD } from './wear.js';
+import { childHead, loadChild, ready } from './child.js';
 const S = .00115, EY = 1.655, EZ = .034, b = (s, C) => new C(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer), G = {};
 export const KID = /^kidl?$/;
-export const withKids = D => fetch('kidhead.json').then(r => r.json()).then(K => { D.h.kid = K.short; D.h.kidl = K.long; return D }).catch(() => D);
+export const withKids = D => loadChild().catch(() => 0).then(() => fetch('kidhead.json')).then(r => r.json()).then(K => { D.h.kid = K.short; D.h.kidl = K.long; K.long.long = 1; return D }).catch(() => D);
 export const FACE = `vec3 kidface(vec3 c,vec3 r,vec3 skin,vec3 hair){vec3 p=vec3(abs(r.x),r.y,r.z)/.00115;if(r.z<-.02)return c;
 c=mix(c,skin*vec3(1.1,.74,.7),.34*exp(-dot(p.xy-vec2(38.,-24.),p.xy-vec2(38.,-24.))/190.));c=mix(c,skin*vec3(1.05,.8,.76),.3*exp(-dot(p.xy-vec2(0.,-17.),p.xy-vec2(0.,-17.))/70.));
 float bx=(p.x-28.5)/14.,by=p.y-(18.5-2.6*bx*bx+1.2*bx);c=mix(c,hair*.6,smoothstep(2.7,.7,abs(by)+.8*max(bx,0.))*(1.-smoothstep(.82,1.08,abs(bx)))*.75);
@@ -17,6 +18,15 @@ export function kidGeo(d) { // positions of a grown head at rest, so that every 
 export function kidSkull(d, src) { const q = kidGeo(d); let B; src.updateMatrixWorld(true); src.traverse(o => { if (o.name.replace(/ /g, '_') == 'Bip01_Head') B = o }); const pv = B.getWorldPosition(new T.Vector3()), N = q.kind.length, Q = new Float32Array(N * 3); for (let i = 0; i < N; i++) { Q[i * 3] = q.kind[i]; Q[i * 3 + 1] = Math.min(1, Math.max(0, (q.pos[i * 3 + 1] - pv.y + .05) / .07)); Q[i * 3 + 2] = 1 } return { tri: q.tri, far: q.far, pv, f: 0, u: { uPv: { value: pv }, uEz: { value: new T.Vector2(EY, EZ) }, uLn: { value: HEAD.m.line } }, at: { position: [q.pos, 3], normal: [q.nrm, 3], color: [q.col, 3], aK: [Q, 3] } } }
 // the full character that comes near: the grown face makes way for the child's
 export function kidFace(o, d, skin, hair) {
-  if (o.kid_ || !d?.p) return; /* an older child keeps the grown head */ const q = kidGeo(d), g = q.g; if (!g.attributes.color) { g.setAttribute('color', new T.BufferAttribute(q.col, 3)); g.setAttribute('kd', new T.Float32BufferAttribute(q.kind, 1)) } const kill = []; o.g.traverse(m => { if (m.isMesh && (/head|opacity/.test(m.material.name) || m.name == 'wig' || m.userData.soft)) kill.push(m) }); for (const m of kill) m.visible = false;
+  if (o.kid_ || !d?.p) return; /* an older child keeps the grown head */
+  if (ready()) return sculpted(o, d, skin, hair); const q = kidGeo(d), g = q.g; if (!g.attributes.color) { g.setAttribute('color', new T.BufferAttribute(q.col, 3)); g.setAttribute('kd', new T.Float32BufferAttribute(q.kind, 1)) } const kill = []; o.g.traverse(m => { if (m.isMesh && (/head|opacity/.test(m.material.name) || m.name == 'wig' || m.userData.soft)) kill.push(m) }); for (const m of kill) m.visible = false;
   const u = { uSk: { value: new T.Vector3(...skin) }, uHa: { value: new T.Vector3(...hair) } }, m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .62 }); m.onBeforeCompile = s => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float kd;varying float vD;varying vec3 vQ;').replace('#include <begin_vertex>', `#include <begin_vertex>\nvD=kd;vQ=position-vec3(0.,${EY},${EZ});`); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vD;varying vec3 vQ;uniform vec3 uSk,uHa;' + FACE).replace('#include <color_fragment>', 'vec3 kc=vColor.rgb*(vD>1.5?uHa:uSk);if(vD<1.5)kc=kidface(kc,vQ,uSk,uHa);else kc*=.8+.3*sin(atan(vQ.x,vQ.z+.02)*70.);diffuseColor.rgb=kc;') }; m.customProgramCacheKey = () => 'kid'; const h = new T.Mesh(g, m); h.castShadow = h.receiveShadow = true; h.matrixAutoUpdate = false; return h
+}
+// the sculpted child's own head, with eyes that have lids: for the ones close enough to look at
+function sculpted(o, d, skin, hair) {
+  o.g.traverse(m => { if (m.isMesh && (/head|opacity/.test(m.material.name) || m.name == 'wig' || m.userData.soft)) m.visible = false });
+  const U = { uSkin: { value: new T.Color().setRGB(...skin) }, uHair: { value: new T.Color().setRGB(...hair) } }, K = childHead(U, d.long), h = new T.Group(), q = K.hd;
+  q.scale.setScalar(S); q.position.set(0, EY, EZ); h.add(q);
+  const neck = new T.Mesh(new T.CylinderGeometry(26, 30, 60, 14), new T.MeshStandardMaterial({ color: U.uSkin.value, roughness: .6 })); neck.position.set(0, -78, -4); q.add(neck);
+  h.matrixAutoUpdate = false; return h;
 }

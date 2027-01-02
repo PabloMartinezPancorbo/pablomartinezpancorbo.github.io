@@ -37,11 +37,14 @@ export const MOODS = {
   wonder: M(72, 55, 'maj', [0, 4, 5, 3], ['gtr', 'harp'], 'long', 'horn', .2, null, { vol: .24, under: 1, build: 1 }),
   golden: M(76, 53, 'maj', [3, 0, 4, 5], ['piano', 'arp'], 'long', 'cello', .25, null, { vol: .24, under: 1 }),
   drama: M(54, 57, 'min', [0, 5, 2, 6], ['piano', 'broken'], null, 'piano', .2, null, { vol: .28, under: 1, build: 1 }),
+  follow: M(104, 50, 'dor', [0, 0, 3, 4], ['gtr', 'arp'], 'two', 'marimba', .2, 'tick', { vol: .2, build: 1 }),
+  jail: M(50, 45, 'min', [0, 0, 5, 4], ['str', 'drone'], 'long', 'piano', .1, null, { vol: .26, build: 1 }),
   tension: M(100, 38, 'phr', [0, 0, 1, 0], ['str', 'drone'], 'heart', 'bell', .1, 'tick', { vol: .2 }),
 };
 // what should be playing now; null where a place has its own sound (a film, a play, a match, the radio in the car)
 export function moodFor(G, age = 99) {
   const R = G.room, p = G.pl, v = p.car, o = R?.o || {};
+  if (G.justice?.left > 0) return 'jail';
   if (G.stars > 0) return 'chase';
   if (R) {
     const k = R.kind;
@@ -77,6 +80,7 @@ export function moodFor(G, age = 99) {
   if (p.sk) return 'skate';
   if (G.career?.on) return G.career.T > 0 ? 'hurry' : 'work';
   if (age < 60) return 'epic'; // the opening titles, over your first minute in the city
+  if (G.goal) return 'follow'; // following the marker on the map, or somebody
   if (G.wet && G.night > .6) return 'drama';
   if (G.hour > 18 && G.hour < 20.6) return 'golden';
   if (G.night > .6) return 'night';
@@ -147,16 +151,17 @@ export class Music {
   constructor(G) { this.G = G; this.band = null; this.want = null; this.wait = 0; this.level = G.store.get().music ?? 2 }
   // 2 as loud as meant, 1 quieter, 0 off
   // a few bars on top of whatever is playing: a fanfare when something is won, falling strings when it goes wrong
-  sting(win) {
+  sting(win, cell) {
     const G = this.G, c = G.snd.c; if (!c || c.state !== 'running' || !this.level || G.snd.mute || c.currentTime < (this.quiet || 0)) return; this.quiet = c.currentTime + 6;
     const b = new Band(G, 'epic', this.level === 2 ? 1 : .45), t = c.currentTime + .05, k = b.m.key + 12, play = (ins, midi, at, len, v) => b.note(ins, midi, t + at, len, v);
     b.g.gain.cancelScheduledValues(c.currentTime); b.g.gain.setValueAtTime(b.vol, c.currentTime);
     if (win) { [[0, 0], [.22, 3], [.44, 7]].forEach(([at, n]) => play('horn', k + n, at, .2, .8)); for (const n of [0, 4, 7, 12]) play('horn', k + n, .68, 1.6, .55); for (const n of [-12, 0, 7, 16]) play('str', k + n, .68, 1.9, .5); play('timp', k - 24, .68, 1, 1); play('crash', 0, .68, 1.5, .5) }
+    else if (cell) { for (const [at, v] of [[0, 1], [.34, .6]]) { G.snd.burst(c.currentTime + .05 + at, .09, 190, v * .8, b.g); play('bell', k - 30, at, 1.4, v); play('bell', k - 23, at, 1.1, v * .6) } [[1, 0], [1.7, -1], [2.4, -5]].forEach(([at, n]) => { play('cello', k - 12 + n, at, .8, .8); play('str', k + n, at, .8, .3) }) }
     else { [[0, 0], [.6, -2], [1.2, -4]].forEach(([at, n]) => { play('cello', k - 12 + n, at, .7, .8); play('cello', k - 5 + n, at, .7, .5) }); play('cello', k - 17, 1.8, 2, .8); play('timp', k - 29, 1.8, 1.5, .8) }
     const duck = this.band?.g; if (duck) { duck.gain.setTargetAtTime(this.band.vol * .15, c.currentTime, .1); duck.gain.setTargetAtTime(this.band.vol, c.currentTime + 2.6, .5) }
     setTimeout(() => b.stop(), 3200);
   }
-  heard(title) { if (/^(Promotion!|Shift complete|Job done|GOAL!|What a night)$/.test(title)) this.sting(true); else if (/^(Wipe-out|You are under arrest|You only die twice)$/.test(title)) this.sting(false) }
+  heard(title) { if (/^(Promotion!|Shift complete|Job done|GOAL!|What a night)$/.test(title)) this.sting(true); else if (title === 'You are under arrest') { this.quiet = 0; this.sting(false, true) } else if (/^(Wipe-out|Not quite|Too late|You lost them|Pulled over|Not this time|That is not what they wanted)$/.test(title)) this.sting(false) }
   set(level) { this.level = level; this.G.store.set({ music: level }); this.band?.stop(); this.band = null; this.wait = 9 }
   step(dt) {
     const G = this.G, c = G.snd.c; if (!c) return;
