@@ -4979,5 +4979,13 @@
 "Something much bigger went straight over you",
 "You ran it over",
 "A heavy vehicle needs far more care"
+],
+[
+"surf2",
+"You lost your balance",
+"Keep your balance",
+"Lean against the wobble with ◀ and ▶, or Z and C",
+"Lean left",
+"Lean right"
 ]
 ]
