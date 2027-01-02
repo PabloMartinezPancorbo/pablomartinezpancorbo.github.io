@@ -468,7 +468,7 @@ export class Bench {
   watchAllFours(t, height, tilt) {
     const { R, s, x } = this, roll = degrees(-this.d.xmat[R.trunk * 9 + 6]), faceDown = roll < 45, velocity = this.velocity(faceDown)
     this.fell = null
-    this.steady = faceDown ? max(0, 1 - roll / 45) : this.mind.mode == 'rise' ? 0 : 1
+    this.steady = faceDown ? max(0, 1 - roll / 45) : this.mind.mode == 'rise' && !this.mind.standing ? 0 : 1
     this.capture = null
     if (s.task == 'postures') {
       const rules = RULES.postures
