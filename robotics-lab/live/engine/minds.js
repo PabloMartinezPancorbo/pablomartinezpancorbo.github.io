@@ -363,10 +363,10 @@ export class Leap extends Mind {
 
   /** Is it time to open? The robot stays small until it feels that it has turned far enough, and then makes itself long for the landing. */
   feel(seen) {
-    const [tuck, opens, turned, foresight, patience] = this.opening, now = this.steps + this.shift, [x, , z] = seen.down
+    const [tuck, opens, turned, foresight, patience, front] = this.opening, way = front ? 1 : -1, now = this.steps + this.shift, [x, , z] = seen.down
     if (now < tuck) return
-    const backwards = (2 * PI - atan2(x, -z)) % (2 * PI)
-    if (backwards - seen.gyro[1] * foresight >= turned) {
+    const soFar = (2 * PI + way * atan2(x, -z)) % (2 * PI)
+    if (soFar + way * seen.gyro[1] * foresight >= turned) {
       this.shift += max(0, opens - now)
       this.opening = null
     } else if (now >= opens) {
