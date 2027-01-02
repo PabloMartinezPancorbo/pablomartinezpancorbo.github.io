@@ -24,7 +24,7 @@ const PRESETS = [
   ['Bad knee', () => ({ task: 'walk', command: [.5, 0, 0], weak: { '@left_knee': .4 }, realism: typical }), 1]];
 
 const SAYS = {"One good push": "Calm again in 2 seconds?", "Knock it over": "Down, and up again", "Faster and faster": "Eight speeds until it runs or falls", "Pushed while it runs": "From a random side", "Backflip, jump, kick": "Three moves in a row", "Crawl": "Down, both ways, and up", "Fall next to a child": "Who gets hit, how hard", "Five at once": "Chest, hand, knee, hips, elbow", "A beating": "Six pushes, six places", "Falls with a heavy pack": "8 kg on its back", "Waiter on bumps": "1.5 kg swinging from each hand", "Stable to stable": "Walk, stop, turn, stop", "Late motors": "Everything 40 ms late", "Bad knee": "One knee at 40%"}
-const FIRST = ['backflip', 'front-flip', 'side-flip', 'jump-forward', 'parkour-roll', 'floor-spin'] // the moves people look for
+const FIRST = ['backflip', 'front-flip', 'side-flip', 'cartwheel', 'jump-forward', 'parkour-roll', 'floor-spin'] // the moves people look for
 export default app => {
 const { stage, rec } = app, say = (t, bad, s) => app.say(t, bad, s), pause = v => app.pause(v)
 let mj, index, R, bench, mind, S = PRESETS[0][1](R), riser = null, rise = '', mode = 'live', tuneW = null, tuner = null, W, shown = '', ticks = 0, fly = -9, wanted = [0, 0, 0], low = false, alive = true
