@@ -1,4 +1,4 @@
-// A drone that flies because its four propellers turn, and for no other reason: a Crazyflie 2 of 27 g, or a Skydio X2 of 1.3 kg. No drawing here.
+// A drone that flies because its propellers turn, and for no other reason: four, six or eight of them, from 27 g to 7 kg. No drawing here.
 // battery -> motor current -> torque -> propeller speed -> air thrown down -> lift. Stop a propeller and its corner falls.
 // Each propeller: blade-element theory for the blades, momentum theory for the air they move (Glauert), solved together 500 times a second. So lift changes with air density, wind, climbing and sinking.
 // Weight, inertia and rotor places come from MuJoCo Menagerie. The propeller is calibrated to the lift and drag measured on a Crazyflie 2 (Förster 2015). Motor and battery: see MOTOR.
@@ -21,16 +21,34 @@ const SEA = 1.225
 export const CRAFTS = {
   cf2: craft({ PROP, MOTOR, BODY, STRING: .18, hover: 1515, arm: [.0327, .0327], low: .05, most: Infinity, turn: { P: [210, 210, 40], W: [25, 25, 10], I: 60 }, place: { P: [2.2, 3], V: [4.6, 7], I: [4, 5] }, push: [-6, 13], sum: 12, blur: 700, top: 2400, lose: .25,
     frame: 'type="cylinder" size=".055 .012" pos="0 0 .002"', damping: .000002, box: () => .011, roam: 1, hit: [.03, 'Like a 10 g ball at 11 km/h.'], told: false,
-    size: 1, high: [.8, .15, 2], load: [60, 1], grow: [1, .6] }),
+    size: 1, high: [.8, .15, 3], load: [60, 1], grow: [1, .6], speed: [1.5, .6] }),
   // The weight, the shape, the greatest lift of a propeller (13 N) and its turning moment are in Skydio's own model. The rest is not published. These are usual values for 26 cm propellers and a battery of four cells.
   x2: craft({
     PROP: { R: .1323, blades: 2, chord: .023, lift: 5.7, kf: 1.56e-5, km: .0201, side: 1.6e-4, J: 9e-5 },
     MOTOR: { k: 60 / (2 * PI * 800), ohm: .09, idle: .6, lost: .05, cell: [13.2, 16.8], inside: .02, Ah: 4.9, board: 1 },
     BODY: .03, STRING: .6, hover: 456, arm: [.1426, .1824], low: .11, most: 13, turn: { P: [60, 60, 12], W: [13, 13, 6], I: 20 }, place: { P: [1.8, 2], V: [3.6, 5], I: [4, 3] }, push: [-6, 16], sum: 9, blur: 250, top: 1000, lose: .5,
     frame: 'type="box" size=".13 .05 .045" pos="0 0 -.01"', damping: .002, box: kg => .5 * (max(kg, .05) / 700) ** (1 / 3), roam: 2.5, hit: [1, 'Like a football at 8 km/h.'], told: true,
-    size: 4, high: [1.5, .5, 4], load: [6000, 50], grow: [100, 100] }),
+    size: 4, high: [1.5, .5, 6], load: [6000, 50], grow: [100, 100], speed: [5, 1.5] }),
+  // Two aircraft from Madrid Libre. They were never built: everything here is a usual value for that size.
+  hexa: craft({
+    PROP: { R: .2, blades: 3, chord: .024, lift: 5.7, kf: 8.7e-5, km: .022, side: 5.6e-4, J: 4.5e-4 },
+    MOTOR: { k: 60 / (2 * PI * 300), ohm: .06, idle: .6, lost: .05, cell: [19.8, 25.2], inside: .012, Ah: 16, board: 1 },
+    BODY: .09, STRING: .9, hover: 291, low: .33, most: 25, turn: { P: [45, 45, 9], W: [11, 11, 5], I: 14 }, place: { P: [1.5, 2], V: [3, 5], I: [3, 3] }, push: [-6, 14], sum: 9, blur: 150, top: 620, lose: .6,
+    frame: 'type="cylinder" size=".22 .14" pos="0 0 -.16"', damping: .01, box: kg => .5 * (max(kg, .05) / 700) ** (1 / 3), roam: 3.5, hit: [3, 'Like a basketball at 17 km/h.'], told: true,
+    size: 7, high: [2, .7, 8], load: [12000, 100], grow: [200, 250], speed: [6, 1.5] }),
+  octo: craft({
+    PROP: { R: .17, blades: 2, chord: .026, lift: 5.7, kf: 4.56e-5, km: .02, side: 3.5e-4, J: 2.6e-4 },
+    MOTOR: { k: 60 / (2 * PI * 330), ohm: .06, idle: .6, lost: .05, cell: [19.8, 25.2], inside: .01, Ah: 22, board: 1 },
+    BODY: .1, STRING: 1, hover: 434, low: .28, most: 22, turn: { P: [45, 45, 9], W: [11, 11, 5], I: 14 }, place: { P: [1.5, 2], V: [3, 5], I: [3, 3] }, push: [-6, 14], sum: 9, blur: 200, top: 800, lose: .6,
+    frame: 'type="cylinder" size=".24 .125" pos="0 0 -.125"', damping: .02, box: kg => .5 * (max(kg, .05) / 700) ** (1 / 3), roam: 3.5, hit: [4, 'Like a basketball at 23 km/h.'], told: true,
+    size: 7, high: [2, .7, 8], load: [16000, 100], grow: [300, 300], speed: [6, 1.5] }),
 }
-export const SPIN = [-1, 1, -1, 1] // seen from above; neighbours turn against each other
+const ring = (places, z) => places.map(([x, y]) => [x, y, z])
+/** The aircraft that have no file of their own. hubs: the middle of each propeller, seen from the centre of mass; x ahead, y left. */
+export const BUILT = {
+  hexa: { name: 'hexa', mass: 4.5, inertia: [.19, .19, .32], hubs: ring([[.38, .22], [0, .445], [-.385, .22], [-.385, -.22], [0, -.445], [.38, -.22]], .285) },
+  octo: { name: 'octo', mass: 7, inertia: [.32, .32, .5], hubs: ring([[.45, .19], [.19, .45], [-.19, .45], [-.45, .19], [-.45, -.19], [-.19, -.45], [.19, -.45], [.45, -.19]], -.105) },
+}
 export const STRING = .18
 export const blade = { degrees: CRAFTS.cf2.degrees }
 // lift and moment of one propeller turning at w, in air of density rho that comes at it with `up` along its axis (climbing is positive) and `side` across
@@ -42,7 +60,7 @@ export function propeller(w, rho, up, side, c = CRAFTS.cf2) {
 }
 export const density = km => SEA * (1 - .0225577 * km) ** 4.2559 // the standard atmosphere
 // where it begins: on the floor, or above its load when that hangs on a long string
-const start = (s, c) => c.told && s.grams ? c.STRING + .2 : c.told ? .12 : .02
+const start = (s, c) => c.told && s.grams ? c.STRING + c.low + .15 : c.told ? c.low + .01 : .02
 const scene = (R, s, c) => `<mujoco model="crazyflie room"><compiler autolimits="true"/><option timestep=".002" integrator="implicitfast"/><worldbody><geom name="floor" type="plane" size="50 50 .1"/><body name="drone" pos="0 0 ${start(s, c)}"><freejoint/><inertial pos="0 0 0" mass="${R.mass}" diaginertia="${R.inertia.join(' ')}"/><geom name="frame" ${c.frame} friction=".5 .005 .0001" solref=".004 1"/>${s.grams ? `<body name="load" pos="0 0 -.01"><joint type="ball" damping="${c.damping}"/><geom name="load" type="box" size="${Array(3).fill(c.box(s.grams / 1000)).join(' ')}" pos="0 0 ${-c.STRING}" mass="${s.grams / 1000}" friction=".6 .005 .0001"/></body>` : ''}</body></worldbody></mujoco>`
 const mat = (w, x, y, z) => [1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y), 2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x), 2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const n = hypot(...a) || 1; return a.map(v => v / n) }, out = (R, v) => [R[0] * v[0] + R[1] * v[1] + R[2] * v[2], R[3] * v[0] + R[4] * v[1] + R[5] * v[2], R[6] * v[0] + R[7] * v[1] + R[8] * v[2]], into = (R, v) => [R[0] * v[0] + R[3] * v[1] + R[6] * v[2], R[1] * v[0] + R[4] * v[1] + R[7] * v[2], R[2] * v[0] + R[5] * v[1] + R[8] * v[2]]
@@ -53,14 +71,24 @@ export const PATHS = {
   ring: (t, k) => { const w = .9 * k, a = w * t; return { p: [.8 * cos(a), .8 * sin(a), 1], v: [-.8 * w * sin(a), .8 * w * cos(a), 0], a: [-.8 * w * w * cos(a), -.8 * w * w * sin(a), 0] } }
 }
 
+/** Solves a small set of equations: Gauss, with the largest number first. */
+function solve(rows, right) {
+  const n = rows.length, m = rows.map((row, i) => [...row, right[i]])
+  for (let i = 0; i < n; i++) {
+    const best = m.slice(i).reduce((k, row, j) => abs(row[i]) > abs(m[k][i]) ? i + j : k, i);
+    [m[i], m[best]] = [m[best], m[i]]
+    for (let j = 0; j < n; j++) if (j != i) { const share = m[j][i] / m[i][i]; for (let k = i; k <= n; k++) m[j][k] -= share * m[i][k] }
+  }
+  return m.map((row, i) => row[n] / row[i])
+}
 const wider = (r, k) => k == 1 ? r : { p: r.p.map(v => v * k), v: r.v.map(v => v * k), a: r.a.map(v => v * k) }
 
 export class Flight {
-  constructor(mj, robot, c = CRAFTS[robot.name] || CRAFTS.cf2) { Object.assign(this, { mj, R: robot, c }) }
+  constructor(mj, robot, c = CRAFTS[robot.name] || CRAFTS.cf2) { Object.assign(this, { mj, R: robot, c, n: robot.hubs.length, spin: robot.hubs.map((_, i) => i % 2 ? 1 : -1) }) }
   // wind in m/s, gust: how much it changes, grams on the string, battery 0..1, noise ×, km above the sea
   reset(o = {}) {
     const s = this.s = { wind: 0, from: 90, gust: .3, grams: 0, battery: 1, noise: 1, km: 0, seed: 1, ...o }, { mj } = this; this.d?.delete(); this.m?.delete(); this.m = mj.MjModel.from_xml_string(scene(this.R, s, this.c)); this.d = new mj.MjData(this.m); mj.mj_forward(this.m, this.d)
-    Object.assign(this, { dt: .002, k: 0, goal: [0, 0, .8], path: null, pace: 1, w: [0, 0, 0, 0], angle: [0, 0, 0, 0], f: [0, 0, 0, 0], amps: [0, 0, 0, 0], duty: [0, 0, 0, 0], want: [0, 0, 0, 0], dead: [1, 1, 1, 1], air1: [0, 0, 0, 0], sumI: [0, 0, 0], sumR: [0, 0, 0], charge: s.battery, volts: this.c.MOTOR.cell[1], amp: 0, energy: 0, power: 0, hits: [], air: [0, 0, 0], gusts: [0, 0, 0], state: 'flying', worst: 0, error: 0, sq: 0, count: 0, u: chance(s.seed), tilted: 0, up: 1 }); this.grow = 0; this.held = null; this.mass = this.R.mass; this.tell(); if (this.c.told && s.grams) this.w.fill(sqrt(this.mass * G / 4 / this.c.PROP.kf)); return this
+    Object.assign(this, { dt: .002, k: 0, goal: [0, 0, .8], path: null, pace: 1, lead: [0, 0, 0], flow: [0, 0, 0], ...Object.fromEntries(['w', 'angle', 'f', 'amps', 'duty', 'want', 'air1'].map(name => [name, Array(this.n).fill(0)])), dead: Array(this.n).fill(1), failed: Array(this.n).fill(null), sumI: [0, 0, 0], sumR: [0, 0, 0], charge: s.battery, volts: this.c.MOTOR.cell[1], amp: 0, energy: 0, power: 0, hits: [], air: [0, 0, 0], gusts: [0, 0, 0], state: 'flying', worst: 0, error: 0, sq: 0, count: 0, u: chance(s.seed), tilted: 0, up: 1 }); this.grow = 0; this.held = null; this.mass = this.R.mass; this.tell(); if (this.c.told && s.grams) this.w.fill(sqrt(this.mass * G / this.n / this.c.PROP.kf)); return this
   }
   /** The larger one is told what it carries, as by a scale in its hook. The small one has to find out. */
   tell() { if (this.c.told) this.mass = this.R.mass + this.s.grams / 1000 }
@@ -79,6 +107,19 @@ export class Flight {
     if (this.error > this.c.lose || this.state == 'down') { this.held = this.carried || 0; this.grow = 0 }
     else this.hang(this.s.grams + this.grow * this.dt)
   }
+  get reach() { return [0, 1].map(axis => this.R.hubs.reduce((sum, hub) => sum + hub[axis] ** 2, 0)) }
+  /** Lets go of the stick: it comes to rest a little further on. */
+  rest() { const { qpos, qvel } = this.d; this.goal = [0, 1, 2].map(i => this.lead[i] ? qpos[i] + .4 * qvel[i] : this.goal[i]); this.goal[2] = max(this.c.high[1], min(this.c.high[2], this.goal[2])); this.lead = [0, 0, 0] }
+  /** Flies on with this speed (m/s: x, y, z) until it is told another. The place it aims at never runs far ahead of it. */
+  steer() { // flow: the speed it aims at now; 0 at the lowest and highest place it may go
+    const { lead, goal, d, c } = this, far = .5 * c.roam
+    for (let i = 0; i < 3; i++) {
+      const next = goal[i] + lead[i] * this.dt, ends = i == 2 && (next < c.high[1] || next > c.high[2])
+      const goes = lead[i] && !ends && (goal[i] - d.qpos[i]) * Math.sign(lead[i]) < far
+      if (goes) goal[i] = next
+      this.flow[i] = ends ? 0 : lead[i]
+    }
+  }
   get t() { return this.k * this.dt }
   get p() { return Array.from(this.d.qpos.subarray(0, 3)) }
   get open() { const { cell } = this.c.MOTOR; return cell[0] + (cell[1] - cell[0]) * this.charge ** .8 } // V with nothing connected
@@ -86,9 +127,11 @@ export class Flight {
   get spare() { const left = 1 - max(...this.duty); return this.c.most < Infinity ? min(left, 1 - max(...this.want) / this.most) : left }
   get minutes() { return this.amp > .05 ? this.charge * this.c.MOTOR.Ah * 60 / this.amp : 0 }
   follow(name, pace = 1) { this.path = name ? { name, t: this.t } : null; this.pace = pace; if (!name) this.goal = this.ref().p; this.sq = this.count = this.worst = 0 }
-  ref() { return this.path ? wider(PATHS[this.path.name](this.t - this.path.t, this.pace / sqrt(this.c.roam)), this.c.roam) : { p: this.goal, v: [0, 0, 0] } }
+  ref() { return this.path ? wider(PATHS[this.path.name](this.t - this.path.t, this.pace / sqrt(this.c.roam)), this.c.roam) : { p: this.goal, v: this.flow } }
   shove(dir, Ns, at = [0, 0, .005]) { const n = 15; this.hits.push({ a: this.k, b: this.k + n, f: dir.map(v => v * Ns / (n * this.dt)), at }) }
-  fail(i) { this.dead[i] = 0 }
+  fail(i) { this.dead[i] = 0; this.failed[i] ??= this.k }
+  /** Propellers it can count on. After a tenth of a second without current it knows that a motor is gone. */
+  get alive() { return this.R.hubs.map((_, i) => i).filter(i => this.failed[i] == null || this.k - this.failed[i] < 50) }
 
   control() { // the usual cascade: place, speed, tilt, turning rate, then how fast each propeller has to turn. It never pushes the drone itself
     const { d, s, u, c } = this, { PROP, MOTOR } = c, n = s.noise, q = Array.from(d.qpos.subarray(0, 7)), v = Array.from(d.qvel.subarray(0, 6)), R = mat(...q.slice(3)), z = [R[2], R[5], R[8]]
@@ -101,21 +144,36 @@ export class Flight {
     const D = this.aim, dot = (A, i, B, j) => A[i] * B[j] + A[3 + i] * B[3 + j] + A[6 + i] * B[6 + j], eR = [.5 * (dot(D, 2, R, 1) - dot(R, 2, D, 1)), .5 * (dot(D, 0, R, 2) - dot(R, 0, D, 2)), .5 * (dot(D, 1, R, 0) - dot(R, 1, D, 0))], w = [3, 4, 5].map(i => v[i] + .03 * n * u.n()), I = this.R.inertia, { P, W } = c.turn
     for (let i = 0; i < 3; i++) this.sumR[i] = max(-8, min(8, this.sumR[i] - c.turn.I * eR[i] * this.dt)); const T = [0, 1, 2].map(i => I[i] * (-P[i] * eR[i] - W[i] * w[i] + this.sumR[i]))
     // share it out: turning comes first, height second. That is why a weak battery costs height before it costs balance
-    const H = this.R.hubs, [Lx, Ly] = c.arm, part = H.map(([x, y], i) => ({ tilt: T[0] * Math.sign(y) / (4 * Ly) - T[1] * Math.sign(x) / (4 * Lx), yaw: -T[2] * SPIN[i] / (4 * PROP.km) })), V = this.volts, k = MOTOR.k, top = this.most = min(c.most, PROP.kf * topspeed(V, c) ** 2); let y = 1, base = this.pull / 4; const lo = () => min(...part.map(p => p.tilt + y * p.yaw)), hi = () => max(...part.map(p => p.tilt + y * p.yaw)); if (hi() - lo() > top * .6) y = .3; base = max(-lo(), min(top - hi(), base)); this.want = part.map(p => max(0, min(top, base + p.tilt + y * p.yaw)))
+    const H = this.R.hubs, [sx, sy] = this.reach, part = H.map(([x, y], i) => ({ tilt: c.arm ? T[0] * Math.sign(y) / (4 * c.arm[1]) - T[1] * Math.sign(x) / (4 * c.arm[0]) : T[0] * y / sy - T[1] * x / sx, yaw: -T[2] * this.spin[i] / (this.n * PROP.km) })), V = this.volts, k = MOTOR.k, top = this.most = min(c.most, PROP.kf * topspeed(V, c) ** 2); let y = 1, base = this.pull / this.n; const lo = () => min(...part.map(p => p.tilt + y * p.yaw)), hi = () => max(...part.map(p => p.tilt + y * p.yaw)); if (hi() - lo() > top * .6) y = .3; base = max(-lo(), min(top - hi(), base)); this.want = part.map(p => max(0, min(top, base + p.tilt + y * p.yaw)))
+    if (this.n > 4 && this.alive.length < this.n) this.want = this.shared([this.pull, ...T], top)
     // the board knows its battery and a table of lift against voltage, nothing else: it does not measure the propellers
     this.duty = this.want.map((f, i) => { const a = sqrt(f / PROP.kf); return this.dead[i] * max(0, min(1, (a * k + MOTOR.ohm * (f * PROP.km / k + MOTOR.idle)) / V)) })
   }
+  /** Shares lift and turning out among the propellers that are left, as evenly as it goes. Keeping its heading comes last: with too few left it gives that up. */
+  shared([lift, ...turn], top) {
+    const { hubs } = this.R, { km } = this.c.PROP, left = this.alive, out = Array(this.n).fill(0)
+    const rows = [() => 1, i => hubs[i][1], i => -hubs[i][0], i => -this.spin[i] * km], wanted = [lift, ...turn]
+    for (const count of [4, 3]) {
+      const does = rows.slice(0, count).map(row => left.map(row)), by = solve(does.map(a => does.map(b => a.reduce((sum, v, i) => sum + v * b[i], 0))), wanted.slice(0, count))
+      const pulls = left.map((_, i) => by.reduce((sum, v, k) => sum + v * does[k][i], 0))
+      if (count == 4 && (min(...pulls) < 0 || max(...pulls) > top)) continue
+      left.forEach((i, j) => out[i] = max(0, min(top, pulls[j])))
+      return out
+    }
+  }
   step() {
     this.add()
+    if (!this.path && this.lead.some(v => v)) this.steer()
+    else this.flow = [0, 0, 0]
     const { mj, m, d, s, w, u, dt } = this, { PROP, MOTOR, BODY } = this.c, rho = this.rho, q = d.qpos, v = d.qvel, R = mat(q[3], q[4], q[5], q[6]), X = d.xfrc_applied; X.fill(0); if (this.state == 'down') this.duty.fill(0); else this.control()
     const a = s.from * PI / 180, g = dt / .7; for (let i = 0; i < 3; i++) this.gusts[i] += -this.gusts[i] * g + sqrt(2 * g) * u.n(); this.air = [-cos(a) * s.wind, -sin(a) * s.wind, 0].map((x, i) => x + s.gust * s.wind * this.gusts[i] * (i == 2 ? .3 : 1))
     const H = this.R.hubs, om = [v[3], v[4], v[5]], F = [0, 0, 0], M = [0, 0, 0], rel = into(R, [0, 1, 2].map(i => v[i] - this.air[i])); let draw = MOTOR.board, P = 0
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < this.n; i++) {
       const h = H[i], r = cross(om, h), c = [rel[0] + r[0], rel[1] + r[1], rel[2] + r[2]], { T, Q, air } = propeller(w[i], rho, c[2], hypot(c[0], c[1]), this.c), high = max(.02, q[2] + R[6] * h[0] + R[7] * h[1] + R[8] * h[2]), near = R[8] > .5 ? min(1.35, 1 / (1 - (PROP.R / (4 * high)) ** 2)) : 1, f = T * near, H1 = PROP.side * w[i] * rho / SEA
       // motor: what the battery gives, less what its own turning gives back
-      const on = this.duty[i] > 0, A = on ? max(0, (this.duty[i] * this.volts - MOTOR.k * w[i]) / MOTOR.ohm) : 0, tm = MOTOR.k * max(0, A - (w[i] > 1 ? MOTOR.idle : 0)), dw = (tm - Q) / PROP.J; w[i] = max(0, w[i] + dw * dt); this.angle[i] += SPIN[i] * w[i] * dt; this.amps[i] = A; this.f[i] = f; this.air1[i] = air; draw += A * this.duty[i] + (on ? MOTOR.lost : 0); P += tm * w[i]
+      const on = this.duty[i] > 0, A = on ? max(0, (this.duty[i] * this.volts - MOTOR.k * w[i]) / MOTOR.ohm) : 0, tm = MOTOR.k * max(0, A - (w[i] > 1 ? MOTOR.idle : 0)), dw = (tm - Q) / PROP.J; w[i] = max(0, w[i] + dw * dt); this.angle[i] += this.spin[i] * w[i] * dt; this.amps[i] = A; this.f[i] = f; this.air1[i] = air; draw += A * this.duty[i] + (on ? MOTOR.lost : 0); P += tm * w[i]
       const B = [-H1 * c[0], -H1 * c[1], f], t = cross(h, B); for (let j = 0; j < 3; j++) { F[j] += B[j]; M[j] += t[j] }
-      M[2] -= SPIN[i] * (tm) /* the motor pushes the frame the other way */; const L = PROP.J * w[i] * SPIN[i]; M[0] -= om[1] * L; M[1] += om[0] * L // a spinning thing resists being tilted
+      M[2] -= this.spin[i] * (tm) /* the motor pushes the frame the other way */; const L = PROP.J * w[i] * this.spin[i]; M[0] -= om[1] * L; M[1] += om[0] * L // a spinning thing resists being tilted
     }
     const sp = hypot(...rel); for (let j = 0; j < 3; j++) F[j] -= BODY * rho / SEA * sp * rel[j]; const fw = out(R, F), mw = out(R, M); for (let i = 0; i < 3; i++) { X[6 + i] = fw[i]; X[9 + i] = mw[i] } for (const h of this.hits) if (h.a <= this.k && this.k < h.b) { const t = cross(h.at, h.f); for (let i = 0; i < 3; i++) { X[6 + i] += h.f[i]; X[9 + i] += t[i] } } this.hits = this.hits.filter(h => this.k < h.b)
     this.amp += (draw - this.amp) * dt / .1; this.volts = max(2.4, this.open - MOTOR.inside * this.amp); this.charge = max(0, this.charge - draw * dt / 3600 / MOTOR.Ah); this.power += (draw * this.volts - this.power) * dt / .1; this.energy += draw * this.volts * dt; this.shaft = P
