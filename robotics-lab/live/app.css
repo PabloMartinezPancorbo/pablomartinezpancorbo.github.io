@@ -4,7 +4,7 @@ html,body.app{height:100%;overflow:hidden;overscroll-behavior:none}
 body.app{position:fixed;inset:0;display:grid;grid-template:"top" 50px "view" minmax(0,1fr) "strip" 62px "deck" var(--deck,37%) "nav" auto/minmax(0,1fr);transition:grid-template-rows .22s}
 body.app.tall{--deck:62%}
 #top{grid-area:top;display:flex;align-items:center;gap:10px;padding:0 8px 0 14px;background:var(--deep)}
-#top b{font-weight:660;font-stretch:112%;letter-spacing:-.02em;font-size:16px;white-space:nowrap}
+#top b{font-weight:660;font-stretch:112%;letter-spacing:-.02em;font-size:16px;line-height:1.15;width:min-content;min-width:106px;flex-shrink:99}
 #who{margin-left:auto;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #who::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}#who.plain{border-color:transparent;background:none;pointer-events:none}#who.plain::after{content:none}
 /* which words stand beside the machine */

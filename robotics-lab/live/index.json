@@ -12,6 +12,15 @@
    ]
   },
   {
+   "name": "h2x",
+   "title": "Unitree H2-X",
+   "kind": "humanoid",
+   "minds": [
+    "h2x-walk",
+    "hold"
+   ]
+  },
+  {
    "name": "apollo",
    "title": "Apptronik Apollo",
    "kind": "humanoid",
@@ -152,6 +161,7 @@
   "n1-walk": "The G1\u2019s network, scaled",
   "h1-walk": "The G1\u2019s network, scaled",
   "h2-walk": "The G1\u2019s network (Unitree RL Lab), scaled",
+  "h2x-walk": "The G1\u2019s network (Unitree RL Lab), scaled",
   "t1-fast": "The same, tuned to go faster",
   "n1-fast": "The same, tuned to go faster",
   "h1-fast": "The same, tuned to go faster",
