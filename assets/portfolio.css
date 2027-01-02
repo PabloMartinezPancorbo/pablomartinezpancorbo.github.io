@@ -176,6 +176,12 @@ li::marker { color:var(--teal) }
 .trio .stage .on { visibility:visible; z-index:1 }
 .trio .stage .open { animation:trio-open 1.1s cubic-bezier(.6,0,.2,1) }
 @keyframes trio-open { from { clip-path:circle(0 at var(--from)) } to { clip-path:circle(125% at var(--from)) } }
+/* the study apps turn over like flashcards instead */
+.flip .stage { perspective:1100px; background:var(--tint) }
+.flip .stage:has(.open) .was { animation:flip-out .38s ease-in both }
+.flip .stage .open { animation:flip-in .5s cubic-bezier(.2,.8,.3,1.15) .38s both }
+@keyframes flip-out { to { transform:rotateY(90deg) scale(.9) } }
+@keyframes flip-in { from { transform:rotateY(-90deg) scale(.9) } }
 .trio ol { list-style:none; margin:1.1em 0 1.65em; padding:0 }
 .collection .trio li a { position:relative; display:block; padding:.55em 0; border-top:1px solid var(--line) }
 .trio li b { display:block; color:var(--teal); text-decoration:underline; text-underline-offset:.2em }

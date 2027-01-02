@@ -247,19 +247,19 @@ if (!calm && 'IntersectionObserver' in window) {
   document.querySelectorAll('.duo').forEach(card => seen.observe(card));
 }
 
-// The card with three pages (.trio) turns through its pictures twice while it is on screen, then rests.
+// Cards that hold several pages (.trio) turn through their pictures twice while on screen, then rest.
 // Pointing at a link, or swiping the picture, shows that page's picture. With less motion asked for, pictures change without moving.
 document.querySelectorAll('.trio').forEach(card => {
   const stage = card.querySelector('.stage');
   const pictures = Array.from(stage.querySelectorAll('img'));
   const links = Array.from(card.querySelectorAll('li a'));
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let now = 0, turns = 6, timer = 0, seen = false, start = null, swiped = false;
+  let now = 0, turns = pictures.length * 2, timer = 0, seen = false, start = null, swiped = false;
   const show = next => {
     next = (next + pictures.length) % pictures.length;
     if (next !== now) {
       pictures.forEach((picture, i) => { picture.className = i === now ? 'was' : ''; });
-      pictures[next].style.setProperty('--from', links[next].dataset.from);
+      pictures[next].style.setProperty('--from', links[next].dataset.from || '50% 50%');
       pictures[next].className = still.matches ? 'on' : 'on open';
       now = next;
     }
