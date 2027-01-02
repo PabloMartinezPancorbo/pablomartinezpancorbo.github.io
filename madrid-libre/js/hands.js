@@ -42,11 +42,27 @@ export function seat(mesh, kind, s) { // fix the thing inside the hand
   mesh.quaternion.setFromRotationMatrix(m4.makeBasis(x, y, z)); mesh.position.copy(g.c).setZ(g.c.z * m); if (g.at) mesh.position.sub(V().copy(g.at).applyQuaternion(mesh.quaternion)); return mesh
 }
 // ---- putting the hand somewhere: `spot` is where the thing goes, F where the fingers point, P where the palm faces (all world space)
+const swing = Q(), still = Q(), qa = Q(), u0 = Q(), f0 = Q(), BEND = 72 * R, sh = V(), el = V(), to = V(), side = V(), other = V(), best = V(), mid = V();
+// where the elbow goes: round the line from shoulder to wrist, as near as it likes to the usual place, but where the wrist has least to bend and the arm stays off the chest
+function elbow(B, s, wrist, F, pole) {
+  const u = B[s + '_UpperArm'], f = B[s + '_Forearm'], h = B[s + '_Hand']; u.getWorldPosition(sh); f.getWorldPosition(el); const L1 = sh.distanceTo(el), L2 = el.distanceTo(h.getWorldPosition(to)); to.copy(wrist).sub(sh); const D = cl(to.length(), .05, L1 + L2 - .004); to.normalize(); const x = (L1 * L1 - L2 * L2 + D * D) / (2 * D), y = Math.sqrt(Math.max(0, L1 * L1 - x * x)); side.copy(pole).addScaledVector(to, -pole.dot(to)).normalize(); other.crossVectors(to, side);
+  if (B.Spine2) mid.copy(sh).sub(B.Spine2.getWorldPosition(mid)).setY(0).normalize(); else mid.set(0, 0, 0); let low = 1e9;
+  for (let i = -7; i <= 7; i++) { const a = i * .22, d = el.copy(side).multiplyScalar(Math.cos(a)).addScaledVector(other, Math.sin(a)), ex = sh.x + to.x * x + d.x * y, ey = sh.y + to.y * x + d.y * y, ez = sh.z + to.z * x + d.z * y, fx = wrist.x - ex, fy = wrist.y - ey, fz = wrist.z - ez, bend = Math.acos(cl((fx * F.x + fy * F.y + fz * F.z) / (Math.hypot(fx, fy, fz) || 1), -1, 1)), inward = -((ex - sh.x) * mid.x + (ez - sh.z) * mid.z), score = Math.max(0, bend - 1.2) * 5 + bend * .12 + Math.abs(a) * .6 + Math.max(0, inward - .01) * 14; if (score < low) { low = score; best.copy(d) } }
+  return best;
+}
 const F_ = V(), P_ = V(), z_ = V(), qh = Q(), qf = Q(), wrist = V(), old = Q(), oldF = Q();
 export function take(B, s, kind, spot, F, P, pole, reach, w = 1) {
   const g = grip(kind), h = B[s + '_Hand'], f = B[s + '_Forearm'], k = h.getWorldScale(a).x; F_.copy(F).normalize(); P_.copy(P).addScaledVector(F_, -P.dot(F_)).normalize(); z_.crossVectors(F_, P_); qh.setFromRotationMatrix(m4.makeBasis(F_, P_, z_)); wrist.copy(g.c).setZ(g.c.z * (s == 'L' ? -1 : 1)).multiplyScalar(k).applyQuaternion(qh).negate().add(spot);
-  old.copy(h.quaternion); reach(B, s, 'arm', wrist, pole, w); oldF.copy(f.quaternion); f.getWorldQuaternion(qf); q.copy(qf).invert().multiply(qh); let t = 2 * Math.atan2(q.x, q.w); if (t > Math.PI) t -= 2 * Math.PI; if (t < -Math.PI) t += 2 * Math.PI; t *= .6; // the forearm takes most of the turn, as real ones do
-  q2.setFromAxisAngle(X, t); f.quaternion.multiply(q2.clone()); q2.invert(); h.quaternion.copy(q2.multiply(q)); if (w < 1) { f.quaternion.slerpQuaternions(oldF, f.quaternion.clone(), w); h.quaternion.slerpQuaternions(old, h.quaternion.clone(), w) } f.updateMatrixWorld(true)
+  old.copy(h.quaternion); const u = B[s + '_UpperArm']; u0.copy(u.quaternion); f0.copy(f.quaternion); let t = 0;
+  for (let it = 0; it < 3; it++) {
+    u.quaternion.copy(u0); f.quaternion.copy(f0); u.updateMatrixWorld(true); reach(B, s, 'arm', wrist, elbow(B, s, wrist, F_, pole), w); oldF.copy(f.quaternion); f.getWorldQuaternion(qf); q.copy(qf).invert().multiply(qh); t = 2 * Math.atan2(q.x, q.w); if (t > Math.PI) t -= 2 * Math.PI; if (t < -Math.PI) t += 2 * Math.PI;
+    // turning the palm over is done by the forearm; what is left at the wrist is bending, and a wrist only bends so far
+    swing.copy(q2.setFromAxisAngle(X, -t)).multiply(q); if (swing.w < 0) swing.set(-swing.x, -swing.y, -swing.z, -swing.w); const bend = 2 * Math.acos(Math.min(1, swing.w)); if (bend <= BEND) break;
+    swing.slerpQuaternions(still, swing.clone(), BEND / bend); if (it == 2) break;
+    // the thing stays where it was wanted: the arm moves to where an unbroken wrist can put it
+    qa.copy(qf).multiply(q2.setFromAxisAngle(X, t)).multiply(swing); wrist.copy(g.c).setZ(g.c.z * (s == 'L' ? -1 : 1)).multiplyScalar(k).applyQuaternion(qa).negate().add(spot); F_.set(1, 0, 0).applyQuaternion(qa); qh.copy(qa);
+  }
+  t = cl(t, -2.5, 2.5); q2.setFromAxisAngle(X, t * .78); f.quaternion.multiply(q2); h.quaternion.copy(q2.setFromAxisAngle(X, t * .22)).multiply(swing); if (w < 1) { f.quaternion.slerpQuaternions(oldF, f.quaternion.clone(), w); h.quaternion.slerpQuaternions(old, h.quaternion.clone(), w) } f.updateMatrixWorld(true)
 }
 export const phoneTurn = (s, top, P) => { const k = Math.sin(PH.tilt), n = Math.cos(PH.tilt); a.copy(s == 'R' ? b.crossVectors(P, top) : b.crossVectors(top, P)).normalize(); return V().copy(top).multiplyScalar(k).addScaledVector(a, n) }; // finger direction that makes the phone point `top`
 // ---- the phone
