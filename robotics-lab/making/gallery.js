@@ -209,6 +209,7 @@ whenSeen(hands,grips,'Open the tests of the six hands below for the full recordi
 const clips=[
  ['leaps','backflip','Backflip',2.35,'Backflip',document.querySelector('#insight').textContent],
  ['leaps','front-flip','Front flip',2.4,'Front flip','Arms up, arms down, knees in. It opens when it feels that it has turned far enough, and sinks into the landing until it has stopped turning.'],
+ ['leaps','parkour-roll','Parkour roll',2.7,'Parkour roll','Long legs reach for the floor and fold. Then the right shoulder goes down ahead of the hips, and it rolls straight on.'],
  ['leaps','floor-spin','Floor spin',2.6,'Spin on the floor','It squats, puts a hand down and swings one leg round. Then it tucks in and turns faster. At 4.7 s it stops and gets up.'],
  ['leaps','jump-forward','Jump forward',2.1,'Jump forward','It swings its arms, pushes off and pulls its knees up at the top. Use the grid to compare take-off and landing.'],
  ['leaps','jump','Jump',2.35,'Jump on the spot','The pelvis dips to 51 cm, then rises to 1.15 m at 2.35 s. Watch the feet: 0.58 s in the air, and both knees bend again on landing.'],
