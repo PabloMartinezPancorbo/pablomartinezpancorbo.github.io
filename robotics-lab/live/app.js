@@ -3,7 +3,7 @@ import { Stage } from './stage.js'
 import { Recorder } from './recorder.js'
 import { ENGINE } from './engine.js'
 import { labs, lab as known } from './labs.js'
-import { $, el, btn, press } from './ui.js'
+import { $, calm, el, btn, press } from './ui.js'
 
 const app = globalThis.lab = {
   lab: null, name: '', paused: false, slow: 1, busy: true, heat: false, real: 1,
@@ -15,7 +15,7 @@ const app = globalThis.lab = {
     const bar = $('tabs'), panes = $('panes'); panes.replaceChildren(...list.map(([, e]) => (e.classList.add('pane'), e.setAttribute('role', 'tabpanel'), e))); const show = i => { [...bar.querySelectorAll('[role=tab]')].forEach((b, j) => { b.setAttribute('aria-selected', i == j); b.tabIndex = i == j ? 0 : -1 }); list.forEach(([, e], j) => e.hidden = i != j); panes.scrollTop = 0; this.tab = i }
     const tabs = list.map(([n], i) => btn(n, () => { if (this.tab == i && !matchMedia('(min-width:900px)').matches) return document.body.classList.toggle('tall'); show(i) }, { role: 'tab' })); tabs.forEach((b, i) => b.onkeydown = e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { const j = (i + k + tabs.length) % tabs.length; show(j); tabs[j].focus(); e.stopPropagation() } }); const more = btn('', () => document.body.classList.toggle('tall'), { id: 'tall' }); more.setAttribute('aria-label', 'Make the controls taller or shorter'); more.innerHTML = '<svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>'; bar.replaceChildren(...tabs, more); show(open); this.show = show
   },
-  read(list) { const d = $('read'), key = list.map(r => r[0]).join(); if (d.dataset.k != key) { d.dataset.k = key; d.replaceChildren(...list.map(([k]) => el('div', {}, el('dt', { textContent: k }), el('dd')))) } list.forEach(([, v, hot], i) => { const e = d.children[i]; if (e.lastChild.textContent != v) e.lastChild.textContent = v; e.className = hot ? 'hot' : '' }) },
+  read(list) { const d = $('read'), key = list.map(r => r[0]).join(); if (d.dataset.k != key) { d.dataset.k = key; d.replaceChildren(...list.map(([k]) => el('div', {}, el('dt', { textContent: k }), el('dd')))) } list.forEach(([, v, hot], i) => { const e = d.children[i].lastChild, before = e.textContent; calm(e, v); if (e.textContent != before || !before) d.children[i].className = hot ? 'hot' : '' }) },
   title(text, pickable) { $('who').textContent = text; $('who').className = pickable ? '' : 'plain'; $('who').disabled = !pickable },
   async link(title, hash) { const url = location.href.split('#')[0] + '#' + hash; try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ title, url }); else { await navigator.clipboard.writeText(url); this.say('Link copied') } } catch (e) { if (e.name != 'AbortError') { history.replaceState(null, '', url); this.say('Copy the address of this page') } } },
   async physics() { return this.mj ||= await (await import(ENGINE)).default() }
@@ -32,6 +32,21 @@ async function open() {
 }
 function heat(v) { app.heat = press($('heat'), v); $('heatkey').hidden = !v; if (!v) app.lab?.heat?.(false) }
 
+// the words beside the machine: chosen once, remembered on this device
+const KEPT = 'robotics-lab-words'
+function words() {
+  const { shows } = app.stage
+  try { Object.assign(shows, JSON.parse(localStorage.getItem(KEPT))) } catch { /* private windows keep nothing */ }
+  for (const b of $('words').children) {
+    const what = b.dataset.what
+    press(b, shows[what])
+    b.onclick = () => {
+      shows[what] = press(b)
+      try { localStorage.setItem(KEPT, JSON.stringify(shows)) } catch { /* then it lasts until the page is closed */ }
+    }
+  }
+}
+
 let last = 0, acc = 0, tick = 0
 function frame(t) {
   requestAnimationFrame(frame); const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; const L = app.lab; if (!L || L.ready === false || document.hidden) return
@@ -45,6 +60,7 @@ function frame(t) {
 try { app.stage = new Stage($('c')) } catch { $('loadt').textContent = 'This browser cannot show 3D pictures.' }
 if (app.stage) {
   app.rec = new Recorder(document.querySelector('#strip canvas'), app.stage); app.rec.onseek = () => { $('live').hidden = false; document.body.classList.add('back'); app.stage.arrows.forEach(a => a.visible = false) }; $('live').onclick = () => app.live()
+  words()
   $('pause').onclick = () => { if (app.rec.back != null) return app.live(); app.pause(!app.paused) }; $('slow').onclick = () => app.slow = press($('slow')) ? .2 : 1; $('again').onclick = () => { app.live(); app.pause(false); app.lab?.again() }; $('heat').onclick = () => { app.live(); heat() }; $('share').onclick = () => app.lab?.share(); $('shut').onclick = () => $('chooser').close(); $('chooser').onclick = e => e.target == $('chooser') && $('chooser').close(); $('who').onclick = () => app.lab?.choose?.()
   addEventListener('keydown', e => { if (e.target.matches('input,select,textarea') || e.ctrlKey || e.metaKey || e.altKey || $('chooser').open) return; if (e.key == ' ' && !e.target.matches('button,summary,a')) { e.preventDefault(); $('pause').click() } else app.lab?.key?.(e, true) }); addEventListener('keyup', e => app.lab?.key?.(e, false)); addEventListener('blur', () => app.lab?.key?.({ key: '' }, false)); addEventListener('hashchange', open); app.stage.onscheme = null; open(); requestAnimationFrame(frame)
 }

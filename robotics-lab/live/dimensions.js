@@ -1,16 +1,11 @@
 // How high, wide and deep a robot is, drawn beside it as on an engineer's drawing. Measured on the shapes that are shown, in the pose they have now:
 // a robot that crouches gets lower. Depth runs from its back to its front, width from side to side.
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'
+import { draw, Label, layer, TALL } from './labels.js'
 import { say } from './measures.js'
 
-const SVG = 'http://www.w3.org/2000/svg'
 const NAMES = ['Height', 'Width', 'Depth']
-const CALM = .25      // s: numbers follow this slowly, so that swinging arms do not make them flicker
-const EDGE = 6        // pixels a label keeps from the edge of the picture and from other things
-const TALL = 20       // pixels: the plate behind a label
-const OTHERS = '#say, #tools, #read > div, .stick'   // what stands on the picture already
-const LOOK_AGAIN = 400   // ms: how often to look where those are
-const STAY = 1500     // ms a label keeps its place, unless something else needs it
+const CALM = .35      // s: the lines follow the size this slowly, so that swinging arms do not make them tremble
 const GAP = .09       // between robot and line, as a share of its size
 
 /** The directions in which a part is measured: a cube's faces, edges and corners. */
@@ -38,25 +33,15 @@ function outline(part) {
   return any ? points : []
 }
 
+function circles(part) {
+  return (part.userData.reach || []).flatMap(({ at, radius }) => Array.from({ length: 24 }, (_, i) => i / 12 * Math.PI)
+    .map(angle => new T.Vector3(at.x + radius * Math.cos(angle), at.y + radius * Math.sin(angle), at.z)))
+}
+
 export class Dimensions {
   constructor(canvas) {
-    this.svg = document.createElementNS(SVG, 'svg')
-    this.svg.id = 'size'
-    this.svg.setAttribute('role', 'img')
-    canvas.after(this.svg)
-    this.lines = NAMES.map(name => {
-      const group = document.createElementNS(SVG, 'g'), path = document.createElementNS(SVG, 'path'), text = document.createElementNS(SVG, 'text')
-      const title = document.createElementNS(SVG, 'tspan'), value = document.createElementNS(SVG, 'tspan')
-      title.textContent = name + ' '
-      value.setAttribute('class', 'value')
-      text.append(title, value)
-      const plate = document.createElementNS(SVG, 'rect')
-      plate.setAttribute('height', TALL)
-      plate.setAttribute('rx', 6)
-      group.append(path, plate, text)
-      this.svg.append(group)
-      return { path, plate, text, value, wish: 0, until: 0 }
-    })
+    this.svg = layer(canvas, 'size')
+    this.lines = NAMES.map(name => ({ path: draw('path', this.svg), label: new Label(this.svg, name) }))
     this.clear()
   }
 
@@ -65,14 +50,16 @@ export class Dimensions {
     this.svg.style.display = 'none'
   }
 
-  /** parts: what belongs to the robot. lead: the part whose front is the robot's front; without one, the room's directions count. scale: real metres for one drawn metre. */
+  /** parts: what belongs to the robot. lead: the part whose front is the robot's front; without one, the room's directions count. scale: real metres for one drawn metre.
+   *  What turns fast, like a propeller, is better left out; the part that carries it then says in userData.reach how far it gets: [{ at, radius }], level circles. */
   measure(parts, lead = null, scale = 1) {
     parts.forEach(part => part.updateWorldMatrix(true, true))
-    this.parts = parts.map(part => ({ part, points: outline(part) })).filter(({ points }) => points.length)
+    this.parts = parts.map(part => ({ part, points: [...outline(part), ...circles(part)] })).filter(({ points }) => points.length)
     this.lead = lead
     this.scale = scale
     this.heading = 0
     this.shown = null
+    this.lines.forEach(({ label }) => label.reset())
     this.svg.style.display = ''
   }
 
@@ -97,10 +84,13 @@ export class Dimensions {
     return box
   }
 
-  /** room: the group everything stands in, which may be tilted. */
-  update(room, camera, width, height, now) {
+  /** room: the group everything stands in, which may be tilted. around: see Label.put. labelled: false when the lines have to make room for something else. */
+  update(room, camera, around, labelled = true) {
+    this.svg.style.display = this.parts?.length && labelled ? '' : 'none'
     if (!this.parts?.length) return
-    const box = this.box(room.matrixWorld.clone().invert()), size = box.getSize(new T.Vector3()), middle = box.getCenter(new T.Vector3())
+    const { width, height } = around
+    const real = this.box(room.matrixWorld.clone().invert()), middle = real.getCenter(new T.Vector3()), size = this.settle(real.getSize(new T.Vector3()), around.passed)
+    const box = new T.Box3().setFromCenterAndSize(middle, size)
     const toWorld = room.matrixWorld.clone().multiply(new T.Matrix4().makeRotationZ(this.heading))
     const eye = camera.position.clone().applyMatrix4(toWorld.clone().invert())
     const gap = GAP * Math.max(size.x, size.y, size.z), tick = gap * .32
@@ -111,6 +101,10 @@ export class Dimensions {
       const seen = at.clone().applyMatrix4(toWorld).project(camera)
       return [(seen.x + 1) / 2 * width, (1 - seen.y) / 2 * height]
     }
+    const seen = [box.min.x, box.max.x].flatMap(x => [box.min.y, box.max.y].flatMap(y => [box.min.z, box.max.z].map(z => screen(point(x, y, z)))))
+    const [across, down] = [0, 1].map(i => seen.map(at => at[i]))
+    this.extent = { left: Math.min(...across), right: Math.max(...across), top: Math.min(...down), bottom: Math.max(...down) }
+    if (!labelled) return
 
     // height: at the corner of the box that is leftmost on the screen. Width and depth: on the floor, on the sides nearest to the eye
     const corners = [[nearX, -nearY], [-nearX, nearY]]
@@ -122,54 +116,27 @@ export class Dimensions {
       { from: point(wx, box.min.y, floor), to: point(wx, box.max.y, floor), across: point(tick, 0, 0) },
       { from: point(box.min.x, dy, floor), to: point(box.max.x, dy, floor), across: point(0, tick, 0) },
     ]
-    this.settle([size.z, size.y, size.x], now)
-    const taken = [...this.others(now)], centre = screen(middle)
-    drawn.forEach((place, i) => this.draw(this.lines[i], place, screen, { centre, width, height, taken, upright: i == 0, now }))
-  }
-
-  /** The places of the buttons and numbers on the picture. Asked for seldom, because the browser has to work them out. */
-  others(now) {
-    if (this.seen && now - this.looked < LOOK_AGAIN) return this.seen
-    const view = this.svg.getBoundingClientRect()
-    this.looked = now
-    this.seen = [...this.svg.parentElement.querySelectorAll(OTHERS)].map(thing => thing.getBoundingClientRect()).filter(place => place.width && place.height)
-      .map(place => ({ x: place.x - view.x + place.width / 2, y: place.y - view.y + place.height / 2, half: place.width / 2, tall: place.height / 2 }))
-    return this.seen
-  }
-
-  settle(sizes, now) {
-    const passed = Math.min(1, Math.max(0, (now - this.at) / 1000)) || 0
-    this.at = now
-    this.shown = this.shown ? this.shown.map((old, i) => old + (sizes[i] - old) * (1 - Math.exp(-passed / CALM))) : sizes
-    const words = this.shown.map(metres => say(metres * this.scale))
-    this.lines.forEach((line, i) => { if (line.value.textContent != words[i]) line.value.textContent = words[i] })
-    const all = NAMES.map((name, i) => `${name} ${words[i]}`).join(', ')
+    const words = [size.z, size.y, size.x].map(metres => say(metres * this.scale)), centre = screen(middle)
+    drawn.forEach((place, i) => {
+      this.lines[i].label.say(words[i], around.now)
+      this.draw(this.lines[i], place, screen, centre, around, i == 0)
+    })
+    const all = this.lines.map(({ label }) => label.text.textContent).join(', ')
     if (this.svg.getAttribute('aria-label') != all) this.svg.setAttribute('aria-label', all)
   }
 
-  draw(line, { from, to, across }, screen, { centre, width, height, taken, upright, now }) {
-    const { path, plate, text } = line
+  settle(size, passed) {
+    this.shown = this.shown ? this.shown.lerp(size, 1 - Math.exp(-passed / CALM)) : size.clone()
+    return this.shown.clone()
+  }
+
+  draw({ path, label }, { from, to, across }, screen, centre, around, upright) {
     const a = screen(from), b = screen(to)
     const end = at => [screen(at.clone().add(across)), screen(at.clone().sub(across))]
     const stroke = (p, q) => `M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}`
     path.setAttribute('d', stroke(a, b) + stroke(...end(from)) + stroke(...end(to)))
-
-    const half = text.getComputedTextLength() / 2 + 7, tall = TALL / 2
-    const inside = ([x, y]) => [Math.min(width - half - EDGE, Math.max(half + EDGE, x)), Math.min(height - tall - EDGE, Math.max(tall + EDGE, y))]
-    const free = ([x, y]) => taken.every(other => Math.abs(other.x - x) >= other.half + half + 3 || Math.abs(other.y - y) >= other.tall + tall + 3)
-    const wishes = this.wishes(a, b, half, centre, upright, height).map(inside)
-    if (now > line.until || !wishes[line.wish] || !free(wishes[line.wish])) {
-      line.wish = Math.max(0, wishes.findIndex(free))
-      line.until = now + STAY
-    }
-    const [x, y] = wishes[line.wish]
-    taken.push({ x, y, half, tall })
-    if (upright) this.list = [x, y]
-    text.setAttribute('x', x.toFixed(1))
-    text.setAttribute('y', (y + .5).toFixed(1))
-    plate.setAttribute('x', (x - half).toFixed(1))
-    plate.setAttribute('y', (y - tall).toFixed(1))
-    plate.setAttribute('width', (2 * half).toFixed(1))
+    const at = label.put(half => this.wishes(a, b, half, centre, upright, around.height), around)
+    if (upright) this.list = at
   }
 
   /** Where a label would like to be, best first: beside its line, away from the robot; then in a list with the height. */

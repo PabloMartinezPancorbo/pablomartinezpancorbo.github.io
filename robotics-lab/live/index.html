@@ -7,7 +7,7 @@
 <link rel="modulepreload" href="labs.js"><link rel="modulepreload" href="engine.js"><link rel="modulepreload" href="engine/maths.js"><link rel="modulepreload" href="engine/rules.js"><link rel="modulepreload" href="engine/scenario.js"><link rel="modulepreload" href="company.js"><link rel="modulepreload" href="engine/minds.js"><link rel="modulepreload" href="engine/contacts.js"><link rel="modulepreload" href="engine/measure.js"><link rel="modulepreload" href="engine/judges.js"><link rel="modulepreload" href="engine/world.js"><link rel="modulepreload" href="engine/bench.js">
 <script type="module" async blocking="render" src="shell.js"></script></head>
 <body class="app">
-<header id="top"><b>Robotics Lab</b><button id="who" type="button"></button></header>
+<header id="top"><b>Robotics Lab</b><div id="words"><button type="button" data-what="size" aria-label="Show sizes"><svg viewBox="0 0 24 24"><path d="M3 8.500h18v7H3zM7 8.500v3M11 8.500v4M15 8.500v3"/></svg></button><button type="button" data-what="weight" aria-label="Show weights"><svg viewBox="0 0 24 24"><path d="M6.500 9.500h11l2.500 10H4zM12 9.500a3 3 0 1 0-.01 0"/></svg></button></div><button id="who" type="button"></button></header>
 <main id="view"><canvas id="c" aria-label="The robot. Tap it to act on it, drag to look around."></canvas>
 <div id="say" role="status"></div><dl id="read"></dl><div id="over"></div>
 <div id="tools">

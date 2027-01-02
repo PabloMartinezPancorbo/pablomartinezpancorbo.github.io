@@ -1,4 +1,17 @@
 // Small building blocks for the deck. No framework.
+import { Calm } from './measures.js'
+
+const calms = new WeakMap
+/** Writes a number that changes all the time so that it can be read: once a second, averaged. What comes last is always shown in the end. */
+export function calm(element, text) {
+  const now = performance.now() / 1000
+  let own = calms.get(element)
+  if (!own) calms.set(element, own = new Calm())
+  clearTimeout(own.later)
+  const shown = own.take(text, now)
+  if (element.textContent != shown) element.textContent = shown
+  if (shown != text) own.later = setTimeout(() => { own.clear(); calm(element, text) }, 1100)
+}
 export const $ = i => document.getElementById(i)
 export const el = (t, o = {}, ...k) => { const e = Object.assign(document.createElement(t), o); e.append(...k.filter(x => x != null)); return e }
 export const btn = (text, onclick, o = {}) => el('button', { textContent: text, onclick, type: 'button', ...o })
@@ -8,7 +21,7 @@ export const pick = (label, L, v, on) => { const s = el('select'); L.forEach(([k
 export const note = t => el('p', { className: 'note', textContent: t })
 export const choose = (L, v, on) => { const b = L.map(([k, t]) => btn(t, () => { set(k); on(k) })), d = el('div', { className: 'row' }, ...b), set = k => b.forEach((x, i) => x.setAttribute('aria-pressed', L[i][0] == k)); set(v); d.set = set; return d }
 export const press = (b, v = b.getAttribute('aria-pressed') != 'true') => { b.setAttribute('aria-pressed', v); return v }
-export const bar = label => { const i = el('i'), o = el('output'), d = el('div', { className: 'bar' }, label, el('div', {}, i), o); d.set = (share, text, hot) => { i.style.width = Math.max(0, Math.min(1, share)) * 100 + '%'; o.textContent = text; d.classList.toggle('hot', !!hot) }; return d }
+export const bar = label => { const i = el('i'), o = el('output'), d = el('div', { className: 'bar' }, label, el('div', {}, i), o); d.set = (share, text, hot) => { i.style.width = Math.max(0, Math.min(1, share)) * 100 + '%'; calm(o, text); d.classList.toggle('hot', !!hot) }; return d }
 export const J = async p => { const r = await fetch(new URL(p, import.meta.url)); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json() }
 export const color = n => { const e = el('i'); e.style.color = `var(${n})`; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c }
 export const num = v => (Math.round(v) || 0).toLocaleString('en-GB') // never -0
