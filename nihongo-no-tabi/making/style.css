@@ -63,7 +63,7 @@ footer{background:var(--deep);color:#b7b4e2;padding:2.5rem var(--pad);font-size:
   .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--pad));padding:0 var(--pad) .8rem;gap:1.1rem}.phones figure{flex:0 0 min(74vw,19rem);scroll-snap-align:center}
 }
 /* the road between sections (road.js) */
-.pass{height:clamp(330px,44vw,620px);margin-block:-1px;overflow:hidden;position:relative}.pass canvas{display:block;width:100%;height:100%}
+.pass{height:clamp(330px,44vw,620px);margin-block:-1px;overflow:hidden;position:relative}[hidden]{display:none!important}.pass canvas{display:block;width:100%;height:100%}
 .sheet:has(+.pass),.walk:has(+.pass){padding-bottom:clamp(2rem,4vw,3.4rem)}.pass+section{padding-top:clamp(1.6rem,3.5vw,3rem)}
 /* what coming back is worth (reward.js) */
 .stay{background:var(--deep);color:#fff}#sky{display:block;width:100%;height:clamp(330px,52vw,560px);border-radius:18px;background:#2b2960}.stay input{accent-color:var(--lamp);margin:1rem 0}.stay .small{color:#b7b4e2}.stay .cols{margin-top:clamp(2.4rem,5vw,4rem)}

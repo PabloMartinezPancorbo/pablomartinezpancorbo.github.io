@@ -9,9 +9,9 @@ const total = [0]; for (let n = 1; n <= 1095; n++) total[n] = total[n - 1] + pay
 const shelf = $('shelf'); GIFTS.forEach(([n, name], i) => { const li = document.createElement('li'), b = document.createElement('button'), pic = document.createElement('i'), a = document.createElement('b'), s = document.createElement('span'); b.type = 'button'; pic.style.backgroundPosition = `${i / 9 * 100}% 0`; a.textContent = name; s.textContent = DAYS.find(d => d[0] === n)[2]; b.append(pic, a, s); b.onclick = () => { $('day').value = DAYS.findIndex(d => d[0] === n); pick(true); $('sky').scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }) }; li.append(b); shelf.append(li) });
 let now = null, on = false, run = 0;
 function show() {
-  const id = ++run, old = $('sky'), c = old.cloneNode(false); old.replaceWith(c); near.disconnect(); near.observe(c); const [n, label] = now, scene = sceneOf(n, label); if (!on) return;
+  const id = ++run, old = $('sky'), c = old.cloneNode(false); c.getContext('2d', { willReadFrequently: true }); c.addEventListener('contextlost', () => { run++; c.hidden = true }); old.replaceWith(c); near.disconnect(); near.observe(c); const [n, label] = now, scene = sceneOf(n, label); if (!on) return;
   if (!scene) { art(c, n, calm); return } // an ordinary day: a quiet scene
-  const W = c.clientWidth, H = c.clientHeight, k = Math.min(devicePixelRatio || 1, 2), g = c.getContext('2d'); c.width = W * k; c.height = H * k; let t0 = 0, s = scene; const draw = t => { g.setTransform(k, 0, 0, k, 0, 0); g.globalAlpha = 1; s.draw(g, t, W, H) };
+  const W = c.clientWidth, H = c.clientHeight, k = Math.min(devicePixelRatio || 1, matchMedia('(pointer:coarse)').matches ? 1.5 : 2), g = c.getContext('2d'); c.width = W * k; c.height = H * k; let t0 = 0, s = scene; const draw = t => { g.setTransform(k, 0, 0, k, 0, 0); g.globalAlpha = 1; s.draw(g, t, W, H) };
   if (calm) { requestAnimationFrame(() => { for (let t = 0; t < s.ms / 1e3 * .8; t += .1) draw(t) }); return }
   const go = ms => { if (id !== run || !c.isConnected) return; if (!on) { show(); return } t0 ||= ms; let t = (ms - t0) / 1e3; if (t > s.ms / 1e3 + .3) { t0 = ms; t = 0; s = sceneOf(n, label) } draw(t); requestAnimationFrame(go) }; requestAnimationFrame(go)
 }

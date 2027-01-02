@@ -1,5 +1,7 @@
 // The joins between sections are the road itself. The traveller is the one from the game, photographed walking in the clothes of each level; scrolling moves his feet.
 // Each view is framed by mist, the flat gold-edged clouds that old painted screens used to pass from one scene to the next.
+// Drawn by the processor, not the graphics chip: some phones' graphics drivers crash on this much canvas work and take the page with them.
+const SOFT = { willReadFrequently: true, alpha: false }, phone = matchMedia('(pointer:coarse)').matches, FINE = phone ? 1.5 : 2, GAP = phone ? 22 : 12;
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches, TAU = Math.PI * 2, { sin, cos, min, max, floor, abs } = Math;
 const cl = (v, a = 0, b = 1) => max(a, min(b, v)), mix = (a, b, t) => a + (b - a) * t, rnd = n => { const s = sin(n * 127.1 + 4.3) * 43758.5453; return s - floor(s) };
 const poly = (g, p, c) => { g.fillStyle = c; g.beginPath(); p.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x, y)); g.fill() };
@@ -38,10 +40,10 @@ const VIEWS = [
 ];
 const N = { ride: 4, slash: 12 }, pics = new Map(), pic = n => { if (!pics.has(n)) { const i = new Image(); i.onload = () => { i.ok = true; wake() }; i.src = `img/${n}.webp`; pics.set(n, i) } return pics.get(n) };
 const bg = e => getComputedStyle(e).backgroundColor, list = [], parts = [...document.querySelectorAll('main>section')];
-parts.forEach((s, i) => { const v = VIEWS[i - 1]; if (!i || !v) return; const el = document.createElement('div'), c = document.createElement('canvas'); el.className = 'pass'; el.setAttribute('aria-hidden', 'true'); el.append(c); const q = { el, c, g: c.getContext('2d'), v, a: i === 1 ? '#1d1b45' : bg(parts[i - 1]), b: bg(s), on: false, x: null, dir: 1 }; s.before(el); list.push(q) });
+parts.forEach((s, i) => { const v = VIEWS[i - 1]; if (!i || !v) return; const el = document.createElement('div'), c = document.createElement('canvas'); el.className = 'pass'; el.setAttribute('aria-hidden', 'true'); el.append(c); const q = { el, c, g: c.getContext('2d', SOFT), v, a: i === 1 ? '#1d1b45' : bg(parts[i - 1]), b: bg(s), on: false, x: null, dir: 1 }; s.before(el); list.push(q); c.addEventListener('contextlost', () => { q.dead = true; el.hidden = true }) });
 
 function paint(q, t, dt) {
-  const { c, g, v } = q, W = c.clientWidth, H = c.clientHeight, d = min(2, devicePixelRatio || 1); if (!W) return false; if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d) }
+  const { c, g, v } = q, W = c.clientWidth, H = c.clientHeight, d = min(FINE, devicePixelRatio || 1); if (!W || q.dead) return false; if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d) }
   const p = still ? .45 : cl((innerHeight - c.getBoundingClientRect().top) / (innerHeight + H)), tall = H * (W < 700 ? .46 : .50), img = pic(v.who), n = N[v.who] || 12, aim = v.fight ? W * .30 : W * mix(-.12, v.foe ? .82 : 1.08, cl((p - .12) / .76));
   // he follows the scroll at his own pace, and turns round if you go back
   const was = q.x ?? aim; q.x = still ? aim : was + (aim - was) * (1 - Math.exp(-dt * 7)); const step = q.x - was; if (abs(step) > .25) q.dir = step > 0 ? 1 : -1; q.go = (q.go || 0) + abs(step); const o = p * H * 1.1, env = { W, H, t, p, o };
@@ -54,6 +56,6 @@ function paint(q, t, dt) {
     if (v.fight && q.cut > .02) { const x = q.x + w * .22, yy = y - h * .5, R = H * .42, k = q.cut; for (const [a, r, lw] of [['#1b66b4', 1, .10], ['#4ab4f0', .97, .06], ['#eafcff', .95, .022]]) { g.strokeStyle = a; g.globalAlpha = min(1, k * 1.4); g.lineCap = 'round'; g.lineWidth = H * lw * k; g.beginPath(); g.arc(x, yy, R * r, -1.15, -1.15 + 2.1 * k); g.stroke() } for (let i = 0; i < 18; i++) { const a = -1.15 + 2.1 * rnd(i) * k, r = R * (1.02 + rnd(i + 4) * .28 * k); disc(g, x + cos(a) * r, yy + sin(a) * r, H * .012 * rnd(i + 2) + 1, i % 2 ? '#4ab4f0' : '#eafcff') } g.globalAlpha = 1 } }
   v.over?.(g, env); mist(g, W, H, q.a, true, p * 2 - 1); mist(g, W, H, q.b, false, 1 - p * 2); return true
 }
-let raf = 0, last = 0; function loop(ms) { raf = 0; const t = ms / 1e3, dt = min(.05, max(.001, t - last)); last = t; let any = false; for (const q of list) if (q.on) any = paint(q, still ? 3 : t, dt) || any; if (any && !still) raf = requestAnimationFrame(loop) }
+let raf = 0, last = 0; function loop(ms) { raf = 0; if (ms - last * 1e3 < GAP && !still) { raf = requestAnimationFrame(loop); return } const t = ms / 1e3, dt = min(.05, max(.001, t - last)); last = t; let any = false; for (const q of list) if (q.on) any = paint(q, still ? 3 : t, dt) || any; if (any && !still) raf = requestAnimationFrame(loop) }
 function wake() { raf ||= requestAnimationFrame(loop) }
-const io = new IntersectionObserver(es => { for (const e of es) { const q = list.find(q => q.el === e.target); q.on = e.isIntersecting; if (q.on) { pic(q.v.who); if (q.v.foe) pic(q.v.foe[0]) } } wake() }, { rootMargin: '50% 0px' }); list.forEach(q => io.observe(q.el)); new ResizeObserver(wake).observe(document.body); document.fonts?.ready.then(wake);
+const of = e => list.find(q => q.el === e.target), io = new IntersectionObserver(es => { for (const e of es) of(e).on = e.isIntersecting; wake() }, { rootMargin: '40px 0px' }), ahead = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { const { v } = of(e); pic(v.who); if (v.foe) pic(v.foe[0]); ahead.unobserve(e.target) } }, { rootMargin: '120% 0px' }); list.forEach(q => { io.observe(q.el); ahead.observe(q.el) }); new ResizeObserver(wake).observe(document.body); document.fonts?.ready.then(wake);
