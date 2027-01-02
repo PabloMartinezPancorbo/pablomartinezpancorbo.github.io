@@ -66,9 +66,16 @@ export class Bench {
     d.qpos.set(this.R.q0)
     this.mj.mj_kinematics(model, d)
     this.standing = [d.xpos.slice(), d.xmat.slice()]
+    this.own = { kilos: [...model.body_mass], middles: model.body_ipos.slice() }   // without anything on it
     d.delete()
     model.delete()
     return this.standing
+  }
+
+  /** What the robot itself weighs: kg of every body, and where its middle is. */
+  weight() {
+    this.home()
+    return this.own
   }
 
   /** Where the boxes on strings hang when it starts. */
