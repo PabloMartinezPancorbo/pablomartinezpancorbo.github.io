@@ -22,7 +22,8 @@ export const note = t => el('p', { className: 'note', textContent: t })
 export const choose = (L, v, on) => { const b = L.map(([k, t]) => btn(t, () => { set(k); on(k) })), d = el('div', { className: 'row' }, ...b), set = k => b.forEach((x, i) => x.setAttribute('aria-pressed', L[i][0] == k)); set(v); d.set = set; return d }
 export const press = (b, v = b.getAttribute('aria-pressed') != 'true') => { b.setAttribute('aria-pressed', v); return v }
 export const bar = label => { const i = el('i'), o = el('output'), d = el('div', { className: 'bar' }, label, el('div', {}, i), o); d.set = (share, text, hot) => { i.style.width = Math.max(0, Math.min(1, share)) * 100 + '%'; calm(o, text); d.classList.toggle('hot', !!hot) }; return d }
-export const J = async p => { const r = await fetch(new URL(p, import.meta.url)); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json() }
+// 'no-cache': the browser asks whether its copy is still the newest, and only loads it again if not. A new robot shows at once.
+export const J = async p => { const r = await fetch(new URL(p, import.meta.url), { cache: 'no-cache' }); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json() }
 export const color = n => { const e = el('i'); e.style.color = `var(${n})`; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c }
 export const num = v => (Math.round(v) || 0).toLocaleString('en-GB') // never -0
 
