@@ -1,6 +1,7 @@
 // Controllers. Each has the same few methods, called by the bench in this order:
 //   bind(robot)  gains(model)  reset()  start(positions, robot)  first(command)  then act(observation, robot, command) at every decision.
 // Mind is somebody's trained network; the others put networks together. Same rules as roblab/controllers/.
+import { toMotors, toStraight } from './hips.js'
 import { around, bytes, clamp, cross, into, matrix, product, unpackHalf } from './maths.js'
 const { PI, abs, atan2, cos, exp, hypot, max, min, round, sin, sqrt } = Math
 
@@ -41,6 +42,7 @@ export class Mind {
     this.motorOf = this.joints.map(joint => robot.joints.indexOf(joint)) // -1: a joint the network knows and this robot has not
     this.scaleOf = this.joints.map((_, k) => Array.isArray(this.action_scale) ? this.action_scale[k] : this.action_scale)
     this.rest = this.others && Object.entries(this.others.at).map(([joint, angle]) => [robot.joints.indexOf(joint), angle]) // joints the network does not know
+    this.pose = this.hips ? toMotors([...this.q0], this.hips) : this.q0 // its zero, as angles of the motors
   }
 
   /** The motors it was trained with. */
@@ -56,8 +58,8 @@ export class Mind {
   }
 
   reset() { this.last = new Array(this.joints.length).fill(0); this.past = null; this.way = null; this.turn = [0, PI] }
-  start(positions, robot) { this.motorOf.forEach((motor, k) => motor >= 0 && (positions[robot.qadr[motor]] = this.q0[k])); positions[2] = this.z0 }
-  first(command) { this.motorOf.forEach((motor, k) => motor >= 0 && (command[motor] = this.q0[k])); this.keepRest(command) }
+  start(positions, robot) { this.motorOf.forEach((motor, k) => motor >= 0 && (positions[robot.qadr[motor]] = this.pose[k])); positions[2] = this.z0 }
+  first(command) { this.motorOf.forEach((motor, k) => motor >= 0 && (command[motor] = this.pose[k])); this.keepRest(command) }
   keepRest(command) { this.rest?.forEach(([motor, angle]) => command[motor] = angle) }
 
   act(seen, robot, command) {
@@ -70,9 +72,11 @@ export class Mind {
     }
     this.last = Array.from(answer)
     this.keepRest(command)
+    const targets = this.q0.map((zero, k) => zero + this.sign[k] * this.scaleOf[k] * answer[k])
+    if (this.hips) toMotors(targets, this.hips)
     this.motorOf.forEach((motor, k) => {
       if (motor < 0) return
-      const target = this.q0[k] + this.sign[k] * this.scaleOf[k] * answer[k]
+      const target = targets[k]
       command[motor] = this.clip_targets ? clamp(target, ...robot.range[motor]) : target
     })
     if (this.target_back) this.last = this.motorOf.map(motor => command[motor]) // it is told where the motors were sent, not what it said
@@ -97,15 +101,17 @@ export class Mind {
   /** What the network is given, in the order of its contract. */
   input(seen, robot) {
     const [gravity, gyro, velocity] = this.sensor(seen), blind = this.unseen || []
-    const joints = read => this.motorOf.map((motor, k) => motor < 0 || blind.includes(k) ? 0 : this.sign[k] * read(motor, k))
+    const joints = read => this.motorOf.map((motor, k) => motor < 0 || blind.includes(k) ? 0 : this.sign[k] * read(k))
+    const angles = this.motorOf.map(motor => seen.q[robot.qadr[motor]]), speeds = this.motorOf.map(motor => seen.v[robot.vadr[motor]])
+    if (this.hips) toStraight(angles, speeds, this.hips)
     const terms = {
       linear_velocity: () => velocity,
       gyro: () => gyro,
       gravity: () => gravity,
       command: () => seen.command,
       gait: () => this.beat(seen),
-      joint_position: () => joints((motor, k) => seen.q[robot.qadr[motor]] - this.q0[k]),
-      joint_velocity: () => joints(motor => seen.v[robot.vadr[motor]]),
+      joint_position: () => joints(k => angles[k] - this.q0[k]),
+      joint_velocity: () => joints(k => speeds[k]),
       last_action: () => this.last,
       phase: () => [sin(2 * PI * seen.t / this.cycle), cos(2 * PI * seen.t / this.cycle)]
     }
